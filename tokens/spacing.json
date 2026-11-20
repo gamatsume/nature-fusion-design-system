@@ -1,0 +1,23 @@
+{
+  "$description": "Nature Fusion Design System — responsive spacing scale. Each token has one value per mode (sp / tablet / pc), matching a Figma Variables collection with 3 modes.",
+  "$extensions": {
+    "nature-fusion": {
+      "modes": ["sp", "tablet", "pc"],
+      "breakpoints": { "sp": "0px", "tablet": "768px", "pc": "1024px" }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "4xs": { "$value": { "sp": "4px", "tablet": "4px", "pc": "4px" } },
+    "3xs": { "$value": { "sp": "8px", "tablet": "8px", "pc": "8px" } },
+    "2xs": { "$value": { "sp": "12px", "tablet": "16px", "pc": "16px" } },
+    "xs": { "$value": { "sp": "20px", "tablet": "24px", "pc": "24px" } },
+    "s": { "$value": { "sp": "32px", "tablet": "32px", "pc": "40px" } },
+    "m": { "$value": { "sp": "52px", "tablet": "52px", "pc": "64px" } },
+    "l": { "$value": { "sp": "64px", "tablet": "84px", "pc": "84px" } },
+    "xl": { "$value": { "sp": "84px", "tablet": "104px", "pc": "104px" } },
+    "2xl": { "$value": { "sp": "104px", "tablet": "136px", "pc": "136px" } },
+    "3xl": { "$value": { "sp": "136px", "tablet": "168px", "pc": "168px" } },
+    "4xl": { "$value": { "sp": "212px", "tablet": "212px", "pc": "220px" } }
+  }
+}

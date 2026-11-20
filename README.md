@@ -1,0 +1,82 @@
+# Nature Fusion Design System
+
+ウェブサイト制作用のデザインシステム。React + [Base UI](https://base-ui.com)（アクセシビリティはBase UIに任せ、見た目はトークンで管理）。
+
+## 構成
+
+```
+tokens/              ← 唯一の正（Single Source of Truth）。W3C Design Tokens形式のJSON
+  font-size.json
+  spacing.json       ← sp / tablet / pc の3モード（= Figma Variablesのモード）
+scripts/build-tokens.mjs  ← tokens/*.json → src/tokens/tokens.css, tokens.ts を生成
+src/
+  tokens/            ← 生成物（手で編集しない）+ Storybook
+  components/        ← Base UIベースのコンポーネント
+.storybook/          ← ドキュメント / a11yチェック
+```
+
+## コマンド
+
+| | |
+|---|---|
+| `npm run dev` | トークン生成 + Storybook起動 |
+| `npm run tokens` | トークンだけ再生成 |
+| `npm run build` | ライブラリを `dist/` にビルド |
+
+## トークン
+
+### Font size（px → CSSでは rem 出力）
+
+| token | px | CSS変数 |
+|---|---|---|
+| 4xl | 192 | `--nf-font-size-4xl` |
+| 3xl | 96 | `--nf-font-size-3xl` |
+| 2xl | 64 | `--nf-font-size-2xl` |
+| xl | 32 | `--nf-font-size-xl` |
+| l | 24 | `--nf-font-size-l` |
+| m | 21 | `--nf-font-size-m` |
+| s | 16 | `--nf-font-size-s`（本文） |
+| xs | 14 | `--nf-font-size-xs` |
+| 2xs | 12 | `--nf-font-size-2xs` |
+
+### Spacing（レスポンシブ）
+
+`--nf-spacing-*` はブレイクポイントで値が自動で切り替わる（モバイルファースト）。
+ブレイクポイント: SP `< 768px` / tablet `≥ 768px` / pc `≥ 1024px`
+
+| token | SP | tablet | pc |
+|---|---|---|---|
+| 4xs | 4 | 4 | 4 |
+| 3xs | 8 | 8 | 8 |
+| 2xs | 12 | 16 | 16 |
+| xs | 20 | 24 | 24 |
+| s | 32 | 32 | 40 |
+| m | 52 | 52 | 64 |
+| l | 64 | 84 | 84 |
+| xl | 84 | 104 | 104 |
+| 2xl | 104 | 136 | 136 |
+| 3xl | 136 | 168 | 168 |
+| 4xl | 212 | 212 | 220 |
+
+## 使い方
+
+```tsx
+import '@nature-fusion/design-system/tokens.css';
+import '@nature-fusion/design-system/styles.css';
+import { Button, vars } from '@nature-fusion/design-system';
+
+<section style={{ padding: vars.spacing.l }}>
+  <Button>送信</Button>
+</section>
+```
+
+## Figma連携の方針
+
+- `tokens/*.json` を Figma Variables と1:1で対応させる（Spacingコレクション = sp/tablet/pcの3モード）
+- 同期は Tokens Studio / Figma Variables REST API / Figma MCP のいずれかで今後追加
+- コンポーネントは Code Connect で Figma コンポーネントと紐付ける予定
+
+## 今後の拡張
+
+- カラー、line-height、font-weight、radius などのトークン
+- アプリ等向けの小さいスケール（別トークンセットとして追加）

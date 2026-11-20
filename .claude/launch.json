@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "storybook", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--no-open", "-p", "6016"], "port": 6016 }
+  ]
+}

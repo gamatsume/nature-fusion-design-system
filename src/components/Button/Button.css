@@ -1,0 +1,38 @@
+.nf-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nf-spacing-3xs);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.nf-button[data-size='m'] {
+  font-size: var(--nf-font-size-s);
+  padding: var(--nf-spacing-2xs) var(--nf-spacing-xs);
+}
+.nf-button[data-size='s'] {
+  font-size: var(--nf-font-size-xs);
+  padding: var(--nf-spacing-3xs) var(--nf-spacing-2xs);
+}
+/* Colors are temporary until the color tokens are defined. */
+.nf-button[data-variant='primary'] {
+  background: #1f3d2b;
+  color: #fff;
+}
+.nf-button[data-variant='secondary'] {
+  background: transparent;
+  color: #1f3d2b;
+  border-color: currentColor;
+}
+.nf-button:focus-visible {
+  outline: 2px solid #1f3d2b;
+  outline-offset: 2px;
+}
+.nf-button[data-disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
