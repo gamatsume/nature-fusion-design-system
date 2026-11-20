@@ -1,6 +1,28 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "storybook", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--no-open", "-p", "6016"], "port": 6016 }
+    {
+      "name": "storybook",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "storybook",
+        "dev",
+        "-p",
+        "6016",
+        "--no-open",
+        "--ci"
+      ],
+      "port": 6016
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--config",
+        "site/vite.config.ts"
+      ],
+      "port": 5180
+    }
   ]
 }

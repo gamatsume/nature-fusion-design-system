@@ -12,7 +12,11 @@ scripts/build-tokens.mjs  ← tokens/*.json → src/tokens/tokens.css, tokens.ts
 src/
   tokens/            ← 生成物（手で編集しない）+ Storybook
   components/        ← Base UIベースのコンポーネント
-.storybook/          ← ドキュメント / a11yチェック
+.storybook/          ← コンポーネント単体の開発 / a11yチェック
+site/                ← ドキュメントサイト（Principles / Styles / Components / Assets）
+  src/nav.ts         ← サイトマップ。ページ追加 = .mdx を置いて1行追加
+  src/pages/         ← 各ページ（MDX）
+  src/docs/          ← ページ内で使う部品（Preview, PageHeader, トークン表など）
 ```
 
 ## コマンド
@@ -22,6 +26,8 @@ src/
 | `npm run dev` | トークン生成 + Storybook起動 |
 | `npm run tokens` | トークンだけ再生成 |
 | `npm run build` | ライブラリを `dist/` にビルド |
+| `npm run site:dev` | ドキュメントサイト起動（http://localhost:5180） |
+| `npm run site:build` | ドキュメントサイトを `site-dist/` にビルド（`SITE_BASE=/path/` でサブパス配信） |
 
 ## トークン
 

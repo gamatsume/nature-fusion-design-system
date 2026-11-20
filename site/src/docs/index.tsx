@@ -1,0 +1,165 @@
+import type { ReactNode } from 'react';
+import type { MDXComponents } from 'mdx/types';
+import { breakpoints, fontSize, spacing, vars } from '@nf/tokens';
+
+/* ---------- building blocks used inside .mdx pages ---------- */
+
+export type Status = 'stable' | 'beta' | 'draft' | 'planned';
+const statusLabel: Record<Status, string> = {
+  stable: 'Stable',
+  beta: 'Beta',
+  draft: 'Draft',
+  planned: 'Planned',
+};
+
+export function StatusBadge({ status }: { status: Status }) {
+  return <span className="doc-badge" data-status={status}>{statusLabel[status]}</span>;
+}
+
+/** Page title block. */
+export function PageHeader({ title, lead, status }: { title: string; lead?: ReactNode; status?: Status }) {
+  return (
+    <header className="doc-header">
+      <h1>
+        {title} {status && <StatusBadge status={status} />}
+      </h1>
+      {lead && <p className="doc-lead">{lead}</p>}
+    </header>
+  );
+}
+
+/** Placeholder for sections not written yet. */
+export function ComingSoon({ children }: { children?: ReactNode }) {
+  return (
+    <div className="doc-coming-soon" role="note">
+      <strong>準備中</strong>
+      <p>{children ?? 'このページは今後追加されます。'}</p>
+    </div>
+  );
+}
+
+/** Live example + optional source code. */
+export function Preview({ children, code }: { children: ReactNode; code?: string }) {
+  return (
+    <figure className="doc-preview">
+      <div className="doc-preview__stage">{children}</div>
+      {code && (
+        <pre className="doc-preview__code">
+          <code>{code.trim()}</code>
+        </pre>
+      )}
+    </figure>
+  );
+}
+
+/** Do / Don't guidance pair. */
+export function DoDont({ do: good, dont }: { do: ReactNode; dont: ReactNode }) {
+  return (
+    <div className="doc-dodont">
+      <div data-kind="do"><strong>Do</strong>{good}</div>
+      <div data-kind="dont"><strong>Don't</strong>{dont}</div>
+    </div>
+  );
+}
+
+/* ---------- token visualizations (read directly from tokens) ---------- */
+
+export function FontSizeScale() {
+  const entries = Object.entries(fontSize).reverse() as [keyof typeof fontSize, string][];
+  return (
+    <div className="doc-type-scale">
+      {entries.map(([name, px]) => (
+        <div key={name} className="doc-type-scale__row">
+          <code>{name}</code>
+          <span className="doc-muted">{px}</span>
+          <span className="doc-type-scale__sample" style={{ fontSize: vars.fontSize[name] }}>
+            Nature Fusion
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function FontSizeTable() {
+  return (
+    <div className="doc-table-wrap">
+      <table className="doc-table">
+        <thead>
+          <tr><th>Token</th><th>px</th><th>CSS variable</th></tr>
+        </thead>
+        <tbody>
+          {Object.entries(fontSize).reverse().map(([name, px]) => (
+            <tr key={name}>
+              <td><code>{name}</code></td>
+              <td>{px}</td>
+              <td><code>--nf-font-size-{name}</code></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function SpacingTable() {
+  const entries = Object.entries(spacing) as [keyof typeof spacing, (typeof spacing)[keyof typeof spacing]][];
+  return (
+    <div className="doc-table-wrap">
+      <table className="doc-table">
+        <thead>
+          <tr>
+            <th>Token</th><th>SP</th><th>tablet</th><th>pc</th>
+            <th>現在の画面幅での値</th>
+          </tr>
+        </thead>
+        <tbody>
+          {entries.map(([name, v]) => (
+            <tr key={name}>
+              <td><code>{name}</code></td>
+              <td>{v.sp}</td><td>{v.tablet}</td><td>{v.pc}</td>
+              <td>
+                <span className="doc-spacing-bar" style={{ width: vars.spacing[name] }} aria-hidden="true" />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function BreakpointTable() {
+  const entries = Object.entries(breakpoints);
+  return (
+    <div className="doc-table-wrap">
+      <table className="doc-table">
+        <thead>
+          <tr><th>Mode</th><th>範囲</th></tr>
+        </thead>
+        <tbody>
+          {entries.map(([mode, min], i) => {
+            const next = entries[i + 1]?.[1];
+            const range = next ? `${min} 〜 ${parseInt(next) - 1}px` : `${min} 〜`;
+            return (
+              <tr key={mode}>
+                <td><code>{mode}</code></td>
+                <td>{range}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/* ---------- styling for plain markdown inside .mdx ---------- */
+
+export const mdxComponents: MDXComponents = {
+  table: (props) => (
+    <div className="doc-table-wrap">
+      <table className="doc-table" {...props} />
+    </div>
+  ),
+};

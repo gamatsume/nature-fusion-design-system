@@ -1,0 +1,46 @@
+import { PageHeader, Preview, DoDont } from '../../docs';
+import { Button } from '@nf/components/Button';
+
+<PageHeader title="Button" status="beta" lead="ユーザーの操作（送信・確定・遷移のきっかけ）を受け付けるボタン。" />
+
+<Preview code={`
+<Button>Primary</Button>
+<Button variant="secondary">Secondary</Button>
+<Button disabled>Disabled</Button>
+`}>
+  <Button>Primary</Button>
+  <Button variant="secondary">Secondary</Button>
+  <Button disabled>Disabled</Button>
+</Preview>
+
+## Size
+
+<Preview code={`
+<Button size="m">Medium</Button>
+<Button size="s">Small</Button>
+`}>
+  <Button size="m">Medium</Button>
+  <Button size="s">Small</Button>
+</Preview>
+
+## Props
+
+| Prop | Type | Default | 説明 |
+|---|---|---|---|
+| `variant` | `'primary' \| 'secondary'` | `'primary'` | 見た目の種類 |
+| `size` | `'s' \| 'm'` | `'m'` | サイズ |
+| `disabled` | `boolean` | `false` | 無効状態 |
+
+その他の props は [Base UI Button](https://base-ui.com/react/components/button) と同じです。
+
+## ガイドライン
+
+<DoDont
+  do="1つの画面で Primary は1つに絞り、最も重要な操作に使う。"
+  dont="Primary を並べて、どれが主な操作か分からなくする。"
+/>
+
+## Accessibility
+
+- Base UI が `button` 要素のキーボード操作・フォーカス・無効状態の扱いを担います。
+- ラベルは動作が分かる具体的な言葉にします（例：「送信する」）。

@@ -1,0 +1,29 @@
+import { PageHeader, SpacingTable } from '../../docs';
+
+<PageHeader title="Spacing" status="beta" lead="画面幅に合わせて値が切り替わる、11段階の余白スケール。" />
+
+## Scale
+
+`--nf-spacing-*` は SP / tablet / pc の各ブレイクポイントで値が自動で切り替わります。
+ウィンドウ幅を変えると、右端のバーの長さが変わります。
+
+<SpacingTable />
+
+## 使い方
+
+```css
+.section {
+  padding-block: var(--nf-spacing-l);
+  gap: var(--nf-spacing-xs);
+}
+```
+
+```tsx
+import { vars } from '@nature-fusion/design-system';
+
+<div style={{ padding: vars.spacing.m }} />
+```
+
+## Figma
+
+Figma では Spacing コレクションに `sp` / `tablet` / `pc` の3モードを持たせ、フレームのモードを切り替えて確認します。
