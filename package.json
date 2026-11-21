@@ -29,7 +29,8 @@
     "typecheck": "tsc --noEmit",
     "site:dev": "npm run tokens && vite --config site/vite.config.ts",
     "site:build": "npm run tokens && vite build --config site/vite.config.ts",
-    "site:preview": "vite preview --config site/vite.config.ts"
+    "site:preview": "vite preview --config site/vite.config.ts",
+    "lint:docs": "node scripts/lint-docs.mjs"
   },
   "peerDependencies": {
     "react": ">=19",

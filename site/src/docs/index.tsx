@@ -29,11 +29,10 @@ export function PageHeader({ title, lead, status }: { title: string; lead?: Reac
 }
 
 /** Placeholder for sections not written yet. */
-export function ComingSoon({ children }: { children?: ReactNode }) {
+export function ComingSoon() {
   return (
     <div className="doc-coming-soon" role="note">
       <strong>準備中</strong>
-      <p>{children ?? 'このページは今後追加されます。'}</p>
     </div>
   );
 }
@@ -110,7 +109,7 @@ export function SpacingTable() {
         <thead>
           <tr>
             <th>Token</th><th>SP</th><th>tablet</th><th>pc</th>
-            <th>現在の画面幅での値</th>
+            <th>現在値</th>
           </tr>
         </thead>
         <tbody>

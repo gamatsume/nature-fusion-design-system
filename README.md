@@ -1,6 +1,6 @@
 # Nature Fusion Design System
 
-ウェブサイト制作用のデザインシステム。React + [Base UI](https://base-ui.com)（アクセシビリティはBase UIに任せ、見た目はトークンで管理）。
+ウェブサイトのためのデザインシステム。React + [Base UI](https://base-ui.com)（a11y：Base UI / 見た目：トークン）。
 
 ## 構成
 
@@ -48,7 +48,7 @@ site/                ← ドキュメントサイト（Principles / Styles / Com
 
 ### Spacing（レスポンシブ）
 
-`--nf-spacing-*` はブレイクポイントで値が自動で切り替わる（モバイルファースト）。
+`--nf-spacing-*` = ブレイクポイント別の値（モバイルファースト）。
 ブレイクポイント: SP `< 768px` / tablet `≥ 768px` / pc `≥ 1024px`
 
 | token | SP | tablet | pc |
@@ -74,7 +74,7 @@ site/                ← ドキュメントサイト（Principles / Styles / Com
 - シードカラー: `300-15` = 紺桔梗 `#211E55`（L15 / C38.4 / h300.6）
 - 値はパレット画像から読み取ったもの。Figma の正確な値と差がある場合は `tokens/color.json` を更新する
 
-セマンティックカラーは、このプリミティブを参照する形で今後追加。
+セマンティックカラー：準備中
 
 ## 使い方
 
@@ -90,11 +90,7 @@ import { Button, vars } from '@nature-fusion/design-system';
 
 ## Figma連携の方針
 
-- `tokens/*.json` を Figma Variables と1:1で対応させる（Spacingコレクション = sp/tablet/pcの3モード）
-- 同期は Tokens Studio / Figma Variables REST API / Figma MCP のいずれかで今後追加
-- コンポーネントは Code Connect で Figma コンポーネントと紐付ける予定
+- `tokens/*.json` = Figma Variables（1:1）
+- 同期方法：未定（Tokens Studio / Variables REST API / Figma MCP）
+- Code Connect：準備中
 
-## 今後の拡張
-
-- カラー、line-height、font-weight、radius などのトークン
-- アプリ等向けの小さいスケール（別トークンセットとして追加）

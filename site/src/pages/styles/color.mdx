@@ -1,20 +1,16 @@
-import { PageHeader, ColorPaletteGrid } from '../../docs';
+import { PageHeader, ColorPaletteGrid, ComingSoon } from '../../docs';
 
 <PageHeader title="Color" status="beta" lead="14パレット × 11トーンのプリミティブカラー。" />
 
 ## Primitive colors
 
-各列（パレット）は **CIELCh（D65）の色相**、各行は **トーン = 明度 L\***（0 が黒、100 が白）です。
-同じトーンの色どうしは、色相が違っても明るさがそろうので、組み合わせたときのコントラストを予測しやすくなっています。
-
-スウォッチをクリックすると CSS 変数をコピーできます。
+パレット = CIELCh（D65）の色相、トーン = 明度 L\*。
 
 <ColorPaletteGrid />
 
-### シードカラー：紺桔梗（こんききょう）
+### シードカラー
 
-`300` パレットは伝統色 **紺桔梗 #211E55** をもとにしています。
-紺桔梗は LCh で L 15 / C 38.4 / h 300.6 にあたり、`300-15` がちょうどこの色です。
+**紺桔梗 #211E55** = `300-15`（L15 / C38.4 / h300.6）
 
 ## 命名
 
@@ -22,18 +18,18 @@ import { PageHeader, ColorPaletteGrid } from '../../docs';
 --nf-color-{palette}-{tone}
 
 例）--nf-color-300-15   … 紺桔梗
-    --nf-color-160-45   … 緑（h160）の中間トーン
-    --nf-color-gray-95  … ごく薄いグレー
+    --nf-color-gray-95
 ```
 
 ```tsx
 import { vars, color } from '@nature-fusion/design-system';
 
-vars.color['300'][15]; // 'var(--nf-color-300-15)' … スタイルにはこちら
-color['300'][15];      // '#211E55'               … 生の値
+vars.color['300'][15]; // 'var(--nf-color-300-15)'
+color['300'][15];      // '#211E55'
 ```
 
 ## Semantic colors
 
-準備中です。プリミティブカラーを参照して、背景・文字・ボーダー・アクセント・状態色などの役割ごとの色を定義します。
-コンポーネントからはプリミティブではなく、セマンティックカラーを使う方針です。
+ルール：コンポーネントはプリミティブを直接使わない（セマンティックカラーを使う）。
+
+<ComingSoon />

@@ -7,9 +7,7 @@ export function Home() {
       <section className="home-hero">
         <p className="home-hero__eyebrow">Design System</p>
         <h1>Nature Fusion</h1>
-        <p className="home-hero__lead">
-          ウェブサイトをつくるための、デザインとコードの共通言語。
-        </p>
+        <p className="home-hero__lead">ウェブサイトのためのデザインシステム</p>
       </section>
       <ul className="home-cards">
         {sections.map((s) => (
