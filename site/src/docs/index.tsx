@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { MDXComponents } from 'mdx/types';
-import { breakpoints, fontSize, spacing, vars } from '@nf/tokens';
+import { breakpoints, color, colorPalettes, colorTones, fontSize, spacing, vars } from '@nf/tokens';
 
 /* ---------- building blocks used inside .mdx pages ---------- */
 
@@ -150,6 +150,59 @@ export function BreakpointTable() {
           })}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+/** Primitive palette grid. Click a swatch to copy its CSS variable. */
+export function ColorPaletteGrid() {
+  const [copied, setCopied] = useState<string | null>(null);
+  const copy = async (cssVar: string) => {
+    try {
+      await navigator.clipboard.writeText(`var(${cssVar})`);
+      setCopied(cssVar);
+      setTimeout(() => setCopied((c) => (c === cssVar ? null : c)), 1200);
+    } catch {
+      /* clipboard unavailable: ignore */
+    }
+  };
+  return (
+    <div className="doc-palette-wrap">
+      <div className="doc-palette" style={{ gridTemplateColumns: `40px repeat(${colorPalettes.length}, minmax(64px, 1fr))` }}>
+        <span />
+        {colorPalettes.map((p) => (
+          <span key={p.name} className="doc-palette__head">
+            {p.name}
+            {p.hue !== null && p.hue !== Number(p.name) && <small>h {p.hue}</small>}
+          </span>
+        ))}
+        {colorTones.map((tone) => (
+          <div key={tone} className="doc-palette__row">
+            <span className="doc-palette__tone">{tone}</span>
+            {colorPalettes.map((p) => {
+              const hex = color[p.name][tone];
+              const cssVar = `--nf-color-${p.name}-${tone}`;
+              const isSeed = p.name === '300' && tone === 15;
+              return (
+                <button
+                  key={p.name}
+                  type="button"
+                  className="doc-swatch"
+                  data-dark={tone <= 55}
+                  data-seed={isSeed || undefined}
+                  style={{ background: hex }}
+                  onClick={() => copy(cssVar)}
+                  aria-label={`${p.name} ${tone} ${hex}${isSeed ? '（紺桔梗）' : ''}：CSS変数をコピー`}
+                  title={cssVar}
+                >
+                  {copied === cssVar ? 'Copied' : hex}
+                  {isSeed && <span className="doc-swatch__seed">紺桔梗</span>}
+                </button>
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

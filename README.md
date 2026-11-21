@@ -7,6 +7,7 @@
 ```
 tokens/              ← 唯一の正（Single Source of Truth）。W3C Design Tokens形式のJSON
   font-size.json
+  color.json         ← プリミティブカラー 14パレット × 11トーン
   spacing.json       ← sp / tablet / pc の3モード（= Figma Variablesのモード）
 scripts/build-tokens.mjs  ← tokens/*.json → src/tokens/tokens.css, tokens.ts を生成
 src/
@@ -63,6 +64,17 @@ site/                ← ドキュメントサイト（Principles / Styles / Com
 | 2xl | 104 | 136 | 136 |
 | 3xl | 136 | 168 | 168 |
 | 4xl | 212 | 212 | 220 |
+
+### Color（プリミティブ）
+
+`--nf-color-{palette}-{tone}`。パレット = CIELCh（D65）の色相、トーン = 明度 L*。
+
+- パレット: `350` `330` `300` `270` `250` `220` `190` `160` `130` `100` `70` `40` `10` `gray`
+- トーン: `98` `95` `85` `75` `65` `55` `45` `35` `25` `15` `5`
+- シードカラー: `300-15` = 紺桔梗 `#211E55`（L15 / C38.4 / h300.6）
+- 値はパレット画像から読み取ったもの。Figma の正確な値と差がある場合は `tokens/color.json` を更新する
+
+セマンティックカラーは、このプリミティブを参照する形で今後追加。
 
 ## 使い方
 
