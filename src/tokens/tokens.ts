@@ -6,6 +6,13 @@ export const breakpoints = {
   "pc": "1024px"
 } as const;
 
+/** Font family stacks (CSS value). */
+export const fontFamily = {
+  'latin': '"Montserrat"',
+  'ja': '"Noto Sans JP"',
+  'base': '"Montserrat", "Noto Sans JP", sans-serif',
+} as const;
+
 /** Raw font size values (px). */
 export const fontSize = {
   '2xs': '12px',
@@ -60,6 +67,11 @@ export const color = {
 
 /** CSS custom properties — use these in styles so values follow the breakpoint. */
 export const vars = {
+  fontFamily: {
+    'latin': 'var(--nf-font-family-latin)',
+    'ja': 'var(--nf-font-family-ja)',
+    'base': 'var(--nf-font-family-base)',
+  },
   fontSize: {
     '2xs': 'var(--nf-font-size-2xs)',
     'xs': 'var(--nf-font-size-xs)',

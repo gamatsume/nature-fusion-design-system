@@ -20,7 +20,7 @@ body {
   margin: 0;
   background: var(--site-bg);
   color: var(--site-text);
-  font-family: system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  font-family: var(--nf-font-family-base);
   font-size: var(--nf-font-size-s);
   line-height: 1.7;
 }

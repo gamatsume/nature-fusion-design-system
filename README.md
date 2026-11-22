@@ -6,6 +6,7 @@
 
 ```
 tokens/              ← 唯一の正（Single Source of Truth）。W3C Design Tokens形式のJSON
+  font-family.json   ← 欧文 Montserrat / 和文 Noto Sans JP
   font-size.json
   color.json         ← プリミティブカラー 14パレット × 11トーン
   spacing.json       ← sp / tablet / pc の3モード（= Figma Variablesのモード）
@@ -31,6 +32,20 @@ site/                ← ドキュメントサイト（Principles / Styles / Com
 | `npm run site:build` | ドキュメントサイトを `site-dist/` にビルド（`SITE_BASE=/path/` でサブパス配信） |
 
 ## トークン
+
+### Font family
+
+| token | value |
+|---|---|
+| `--nf-font-family-base` | `"Montserrat", "Noto Sans JP", sans-serif` |
+| `--nf-font-family-latin` | `"Montserrat"` |
+| `--nf-font-family-ja` | `"Noto Sans JP"` |
+
+フォントの読み込み（Google Fonts）は利用側で行う。
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+JP:wght@100..900&display=swap" />
+```
 
 ### Font size（px → CSSでは rem 出力）
 

@@ -1,6 +1,29 @@
-import { PageHeader, FontSizeScale, FontSizeTable, ComingSoon } from '../../docs';
+import { PageHeader, FontFamilyTable, FontSizeScale, FontSizeTable, ComingSoon } from '../../docs';
 
-<PageHeader title="Typography" status="beta" lead="フォントサイズ 9段階。" />
+<PageHeader title="Typography" status="beta" />
+
+## Font family
+
+| 用途 | Font |
+|---|---|
+| 欧文 | [Montserrat](https://fonts.google.com/specimen/Montserrat) |
+| 和文 | [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) |
+
+<FontFamilyTable />
+
+順序：欧文 → 和文。欧文グリフは Montserrat、それ以外は Noto Sans JP。
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+JP:wght@100..900&display=swap" />
+```
+
+```css
+body {
+  font-family: var(--nf-font-family-base);
+}
+```
 
 ## Font size
 
@@ -16,6 +39,6 @@ import { PageHeader, FontSizeScale, FontSizeTable, ComingSoon } from '../../docs
 }
 ```
 
-## Font family / Line height / Weight
+## Line height / Weight
 
 <ComingSoon />

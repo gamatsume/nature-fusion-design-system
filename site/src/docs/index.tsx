@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { MDXComponents } from 'mdx/types';
-import { breakpoints, color, colorPalettes, colorTones, fontSize, spacing, vars } from '@nf/tokens';
+import { breakpoints, color, colorPalettes, colorTones, fontFamily, fontSize, spacing, vars } from '@nf/tokens';
 
 /* ---------- building blocks used inside .mdx pages ---------- */
 
@@ -63,6 +63,28 @@ export function DoDont({ do: good, dont }: { do: ReactNode; dont: ReactNode }) {
 
 /* ---------- token visualizations (read directly from tokens) ---------- */
 
+export function FontFamilyTable() {
+  const entries = Object.entries(fontFamily) as [keyof typeof fontFamily, string][];
+  return (
+    <div className="doc-table-wrap">
+      <table className="doc-table">
+        <thead>
+          <tr><th>Token</th><th>Value</th><th>Sample</th></tr>
+        </thead>
+        <tbody>
+          {entries.map(([name, stack]) => (
+            <tr key={name}>
+              <td><code>--nf-font-family-{name}</code></td>
+              <td><code>{stack}</code></td>
+              <td style={{ fontFamily: vars.fontFamily[name], fontSize: vars.fontSize.l }}>Nature Fusion 自然と融合</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function FontSizeScale() {
   const entries = Object.entries(fontSize).reverse() as [keyof typeof fontSize, string][];
   return (
@@ -72,7 +94,7 @@ export function FontSizeScale() {
           <code>{name}</code>
           <span className="doc-muted">{px}</span>
           <span className="doc-type-scale__sample" style={{ fontSize: vars.fontSize[name] }}>
-            Nature Fusion
+            Nature Fusion 自然
           </span>
         </div>
       ))}
