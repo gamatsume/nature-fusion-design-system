@@ -1,0 +1,50 @@
+/* Shared pieces for NF components. */
+.nf-visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Form field: label / description / error */
+.nf-field {
+  display: flex; flex-direction: column; gap: var(--nf-spacing-component-xs);
+  font-family: var(--nf-font-family-base);
+}
+.nf-field__label {
+  color: var(--nf-color-surface-on-fill);
+  font-size: var(--nf-typescale-label-lg-size);
+  line-height: var(--nf-typescale-label-lg-line-height);
+  font-weight: var(--nf-typescale-label-lg-weight);
+}
+.nf-field__required { color: var(--nf-color-error-fill); margin-left: 0.25em; }
+.nf-field__description,
+.nf-field__error {
+  margin: 0;
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}
+.nf-field__description { color: var(--nf-color-surface-variant-on-fill); }
+.nf-field__error { color: var(--nf-color-error-fill); }
+
+/* Box used by text field and select trigger */
+.nf-control {
+  box-sizing: border-box; width: 100%; min-height: 48px;
+  padding: var(--nf-spacing-component-m) var(--nf-spacing-component-l);
+  background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
+  border: 1px solid var(--nf-color-outline); border-radius: var(--nf-shape-corner-s);
+  font: inherit;
+  font-size: var(--nf-typescale-body-md-size);
+  line-height: var(--nf-typescale-label-lg-line-height);
+  font-weight: var(--nf-typescale-body-md-weight);
+}
+.nf-control:hover { border-color: var(--nf-color-surface-on-fill); }
+.nf-control:focus-visible {
+  outline: 2px solid var(--nf-color-primary-fill); outline-offset: -1px;
+  border-color: var(--nf-color-primary-fill);
+}
+.nf-control[data-invalid] { border-color: var(--nf-color-error-fill); }
+.nf-control[data-invalid]:focus-visible { outline-color: var(--nf-color-error-fill); }
+.nf-control[data-disabled] {
+  background: var(--nf-color-surface-container-fill);
+  color: color-mix(in srgb, var(--nf-color-surface-on-fill) 50%, transparent);
+  border-color: var(--nf-color-outline-variant); cursor: not-allowed;
+}

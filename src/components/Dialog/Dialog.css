@@ -1,0 +1,46 @@
+.nf-dialog__backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: color-mix(in srgb, var(--nf-color-scrim) 40%, transparent);
+  transition: opacity 0.15s;
+}
+.nf-dialog__backdrop[data-starting-style],
+.nf-dialog__backdrop[data-ending-style] { opacity: 0; }
+.nf-dialog__popup {
+  box-sizing: border-box; position: fixed; z-index: 101; top: 50%; left: 50%;
+  width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto;
+  translate: -50% -50%;
+  padding: var(--nf-spacing-component-xl);
+  background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
+  border-radius: var(--nf-shape-corner-l);
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--nf-color-scrim) 20%, transparent);
+  font-family: var(--nf-font-family-base);
+  transition: opacity 0.15s, scale 0.15s;
+}
+.nf-dialog__popup[data-starting-style],
+.nf-dialog__popup[data-ending-style] { opacity: 0; scale: 0.97; }
+.nf-dialog__title {
+  margin: 0 var(--nf-spacing-component-xl) 0 0;
+  font-size: var(--nf-typescale-title-lg-size);
+  line-height: var(--nf-typescale-title-lg-line-height);
+  font-weight: var(--nf-typescale-title-lg-weight);
+}
+.nf-dialog__description,
+.nf-dialog__body {
+  margin: var(--nf-spacing-component-m) 0 0;
+  font-size: var(--nf-typescale-body-md-size);
+  line-height: var(--nf-typescale-body-md-line-height);
+}
+.nf-dialog__description { color: var(--nf-color-surface-variant-on-fill); }
+.nf-dialog__footer {
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--nf-spacing-component-s);
+  margin-top: var(--nf-spacing-component-xl);
+}
+.nf-dialog__close {
+  position: absolute; top: var(--nf-spacing-component-m); right: var(--nf-spacing-component-m);
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: var(--nf-shape-corner-full); background: none;
+  color: var(--nf-color-surface-variant-on-fill); cursor: pointer;
+}
+.nf-dialog__close:hover { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+.nf-dialog__close:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }

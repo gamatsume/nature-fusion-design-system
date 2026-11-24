@@ -1,0 +1,18 @@
+{
+  "$description": "Primitive line heights. Key = value × 100.",
+  "line-height": {
+    "120": {
+      "$value": 1.2
+    },
+    "140": {
+      "$value": 1.4
+    },
+    "150": {
+      "$value": 1.5
+    },
+    "170": {
+      "$value": 1.7
+    },
+    "$type": "number"
+  }
+}

@@ -1,0 +1,53 @@
+import { PageHeader, Preview } from '../../docs';
+import { Button } from '@nf/components/Button';
+import { Dialog, DialogClose } from '@nf/components/Dialog';
+
+<PageHeader title="Dialog" status="beta" lead="操作を中断して確認・入力を求めるモーダル。" />
+
+<Preview code={`
+<Dialog
+  trigger={<Button>予約を確定</Button>}
+  title="予約を確定しますか？"
+  description="確定後の変更は手数料がかかる。"
+  footer={
+    <>
+      <DialogClose render={<Button variant="secondary" />}>キャンセル</DialogClose>
+      <DialogClose render={<Button />}>確定する</DialogClose>
+    </>
+  }
+/>
+`}>
+  <Dialog
+    trigger={<Button>予約を確定</Button>}
+    title="予約を確定しますか？"
+    description="確定後の変更は手数料がかかる。"
+    footer={
+      <>
+        <DialogClose render={<Button variant="secondary" />}>キャンセル</DialogClose>
+        <DialogClose render={<Button />}>確定する</DialogClose>
+      </>
+    }
+  />
+</Preview>
+
+## Props
+
+| Prop | Type | |
+|---|---|---|
+| `trigger` | `ReactElement` | 開くボタン |
+| `title` | `ReactNode` | 必須 |
+| `description` | `ReactNode` | |
+| `children` | `ReactNode` | 本文 |
+| `footer` | `ReactNode` | 初期値：「閉じる」ボタン |
+| `open` / `defaultOpen` / `onOpenChange` | | |
+
+`DialogClose`：クリックで閉じる要素。`render` でボタンを指定。
+
+## ガイドライン
+
+- 主要アクションは右端。
+
+## Accessibility
+
+- 表示中はフォーカスをダイアログ内に閉じ込める。閉じるとトリガーへ戻る。
+- Esc・閉じるボタン・背景クリックで閉じる。

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { MDXComponents } from 'mdx/types';
-import { breakpoints, color, colorPalettes, colorTones, fontFamily, fontSize, spacing, vars } from '@nf/tokens';
+import { breakpoints, colorPalettes, colorTones, ref, tokens, vars } from '@nf/tokens';
 
 /* ---------- building blocks used inside .mdx pages ---------- */
 
@@ -38,10 +38,10 @@ export function ComingSoon() {
 }
 
 /** Live example + optional source code. */
-export function Preview({ children, code }: { children: ReactNode; code?: string }) {
+export function Preview({ children, code, column }: { children: ReactNode; code?: string; column?: boolean }) {
   return (
     <figure className="doc-preview">
-      <div className="doc-preview__stage">{children}</div>
+      <div className="doc-preview__stage" data-column={column || undefined}>{children}</div>
       {code && (
         <pre className="doc-preview__code">
           <code>{code.trim()}</code>
@@ -61,23 +61,16 @@ export function DoDont({ do: good, dont }: { do: ReactNode; dont: ReactNode }) {
   );
 }
 
-/* ---------- token visualizations (read directly from tokens) ---------- */
-
-export function FontFamilyTable() {
-  const entries = Object.entries(fontFamily) as [keyof typeof fontFamily, string][];
+function Table({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }) {
   return (
     <div className="doc-table-wrap">
       <table className="doc-table">
         <thead>
-          <tr><th>Token</th><th>Value</th><th>Sample</th></tr>
+          <tr>{head.map((h, i) => <th key={i}>{h}</th>)}</tr>
         </thead>
         <tbody>
-          {entries.map(([name, stack]) => (
-            <tr key={name}>
-              <td><code>--nf-font-family-{name}</code></td>
-              <td><code>{stack}</code></td>
-              <td style={{ fontFamily: vars.fontFamily[name], fontSize: vars.fontSize.l }}>Nature Fusion 自然と融合</td>
-            </tr>
+          {rows.map((r, i) => (
+            <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>
           ))}
         </tbody>
       </table>
@@ -85,97 +78,29 @@ export function FontFamilyTable() {
   );
 }
 
-export function FontSizeScale() {
-  const entries = Object.entries(fontSize).reverse() as [keyof typeof fontSize, string][];
+const modes = Object.keys(breakpoints) as (keyof typeof breakpoints)[];
+type Moded = Record<(typeof modes)[number], string | number>;
+const isModed = (v: unknown): v is Moded => !!v && typeof v === 'object' && 'sp' in v;
+
+/* ---------- primitives ---------- */
+
+type PrimitiveGroup = 'font-size' | 'spacing' | 'radius' | 'line-height' | 'font-weight' | 'font-family';
+
+/** Table of one primitive group (--nf-ref-*). */
+export function PrimitiveTable({ group }: { group: PrimitiveGroup }) {
+  const entries = Object.entries(ref[group]) as [string, unknown][];
   return (
-    <div className="doc-type-scale">
-      {entries.map(([name, px]) => (
-        <div key={name} className="doc-type-scale__row">
-          <code>{name}</code>
-          <span className="doc-muted">{px}</span>
-          <span className="doc-type-scale__sample" style={{ fontSize: vars.fontSize[name] }}>
-            Nature Fusion 自然
-          </span>
-        </div>
-      ))}
-    </div>
+    <Table
+      head={['Token', 'Value']}
+      rows={entries.map(([k, v]) => [
+        <code>--nf-ref-{group}-{k}</code>,
+        Array.isArray(v) ? v.join(', ') : String(v),
+      ])}
+    />
   );
 }
 
-export function FontSizeTable() {
-  return (
-    <div className="doc-table-wrap">
-      <table className="doc-table">
-        <thead>
-          <tr><th>Token</th><th>px</th><th>CSS variable</th></tr>
-        </thead>
-        <tbody>
-          {Object.entries(fontSize).reverse().map(([name, px]) => (
-            <tr key={name}>
-              <td><code>{name}</code></td>
-              <td>{px}</td>
-              <td><code>--nf-font-size-{name}</code></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-export function SpacingTable() {
-  const entries = Object.entries(spacing) as [keyof typeof spacing, (typeof spacing)[keyof typeof spacing]][];
-  return (
-    <div className="doc-table-wrap">
-      <table className="doc-table">
-        <thead>
-          <tr>
-            <th>Token</th><th>SP</th><th>tablet</th><th>pc</th>
-            <th>現在値</th>
-          </tr>
-        </thead>
-        <tbody>
-          {entries.map(([name, v]) => (
-            <tr key={name}>
-              <td><code>{name}</code></td>
-              <td>{v.sp}</td><td>{v.tablet}</td><td>{v.pc}</td>
-              <td>
-                <span className="doc-spacing-bar" style={{ width: vars.spacing[name] }} aria-hidden="true" />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-export function BreakpointTable() {
-  const entries = Object.entries(breakpoints);
-  return (
-    <div className="doc-table-wrap">
-      <table className="doc-table">
-        <thead>
-          <tr><th>Mode</th><th>範囲</th></tr>
-        </thead>
-        <tbody>
-          {entries.map(([mode, min], i) => {
-            const next = entries[i + 1]?.[1];
-            const range = next ? `${min} 〜 ${parseInt(next) - 1}px` : `${min} 〜`;
-            return (
-              <tr key={mode}>
-                <td><code>{mode}</code></td>
-                <td>{range}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-/** Primitive palette grid. Click a swatch to copy its CSS variable. */
+/** Primitive palette grid. */
 export function ColorPaletteGrid() {
   const [copied, setCopied] = useState<string | null>(null);
   const copy = async (cssVar: string) => {
@@ -187,6 +112,7 @@ export function ColorPaletteGrid() {
       /* clipboard unavailable: ignore */
     }
   };
+  const palette = ref.color as unknown as Record<string, Record<number, string>>;
   return (
     <div className="doc-palette-wrap">
       <div className="doc-palette" style={{ gridTemplateColumns: `40px repeat(${colorPalettes.length}, minmax(64px, 1fr))` }}>
@@ -201,15 +127,15 @@ export function ColorPaletteGrid() {
           <div key={tone} className="doc-palette__row">
             <span className="doc-palette__tone">{tone}</span>
             {colorPalettes.map((p) => {
-              const hex = color[p.name][tone];
-              const cssVar = `--nf-color-${p.name}-${tone}`;
+              const hex = palette[p.name][tone];
+              const cssVar = `--nf-ref-color-${p.name}-${tone}`;
               const isSeed = p.name === '300' && tone === 15;
               return (
                 <button
                   key={p.name}
                   type="button"
                   className="doc-swatch"
-                  data-dark={tone <= 55}
+                  data-dark={tone <= 45}
                   data-seed={isSeed || undefined}
                   style={{ background: hex }}
                   onClick={() => copy(cssVar)}
@@ -225,6 +151,167 @@ export function ColorPaletteGrid() {
         ))}
       </div>
     </div>
+  );
+}
+
+/* ---------- semantic: color ---------- */
+
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a: string, b: string) => {
+  const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+};
+
+/** Fill / on-fill pairs with WCAG contrast ratio. */
+export function SemanticColorPairs() {
+  const roles = Object.entries(tokens.color).filter(([, v]) => typeof v === 'object') as [
+    string,
+    { fill: string; 'on-fill': string },
+  ][];
+  return (
+    <div className="doc-color-pairs">
+      {roles.map(([role, v]) => {
+        const ratio = contrast(v.fill, v['on-fill']);
+        return (
+          <div key={role} className="doc-color-pair" style={{ background: v.fill, color: v['on-fill'] }}>
+            <strong>{role}</strong>
+            <span>Aa あ</span>
+            <code>fill {v.fill}</code>
+            <code>on-fill {v['on-fill']}</code>
+            <code>{ratio.toFixed(1)} : 1</code>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Standalone semantic colors (no pair). */
+export function SemanticColorSingles() {
+  const singles = Object.entries(tokens.color).filter(([, v]) => typeof v === 'string') as [string, string][];
+  return (
+    <Table
+      head={['Token', 'Value', '']}
+      rows={singles.map(([k, v]) => [
+        <code>--nf-color-{k}</code>,
+        v,
+        <span className="doc-chip" style={{ background: v }} aria-hidden="true" />,
+      ])}
+    />
+  );
+}
+
+/* ---------- semantic: typography ---------- */
+
+export function FontFamilyTable() {
+  return (
+    <Table
+      head={['Token', 'Value', 'Sample']}
+      rows={[
+        ['--nf-ref-font-family-latin', ref['font-family'].latin.join(', '), vars['font-family'].base],
+        ['--nf-ref-font-family-ja', ref['font-family'].ja.join(', '), vars['font-family'].base],
+        ['--nf-font-family-base', tokens['font-family'].base.join(', '), vars['font-family'].base],
+      ].map(([name, value, family]) => [
+        <code>{name}</code>,
+        <code>{value}</code>,
+        <span style={{ fontFamily: name.includes('latin') ? 'var(--nf-ref-font-family-latin)' : name.includes('-ja') ? 'var(--nf-ref-font-family-ja)' : family, fontSize: vars.typescale['title-lg'].size }}>
+          Nature Fusion 自然
+        </span>,
+      ])}
+    />
+  );
+}
+
+type Role = keyof typeof tokens.typescale;
+const roles = Object.keys(tokens.typescale) as Role[];
+const px = (v: string | number) => String(v).replace('px', '');
+
+/** Type roles at the current breakpoint. */
+export function TypescaleSamples() {
+  return (
+    <div className="doc-type-scale">
+      {roles.map((r) => (
+        <div key={r} className="doc-type-scale__row">
+          <code>{r}</code>
+          <span className={`nf-typescale-${r} doc-type-scale__sample`}>Nature Fusion 自然</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function TypescaleTable() {
+  return (
+    <Table
+      head={['Role', 'Size SP', 'tablet', 'pc', 'Line height', 'Weight']}
+      rows={roles.map((r) => {
+        const t = tokens.typescale[r];
+        const s = t.size as unknown;
+        const sizes = isModed(s) ? modes.map((m) => px(s[m])) : modes.map(() => px(s as string));
+        return [<code>{r}</code>, ...sizes, String(t['line-height']), String(t.weight)];
+      })}
+    />
+  );
+}
+
+/* ---------- semantic: spacing / shape ---------- */
+
+export function SpacingTable() {
+  const entries = Object.entries(tokens.spacing).filter(([, v]) => isModed(v)) as [string, Moded][];
+  return (
+    <Table
+      head={['Token', 'SP', 'tablet', 'pc', '現在値']}
+      rows={entries.map(([name, v]) => [
+        <code>--nf-spacing-{name}</code>,
+        ...modes.map((m) => px(v[m])),
+        <span className="doc-spacing-bar" style={{ width: `var(--nf-spacing-${name})` }} aria-hidden="true" />,
+      ])}
+    />
+  );
+}
+
+export function ComponentSpacingTable() {
+  return (
+    <Table
+      head={['Token', 'px', '']}
+      rows={Object.entries(tokens.spacing.component).map(([name, v]) => [
+        <code>--nf-spacing-component-{name}</code>,
+        px(v),
+        <span className="doc-spacing-bar" style={{ width: v }} aria-hidden="true" />,
+      ])}
+    />
+  );
+}
+
+export function ShapeTable() {
+  return (
+    <Table
+      head={['Token', 'px', '']}
+      rows={Object.entries(tokens.shape).map(([name, v]) => [
+        <code>--nf-shape-{name}</code>,
+        px(v),
+        <span className="doc-shape" style={{ borderRadius: v }} aria-hidden="true" />,
+      ])}
+    />
+  );
+}
+
+export function BreakpointTable() {
+  const entries = Object.entries(breakpoints);
+  return (
+    <Table
+      head={['Mode', '範囲']}
+      rows={entries.map(([mode, min], i) => {
+        const next = entries[i + 1]?.[1];
+        return [<code>{mode}</code>, next ? `${min} 〜 ${parseInt(next) - 1}px` : `${min} 〜`];
+      })}
+    />
   );
 }
 

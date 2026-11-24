@@ -1,4 +1,4 @@
-import { PageHeader, FontFamilyTable, FontSizeScale, FontSizeTable, ComingSoon } from '../../docs';
+import { PageHeader, FontFamilyTable, TypescaleSamples, TypescaleTable, PrimitiveTable } from '../../docs';
 
 <PageHeader title="Typography" status="beta" />
 
@@ -11,7 +11,7 @@ import { PageHeader, FontFamilyTable, FontSizeScale, FontSizeTable, ComingSoon }
 
 <FontFamilyTable />
 
-順序：欧文 → 和文。欧文グリフは Montserrat、それ以外は Noto Sans JP。
+順序：欧文 → 和文。
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,26 +19,40 @@ import { PageHeader, FontFamilyTable, FontSizeScale, FontSizeTable, ComingSoon }
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+JP:wght@100..900&display=swap" />
 ```
 
-```css
-body {
-  font-family: var(--nf-font-family-base);
-}
-```
+## Typescale
 
-## Font size
+M3 の type role。display / headline / title はブレイクポイントでサイズが変わる。
 
-<FontSizeScale />
+<TypescaleSamples />
 
-<FontSizeTable />
-
-単位：`rem`（16px = 1rem）
+<TypescaleTable />
 
 ```css
 .title {
-  font-size: var(--nf-font-size-xl);
+  font-size: var(--nf-typescale-title-lg-size);
+  line-height: var(--nf-typescale-title-lg-line-height);
+  font-weight: var(--nf-typescale-title-lg-weight);
 }
 ```
 
-## Line height / Weight
+```html
+<p class="nf-typescale-body-md">…</p>
+```
 
-<ComingSoon />
+## Primitives
+
+コンポーネント・ページからは直接使わない。
+
+### Font size
+
+単位：`rem`（16px = 1rem）
+
+<PrimitiveTable group="font-size" />
+
+### Line height
+
+<PrimitiveTable group="line-height" />
+
+### Font weight
+
+<PrimitiveTable group="font-weight" />

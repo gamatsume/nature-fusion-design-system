@@ -1,0 +1,41 @@
+import { PageHeader, Preview } from '../../docs';
+import { Tabs } from '@nf/components/Tabs';
+
+<PageHeader title="Tabs" status="beta" lead="同じ階層の内容を切り替える。" />
+
+<Preview column code={`
+<Tabs
+  aria-label="商品情報"
+  items={[
+    { value: 'overview', label: '概要', content: '商品の概要。' },
+    { value: 'spec', label: '仕様', content: 'サイズ・重量。' },
+    { value: 'review', label: 'レビュー', content: 'レビュー一覧。' },
+  ]}
+/>
+`}>
+  <Tabs
+    aria-label="商品情報"
+    items={[
+      { value: 'overview', label: '概要', content: '商品の概要。' },
+      { value: 'spec', label: '仕様', content: 'サイズ・重量。' },
+      { value: 'review', label: 'レビュー', content: 'レビュー一覧。' },
+    ]}
+  />
+</Preview>
+
+## Props
+
+| Prop | Type | |
+|---|---|---|
+| `items` | `{ value, label, content, disabled? }[]` | |
+| `value` / `defaultValue` | `string` | 初期値：先頭 |
+| `onValueChange` | `(value: string) => void` | |
+| `aria-label` | `string` | タブリストの名前 |
+
+## ガイドライン
+
+- ページ遷移には使わない。
+
+## Accessibility
+
+- 左右キーでタブ移動。Tab キーでパネルへ。

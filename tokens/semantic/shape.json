@@ -1,0 +1,23 @@
+{
+  "$description": "Semantic corner radius.",
+  "shape": {
+    "corner-none": {
+      "$value": "{radius.0}"
+    },
+    "corner-xs": {
+      "$value": "{radius.4}"
+    },
+    "corner-s": {
+      "$value": "{radius.8}"
+    },
+    "corner-m": {
+      "$value": "{radius.12}"
+    },
+    "corner-l": {
+      "$value": "{radius.16}"
+    },
+    "corner-full": {
+      "$value": "{radius.9999}"
+    }
+  }
+}

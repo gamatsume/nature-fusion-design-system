@@ -1,0 +1,35 @@
+import { PageHeader, Preview } from '../../docs';
+import { Link } from '@nf/components/Link';
+
+<PageHeader title="Link" status="beta" lead="ページ遷移のテキストリンク。" />
+
+<Preview code={`
+<Link href="/styles/color">カラーの一覧</Link>
+<Link href="https://base-ui.com" external>Base UI</Link>
+`}>
+  <Link href="/styles/color">カラーの一覧</Link>
+  <Link href="https://base-ui.com" external>Base UI</Link>
+</Preview>
+
+## Props
+
+| Prop | Type | Default | |
+|---|---|---|---|
+| `external` | `boolean` | `false` | 新しいタブ・外部アイコン・読み上げ用テキストを付与 |
+| `render` | `ReactElement` | | ルーター用リンクに差し替え |
+
+その他の props：`<a>`
+
+```tsx
+<Link render={<RouterLink to="/about" />}>About</Link>
+```
+
+## ガイドライン
+
+- アクション（送信・開閉）は Button。遷移は Link。
+- リンクテキストは遷移先が分かる言葉。「こちら」は使わない。
+
+## Accessibility
+
+- 下線あり。色だけで区別しない。
+- `external` の読み上げ用テキスト：「（新しいタブで開く）」

@@ -1,0 +1,32 @@
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import { Field } from '@base-ui/react/field';
+import { Input } from '@base-ui/react/input';
+import { cx } from '../_shared/cx';
+import '../_shared/shared.css';
+
+export interface TextFieldProps extends Omit<ComponentPropsWithoutRef<typeof Input>, 'className'> {
+  label: ReactNode;
+  description?: ReactNode;
+  /** Error message. Setting it marks the field invalid. */
+  error?: ReactNode;
+  className?: string;
+}
+
+/** Single-line text input with label, description and error message. */
+export function TextField({ label, description, error, className, required, disabled, ...inputProps }: TextFieldProps) {
+  return (
+    <Field.Root className={cx('nf-field', className)} invalid={error ? true : undefined} disabled={disabled}>
+      <Field.Label className="nf-field__label">
+        {label}
+        {required && <span className="nf-field__required" aria-hidden="true">*</span>}
+      </Field.Label>
+      <Input className="nf-control" required={required} {...inputProps} />
+      {description && <Field.Description className="nf-field__description">{description}</Field.Description>}
+      {error ? (
+        <Field.Error className="nf-field__error" match>{error}</Field.Error>
+      ) : (
+        required && <Field.Error className="nf-field__error" match="valueMissing">入力してください</Field.Error>
+      )}
+    </Field.Root>
+  );
+}

@@ -1,0 +1,32 @@
+import { PageHeader, Preview } from '../../docs';
+import { TextField } from '@nf/components/TextField';
+
+<PageHeader title="Text Field" status="beta" lead="1行のテキスト入力。" />
+
+<Preview column code={`
+<TextField label="氏名" placeholder="山田 太郎" />
+<TextField label="メールアドレス" type="email" description="確認メールを送信します" required />
+<TextField label="電話番号" error="半角数字で入力してください" defaultValue="03-xxxx" />
+<TextField label="会員番号" disabled defaultValue="NF-0001" />
+`}>
+  <TextField label="氏名" placeholder="山田 太郎" />
+  <TextField label="メールアドレス" type="email" description="確認メールを送信します" required />
+  <TextField label="電話番号" error="半角数字で入力してください" defaultValue="03-xxxx" />
+  <TextField label="会員番号" disabled defaultValue="NF-0001" />
+</Preview>
+
+## Props
+
+| Prop | Type | |
+|---|---|---|
+| `label` | `ReactNode` | 必須 |
+| `description` | `ReactNode` | 補足 |
+| `error` | `ReactNode` | エラーメッセージ。指定で invalid |
+| `required` | `boolean` | 未入力時：「入力してください」 |
+
+その他の props：`<input>`
+
+## Accessibility
+
+- ラベル・補足・エラーは Base UI Field が入力欄に関連付け。
+- placeholder をラベルの代わりにしない。

@@ -1,5 +1,5 @@
 {
-  "$description": "Nature Fusion Design System — primitive color palette. Each palette is a CIELCh (D65) hue; each step is tone = CIE L* (lightness). Values were read from the palette image; 300/15 is 紺桔梗 (Konkikyou) #211E55, the seed color.",
+  "$description": "Primitive colors. Use via semantic tokens. Each palette is a CIELCh (D65) hue; each step is tone = CIE L* (lightness). Values were read from the palette image; 300/15 is 紺桔梗 (Konkikyou) #211E55, the seed color.",
   "$extensions": {
     "nature-fusion": {
       "model": "CIELCh D65 (L = tone, h = hue)",
@@ -61,7 +61,19 @@
           "hue": null
         }
       ],
-      "tones": [98, 95, 85, 75, 65, 55, 45, 35, 25, 15, 5]
+      "tones": [
+        98,
+        95,
+        85,
+        75,
+        65,
+        55,
+        45,
+        35,
+        25,
+        15,
+        5
+      ]
     }
   },
   "color": {
@@ -556,6 +568,12 @@
       "98": {
         "$value": "#F9F9F9"
       }
+    },
+    "white": {
+      "$value": "#FFFFFF"
+    },
+    "black": {
+      "$value": "#000000"
     }
   }
 }

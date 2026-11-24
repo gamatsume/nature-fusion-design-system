@@ -1,0 +1,161 @@
+{
+  "$description": "Semantic colors (M3-style). Each role is a fill / on-fill pair: on-fill is the text/icon color placed on fill. Light scheme.",
+  "color": {
+    "primary": {
+      "fill": {
+        "$value": "{color.300.15}"
+      },
+      "on-fill": {
+        "$value": "{color.300.98}"
+      }
+    },
+    "primary-container": {
+      "fill": {
+        "$value": "{color.300.95}"
+      },
+      "on-fill": {
+        "$value": "{color.300.15}"
+      }
+    },
+    "secondary": {
+      "fill": {
+        "$value": "{color.270.35}"
+      },
+      "on-fill": {
+        "$value": "{color.270.98}"
+      }
+    },
+    "secondary-container": {
+      "fill": {
+        "$value": "{color.270.95}"
+      },
+      "on-fill": {
+        "$value": "{color.270.15}"
+      }
+    },
+    "tertiary": {
+      "fill": {
+        "$value": "{color.130.35}"
+      },
+      "on-fill": {
+        "$value": "{color.130.98}"
+      }
+    },
+    "tertiary-container": {
+      "fill": {
+        "$value": "{color.130.95}"
+      },
+      "on-fill": {
+        "$value": "{color.130.15}"
+      }
+    },
+    "error": {
+      "fill": {
+        "$value": "{color.10.35}"
+      },
+      "on-fill": {
+        "$value": "{color.10.98}"
+      }
+    },
+    "error-container": {
+      "fill": {
+        "$value": "{color.10.95}"
+      },
+      "on-fill": {
+        "$value": "{color.10.15}"
+      }
+    },
+    "success": {
+      "fill": {
+        "$value": "{color.160.35}"
+      },
+      "on-fill": {
+        "$value": "{color.160.98}"
+      }
+    },
+    "success-container": {
+      "fill": {
+        "$value": "{color.160.95}"
+      },
+      "on-fill": {
+        "$value": "{color.160.15}"
+      }
+    },
+    "warning": {
+      "fill": {
+        "$value": "{color.70.35}"
+      },
+      "on-fill": {
+        "$value": "{color.70.98}"
+      }
+    },
+    "warning-container": {
+      "fill": {
+        "$value": "{color.70.95}"
+      },
+      "on-fill": {
+        "$value": "{color.70.15}"
+      }
+    },
+    "surface": {
+      "fill": {
+        "$value": "{color.white}"
+      },
+      "on-fill": {
+        "$value": "{color.gray.15}"
+      }
+    },
+    "surface-variant": {
+      "fill": {
+        "$value": "{color.gray.95}"
+      },
+      "on-fill": {
+        "$value": "{color.gray.35}"
+      }
+    },
+    "surface-container-low": {
+      "fill": {
+        "$value": "{color.gray.98}"
+      },
+      "on-fill": {
+        "$value": "{color.gray.15}"
+      }
+    },
+    "surface-container": {
+      "fill": {
+        "$value": "{color.gray.95}"
+      },
+      "on-fill": {
+        "$value": "{color.gray.15}"
+      }
+    },
+    "surface-container-high": {
+      "fill": {
+        "$value": "{color.gray.85}"
+      },
+      "on-fill": {
+        "$value": "{color.gray.15}"
+      }
+    },
+    "inverse-surface": {
+      "fill": {
+        "$value": "{color.gray.15}"
+      },
+      "on-fill": {
+        "$value": "{color.gray.95}"
+      }
+    },
+    "outline": {
+      "$value": "{color.gray.55}"
+    },
+    "outline-variant": {
+      "$value": "{color.gray.85}"
+    },
+    "inverse-primary": {
+      "$value": "{color.300.85}"
+    },
+    "scrim": {
+      "$value": "{color.black}"
+    }
+  }
+}

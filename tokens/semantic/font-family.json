@@ -1,0 +1,12 @@
+{
+  "$description": "Semantic font families. Latin first, Japanese second.",
+  "font-family": {
+    "base": {
+      "$value": [
+        "{font-family.latin}",
+        "{font-family.ja}",
+        "sans-serif"
+      ]
+    }
+  }
+}

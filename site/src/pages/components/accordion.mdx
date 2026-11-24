@@ -1,0 +1,31 @@
+import { PageHeader, Preview } from '../../docs';
+import { Accordion, AccordionItem } from '@nf/components/Accordion';
+
+<PageHeader title="Accordion" status="beta" lead="開閉できるセクションの縦並び。" />
+
+<Preview column code={`
+<Accordion>
+  <AccordionItem title="送料はいくらですか？">全国一律 500円。5,000円以上で無料。</AccordionItem>
+  <AccordionItem title="返品できますか？">到着後 7日以内なら返品可。</AccordionItem>
+  <AccordionItem title="支払い方法" disabled>準備中</AccordionItem>
+</Accordion>
+`}>
+  <Accordion>
+    <AccordionItem title="送料はいくらですか？">全国一律 500円。5,000円以上で無料。</AccordionItem>
+    <AccordionItem title="返品できますか？">到着後 7日以内なら返品可。</AccordionItem>
+    <AccordionItem title="支払い方法" disabled>準備中</AccordionItem>
+  </Accordion>
+</Preview>
+
+## Props
+
+| Component | Prop | |
+|---|---|---|
+| `Accordion` | `multiple` | 複数同時に開く |
+| `Accordion` | `value` / `defaultValue` / `onValueChange` | 開いている項目 |
+| `AccordionItem` | `title` | 必須 |
+| `AccordionItem` | `value` / `disabled` | |
+
+## Accessibility
+
+- 見出し（`h3`）内のボタン。Enter / Space で開閉。

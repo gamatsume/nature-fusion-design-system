@@ -1,0 +1,35 @@
+import { PageHeader, Preview } from '../../docs';
+import { Checkbox } from '@nf/components/Checkbox';
+
+<PageHeader title="Checkbox" status="beta" lead="複数選択・同意のオン / オフ。" />
+
+<Preview column code={`
+<Checkbox>メールマガジンを受け取る</Checkbox>
+<Checkbox defaultChecked>利用規約に同意する</Checkbox>
+<Checkbox indeterminate>すべて選択</Checkbox>
+<Checkbox disabled>選択不可</Checkbox>
+`}>
+  <Checkbox>メールマガジンを受け取る</Checkbox>
+  <Checkbox defaultChecked>利用規約に同意する</Checkbox>
+  <Checkbox indeterminate>すべて選択</Checkbox>
+  <Checkbox disabled>選択不可</Checkbox>
+</Preview>
+
+## Props
+
+| Prop | Type | |
+|---|---|---|
+| `checked` / `defaultChecked` | `boolean` | |
+| `onCheckedChange` | `(checked: boolean) => void` | |
+| `indeterminate` | `boolean` | 一部選択 |
+| `disabled` / `required` / `name` | | |
+
+その他の props：[Base UI Checkbox](https://base-ui.com/react/components/checkbox)
+
+## ガイドライン
+
+- 1つだけ選ぶ場合は Radio Group。
+
+## Accessibility
+
+- ラベル全体がクリック対象。

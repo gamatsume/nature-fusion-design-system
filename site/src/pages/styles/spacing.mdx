@@ -1,23 +1,34 @@
-import { PageHeader, SpacingTable } from '../../docs';
+import { PageHeader, SpacingTable, ComponentSpacingTable, PrimitiveTable } from '../../docs';
 
-<PageHeader title="Spacing" status="beta" lead="ブレイクポイント別の余白 11段階。" />
+<PageHeader title="Spacing" status="beta" />
 
-## Scale
+## Layout spacing
+
+レイアウト用。ブレイクポイントで値が変わる。
 
 <SpacingTable />
 
 ```css
 .section {
   padding-block: var(--nf-spacing-l);
-  gap: var(--nf-spacing-xs);
 }
 ```
 
-```tsx
-import { vars } from '@nature-fusion/design-system';
+## Component spacing
 
-<div style={{ padding: vars.spacing.m }} />
+コンポーネント内部用。固定値。
+
+<ComponentSpacingTable />
+
+```css
+.button {
+  padding: var(--nf-spacing-component-m) var(--nf-spacing-component-xl);
+}
 ```
+
+## Primitives
+
+<PrimitiveTable group="spacing" />
 
 ## Figma
 

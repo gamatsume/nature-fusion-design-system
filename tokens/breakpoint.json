@@ -1,0 +1,8 @@
+{
+  "$description": "Modes for responsive semantic tokens (mobile first, min-width).",
+  "breakpoint": {
+    "sp": "0px",
+    "tablet": "768px",
+    "pc": "1024px"
+  }
+}

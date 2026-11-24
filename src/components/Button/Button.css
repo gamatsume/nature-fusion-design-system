@@ -1,38 +1,57 @@
 .nf-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--nf-spacing-3xs);
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font: inherit;
-  font-weight: 600;
-  line-height: 1.5;
-  cursor: pointer;
+  box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--nf-spacing-component-s);
+  border: 1px solid transparent; border-radius: var(--nf-shape-corner-full);
+  font-family: var(--nf-font-family-base);
+  line-height: var(--nf-typescale-label-lg-line-height);
+  font-weight: var(--nf-typescale-label-lg-weight);
+  cursor: pointer; text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
 }
 .nf-button[data-size='m'] {
-  font-size: var(--nf-font-size-s);
-  padding: var(--nf-spacing-2xs) var(--nf-spacing-xs);
+  min-height: 48px;
+  padding: 0 var(--nf-spacing-component-xl);
+  font-size: var(--nf-typescale-label-lg-size);
 }
 .nf-button[data-size='s'] {
-  font-size: var(--nf-font-size-xs);
-  padding: var(--nf-spacing-3xs) var(--nf-spacing-2xs);
+  min-height: 36px;
+  padding: 0 var(--nf-spacing-component-l);
+  font-size: var(--nf-typescale-label-md-size);
 }
-/* Colors are temporary until the color tokens are defined. */
+
+/* primary: filled */
 .nf-button[data-variant='primary'] {
-  background: #1f3d2b;
-  color: #fff;
+  background: var(--nf-color-primary-fill);
+  color: var(--nf-color-primary-on-fill);
 }
+.nf-button[data-variant='primary']:hover {
+  background: color-mix(in srgb, var(--nf-color-primary-fill), var(--nf-color-primary-on-fill) 10%);
+}
+.nf-button[data-variant='primary']:active {
+  background: color-mix(in srgb, var(--nf-color-primary-fill), var(--nf-color-primary-on-fill) 16%);
+}
+
+/* secondary: outlined */
 .nf-button[data-variant='secondary'] {
   background: transparent;
-  color: #1f3d2b;
-  border-color: currentColor;
+  color: var(--nf-color-primary-fill);
+  border-color: var(--nf-color-outline);
 }
+.nf-button[data-variant='secondary']:hover {
+  background: color-mix(in srgb, var(--nf-color-primary-fill) 8%, transparent);
+}
+.nf-button[data-variant='secondary']:active {
+  background: color-mix(in srgb, var(--nf-color-primary-fill) 12%, transparent);
+}
+
 .nf-button:focus-visible {
-  outline: 2px solid #1f3d2b;
+  outline: 2px solid var(--nf-color-primary-fill);
   outline-offset: 2px;
 }
 .nf-button[data-disabled] {
-  opacity: 0.4;
+  background: color-mix(in srgb, var(--nf-color-surface-on-fill) 12%, transparent);
+  color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent);
+  border-color: transparent;
   cursor: not-allowed;
 }

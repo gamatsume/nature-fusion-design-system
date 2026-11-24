@@ -59,9 +59,11 @@ for (const file of files) {
       if (!strings.length) return;
       text = strings.map((m) => m[1] ?? m[2]).join(' / ');
     }
-    text = text.replace(/`[^`]*`/g, '');
+    text = text.replace(/`[^`]*`/g, '').replace(/「[^」]*」/g, ''); // code, quoted UI copy
+    // Example markup inside <Preview> etc. is UI copy, not prose. Prose props are checked separately.
+    const isExampleJsx = !isCode && /^\s*<\/?[A-Z]/.test(raw) && !/^\s*<(PageHeader|DoDont)\b/.test(raw);
 
-    for (const [re, label] of BANNED) if (re.test(text)) report('error', file, n, label, raw);
+    if (!isExampleJsx) for (const [re, label] of BANNED) if (re.test(text)) report('error', file, n, label, raw);
 
     const lead = raw.match(/lead="([^"]*)"/);
     if (lead && [...lead[1]].length > LEAD_MAX)

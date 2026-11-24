@@ -1,35 +1,47 @@
-import { PageHeader, ColorPaletteGrid, ComingSoon } from '../../docs';
+import { PageHeader, ColorPaletteGrid, SemanticColorPairs, SemanticColorSingles } from '../../docs';
 
-<PageHeader title="Color" status="beta" lead="14パレット × 11トーンのプリミティブカラー。" />
-
-## Primitive colors
-
-パレット = CIELCh（D65）の色相、トーン = 明度 L\*。
-
-<ColorPaletteGrid />
-
-### シードカラー
-
-**紺桔梗 #211E55** = `300-15`（L15 / C38.4 / h300.6）
-
-## 命名
-
-```
---nf-color-{palette}-{tone}
-
-例）--nf-color-300-15   … 紺桔梗
-    --nf-color-gray-95
-```
-
-```tsx
-import { vars, color } from '@nature-fusion/design-system';
-
-vars.color['300'][15]; // 'var(--nf-color-300-15)'
-color['300'][15];      // '#211E55'
-```
+<PageHeader title="Color" status="beta" />
 
 ## Semantic colors
 
-ルール：コンポーネントはプリミティブを直接使わない（セマンティックカラーを使う）。
+M3 のカラーロール。各ロール = `fill` / `on-fill` のペア。
 
-<ComingSoon />
+- `on-fill`：`fill` 上の文字・アイコン色
+- 数値：WCAG コントラスト比
+
+<SemanticColorPairs />
+
+<SemanticColorSingles />
+
+```css
+.card {
+  background: var(--nf-color-primary-container-fill);
+  color: var(--nf-color-primary-container-on-fill);
+}
+```
+
+ルール：コンポーネント・ページはセマンティックカラーだけを使う。
+
+### Roles
+
+| Role | Palette | 用途 |
+|---|---|---|
+| primary | 300（紺桔梗） | 主要アクション |
+| secondary | 270 | 補助 |
+| tertiary | 130 | アクセント |
+| error / success / warning | 10 / 160 / 70 | 状態 |
+| surface | gray | 背景・本文 |
+| inverse-surface | gray | 反転面 |
+
+| | fill | on-fill |
+|---|---|---|
+| `{role}` | 35（primary は 15） | 98 |
+| `{role}-container` | 95 | 15 |
+
+## Primitive colors
+
+パレット = CIELCh（D65）の色相、トーン = 明度 L\*。`300-15` = 紺桔梗 #211E55（L15 / C38.4 / h300.6）。
+
+<ColorPaletteGrid />
+
+`--nf-ref-color-{palette}-{tone}`、`--nf-ref-color-white`、`--nf-ref-color-black`

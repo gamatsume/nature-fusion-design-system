@@ -6,115 +6,677 @@ export const breakpoints = {
   "pc": "1024px"
 } as const;
 
-/** Font family stacks (CSS value). */
-export const fontFamily = {
-  'latin': '"Montserrat"',
-  'ja': '"Noto Sans JP"',
-  'base': '"Montserrat", "Noto Sans JP", sans-serif',
-} as const;
-
-/** Raw font size values (px). */
-export const fontSize = {
-  '2xs': '12px',
-  'xs': '14px',
-  's': '16px',
-  'm': '21px',
-  'l': '24px',
-  'xl': '32px',
-  '2xl': '64px',
-  '3xl': '96px',
-  '4xl': '192px',
-} as const;
-
-/** Raw spacing values per mode (px). */
-export const spacing = {
-  '4xs': {"sp":"4px","tablet":"4px","pc":"4px"},
-  '3xs': {"sp":"8px","tablet":"8px","pc":"8px"},
-  '2xs': {"sp":"12px","tablet":"16px","pc":"16px"},
-  'xs': {"sp":"20px","tablet":"24px","pc":"24px"},
-  's': {"sp":"32px","tablet":"32px","pc":"40px"},
-  'm': {"sp":"52px","tablet":"52px","pc":"64px"},
-  'l': {"sp":"64px","tablet":"84px","pc":"84px"},
-  'xl': {"sp":"84px","tablet":"104px","pc":"104px"},
-  '2xl': {"sp":"104px","tablet":"136px","pc":"136px"},
-  '3xl': {"sp":"136px","tablet":"168px","pc":"168px"},
-  '4xl': {"sp":"212px","tablet":"212px","pc":"220px"},
-} as const;
-
 /** Primitive palettes in display order (hue = CIELCh D65 hue, null for gray). */
 export const colorPalettes = [{"name":"350","hue":350},{"name":"330","hue":330},{"name":"300","hue":300.6},{"name":"270","hue":270},{"name":"250","hue":250},{"name":"220","hue":220},{"name":"190","hue":190},{"name":"160","hue":160},{"name":"130","hue":130},{"name":"100","hue":100},{"name":"70","hue":70},{"name":"40","hue":40},{"name":"10","hue":10},{"name":"gray","hue":null}] as const;
 
-/** Tone steps (= CIE L*), light to dark. */
+/** Primitive color tones (= CIE L*), light to dark. */
 export const colorTones = [98,95,85,75,65,55,45,35,25,15,5] as const;
 
-/** Raw primitive colors: color[palette][tone] → hex. */
-export const color = {
-  '350': { 98: '#FFF8FC', 95: '#FFEBF4', 85: '#FFC4DD', 75: '#F6A0C6', 65: '#DA84AA', 55: '#BC6A91', 45: '#9F5076', 35: '#84375F', 25: '#691E45', 15: '#50002F', 5: '#2A0017' },
-  '330': { 98: '#FFF7FE', 95: '#FFEBFD', 85: '#FEC2F6', 75: '#E6A4DC', 65: '#C98AC1', 55: '#AD70A6', 45: '#93568B', 35: '#783E71', 25: '#5E265B', 15: '#440C41', 5: '#280024' },
-  '300': { 98: '#F9F8FF', 95: '#F3EDFF', 85: '#DBCEFF', 75: '#BDB0F4', 65: '#A297DA', 55: '#887BBC', 45: '#6C62A3', 35: '#524A88', 25: '#3A326E', 15: '#211E55', 5: '#06093E' },
-  '270': { 98: '#F8F9FF', 95: '#E8F1FF', 85: '#BCD6FD', 75: '#A0BAE3', 65: '#869FC6', 55: '#6B85AA', 45: '#526C91', 35: '#3A5477', 25: '#1E3D5E', 15: '#002645', 5: '#001126' },
-  '250': { 98: '#F4FAFF', 95: '#E3F4FE', 85: '#B6D9F2', 75: '#9CBDD4', 65: '#81A2B9', 55: '#69889D', 45: '#4D6E83', 35: '#365769', 25: '#1C3F53', 15: '#01293C', 5: '#011321' },
-  '220': { 98: '#EDFDFE', 95: '#D7F8FF', 85: '#B4DBE5', 75: '#99BEC9', 65: '#7DA4AE', 55: '#658A92', 45: '#4D7079', 35: '#335860', 25: '#1C4149', 15: '#002A32', 5: '#00131A' },
-  '190': { 98: '#E1FFFC', 95: '#CDF9F5', 85: '#B1DDD9', 75: '#97C0BB', 65: '#7CA5A3', 55: '#628C89', 45: '#4A716F', 35: '#325957', 25: '#1A4140', 15: '#022B28', 5: '#001414' },
-  '160': { 98: '#E6FFF0', 95: '#CCFBE2', 85: '#B0DFC6', 75: '#97C4AB', 65: '#7BA791', 55: '#638D78', 45: '#47745E', 35: '#315B46', 25: '#184430', 15: '#002C1B', 5: '#00160A' },
-  '130': { 98: '#EBFFE1', 95: '#D5FBC8', 85: '#B9DFAC', 75: '#9FC390', 65: '#84A777', 55: '#6B8E5D', 45: '#537346', 35: '#3A5A2F', 25: '#234318', 15: '#0E2C00', 5: '#021501' },
-  '100': { 98: '#FFFADA', 95: '#F8F2C6', 85: '#DCD5AC', 75: '#C0B990', 65: '#A49F78', 55: '#8A855E', 45: '#716C44', 35: '#57542E', 25: '#3E3D19', 15: '#292601', 5: '#121100' },
-  '70': { 98: '#FFF9F4', 95: '#FFEDDF', 85: '#F7CCAB', 75: '#DCB192', 65: '#BD9776', 55: '#A37D5E', 45: '#856346', 35: '#6B4B2F', 25: '#53351B', 15: '#3A2000', 5: '#220A00' },
-  '40': { 98: '#FFF9F6', 95: '#FFEDEA', 85: '#FFC8BD', 75: '#F7A392', 65: '#D9877A', 55: '#BD6F60', 45: '#A0554A', 35: '#853E31', 25: '#69241C', 15: '#4E0D05', 5: '#2E0002' },
-  '10': { 98: '#FEF7F7', 95: '#FFECEE', 85: '#FFC7CE', 75: '#FB9EAD', 65: '#DF8493', 55: '#C16A7A', 45: '#A55061', 35: '#893749', 25: '#6E1D34', 15: '#52001E', 5: '#2B000C' },
-  'gray': { 98: '#F9F9F9', 95: '#F1F1F1', 85: '#D4D4D4', 75: '#B9B9B9', 65: '#9E9E9E', 55: '#848484', 45: '#6A6A6A', 35: '#525152', 25: '#3B3B3B', 15: '#262626', 5: '#151011' },
+/** Primitive raw values. Use semantic tokens in product code. */
+export const ref = {
+  "color": {
+    "10": {
+      "5": "#2B000C",
+      "15": "#52001E",
+      "25": "#6E1D34",
+      "35": "#893749",
+      "45": "#A55061",
+      "55": "#C16A7A",
+      "65": "#DF8493",
+      "75": "#FB9EAD",
+      "85": "#FFC7CE",
+      "95": "#FFECEE",
+      "98": "#FEF7F7"
+    },
+    "40": {
+      "5": "#2E0002",
+      "15": "#4E0D05",
+      "25": "#69241C",
+      "35": "#853E31",
+      "45": "#A0554A",
+      "55": "#BD6F60",
+      "65": "#D9877A",
+      "75": "#F7A392",
+      "85": "#FFC8BD",
+      "95": "#FFEDEA",
+      "98": "#FFF9F6"
+    },
+    "70": {
+      "5": "#220A00",
+      "15": "#3A2000",
+      "25": "#53351B",
+      "35": "#6B4B2F",
+      "45": "#856346",
+      "55": "#A37D5E",
+      "65": "#BD9776",
+      "75": "#DCB192",
+      "85": "#F7CCAB",
+      "95": "#FFEDDF",
+      "98": "#FFF9F4"
+    },
+    "100": {
+      "5": "#121100",
+      "15": "#292601",
+      "25": "#3E3D19",
+      "35": "#57542E",
+      "45": "#716C44",
+      "55": "#8A855E",
+      "65": "#A49F78",
+      "75": "#C0B990",
+      "85": "#DCD5AC",
+      "95": "#F8F2C6",
+      "98": "#FFFADA"
+    },
+    "130": {
+      "5": "#021501",
+      "15": "#0E2C00",
+      "25": "#234318",
+      "35": "#3A5A2F",
+      "45": "#537346",
+      "55": "#6B8E5D",
+      "65": "#84A777",
+      "75": "#9FC390",
+      "85": "#B9DFAC",
+      "95": "#D5FBC8",
+      "98": "#EBFFE1"
+    },
+    "160": {
+      "5": "#00160A",
+      "15": "#002C1B",
+      "25": "#184430",
+      "35": "#315B46",
+      "45": "#47745E",
+      "55": "#638D78",
+      "65": "#7BA791",
+      "75": "#97C4AB",
+      "85": "#B0DFC6",
+      "95": "#CCFBE2",
+      "98": "#E6FFF0"
+    },
+    "190": {
+      "5": "#001414",
+      "15": "#022B28",
+      "25": "#1A4140",
+      "35": "#325957",
+      "45": "#4A716F",
+      "55": "#628C89",
+      "65": "#7CA5A3",
+      "75": "#97C0BB",
+      "85": "#B1DDD9",
+      "95": "#CDF9F5",
+      "98": "#E1FFFC"
+    },
+    "220": {
+      "5": "#00131A",
+      "15": "#002A32",
+      "25": "#1C4149",
+      "35": "#335860",
+      "45": "#4D7079",
+      "55": "#658A92",
+      "65": "#7DA4AE",
+      "75": "#99BEC9",
+      "85": "#B4DBE5",
+      "95": "#D7F8FF",
+      "98": "#EDFDFE"
+    },
+    "250": {
+      "5": "#011321",
+      "15": "#01293C",
+      "25": "#1C3F53",
+      "35": "#365769",
+      "45": "#4D6E83",
+      "55": "#69889D",
+      "65": "#81A2B9",
+      "75": "#9CBDD4",
+      "85": "#B6D9F2",
+      "95": "#E3F4FE",
+      "98": "#F4FAFF"
+    },
+    "270": {
+      "5": "#001126",
+      "15": "#002645",
+      "25": "#1E3D5E",
+      "35": "#3A5477",
+      "45": "#526C91",
+      "55": "#6B85AA",
+      "65": "#869FC6",
+      "75": "#A0BAE3",
+      "85": "#BCD6FD",
+      "95": "#E8F1FF",
+      "98": "#F8F9FF"
+    },
+    "300": {
+      "5": "#06093E",
+      "15": "#211E55",
+      "25": "#3A326E",
+      "35": "#524A88",
+      "45": "#6C62A3",
+      "55": "#887BBC",
+      "65": "#A297DA",
+      "75": "#BDB0F4",
+      "85": "#DBCEFF",
+      "95": "#F3EDFF",
+      "98": "#F9F8FF"
+    },
+    "330": {
+      "5": "#280024",
+      "15": "#440C41",
+      "25": "#5E265B",
+      "35": "#783E71",
+      "45": "#93568B",
+      "55": "#AD70A6",
+      "65": "#C98AC1",
+      "75": "#E6A4DC",
+      "85": "#FEC2F6",
+      "95": "#FFEBFD",
+      "98": "#FFF7FE"
+    },
+    "350": {
+      "5": "#2A0017",
+      "15": "#50002F",
+      "25": "#691E45",
+      "35": "#84375F",
+      "45": "#9F5076",
+      "55": "#BC6A91",
+      "65": "#DA84AA",
+      "75": "#F6A0C6",
+      "85": "#FFC4DD",
+      "95": "#FFEBF4",
+      "98": "#FFF8FC"
+    },
+    "gray": {
+      "5": "#151011",
+      "15": "#262626",
+      "25": "#3B3B3B",
+      "35": "#525152",
+      "45": "#6A6A6A",
+      "55": "#848484",
+      "65": "#9E9E9E",
+      "75": "#B9B9B9",
+      "85": "#D4D4D4",
+      "95": "#F1F1F1",
+      "98": "#F9F9F9"
+    },
+    "white": "#FFFFFF",
+    "black": "#000000"
+  },
+  "font-family": {
+    "latin": [
+      "Montserrat"
+    ],
+    "ja": [
+      "Noto Sans JP"
+    ]
+  },
+  "font-size": {
+    "12": "12px",
+    "14": "14px",
+    "16": "16px",
+    "21": "21px",
+    "24": "24px",
+    "32": "32px",
+    "64": "64px",
+    "96": "96px",
+    "192": "192px"
+  },
+  "font-weight": {
+    "400": 400,
+    "500": 500,
+    "700": 700
+  },
+  "line-height": {
+    "120": 1.2,
+    "140": 1.4,
+    "150": 1.5,
+    "170": 1.7
+  },
+  "radius": {
+    "0": "0px",
+    "4": "4px",
+    "8": "8px",
+    "12": "12px",
+    "16": "16px",
+    "9999": "9999px"
+  },
+  "spacing": {
+    "4": "4px",
+    "8": "8px",
+    "12": "12px",
+    "16": "16px",
+    "20": "20px",
+    "24": "24px",
+    "32": "32px",
+    "40": "40px",
+    "52": "52px",
+    "64": "64px",
+    "84": "84px",
+    "104": "104px",
+    "136": "136px",
+    "168": "168px",
+    "212": "212px",
+    "220": "220px"
+  }
 } as const;
 
-/** CSS custom properties — use these in styles so values follow the breakpoint. */
+/** Semantic raw values (resolved). Responsive tokens hold one value per breakpoint. */
+export const tokens = {
+  "color": {
+    "primary": {
+      "fill": "#211E55",
+      "on-fill": "#F9F8FF"
+    },
+    "primary-container": {
+      "fill": "#F3EDFF",
+      "on-fill": "#211E55"
+    },
+    "secondary": {
+      "fill": "#3A5477",
+      "on-fill": "#F8F9FF"
+    },
+    "secondary-container": {
+      "fill": "#E8F1FF",
+      "on-fill": "#002645"
+    },
+    "tertiary": {
+      "fill": "#3A5A2F",
+      "on-fill": "#EBFFE1"
+    },
+    "tertiary-container": {
+      "fill": "#D5FBC8",
+      "on-fill": "#0E2C00"
+    },
+    "error": {
+      "fill": "#893749",
+      "on-fill": "#FEF7F7"
+    },
+    "error-container": {
+      "fill": "#FFECEE",
+      "on-fill": "#52001E"
+    },
+    "success": {
+      "fill": "#315B46",
+      "on-fill": "#E6FFF0"
+    },
+    "success-container": {
+      "fill": "#CCFBE2",
+      "on-fill": "#002C1B"
+    },
+    "warning": {
+      "fill": "#6B4B2F",
+      "on-fill": "#FFF9F4"
+    },
+    "warning-container": {
+      "fill": "#FFEDDF",
+      "on-fill": "#3A2000"
+    },
+    "surface": {
+      "fill": "#FFFFFF",
+      "on-fill": "#262626"
+    },
+    "surface-variant": {
+      "fill": "#F1F1F1",
+      "on-fill": "#525152"
+    },
+    "surface-container-low": {
+      "fill": "#F9F9F9",
+      "on-fill": "#262626"
+    },
+    "surface-container": {
+      "fill": "#F1F1F1",
+      "on-fill": "#262626"
+    },
+    "surface-container-high": {
+      "fill": "#D4D4D4",
+      "on-fill": "#262626"
+    },
+    "inverse-surface": {
+      "fill": "#262626",
+      "on-fill": "#F1F1F1"
+    },
+    "outline": "#848484",
+    "outline-variant": "#D4D4D4",
+    "inverse-primary": "#DBCEFF",
+    "scrim": "#000000"
+  },
+  "font-family": {
+    "base": [
+      "Montserrat",
+      "Noto Sans JP",
+      "sans-serif"
+    ]
+  },
+  "shape": {
+    "corner-none": "0px",
+    "corner-xs": "4px",
+    "corner-s": "8px",
+    "corner-m": "12px",
+    "corner-l": "16px",
+    "corner-full": "9999px"
+  },
+  "spacing": {
+    "4xs": {
+      "sp": "4px",
+      "tablet": "4px",
+      "pc": "4px"
+    },
+    "3xs": {
+      "sp": "8px",
+      "tablet": "8px",
+      "pc": "8px"
+    },
+    "2xs": {
+      "sp": "12px",
+      "tablet": "16px",
+      "pc": "16px"
+    },
+    "xs": {
+      "sp": "20px",
+      "tablet": "24px",
+      "pc": "24px"
+    },
+    "s": {
+      "sp": "32px",
+      "tablet": "32px",
+      "pc": "40px"
+    },
+    "m": {
+      "sp": "52px",
+      "tablet": "52px",
+      "pc": "64px"
+    },
+    "l": {
+      "sp": "64px",
+      "tablet": "84px",
+      "pc": "84px"
+    },
+    "xl": {
+      "sp": "84px",
+      "tablet": "104px",
+      "pc": "104px"
+    },
+    "2xl": {
+      "sp": "104px",
+      "tablet": "136px",
+      "pc": "136px"
+    },
+    "3xl": {
+      "sp": "136px",
+      "tablet": "168px",
+      "pc": "168px"
+    },
+    "4xl": {
+      "sp": "212px",
+      "tablet": "212px",
+      "pc": "220px"
+    },
+    "component": {
+      "xs": "4px",
+      "s": "8px",
+      "m": "12px",
+      "l": "16px",
+      "xl": "24px"
+    }
+  },
+  "typescale": {
+    "display-lg": {
+      "size": {
+        "sp": "64px",
+        "tablet": "96px",
+        "pc": "192px"
+      },
+      "line-height": 1.2,
+      "weight": 700
+    },
+    "display-md": {
+      "size": {
+        "sp": "32px",
+        "tablet": "64px",
+        "pc": "96px"
+      },
+      "line-height": 1.2,
+      "weight": 700
+    },
+    "display-sm": {
+      "size": {
+        "sp": "32px",
+        "tablet": "32px",
+        "pc": "64px"
+      },
+      "line-height": 1.2,
+      "weight": 700
+    },
+    "headline": {
+      "size": {
+        "sp": "24px",
+        "tablet": "32px",
+        "pc": "32px"
+      },
+      "line-height": 1.4,
+      "weight": 700
+    },
+    "title-lg": {
+      "size": {
+        "sp": "21px",
+        "tablet": "24px",
+        "pc": "24px"
+      },
+      "line-height": 1.5,
+      "weight": 700
+    },
+    "title-md": {
+      "size": "21px",
+      "line-height": 1.5,
+      "weight": 700
+    },
+    "body-lg": {
+      "size": "21px",
+      "line-height": 1.7,
+      "weight": 400
+    },
+    "body-md": {
+      "size": "16px",
+      "line-height": 1.7,
+      "weight": 400
+    },
+    "body-sm": {
+      "size": "14px",
+      "line-height": 1.7,
+      "weight": 400
+    },
+    "label-lg": {
+      "size": "16px",
+      "line-height": 1.4,
+      "weight": 500
+    },
+    "label-md": {
+      "size": "14px",
+      "line-height": 1.4,
+      "weight": 500
+    },
+    "label-sm": {
+      "size": "12px",
+      "line-height": 1.4,
+      "weight": 500
+    }
+  }
+} as const;
+
+/** Semantic CSS custom properties — use these in styles. */
 export const vars = {
-  fontFamily: {
-    'latin': 'var(--nf-font-family-latin)',
-    'ja': 'var(--nf-font-family-ja)',
-    'base': 'var(--nf-font-family-base)',
+  "color": {
+    "primary": {
+      "fill": "var(--nf-color-primary-fill)",
+      "on-fill": "var(--nf-color-primary-on-fill)"
+    },
+    "primary-container": {
+      "fill": "var(--nf-color-primary-container-fill)",
+      "on-fill": "var(--nf-color-primary-container-on-fill)"
+    },
+    "secondary": {
+      "fill": "var(--nf-color-secondary-fill)",
+      "on-fill": "var(--nf-color-secondary-on-fill)"
+    },
+    "secondary-container": {
+      "fill": "var(--nf-color-secondary-container-fill)",
+      "on-fill": "var(--nf-color-secondary-container-on-fill)"
+    },
+    "tertiary": {
+      "fill": "var(--nf-color-tertiary-fill)",
+      "on-fill": "var(--nf-color-tertiary-on-fill)"
+    },
+    "tertiary-container": {
+      "fill": "var(--nf-color-tertiary-container-fill)",
+      "on-fill": "var(--nf-color-tertiary-container-on-fill)"
+    },
+    "error": {
+      "fill": "var(--nf-color-error-fill)",
+      "on-fill": "var(--nf-color-error-on-fill)"
+    },
+    "error-container": {
+      "fill": "var(--nf-color-error-container-fill)",
+      "on-fill": "var(--nf-color-error-container-on-fill)"
+    },
+    "success": {
+      "fill": "var(--nf-color-success-fill)",
+      "on-fill": "var(--nf-color-success-on-fill)"
+    },
+    "success-container": {
+      "fill": "var(--nf-color-success-container-fill)",
+      "on-fill": "var(--nf-color-success-container-on-fill)"
+    },
+    "warning": {
+      "fill": "var(--nf-color-warning-fill)",
+      "on-fill": "var(--nf-color-warning-on-fill)"
+    },
+    "warning-container": {
+      "fill": "var(--nf-color-warning-container-fill)",
+      "on-fill": "var(--nf-color-warning-container-on-fill)"
+    },
+    "surface": {
+      "fill": "var(--nf-color-surface-fill)",
+      "on-fill": "var(--nf-color-surface-on-fill)"
+    },
+    "surface-variant": {
+      "fill": "var(--nf-color-surface-variant-fill)",
+      "on-fill": "var(--nf-color-surface-variant-on-fill)"
+    },
+    "surface-container-low": {
+      "fill": "var(--nf-color-surface-container-low-fill)",
+      "on-fill": "var(--nf-color-surface-container-low-on-fill)"
+    },
+    "surface-container": {
+      "fill": "var(--nf-color-surface-container-fill)",
+      "on-fill": "var(--nf-color-surface-container-on-fill)"
+    },
+    "surface-container-high": {
+      "fill": "var(--nf-color-surface-container-high-fill)",
+      "on-fill": "var(--nf-color-surface-container-high-on-fill)"
+    },
+    "inverse-surface": {
+      "fill": "var(--nf-color-inverse-surface-fill)",
+      "on-fill": "var(--nf-color-inverse-surface-on-fill)"
+    },
+    "outline": "var(--nf-color-outline)",
+    "outline-variant": "var(--nf-color-outline-variant)",
+    "inverse-primary": "var(--nf-color-inverse-primary)",
+    "scrim": "var(--nf-color-scrim)"
   },
-  fontSize: {
-    '2xs': 'var(--nf-font-size-2xs)',
-    'xs': 'var(--nf-font-size-xs)',
-    's': 'var(--nf-font-size-s)',
-    'm': 'var(--nf-font-size-m)',
-    'l': 'var(--nf-font-size-l)',
-    'xl': 'var(--nf-font-size-xl)',
-    '2xl': 'var(--nf-font-size-2xl)',
-    '3xl': 'var(--nf-font-size-3xl)',
-    '4xl': 'var(--nf-font-size-4xl)',
+  "font-family": {
+    "base": "var(--nf-font-family-base)"
   },
-  spacing: {
-    '4xs': 'var(--nf-spacing-4xs)',
-    '3xs': 'var(--nf-spacing-3xs)',
-    '2xs': 'var(--nf-spacing-2xs)',
-    'xs': 'var(--nf-spacing-xs)',
-    's': 'var(--nf-spacing-s)',
-    'm': 'var(--nf-spacing-m)',
-    'l': 'var(--nf-spacing-l)',
-    'xl': 'var(--nf-spacing-xl)',
-    '2xl': 'var(--nf-spacing-2xl)',
-    '3xl': 'var(--nf-spacing-3xl)',
-    '4xl': 'var(--nf-spacing-4xl)',
+  "shape": {
+    "corner-none": "var(--nf-shape-corner-none)",
+    "corner-xs": "var(--nf-shape-corner-xs)",
+    "corner-s": "var(--nf-shape-corner-s)",
+    "corner-m": "var(--nf-shape-corner-m)",
+    "corner-l": "var(--nf-shape-corner-l)",
+    "corner-full": "var(--nf-shape-corner-full)"
   },
-  color: {
-    '350': { 98: 'var(--nf-color-350-98)', 95: 'var(--nf-color-350-95)', 85: 'var(--nf-color-350-85)', 75: 'var(--nf-color-350-75)', 65: 'var(--nf-color-350-65)', 55: 'var(--nf-color-350-55)', 45: 'var(--nf-color-350-45)', 35: 'var(--nf-color-350-35)', 25: 'var(--nf-color-350-25)', 15: 'var(--nf-color-350-15)', 5: 'var(--nf-color-350-5)' },
-    '330': { 98: 'var(--nf-color-330-98)', 95: 'var(--nf-color-330-95)', 85: 'var(--nf-color-330-85)', 75: 'var(--nf-color-330-75)', 65: 'var(--nf-color-330-65)', 55: 'var(--nf-color-330-55)', 45: 'var(--nf-color-330-45)', 35: 'var(--nf-color-330-35)', 25: 'var(--nf-color-330-25)', 15: 'var(--nf-color-330-15)', 5: 'var(--nf-color-330-5)' },
-    '300': { 98: 'var(--nf-color-300-98)', 95: 'var(--nf-color-300-95)', 85: 'var(--nf-color-300-85)', 75: 'var(--nf-color-300-75)', 65: 'var(--nf-color-300-65)', 55: 'var(--nf-color-300-55)', 45: 'var(--nf-color-300-45)', 35: 'var(--nf-color-300-35)', 25: 'var(--nf-color-300-25)', 15: 'var(--nf-color-300-15)', 5: 'var(--nf-color-300-5)' },
-    '270': { 98: 'var(--nf-color-270-98)', 95: 'var(--nf-color-270-95)', 85: 'var(--nf-color-270-85)', 75: 'var(--nf-color-270-75)', 65: 'var(--nf-color-270-65)', 55: 'var(--nf-color-270-55)', 45: 'var(--nf-color-270-45)', 35: 'var(--nf-color-270-35)', 25: 'var(--nf-color-270-25)', 15: 'var(--nf-color-270-15)', 5: 'var(--nf-color-270-5)' },
-    '250': { 98: 'var(--nf-color-250-98)', 95: 'var(--nf-color-250-95)', 85: 'var(--nf-color-250-85)', 75: 'var(--nf-color-250-75)', 65: 'var(--nf-color-250-65)', 55: 'var(--nf-color-250-55)', 45: 'var(--nf-color-250-45)', 35: 'var(--nf-color-250-35)', 25: 'var(--nf-color-250-25)', 15: 'var(--nf-color-250-15)', 5: 'var(--nf-color-250-5)' },
-    '220': { 98: 'var(--nf-color-220-98)', 95: 'var(--nf-color-220-95)', 85: 'var(--nf-color-220-85)', 75: 'var(--nf-color-220-75)', 65: 'var(--nf-color-220-65)', 55: 'var(--nf-color-220-55)', 45: 'var(--nf-color-220-45)', 35: 'var(--nf-color-220-35)', 25: 'var(--nf-color-220-25)', 15: 'var(--nf-color-220-15)', 5: 'var(--nf-color-220-5)' },
-    '190': { 98: 'var(--nf-color-190-98)', 95: 'var(--nf-color-190-95)', 85: 'var(--nf-color-190-85)', 75: 'var(--nf-color-190-75)', 65: 'var(--nf-color-190-65)', 55: 'var(--nf-color-190-55)', 45: 'var(--nf-color-190-45)', 35: 'var(--nf-color-190-35)', 25: 'var(--nf-color-190-25)', 15: 'var(--nf-color-190-15)', 5: 'var(--nf-color-190-5)' },
-    '160': { 98: 'var(--nf-color-160-98)', 95: 'var(--nf-color-160-95)', 85: 'var(--nf-color-160-85)', 75: 'var(--nf-color-160-75)', 65: 'var(--nf-color-160-65)', 55: 'var(--nf-color-160-55)', 45: 'var(--nf-color-160-45)', 35: 'var(--nf-color-160-35)', 25: 'var(--nf-color-160-25)', 15: 'var(--nf-color-160-15)', 5: 'var(--nf-color-160-5)' },
-    '130': { 98: 'var(--nf-color-130-98)', 95: 'var(--nf-color-130-95)', 85: 'var(--nf-color-130-85)', 75: 'var(--nf-color-130-75)', 65: 'var(--nf-color-130-65)', 55: 'var(--nf-color-130-55)', 45: 'var(--nf-color-130-45)', 35: 'var(--nf-color-130-35)', 25: 'var(--nf-color-130-25)', 15: 'var(--nf-color-130-15)', 5: 'var(--nf-color-130-5)' },
-    '100': { 98: 'var(--nf-color-100-98)', 95: 'var(--nf-color-100-95)', 85: 'var(--nf-color-100-85)', 75: 'var(--nf-color-100-75)', 65: 'var(--nf-color-100-65)', 55: 'var(--nf-color-100-55)', 45: 'var(--nf-color-100-45)', 35: 'var(--nf-color-100-35)', 25: 'var(--nf-color-100-25)', 15: 'var(--nf-color-100-15)', 5: 'var(--nf-color-100-5)' },
-    '70': { 98: 'var(--nf-color-70-98)', 95: 'var(--nf-color-70-95)', 85: 'var(--nf-color-70-85)', 75: 'var(--nf-color-70-75)', 65: 'var(--nf-color-70-65)', 55: 'var(--nf-color-70-55)', 45: 'var(--nf-color-70-45)', 35: 'var(--nf-color-70-35)', 25: 'var(--nf-color-70-25)', 15: 'var(--nf-color-70-15)', 5: 'var(--nf-color-70-5)' },
-    '40': { 98: 'var(--nf-color-40-98)', 95: 'var(--nf-color-40-95)', 85: 'var(--nf-color-40-85)', 75: 'var(--nf-color-40-75)', 65: 'var(--nf-color-40-65)', 55: 'var(--nf-color-40-55)', 45: 'var(--nf-color-40-45)', 35: 'var(--nf-color-40-35)', 25: 'var(--nf-color-40-25)', 15: 'var(--nf-color-40-15)', 5: 'var(--nf-color-40-5)' },
-    '10': { 98: 'var(--nf-color-10-98)', 95: 'var(--nf-color-10-95)', 85: 'var(--nf-color-10-85)', 75: 'var(--nf-color-10-75)', 65: 'var(--nf-color-10-65)', 55: 'var(--nf-color-10-55)', 45: 'var(--nf-color-10-45)', 35: 'var(--nf-color-10-35)', 25: 'var(--nf-color-10-25)', 15: 'var(--nf-color-10-15)', 5: 'var(--nf-color-10-5)' },
-    'gray': { 98: 'var(--nf-color-gray-98)', 95: 'var(--nf-color-gray-95)', 85: 'var(--nf-color-gray-85)', 75: 'var(--nf-color-gray-75)', 65: 'var(--nf-color-gray-65)', 55: 'var(--nf-color-gray-55)', 45: 'var(--nf-color-gray-45)', 35: 'var(--nf-color-gray-35)', 25: 'var(--nf-color-gray-25)', 15: 'var(--nf-color-gray-15)', 5: 'var(--nf-color-gray-5)' },
+  "spacing": {
+    "4xs": "var(--nf-spacing-4xs)",
+    "3xs": "var(--nf-spacing-3xs)",
+    "2xs": "var(--nf-spacing-2xs)",
+    "xs": "var(--nf-spacing-xs)",
+    "s": "var(--nf-spacing-s)",
+    "m": "var(--nf-spacing-m)",
+    "l": "var(--nf-spacing-l)",
+    "xl": "var(--nf-spacing-xl)",
+    "2xl": "var(--nf-spacing-2xl)",
+    "3xl": "var(--nf-spacing-3xl)",
+    "4xl": "var(--nf-spacing-4xl)",
+    "component": {
+      "xs": "var(--nf-spacing-component-xs)",
+      "s": "var(--nf-spacing-component-s)",
+      "m": "var(--nf-spacing-component-m)",
+      "l": "var(--nf-spacing-component-l)",
+      "xl": "var(--nf-spacing-component-xl)"
+    }
   },
+  "typescale": {
+    "display-lg": {
+      "size": "var(--nf-typescale-display-lg-size)",
+      "line-height": "var(--nf-typescale-display-lg-line-height)",
+      "weight": "var(--nf-typescale-display-lg-weight)"
+    },
+    "display-md": {
+      "size": "var(--nf-typescale-display-md-size)",
+      "line-height": "var(--nf-typescale-display-md-line-height)",
+      "weight": "var(--nf-typescale-display-md-weight)"
+    },
+    "display-sm": {
+      "size": "var(--nf-typescale-display-sm-size)",
+      "line-height": "var(--nf-typescale-display-sm-line-height)",
+      "weight": "var(--nf-typescale-display-sm-weight)"
+    },
+    "headline": {
+      "size": "var(--nf-typescale-headline-size)",
+      "line-height": "var(--nf-typescale-headline-line-height)",
+      "weight": "var(--nf-typescale-headline-weight)"
+    },
+    "title-lg": {
+      "size": "var(--nf-typescale-title-lg-size)",
+      "line-height": "var(--nf-typescale-title-lg-line-height)",
+      "weight": "var(--nf-typescale-title-lg-weight)"
+    },
+    "title-md": {
+      "size": "var(--nf-typescale-title-md-size)",
+      "line-height": "var(--nf-typescale-title-md-line-height)",
+      "weight": "var(--nf-typescale-title-md-weight)"
+    },
+    "body-lg": {
+      "size": "var(--nf-typescale-body-lg-size)",
+      "line-height": "var(--nf-typescale-body-lg-line-height)",
+      "weight": "var(--nf-typescale-body-lg-weight)"
+    },
+    "body-md": {
+      "size": "var(--nf-typescale-body-md-size)",
+      "line-height": "var(--nf-typescale-body-md-line-height)",
+      "weight": "var(--nf-typescale-body-md-weight)"
+    },
+    "body-sm": {
+      "size": "var(--nf-typescale-body-sm-size)",
+      "line-height": "var(--nf-typescale-body-sm-line-height)",
+      "weight": "var(--nf-typescale-body-sm-weight)"
+    },
+    "label-lg": {
+      "size": "var(--nf-typescale-label-lg-size)",
+      "line-height": "var(--nf-typescale-label-lg-line-height)",
+      "weight": "var(--nf-typescale-label-lg-weight)"
+    },
+    "label-md": {
+      "size": "var(--nf-typescale-label-md-size)",
+      "line-height": "var(--nf-typescale-label-md-line-height)",
+      "weight": "var(--nf-typescale-label-md-weight)"
+    },
+    "label-sm": {
+      "size": "var(--nf-typescale-label-sm-size)",
+      "line-height": "var(--nf-typescale-label-sm-line-height)",
+      "weight": "var(--nf-typescale-label-sm-weight)"
+    }
+  }
 } as const;
 
-export type FontSizeToken = keyof typeof fontSize;
-export type SpacingToken = keyof typeof spacing;
-export type ColorPalette = keyof typeof color;
+export type ColorPalette = (typeof colorPalettes)[number]['name'];
 export type ColorTone = (typeof colorTones)[number];
+export type ColorRole = keyof typeof tokens.color;
+export type TypescaleRole = keyof typeof tokens.typescale;
