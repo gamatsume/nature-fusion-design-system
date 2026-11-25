@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nature-fusion-design-system",
+  "compatibility_date": "2026-11-01",
+  // ドキュメントサイト（site-dist）を静的アセットとして配信
+  "build": { "command": "npm run site:build" },
+  "assets": {
+    "directory": "./site-dist",
+    "not_found_handling": "single-page-application"
+  }
+}
