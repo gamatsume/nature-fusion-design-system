@@ -1,17 +1,49 @@
-import { PageHeader, Preview } from '../../docs';
+import { PageHeader, Preview, Usage } from '../../docs';
 import { Checkbox } from '@nf/components/Checkbox';
+
+export const exampleCode = `
+<Checkbox>メールマガジンを受け取る</Checkbox>
+<Checkbox defaultChecked>利用規約に同意する</Checkbox>
+`;
+
+export const example2Code = `
+<Checkbox defaultChecked>オン</Checkbox>
+<Checkbox indeterminate>すべて選択</Checkbox>
+<Checkbox disabled>選択不可</Checkbox>
+`;
 
 <PageHeader title="Checkbox" status="beta" lead="複数選択・同意のオン / オフ。" />
 
-<Preview column code={`
-<Checkbox>メールマガジンを受け取る</Checkbox>
-<Checkbox defaultChecked>利用規約に同意する</Checkbox>
-<Checkbox indeterminate>すべて選択</Checkbox>
-<Checkbox disabled>選択不可</Checkbox>
-`}>
+<Preview column code={exampleCode}>
   <div className="doc-stack" style={{ gap: 'var(--nf-spacing-component-m)' }}>
     <Checkbox>メールマガジンを受け取る</Checkbox>
     <Checkbox defaultChecked>利用規約に同意する</Checkbox>
+  </div>
+</Preview>
+
+## 使いどころ
+
+<Usage
+  use={[
+    '選択肢から複数を選ぶ',
+    '同意・設定など単独のオン / オフ',
+  ]}
+  avoid={[
+    '選択肢から1つだけ選ぶ（代わりに Radio Group）',
+  ]}
+/>
+
+## 状態
+
+| 状態 | 指定 |
+|---|---|
+| オン | `checked` / `defaultChecked` |
+| 一部選択 | `indeterminate`（「すべて選択」の親） |
+| 無効 | `disabled` |
+
+<Preview column code={example2Code}>
+  <div className="doc-stack" style={{ gap: 'var(--nf-spacing-component-m)' }}>
+    <Checkbox defaultChecked>オン</Checkbox>
     <Checkbox indeterminate>すべて選択</Checkbox>
     <Checkbox disabled>選択不可</Checkbox>
   </div>
@@ -19,18 +51,15 @@ import { Checkbox } from '@nf/components/Checkbox';
 
 ## Props
 
-| Prop | Type | |
-|---|---|---|
-| `checked` / `defaultChecked` | `boolean` | |
-| `onCheckedChange` | `(checked: boolean) => void` | |
-| `indeterminate` | `boolean` | 一部選択 |
-| `disabled` / `required` / `name` | | |
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `checked` / `defaultChecked` | `boolean` | `false` | オン / オフ |
+| `onCheckedChange` | `(checked: boolean) => void` | — | 変更時 |
+| `indeterminate` | `boolean` | `false` | 一部選択 |
+| `disabled` / `required` | `boolean` | `false` | 無効 / 必須 |
+| `name` | `string` | — | フォームの名前 |
 
 その他の props：[Base UI Checkbox](https://base-ui.com/react/components/checkbox)
-
-## ガイドライン
-
-- 1つだけ選ぶ場合は Radio Group。
 
 ## Accessibility
 

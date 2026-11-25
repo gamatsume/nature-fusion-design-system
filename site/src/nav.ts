@@ -32,7 +32,7 @@ export const sections: Section[] = [
   {
     id: 'styles',
     label: 'Styles',
-    description: 'タイポグラフィ・余白・カラー',
+    description: 'タイポグラフィ・余白・カラーなど',
     pages: [
       { slug: 'typography', title: 'Typography', load: () => import('./pages/styles/typography.mdx') },
       { slug: 'spacing', title: 'Spacing', load: () => import('./pages/styles/spacing.mdx') },
@@ -45,7 +45,7 @@ export const sections: Section[] = [
   {
     id: 'components',
     label: 'Components',
-    description: 'React + Base UI',
+    description: 'ボタン・入力欄などの部品',
     pages: [
       { slug: 'overview', title: 'Overview', load: () => import('./pages/components/overview.mdx') },
       { slug: 'button', title: 'Button', load: () => import('./pages/components/button.mdx') },

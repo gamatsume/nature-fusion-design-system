@@ -1,22 +1,56 @@
-import { PageHeader, Preview } from '../../docs';
+import { PageHeader, Preview, DoDont, Usage } from '../../docs';
 import { Link } from '@nf/components/Link';
+
+export const exampleCode = `
+<Link href="/styles/color">カラーの一覧</Link>
+`;
+
+export const example2Code = `
+<Link href="/styles/color">カラーの一覧</Link>
+<Link href="https://base-ui.com" external>Base UI</Link>
+`;
 
 <PageHeader title="Link" status="beta" lead="ページ遷移のテキストリンク。" />
 
-<Preview code={`
-<Link href="/styles/color">カラーの一覧</Link>
-<Link href="https://base-ui.com" external>Base UI</Link>
-`}>
+<Preview code={exampleCode}>
+  <Link href="/styles/color">カラーの一覧</Link>
+</Preview>
+
+## 使いどころ
+
+<Usage
+  use={[
+    '別ページ・ページ内の別の場所への移動',
+    '外部サイトへの移動',
+  ]}
+  avoid={[
+    '送信・開閉などのアクション（代わりに Button）',
+  ]}
+/>
+
+<DoDont
+  do="遷移先が分かる言葉：「カラーの一覧」"
+  dont="「こちら」「詳しくはここ」"
+/>
+
+## Variant
+
+| Variant | 用途 |
+|---|---|
+| 通常 | サイト内の遷移 |
+| `external` | 外部サイト。新しいタブで開き、外部アイコンを付ける |
+
+<Preview code={example2Code}>
   <Link href="/styles/color">カラーの一覧</Link>
   <Link href="https://base-ui.com" external>Base UI</Link>
 </Preview>
 
 ## Props
 
-| Prop | Type | Default | |
+| Prop | Type | Default | Description |
 |---|---|---|---|
 | `external` | `boolean` | `false` | 新しいタブ・外部アイコン・読み上げ用テキストを付与 |
-| `render` | `ReactElement` | | ルーター用リンクに差し替え |
+| `render` | `ReactElement` | — | ルーター用リンクに差し替え |
 
 その他の props：`<a>`
 
@@ -24,12 +58,8 @@ import { Link } from '@nf/components/Link';
 <Link render={<RouterLink to="/about" />}>About</Link>
 ```
 
-## ガイドライン
-
-- アクション（送信・開閉）は Button。遷移は Link。
-- リンクテキストは遷移先が分かる言葉。「こちら」は使わない。
-
 ## Accessibility
 
 - 下線あり。色だけで区別しない。
+- 訪問済み：`--nf-color-link-visited`
 - `external` の読み上げ用テキスト：「（新しいタブで開く）」

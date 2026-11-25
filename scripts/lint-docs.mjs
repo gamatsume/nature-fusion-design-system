@@ -1,4 +1,4 @@
-// Mechanical checks for WRITING_RULES.md. Judgement calls (R1–R8) are left to the doc-checker agent.
+// Mechanical checks for WRITING_RULES.md. Judgement calls (R1–R9) are left to the doc-checker agent.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,9 +47,9 @@ for (const file of files) {
     const n = i + 1;
     if (/^\s*```/.test(raw)) { inFence = !inFence; return; }
     if (inFence) return;
-    // code={`...`} blocks in MDX
+    // code={`...`} and export const x = `...` blocks in MDX
     if (inTemplate) { if (raw.includes('`')) inTemplate = false; return; }
-    if (/=\{`/.test(raw) && !/`\}/.test(raw)) { inTemplate = true; return; }
+    if (/=\s*\{?`[^`]*$/.test(raw)) { inTemplate = true; return; }
     if (/^\s*import /.test(raw)) return;
 
     // In .ts/.tsx only check string literals and JSX text

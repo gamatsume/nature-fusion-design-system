@@ -1,38 +1,75 @@
-import { PageHeader, Preview } from '../../docs';
+import { PageHeader, Preview, Usage } from '../../docs';
 import { Select } from '@nf/components/Select';
 
-<PageHeader title="Select" status="beta" lead="ドロップダウンで1つを選ぶ。" />
-
-<Preview column code={`
+export const exampleCode = `
 const items = [
   { label: '北海道', value: 'hokkaido' },
+  { label: '宮城県', value: 'miyagi' },
   { label: '東京都', value: 'tokyo' },
+  { label: '愛知県', value: 'aichi' },
   { label: '大阪府', value: 'osaka' },
+  { label: '福岡県', value: 'fukuoka' },
   { label: '沖縄県', value: 'okinawa', disabled: true },
 ];
 
 <Select label="都道府県" items={items} />
+`;
+
+export const example2Code = `
 <Select label="都道府県" items={items} disabled />
-`}>
-  <Select label="都道府県" items={[{ label: '北海道', value: 'hokkaido' }, { label: '東京都', value: 'tokyo' }, { label: '大阪府', value: 'osaka' }, { label: '沖縄県', value: 'okinawa', disabled: true }]} />
-  <Select label="都道府県" items={[{ label: '北海道', value: 'hokkaido' }]} disabled />
+`;
+
+<PageHeader title="Select" status="beta" lead="ドロップダウンで1つを選ぶ。" />
+
+export const items = [
+  { label: '北海道', value: 'hokkaido' },
+  { label: '宮城県', value: 'miyagi' },
+  { label: '東京都', value: 'tokyo' },
+  { label: '愛知県', value: 'aichi' },
+  { label: '大阪府', value: 'osaka' },
+  { label: '福岡県', value: 'fukuoka' },
+  { label: '沖縄県', value: 'okinawa', disabled: true },
+];
+
+<Preview column code={exampleCode}>
+  <Select label="都道府県" items={items} />
+</Preview>
+
+## 使いどころ
+
+<Usage
+  use={[
+    '6個以上の選択肢から1つを選ぶ',
+    '都道府県・年など、値の種類が決まっている選択',
+  ]}
+  avoid={[
+    '選択肢 5個以下（代わりに Radio Group）',
+    '複数を選ぶ（代わりに Checkbox）',
+  ]}
+/>
+
+## 状態
+
+| 状態 | 指定 |
+|---|---|
+| 無効 | `disabled` |
+| 選べない項目 | `items` の `disabled` |
+
+<Preview column code={example2Code}>
+  <Select label="都道府県" items={items} disabled />
 </Preview>
 
 ## Props
 
-| Prop | Type | Default |
-|---|---|---|
-| `label` | `ReactNode` | |
-| `items` | `{ label, value, disabled? }[]` | |
-| `placeholder` | `string` | `'選択してください'` |
-| `value` / `defaultValue` | `string \| null` | |
-| `onValueChange` | `(value: string \| null) => void` | |
-| `name` / `required` / `disabled` | | |
-
-## ガイドライン
-
-- 項目の高さ：44px（トリガーは 48px）。
-- 選択肢 5個以下：Radio Group。
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | — | 必須 |
+| `items` | `{ label, value, disabled? }[]` | — | 選択肢 |
+| `placeholder` | `string` | `'選択してください'` | 未選択時の表示 |
+| `value` / `defaultValue` | `string \| null` | — | 選択中の値 |
+| `onValueChange` | `(value: string \| null) => void` | — | 変更時 |
+| `name` | `string` | — | フォームの名前 |
+| `required` / `disabled` | `boolean` | `false` | 必須 / 無効 |
 
 ## Accessibility
 

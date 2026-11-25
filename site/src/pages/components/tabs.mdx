@@ -1,9 +1,7 @@
-import { PageHeader, Preview } from '../../docs';
+import { PageHeader, Preview, Usage } from '../../docs';
 import { Tabs } from '@nf/components/Tabs';
 
-<PageHeader title="Tabs" status="beta" lead="同じ階層の内容を切り替える。" />
-
-<Preview column code={`
+export const exampleCode = `
 <Tabs
   aria-label="商品情報"
   items={[
@@ -12,7 +10,21 @@ import { Tabs } from '@nf/components/Tabs';
     { value: 'review', label: 'レビュー', content: 'レビュー一覧。' },
   ]}
 />
-`}>
+`;
+
+export const example2Code = `
+<Tabs
+  aria-label="会員情報"
+  items={[
+    { value: 'profile', label: 'プロフィール', content: '氏名・住所。' },
+    { value: 'pt', label: 'ポイント', content: '', disabled: true },
+  ]}
+/>
+`;
+
+<PageHeader title="Tabs" status="beta" lead="同じ階層の内容を切り替える。" />
+
+<Preview column code={exampleCode}>
   <Tabs
     aria-label="商品情報"
     items={[
@@ -23,18 +35,38 @@ import { Tabs } from '@nf/components/Tabs';
   />
 </Preview>
 
+## 使いどころ
+
+<Usage
+  use={[
+    '同じ対象の別の側面を切り替える（概要・仕様・レビュー）',
+  ]}
+  avoid={[
+    'ページ遷移（代わりに Link）',
+    '内容を見比べる（並べて表示）',
+  ]}
+/>
+
+## 状態
+
+<Preview column code={example2Code}>
+  <Tabs
+    aria-label="会員情報"
+    items={[
+      { value: 'profile', label: 'プロフィール', content: '氏名・住所。' },
+      { value: 'pt', label: 'ポイント', content: '', disabled: true },
+    ]}
+  />
+</Preview>
+
 ## Props
 
-| Prop | Type | |
-|---|---|---|
-| `items` | `{ value, label, content, disabled? }[]` | |
-| `value` / `defaultValue` | `string` | 初期値：先頭 |
-| `onValueChange` | `(value: string) => void` | |
-| `aria-label` | `string` | タブリストの名前 |
-
-## ガイドライン
-
-- ページ遷移には使わない。
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `TabItem[]` | — | タブと内容。`TabItem`：`value`・`label`・`content`・`disabled?` |
+| `value` / `defaultValue` | `string` | 先頭 | 選択中のタブ |
+| `onValueChange` | `(value: string) => void` | — | 変更時 |
+| `aria-label` | `string` | — | タブリストの名前 |
 
 ## Accessibility
 

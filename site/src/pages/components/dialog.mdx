@@ -1,10 +1,8 @@
-import { PageHeader, Preview } from '../../docs';
+import { PageHeader, Preview, DoDont, Usage } from '../../docs';
 import { Button } from '@nf/components/Button';
 import { Dialog, DialogClose } from '@nf/components/Dialog';
 
-<PageHeader title="Dialog" status="beta" lead="操作を中断して確認・入力を求めるモーダル。" />
-
-<Preview code={`
+export const exampleCode = `
 <Dialog
   trigger={<Button>予約を確定</Button>}
   title="予約を確定しますか？"
@@ -16,7 +14,11 @@ import { Dialog, DialogClose } from '@nf/components/Dialog';
     </>
   }
 />
-`}>
+`;
+
+<PageHeader title="Dialog" status="beta" lead="操作を中断して確認・入力を求めるモーダル。" />
+
+<Preview code={exampleCode}>
   <Dialog
     trigger={<Button>予約を確定</Button>}
     title="予約を確定しますか？"
@@ -30,22 +32,41 @@ import { Dialog, DialogClose } from '@nf/components/Dialog';
   />
 </Preview>
 
+## 使いどころ
+
+<Usage
+  use={[
+    '取り消せない操作の確認（削除・確定）',
+    '今の画面を離れずに済む短い入力',
+  ]}
+  avoid={[
+    '操作を止めなくてよい通知（ページ内に表示）',
+    '長い内容・複数ステップ（ページに分ける）',
+  ]}
+/>
+
+<DoDont
+  do="主要アクションは右端。"
+  dont="主要アクションを左端に置く。"
+/>
+
 ## Props
 
-| Prop | Type | |
-|---|---|---|
-| `trigger` | `ReactElement` | 開くボタン |
-| `title` | `ReactNode` | 必須 |
-| `description` | `ReactNode` | |
-| `children` | `ReactNode` | 本文 |
-| `footer` | `ReactNode` | 初期値：「閉じる」ボタン |
-| `open` / `defaultOpen` / `onOpenChange` | | |
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `trigger` | `ReactElement` | — | 開くボタン |
+| `title` | `ReactNode` | — | 必須 |
+| `description` | `ReactNode` | — | 説明文 |
+| `children` | `ReactNode` | — | 本文 |
+| `footer` | `ReactNode` | 「閉じる」ボタン | 操作ボタン |
+| `open` / `defaultOpen` | `boolean` | `false` | 開閉 |
+| `onOpenChange` | `(open: boolean) => void` | — | 開閉時 |
 
-`DialogClose`：クリックで閉じる要素。`render` でボタンを指定。
+### DialogClose
 
-## ガイドライン
-
-- 主要アクションは右端。
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `render` | `ReactElement` | — | 閉じるボタンにする要素 |
 
 ## Accessibility
 

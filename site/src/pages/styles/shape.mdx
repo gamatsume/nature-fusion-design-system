@@ -1,6 +1,6 @@
-import { PageHeader, ShapeTable, PrimitiveTable, ElevationTable } from '../../docs';
+import { PageHeader, ShapeTable, PrimitiveTable, ElevationTable, PrimitiveNote } from '../../docs';
 
-<PageHeader title="Shape" status="beta" />
+<PageHeader title="Shape" status="beta" lead="角丸と影。" />
 
 ## Corner
 
@@ -10,6 +10,21 @@ import { PageHeader, ShapeTable, PrimitiveTable, ElevationTable } from '../../do
 
 <ElevationTable />
 
-## Primitives
+## 使い方
+
+```css
+.card {
+  border-radius: var(--nf-shape-corner-m);
+}
+.popup {
+  box-shadow: var(--nf-elevation-level1);
+}
+```
+
+## Primitive（参照元）
+
+<PrimitiveNote>
 
 <PrimitiveTable group="radius" />
+
+</PrimitiveNote>

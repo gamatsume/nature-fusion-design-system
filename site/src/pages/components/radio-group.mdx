@@ -1,34 +1,61 @@
-import { PageHeader, Preview } from '../../docs';
+import { PageHeader, Preview, Usage } from '../../docs';
 import { RadioGroup, Radio } from '@nf/components/Radio';
 
-<PageHeader title="Radio Group" status="beta" lead="選択肢から1つを選ぶ。" />
-
-<Preview column code={`
+export const exampleCode = `
 <RadioGroup label="配送方法" defaultValue="standard">
   <Radio value="standard">通常配送</Radio>
   <Radio value="express">お急ぎ便</Radio>
+</RadioGroup>
+`;
+
+export const example2Code = `
+<RadioGroup label="受け取り方法" defaultValue="home">
+  <Radio value="home">自宅</Radio>
   <Radio value="pickup" disabled>店舗受け取り</Radio>
 </RadioGroup>
-`}>
+`;
+
+<PageHeader title="Radio Group" status="beta" lead="選択肢から1つを選ぶ。" />
+
+<Preview column code={exampleCode}>
   <RadioGroup label="配送方法" defaultValue="standard">
     <Radio value="standard">通常配送</Radio>
     <Radio value="express">お急ぎ便</Radio>
+  </RadioGroup>
+</Preview>
+
+## 使いどころ
+
+<Usage
+  use={[
+    '2〜5個の選択肢から1つを選ぶ',
+    '選択肢をすべて見せて比べる',
+  ]}
+  avoid={[
+    '選択肢 6個以上（代わりに Select）',
+    '複数を選ぶ（代わりに Checkbox）',
+  ]}
+/>
+
+## 状態
+
+<Preview column code={example2Code}>
+  <RadioGroup label="受け取り方法" defaultValue="home">
+    <Radio value="home">自宅</Radio>
     <Radio value="pickup" disabled>店舗受け取り</Radio>
   </RadioGroup>
 </Preview>
 
 ## Props
 
-| Component | Prop | |
-|---|---|---|
-| `RadioGroup` | `label` | 必須 |
-| `RadioGroup` | `value` / `defaultValue` / `onValueChange` / `name` | |
-| `Radio` | `value` | 必須 |
-| `Radio` | `disabled` | |
-
-## ガイドライン
-
-- 選択肢 6個以上：Select。
+| Component | Prop | Type | Default | Description |
+|---|---|---|---|---|
+| `RadioGroup` | `label` | `ReactNode` | — | 必須。グループ名 |
+| `RadioGroup` | `value` / `defaultValue` | `string` | — | 選択中の値 |
+| `RadioGroup` | `onValueChange` | `(value) => void` | — | 変更時 |
+| `RadioGroup` | `name` | `string` | — | フォームの名前 |
+| `Radio` | `value` | `string` | — | 必須 |
+| `Radio` | `disabled` | `boolean` | `false` | 無効 |
 
 ## Accessibility
 

@@ -1,32 +1,60 @@
-import { PageHeader, Preview } from '../../docs';
+import { PageHeader, Preview, Usage } from '../../docs';
 import { TextField } from '@nf/components/TextField';
+
+export const exampleCode = `
+<TextField label="氏名" placeholder="山田 太郎" />
+`;
+
+export const example2Code = `
+<TextField label="メールアドレス" type="email" description="確認メールを送信する" required />
+<TextField label="電話番号" error="半角数字で入力してください" defaultValue="03-xxxx" />
+<TextField label="会員番号" disabled defaultValue="NF-0001" />
+`;
 
 <PageHeader title="Text Field" status="beta" lead="1行のテキスト入力。" />
 
-<Preview column code={`
-<TextField label="氏名" placeholder="山田 太郎" />
-<TextField label="メールアドレス" type="email" description="確認メールを送信します" required />
-<TextField label="電話番号" error="半角数字で入力してください" defaultValue="03-xxxx" />
-<TextField label="会員番号" disabled defaultValue="NF-0001" />
-`}>
+<Preview column gap="var(--nf-spacing-component-xl)" code={exampleCode}>
   <TextField label="氏名" placeholder="山田 太郎" />
-  <TextField label="メールアドレス" type="email" description="確認メールを送信します" required />
+</Preview>
+
+## 使いどころ
+
+<Usage
+  use={[
+    '氏名・メールアドレス・電話番号など1行の自由入力',
+  ]}
+  avoid={[
+    '決まった選択肢から選ぶ（代わりに Select・Radio Group）',
+    '複数行の文章',
+  ]}
+/>
+
+## 状態
+
+| 状態 | 指定 |
+|---|---|
+| 補足・必須 | `description`・`required` |
+| エラー | `error` |
+| 無効 | `disabled` |
+
+<Preview column gap="var(--nf-spacing-component-xl)" code={example2Code}>
+  <TextField label="メールアドレス" type="email" description="確認メールを送信する" required />
   <TextField label="電話番号" error="半角数字で入力してください" defaultValue="03-xxxx" />
   <TextField label="会員番号" disabled defaultValue="NF-0001" />
 </Preview>
 
 ## Props
 
-| Prop | Type | |
-|---|---|---|
-| `label` | `ReactNode` | 必須 |
-| `description` | `ReactNode` | 補足 |
-| `error` | `ReactNode` | エラーメッセージ。指定で invalid |
-| `required` | `boolean` | 未入力時：「入力してください」 |
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | — | 必須 |
+| `description` | `ReactNode` | — | 補足 |
+| `error` | `ReactNode` | — | エラーメッセージ。指定で invalid |
+| `required` | `boolean` | `false` | 未入力時：「入力してください」 |
 
 その他の props：`<input>`
 
 ## Accessibility
 
-- ラベル・補足・エラーは Base UI Field が入力欄に関連付け。
+- ラベル・補足・エラーは入力欄に関連付け済み。
 - placeholder をラベルの代わりにしない。

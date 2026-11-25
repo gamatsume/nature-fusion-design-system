@@ -1,17 +1,12 @@
-import { PageHeader, FontFamilyTable, TypescaleSamples, TypescaleTable, PrimitiveTable } from '../../docs';
+import { PageHeader, TypescaleSamples, TypescaleTable, PrimitiveTable, PrimitiveNote } from '../../docs';
 
-<PageHeader title="Typography" status="beta" />
+<PageHeader title="Typography" status="beta" lead="書体と、役割ごとのサイズ・行間・太さ。" />
 
 ## Font family
 
-| 用途 | Font |
-|---|---|
-| 欧文 | [Montserrat](https://fonts.google.com/specimen/Montserrat) |
-| 和文 | [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) |
-
-<FontFamilyTable />
-
-順序：欧文 → 和文。
+| トークン | 用途 | 値 |
+|---|---|---|
+| `--nf-font-family-base` | すべての文字 | [Montserrat](https://fonts.google.com/specimen/Montserrat)（欧文）→ [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP)（和文）→ sans-serif |
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,11 +16,17 @@ import { PageHeader, FontFamilyTable, TypescaleSamples, TypescaleTable, Primitiv
 
 ## Typescale
 
-M3 の type role。display / headline / title はブレイクポイントでサイズが変わる。
+サイズの単位：px（CSS は rem、16px = 1rem）。
 
 <TypescaleSamples />
 
 <TypescaleTable />
+
+## 使い方
+
+```html
+<p class="nf-typescale-body-md">…</p>
+```
 
 ```css
 .title {
@@ -35,17 +36,15 @@ M3 の type role。display / headline / title はブレイクポイントでサ�
 }
 ```
 
-```html
-<p class="nf-typescale-body-md">…</p>
-```
+## Primitive（参照元）
 
-## Primitives
+<PrimitiveNote>
 
-コンポーネント・ページからは直接使わない。
+### Font family
+
+<PrimitiveTable group="font-family" />
 
 ### Font size
-
-単位：`rem`（16px = 1rem）
 
 <PrimitiveTable group="font-size" />
 
@@ -56,3 +55,5 @@ M3 の type role。display / headline / title はブレイクポイントでサ�
 ### Font weight
 
 <PrimitiveTable group="font-weight" />
+
+</PrimitiveNote>

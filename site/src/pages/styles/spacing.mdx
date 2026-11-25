@@ -1,35 +1,30 @@
-import { PageHeader, SpacingTable, ComponentSpacingTable, PrimitiveTable } from '../../docs';
+import { PageHeader, SpacingTable, ComponentSpacingTable, PrimitiveTable, PrimitiveNote } from '../../docs';
 
-<PageHeader title="Spacing" status="beta" />
+<PageHeader title="Spacing" status="beta" lead="余白の段階。" />
 
 ## Layout spacing
 
-レイアウト用。ブレイクポイントで値が変わる。
-
 <SpacingTable />
+
+## Component spacing
+
+<ComponentSpacingTable />
+
+## 使い方
 
 ```css
 .section {
   padding-block: var(--nf-spacing-l);
 }
-```
-
-## Component spacing
-
-コンポーネント内部用。固定値。
-
-<ComponentSpacingTable />
-
-```css
 .button {
-  padding: var(--nf-spacing-component-m) var(--nf-spacing-component-xl);
+  padding: 0 var(--nf-spacing-component-xl);
 }
 ```
 
-## Primitives
+## Primitive（参照元）
+
+<PrimitiveNote>
 
 <PrimitiveTable group="spacing" />
 
-## Figma
-
-Spacing コレクション：`sp` / `tablet` / `pc` の3モード。
+</PrimitiveNote>

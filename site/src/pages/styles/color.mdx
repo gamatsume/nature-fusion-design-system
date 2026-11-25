@@ -1,19 +1,38 @@
-import { PageHeader, ColorPaletteGrid, SemanticColorPairs, SemanticColorSingles } from '../../docs';
+import { PageHeader, ColorTokenTable, ColorPaletteGrid, DoDont, PrimitiveNote } from '../../docs';
 
-<PageHeader title="Color" status="beta" />
+<PageHeader title="Color" status="beta" lead="役割ごとのセマンティックカラーとプリミティブパレット。" />
 
 ## Semantic colors
 
-M3 のカラーロール。各ロール = `fill` / `on-fill` のペア、または単色。
+`fill` × `on-fill` は 7:1 以上、`on-surface-variant`・リンクは 4.5:1 以上、`outline` は 3:1 以上。
 
-- `on-fill`：`fill` 上の文字・アイコン色
-- 数値：WCAG コントラスト比。ペア 7:1 以上
-- `on-surface-variant`・リンク色（`primary-fill` / `link-visited`）：`surface` 系の上で 4.5:1 以上
-- `outline`：`surface` / `surface-container`（low 含む）/ `surface-overlay` 上で 3:1 以上
+### 面
 
-<SemanticColorPairs />
+<ColorTokenTable group="surface" />
 
-<SemanticColorSingles />
+### 文字・アイコン
+
+<ColorTokenTable group="text" />
+
+### 枠線
+
+<ColorTokenTable group="border" />
+
+### アクション
+
+<ColorTokenTable group="action" />
+
+### 状態
+
+<ColorTokenTable group="status" />
+
+### リンク
+
+<ColorTokenTable group="link" />
+
+## 使い方
+
+ルール：`fill` と `on-fill` は必ず同じロールどうしで組み合わせる。
 
 ```css
 .card {
@@ -22,36 +41,12 @@ M3 のカラーロール。各ロール = `fill` / `on-fill` のペア、また�
 }
 ```
 
-ルール：コンポーネント・ページはセマンティックカラーだけを使う。
+<DoDont
+  do={<><span>primary-fill の上は primary-on-fill。</span><br /><span role="img" aria-label="読みやすい例：primary-fill の上に primary-on-fill の文字"><span className="doc-pair-demo" data-text="送信する" /></span></>}
+  dont={<><span>primary-fill の上に surface-on-fill。</span><br /><span role="img" aria-label="読みにくい例：primary-fill の上に surface-on-fill の文字（コントラスト不足）"><span className="doc-pair-demo" data-bad data-text="送信する" /></span></>}
+/>
 
-### Roles
-
-| Role | Palette | 用途 |
-|---|---|---|
-| primary | 300（紺桔梗） | 主要アクション |
-| secondary | 270 | 補助 |
-| tertiary | 130 | アクセント |
-| error / success / warning | 10 / 160 / 70 | 状態 |
-| surface | gray | 背景・本文 |
-| surface-overlay | gray | ダイアログ・ポップアップの面 |
-| on-surface-variant | gray | 補足文字・placeholder・アイコン |
-| link-visited | 270 | 訪問済みリンク |
-| inverse-surface | gray | 反転面 |
-
-| | Light fill | Light on-fill | Dark fill | Dark on-fill |
-|---|---|---|---|---|
-| `{role}` | 35（primary は 15） | 98 | 85 | 15 |
-| `{role}-container` | 95 | 15 | 25 | 95 |
-
-### Theme
-
-テーマ = `light` / `dark`。値は `{ light, dark }`（Figma Variables のモードと 1:1）。
-
-```json
-"primary": {
-  "fill": { "$value": { "light": "{color.300.15}", "dark": "{color.300.85}" } }
-}
-```
+## Theme
 
 | 指定 | テーマ |
 |---|---|
@@ -61,10 +56,10 @@ M3 のカラーロール。各ロール = `fill` / `on-fill` のペア、また�
 
 `data-theme` は要素単位でも有効。ポップアップ（Select・Dialog）は `<html>` のテーマに従う。
 
-## Primitive colors
+## Primitive palette（参照元）
 
-パレット = CIELCh（D65）の色相、トーン = 明度 L\*。`300-15` = 紺桔梗 #211E55（L15 / C38.4 / h300.6）。
+<PrimitiveNote />
+
+`--nf-ref-color-{palette}-{tone}`。右上の点 = セマンティックカラーで使用中のトーン。
 
 <ColorPaletteGrid />
-
-`--nf-ref-color-{palette}-{tone}`、`--nf-ref-color-white`、`--nf-ref-color-black`

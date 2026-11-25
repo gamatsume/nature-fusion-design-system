@@ -1,46 +1,83 @@
-import { PageHeader, Preview, DoDont } from '../../docs';
+import { PageHeader, Preview, DoDont, Usage } from '../../docs';
 import { Button } from '@nf/components/Button';
+
+export const exampleCode = `
+<Button>送信する</Button>
+<Button variant="secondary">キャンセル</Button>
+`;
+
+export const example2Code = `
+<Button size="m">Medium</Button>
+<Button size="s">Small</Button>
+`;
+
+export const example3Code = `
+<Button disabled>送信する</Button>
+<Button variant="secondary" disabled>キャンセル</Button>
+`;
 
 <PageHeader title="Button" status="beta" lead="送信・確定などのアクション。" />
 
-<Preview code={`
-<Button>Primary</Button>
-<Button variant="secondary">Secondary</Button>
-<Button disabled>Disabled</Button>
-`}>
-  <Button>Primary</Button>
-  <Button variant="secondary">Secondary</Button>
-  <Button disabled>Disabled</Button>
+<Preview code={exampleCode}>
+  <Button>送信する</Button>
+  <Button variant="secondary">キャンセル</Button>
 </Preview>
 
-## Size
+## 使いどころ
 
-<Preview code={`
-<Button size="m">Medium</Button>
-<Button size="s">Small</Button>
-`}>
-  <Button size="m">Medium</Button>
-  <Button size="s">Small</Button>
-</Preview>
+<Usage
+  use={[
+    'フォームの送信・保存・確定',
+    'ダイアログの確定・キャンセル',
+  ]}
+  avoid={[
+    'ページ遷移（代わりに Link）',
+    'オン / オフ・選択の切り替え（代わりに Checkbox・Radio Group）',
+  ]}
+/>
 
-## Props
+## Variant
 
-| Prop | Type | Default | |
-|---|---|---|---|
-| `variant` | `'primary' \| 'secondary'` | `'primary'` | |
-| `size` | `'s' \| 'm'` | `'m'` | |
-| `disabled` | `boolean` | `false` | |
-
-その他の props：[Base UI Button](https://base-ui.com/react/components/button)
-
-## ガイドライン
+| Variant | 用途 |
+|---|---|
+| `primary` | 画面で最も重要なアクション |
+| `secondary` | それ以外のアクション（キャンセル・戻る） |
 
 <DoDont
   do="Primary は1画面に1つ。"
   dont="Primary を複数並べる。"
 />
 
+## Size
+
+| Size | 用途 |
+|---|---|
+| `m` | 標準。フォーム・ダイアログ |
+| `s` | 表・カード内など狭い場所 |
+
+<Preview code={example2Code}>
+  <Button size="m">Medium</Button>
+  <Button size="s">Small</Button>
+</Preview>
+
+## 状態
+
+<Preview code={example3Code}>
+  <Button disabled>送信する</Button>
+  <Button variant="secondary" disabled>キャンセル</Button>
+</Preview>
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `'primary' \| 'secondary'` | `'primary'` | 見た目の強さ |
+| `size` | `'s' \| 'm'` | `'m'` | 大きさ |
+| `disabled` | `boolean` | `false` | 無効 |
+
+その他の props：[Base UI Button](https://base-ui.com/react/components/button)
+
 ## Accessibility
 
-- キーボード操作・フォーカス・無効状態：Base UI
+- キーボード操作・フォーカス・無効状態に対応。
 - ラベルは動詞で具体的に（例：「送信する」）
