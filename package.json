@@ -1,6 +1,7 @@
 {
   "name": "@nature-fusion/design-system",
   "version": "0.1.0",
+  "private": true,
   "description": "Nature Fusion Design System — React + Base UI component library for websites",
   "type": "module",
   "main": "./dist/index.js",
