@@ -41,6 +41,7 @@ site/                     ← ドキュメントサイト（Principles / Styles 
 | `npm run site:dev` | ドキュメントサイト起動（http://localhost:5180） |
 | `npm run site:build` | ドキュメントサイトを `site-dist/` にビルド（`SITE_BASE=/path/` でサブパス配信） |
 | `npm run lint:docs` | 文章ルールのチェック |
+| `npm run check:private` | 個人情報・秘密情報のチェック（pre-commit フックで自動実行。`npm install` で有効化） |
 
 ## トークン
 

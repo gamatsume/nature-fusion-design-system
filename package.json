@@ -32,7 +32,9 @@
     "site:build": "npm run tokens && vite build --config site/vite.config.ts",
     "site:preview": "vite preview --config site/vite.config.ts",
     "lint:docs": "node scripts/lint-docs.mjs",
-    "check:contrast": "node scripts/check-contrast.mjs"
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:private": "node scripts/check-private.mjs",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "peerDependencies": {
     "react": ">=19",

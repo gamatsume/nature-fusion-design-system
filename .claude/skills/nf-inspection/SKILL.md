@@ -21,6 +21,7 @@ description: Nature Fusion Design System の検査役のチェック手順。作
   ```
 
   許容：nf-build の「例外」と同じ（1px / 2px の線、outline-offset、アイコンサイズ、高さ 36 / 44 / 48 / 56px）
+- `npm run check:private` が 0 件か（ローカルの絶対パス・メールアドレス・キー）
 - `--nf-ref-*` を直接使っていないか
 - 文字はタイプスケール（`--nf-typescale-*`）、余白は `--nf-spacing-component-*`、角丸は `--nf-shape-*`
 - ドキュメントの記述とコードの値が一致しているか

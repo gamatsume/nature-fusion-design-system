@@ -36,5 +36,5 @@
 ## 完了条件
 
 - 両レビューが `OK`、または積み残しを [ISSUES.md](ISSUES.md) に登録済み
-- `npm run check:contrast` / `npm run typecheck` / `npm run site:build` / `npm run build-storybook` が通る
+- `npm run check:private` / `npm run check:contrast` / `npm run typecheck` / `npm run site:build` / `npm run build-storybook` が通る
 - `npm run lint:docs` エラー0、`doc-checker` の指摘反映済み

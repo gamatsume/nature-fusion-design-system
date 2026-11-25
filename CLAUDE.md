@@ -9,7 +9,8 @@ React + Base UI のウェブサイト用デザインシステム。
   1. `npm run lint:docs`（エラー0）
   2. `doc-checker` エージェントでレビュー → 指摘を反映
 - トークンは `tokens/*.json` だけを編集し、`npm run tokens` で再生成。`src/tokens/tokens.{css,ts}` は手で編集しない。
-- 完了前に `npm run check:contrast`、`npm run typecheck`、`npm run site:build`、`npm run build-storybook` を通す。
+- 個人情報・秘密情報（ローカルの絶対パス、メールアドレス、キー・トークン）をファイルに書かない。`npm run check:private` で検査（pre-commit フックでも実行）。
+- 完了前に `npm run check:private`、`npm run check:contrast`、`npm run typecheck`、`npm run site:build`、`npm run build-storybook` を通す。
 
 ## 制作フロー
 
