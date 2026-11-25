@@ -2,8 +2,8 @@
   display: flex; align-items: center; justify-content: space-between; gap: var(--nf-spacing-component-s);
   text-align: left; cursor: pointer;
 }
-.nf-select__value[data-placeholder] { color: var(--nf-color-surface-variant-on-fill); }
-.nf-select__icon { display: flex; color: var(--nf-color-surface-variant-on-fill); transition: transform 0.15s; }
+.nf-select__value[data-placeholder] { color: var(--nf-color-on-surface-variant); }
+.nf-select__icon { display: flex; color: var(--nf-color-on-surface-variant); transition: transform 0.15s; }
 .nf-select__trigger[data-disabled] .nf-select__value,
 .nf-select__trigger[data-disabled] .nf-select__icon { color: inherit; }
 .nf-select__trigger[data-popup-open] .nf-select__icon { transform: rotate(180deg); }
@@ -13,7 +13,7 @@
   padding: var(--nf-spacing-component-xs) 0;
   background: var(--nf-color-surface-overlay-fill); color: var(--nf-color-surface-overlay-on-fill);
   border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-s);
-  box-shadow: 0 4px 16px color-mix(in srgb, var(--nf-color-scrim) 14%, transparent);
+  box-shadow: var(--nf-elevation-level1);
   font-family: var(--nf-font-family-base);
   transform-origin: var(--transform-origin);
   transition: opacity 0.12s, transform 0.12s;
@@ -28,9 +28,9 @@
   cursor: pointer; outline: none; user-select: none;
 }
 .nf-select__item[data-highlighted] {
-  background: var(--nf-color-surface-container-fill);
-  outline: 2px solid var(--nf-color-primary-fill); outline-offset: -2px;
+  background: color-mix(in srgb, var(--nf-color-surface-overlay-on-fill) 8%, transparent);
 }
+.nf-select__item[data-highlighted]:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: -2px; }
 .nf-select__item[data-selected] { color: var(--nf-color-primary-fill); font-weight: var(--nf-typescale-label-lg-weight); }
 .nf-select__item[data-disabled] { color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed; }
 .nf-select__item-indicator { grid-column: 1; display: flex; }

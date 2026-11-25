@@ -394,16 +394,6 @@ export const tokens = {
         "dark": "#F1F1F1"
       }
     },
-    "surface-variant": {
-      "fill": {
-        "light": "#F9F9F9",
-        "dark": "#262626"
-      },
-      "on-fill": {
-        "light": "#525152",
-        "dark": "#B9B9B9"
-      }
-    },
     "surface-container-low": {
       "fill": {
         "light": "#F9F9F9",
@@ -437,7 +427,7 @@ export const tokens = {
     "surface-overlay": {
       "fill": {
         "light": "#FFFFFF",
-        "dark": "#262626"
+        "dark": "#3B3B3B"
       },
       "on-fill": {
         "light": "#262626",
@@ -454,6 +444,10 @@ export const tokens = {
         "dark": "#262626"
       }
     },
+    "on-surface-variant": {
+      "light": "#525152",
+      "dark": "#B9B9B9"
+    },
     "outline": {
       "light": "#848484",
       "dark": "#9E9E9E"
@@ -466,9 +460,23 @@ export const tokens = {
       "light": "#DBCEFF",
       "dark": "#211E55"
     },
+    "link-visited": {
+      "light": "#3A5477",
+      "dark": "#A0BAE3"
+    },
     "scrim": {
       "light": "#000000",
       "dark": "#000000"
+    }
+  },
+  "elevation": {
+    "level1": {
+      "light": "0 4px 16px rgb(0 0 0 / 0.14)",
+      "dark": "0 4px 16px rgb(0 0 0 / 0.4)"
+    },
+    "level2": {
+      "light": "0 12px 40px rgb(0 0 0 / 0.2)",
+      "dark": "0 12px 40px rgb(0 0 0 / 0.56)"
     }
   },
   "font-family": {
@@ -695,10 +703,6 @@ export const vars = {
       "fill": "var(--nf-color-surface-fill)",
       "on-fill": "var(--nf-color-surface-on-fill)"
     },
-    "surface-variant": {
-      "fill": "var(--nf-color-surface-variant-fill)",
-      "on-fill": "var(--nf-color-surface-variant-on-fill)"
-    },
     "surface-container-low": {
       "fill": "var(--nf-color-surface-container-low-fill)",
       "on-fill": "var(--nf-color-surface-container-low-on-fill)"
@@ -719,10 +723,16 @@ export const vars = {
       "fill": "var(--nf-color-inverse-surface-fill)",
       "on-fill": "var(--nf-color-inverse-surface-on-fill)"
     },
+    "on-surface-variant": "var(--nf-color-on-surface-variant)",
     "outline": "var(--nf-color-outline)",
     "outline-variant": "var(--nf-color-outline-variant)",
     "inverse-primary": "var(--nf-color-inverse-primary)",
+    "link-visited": "var(--nf-color-link-visited)",
     "scrim": "var(--nf-color-scrim)"
+  },
+  "elevation": {
+    "level1": "var(--nf-elevation-level1)",
+    "level2": "var(--nf-elevation-level2)"
   },
   "font-family": {
     "base": "var(--nf-font-family-base)"

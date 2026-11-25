@@ -1,5 +1,5 @@
 {
-  "$description": "Semantic colors (M3-style). Each role is a fill / on-fill pair: on-fill is the text/icon color placed on fill. Values are { light, dark } per theme (tokens/theme.json).",
+  "$description": "Semantic colors (M3-style). Each role is a fill / on-fill pair (on-fill = text/icon color on fill), or a single color. Values are { light, dark } per theme (tokens/theme.json).",
   "color": {
     "primary": {
       "fill": {
@@ -183,20 +183,6 @@
         }
       }
     },
-    "surface-variant": {
-      "fill": {
-        "$value": {
-          "light": "{color.gray.98}",
-          "dark": "{color.gray.15}"
-        }
-      },
-      "on-fill": {
-        "$value": {
-          "light": "{color.gray.35}",
-          "dark": "{color.gray.75}"
-        }
-      }
-    },
     "surface-container-low": {
       "fill": {
         "$value": {
@@ -243,7 +229,7 @@
       "fill": {
         "$value": {
           "light": "{color.white}",
-          "dark": "{color.gray.15}"
+          "dark": "{color.gray.25}"
         }
       },
       "on-fill": {
@@ -267,6 +253,12 @@
         }
       }
     },
+    "on-surface-variant": {
+      "$value": {
+        "light": "{color.gray.35}",
+        "dark": "{color.gray.75}"
+      }
+    },
     "outline": {
       "$value": {
         "light": "{color.gray.55}",
@@ -283,6 +275,12 @@
       "$value": {
         "light": "{color.300.85}",
         "dark": "{color.300.15}"
+      }
+    },
+    "link-visited": {
+      "$value": {
+        "light": "{color.270.35}",
+        "dark": "{color.270.75}"
       }
     },
     "scrim": {

@@ -46,7 +46,9 @@ export function Layout() {
               ))}
             </ul>
           )}
-          <ThemeSwitch />
+          <div className="site-sections__theme">
+            <ThemeSwitch />
+          </div>
         </nav>
       </header>
 

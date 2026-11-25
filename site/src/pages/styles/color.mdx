@@ -4,10 +4,11 @@ import { PageHeader, ColorPaletteGrid, SemanticColorPairs, SemanticColorSingles 
 
 ## Semantic colors
 
-M3 のカラーロール。各ロール = `fill` / `on-fill` のペア。
+M3 のカラーロール。各ロール = `fill` / `on-fill` のペア、または単色。
 
 - `on-fill`：`fill` 上の文字・アイコン色
 - 数値：WCAG コントラスト比。ペア 7:1 以上
+- `on-surface-variant`・リンク色（`primary-fill` / `link-visited`）：`surface` 系の上で 4.5:1 以上
 - `outline`：`surface` / `surface-container`（low 含む）/ `surface-overlay` 上で 3:1 以上
 
 <SemanticColorPairs />
@@ -33,6 +34,8 @@ M3 のカラーロール。各ロール = `fill` / `on-fill` のペア。
 | error / success / warning | 10 / 160 / 70 | 状態 |
 | surface | gray | 背景・本文 |
 | surface-overlay | gray | ダイアログ・ポップアップの面 |
+| on-surface-variant | gray | 補足文字・placeholder・アイコン |
+| link-visited | 270 | 訪問済みリンク |
 | inverse-surface | gray | 反転面 |
 
 | | Light fill | Light on-fill | Dark fill | Dark on-fill |

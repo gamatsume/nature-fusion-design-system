@@ -12,7 +12,7 @@
   padding: var(--nf-spacing-component-xl);
   background: var(--nf-color-surface-overlay-fill); color: var(--nf-color-surface-overlay-on-fill);
   border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-l);
-  box-shadow: 0 12px 40px color-mix(in srgb, var(--nf-color-scrim) 20%, transparent);
+  box-shadow: var(--nf-elevation-level2);
   font-family: var(--nf-font-family-base);
   transition: opacity 0.15s, scale 0.15s;
 }
@@ -31,7 +31,7 @@
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
 }
-.nf-dialog__description { color: var(--nf-color-surface-variant-on-fill); }
+.nf-dialog__description { color: var(--nf-color-on-surface-variant); }
 .nf-dialog__footer {
   display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--nf-spacing-component-s);
   margin-top: var(--nf-spacing-component-xl);
@@ -43,7 +43,7 @@
   display: flex; align-items: center; justify-content: center;
   width: 48px; height: 48px; padding: 0;
   border: 0; border-radius: var(--nf-shape-corner-full); background: none;
-  color: var(--nf-color-surface-variant-on-fill); cursor: pointer;
+  color: var(--nf-color-on-surface-variant); cursor: pointer;
 }
 .nf-dialog__close:hover { background: color-mix(in srgb, var(--nf-color-surface-overlay-on-fill) 8%, transparent); }
 .nf-dialog__close:active { background: color-mix(in srgb, var(--nf-color-surface-overlay-on-fill) 12%, transparent); }

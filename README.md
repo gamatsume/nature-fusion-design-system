@@ -15,6 +15,7 @@ tokens/                   ← 唯一の正（Single Source of Truth）。W3C Des
     spacing.json          ← レイアウト用（レスポンシブ）+ component.*（固定）
     font-family.json / shape.json
     opacity.json          ← 不透明度（scrim）× light / dark
+    elevation.json        ← 影（level1 / level2）× light / dark
   breakpoint.json         ← sp / tablet / pc（= Figma Variables のモード）
   theme.json              ← light / dark（= Figma Variables のモード）
 scripts/build-tokens.mjs  ← tokens → src/tokens/tokens.css, tokens.ts を生成

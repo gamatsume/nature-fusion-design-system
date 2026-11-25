@@ -306,11 +306,25 @@ export function ComponentSpacingTable() {
 export function ShapeTable() {
   return (
     <Table
-      head={['Token', 'px', '']}
+      head={['Token', 'px', '見本']}
       rows={Object.entries(tokens.shape).map(([name, v]) => [
         <code>--nf-shape-{name}</code>,
         px(v),
         <span className="doc-shape" style={{ borderRadius: v }} aria-hidden="true" />,
+      ])}
+    />
+  );
+}
+
+export function ElevationTable() {
+  const entries = Object.entries(tokens.elevation) as [string, Themed][];
+  return (
+    <Table
+      head={['Token', ...themes.map((t) => themeLabel[t]), '見本']}
+      rows={entries.map(([name, v]) => [
+        <code>--nf-elevation-{name}</code>,
+        ...themes.map((t) => <code className="doc-wrap">{v[t]}</code>),
+        <span className="doc-elevation" style={{ boxShadow: `var(--nf-elevation-${name})` }} aria-hidden="true" />,
       ])}
     />
   );

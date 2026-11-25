@@ -1,0 +1,19 @@
+{
+  "$description": "Semantic elevation (box-shadow). Values are { light, dark } per theme (tokens/theme.json).",
+  "elevation": {
+    "level1": {
+      "$description": "Popup (Select)",
+      "$value": {
+        "light": "0 4px 16px rgb(0 0 0 / 0.14)",
+        "dark": "0 4px 16px rgb(0 0 0 / 0.4)"
+      }
+    },
+    "level2": {
+      "$description": "Dialog",
+      "$value": {
+        "light": "0 12px 40px rgb(0 0 0 / 0.2)",
+        "dark": "0 12px 40px rgb(0 0 0 / 0.56)"
+      }
+    }
+  }
+}
