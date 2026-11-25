@@ -29,7 +29,7 @@ description: Nature Fusion Design System の検査役のチェック手順。作
 
 ### 自動（axe）
 
-ドキュメントサイトの各ページで、ブラウザの JavaScript 実行から（パスはリポジトリの絶対パス）:
+ドキュメントサイトの各ページで、ブラウザの JavaScript 実行から（`<repo>` はリポジトリの絶対パス。`pwd` で確認）:
 
 ```js
 const axe = (await import('/@fs/<repo>/node_modules/axe-core/axe.min.js')).default ?? window.axe;
