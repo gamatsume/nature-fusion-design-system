@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { MDXComponents } from 'mdx/types';
-import { breakpoints, colorPalettes, colorTones, ref, tokens, vars } from '@nf/tokens';
+import { breakpoints, colorPalettes, colorTones, ref, themes, tokens, vars, type Theme } from '@nf/tokens';
 
 /* ---------- building blocks used inside .mdx pages ---------- */
 
@@ -168,40 +168,54 @@ const contrast = (a: string, b: string) => {
   return (x + 0.05) / (y + 0.05);
 };
 
-/** Fill / on-fill pairs with WCAG contrast ratio. */
+type Themed = Record<Theme, string>;
+type ColorEntry = Themed | { fill: Themed; 'on-fill': Themed };
+const colorEntries = Object.entries(tokens.color) as [string, ColorEntry][];
+const pairRoles = colorEntries.filter((e): e is [string, { fill: Themed; 'on-fill': Themed }] => 'fill' in e[1]);
+const singleRoles = colorEntries.filter((e): e is [string, Themed] => !('fill' in e[1]));
+const themeLabel: Record<Theme, string> = { light: 'Light', dark: 'Dark' };
+
+/** Fill / on-fill pairs with WCAG contrast ratio, per theme. */
 export function SemanticColorPairs() {
-  const roles = Object.entries(tokens.color).filter(([, v]) => typeof v === 'object') as [
-    string,
-    { fill: string; 'on-fill': string },
-  ][];
   return (
-    <div className="doc-color-pairs">
-      {roles.map(([role, v]) => {
-        const ratio = contrast(v.fill, v['on-fill']);
-        return (
-          <div key={role} className="doc-color-pair" style={{ background: v.fill, color: v['on-fill'] }}>
-            <strong>{role}</strong>
-            <span>Aa あ</span>
-            <code>fill {v.fill}</code>
-            <code>on-fill {v['on-fill']}</code>
-            <code>{ratio.toFixed(1)} : 1</code>
+    <>
+      {themes.map((theme) => (
+        <section key={theme} className="doc-theme-block" data-theme={theme} aria-label={themeLabel[theme]}>
+          <p className="doc-theme-block__label">{themeLabel[theme]}</p>
+          <div className="doc-color-pairs">
+            {pairRoles.map(([role, v]) => {
+              const fill = v.fill[theme];
+              const on = v['on-fill'][theme];
+              return (
+                <div key={role} className="doc-color-pair" style={{ background: fill, color: on }}>
+                  <strong>{role}</strong>
+                  <span>Aa あ</span>
+                  <code>fill {fill}</code>
+                  <code>on-fill {on}</code>
+                  <code>{contrast(fill, on).toFixed(1)} : 1</code>
+                </div>
+              );
+            })}
           </div>
-        );
-      })}
-    </div>
+        </section>
+      ))}
+    </>
   );
 }
 
-/** Standalone semantic colors (no pair). */
+/** Standalone semantic colors (no pair), per theme. */
 export function SemanticColorSingles() {
-  const singles = Object.entries(tokens.color).filter(([, v]) => typeof v === 'string') as [string, string][];
   return (
     <Table
-      head={['Token', 'Value', '']}
-      rows={singles.map(([k, v]) => [
+      head={['Token', ...themes.map((t) => themeLabel[t])]}
+      rows={singleRoles.map(([k, v]) => [
         <code>--nf-color-{k}</code>,
-        v,
-        <span className="doc-chip" style={{ background: v }} aria-hidden="true" />,
+        ...themes.map((t) => (
+          <span className="doc-chip-value">
+            <span className="doc-chip" style={{ background: v[t] }} aria-hidden="true" />
+            {v[t]}
+          </span>
+        )),
       ])}
     />
   );

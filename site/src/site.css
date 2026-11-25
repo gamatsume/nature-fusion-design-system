@@ -9,8 +9,23 @@
   --site-border: var(--nf-color-outline-variant);
   --site-accent: var(--nf-color-primary-fill);
   --site-accent-soft: var(--nf-color-primary-container-fill);
+  --site-code-bg: var(--nf-color-inverse-surface-fill);
+  --site-code-text: var(--nf-color-inverse-surface-on-fill);
   --site-header-h: 64px;
   --site-sidebar-w: 240px;
+}
+/* Dark: page = surface (flat, separated by borders); code = container instead of inverse */
+[data-theme='dark'] {
+  --site-bg: var(--nf-color-surface-fill);
+  --site-code-bg: var(--nf-color-surface-container-low-fill);
+  --site-code-text: var(--nf-color-surface-container-low-on-fill);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --site-bg: var(--nf-color-surface-fill);
+    --site-code-bg: var(--nf-color-surface-container-low-fill);
+    --site-code-text: var(--nf-color-surface-container-low-on-fill);
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -52,7 +67,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   overflow: hidden; text-overflow: ellipsis;
 }
 .site-logo span { font-weight: 400; color: var(--site-muted); }
-.site-sections { display: flex; gap: var(--nf-spacing-2xs); margin-left: auto; }
+.site-sections { display: flex; align-items: center; gap: var(--nf-spacing-2xs); margin-left: auto; }
 .site-sections__link {
   color: var(--site-muted); text-decoration: none; font-size: var(--nf-typescale-body-sm-size);
   font-weight: 600; padding: var(--nf-spacing-3xs) var(--nf-spacing-2xs); border-radius: 999px;
@@ -61,6 +76,22 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .site-sections__link.active { color: var(--site-accent); background: var(--site-accent-soft); }
 .site-sections__pages { display: none; }
 .site-menu-button { display: none; }
+
+/* theme switch */
+.site-theme-switching *,
+.site-theme-switching *::before,
+.site-theme-switching *::after { transition: none !important; }
+.site-theme {
+  display: flex; flex-shrink: 0;
+  border: 1px solid var(--site-border); border-radius: 999px;
+}
+.site-theme button {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px;
+  background: none; color: var(--site-muted); cursor: pointer;
+}
+.site-theme button:hover { color: var(--site-text); background: color-mix(in srgb, var(--site-text) 8%, transparent); }
+.site-theme button[aria-pressed='true'] { color: var(--site-accent); background: var(--site-accent-soft); }
 
 /* ---------- body ---------- */
 .site-body { flex: 1; display: flex; width: 100%; max-width: 1440px; margin: 0 auto; }
@@ -104,11 +135,12 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   }
   .site-sections {
     display: none; position: absolute; top: var(--site-header-h); left: 0; right: 0;
-    flex-direction: column; gap: 0; padding: var(--nf-spacing-2xs) var(--nf-spacing-xs);
+    flex-direction: column; align-items: stretch; gap: 0; padding: var(--nf-spacing-2xs) var(--nf-spacing-xs);
     background: var(--site-surface); border-bottom: 1px solid var(--site-border);
     max-height: calc(100vh - var(--site-header-h)); overflow-y: auto;
   }
   .site-sections[data-open='true'] { display: flex; }
+  .site-sections .site-theme { align-self: flex-start; margin-top: var(--nf-spacing-3xs); }
   .site-sections__pages {
     display: block; margin-top: var(--nf-spacing-3xs); padding-top: var(--nf-spacing-3xs);
     border-top: 1px solid var(--site-border);
@@ -151,7 +183,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 :where(.site-main) h3 { font-size: var(--nf-typescale-title-md-size); margin: var(--nf-spacing-s) 0 var(--nf-spacing-3xs); }
 :where(.site-main) pre {
-  background: var(--nf-color-inverse-surface-fill); color: var(--nf-color-inverse-surface-on-fill); padding: var(--nf-spacing-2xs);
+  background: var(--site-code-bg); color: var(--site-code-text); padding: var(--nf-spacing-2xs);
   border-radius: 8px; overflow-x: auto; font-size: var(--nf-typescale-body-sm-size); line-height: 1.6;
 }
 .site-main :not(pre) > code { background: var(--site-accent-soft); padding: 0.1em 0.35em; border-radius: 4px; }
@@ -219,14 +251,22 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   position: relative; height: 52px; border: 0; border-radius: 4px; cursor: pointer;
   font: inherit; font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--nf-ref-color-black); display: flex; align-items: flex-end; justify-content: flex-start;
-  padding: var(--nf-spacing-4xs); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+  padding: var(--nf-spacing-4xs); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--site-text) 8%, transparent);
 }
 .doc-swatch[data-dark="true"] { color: var(--nf-ref-color-white); }
-.doc-swatch:hover { transform: scale(1.06); z-index: 1; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+.doc-swatch:hover { transform: scale(1.06); z-index: 1; box-shadow: 0 2px 8px color-mix(in srgb, var(--nf-color-scrim) 30%, transparent); }
 .doc-swatch[data-seed] { outline: 2px solid #c3d86a; outline-offset: 1px; }
 .doc-swatch__seed { position: absolute; top: var(--nf-spacing-4xs); left: var(--nf-spacing-4xs); font-family: system-ui, sans-serif; font-weight: 700; }
 
 /* ---------- semantic color pairs ---------- */
+.doc-theme-block {
+  margin: var(--nf-spacing-xs) 0; padding: var(--nf-spacing-component-l);
+  border: 1px solid var(--site-border); border-radius: var(--nf-shape-corner-m);
+  background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
+}
+.doc-theme-block__label { margin: 0; font-weight: 700; font-size: var(--nf-typescale-label-lg-size); }
+.doc-theme-block .doc-color-pairs { margin-bottom: 0; margin-top: var(--nf-spacing-component-m); }
+.doc-chip-value { display: inline-flex; align-items: center; gap: var(--nf-spacing-component-s); }
 .doc-color-pairs {
   display: grid; gap: var(--nf-spacing-component-s);
   grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
@@ -247,3 +287,4 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 .doc-shape { width: 48px; height: 32px; background: var(--nf-color-primary-container-fill); }
 .doc-preview__stage[data-column] { flex-direction: column; align-items: stretch; }
+.doc-stack { display: flex; flex-direction: column; align-items: flex-start; }

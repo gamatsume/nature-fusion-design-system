@@ -7,7 +7,8 @@ import { PageHeader, ColorPaletteGrid, SemanticColorPairs, SemanticColorSingles 
 M3 のカラーロール。各ロール = `fill` / `on-fill` のペア。
 
 - `on-fill`：`fill` 上の文字・アイコン色
-- 数値：WCAG コントラスト比
+- 数値：WCAG コントラスト比。ペア 7:1 以上
+- `outline`：`surface` / `surface-container`（low 含む）/ `surface-overlay` 上で 3:1 以上
 
 <SemanticColorPairs />
 
@@ -31,12 +32,31 @@ M3 のカラーロール。各ロール = `fill` / `on-fill` のペア。
 | tertiary | 130 | アクセント |
 | error / success / warning | 10 / 160 / 70 | 状態 |
 | surface | gray | 背景・本文 |
+| surface-overlay | gray | ダイアログ・ポップアップの面 |
 | inverse-surface | gray | 反転面 |
 
-| | fill | on-fill |
-|---|---|---|
-| `{role}` | 35（primary は 15） | 98 |
-| `{role}-container` | 95 | 15 |
+| | Light fill | Light on-fill | Dark fill | Dark on-fill |
+|---|---|---|---|---|
+| `{role}` | 35（primary は 15） | 98 | 85 | 15 |
+| `{role}-container` | 95 | 15 | 25 | 95 |
+
+### Theme
+
+テーマ = `light` / `dark`。値は `{ light, dark }`（Figma Variables のモードと 1:1）。
+
+```json
+"primary": {
+  "fill": { "$value": { "light": "{color.300.15}", "dark": "{color.300.85}" } }
+}
+```
+
+| 指定 | テーマ |
+|---|---|
+| なし | OS 設定（`prefers-color-scheme`） |
+| `<html data-theme="light">` | light |
+| `<html data-theme="dark">` | dark |
+
+`data-theme` は要素単位でも有効。ポップアップ（Select・Dialog）は `<html>` のテーマに従う。
 
 ## Primitive colors
 

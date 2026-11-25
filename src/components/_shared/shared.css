@@ -28,7 +28,7 @@
 /* Box used by text field and select trigger */
 .nf-control {
   box-sizing: border-box; width: 100%; min-height: 48px;
-  padding: var(--nf-spacing-component-m) var(--nf-spacing-component-l);
+  padding: 0 var(--nf-spacing-component-l);
   background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
   border: 1px solid var(--nf-color-outline); border-radius: var(--nf-shape-corner-s);
   font: inherit;
@@ -36,15 +36,17 @@
   line-height: var(--nf-typescale-label-lg-line-height);
   font-weight: var(--nf-typescale-body-md-weight);
 }
-.nf-control:hover { border-color: var(--nf-color-surface-on-fill); }
+.nf-control::placeholder { color: var(--nf-color-surface-variant-on-fill); opacity: 1; }
+.nf-control:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
 .nf-control:focus-visible {
   outline: 2px solid var(--nf-color-primary-fill); outline-offset: -1px;
   border-color: var(--nf-color-primary-fill);
 }
-.nf-control[data-invalid] { border-color: var(--nf-color-error-fill); }
+.nf-control[data-invalid] { border-color: var(--nf-color-error-fill); box-shadow: inset 0 0 0 1px var(--nf-color-error-fill); }
 .nf-control[data-invalid]:focus-visible { outline-color: var(--nf-color-error-fill); }
 .nf-control[data-disabled] {
   background: var(--nf-color-surface-container-fill);
   color: color-mix(in srgb, var(--nf-color-surface-on-fill) 50%, transparent);
   border-color: var(--nf-color-outline-variant); cursor: not-allowed;
 }
+.nf-control[data-disabled]::placeholder { color: inherit; }

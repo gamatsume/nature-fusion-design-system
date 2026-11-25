@@ -1,3 +1,4 @@
+.nf-field.nf-radio-group { gap: var(--nf-spacing-component-s); }
 .nf-radio-group__items { display: flex; flex-direction: column; gap: var(--nf-spacing-component-m); }
 .nf-radio {
   display: inline-flex; align-items: flex-start; gap: var(--nf-spacing-component-m);
@@ -10,11 +11,12 @@
 .nf-radio__circle {
   box-sizing: border-box; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  width: 20px; height: 20px; margin: 0.1em 0 0; padding: 0;
+  width: 20px; height: 20px; padding: 0;
+  font-size: inherit; line-height: inherit; margin: calc((1lh - 20px) / 2) 0 0; /* centre on the first text line */
   border: 2px solid var(--nf-color-outline); border-radius: var(--nf-shape-corner-full);
   background: var(--nf-color-surface-fill); cursor: inherit;
 }
-.nf-radio__circle:hover { border-color: var(--nf-color-surface-on-fill); }
+.nf-radio__circle:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
 .nf-radio__circle[data-checked] { border-color: var(--nf-color-primary-fill); }
 .nf-radio__circle:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
 .nf-radio__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--nf-color-primary-fill); }

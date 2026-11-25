@@ -9,12 +9,13 @@
 .nf-checkbox__box {
   box-sizing: border-box; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  width: 20px; height: 20px; margin: 0.1em 0 0; padding: 0;
+  width: 20px; height: 20px; padding: 0;
+  font-size: inherit; line-height: inherit; margin: calc((1lh - 20px) / 2) 0 0; /* centre on the first text line */
   border: 2px solid var(--nf-color-outline); border-radius: var(--nf-shape-corner-xs);
   background: var(--nf-color-surface-fill); color: var(--nf-color-primary-on-fill);
   cursor: inherit;
 }
-.nf-checkbox__box:hover { border-color: var(--nf-color-surface-on-fill); }
+.nf-checkbox__box:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
 .nf-checkbox__box[data-checked],
 .nf-checkbox__box[data-indeterminate] {
   background: var(--nf-color-primary-fill); border-color: var(--nf-color-primary-fill);

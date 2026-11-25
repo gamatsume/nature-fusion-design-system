@@ -9,10 +9,12 @@ import { Checkbox } from '@nf/components/Checkbox';
 <Checkbox indeterminate>すべて選択</Checkbox>
 <Checkbox disabled>選択不可</Checkbox>
 `}>
-  <Checkbox>メールマガジンを受け取る</Checkbox>
-  <Checkbox defaultChecked>利用規約に同意する</Checkbox>
-  <Checkbox indeterminate>すべて選択</Checkbox>
-  <Checkbox disabled>選択不可</Checkbox>
+  <div className="doc-stack" style={{ gap: 'var(--nf-spacing-component-m)' }}>
+    <Checkbox>メールマガジンを受け取る</Checkbox>
+    <Checkbox defaultChecked>利用規約に同意する</Checkbox>
+    <Checkbox indeterminate>すべて選択</Checkbox>
+    <Checkbox disabled>選択不可</Checkbox>
+  </div>
 </Preview>
 
 ## Props

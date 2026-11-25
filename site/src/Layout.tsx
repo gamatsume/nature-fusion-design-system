@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { sections } from './nav';
+import { ThemeSwitch } from './ThemeSwitch';
 
 export function Layout() {
   const { pathname } = useLocation();
@@ -45,6 +46,7 @@ export function Layout() {
               ))}
             </ul>
           )}
+          <ThemeSwitch />
         </nav>
       </header>
 

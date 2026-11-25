@@ -10,11 +10,13 @@ tokens/                   ← 唯一の正（Single Source of Truth）。W3C Des
     color.json            ← 14パレット × 11トーン + white / black
     font-family.json / font-size.json / font-weight.json / line-height.json / radius.json / spacing.json
   semantic/               ← primitive を {参照} → --nf-*
-    color.json            ← M3 カラーロール（fill / on-fill）
+    color.json            ← M3 カラーロール（fill / on-fill）× light / dark
     typescale.json        ← M3 type role（size / line-height / weight）
     spacing.json          ← レイアウト用（レスポンシブ）+ component.*（固定）
     font-family.json / shape.json
+    opacity.json          ← 不透明度（scrim）× light / dark
   breakpoint.json         ← sp / tablet / pc（= Figma Variables のモード）
+  theme.json              ← light / dark（= Figma Variables のモード）
 scripts/build-tokens.mjs  ← tokens → src/tokens/tokens.css, tokens.ts を生成
 scripts/lint-docs.mjs     ← 文章ルールの機械チェック
 src/
@@ -33,6 +35,7 @@ site/                     ← ドキュメントサイト（Principles / Styles 
 |---|---|
 | `npm run dev` | トークン生成 + Storybook起動 |
 | `npm run tokens` | トークンだけ再生成 |
+| `npm run check:contrast` | セマンティックカラーのコントラスト検査（全テーマ） |
 | `npm run build` | ライブラリを `dist/` にビルド |
 | `npm run site:dev` | ドキュメントサイト起動（http://localhost:5180） |
 | `npm run site:build` | ドキュメントサイトを `site-dist/` にビルド（`SITE_BASE=/path/` でサブパス配信） |
@@ -56,6 +59,7 @@ site/                     ← ドキュメントサイト（Principles / Styles 
 | Shape | `--nf-shape-corner-s` |
 
 - ブレイクポイント：SP `< 768px` / tablet `≥ 768px` / pc `≥ 1024px`（モバイルファースト）
+- テーマ：既定は OS 設定（`prefers-color-scheme`）。固定は `<html data-theme="light">` / `"dark"`。定義は `tokens/theme.json`
 - プリミティブカラーはパレット画像から読み取った値。Figma の値と差がある場合は `tokens/primitive/color.json` を更新する
 - フォントの読み込み（Google Fonts）は利用側で行う
 
@@ -80,6 +84,7 @@ import { Button, TextField, vars } from '@nature-fusion/design-system';
 - Figma Variables と 1:1
   - `tokens/primitive` = Primitives コレクション
   - `tokens/semantic` = Semantic コレクション
-- 同期方法：未定（Tokens Studio / Variables REST API / Figma MCP）
+  - `tokens/theme.json` = Semantic コレクションのモード（light / dark）
+- 同期方法：未定
 - Code Connect：準備中
 

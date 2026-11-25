@@ -1,0 +1,7 @@
+{
+  "$description": "Theme modes. Semantic color values are { light, dark } (1:1 with Figma Variables modes).",
+  "theme": {
+    "light": { "color-scheme": "light" },
+    "dark": { "color-scheme": "dark" }
+  }
+}

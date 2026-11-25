@@ -9,4 +9,11 @@ React + Base UI のウェブサイト用デザインシステム。
   1. `npm run lint:docs`（エラー0）
   2. `doc-checker` エージェントでレビュー → 指摘を反映
 - トークンは `tokens/*.json` だけを編集し、`npm run tokens` で再生成。`src/tokens/tokens.{css,ts}` は手で編集しない。
-- 完了前に `npm run typecheck` と `npm run site:build` を通す。
+- 完了前に `npm run check:contrast`、`npm run typecheck`、`npm run site:build`、`npm run build-storybook` を通す。
+
+## 制作フロー
+
+コンポーネント・トークン・スタイルの追加・修正・全体チェックは [PRODUCTION_FLOW.md](PRODUCTION_FLOW.md) で進める（スキル `nf-production`）。
+
+- 指揮官（メイン）→ 制作役 `nf-producer` → アートディレクター `nf-art-director` → 検査役 `nf-inspector`
+- FB ラリーは各5回まで。積み残しは [ISSUES.md](ISSUES.md)。

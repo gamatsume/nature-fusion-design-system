@@ -25,10 +25,10 @@
   background: var(--nf-color-primary-fill);
   color: var(--nf-color-primary-on-fill);
 }
-.nf-button[data-variant='primary']:hover {
+.nf-button[data-variant='primary']:not([data-disabled]):hover {
   background: color-mix(in srgb, var(--nf-color-primary-fill), var(--nf-color-primary-on-fill) 10%);
 }
-.nf-button[data-variant='primary']:active {
+.nf-button[data-variant='primary']:not([data-disabled]):active {
   background: color-mix(in srgb, var(--nf-color-primary-fill), var(--nf-color-primary-on-fill) 16%);
 }
 
@@ -38,10 +38,10 @@
   color: var(--nf-color-primary-fill);
   border-color: var(--nf-color-outline);
 }
-.nf-button[data-variant='secondary']:hover {
+.nf-button[data-variant='secondary']:not([data-disabled]):hover {
   background: color-mix(in srgb, var(--nf-color-primary-fill) 8%, transparent);
 }
-.nf-button[data-variant='secondary']:active {
+.nf-button[data-variant='secondary']:not([data-disabled]):active {
   background: color-mix(in srgb, var(--nf-color-primary-fill) 12%, transparent);
 }
 
@@ -54,4 +54,8 @@
   color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent);
   border-color: transparent;
   cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-button { transition: none; }
 }

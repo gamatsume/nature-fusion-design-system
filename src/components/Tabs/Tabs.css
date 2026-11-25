@@ -13,10 +13,11 @@
   line-height: var(--nf-typescale-label-lg-line-height);
   font-weight: var(--nf-typescale-label-lg-weight);
 }
-.nf-tabs__tab:hover { color: var(--nf-color-surface-on-fill); background: color-mix(in srgb, var(--nf-color-surface-on-fill) 4%, transparent); }
+.nf-tabs__tab:not([data-disabled]):hover { color: var(--nf-color-surface-on-fill); background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+.nf-tabs__tab:not([data-disabled]):active { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 12%, transparent); }
 .nf-tabs__tab[data-active] { color: var(--nf-color-primary-fill); }
 .nf-tabs__tab:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: -2px; }
-.nf-tabs__tab[data-disabled] { color: color-mix(in srgb, var(--nf-color-surface-on-fill) 38%, transparent); cursor: not-allowed; }
+.nf-tabs__tab[data-disabled] { color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed; }
 .nf-tabs__indicator {
   position: absolute; bottom: 0; left: 0;
   height: 3px; border-radius: 3px 3px 0 0;
@@ -25,8 +26,12 @@
   transition: translate 0.2s, width 0.2s;
 }
 .nf-tabs__panel {
-  padding: var(--nf-spacing-component-l) 0;
+  padding: var(--nf-spacing-component-l);
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
 }
 .nf-tabs__panel:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-tabs__indicator { transition: none; }
+}

@@ -6,6 +6,9 @@ export const breakpoints = {
   "pc": "1024px"
 } as const;
 
+/** Theme modes; the first is the default. Switch with <html data-theme="…">. */
+export const themes = ["light","dark"] as const;
+
 /** Primitive palettes in display order (hue = CIELCh D65 hue, null for gray). */
 export const colorPalettes = [{"name":"350","hue":350},{"name":"330","hue":330},{"name":"300","hue":300.6},{"name":"270","hue":270},{"name":"250","hue":250},{"name":"220","hue":220},{"name":"190","hue":190},{"name":"160","hue":160},{"name":"130","hue":130},{"name":"100","hue":100},{"name":"70","hue":70},{"name":"40","hue":40},{"name":"10","hue":10},{"name":"gray","hue":null}] as const;
 
@@ -258,85 +261,215 @@ export const ref = {
   }
 } as const;
 
-/** Semantic raw values (resolved). Responsive tokens hold one value per breakpoint. */
+/** Semantic raw values (resolved). Responsive tokens hold one value per breakpoint; themed tokens one per theme. */
 export const tokens = {
   "color": {
     "primary": {
-      "fill": "#211E55",
-      "on-fill": "#F9F8FF"
+      "fill": {
+        "light": "#211E55",
+        "dark": "#DBCEFF"
+      },
+      "on-fill": {
+        "light": "#F9F8FF",
+        "dark": "#211E55"
+      }
     },
     "primary-container": {
-      "fill": "#F3EDFF",
-      "on-fill": "#211E55"
+      "fill": {
+        "light": "#F3EDFF",
+        "dark": "#3A326E"
+      },
+      "on-fill": {
+        "light": "#211E55",
+        "dark": "#F3EDFF"
+      }
     },
     "secondary": {
-      "fill": "#3A5477",
-      "on-fill": "#F8F9FF"
+      "fill": {
+        "light": "#3A5477",
+        "dark": "#BCD6FD"
+      },
+      "on-fill": {
+        "light": "#F8F9FF",
+        "dark": "#002645"
+      }
     },
     "secondary-container": {
-      "fill": "#E8F1FF",
-      "on-fill": "#002645"
+      "fill": {
+        "light": "#E8F1FF",
+        "dark": "#1E3D5E"
+      },
+      "on-fill": {
+        "light": "#002645",
+        "dark": "#E8F1FF"
+      }
     },
     "tertiary": {
-      "fill": "#3A5A2F",
-      "on-fill": "#EBFFE1"
+      "fill": {
+        "light": "#3A5A2F",
+        "dark": "#B9DFAC"
+      },
+      "on-fill": {
+        "light": "#EBFFE1",
+        "dark": "#0E2C00"
+      }
     },
     "tertiary-container": {
-      "fill": "#D5FBC8",
-      "on-fill": "#0E2C00"
+      "fill": {
+        "light": "#D5FBC8",
+        "dark": "#234318"
+      },
+      "on-fill": {
+        "light": "#0E2C00",
+        "dark": "#D5FBC8"
+      }
     },
     "error": {
-      "fill": "#893749",
-      "on-fill": "#FEF7F7"
+      "fill": {
+        "light": "#893749",
+        "dark": "#FFC7CE"
+      },
+      "on-fill": {
+        "light": "#FEF7F7",
+        "dark": "#52001E"
+      }
     },
     "error-container": {
-      "fill": "#FFECEE",
-      "on-fill": "#52001E"
+      "fill": {
+        "light": "#FFECEE",
+        "dark": "#6E1D34"
+      },
+      "on-fill": {
+        "light": "#52001E",
+        "dark": "#FFECEE"
+      }
     },
     "success": {
-      "fill": "#315B46",
-      "on-fill": "#E6FFF0"
+      "fill": {
+        "light": "#315B46",
+        "dark": "#B0DFC6"
+      },
+      "on-fill": {
+        "light": "#E6FFF0",
+        "dark": "#002C1B"
+      }
     },
     "success-container": {
-      "fill": "#CCFBE2",
-      "on-fill": "#002C1B"
+      "fill": {
+        "light": "#CCFBE2",
+        "dark": "#184430"
+      },
+      "on-fill": {
+        "light": "#002C1B",
+        "dark": "#CCFBE2"
+      }
     },
     "warning": {
-      "fill": "#6B4B2F",
-      "on-fill": "#FFF9F4"
+      "fill": {
+        "light": "#6B4B2F",
+        "dark": "#F7CCAB"
+      },
+      "on-fill": {
+        "light": "#FFF9F4",
+        "dark": "#3A2000"
+      }
     },
     "warning-container": {
-      "fill": "#FFEDDF",
-      "on-fill": "#3A2000"
+      "fill": {
+        "light": "#FFEDDF",
+        "dark": "#53351B"
+      },
+      "on-fill": {
+        "light": "#3A2000",
+        "dark": "#FFEDDF"
+      }
     },
     "surface": {
-      "fill": "#FFFFFF",
-      "on-fill": "#262626"
+      "fill": {
+        "light": "#FFFFFF",
+        "dark": "#151011"
+      },
+      "on-fill": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     },
     "surface-variant": {
-      "fill": "#F1F1F1",
-      "on-fill": "#525152"
+      "fill": {
+        "light": "#F9F9F9",
+        "dark": "#262626"
+      },
+      "on-fill": {
+        "light": "#525152",
+        "dark": "#B9B9B9"
+      }
     },
     "surface-container-low": {
-      "fill": "#F9F9F9",
-      "on-fill": "#262626"
+      "fill": {
+        "light": "#F9F9F9",
+        "dark": "#262626"
+      },
+      "on-fill": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     },
     "surface-container": {
-      "fill": "#F1F1F1",
-      "on-fill": "#262626"
+      "fill": {
+        "light": "#F1F1F1",
+        "dark": "#3B3B3B"
+      },
+      "on-fill": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     },
     "surface-container-high": {
-      "fill": "#D4D4D4",
-      "on-fill": "#262626"
+      "fill": {
+        "light": "#D4D4D4",
+        "dark": "#525152"
+      },
+      "on-fill": {
+        "light": "#262626",
+        "dark": "#F9F9F9"
+      }
+    },
+    "surface-overlay": {
+      "fill": {
+        "light": "#FFFFFF",
+        "dark": "#262626"
+      },
+      "on-fill": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     },
     "inverse-surface": {
-      "fill": "#262626",
-      "on-fill": "#F1F1F1"
+      "fill": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      },
+      "on-fill": {
+        "light": "#F1F1F1",
+        "dark": "#262626"
+      }
     },
-    "outline": "#848484",
-    "outline-variant": "#D4D4D4",
-    "inverse-primary": "#DBCEFF",
-    "scrim": "#000000"
+    "outline": {
+      "light": "#848484",
+      "dark": "#9E9E9E"
+    },
+    "outline-variant": {
+      "light": "#D4D4D4",
+      "dark": "#525152"
+    },
+    "inverse-primary": {
+      "light": "#DBCEFF",
+      "dark": "#211E55"
+    },
+    "scrim": {
+      "light": "#000000",
+      "dark": "#000000"
+    }
   },
   "font-family": {
     "base": [
@@ -344,6 +477,12 @@ export const tokens = {
       "Noto Sans JP",
       "sans-serif"
     ]
+  },
+  "opacity": {
+    "scrim": {
+      "light": "40%",
+      "dark": "64%"
+    }
   },
   "shape": {
     "corner-none": "0px",
@@ -572,6 +711,10 @@ export const vars = {
       "fill": "var(--nf-color-surface-container-high-fill)",
       "on-fill": "var(--nf-color-surface-container-high-on-fill)"
     },
+    "surface-overlay": {
+      "fill": "var(--nf-color-surface-overlay-fill)",
+      "on-fill": "var(--nf-color-surface-overlay-on-fill)"
+    },
     "inverse-surface": {
       "fill": "var(--nf-color-inverse-surface-fill)",
       "on-fill": "var(--nf-color-inverse-surface-on-fill)"
@@ -583,6 +726,9 @@ export const vars = {
   },
   "font-family": {
     "base": "var(--nf-font-family-base)"
+  },
+  "opacity": {
+    "scrim": "var(--nf-opacity-scrim)"
   },
   "shape": {
     "corner-none": "var(--nf-shape-corner-none)",
@@ -676,6 +822,7 @@ export const vars = {
   }
 } as const;
 
+export type Theme = (typeof themes)[number];
 export type ColorPalette = (typeof colorPalettes)[number]['name'];
 export type ColorTone = (typeof colorTones)[number];
 export type ColorRole = keyof typeof tokens.color;

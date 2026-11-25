@@ -1,0 +1,40 @@
+# Production Flow
+
+コンポーネント・トークン・スタイルを作る／直すときの進め方。
+
+## 役割
+
+| 役割 | 担当 | エージェント | スキル |
+|---|---|---|---|
+| 指揮官 | メインの Claude | — | [nf-production](.claude/skills/nf-production/SKILL.md) |
+| 制作役 | コーディング | `nf-producer` | [nf-build](.claude/skills/nf-build/SKILL.md) |
+| アートディレクター | 美しさ・デザイン4原則 | `nf-art-director` | [nf-art-direction](.claude/skills/nf-art-direction/SKILL.md) |
+| 検査役 | Style 適合・アクセシビリティ・指示通りか | `nf-inspector` | [nf-inspection](.claude/skills/nf-inspection/SKILL.md) |
+
+- 指揮官はコードを書かない。指示・判定・課題管理だけ。
+- アートディレクター・検査役はファイルを編集しない。指摘だけ。
+
+## 流れ
+
+```
+指揮官：指示書
+  ↓
+制作役：実装
+  ↓
+アートディレクター ⇄ 制作役   （FB ラリー 5回まで）
+  ↓
+検査役 ⇄ 制作役               （FB ラリー 5回まで）
+  ↓
+指揮官：完了判定・積み残しを ISSUES.md へ
+```
+
+- FB ラリー 1回 = レビュー → 修正。
+- 指摘の重さ：`必須`（直さないと完了しない）/ `提案`（指揮官が対応か ISSUES 行きかを決める）。
+- 判定は `OK`（必須0件）/ `要修正`。`要修正` が残ったまま5回に達したら打ち切り。
+- 検査役の修正でアートディレクターの指摘が崩れた場合も、検査役のラリー内で直す。
+
+## 完了条件
+
+- 両レビューが `OK`、または積み残しを [ISSUES.md](ISSUES.md) に登録済み
+- `npm run check:contrast` / `npm run typecheck` / `npm run site:build` / `npm run build-storybook` が通る
+- `npm run lint:docs` エラー0、`doc-checker` の指摘反映済み
