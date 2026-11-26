@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button } from '../Button';
 import { Navigation } from '../Navigation';
 import { Header } from './Header';
 
@@ -28,3 +29,7 @@ export const Standard: Story = { args: { variant: 'standard' } };
 export const Ocean: Story = { args: { variant: 'ocean' }, globals: { theme: 'ocean' } };
 export const ThemeDefault: Story = {};
 export const SP: Story = { globals: { viewport: { value: 'sp' } } };
+export const DrawerActions: Story = {
+  args: { drawerActions: <Button>予約する</Button> },
+  globals: { viewport: { value: 'sp' } },
+};

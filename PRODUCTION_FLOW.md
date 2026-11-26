@@ -10,9 +10,12 @@
 | 制作役 | コーディング | `nf-producer` | [nf-build](.claude/skills/nf-build/SKILL.md) |
 | アートディレクター | 美しさ・デザイン4原則 | `nf-art-director` | [nf-art-direction](.claude/skills/nf-art-direction/SKILL.md) |
 | 検査役 | Style 適合・アクセシビリティ・指示通りか | `nf-inspector` | [nf-inspection](.claude/skills/nf-inspection/SKILL.md) |
+| ユーザー | 魅力・愛着・再訪・使いやすさ（ページ・デモのみ） | `nf-user` | [nf-user-review](.claude/skills/nf-user-review/SKILL.md) |
+| 審査員 | アワード水準のクオリティ・UI の破綻と直感性・新しい発見（ページ・デモのみ） | `nf-judge` | [nf-judging](.claude/skills/nf-judging/SKILL.md) |
 
 - 指揮官はコードを書かない。指示・判定・課題管理だけ。
-- アートディレクター・検査役はファイルを編集しない。指摘だけ。
+- アートディレクター・検査役・ユーザー・審査員はファイルを編集しない。指摘だけ。
+- ユーザー・審査員は、ページ単位の成果物（デモページ・サイトのレイアウトサンプル）があるときだけ立てる。
 
 ## 流れ
 
@@ -25,6 +28,10 @@
   ↓
 検査役 ⇄ 制作役               （FB ラリー 5回まで）
   ↓
+ユーザー ⇄ 制作役             （ページ・デモのみ。FB ラリー 5回まで）
+  ↓
+審査員 ⇄ 制作役               （ページ・デモのみ。FB ラリー 5回まで）
+  ↓
 指揮官：完了判定・積み残しを ISSUES.md へ
 ```
 
@@ -35,6 +42,6 @@
 
 ## 完了条件
 
-- 両レビューが `OK`、または積み残しを [ISSUES.md](ISSUES.md) に登録済み
+- すべてのレビュー（アートディレクター・検査役。ページ・デモではユーザー・審査員も）が `OK`、または積み残しを [ISSUES.md](ISSUES.md) に登録済み
 - `npm run check:private` / `npm run check:contrast` / `npm run typecheck` / `npm run site:build` / `npm run build-storybook` が通る
 - `npm run lint:docs` エラー0、`doc-checker` の指摘反映済み

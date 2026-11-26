@@ -1,4 +1,4 @@
-import { PageHeader, TypescaleSamples, TypescaleTable, PrimitiveTable, PrimitiveNote } from '../../docs';
+import { PageHeader, TypescaleSamples, TypescaleTable, LetterSpacingTable, PrimitiveTable, PrimitiveNote } from '../../docs';
 
 <PageHeader title="Typography" status="beta" lead="書体と、役割ごとのサイズ・行間・太さ。" />
 
@@ -28,8 +28,12 @@ import { PageHeader, TypescaleSamples, TypescaleTable, PrimitiveTable, Primitive
 |---|---|---|
 | `--nf-font-weight-regular` | 400 | 本文 |
 | `--nf-font-weight-medium` | 500 | ラベル |
-| `--nf-font-weight-semibold` | 600 | 小見出し（Footer のリンク群の見出し） |
-| `--nf-font-weight-bold` | 700 | 見出し・現在のページ（Navigation） |
+| `--nf-font-weight-semibold` | 600 | 小見出し |
+| `--nf-font-weight-bold` | 700 | 見出し・現在のページ（Navigation）・Footer の列見出し |
+
+## Letter spacing
+
+<LetterSpacingTable />
 
 ## 使い方
 
@@ -64,5 +68,9 @@ import { PageHeader, TypescaleSamples, TypescaleTable, PrimitiveTable, Primitive
 ### Font weight
 
 <PrimitiveTable group="font-weight" />
+
+### Letter spacing
+
+<PrimitiveTable group="letter-spacing" />
 
 </PrimitiveNote>

@@ -7,7 +7,8 @@
 .nf-select__trigger[data-disabled] .nf-select__value,
 .nf-select__trigger[data-disabled] .nf-select__icon { color: inherit; }
 .nf-select__trigger[data-popup-open] .nf-select__icon { transform: rotate(180deg); }
-.nf-select__positioner { z-index: 50; outline: none; }
+/* above Dialog / drawer (backdrop 100, popup 101): a Select inside them stays visible */
+.nf-select__positioner { z-index: 110; outline: none; }
 .nf-select__popup {
   box-sizing: border-box; min-width: var(--anchor-width);
   padding: var(--nf-spacing-component-xs) 0;
@@ -24,6 +25,8 @@
   opacity: 0; translate: 0 var(--nf-motion-surface-distance); box-shadow: var(--nf-motion-surface-from);
 }
 .nf-select__popup[data-ending-style] {
+  /* closing: the fading list no longer catches the next click */
+  pointer-events: none;
   opacity: 0; translate: 0 var(--nf-motion-settle-distance); box-shadow: var(--nf-motion-settle-to);
   transition-duration: var(--nf-motion-settle-duration);
   transition-timing-function: var(--nf-motion-settle-easing);

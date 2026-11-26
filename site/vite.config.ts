@@ -20,7 +20,7 @@ export default defineConfig({
   server: { port: 5180 },
   // Pre-bundle every Base UI entry point so first visits don't trigger a reload.
   optimizeDeps: {
-    include: ['accordion', 'button', 'checkbox', 'dialog', 'field', 'input', 'merge-props', 'navigation-menu', 'radio', 'radio-group', 'select', 'tabs', 'use-render'].map(
+    include: ['accordion', 'button', 'checkbox', 'dialog', 'field', 'input', 'merge-props', 'form', 'navigation-menu', 'popover', 'radio', 'radio-group', 'select', 'tabs', 'use-render'].map(
       (p) => `@base-ui/react/${p}`,
     ),
   },

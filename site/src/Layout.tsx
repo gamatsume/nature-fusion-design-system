@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { sections } from './nav';
 import { NatureTheme } from '@nf/themes';
-import { ModeSwitch, SwitchWithoutTransition, ThemeSwitch, useAppearance } from './Appearance';
+import { AppearancePopover, ModeSwitch, SwitchWithoutTransition, ThemeSwitch, useAppearance } from './Appearance';
 
 export function Layout() {
   const { pathname } = useLocation();
@@ -41,6 +41,9 @@ export function Layout() {
                   {s.label}
                 </NavLink>
               ))}
+              <NavLink to="/demos" className="site-sections__link">
+                Demos
+              </NavLink>
               {/* On SP the page list of the current section lives inside the menu */}
               {current && (
                 <ul className="site-sections__pages">
@@ -51,12 +54,19 @@ export function Layout() {
                   ))}
                 </ul>
               )}
+              {/* SP / tablet: switches inside the menu */}
               <div className="site-sections__theme">
                 <ThemeSwitch theme={theme} onChange={setTheme} />
                 <ModeSwitch mode={mode} theme={theme} onChange={setMode} />
               </div>
             </nav>
+            {/* pc: switches in a popover */}
+            <div className="site-appearance-slot">
+              <AppearancePopover mode={mode} theme={theme} onModeChange={setMode} onThemeChange={setTheme} />
+            </div>
           </header>
+
+          {menuOpen && <div className="site-menu-scrim" aria-hidden="true" onClick={() => setMenuOpen(false)} />}
 
           <div className="site-body" data-has-sidebar={!!current}>
             {current && (

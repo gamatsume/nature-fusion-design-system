@@ -3,7 +3,11 @@
   color: var(--nf-color-surface-on-fill);
   border-top: 1px solid var(--nf-color-outline-variant);
 }
-.nf-accordion__item { border-bottom: 1px solid var(--nf-color-outline-variant); }
+.nf-accordion__item {
+  border-bottom: 1px solid var(--nf-color-outline-variant);
+  /* in-page links land below a sticky Header */
+  scroll-margin-top: var(--nf-header-height);
+}
 .nf-accordion__header { margin: 0; }
 .nf-accordion__trigger {
   box-sizing: border-box; width: 100%; min-height: 56px;

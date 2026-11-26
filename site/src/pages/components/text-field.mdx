@@ -50,7 +50,13 @@ export const example2Code = `
 | `label` | `ReactNode` | — | 必須 |
 | `description` | `ReactNode` | — | 補足 |
 | `error` | `ReactNode` | — | エラーメッセージ。指定で invalid |
-| `required` | `boolean` | `false` | 未入力時：「入力してください」 |
+| `required` | `boolean` | `false` | 必須 |
+
+| 検証エラー | メッセージ |
+|---|---|
+| 未入力（`required`） | 「入力してください」 |
+| 形式（`type="email"` など） | 「形式を確認してください」 |
+| 範囲（`min` / `max`） | 「{min}以上で入力してください」/「{max}以下で入力してください」（値の指定がなければ「値が小さすぎます」/「値が大きすぎます」） |
 
 その他の props：`<input>`
 

@@ -268,6 +268,13 @@ export const ref = {
     "600": 600,
     "700": 700
   },
+  "letter-spacing": {
+    "0": "0em",
+    "4": "0.04em",
+    "12": "0.12em",
+    "20": "0.2em",
+    "minus-2": "-0.02em"
+  },
   "line-height": {
     "120": 1.2,
     "140": 1.4,
@@ -283,6 +290,9 @@ export const ref = {
     "9999": "9999px"
   },
   "size": {
+    "140": "140px",
+    "360": "360px",
+    "960": "960px",
     "1200": "1200px",
     "1440": "1440px"
   },
@@ -511,6 +521,18 @@ export const tokens = {
     },
     "scrim": "#000000"
   },
+  "component": {
+    "indicator": "3px",
+    "drawer-width": "360px",
+    "hero-height": "88vh",
+    "hero-max-height": "960px",
+    "header-blur": "12px",
+    "footer-column-min": "140px",
+    "effect-glow": "280px",
+    "effect-afterglow": "200px",
+    "effect-reveal": "170px",
+    "effect-reveal-trail": "120px"
+  },
   "elevation": {
     "level0": "0 0px 0px rgb(0 0 0 / 0)",
     "level1": {
@@ -552,6 +574,13 @@ export const tokens = {
       "pc": "40px"
     },
     "max-width": "1200px"
+  },
+  "letter-spacing": {
+    "tight": "-0.02em",
+    "normal": "0em",
+    "wide": "0.04em",
+    "wider": "0.12em",
+    "widest": "0.2em"
   },
   "light": {
     "angle": "27deg",
@@ -953,6 +982,18 @@ export const vars = {
     "link-visited": "var(--nf-color-link-visited)",
     "scrim": "var(--nf-color-scrim)"
   },
+  "component": {
+    "indicator": "var(--nf-component-indicator)",
+    "drawer-width": "var(--nf-component-drawer-width)",
+    "hero-height": "var(--nf-component-hero-height)",
+    "hero-max-height": "var(--nf-component-hero-max-height)",
+    "header-blur": "var(--nf-component-header-blur)",
+    "footer-column-min": "var(--nf-component-footer-column-min)",
+    "effect-glow": "var(--nf-component-effect-glow)",
+    "effect-afterglow": "var(--nf-component-effect-afterglow)",
+    "effect-reveal": "var(--nf-component-effect-reveal)",
+    "effect-reveal-trail": "var(--nf-component-effect-reveal-trail)"
+  },
   "elevation": {
     "level0": "var(--nf-elevation-level0)",
     "level1": "var(--nf-elevation-level1)",
@@ -972,6 +1013,13 @@ export const vars = {
     "gutter": "var(--nf-grid-gutter)",
     "margin": "var(--nf-grid-margin)",
     "max-width": "var(--nf-grid-max-width)"
+  },
+  "letter-spacing": {
+    "tight": "var(--nf-letter-spacing-tight)",
+    "normal": "var(--nf-letter-spacing-normal)",
+    "wide": "var(--nf-letter-spacing-wide)",
+    "wider": "var(--nf-letter-spacing-wider)",
+    "widest": "var(--nf-letter-spacing-widest)"
   },
   "light": {
     "angle": "var(--nf-light-angle)",

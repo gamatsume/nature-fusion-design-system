@@ -17,4 +17,5 @@ React + Base UI のウェブサイト用デザインシステム。
 コンポーネント・トークン・スタイルの追加・修正・全体チェックは [PRODUCTION_FLOW.md](PRODUCTION_FLOW.md) で進める（スキル `nf-production`）。
 
 - 指揮官（メイン）→ 制作役 `nf-producer` → アートディレクター `nf-art-director` → 検査役 `nf-inspector`
+- ページ・デモでは続けて ユーザー `nf-user` → 審査員 `nf-judge`
 - FB ラリーは各5回まで。積み残しは [ISSUES.md](ISSUES.md)。

@@ -88,6 +88,7 @@ export const oceanCode = `
 | `logo` | `ReactNode` | — | サイト名。トップページへのリンク |
 | `navigation` | `ReactElement<NavigationProps>` | — | `<Navigation>` |
 | `actions` | `ReactNode` | — | バーの右端（検索・言語） |
+| `drawerActions` | `ReactNode` | — | ドロワーの末尾（pc 未満）。操作するとドロワーが閉じる |
 | `skipTo` | `string` | — | スキップリンクの飛び先（`#main`） |
 | `skipLabel` | `string` | `本文へスキップ` | スキップリンクの文言 |
 | `menuLabel` | `string` | `メニュー` | メニューボタン・ドロワーの見出し |
@@ -96,7 +97,7 @@ export const oceanCode = `
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` | `NavigationItem[]` | — | `label`・`href`・`current?`・`render?` |
+| `items` | `NavigationItem[]` | — | `label`・`href`・`current?`（`true` = 現在のページ / `'location'` = 表示中のセクション）・`render?` |
 | `aria-label` | `string` | `メイン` | `<nav>` の名前 |
 
 </div>
@@ -106,7 +107,7 @@ export const oceanCode = `
 ## Accessibility
 
 - `<header>` の中に `<nav aria-label="メイン">`。
-- 現在のページのリンクに `aria-current="page"`。
+- 現在のページのリンクに `aria-current="page"`。1ページのサイトで表示中のセクションは `aria-current="location"`。
 - `skipTo` 指定時、先頭にスキップリンク。フォーカス時だけ表示。
 - ドロワー：フォーカスを閉じ込める。Esc・閉じるボタン・リンク選択で閉じ、メニューボタンへ戻る。
 - pc 幅になると開いているドロワーを閉じる。

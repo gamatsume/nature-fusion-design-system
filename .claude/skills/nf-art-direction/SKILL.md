@@ -11,7 +11,8 @@ description: Nature Fusion Design System のアートディレクターのレビ
 
 開く場所：ドキュメント http://localhost:5180 / Storybook http://localhost:6016。以下の条件で目視する。
 
-- ライト / ダーク（ヘッダーのテーマ切替、または `document.documentElement.dataset.theme`）
+- Mode：ライト / ダーク（ヘッダーの切替、または `document.documentElement.dataset.mode`）
+- Theme：base / ocean（ヘッダーの切替、または `dataset.theme`）
 - SP 375px / pc 1280px
 - 状態：default / hover / focus / pressed / disabled / invalid / selected
 

@@ -4,4 +4,5 @@ import { defineTheme } from './defineTheme';
 export const baseTheme = defineTheme({
   name: 'base',
   label: 'Base',
+  effect: 'komorebi',
 });

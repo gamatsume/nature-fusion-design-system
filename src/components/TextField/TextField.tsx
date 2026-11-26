@@ -25,7 +25,16 @@ export function TextField({ label, description, error, className, required, disa
       {error ? (
         <Field.Error className="nf-field__error" match>{error}</Field.Error>
       ) : (
-        required && <Field.Error className="nf-field__error" match="valueMissing">入力してください</Field.Error>
+        <>
+          {required && <Field.Error className="nf-field__error" match="valueMissing">入力してください</Field.Error>}
+          <Field.Error className="nf-field__error" match="typeMismatch">形式を確認してください</Field.Error>
+          <Field.Error className="nf-field__error" match="rangeUnderflow">
+            {inputProps.min !== undefined ? `${inputProps.min}以上で入力してください` : '値が小さすぎます'}
+          </Field.Error>
+          <Field.Error className="nf-field__error" match="rangeOverflow">
+            {inputProps.max !== undefined ? `${inputProps.max}以下で入力してください` : '値が大きすぎます'}
+          </Field.Error>
+        </>
       )}
     </Field.Root>
   );

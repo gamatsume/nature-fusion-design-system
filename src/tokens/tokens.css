@@ -201,6 +201,11 @@
   --nf-ref-font-weight-500: 500;
   --nf-ref-font-weight-600: 600;
   --nf-ref-font-weight-700: 700;
+  --nf-ref-letter-spacing-0: 0em;
+  --nf-ref-letter-spacing-4: 0.04em;
+  --nf-ref-letter-spacing-12: 0.12em;
+  --nf-ref-letter-spacing-20: 0.2em;
+  --nf-ref-letter-spacing-minus-2: -0.02em;
   --nf-ref-line-height-120: 1.2;
   --nf-ref-line-height-140: 1.4;
   --nf-ref-line-height-150: 1.5;
@@ -211,6 +216,9 @@
   --nf-ref-radius-12: 12px;
   --nf-ref-radius-16: 16px;
   --nf-ref-radius-9999: 9999px;
+  --nf-ref-size-140: 140px;
+  --nf-ref-size-360: 360px;
+  --nf-ref-size-960: 960px;
   --nf-ref-size-1200: 1200px;
   --nf-ref-size-1440: 1440px;
   --nf-ref-spacing-4: 4px;
@@ -234,6 +242,16 @@
 /* Semantic */
 :root {
   --nf-color-scrim: var(--nf-ref-color-black);
+  --nf-component-indicator: 3px;
+  --nf-component-drawer-width: var(--nf-ref-size-360);
+  --nf-component-hero-height: 88vh;
+  --nf-component-hero-max-height: var(--nf-ref-size-960);
+  --nf-component-header-blur: 12px;
+  --nf-component-footer-column-min: var(--nf-ref-size-140);
+  --nf-component-effect-glow: 280px;
+  --nf-component-effect-afterglow: 200px;
+  --nf-component-effect-reveal: 170px;
+  --nf-component-effect-reveal-trail: 120px;
   --nf-elevation-level0: 0 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
   --nf-font-family-base: var(--nf-ref-font-family-latin), var(--nf-ref-font-family-ja), sans-serif;
   --nf-font-weight-regular: var(--nf-ref-font-weight-400);
@@ -244,6 +262,11 @@
   --nf-grid-gutter: var(--nf-ref-spacing-16);
   --nf-grid-margin: var(--nf-ref-spacing-20);
   --nf-grid-max-width: var(--nf-ref-size-1200);
+  --nf-letter-spacing-tight: var(--nf-ref-letter-spacing-minus-2);
+  --nf-letter-spacing-normal: var(--nf-ref-letter-spacing-0);
+  --nf-letter-spacing-wide: var(--nf-ref-letter-spacing-4);
+  --nf-letter-spacing-wider: var(--nf-ref-letter-spacing-12);
+  --nf-letter-spacing-widest: var(--nf-ref-letter-spacing-20);
   --nf-light-angle: 27deg;
   --nf-light-softness: 1;
   --nf-motion-shimmer-duration: var(--nf-ref-duration-150);

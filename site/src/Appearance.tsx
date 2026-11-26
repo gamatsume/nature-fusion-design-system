@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useState, type ReactNode } from 'react';
+import { Popover } from '@base-ui/react/popover';
 import { themeDefinitions } from '@nf/themes';
-import { themeNames, type Mode, type ThemeName } from '@nf/tokens';
+import { breakpoints, themeNames, type Mode, type ThemeName } from '@nf/tokens';
 
 export type ModeChoice = Mode | 'system';
 const MODE_KEY = 'nf-mode';
@@ -106,5 +107,56 @@ export function ThemeSwitch({ theme, onChange }: { theme: ThemeName; onChange: (
         </button>
       ))}
     </div>
+  );
+}
+
+const modeLabel: Record<ModeChoice, string> = { light: 'ライト', dark: 'ダーク', system: 'システム' };
+
+/** pc: theme + mode switches in a popover; the trigger shows the current theme and mode. */
+export function AppearancePopover({
+  mode,
+  theme,
+  onModeChange,
+  onThemeChange,
+}: {
+  mode: ModeChoice;
+  theme: ThemeName;
+  onModeChange: (m: ModeChoice) => void;
+  onThemeChange: (t: ThemeName) => void;
+}) {
+  const definition = themeDefinitions[theme];
+  const shown: ModeChoice = definition.modes.length === 1 ? definition.modes[0] : mode;
+  const choice = modeChoices.find((c) => c.value === shown)!;
+  // The trigger exists only on pc: close when the viewport drops below it.
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const mq = window.matchMedia(`(min-width: ${breakpoints.pc})`);
+    const close = () => !mq.matches && setOpen(false);
+    mq.addEventListener('change', close);
+    return () => mq.removeEventListener('change', close);
+  }, [open]);
+  return (
+    <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Trigger className="site-appearance__trigger" aria-label={`表示：${definition.label}・${modeLabel[shown]}`}>
+        <span aria-hidden="true">{definition.label}</span>
+        {choice.icon}
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Positioner side="bottom" align="end" sideOffset={8} className="site-appearance__positioner">
+          <Popover.Popup className="site-appearance">
+            <Popover.Title className="site-visually-hidden">表示</Popover.Title>
+            <div className="site-appearance__row">
+              <span className="site-appearance__label" aria-hidden="true">テーマ</span>
+              <ThemeSwitch theme={theme} onChange={onThemeChange} />
+            </div>
+            <div className="site-appearance__row">
+              <span className="site-appearance__label" aria-hidden="true">モード</span>
+              <ModeSwitch mode={mode} theme={theme} onChange={onModeChange} />
+            </div>
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }

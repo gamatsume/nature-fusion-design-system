@@ -5,7 +5,7 @@
 //                                            a value can be { sp, tablet, pc } per breakpoint
 //                                            or { light, dark } per mode)
 //   tokens/mode.json         → modes (:root / [data-mode] / prefers-color-scheme)
-//   tokens/themes/*.json     → themes ([data-theme]); semantic overrides + "$modes" (supported modes)
+//   tokens/themes/*.json     → themes ([data-theme]); semantic overrides + "$modes" (supported modes, first = default)
 //
 // Derived tokens: elevation.* ($type "elevation") holds a height; the box-shadow is computed
 // from light.* of the same theme × mode. motion.*.$reduced → prefers-reduced-motion values.
@@ -204,25 +204,44 @@ for (const bp of largerBps) {
   out += `\n/* ${bp} */\n@media (min-width: ${breakpoints[bp]}) {\n${block(':root', body, '  ')}}\n`;
 }
 
-// Themes: [data-theme="x"] (on <html> or any element). A theme other than base is fixed to one mode.
+// Themes: [data-theme="x"] (on <html> or any element). The theme's first mode ($modes) is its default.
+// One mode: fixed to it. Several modes: [data-mode] / prefers-color-scheme switch within the theme.
 for (const name of themeNames.slice(1)) {
   const t = themes[name];
-  if (t.modes.length !== 1) throw new Error(`themes/${name}: only one mode per theme is supported ($modes)`);
-  const [mode] = t.modes;
+  const [first] = t.modes;
+  const varies = (k, by) => new Set(by.map((x) => x())).size > 1;
+  // Tokens that differ between the theme's own modes.
+  const themeModeDep = new Set(keys.filter((k) => bps.some((b) => varies(k, t.modes.map((m) => () => css(k, name, m, b))))));
+  for (const k of themeModeDep)
+    if (t.modes.some((m) => varies(k, bps.map((b) => () => css(k, name, m, b)))))
+      throw new Error(`themes/${name}: ${semantics.get(k).name} varies by both mode and breakpoint`);
+  // Every mode token + every token that differs from base: the theme block is complete on its own.
+  const inBlock = keys.filter((k) => modeDep.has(k) || themeModeDep.has(k) || css(k, name, first, sp) !== css(k, BASE_THEME, defaultMode, sp));
+  const modeBlock = (mode, pad) =>
+    `${pad}color-scheme: ${modeDefs[mode]['color-scheme'] ?? mode};\n` + inBlock.map((k) => decl(pad, k, css(k, name, mode, sp))).join('');
   const selector = `:root[data-theme="${name}"],\n[data-theme="${name}"]`;
-  // Every mode token (fixed to the theme's mode) + every token that differs from base.
-  const inBlock = keys.filter((k) => modeDep.has(k) || css(k, name, mode, sp) !== css(k, BASE_THEME, defaultMode, sp));
-  let body = `  color-scheme: ${modeDefs[mode]['color-scheme'] ?? mode};\n`;
-  body += inBlock.map((k) => decl('  ', k, css(k, name, mode, sp))).join('');
-  out += `\n/* Theme: ${name} (${mode}) */\n${block(selector, body)}`;
+  out += `\n/* Theme: ${name} (${t.modes.length === 1 ? first : `${t.modes.join(' / ')}, default ${first}`}) */\n${block(selector, modeBlock(first, '  '))}`;
   for (const bp of largerBps) {
     const bpBody = keys
       .filter((k) =>
-        inBlock.includes(k) ? css(k, name, mode, bp) !== css(k, name, mode, sp) : css(k, name, mode, bp) !== css(k, BASE_THEME, defaultMode, bp),
+        inBlock.includes(k) ? css(k, name, first, bp) !== css(k, name, first, sp) : css(k, name, first, bp) !== css(k, BASE_THEME, defaultMode, bp),
       )
-      .map((k) => decl('    ', k, css(k, name, mode, bp)))
+      .map((k) => decl('    ', k, css(k, name, first, bp)))
       .join('');
     if (bpBody) out += `@media (min-width: ${breakpoints[bp]}) {\n${block(selector.replace(/\n/g, '\n  '), bpBody, '  ')}}\n`;
+  }
+  if (t.modes.length === 1) continue;
+  // Explicit mode on the theme element or on a descendant (wins over the base [data-mode] blocks).
+  for (const mode of t.modes) {
+    const sel = [`:root[data-theme="${name}"][data-mode="${mode}"]`, `[data-theme="${name}"][data-mode="${mode}"]`, `[data-theme="${name}"] [data-mode="${mode}"]`].join(',\n');
+    out += `\n/* Theme: ${name} × Mode: ${mode} */\n${block(sel, modeBlock(mode, '  '))}`;
+  }
+  // No data-mode: follow prefers-color-scheme.
+  for (const mode of t.modes.slice(1)) {
+    const scheme = modeDefs[mode]['color-scheme'];
+    if (scheme !== 'dark' && scheme !== 'light') continue;
+    const sel = [`:root[data-theme="${name}"]:not([data-mode])`, `:root:not([data-mode="${first}"]) [data-theme="${name}"]:not([data-mode])`].join(',\n    ');
+    out += `\n/* Theme: ${name} × Mode: ${mode} (system) */\n@media (prefers-color-scheme: ${scheme}) {\n${block(sel, modeBlock(mode, '    '), '  ')}}\n`;
   }
 }
 

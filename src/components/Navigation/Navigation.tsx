@@ -6,8 +6,8 @@ import './Navigation.css';
 export interface NavigationItem {
   label: ReactNode;
   href: string;
-  /** Current page: aria-current="page". */
-  current?: boolean;
+  /** Current page (true = aria-current="page"), or "location" = the section in view on a one-page site. */
+  current?: boolean | 'location';
   /** Router link, e.g. `<RouterLink to="/about" />`. */
   render?: ReactElement;
 }
@@ -41,7 +41,8 @@ export function Navigation({ items, className, 'aria-label': label = 'メイン'
               className="nf-navigation__link"
               href={item.href}
               render={item.render}
-              active={item.current}
+              active={item.current === true}
+              aria-current={item.current === 'location' ? 'location' : undefined}
               onClick={onNavigate}
             >
               {item.label}

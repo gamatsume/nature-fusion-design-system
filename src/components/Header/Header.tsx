@@ -26,6 +26,8 @@ export interface HeaderProps {
   navigation?: ReactElement<NavigationProps>;
   /** Extra controls at the end of the bar (search, language). */
   actions?: ReactNode;
+  /** Controls at the end of the drawer (below pc), e.g. a CTA button. Activating one closes the drawer. */
+  drawerActions?: ReactNode;
   /** Skip link target, e.g. "#main". */
   skipTo?: string;
   skipLabel?: string;
@@ -41,6 +43,7 @@ export function Header({
   logo,
   navigation,
   actions,
+  drawerActions,
   skipTo,
   skipLabel = '本文へスキップ',
   menuLabel = 'メニュー',
@@ -92,6 +95,12 @@ export function Header({
                 <NavigationPlacementContext.Provider value={{ placement: 'drawer', onNavigate: () => setOpen(false) }}>
                   {navigation}
                 </NavigationPlacementContext.Provider>
+                {drawerActions && (
+                  // click (mouse, touch, Enter / Space on a button) on an action closes the drawer
+                  <div className="nf-header__drawer-actions" onClick={() => setOpen(false)}>
+                    {drawerActions}
+                  </div>
+                )}
               </Dialog.Popup>
             </Dialog.Portal>
           </Dialog.Root>

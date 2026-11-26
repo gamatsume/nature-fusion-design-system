@@ -1,0 +1,11 @@
+{
+  "$description": "Semantic letter spacing.",
+  "letter-spacing": {
+    "$type": "dimension",
+    "tight": { "$value": "{letter-spacing.minus-2}" },
+    "normal": { "$value": "{letter-spacing.0}" },
+    "wide": { "$value": "{letter-spacing.4}" },
+    "wider": { "$value": "{letter-spacing.12}" },
+    "widest": { "$value": "{letter-spacing.20}" }
+  }
+}

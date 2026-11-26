@@ -69,7 +69,14 @@ export const items = [
 | `value` / `defaultValue` | `string \| null` | — | 選択中の値 |
 | `onValueChange` | `(value: string \| null) => void` | — | 変更時 |
 | `name` | `string` | — | フォームの名前 |
-| `required` / `disabled` | `boolean` | `false` | 必須 / 無効 |
+| `error` | `ReactNode` | — | エラーメッセージ。指定で invalid |
+| `required` / `disabled` | `boolean` | `false` | 必須（未選択時：「選択してください」）/ 無効 |
+
+## 重なり
+
+| 項目 | 値 |
+|---|---|
+| 一覧 | Dialog・ドロワーより前面（z-index 110） |
 
 ## Accessibility
 

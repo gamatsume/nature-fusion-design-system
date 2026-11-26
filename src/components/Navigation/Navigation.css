@@ -18,16 +18,16 @@
 .nf-navigation__link:active { background: color-mix(in srgb, currentColor 12%, transparent); }
 .nf-navigation__link:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
 
-/* current page: bold + a 3px primary line (bar: bottom, drawer: left) */
-.nf-navigation__link[aria-current='page'] { font-weight: var(--nf-font-weight-bold); }
-.nf-navigation__link[aria-current='page']::after {
+/* current page: bold + a primary line (indicator) (bar: bottom, drawer: left) */
+.nf-navigation__link:is([aria-current='page'], [aria-current='location']) { font-weight: var(--nf-font-weight-bold); }
+.nf-navigation__link:is([aria-current='page'], [aria-current='location'])::after {
   content: ''; position: absolute;
   border-radius: var(--nf-shape-corner-full);
   background: var(--nf-color-primary-fill);
 }
-.nf-navigation[data-placement='bar'] .nf-navigation__link[aria-current='page']::after {
-  left: var(--nf-spacing-component-l); right: var(--nf-spacing-component-l); bottom: var(--nf-spacing-component-xs); height: 3px;
+.nf-navigation[data-placement='bar'] .nf-navigation__link:is([aria-current='page'], [aria-current='location'])::after {
+  left: var(--nf-spacing-component-l); right: var(--nf-spacing-component-l); bottom: var(--nf-spacing-component-xs); height: var(--nf-component-indicator);
 }
-.nf-navigation[data-placement='drawer'] .nf-navigation__link[aria-current='page']::after {
-  left: 0; top: var(--nf-spacing-component-m); bottom: var(--nf-spacing-component-m); width: 3px;
+.nf-navigation[data-placement='drawer'] .nf-navigation__link:is([aria-current='page'], [aria-current='location'])::after {
+  left: 0; top: var(--nf-spacing-component-m); bottom: var(--nf-spacing-component-m); width: var(--nf-component-indicator);
 }

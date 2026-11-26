@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
 import '../_shared/shared.css';
@@ -35,8 +35,35 @@ export interface HeroProps {
 export function Hero({ variant, title, lead, actions, eyebrow, background, effect, headingLevel = 1, className }: HeroProps) {
   const resolved = useThemeVariant('Hero', variant, 'standard');
   const Heading = headingLevel === 1 ? 'h1' : 'h2';
+  const sectionRef = useRef<HTMLElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  // Right edge of the text (not of its boxes), as --nf-hero-text-end: the effect stays quiet up to there
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const content = contentRef.current;
+    if (!effect || !section || !content || typeof ResizeObserver === 'undefined') return;
+    const measure = () => {
+      const left = section.getBoundingClientRect().left;
+      let right = 0;
+      for (const el of Array.from(content.children)) {
+        if (el.classList.contains('nf-hero__actions')) {
+          for (const c of Array.from(el.children)) right = Math.max(right, c.getBoundingClientRect().right);
+        } else {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          right = Math.max(right, range.getBoundingClientRect().right);
+        }
+      }
+      section.style.setProperty('--nf-hero-text-end', `${Math.ceil(right - left)}px`);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(content);
+    document.fonts?.ready.then(measure);
+    return () => ro.disconnect();
+  }, [effect, title, lead, eyebrow, actions]);
   return (
-    <section className={cx('nf-hero', className)} data-variant={resolved} data-has-background={background ? true : undefined}>
+    <section ref={sectionRef} className={cx('nf-hero', className)} data-variant={resolved} data-has-background={background ? true : undefined}>
       <div className="nf-hero__background" aria-hidden="true">
         {background}
       </div>
@@ -45,7 +72,7 @@ export function Hero({ variant, title, lead, actions, eyebrow, background, effec
           {effect}
         </div>
       )}
-      <div className="nf-container nf-hero__content">
+      <div ref={contentRef} className="nf-container nf-hero__content">
         {eyebrow && <p className="nf-hero__eyebrow">{eyebrow}</p>}
         <Heading className="nf-hero__title">{title}</Heading>
         {lead && <p className="nf-hero__lead">{lead}</p>}

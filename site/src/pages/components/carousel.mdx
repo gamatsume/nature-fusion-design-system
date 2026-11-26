@@ -56,5 +56,5 @@ WAI-ARIA APG の Carousel パターン。自動再生なし。
 | 全体 | `<section aria-roledescription="carousel" aria-label={label}>` |
 | スライド | `role="group"`・`aria-roledescription="slide"`・`aria-label="n / m"`。表示中以外は `inert` |
 | 前後ボタン | `aria-label`・`aria-controls`（スライドの列） |
-| 位置 | `n / m`。`aria-live="polite"` で変更を読み上げ |
+| 位置 | `n / m`。スライドの移動が終わってから更新し、`aria-live="polite"` で読み上げ |
 | 順序 | 前後ボタン・位置 → スライド（DOM 順）。画面上はスライドの下 |

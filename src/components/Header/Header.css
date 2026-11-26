@@ -11,7 +11,7 @@
 .nf-header[data-variant='ocean'] {
   margin-bottom: calc(-1 * var(--nf-header-height));
   background: color-mix(in srgb, var(--nf-color-surface-fill) 85%, transparent);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--nf-component-header-blur));
 }
 .nf-header__inner {
   display: flex; align-items: center; gap: var(--nf-spacing-component-l);
@@ -80,7 +80,7 @@
 }
 .nf-header__drawer {
   box-sizing: border-box; position: fixed; z-index: 101; top: 0; right: 0; bottom: 0;
-  width: min(360px, calc(100vw - 48px)); overflow-y: auto;
+  width: min(var(--nf-component-drawer-width), calc(100vw - 48px)); overflow-y: auto;
   padding: var(--nf-spacing-component-m) var(--nf-spacing-component-l) var(--nf-spacing-component-xl);
   background: var(--nf-color-surface-overlay-fill); color: var(--nf-color-surface-overlay-on-fill);
   border-left: 1px solid var(--nf-color-outline-variant);
@@ -114,3 +114,11 @@
   line-height: var(--nf-typescale-title-md-line-height);
   font-weight: var(--nf-typescale-title-md-weight);
 }
+.nf-header__drawer-actions {
+  display: flex; flex-direction: column; gap: var(--nf-spacing-component-s);
+  margin-top: var(--nf-spacing-component-xl); padding: var(--nf-spacing-component-xl) var(--nf-spacing-component-l) 0;
+  border-top: 1px solid var(--nf-color-outline-variant);
+}
+/* closing: the fading layers no longer catch the next tap */
+.nf-header__backdrop[data-ending-style],
+.nf-header__drawer[data-ending-style] { pointer-events: none; }

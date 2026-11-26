@@ -7,6 +7,15 @@ import { sections } from './nav';
 import { Layout } from './Layout';
 import { Home } from './Home';
 import { mdxComponents } from './docs';
+import { DemosIndex } from './demos/DemosIndex';
+
+const Kikyo = lazy(() => import('./demos/Kikyo'));
+const WhaleSong = lazy(() => import('./demos/WhaleSong'));
+const demoPage = (Page: typeof Kikyo) => (
+  <Suspense fallback={null}>
+    <Page />
+  </Suspense>
+);
 
 const router = createBrowserRouter(
   [
@@ -28,9 +37,13 @@ const router = createBrowserRouter(
             };
           }),
         ]),
+        { path: 'demos', element: <DemosIndex /> },
         { path: '*', element: <p>ページが見つかりません。</p> },
       ],
     },
+    // Demos: full screen, outside the docs layout
+    { path: 'demos/kikyo', element: demoPage(Kikyo) },
+    { path: 'demos/whale-song', element: demoPage(WhaleSong) },
   ],
   { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
 );

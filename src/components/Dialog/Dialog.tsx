@@ -15,14 +15,16 @@ export interface DialogProps {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** After the open / close animation ends. */
+  onOpenChangeComplete?: (open: boolean) => void;
 }
 
 export const DialogClose = BaseDialog.Close;
 
 /** Modal dialog. Focus is trapped while open; Esc and the close button dismiss it. */
-export function Dialog({ trigger, title, description, children, footer, open, defaultOpen, onOpenChange }: DialogProps) {
+export function Dialog({ trigger, title, description, children, footer, open, defaultOpen, onOpenChange, onOpenChangeComplete }: DialogProps) {
   return (
-    <BaseDialog.Root open={open} defaultOpen={defaultOpen} onOpenChange={(o) => onOpenChange?.(o)}>
+    <BaseDialog.Root open={open} defaultOpen={defaultOpen} onOpenChange={(o) => onOpenChange?.(o)} onOpenChangeComplete={onOpenChangeComplete}>
       {trigger && <BaseDialog.Trigger render={trigger} />}
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className="nf-dialog__backdrop" />

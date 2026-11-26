@@ -1,0 +1,43 @@
+{
+  "$description": "Dimensions shared by components (not spacing). Heights of controls stay in component CSS (see nf-build exceptions).",
+  "component": {
+    "$type": "dimension",
+    "indicator": {
+      "$value": "3px",
+      "$description": "Current page / active tab line (Navigation, Tabs)."
+    },
+    "drawer-width": {
+      "$value": "{size.360}",
+      "$description": "Header drawer. Capped by the viewport minus 48px."
+    },
+    "hero-height": {
+      "$value": "88vh",
+      "$description": "Full-bleed Hero (ocean) min height, capped by hero-max-height."
+    },
+    "hero-max-height": { "$value": "{size.960}" },
+    "header-blur": {
+      "$value": "12px",
+      "$description": "Backdrop blur of translucent headers (ocean)."
+    },
+    "footer-column-min": {
+      "$value": "{size.140}",
+      "$description": "Min width of a Footer link column (SP)."
+    },
+    "effect-glow": {
+      "$value": "280px",
+      "$description": "Radius of the light around the pointer (Noctiluca)."
+    },
+    "effect-afterglow": {
+      "$value": "200px",
+      "$description": "Radius of the trailing light (Noctiluca)."
+    },
+    "effect-reveal": {
+      "$value": "170px",
+      "$description": "Radius of the area where the pattern shows around the pointer (Noctiluca)."
+    },
+    "effect-reveal-trail": {
+      "$value": "120px",
+      "$description": "Radius of the pattern area around the trail (Noctiluca)."
+    }
+  }
+}

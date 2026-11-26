@@ -50,6 +50,15 @@ export const exampleCode = `
   dont="主要アクションを左端に置く。"
 />
 
+## レイアウト
+
+| 項目 | 値 |
+|---|---|
+| 幅 | 最大 560px（画面幅 − 32px まで） |
+| 高さ | 最大で画面の高さ − 32px |
+| 画面より高いとき | タイトル・説明・フッターは固定。本文だけがスクロール |
+| 閉じるアニメーション中 | 背景と本体はタップを受けない |
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -61,6 +70,7 @@ export const exampleCode = `
 | `footer` | `ReactNode` | 「閉じる」ボタン | 操作ボタン |
 | `open` / `defaultOpen` | `boolean` | `false` | 開閉 |
 | `onOpenChange` | `(open: boolean) => void` | — | 開閉時 |
+| `onOpenChangeComplete` | `(open: boolean) => void` | — | 開閉のアニメーション終了時 |
 
 ### DialogClose
 

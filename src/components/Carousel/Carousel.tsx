@@ -1,4 +1,4 @@
-import { Children, useId, useState, type CSSProperties, type ReactNode } from 'react';
+import { Children, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
@@ -47,6 +47,22 @@ export function Carousel({
   const [inner, setInner] = useState(defaultIndex);
   const current = Math.min(Math.max(index ?? inner, 0), Math.max(count - 1, 0));
   const trackId = useId();
+  // The position text ("2 / 4") changes when the slide has arrived, not when it starts moving
+  const track = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(current);
+  useEffect(() => {
+    const el = track.current;
+    if (!el || shown === current) return;
+    const ms = parseFloat(getComputedStyle(el).transitionDuration) * 1000 || 0;
+    if (!ms) return setShown(current);
+    const done = () => setShown(current);
+    el.addEventListener('transitionend', done, { once: true });
+    const timer = setTimeout(done, ms + 50);
+    return () => {
+      el.removeEventListener('transitionend', done);
+      clearTimeout(timer);
+    };
+  }, [current, shown]);
 
   const go = (to: number) => {
     const next = (to + count) % count; // wraps around
@@ -68,7 +84,7 @@ export function Carousel({
             <ChevronLeftIcon width={20} height={20} />
           </BaseButton>
           <p className="nf-carousel__position" aria-live="polite" aria-atomic="true">
-            {current + 1} / {count}
+            {shown + 1} / {count}
           </p>
           <BaseButton className="nf-carousel__button" aria-label={nextLabel} aria-controls={trackId} onClick={() => go(current + 1)}>
             <ChevronRightIcon width={20} height={20} />
@@ -76,7 +92,7 @@ export function Carousel({
         </div>
       )}
       <div className="nf-carousel__viewport">
-        <div id={trackId} className="nf-carousel__track" style={{ '--nf-carousel-index': current } as CSSProperties}>
+        <div ref={track} id={trackId} className="nf-carousel__track" style={{ '--nf-carousel-index': current } as CSSProperties}>
           {slides.map((slide, i) => (
             <div
               key={i}

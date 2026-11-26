@@ -18,6 +18,12 @@ export function Home() {
             </Link>
           </li>
         ))}
+        <li>
+          <Link to="/demos" className="home-card">
+            <h2>Demos</h2>
+            <p>Theme ごとのウェブサイトのサンプル</p>
+          </Link>
+        </li>
       </ul>
     </div>
   );

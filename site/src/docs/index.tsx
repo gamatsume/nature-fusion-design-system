@@ -10,6 +10,8 @@ import spacingSrc from '../../../tokens/semantic/spacing.json';
 import shapeSrc from '../../../tokens/semantic/shape.json';
 import elevationSrc from '../../../tokens/semantic/elevation.json';
 import motionSrc from '../../../tokens/semantic/motion.json';
+import componentSrc from '../../../tokens/semantic/component.json';
+import letterSpacingSrc from '../../../tokens/semantic/letter-spacing.json';
 
 /** tokens/themes/*.json by theme name. */
 const themeSrc = Object.fromEntries(
@@ -261,7 +263,7 @@ const joinRefs = (names: string[]) => {
 
 /* ---------- primitives ---------- */
 
-type PrimitiveGroup = 'font-size' | 'spacing' | 'radius' | 'line-height' | 'font-weight' | 'font-family' | 'duration' | 'easing' | 'size';
+type PrimitiveGroup = 'font-size' | 'spacing' | 'radius' | 'line-height' | 'font-weight' | 'font-family' | 'duration' | 'easing' | 'size' | 'letter-spacing';
 
 /** Table of one primitive group (--nf-ref-*). */
 export function PrimitiveTable({ group }: { group: PrimitiveGroup }) {
@@ -347,7 +349,11 @@ export function ColorPaletteGrid() {
 /* ---------- semantic: color ---------- */
 
 type ColorEntry = ByMode | { fill: ByMode; 'on-fill': ByMode };
-const colorValues = tokens.color as unknown as Record<string, ColorEntry>;
+/** Same value in every mode → { light, dark } shape. */
+const byMode = (v: unknown) => (typeof v === 'string' ? (Object.fromEntries(modes.map((m) => [m, v])) as ByMode) : v);
+const colorValues = Object.fromEntries(
+  Object.entries(tokens.color).map(([k, v]) => [k, v && typeof v === 'object' && 'fill' in v ? { fill: byMode(v.fill), 'on-fill': byMode(v['on-fill']) } : byMode(v)]),
+) as Record<string, ColorEntry>;
 const modeLabel: Record<Mode, string> = { light: 'Light', dark: 'Dark' };
 
 interface ColorRow {
@@ -373,7 +379,7 @@ const colorGroups: Record<string, ColorRow[]> = {
   text: [
     { role: 'surface', part: 'on-fill', use: '本文・見出し・アイコン', textOn: 'surface' },
     { role: 'on-surface-variant', use: '補足文・placeholder・補助アイコン', textOn: 'surface' },
-    { role: 'inverse-primary', use: 'inverse-surface 上の強調・リンク', textOn: 'inverse-surface' },
+    { role: 'inverse-primary', use: 'inverse-surface 上の強調・リンク向け', textOn: 'inverse-surface' },
   ],
   border: [
     { role: 'outline', use: '入力欄・チェックボックス・Secondary ボタンの枠' },
@@ -382,10 +388,10 @@ const colorGroups: Record<string, ColorRow[]> = {
   action: [
     { role: 'primary', use: 'Primary ボタン・選択中の状態・フォーカスリング' },
     { role: 'primary-container', use: '弱い強調の面（お知らせ・バッジ）' },
-    { role: 'secondary', use: 'primary に次ぐ強調' },
-    { role: 'secondary-container', use: '弱い補助の強調（タグ向け）' },
-    { role: 'tertiary', use: 'primary と対比させるアクセント' },
-    { role: 'tertiary-container', use: '弱いアクセント（ハイライト向け）' },
+    { role: 'secondary', use: 'primary に次ぐ強調・イラストの補助色' },
+    { role: 'secondary-container', use: 'タグ（分類・状態）' },
+    { role: 'tertiary', use: 'primary と対比させるアクセント（見出し上のラベル・数値の単位・Effect の光）' },
+    { role: 'tertiary-container', use: '目立たせるタグ（新着など）' },
   ],
   status: [
     { role: 'error', use: 'エラーの文字・枠・必須マーク' },
@@ -442,41 +448,58 @@ function ColorSample({ row, mode }: { row: ColorRow; mode: Mode }) {
   return <span className="doc-color-sample" style={{ background: value[mode] }} title={modeLabel[mode]} />;
 }
 
-/** Semantic colors of one group: sample (light / dark), use, token, value (primitive + hex). */
+/** Semantic colors of one group: sample (light / dark), use, token, value (primitive + hex).
+ *  One table row per token (fill / on-fill), so a token and its values always share a row. */
 export function ColorTokenTable({ group }: { group: ColorGroup }) {
+  const head = ['見本（L / D）', '用途', 'トークン', '値（L ライト / D ダーク）'];
+  const labels = ['見本（L / D）', '用途', 'トークン', '値（L / D）'];
   return (
-    <Table
-      className="doc-color-table"
-      stack
-      head={['見本（L / D）', '用途', 'トークン', '値（L ライト / D ダーク）']}
-      labels={['見本（L / D）', '用途', 'トークン', '値（L / D）']}
-      rows={colorGroups[group].map((row) => {
-        const parts = colorParts(row);
-        const base = `--nf-color-${row.role}`;
-        const suffixes = parts.map((p) => p.name.slice(base.length)).filter(Boolean);
-        return [
-          <span className="doc-color-samples" aria-hidden="true">
-            {modes.map((t) => <ColorSample key={t} row={row} mode={t} />)}
-          </span>,
-          <span className="doc-color-use">{withCode(row.use)}</span>,
-          <span className="doc-token" data-pair={suffixes.length > 0 || undefined}>
-            {parts.map((p) => <code key={p.name} className="doc-name">{breakable(p.name)}</code>)}
-          </span>,
-          <span className="doc-values">
-            {parts.map((p) => (
-              <span key={p.name} className="doc-values__part">
-                {suffixes.length > 0 && <span className="doc-values__label">{p.name.slice(base.length)}</span>}
-                {p.values.map((v) => (
-                  <span key={v.mode} className="doc-value">
-                    {modeLabel[v.mode][0]} {v.ref} {v.hex}
-                  </span>
-                ))}
-              </span>
-            ))}
-          </span>,
-        ];
-      })}
-    />
+    <ScrollRegion className="doc-table-wrap">
+      <table className="doc-table doc-color-table" data-stack>
+        <thead>
+          <tr>{head.map((h) => <th key={h}>{h}</th>)}</tr>
+        </thead>
+        {colorGroups[group].map((row) => {
+          const parts = colorParts(row);
+          return (
+            <tbody key={`${row.role}-${row.part ?? ''}`} className="doc-color-group">
+              {parts.map((p, i) => (
+                <tr key={p.name}>
+                  {i === 0 && (
+                    <>
+                      <td rowSpan={parts.length} data-label={labels[0]}>
+                        <span className="doc-cell">
+                          <span className="doc-color-samples" aria-hidden="true">
+                            {modes.map((t) => <ColorSample key={t} row={row} mode={t} />)}
+                          </span>
+                        </span>
+                      </td>
+                      <td rowSpan={parts.length} data-label={labels[1]}>
+                        <span className="doc-cell"><span className="doc-color-use">{withCode(row.use)}</span></span>
+                      </td>
+                    </>
+                  )}
+                  <td className="doc-color-part" data-label={labels[2]}>
+                    <span className="doc-cell"><code className="doc-name">{breakable(p.name)}</code></span>
+                  </td>
+                  <td className="doc-color-part" data-label={labels[3]}>
+                    <span className="doc-cell">
+                      <span className="doc-values">
+                        {p.values.map((v) => (
+                          <span key={v.mode} className="doc-value">
+                            {modeLabel[v.mode][0]} {v.ref} {v.hex}
+                          </span>
+                        ))}
+                      </span>
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          );
+        })}
+      </table>
+    </ScrollRegion>
   );
 }
 
@@ -491,18 +514,18 @@ const roles = Object.keys(tokens.typescale) as Role[];
 const typeSrc = typescaleSrc.typescale as unknown as Record<Role, Record<'size' | 'line-height' | 'weight', Src>>;
 
 const typeUse: Record<Role, string> = {
-  'display-lg': 'ヒーローの見出し（大）',
-  'display-md': 'ヒーローの見出し（中）',
-  'display-sm': 'ヒーローの見出し（小）',
+  'display-lg': '特大の数値（SP）',
+  'display-md': 'Hero（ocean）の見出し・大きな数値',
+  'display-sm': 'Hero（standard）の見出し・強調する見出し・数値',
   headline: 'ページ見出し（h1）',
   'title-lg': 'セクション見出し（h2）・ダイアログのタイトル',
   'title-md': '小見出し（h3）・カード見出し',
-  'body-lg': '長文の本文向け',
+  'body-lg': 'リード文（Hero・セクションの導入）',
   'body-md': '本文・入力値・選択肢',
   'body-sm': 'フォームの補足・エラーメッセージ・注記',
   'label-lg': 'ボタン（m）・フォームラベル・タブ・アコーディオン',
   'label-md': 'ボタン（s）',
-  'label-sm': 'バッジ・キャプション向け',
+  'label-sm': 'タグ・画像のキャプション・補足のラベル',
 };
 
 /** Type roles at the current breakpoint. */
@@ -547,6 +570,32 @@ export function TypescaleTable() {
           </span>,
         ];
       })}
+    />
+  );
+}
+
+const letterSpacingUse: Record<string, string> = {
+  tight: '大きな数値（display）',
+  normal: '本文・既定',
+  wide: '和文の見出し・ロゴ',
+  wider: '小さなラベル（列見出し・番号）',
+  widest: '英字の小見出し（大文字）',
+};
+const letterSpacingSrcEntries = letterSpacingSrc['letter-spacing'] as unknown as Record<string, Src>;
+
+/** Letter spacing: sample, token, use, value, primitive. */
+export function LetterSpacingTable() {
+  return (
+    <Table
+      stack
+      head={['見本', 'トークン', '用途', '値', '参照元']}
+      rows={Object.entries(tokens['letter-spacing']).map(([name, v]) => [
+        <span style={{ letterSpacing: `var(--nf-letter-spacing-${name})` }}>NATURE 自然</span>,
+        <code className="doc-name">--nf-letter-spacing-{name}</code>,
+        <Use>{letterSpacingUse[name]}</Use>,
+        String(v),
+        <Ref>{srcValue(letterSpacingSrcEntries[name])}</Ref>,
+      ])}
     />
   );
 }
@@ -619,12 +668,64 @@ export function ComponentSpacingTable() {
   );
 }
 
+const componentSizeUse: Record<string, string> = {
+  indicator: '現在ページ・選択中タブの線（Navigation・Tabs）',
+  'drawer-width': 'Header のドロワーの幅',
+  'hero-height': '全幅 Hero（ocean）の最小の高さ',
+  'hero-max-height': '`hero-height` の上限',
+  'header-blur': '半透明 Header（ocean）の背景のぼかし',
+  'footer-column-min': 'Footer のリンク列の最小幅（SP）',
+  'effect-glow': 'Effect：ポインター周りの光の半径',
+  'effect-afterglow': 'Effect：残光の半径',
+  'effect-reveal': 'Effect：ポインター周りで模様が見える範囲',
+  'effect-reveal-trail': 'Effect：残光の周りで模様が見える範囲',
+};
+
+const componentSizeSrc = componentSrc.component as unknown as Record<string, Src>;
+
+/** One scale for every size bar (1/4); longer than the cap = cut, with a break mark. */
+const SIZE_SCALE = 0.25;
+const SIZE_CAP = 120;
+const SizeBar = ({ px: v }: { px: number }) => {
+  const w = v * SIZE_SCALE;
+  return (
+    <span
+      className="doc-size-bar"
+      data-clipped={w > SIZE_CAP || undefined}
+      style={{ width: `${Math.max(1, Math.min(w, SIZE_CAP))}px` }}
+      aria-hidden="true"
+    />
+  );
+};
+
+/** Shared component dimensions (--nf-component-*): sample, token, use, value, primitive. */
+export function ComponentSizeTable() {
+  return (
+    <Table
+      stack
+      className="doc-spacing-table"
+      head={['見本', 'トークン', '用途', '値', '参照元']}
+      rows={Object.entries(tokens.component).map(([name, v]) => {
+        const value = String(v);
+        const src = componentSizeSrc[name].$value as string;
+        return [
+          value.endsWith('px') ? <SizeBar px={parseFloat(value)} /> : <span className="doc-muted">—</span>,
+          <code className="doc-name">{breakable(`--nf-component-${name}`)}</code>,
+          <Use>{withCode(componentSizeUse[name])}</Use>,
+          px(value),
+          src.startsWith('{') ? <Ref>{refName(src)}</Ref> : <span className="doc-muted">—</span>,
+        ];
+      })}
+    />
+  );
+}
+
 const shapeSrcEntries = shapeSrc.shape as unknown as Record<string, Src>;
 const shapeUse: Record<string, string> = {
   'corner-none': '角を丸めない面（全幅の帯・表）',
   'corner-xs': 'チェックボックス・リンクのフォーカス枠',
   'corner-s': '入力欄・セレクトのポップアップ',
-  'corner-m': 'カード・パネル向け',
+  'corner-m': 'カード・カルーセル・画像',
   'corner-l': 'ダイアログ',
   'corner-full': 'ボタン・ラジオ・アイコンボタン',
 };
@@ -851,7 +952,7 @@ export function ThemeTable() {
   return (
     <Table
       stack
-      head={['Theme', '情景', 'Mode', '指定']}
+      head={['Theme', '情景', '対応 Mode', '指定']}
       rows={themeNames.map((name) => [
         <span className="doc-lines">
           <code className="doc-name">{name}</code>

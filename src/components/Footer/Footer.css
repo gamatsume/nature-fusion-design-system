@@ -37,13 +37,15 @@
 .nf-footer__description { margin: var(--nf-spacing-component-s) 0 0; color: var(--nf-color-on-surface-variant); max-width: 40ch; }
 .nf-footer__nav {
   display: grid; gap: var(--nf-spacing-xs);
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(var(--nf-component-footer-column-min), 1fr));
 }
+/* column title: smaller, spaced and muted, so it reads apart from the links */
 .nf-footer__group-title {
   margin: 0;
-  font-size: var(--nf-typescale-label-md-size);
-  line-height: var(--nf-typescale-label-md-line-height);
-  font-weight: var(--nf-font-weight-semibold);
+  font-size: var(--nf-typescale-label-sm-size);
+  line-height: var(--nf-typescale-label-sm-line-height);
+  font-weight: var(--nf-font-weight-bold);
+  letter-spacing: var(--nf-letter-spacing-wider);
   color: var(--nf-color-on-surface-variant);
 }
 .nf-footer__links { margin: 0; padding: 0; list-style: none; }
@@ -51,6 +53,7 @@
 .nf-footer__links li + li { margin-top: var(--nf-spacing-component-xs); }
 .nf-footer__link {
   display: inline-flex; align-items: center; min-height: 36px;
+  font-size: var(--nf-typescale-body-md-size); line-height: var(--nf-typescale-body-md-line-height);
   color: inherit; text-decoration: none; border-radius: var(--nf-shape-corner-xs);
 }
 .nf-footer__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }

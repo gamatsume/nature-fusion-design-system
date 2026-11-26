@@ -32,10 +32,11 @@ export const sections: Section[] = [
   {
     id: 'styles',
     label: 'Styles',
-    description: 'タイポグラフィ・余白・カラー・動きなど',
+    description: 'タイポグラフィ・余白・寸法・カラー・動きなど',
     pages: [
       { slug: 'typography', title: 'Typography', load: () => import('./pages/styles/typography.mdx') },
       { slug: 'spacing', title: 'Spacing', load: () => import('./pages/styles/spacing.mdx') },
+      { slug: 'size', title: 'Size', load: () => import('./pages/styles/size.mdx') },
       { slug: 'breakpoints', title: 'Breakpoints', load: () => import('./pages/styles/breakpoints.mdx') },
       { slug: 'color', title: 'Color', load: () => import('./pages/styles/color.mdx') },
       { slug: 'shape', title: 'Shape', load: () => import('./pages/styles/shape.mdx') },
@@ -49,6 +50,7 @@ export const sections: Section[] = [
     description: '自然の情景ごとの Theme',
     pages: [
       { slug: 'overview', title: 'Overview', load: () => import('./pages/themes/overview.mdx') },
+      { slug: 'base', title: 'Base', load: () => import('./pages/themes/base.mdx') },
       { slug: 'ocean', title: 'Ocean', load: () => import('./pages/themes/ocean.mdx') },
     ],
   },
@@ -82,6 +84,7 @@ export const sections: Section[] = [
       { slug: 'overview', title: 'Overview', load: () => import('./pages/effects/overview.mdx') },
       { slug: 'pointer-follow', title: 'pointerFollow', load: () => import('./pages/effects/pointer-follow.mdx') },
       { slug: 'noctiluca', title: 'Noctiluca', load: () => import('./pages/effects/noctiluca.mdx') },
+      { slug: 'komorebi', title: 'Komorebi', load: () => import('./pages/effects/komorebi.mdx') },
     ],
   },
   {

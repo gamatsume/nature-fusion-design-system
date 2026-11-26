@@ -1,5 +1,6 @@
-import { useRef } from 'react';
+import { useMemo, useRef, type CSSProperties } from 'react';
 import type { MotionName } from '../tokens';
+import { pointCloud, useIntroSweep } from './intro';
 import { usePointerFollow } from './pointerFollow';
 import './effects.css';
 
@@ -24,10 +25,21 @@ declare module '../themes/defineTheme' {
 export function Noctiluca({ follow = 'current', trail = 'swell', className }: NoctilucaProps) {
   const ref = useRef<HTMLDivElement>(null);
   const enabled = usePointerFollow(ref, { follow, trail });
+  // first view: one sweep of light, to show it reacts (not under reduced motion / touch)
+  useIntroSweep(ref, enabled, 'swell', 4);
+  const style = useMemo(
+    () =>
+      ({
+        '--nf-noctiluca-dots-a': pointCloud(293, 130, 3, [0.9, 2.4]),
+        '--nf-noctiluca-dots-b': pointCloud(409, 150, 11, [0.7, 1.8]),
+      }) as CSSProperties,
+    [],
+  );
   return (
     <div
       ref={ref}
       className={['nf-effect', 'nf-noctiluca', className].filter(Boolean).join(' ')}
+      style={style}
       data-enabled={enabled || undefined}
       aria-hidden="true"
     >
