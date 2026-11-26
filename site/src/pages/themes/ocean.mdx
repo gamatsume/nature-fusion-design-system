@@ -1,0 +1,53 @@
+import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable } from '../../docs';
+import { SampleSite, SampleCarousel } from '../../docs/samples';
+
+<PageHeader title="Ocean" status="beta" lead="クジラが泳ぐ、大きく冷たい海。" />
+
+| 項目 | 値 |
+|---|---|
+| 指定 | `<html data-theme="ocean">` / `<NatureTheme theme="ocean">` |
+| Mode | dark のみ |
+
+## Color
+
+<ThemeTokenTable theme="ocean" group="color" />
+
+## Light
+
+<ThemeTokenTable theme="ocean" group="light" />
+
+## Elevation
+
+<ThemeTokenTable theme="ocean" group="elevation" />
+
+## Motion
+
+<MotionTable theme="ocean" />
+
+## Grid
+
+<GridTable theme="ocean" />
+
+## 既定コンポーネント
+
+| コンポーネント | 既定のバリアント |
+|---|---|
+| [Header](/components/header) | `ocean` |
+| [Footer](/components/footer) | `ocean` |
+| [Hero](/components/hero) | `ocean` |
+| [Card](/components/card) | `standard` |
+| [Carousel](/components/carousel) | `standard` |
+
+<Preview flush theme="ocean">
+  <SampleSite />
+</Preview>
+
+<Preview column theme="ocean">
+  <SampleCarousel />
+</Preview>
+
+## Effect
+
+| Effect | 定義 |
+|---|---|
+| [Noctiluca](/effects/noctiluca) | 夜光虫。ポインタがかき混ぜた水が光る |

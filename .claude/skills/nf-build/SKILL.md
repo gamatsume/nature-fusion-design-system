@@ -10,7 +10,7 @@ description: Nature Fusion Design System の制作役の手順。指揮官の指
 - `CLAUDE.md`、`WRITING_RULES.md` に従う。
 - トークンは `tokens/**/*.json` だけを編集 → `npm run tokens`。生成物 `src/tokens/*` は触らない。
 - 色・余白・文字・角丸はセマンティックトークン（`--nf-*`）だけを使う。`--nf-ref-*` と生の値は使わない。
-  - 例外：1px / 2px の線、outline-offset、アイコンサイズ、高さ（s 36 / m 48 / 項目 44 / Accordion 56）
+  - 例外：1px / 2px の線、outline-offset、アイコンサイズ、高さ（s 36 / m 48 / 項目 44 / Accordion 56 / Header 64）
 - 振る舞いとアクセシビリティは Base UI に任せる。独自に ARIA を足すのは Base UI が持たないものだけ。
 
 ## コンポーネントの構成

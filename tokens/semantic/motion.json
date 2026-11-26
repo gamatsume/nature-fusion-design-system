@@ -1,0 +1,108 @@
+{
+  "$description": "Named motion sets. Each set = duration, easing, distance (translate), from / to (elevation at start / end). $reduced = values under prefers-reduced-motion.",
+  "motion": {
+    "shimmer": {
+      "$reduced": {
+        "duration": "{duration.100}"
+      },
+      "duration": {
+        "$value": "{duration.150}"
+      },
+      "easing": {
+        "$value": "{easing.out}"
+      },
+      "distance": {
+        "$value": "0px"
+      },
+      "from": {
+        "$value": "{elevation.level0}"
+      },
+      "to": {
+        "$value": "{elevation.level0}"
+      }
+    },
+    "surface": {
+      "$reduced": {
+        "duration": "{duration.100}",
+        "distance": "0px"
+      },
+      "duration": {
+        "$value": "{duration.200}"
+      },
+      "easing": {
+        "$value": "{easing.out}"
+      },
+      "distance": {
+        "$value": "{spacing.4}"
+      },
+      "from": {
+        "$value": "{elevation.level0}"
+      },
+      "to": {
+        "$value": "{elevation.level1}"
+      }
+    },
+    "swell": {
+      "$reduced": {
+        "duration": "{duration.100}",
+        "distance": "0px"
+      },
+      "duration": {
+        "$value": "{duration.250}"
+      },
+      "easing": {
+        "$value": "{easing.out}"
+      },
+      "distance": {
+        "$value": "{spacing.16}"
+      },
+      "from": {
+        "$value": "{elevation.level0}"
+      },
+      "to": {
+        "$value": "{elevation.level2}"
+      }
+    },
+    "settle": {
+      "$reduced": {
+        "duration": "{duration.100}",
+        "distance": "0px"
+      },
+      "duration": {
+        "$value": "{duration.150}"
+      },
+      "easing": {
+        "$value": "{easing.in}"
+      },
+      "distance": {
+        "$value": "{spacing.4}"
+      },
+      "from": {
+        "$value": "{elevation.level1}"
+      },
+      "to": {
+        "$value": "{elevation.level0}"
+      }
+    },
+    "current": {
+      "$reduced": {
+        "duration": "{duration.0}"
+      },
+      "duration": {
+        "$value": "{duration.200}"
+      },
+      "easing": {
+        "$value": "{easing.in-out}"
+      },
+      "distance": {
+        "$value": "0px"
+      },
+      "from": {
+        "$value": "{elevation.level0}"
+      },
+      "to": {
+        "$value": "{elevation.level0}"
+      }
+    }
+  }
+}

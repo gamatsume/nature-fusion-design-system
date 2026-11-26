@@ -1,0 +1,8 @@
+{
+  "$description": "Primitive sizes (px) for layout widths. Use via semantic grid.",
+  "size": {
+    "$type": "dimension",
+    "1200": { "$value": "1200px" },
+    "1440": { "$value": "1440px" }
+  }
+}

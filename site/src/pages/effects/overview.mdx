@@ -1,0 +1,53 @@
+import { PageHeader } from '../../docs';
+
+<PageHeader title="Effects" status="beta" lead="自然の動きを足す装飾の層。" />
+
+## 構成
+
+<div className="doc-tables">
+
+| 層 | 定義 | 例 |
+|---|---|---|
+| プリミティブ | 機能。値を CSS 変数で出す | [pointerFollow](/effects/pointer-follow) |
+| 名前付き Effect | プリミティブ＋表現。自然の名前 | [Noctiluca（夜光虫）](/effects/noctiluca) |
+
+| 名前付き Effect | プリミティブ | 既定の Theme |
+|---|---|---|
+| `Noctiluca` | `pointerFollow` | ocean |
+
+</div>
+
+## 使い方
+
+```tsx
+import { Hero } from '@nature-fusion/design-system';
+import { ThemeEffect } from '@nature-fusion/design-system/effects';
+
+<Hero title="…" effect={<ThemeEffect />} />
+```
+
+<div className="doc-tables">
+
+| API | 定義 |
+|---|---|
+| `<ThemeEffect />` | 現在の Theme の既定 Effect。なければ何も出さない |
+| `useThemeEffect()` | `{ name, Component }` または `undefined` |
+| `effects` | 名前 → コンポーネント |
+
+</div>
+
+| エントリ | CSS |
+|---|---|
+| `@nature-fusion/design-system/effects` | `styles.css` に含む |
+
+## 共通ルール
+
+| 項目 | ルール |
+|---|---|
+| 無効 | `prefers-reduced-motion: reduce`・`pointer: coarse`（タッチ端末） |
+| 読み上げ | `aria-hidden="true"` |
+| 操作 | `pointer-events: none` |
+| 重なり | 本文の後ろ（Hero の `effect` の層） |
+| 明るさ | 光（glow）は中心で不透明度 9%、点は 35〜50% |
+| 停止 | 止まっているときと画面外では描画しない |
+| 動き | Motion トークンの duration で追従の遅れを決める |

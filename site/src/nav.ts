@@ -32,14 +32,24 @@ export const sections: Section[] = [
   {
     id: 'styles',
     label: 'Styles',
-    description: 'タイポグラフィ・余白・カラーなど',
+    description: 'タイポグラフィ・余白・カラー・動きなど',
     pages: [
       { slug: 'typography', title: 'Typography', load: () => import('./pages/styles/typography.mdx') },
       { slug: 'spacing', title: 'Spacing', load: () => import('./pages/styles/spacing.mdx') },
       { slug: 'breakpoints', title: 'Breakpoints', load: () => import('./pages/styles/breakpoints.mdx') },
       { slug: 'color', title: 'Color', load: () => import('./pages/styles/color.mdx') },
       { slug: 'shape', title: 'Shape', load: () => import('./pages/styles/shape.mdx') },
+      { slug: 'motion', title: 'Motion', load: () => import('./pages/styles/motion.mdx') },
       { slug: 'grid', title: 'Grid', load: () => import('./pages/styles/grid.mdx') },
+    ],
+  },
+  {
+    id: 'themes',
+    label: 'Themes',
+    description: '自然の情景ごとの Theme',
+    pages: [
+      { slug: 'overview', title: 'Overview', load: () => import('./pages/themes/overview.mdx') },
+      { slug: 'ocean', title: 'Ocean', load: () => import('./pages/themes/ocean.mdx') },
     ],
   },
   {
@@ -57,6 +67,21 @@ export const sections: Section[] = [
       { slug: 'accordion', title: 'Accordion', load: () => import('./pages/components/accordion.mdx') },
       { slug: 'tabs', title: 'Tabs', load: () => import('./pages/components/tabs.mdx') },
       { slug: 'dialog', title: 'Dialog', load: () => import('./pages/components/dialog.mdx') },
+      { slug: 'header', title: 'Header', load: () => import('./pages/components/header.mdx') },
+      { slug: 'footer', title: 'Footer', load: () => import('./pages/components/footer.mdx') },
+      { slug: 'hero', title: 'Hero', load: () => import('./pages/components/hero.mdx') },
+      { slug: 'card', title: 'Card', load: () => import('./pages/components/card.mdx') },
+      { slug: 'carousel', title: 'Carousel', load: () => import('./pages/components/carousel.mdx') },
+    ],
+  },
+  {
+    id: 'effects',
+    label: 'Effects',
+    description: '自然の動きを足す装飾',
+    pages: [
+      { slug: 'overview', title: 'Overview', load: () => import('./pages/effects/overview.mdx') },
+      { slug: 'pointer-follow', title: 'pointerFollow', load: () => import('./pages/effects/pointer-follow.mdx') },
+      { slug: 'noctiluca', title: 'Noctiluca', load: () => import('./pages/effects/noctiluca.mdx') },
     ],
   },
   {

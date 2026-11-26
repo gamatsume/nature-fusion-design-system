@@ -1,0 +1,44 @@
+import { PageHeader, Preview } from '../../docs';
+import { EffectStage } from '../../docs/samples';
+import { Noctiluca } from '@nf/effects';
+
+<PageHeader title="Noctiluca" status="beta" lead="夜光虫。ポインタがかき混ぜた水が光る。" />
+
+<Preview flush theme="ocean">
+  <EffectStage>
+    <Noctiluca />
+    <p style={{ position: 'relative', margin: 0 }}>Noctiluca</p>
+  </EffectStage>
+</Preview>
+
+```tsx
+<Hero title="…" effect={<Noctiluca />} />
+```
+
+| 項目 | 値 |
+|---|---|
+| プリミティブ | `pointerFollow` |
+| 既定の Theme | ocean |
+| 追従 | `current` |
+| 残光 | `swell` |
+| 現れる・消える | `swell` の duration・easing |
+
+## 表現
+
+| 層 | 定義 |
+|---|---|
+| 光 | ポインタ中心の半径 280px のぼかし。`primary-fill` 中心 9% → 30% の位置で 6% |
+| 残光 | 遅れて追う2つ目の点に半径 200px のぼかし。`tertiary-fill` 6% |
+| 夜光虫 | 3層の点（半径 0.8〜1.8px・不透明度 35〜50%）。ポインタ周り 170px・残光周り 120px に表示。層ごとにポインタと逆へわずかにずれる |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `follow` | `MotionName` | `'current'` | 追従の遅れ |
+| `trail` | `MotionName` | `'swell'` | 残光の遅れ |
+| `className` | `string` | — | |
+
+## Accessibility
+
+[Effects の共通ルール](/effects/overview)。

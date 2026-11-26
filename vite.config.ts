@@ -8,7 +8,12 @@ export default defineConfig({
     dts({ tsconfigPath: './tsconfig.build.json', rollupTypes: true }),
   ],
   build: {
-    lib: { entry: 'src/index.ts', formats: ['es'], fileName: 'index' },
+    lib: {
+      entry: { index: 'src/index.ts', effects: 'src/effects/index.ts' },
+      formats: ['es'],
+      fileName: (_format, name) => `${name}.js`,
+      cssFileName: 'index',
+    },
     rollupOptions: {
       external: [/^react($|\/)/, /^react-dom($|\/)/, /^@base-ui\/react($|\/)/],
     },

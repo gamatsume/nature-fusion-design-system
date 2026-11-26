@@ -23,7 +23,9 @@
   height: 3px; border-radius: 3px 3px 0 0;
   width: var(--active-tab-width); translate: var(--active-tab-left) 0;
   background: var(--nf-color-primary-fill);
-  transition: translate 0.2s, width 0.2s;
+  transition:
+    translate var(--nf-motion-current-duration) var(--nf-motion-current-easing),
+    width var(--nf-motion-current-duration) var(--nf-motion-current-easing);
 }
 .nf-tabs__panel {
   padding: var(--nf-spacing-component-l);
@@ -31,7 +33,3 @@
   line-height: var(--nf-typescale-body-md-line-height);
 }
 .nf-tabs__panel:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
-
-@media (prefers-reduced-motion: reduce) {
-  .nf-tabs__indicator { transition: none; }
-}

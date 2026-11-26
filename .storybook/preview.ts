@@ -1,5 +1,8 @@
 import type { Preview } from '@storybook/react-vite';
+import { createElement } from 'react';
 import '../src/tokens/tokens.css';
+import { NatureTheme } from '../src/themes';
+import type { Mode, ThemeName } from '../src/tokens';
 
 const preview: Preview = {
   parameters: {
@@ -14,10 +17,10 @@ const preview: Preview = {
     a11y: { test: 'error' },
   },
   globalTypes: {
-    theme: {
-      description: 'Theme',
+    mode: {
+      description: 'Mode',
       toolbar: {
-        title: 'Theme',
+        title: 'Mode',
         icon: 'mirror',
         items: [
           { value: 'light', title: 'Light', icon: 'sun' },
@@ -27,16 +30,29 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    theme: {
+      description: 'Theme',
+      toolbar: {
+        title: 'Theme',
+        icon: 'paintbrush',
+        items: [
+          { value: 'base', title: 'Base' },
+          { value: 'ocean', title: 'Ocean (dark)' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { theme: 'light' },
+  initialGlobals: { mode: 'light', theme: 'base' },
   decorators: [
     (Story, { globals }) => {
-      const root = document.documentElement;
-      if (globals.theme === 'light' || globals.theme === 'dark') root.dataset.theme = globals.theme;
-      else delete root.dataset.theme; // system: prefers-color-scheme
       document.body.style.background = 'var(--nf-color-surface-fill)';
       document.body.style.color = 'var(--nf-color-surface-on-fill)';
-      return Story();
+      return createElement(
+        NatureTheme,
+        { theme: (globals.theme ?? 'base') as ThemeName, mode: (globals.mode ?? 'light') as Mode | 'system' },
+        createElement(Story),
+      );
     },
   ],
 };

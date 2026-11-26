@@ -12,6 +12,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./effects": {
+      "types": "./dist/effects/index.d.ts",
+      "import": "./dist/effects.js"
+    },
     "./tokens.css": "./dist/tokens.css",
     "./styles.css": "./dist/index.css"
   },

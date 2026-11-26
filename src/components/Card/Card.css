@@ -1,0 +1,50 @@
+.nf-card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  font-family: var(--nf-font-family-base);
+  background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
+  border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-m);
+  /* rest: level0. Leaving hover = settle */
+  box-shadow: var(--nf-motion-settle-to);
+  transition-property: translate, box-shadow;
+  transition-duration: var(--nf-motion-settle-duration);
+  transition-timing-function: var(--nf-motion-settle-easing);
+}
+/* media first on screen, heading first in reading order */
+.nf-card__media { order: -1; aspect-ratio: 16 / 9; overflow: hidden; background: var(--nf-color-surface-container-fill); }
+.nf-card__media > :is(img, svg, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nf-card__body {
+  display: flex; flex-direction: column; gap: var(--nf-spacing-component-s);
+  padding: var(--nf-spacing-component-xl);
+}
+.nf-card__title {
+  margin: 0;
+  font-size: var(--nf-typescale-title-md-size);
+  line-height: var(--nf-typescale-title-md-line-height);
+  font-weight: var(--nf-typescale-title-md-weight);
+}
+.nf-card__meta {
+  /* shown above the title (eyebrow); read after it */
+  order: -1; margin: 0; color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}
+.nf-card__text {
+  font-size: var(--nf-typescale-body-md-size);
+  line-height: var(--nf-typescale-body-md-line-height);
+}
+.nf-card__text > * { margin: 0; }
+
+/* linked: the heading link covers the card */
+.nf-card__link { color: inherit; text-decoration: none; outline: none; }
+.nf-card__link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.nf-card[data-linked] { cursor: pointer; }
+.nf-card[data-linked]:hover {
+  translate: 0 calc(-1 * var(--nf-motion-surface-distance));
+  box-shadow: var(--nf-motion-surface-to);
+  transition-duration: var(--nf-motion-surface-duration);
+  transition-timing-function: var(--nf-motion-surface-easing);
+}
+.nf-card[data-linked]:hover .nf-card__link { text-decoration: underline; text-underline-offset: 0.2em; }
+.nf-card[data-linked]:has(.nf-card__link:focus-visible) {
+  outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px;
+}

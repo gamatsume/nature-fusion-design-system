@@ -1,5 +1,5 @@
 {
-  "$description": "Semantic colors (M3-style). Each role is a fill / on-fill pair (on-fill = text/icon color on fill), or a single color. Values are { light, dark } per theme (tokens/theme.json).",
+  "$description": "Semantic colors (M3-style). Each role is a fill / on-fill pair (on-fill = text/icon color on fill), or a single color. Values are { light, dark } per mode (tokens/mode.json).",
   "color": {
     "primary": {
       "fill": {

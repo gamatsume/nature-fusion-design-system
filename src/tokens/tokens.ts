@@ -6,11 +6,17 @@ export const breakpoints = {
   "pc": "1024px"
 } as const;
 
-/** Theme modes; the first is the default. Switch with <html data-theme="…">. */
-export const themes = ["light","dark"] as const;
+/** Modes; the first is the default. Switch with <html data-mode="…">. */
+export const modes = ["light","dark"] as const;
+
+/** Themes; the first is the default. Switch with <html data-theme="…">. */
+export const themeNames = ["base","ocean"] as const;
+
+/** Modes each theme supports (a theme with one mode is fixed to it). */
+export const themeModes = {"base":["light","dark"],"ocean":["dark"]} as const;
 
 /** Primitive palettes in display order (hue = CIELCh D65 hue, null for gray). */
-export const colorPalettes = [{"name":"350","hue":350},{"name":"330","hue":330},{"name":"300","hue":300.6},{"name":"270","hue":270},{"name":"250","hue":250},{"name":"220","hue":220},{"name":"190","hue":190},{"name":"160","hue":160},{"name":"130","hue":130},{"name":"100","hue":100},{"name":"70","hue":70},{"name":"40","hue":40},{"name":"10","hue":10},{"name":"gray","hue":null}] as const;
+export const colorPalettes = [{"name":"350","hue":350},{"name":"330","hue":330},{"name":"300","hue":300.6},{"name":"270","hue":270},{"name":"250","hue":250},{"name":"235","hue":235},{"name":"220","hue":220},{"name":"190","hue":190},{"name":"160","hue":160},{"name":"130","hue":130},{"name":"100","hue":100},{"name":"70","hue":70},{"name":"40","hue":40},{"name":"10","hue":10},{"name":"gray","hue":null}] as const;
 
 /** Primitive color tones (= CIE L*), light to dark. */
 export const colorTones = [98,95,85,75,65,55,45,35,25,15,5] as const;
@@ -122,6 +128,19 @@ export const ref = {
       "95": "#D7F8FF",
       "98": "#EDFDFE"
     },
+    "235": {
+      "5": "#011319",
+      "15": "#022A36",
+      "25": "#19404E",
+      "35": "#345765",
+      "45": "#4C707E",
+      "55": "#668998",
+      "65": "#7EA3B4",
+      "75": "#99BECF",
+      "85": "#B3DAEC",
+      "95": "#DEF4FF",
+      "98": "#F3FBFE"
+    },
     "250": {
       "5": "#011321",
       "15": "#01293C",
@@ -203,6 +222,27 @@ export const ref = {
     "white": "#FFFFFF",
     "black": "#000000"
   },
+  "duration": {
+    "0": "0ms",
+    "100": "100ms",
+    "150": "150ms",
+    "200": "200ms",
+    "250": "250ms",
+    "300": "300ms",
+    "400": "400ms",
+    "500": "500ms",
+    "600": "600ms",
+    "800": "800ms"
+  },
+  "easing": {
+    "linear": "cubic-bezier(0, 0, 1, 1)",
+    "in": "cubic-bezier(0.4, 0, 1, 1)",
+    "out": "cubic-bezier(0.2, 0, 0, 1)",
+    "in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "out-gentle": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+    "out-buoyant": "cubic-bezier(0.3, 1.6, 0.5, 1)",
+    "in-out-gentle": "cubic-bezier(0.45, 0, 0.25, 1)"
+  },
   "font-family": {
     "latin": [
       "Montserrat"
@@ -225,6 +265,7 @@ export const ref = {
   "font-weight": {
     "400": 400,
     "500": 500,
+    "600": 600,
     "700": 700
   },
   "line-height": {
@@ -240,6 +281,10 @@ export const ref = {
     "12": "12px",
     "16": "16px",
     "9999": "9999px"
+  },
+  "size": {
+    "1200": "1200px",
+    "1440": "1440px"
   },
   "spacing": {
     "4": "4px",
@@ -261,7 +306,7 @@ export const ref = {
   }
 } as const;
 
-/** Semantic raw values (resolved). Responsive tokens hold one value per breakpoint; themed tokens one per theme. */
+/** Semantic raw values (resolved, base theme). Responsive tokens hold one value per breakpoint; mode tokens one per mode. */
 export const tokens = {
   "color": {
     "primary": {
@@ -464,19 +509,17 @@ export const tokens = {
       "light": "#3A5477",
       "dark": "#A0BAE3"
     },
-    "scrim": {
-      "light": "#000000",
-      "dark": "#000000"
-    }
+    "scrim": "#000000"
   },
   "elevation": {
+    "level0": "0 0px 0px rgb(0 0 0 / 0)",
     "level1": {
       "light": "0 4px 16px rgb(0 0 0 / 0.14)",
       "dark": "0 4px 16px rgb(0 0 0 / 0.4)"
     },
     "level2": {
-      "light": "0 12px 40px rgb(0 0 0 / 0.2)",
-      "dark": "0 12px 40px rgb(0 0 0 / 0.56)"
+      "light": "0 10px 40px rgb(0 0 0 / 0.182)",
+      "dark": "0 10px 40px rgb(0 0 0 / 0.52)"
     }
   },
   "font-family": {
@@ -485,6 +528,84 @@ export const tokens = {
       "Noto Sans JP",
       "sans-serif"
     ]
+  },
+  "font-weight": {
+    "regular": 400,
+    "medium": 500,
+    "semibold": 600,
+    "bold": 700
+  },
+  "grid": {
+    "columns": {
+      "sp": 4,
+      "tablet": 8,
+      "pc": 12
+    },
+    "gutter": {
+      "sp": "16px",
+      "tablet": "24px",
+      "pc": "24px"
+    },
+    "margin": {
+      "sp": "20px",
+      "tablet": "32px",
+      "pc": "40px"
+    },
+    "max-width": "1200px"
+  },
+  "light": {
+    "angle": "27deg",
+    "intensity": {
+      "light": 0.35,
+      "dark": 1
+    },
+    "softness": 1
+  },
+  "motion": {
+    "shimmer": {
+      "duration": "150ms",
+      "easing": "cubic-bezier(0.2, 0, 0, 1)",
+      "distance": "0px",
+      "from": "0 0px 0px rgb(0 0 0 / 0)",
+      "to": "0 0px 0px rgb(0 0 0 / 0)"
+    },
+    "surface": {
+      "duration": "200ms",
+      "easing": "cubic-bezier(0.2, 0, 0, 1)",
+      "distance": "4px",
+      "from": "0 0px 0px rgb(0 0 0 / 0)",
+      "to": {
+        "light": "0 4px 16px rgb(0 0 0 / 0.14)",
+        "dark": "0 4px 16px rgb(0 0 0 / 0.4)"
+      }
+    },
+    "swell": {
+      "duration": "250ms",
+      "easing": "cubic-bezier(0.2, 0, 0, 1)",
+      "distance": "16px",
+      "from": "0 0px 0px rgb(0 0 0 / 0)",
+      "to": {
+        "light": "0 10px 40px rgb(0 0 0 / 0.182)",
+        "dark": "0 10px 40px rgb(0 0 0 / 0.52)"
+      }
+    },
+    "settle": {
+      "duration": "150ms",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)",
+      "distance": "4px",
+      "from": {
+        "light": "0 4px 16px rgb(0 0 0 / 0.14)",
+        "dark": "0 4px 16px rgb(0 0 0 / 0.4)"
+      },
+      "to": "0 0px 0px rgb(0 0 0 / 0)"
+    },
+    "current": {
+      "duration": "200ms",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "distance": "0px",
+      "from": "0 0px 0px rgb(0 0 0 / 0)",
+      "to": "0 0px 0px rgb(0 0 0 / 0)"
+    }
   },
   "opacity": {
     "scrim": {
@@ -501,16 +622,8 @@ export const tokens = {
     "corner-full": "9999px"
   },
   "spacing": {
-    "4xs": {
-      "sp": "4px",
-      "tablet": "4px",
-      "pc": "4px"
-    },
-    "3xs": {
-      "sp": "8px",
-      "tablet": "8px",
-      "pc": "8px"
-    },
+    "4xs": "4px",
+    "3xs": "8px",
     "2xs": {
       "sp": "12px",
       "tablet": "16px",
@@ -648,6 +761,116 @@ export const tokens = {
   }
 } as const;
 
+/** Semantic raw values that differ from base, per theme (in the theme's own modes). */
+export const themeTokens = {
+  "base": {},
+  "ocean": {
+    "color": {
+      "primary": {
+        "fill": "#B3DAEC",
+        "on-fill": "#022A36"
+      },
+      "primary-container": {
+        "fill": "#19404E",
+        "on-fill": "#DEF4FF"
+      },
+      "secondary": {
+        "fill": "#9CBDD4",
+        "on-fill": "#01293C"
+      },
+      "secondary-container": {
+        "fill": "#365769",
+        "on-fill": "#F4FAFF"
+      },
+      "tertiary": {
+        "fill": "#B1DDD9",
+        "on-fill": "#022B28"
+      },
+      "tertiary-container": {
+        "fill": "#1A4140",
+        "on-fill": "#CDF9F5"
+      },
+      "surface": {
+        "fill": "#011321",
+        "on-fill": "#E3F4FE"
+      },
+      "surface-container-low": {
+        "fill": "#01293C",
+        "on-fill": "#E3F4FE"
+      },
+      "surface-container": {
+        "fill": "#1C3F53",
+        "on-fill": "#E3F4FE"
+      },
+      "surface-container-high": {
+        "fill": "#365769",
+        "on-fill": "#F4FAFF"
+      },
+      "surface-overlay": {
+        "fill": "#1C3F53",
+        "on-fill": "#E3F4FE"
+      },
+      "inverse-surface": {
+        "fill": "#E3F4FE",
+        "on-fill": "#01293C"
+      },
+      "on-surface-variant": "#9CBDD4",
+      "outline": "#81A2B9",
+      "outline-variant": "#365769",
+      "inverse-primary": "#345765"
+    },
+    "elevation": {
+      "level1": "0 1px 24px rgb(0 0 0 / 0.28)",
+      "level2": "0 3px 60px rgb(0 0 0 / 0.364)"
+    },
+    "grid": {
+      "gutter": {
+        "sp": "16px",
+        "tablet": "32px",
+        "pc": "40px"
+      },
+      "margin": {
+        "sp": "24px",
+        "tablet": "52px",
+        "pc": "84px"
+      },
+      "max-width": "1440px"
+    },
+    "light": {
+      "angle": "8deg",
+      "intensity": 0.7,
+      "softness": 1.5
+    },
+    "motion": {
+      "shimmer": {
+        "duration": "200ms"
+      },
+      "surface": {
+        "duration": "400ms",
+        "easing": "cubic-bezier(0.3, 1.6, 0.5, 1)",
+        "distance": "8px",
+        "to": "0 1px 24px rgb(0 0 0 / 0.28)"
+      },
+      "swell": {
+        "duration": "600ms",
+        "easing": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+        "distance": "24px",
+        "to": "0 3px 60px rgb(0 0 0 / 0.364)"
+      },
+      "settle": {
+        "duration": "300ms",
+        "easing": "cubic-bezier(0.45, 0, 0.25, 1)",
+        "distance": "8px",
+        "from": "0 1px 24px rgb(0 0 0 / 0.28)"
+      },
+      "current": {
+        "duration": "400ms",
+        "easing": "cubic-bezier(0.45, 0, 0.25, 1)"
+      }
+    }
+  }
+} as const;
+
 /** Semantic CSS custom properties — use these in styles. */
 export const vars = {
   "color": {
@@ -731,11 +954,66 @@ export const vars = {
     "scrim": "var(--nf-color-scrim)"
   },
   "elevation": {
+    "level0": "var(--nf-elevation-level0)",
     "level1": "var(--nf-elevation-level1)",
     "level2": "var(--nf-elevation-level2)"
   },
   "font-family": {
     "base": "var(--nf-font-family-base)"
+  },
+  "font-weight": {
+    "regular": "var(--nf-font-weight-regular)",
+    "medium": "var(--nf-font-weight-medium)",
+    "semibold": "var(--nf-font-weight-semibold)",
+    "bold": "var(--nf-font-weight-bold)"
+  },
+  "grid": {
+    "columns": "var(--nf-grid-columns)",
+    "gutter": "var(--nf-grid-gutter)",
+    "margin": "var(--nf-grid-margin)",
+    "max-width": "var(--nf-grid-max-width)"
+  },
+  "light": {
+    "angle": "var(--nf-light-angle)",
+    "intensity": "var(--nf-light-intensity)",
+    "softness": "var(--nf-light-softness)"
+  },
+  "motion": {
+    "shimmer": {
+      "duration": "var(--nf-motion-shimmer-duration)",
+      "easing": "var(--nf-motion-shimmer-easing)",
+      "distance": "var(--nf-motion-shimmer-distance)",
+      "from": "var(--nf-motion-shimmer-from)",
+      "to": "var(--nf-motion-shimmer-to)"
+    },
+    "surface": {
+      "duration": "var(--nf-motion-surface-duration)",
+      "easing": "var(--nf-motion-surface-easing)",
+      "distance": "var(--nf-motion-surface-distance)",
+      "from": "var(--nf-motion-surface-from)",
+      "to": "var(--nf-motion-surface-to)"
+    },
+    "swell": {
+      "duration": "var(--nf-motion-swell-duration)",
+      "easing": "var(--nf-motion-swell-easing)",
+      "distance": "var(--nf-motion-swell-distance)",
+      "from": "var(--nf-motion-swell-from)",
+      "to": "var(--nf-motion-swell-to)"
+    },
+    "settle": {
+      "duration": "var(--nf-motion-settle-duration)",
+      "easing": "var(--nf-motion-settle-easing)",
+      "distance": "var(--nf-motion-settle-distance)",
+      "from": "var(--nf-motion-settle-from)",
+      "to": "var(--nf-motion-settle-to)"
+    },
+    "current": {
+      "duration": "var(--nf-motion-current-duration)",
+      "easing": "var(--nf-motion-current-easing)",
+      "distance": "var(--nf-motion-current-distance)",
+      "from": "var(--nf-motion-current-from)",
+      "to": "var(--nf-motion-current-to)"
+    }
   },
   "opacity": {
     "scrim": "var(--nf-opacity-scrim)"
@@ -832,8 +1110,11 @@ export const vars = {
   }
 } as const;
 
-export type Theme = (typeof themes)[number];
+export type Mode = (typeof modes)[number];
+export type ThemeName = (typeof themeNames)[number];
 export type ColorPalette = (typeof colorPalettes)[number]['name'];
 export type ColorTone = (typeof colorTones)[number];
 export type ColorRole = keyof typeof tokens.color;
 export type TypescaleRole = keyof typeof tokens.typescale;
+export type ElevationLevel = keyof typeof tokens.elevation;
+export type MotionName = keyof typeof tokens.motion;

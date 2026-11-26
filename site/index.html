@@ -5,10 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nature Fusion Design System</title>
     <script>
-      // Apply the saved theme before first paint (see src/ThemeSwitch.tsx).
+      // Apply the saved theme / mode before first paint (see src/Appearance.tsx).
+      // Ocean is dark only.
       try {
-        const t = localStorage.getItem('nf-theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        const root = document.documentElement;
+        const theme = localStorage.getItem('nf-theme');
+        const mode = localStorage.getItem('nf-mode');
+        if (theme === 'ocean') {
+          root.dataset.theme = theme;
+          root.dataset.mode = 'dark';
+        } else if (mode === 'light' || mode === 'dark') root.dataset.mode = mode;
       } catch {}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

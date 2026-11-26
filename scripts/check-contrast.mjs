@@ -1,4 +1,4 @@
-// Checks WCAG contrast of semantic colors in every theme (tokens/theme.json).
+// Checks WCAG contrast of semantic colors in every theme (tokens/themes/*.json) × its modes (tokens/mode.json).
 //
 //   fill / on-fill pairs                                   ≥ 7:1
 //   on-surface-variant on surface / container(-low) / overlay   ≥ 4.5:1
@@ -6,7 +6,7 @@
 //   outline on surface / container(-low) / overlay              ≥ 3:1
 //
 // Exits 1 when any check fails.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -24,8 +24,19 @@ const SINGLES = [
 ];
 
 const primitive = readJson('primitive/color.json').color;
-const themes = Object.keys(readJson('theme.json').theme);
+const modes = Object.keys(readJson('mode.json').mode);
 const semantic = readJson('semantic/color.json').color;
+const themeFiles = readdirSync(join(root, 'tokens/themes'))
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => f.replace(/\.json$/, ''))
+  .sort((a, b) => (a === 'base' ? -1 : b === 'base' ? 1 : a.localeCompare(b)));
+
+/** Semantic color tree with a theme's overrides applied (token by token). */
+const merge = (baseNode, overNode) => {
+  if (!overNode) return baseNode;
+  if ('$value' in baseNode) return overNode.$value !== undefined ? overNode : baseNode;
+  return Object.fromEntries(Object.entries(baseNode).map(([k, v]) => [k, typeof v === 'object' ? merge(v, overNode[k]) : v]));
+};
 
 const hexOf = (refValue) => {
   const m = typeof refValue === 'string' && refValue.match(/^\{color\.(.+)\}$/);
@@ -34,10 +45,11 @@ const hexOf = (refValue) => {
   if (!node?.$value) throw new Error(`Unknown reference ${refValue}`);
   return node.$value;
 };
-const valueIn = (token, theme) => {
+const valueIn = (token, mode) => {
   const v = token.$value;
-  if (!v || typeof v !== 'object' || !(theme in v)) throw new Error(`Missing "${theme}" value: ${JSON.stringify(v)}`);
-  return hexOf(v[theme]);
+  if (typeof v === 'string') return hexOf(v);
+  if (!v || typeof v !== 'object' || !(mode in v)) throw new Error(`Missing "${mode}" value: ${JSON.stringify(v)}`);
+  return hexOf(v[mode]);
 };
 
 const luminance = (hex) => {
@@ -53,24 +65,29 @@ const contrast = (a, b) => {
 };
 
 let failures = 0;
-const report = (theme, label, a, b, min) => {
+const report = (context, label, a, b, min) => {
   const ratio = contrast(a, b);
   const ok = ratio >= min;
   if (!ok) failures++;
-  console.log(`${ok ? 'ok  ' : 'FAIL'} ${theme.padEnd(6)} ${label.padEnd(44)} ${a} / ${b}  ${ratio.toFixed(2)}:1 (min ${min})`);
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${context.padEnd(11)} ${label.padEnd(44)} ${a} / ${b}  ${ratio.toFixed(2)}:1 (min ${min})`);
 };
 
-for (const theme of themes) {
-  for (const [role, token] of Object.entries(semantic)) {
-    if (token.fill && token['on-fill']) {
-      report(theme, role, valueIn(token.fill, theme), valueIn(token['on-fill'], theme), PAIR_MIN);
+for (const theme of themeFiles) {
+  const src = readJson(`themes/${theme}.json`);
+  const colors = merge(semantic, src.color);
+  for (const mode of src.$modes ?? modes) {
+    const context = `${theme}/${mode}`;
+    for (const [role, token] of Object.entries(colors)) {
+      if (token.fill && token['on-fill']) {
+        report(context, role, valueIn(token.fill, mode), valueIn(token['on-fill'], mode), PAIR_MIN);
+      }
     }
-  }
-  for (const [label, path, backgrounds, min] of SINGLES) {
-    const token = path.reduce((o, k) => o?.[k], semantic);
-    if (!token) throw new Error(`Unknown semantic color ${path.join('.')}`);
-    for (const bg of backgrounds) {
-      report(theme, `${label} / ${bg}`, valueIn(token, theme), valueIn(semantic[bg].fill, theme), min);
+    for (const [label, path, backgrounds, min] of SINGLES) {
+      const token = path.reduce((o, k) => o?.[k], colors);
+      if (!token) throw new Error(`Unknown semantic color ${path.join('.')}`);
+      for (const bg of backgrounds) {
+        report(context, `${label} / ${bg}`, valueIn(token, mode), valueIn(colors[bg].fill, mode), min);
+      }
     }
   }
 }

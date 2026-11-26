@@ -1,0 +1,11 @@
+{
+  "$description": "Light that casts every elevation shadow. angle = tilt from the screen normal (light comes from the top of the screen), intensity = 0-1, softness = blur factor. Values can be { light, dark } per mode.",
+  "light": {
+    "angle": { "$type": "angle", "$value": "27deg" },
+    "intensity": {
+      "$type": "number",
+      "$value": { "light": 0.35, "dark": 1 }
+    },
+    "softness": { "$type": "number", "$value": 1 }
+  }
+}

@@ -1,0 +1,64 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { SampleFooter } from '../../docs/samples';
+
+export const exampleCode = `
+<Footer
+  logo={<a href="/">Nature Fusion</a>}
+  description="自然をデザインシステムに。"
+  groups={[
+    { title: 'サービス', links: [{ label: '制作', href: '/make' }, { label: '運用', href: '/run' }] },
+    { title: '会社', links: [{ label: '会社概要', href: '/about' }, { label: '採用', href: '/jobs' }] },
+  ]}
+  copyright="© 2026 Nature Fusion"
+/>
+`;
+
+<PageHeader title="Footer" status="beta" lead="サイト全体のリンクと著作権表示。" />
+
+<Preview flush code={exampleCode}>
+  <SampleFooter />
+</Preview>
+
+## 使いどころ
+
+<Usage
+  use={['全ページ共通の下部（会社情報・規約・お問い合わせ）']}
+  avoid={['ページ固有の操作・CTA（本文に置く）']}
+/>
+
+## バリアント
+
+| バリアント | 見た目 | 既定の Theme |
+|---|---|---|
+| `standard` | 弱い区分の面。上に境界線 | base |
+| `ocean` | 深い海底。下ほど暗い。上端に暗い波線 | ocean |
+
+`variant` 未指定 = Theme の既定。
+
+<Preview flush theme="ocean">
+  <SampleFooter variant="ocean" />
+</Preview>
+
+## レイアウト
+
+| 幅 | 配置 |
+|---|---|
+| SP・tablet | ロゴ → リンク群 → 著作権表示（縦） |
+| pc | ロゴ（1/3）とリンク群（2/3）を横並び |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `'standard' \| 'ocean'` | Theme の既定 | 見た目 |
+| `logo` | `ReactNode` | — | サイト名 |
+| `description` | `ReactNode` | — | ロゴの下の短い文 |
+| `groups` | `FooterGroup[]` | — | `title`・`links`（`label`・`href`・`render?`） |
+| `navigationLabel` | `string` | `フッター` | `<nav>` の名前 |
+| `copyright` | `ReactNode` | — | 著作権表示 |
+
+## Accessibility
+
+- `<footer>` の中に `<nav aria-label="フッター">`。
+- リンクの高さ 36px。
+- 波の線は装飾（`aria-hidden`）。

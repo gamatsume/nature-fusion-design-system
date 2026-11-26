@@ -1,11 +1,23 @@
 import { useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react';
 import type { MDXComponents } from 'mdx/types';
-import { breakpoints, colorPalettes, colorTones, ref, themes, tokens, type Theme } from '@nf/tokens';
+import { breakpoints, colorPalettes, colorTones, ref, modes, themeModes, themeNames, themeTokens, tokens, type Mode, type ThemeName } from '@nf/tokens';
+import { NatureTheme, themeDefinitions } from '@nf/themes';
+import { Button } from '@nf/components/Button';
 // Token sources: used only to show which primitive each semantic token refers to.
 import colorSrc from '../../../tokens/semantic/color.json';
 import typescaleSrc from '../../../tokens/semantic/typescale.json';
 import spacingSrc from '../../../tokens/semantic/spacing.json';
 import shapeSrc from '../../../tokens/semantic/shape.json';
+import elevationSrc from '../../../tokens/semantic/elevation.json';
+import motionSrc from '../../../tokens/semantic/motion.json';
+
+/** tokens/themes/*.json by theme name. */
+const themeSrc = Object.fromEntries(
+  Object.entries(import.meta.glob<Record<string, unknown>>('../../../tokens/themes/*.json', { eager: true, import: 'default' })).map(([path, json]) => [
+    path.replace(/^.*\/|\.json$/g, ''),
+    json,
+  ]),
+) as Record<ThemeName, Record<string, unknown>>;
 
 /* ---------- building blocks used inside .mdx pages ---------- */
 
@@ -43,10 +55,37 @@ export function ComingSoon() {
 }
 
 /** Live example + optional source code. */
-export function Preview({ children, code, column, gap }: { children: ReactNode; code?: string; column?: boolean; gap?: string }) {
+export function Preview({
+  children,
+  code,
+  column,
+  gap,
+  flush,
+  theme,
+}: {
+  children: ReactNode;
+  code?: string;
+  column?: boolean;
+  gap?: string;
+  /** No padding (full-width components). */
+  flush?: boolean;
+  /** Render the example in this theme (scoped to the stage). */
+  theme?: ThemeName;
+}) {
+  const stage = (
+    <div className="doc-preview__stage" data-column={column || undefined} data-flush={flush || undefined} style={gap ? { gap } : undefined}>
+      {children}
+    </div>
+  );
   return (
     <figure className="doc-preview">
-      <div className="doc-preview__stage" data-column={column || undefined} style={gap ? { gap } : undefined}>{children}</div>
+      {theme ? (
+        <NatureTheme theme={theme} scope="element" className="doc-preview__theme">
+          {stage}
+        </NatureTheme>
+      ) : (
+        stage
+      )}
       {code && (
         <ScrollPre className="doc-preview__code">
           <code>{code.replace(/^\n+|\s+$/g, '')}</code>
@@ -191,9 +230,9 @@ function Table({
   );
 }
 
-const modes = Object.keys(breakpoints) as (keyof typeof breakpoints)[];
-type Moded = Record<(typeof modes)[number], string | number>;
-const isModed = (v: unknown): v is Moded => !!v && typeof v === 'object' && 'sp' in v;
+const bps = Object.keys(breakpoints) as (keyof typeof breakpoints)[];
+type Responsive = Record<(typeof bps)[number], string | number>;
+const isResponsive = (v: unknown): v is Responsive => !!v && typeof v === 'object' && 'sp' in v;
 const px = (v: string | number) => String(v).replace('px', '');
 
 /** "{spacing.16}" → "spacing-16" (color: "{color.300.15}" → "300-15"). */
@@ -222,7 +261,7 @@ const joinRefs = (names: string[]) => {
 
 /* ---------- primitives ---------- */
 
-type PrimitiveGroup = 'font-size' | 'spacing' | 'radius' | 'line-height' | 'font-weight' | 'font-family';
+type PrimitiveGroup = 'font-size' | 'spacing' | 'radius' | 'line-height' | 'font-weight' | 'font-family' | 'duration' | 'easing' | 'size';
 
 /** Table of one primitive group (--nf-ref-*). */
 export function PrimitiveTable({ group }: { group: PrimitiveGroup }) {
@@ -239,14 +278,14 @@ export function PrimitiveTable({ group }: { group: PrimitiveGroup }) {
   );
 }
 
-type Themed = Record<Theme, string>;
+type ByMode = Record<Mode, string>;
 type ColorSrcEntry = Src | { fill: Src; 'on-fill': Src };
 const colorSrcEntries = colorSrc.color as unknown as Record<string, ColorSrcEntry>;
 
 /** Primitive tones referenced by semantic colors ("300-15"). */
 const usedTones = new Set(
   Object.values(colorSrcEntries).flatMap((e) =>
-    ('fill' in e ? [e.fill, e['on-fill']] : [e]).flatMap((s) => themes.map((t) => srcValue(s, t))),
+    ('fill' in e ? [e.fill, e['on-fill']] : [e]).flatMap((s) => modes.map((t) => srcValue(s, t))),
   ),
 );
 
@@ -307,9 +346,9 @@ export function ColorPaletteGrid() {
 
 /* ---------- semantic: color ---------- */
 
-type ColorEntry = Themed | { fill: Themed; 'on-fill': Themed };
+type ColorEntry = ByMode | { fill: ByMode; 'on-fill': ByMode };
 const colorValues = tokens.color as unknown as Record<string, ColorEntry>;
-const themeLabel: Record<Theme, string> = { light: 'Light', dark: 'Dark' };
+const modeLabel: Record<Mode, string> = { light: 'Light', dark: 'Dark' };
 
 interface ColorRow {
   /** Role name, e.g. "primary". */
@@ -363,44 +402,44 @@ const colorGroups: Record<string, ColorRow[]> = {
 };
 export type ColorGroup = keyof typeof colorGroups;
 
-const fillOf = (role: string, theme: Theme) => {
+const fillOf = (role: string, mode: Mode) => {
   const e = colorValues[role];
-  return 'fill' in e ? e.fill[theme] : e[theme];
+  return 'fill' in e ? e.fill[mode] : e[mode];
 };
 
-/** Rows of one color row: [css var, theme values, primitive refs]. */
+/** Rows of one color row: [css var, mode values, primitive refs]. */
 function colorParts(row: ColorRow) {
   const value = colorValues[row.role];
   const src = colorSrcEntries[row.role];
   const parts: ('fill' | 'on-fill' | null)[] = 'fill' in value ? (row.part ? [row.part] : ['fill', 'on-fill']) : [null];
   return parts.map((part) => {
-    const v = (part && 'fill' in value ? value[part] : value) as Themed;
+    const v = (part && 'fill' in value ? value[part] : value) as ByMode;
     const s = (part && 'fill' in src ? src[part] : src) as Src;
     return {
       name: `--nf-color-${row.role}${part ? `-${part}` : ''}`,
-      values: themes.map((t) => ({ theme: t, hex: v[t], ref: srcValue(s, t) })),
+      values: modes.map((t) => ({ mode: t, hex: v[t], ref: srcValue(s, t) })),
     };
   });
 }
 
-function ColorSample({ row, theme }: { row: ColorRow; theme: Theme }) {
+function ColorSample({ row, mode }: { row: ColorRow; mode: Mode }) {
   const value = colorValues[row.role];
   if (row.textOn) {
-    const color = row.part === 'on-fill' && 'fill' in value ? value['on-fill'][theme] : fillOf(row.role, theme);
+    const color = row.part === 'on-fill' && 'fill' in value ? value['on-fill'][mode] : fillOf(row.role, mode);
     return (
-      <span className="doc-color-sample" style={{ background: fillOf(row.textOn, theme), color }} title={themeLabel[theme]}>
+      <span className="doc-color-sample" style={{ background: fillOf(row.textOn, mode), color }} title={modeLabel[mode]}>
         Aa
       </span>
     );
   }
   if ('fill' in value) {
     return (
-      <span className="doc-color-sample" style={{ background: value.fill[theme], color: value['on-fill'][theme] }} title={themeLabel[theme]}>
+      <span className="doc-color-sample" style={{ background: value.fill[mode], color: value['on-fill'][mode] }} title={modeLabel[mode]}>
         Aa
       </span>
     );
   }
-  return <span className="doc-color-sample" style={{ background: value[theme] }} title={themeLabel[theme]} />;
+  return <span className="doc-color-sample" style={{ background: value[mode] }} title={modeLabel[mode]} />;
 }
 
 /** Semantic colors of one group: sample (light / dark), use, token, value (primitive + hex). */
@@ -417,7 +456,7 @@ export function ColorTokenTable({ group }: { group: ColorGroup }) {
         const suffixes = parts.map((p) => p.name.slice(base.length)).filter(Boolean);
         return [
           <span className="doc-color-samples" aria-hidden="true">
-            {themes.map((t) => <ColorSample key={t} row={row} theme={t} />)}
+            {modes.map((t) => <ColorSample key={t} row={row} mode={t} />)}
           </span>,
           <span className="doc-color-use">{withCode(row.use)}</span>,
           <span className="doc-token" data-pair={suffixes.length > 0 || undefined}>
@@ -428,8 +467,8 @@ export function ColorTokenTable({ group }: { group: ColorGroup }) {
               <span key={p.name} className="doc-values__part">
                 {suffixes.length > 0 && <span className="doc-values__label">{p.name.slice(base.length)}</span>}
                 {p.values.map((v) => (
-                  <span key={v.theme} className="doc-value">
-                    {themeLabel[v.theme][0]} {v.ref} {v.hex}
+                  <span key={v.mode} className="doc-value">
+                    {modeLabel[v.mode][0]} {v.ref} {v.hex}
                   </span>
                 ))}
               </span>
@@ -492,9 +531,9 @@ export function TypescaleTable() {
       rows={roles.map((r) => {
         const t = tokens.typescale[r];
         const s = t.size as unknown;
-        const sizes = isModed(s) ? modes.map((m) => px(s[m])) : modes.map(() => px(s as string));
+        const sizes = isResponsive(s) ? bps.map((m) => px(s[m])) : bps.map(() => px(s as string));
         const src = typeSrc[r];
-        const sizeRefs = [...new Set(modes.map((m) => srcValue(src.size, m)))];
+        const sizeRefs = [...new Set(bps.map((m) => srcValue(src.size, m)))];
         return [
           <code className="doc-name">{r}</code>,
           ...sizes,
@@ -536,7 +575,7 @@ const SpacingBar = ({ value }: { value: string }) => (
 );
 
 export function SpacingTable() {
-  const entries = Object.entries(tokens.spacing).filter(([, v]) => isModed(v)) as [string, Moded][];
+  const entries = Object.entries(tokens.spacing).filter(([, v]) => isResponsive(v)) as [string, Responsive][];
   return (
     <Table
       stack
@@ -547,9 +586,9 @@ export function SpacingTable() {
         <SpacingBar value={`var(--nf-spacing-${name})`} />,
         <code className="doc-name">{breakable(`--nf-spacing-${name}`)}</code>,
         <Use>{spacingUse[name]}</Use>,
-        ...modes.map((m) => px(v[m])),
-        spSizes(modes.map((m) => px(v[m]))),
-        <Ref>{joinRefs([...new Set(modes.map((m) => srcValue(spacingSrcEntries[name], m)))])}</Ref>,
+        ...bps.map((m) => px(v[m])),
+        spSizes(bps.map((m) => px(v[m]))),
+        <Ref>{joinRefs([...new Set(bps.map((m) => srcValue(spacingSrcEntries[name], m)))])}</Ref>,
       ])}
     />
   );
@@ -608,25 +647,270 @@ export function ShapeTable() {
   );
 }
 
-const elevationUse: Record<string, string> = {
-  level1: 'セレクトのポップアップ・メニュー',
-  level2: 'ダイアログ',
+/* ---------- semantic: light / elevation / motion ---------- */
+
+const lightDef: Record<keyof typeof tokens.light, string> = {
+  angle: '光の傾き。0deg = 画面の正面。光は画面の上から',
+  intensity: '光の強さ（0〜1）= 影の濃さ',
+  softness: '光の柔らかさ = 影のぼかし',
 };
 
-export function ElevationTable() {
-  const entries = Object.entries(tokens.elevation) as [string, Themed][];
+/** Value of a token that may differ by mode: "L 0.35 / D 1" or one value. */
+const byModeText = (v: unknown) =>
+  v && typeof v === 'object' && 'light' in v
+    ? modes.map((m) => `${modeLabel[m][0]} ${(v as Record<Mode, unknown>)[m]}`).join(' / ')
+    : String(v);
+
+export function LightTable() {
   return (
     <Table
       stack
-      head={['見本', 'トークン', '用途', ...themes.map((t) => `値 ${themeLabel[t]}`)]}
+      head={['トークン', '定義', '値（L ライト / D ダーク）']}
+      labels={['トークン', '定義', '値（L / D）']}
+      rows={(Object.keys(lightDef) as (keyof typeof lightDef)[]).map((name) => [
+        <code className="doc-name">--nf-light-{name}</code>,
+        <Use>{lightDef[name]}</Use>,
+        byModeText(tokens.light[name]),
+      ])}
+    />
+  );
+}
+
+const elevationUse: Record<string, string> = {
+  level0: '面に接した状態・動きの始点 / 終点',
+  level1: 'セレクトのポップアップ・メニュー',
+  level2: 'ダイアログ',
+};
+const elevationHeights = elevationSrc.elevation as unknown as Record<string, { $value: { height: number } }>;
+
+export function ElevationTable() {
+  const entries = Object.entries(tokens.elevation) as [string, string | ByMode][];
+  return (
+    <Table
+      stack
+      head={['見本', 'トークン', '用途', '高さ', ...modes.map((t) => `値 ${modeLabel[t]}`)]}
       rows={entries.map(([name, v]) => [
         <span className="doc-elevation-stage" aria-hidden="true">
           <span className="doc-elevation" style={{ boxShadow: `var(--nf-elevation-${name})` }} />
         </span>,
         <code className="doc-name">--nf-elevation-{name}</code>,
         <Use>{elevationUse[name]}</Use>,
-        ...themes.map((t) => <code className="doc-wrap">{v[t]}</code>),
+        String(elevationHeights[name].$value.height),
+        ...modes.map((t) => <code className="doc-wrap">{typeof v === 'string' ? v : v[t]}</code>),
       ])}
+    />
+  );
+}
+
+type MotionName = keyof typeof tokens.motion;
+const motionNames = Object.keys(tokens.motion) as MotionName[];
+const motionLabel: Record<MotionName, string> = {
+  shimmer: 'きらめき',
+  surface: '浮上',
+  swell: 'うねり',
+  settle: '着地',
+  current: '潮流',
+};
+const motionUse: Record<MotionName, string> = {
+  shimmer: 'hover・press の色の変化',
+  surface: '小さな面が現れる・持ち上がる（ポップアップ・メニュー）',
+  swell: '大きな面が現れる（ダイアログ・ドロワー）',
+  settle: '面が消える・元の高さに戻る',
+  current: '位置・大きさ・向きの変化（タブのインジケーター・アコーディオン・矢印）',
+};
+type MotionField = 'duration' | 'easing' | 'distance' | 'from' | 'to';
+type MotionSrc = Record<MotionName, Record<MotionField, Src>>;
+const motionSrcEntries = motionSrc.motion as unknown as MotionSrc;
+
+/** Motion field as a primitive name: "{easing.out}" → "out", "{elevation.level1}" → "level1". */
+const motionRef = (src: Src | undefined, fallback: Src) => {
+  const v = (src ?? fallback).$value as string;
+  return /^\{/.test(v) ? v.replace(/[{}]/g, '').split('.').slice(1).join('-') : v;
+};
+
+/** Sample that plays one motion set once per press (jumps to the start, then animates to the end). */
+function MotionSample({ name, theme }: { name: MotionName; theme: ThemeName }) {
+  const stage = useRef<HTMLSpanElement>(null);
+  const play = () => {
+    const el = stage.current;
+    if (!el) return;
+    el.dataset.instant = '';
+    delete el.dataset.on;
+    void el.offsetWidth; // apply the start without a transition
+    delete el.dataset.instant;
+    el.dataset.on = '';
+  };
+  return (
+    <span className="doc-motion">
+      <span
+        ref={stage}
+        className="doc-motion__stage"
+        data-motion={name}
+        data-theme={theme === 'base' ? undefined : theme}
+        aria-hidden="true"
+      >
+        <span className="doc-motion__box" />
+      </span>
+      <Button size="s" variant="secondary" onClick={play}>
+        再生<span className="site-visually-hidden">：{name}</span>
+      </Button>
+    </span>
+  );
+}
+
+/** Motion sets of a theme (values from its tokens/themes override, else base). */
+export function MotionTable({ theme = 'base' }: { theme?: ThemeName }) {
+  const over = ((themeSrc[theme]?.motion ?? {}) as Partial<MotionSrc>);
+  return (
+    <Table
+      stack
+      className="doc-motion-table"
+      head={['見本', '名前', '用途', 'duration', 'easing', '移動距離', '高さ']}
+      rows={motionNames.map((name) => {
+        const f = (k: MotionField) => motionRef(over[name]?.[k], motionSrcEntries[name][k]);
+        return [
+          <MotionSample name={name} theme={theme} />,
+          <span className="doc-lines">
+            <code className="doc-name">{name}</code>
+            <span>{motionLabel[name]}</span>
+          </span>,
+          <Use>{motionUse[name]}</Use>,
+          f('duration').endsWith('ms') ? f('duration') : `${f('duration')}ms`,
+          <code>{f('easing')}</code>,
+          f('distance').endsWith('px') ? f('distance') : `${f('distance')}px`,
+          `${f('from')} → ${f('to')}`,
+        ];
+      })}
+    />
+  );
+}
+
+/* ---------- semantic: grid ---------- */
+
+const gridDef: Record<keyof typeof tokens.grid, string> = {
+  columns: '列数',
+  gutter: '列の間（溝）',
+  margin: '左右の余白',
+  'max-width': '内容の最大幅（余白を除く）',
+};
+
+const bpText = (v: unknown) => (isResponsive(v) ? bps.map((b) => px(v[b])) : bps.map(() => px(v as string)));
+
+export function GridTable({ theme = 'base' }: { theme?: ThemeName }) {
+  const values = { ...tokens.grid, ...((themeTokens[theme] as { grid?: object }).grid ?? {}) } as Record<string, unknown>;
+  return (
+    <Table
+      stack
+      only={{ 2: 'pc', 3: 'pc', 4: 'pc', 5: 'sp' }}
+      head={['トークン', '定義', '値 SP', '値 tablet', '値 pc', '値']}
+      rows={(Object.keys(gridDef) as (keyof typeof gridDef)[]).map((name) => {
+        const v = bpText(values[name]);
+        return [<code className="doc-name">--nf-grid-{name}</code>, <Use>{gridDef[name]}</Use>, ...v, spSizes(v)];
+      })}
+    />
+  );
+}
+
+/** Column overlay at the current breakpoint. */
+export function GridDemo() {
+  return (
+    <figure className="doc-grid-figure">
+      <div className="nf-container doc-grid-demo" aria-hidden="true">
+        <div className="doc-grid-demo__inner">
+          <div className="nf-grid doc-grid-demo__cols">
+            {Array.from({ length: 12 }, (_, i) => (
+              <span key={i} className="nf-col-span-1">{i + 1}</span>
+            ))}
+          </div>
+          <div className="nf-grid doc-grid-demo__items">
+            <span className="nf-col-span-4 nf-col-span-tablet-5 nf-col-span-pc-8">4 / 5 / 8</span>
+            <span className="nf-col-span-4 nf-col-span-tablet-3 nf-col-span-pc-4">4 / 3 / 4</span>
+            <span className="nf-col-span-2 nf-col-span-tablet-4 nf-col-span-pc-6">2 / 4 / 6</span>
+            <span className="nf-col-span-2 nf-col-span-tablet-4 nf-col-span-pc-6">2 / 4 / 6</span>
+          </div>
+        </div>
+      </div>
+      <figcaption className="doc-grid-legend">
+        <span><i data-kind="column" />列（番号 = 列）</span>
+        <span><i data-kind="gutter" />溝</span>
+        <span><i data-kind="margin" />左右の余白</span>
+        <span><i data-kind="item" />要素（SP / tablet / pc の列数）</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------- themes ---------- */
+
+const themeScene: Record<ThemeName, string> = {
+  base: '—',
+  ocean: 'クジラが泳ぐ、大きく冷たい海',
+};
+
+export function ThemeTable() {
+  return (
+    <Table
+      stack
+      head={['Theme', '情景', 'Mode', '指定']}
+      rows={themeNames.map((name) => [
+        <span className="doc-lines">
+          <code className="doc-name">{name}</code>
+          <span>{themeDefinitions[name].label}</span>
+        </span>,
+        <Use>{themeScene[name]}</Use>,
+        themeModes[name].join(' / '),
+        name === 'base' ? <span>なし</span> : <code>data-theme="{name}"</code>,
+      ])}
+    />
+  );
+}
+
+type Tree = { [k: string]: unknown };
+/** Leaves of a raw value tree; { sp, tablet, pc } / { light, dark } objects are values. */
+const flatten = (o: unknown, path: string[] = []): { path: string[]; value: unknown }[] =>
+  o && typeof o === 'object' && !isResponsive(o) && !('light' in o)
+    ? Object.entries(o as Tree).flatMap(([k, v]) => flatten(v, [...path, k]))
+    : [{ path, value: o }];
+const at = (o: unknown, path: string[]) => path.reduce<unknown>((x, k) => (x as Tree | undefined)?.[k], o);
+const valueText = (v: unknown, mode: Mode) => {
+  if (v && typeof v === 'object' && mode in v) return valueText((v as Record<Mode, unknown>)[mode], mode);
+  if (isResponsive(v)) return bps.map((b) => px(v[b])).join(' / ');
+  return String(v);
+};
+/** "{color.250.5}" → "250-5" from a theme / semantic source tree. */
+const srcRef = (tree: unknown, path: string[], mode: Mode) => {
+  const node = at(tree, path) as Src | undefined;
+  if (!node?.$value) return undefined;
+  const v = typeof node.$value === 'string' ? node.$value : node.$value[mode];
+  return typeof v === 'string' && v.startsWith('{') ? refName(v) : undefined;
+};
+
+/** Tokens a theme changes in one group: token, base value, theme value. */
+export function ThemeTokenTable({ theme, group }: { theme: ThemeName; group: 'color' | 'light' | 'elevation' | 'motion' | 'grid' }) {
+  const mode = themeModes[theme][0];
+  const label = themeDefinitions[theme].label;
+  const rows = flatten((themeTokens[theme] as Tree)[group]).filter((r) => r.path.length);
+  const isColor = group === 'color';
+  const cell = (v: unknown, ref?: string) => (
+    <span className="doc-theme-value">
+      {isColor && <span className="doc-color-sample" style={{ background: valueText(v, mode) }} aria-hidden="true" />}
+      <code className="doc-wrap">{[ref, valueText(v, mode)].filter(Boolean).join(' ')}</code>
+    </span>
+  );
+  return (
+    <Table
+      stack
+      head={['トークン', `Base（${modeLabel[mode]}）`, label]}
+      rows={rows.map(({ path, value }) => {
+        const full = [group, ...path];
+        const baseRef = isColor ? srcRef(colorSrc, full, mode) : undefined;
+        const themeRef = isColor ? srcRef(themeSrc[theme], full, mode) : undefined;
+        return [
+          <code className="doc-name">{breakable(`--nf-${full.join('-')}`)}</code>,
+          cell(at(tokens, full), baseRef),
+          cell(value, themeRef),
+        ];
+      })}
     />
   );
 }
@@ -636,7 +920,7 @@ export function BreakpointTable() {
   return (
     <Table
       stack
-      head={['モード', '範囲']}
+      head={['ブレイクポイント', '範囲']}
       rows={entries.map(([mode, min], i) => {
         const next = entries[i + 1]?.[1];
         return [<code>{mode}</code>, next ? `${min} 〜 ${parseInt(next) - 1}px` : `${min} 〜`];

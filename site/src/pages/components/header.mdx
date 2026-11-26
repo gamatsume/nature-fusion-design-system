@@ -1,0 +1,112 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { SampleHeader, SampleHero } from '../../docs/samples';
+
+export const exampleCode = `
+<Header
+  logo={<a href="/">Nature Fusion</a>}
+  navigation={
+    <Navigation
+      items={[
+        { label: 'ホーム', href: '/', current: true },
+        { label: 'サービス', href: '/service' },
+        { label: '事例', href: '/works' },
+        { label: '会社概要', href: '/about' },
+      ]}
+    />
+  }
+  skipTo="#main"
+/>
+`;
+
+export const oceanCode = `
+<NatureTheme theme="ocean">
+  <Header logo={…} navigation={…} />
+  <Hero title="大きく、静かな海へ" />
+</NatureTheme>
+`;
+
+<PageHeader title="Header" status="beta" lead="サイト名とナビゲーション。" />
+
+<Preview flush code={exampleCode}>
+  <SampleHeader />
+  <div id="sample-main" tabIndex={-1} className="doc-sample-main">本文</div>
+</Preview>
+
+## 使いどころ
+
+<Usage
+  use={['全ページ共通の上部（サイト名・主要ページへのリンク）']}
+  avoid={['ページ内の目次（代わりに Tabs・ページ内リンク）', 'pc で6個以上の項目を横に並べる']}
+/>
+
+## バリアント
+
+| バリアント | 見た目 | 既定の Theme |
+|---|---|---|
+| `standard` | 面の色のバー。下に境界線 | base |
+| `ocean` | 半透明のバー。下の Hero に重なる | ocean |
+
+`variant` 未指定 = Theme の既定。
+
+<Preview flush code={oceanCode} theme="ocean">
+  <SampleHeader variant="ocean" />
+  <SampleHero variant="ocean" />
+</Preview>
+
+## レイアウト
+
+<div className="doc-tables">
+
+| 項目 | 値 |
+|---|---|
+| SP・tablet（〜1023px） | メニューボタン → 右端のドロワー（Dialog） |
+| pc（1024px〜） | 横並び |
+| 高さ | バー 64px、リンク・メニューボタン 48px |
+
+| 動き | Motion |
+|---|---|
+| ドロワーを開く | `swell` |
+| ドロワーを閉じる | `settle` |
+
+</div>
+
+## 状態
+
+| 状態 | 表示 |
+|---|---|
+| 現在のページ | 太字（`--nf-font-weight-bold`）＋ `primary-fill` の 3px の線（バー：下、ドロワー：左） |
+| hover / press | 文字色を 8% / 12% 重ねる |
+| フォーカス | 2px の outline（`primary-fill`） |
+
+## Props
+
+<div className="doc-tables">
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `'standard' \| 'ocean'` | Theme の既定 | 見た目 |
+| `logo` | `ReactNode` | — | サイト名。トップページへのリンク |
+| `navigation` | `ReactElement<NavigationProps>` | — | `<Navigation>` |
+| `actions` | `ReactNode` | — | バーの右端（検索・言語） |
+| `skipTo` | `string` | — | スキップリンクの飛び先（`#main`） |
+| `skipLabel` | `string` | `本文へスキップ` | スキップリンクの文言 |
+| `menuLabel` | `string` | `メニュー` | メニューボタン・ドロワーの見出し |
+
+### Navigation
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `NavigationItem[]` | — | `label`・`href`・`current?`・`render?` |
+| `aria-label` | `string` | `メイン` | `<nav>` の名前 |
+
+</div>
+
+`render` = ルーターのリンク（`<RouterLink to="/" />`）。
+
+## Accessibility
+
+- `<header>` の中に `<nav aria-label="メイン">`。
+- 現在のページのリンクに `aria-current="page"`。
+- `skipTo` 指定時、先頭にスキップリンク。フォーカス時だけ表示。
+- ドロワー：フォーカスを閉じ込める。Esc・閉じるボタン・リンク選択で閉じ、メニューボタンへ戻る。
+- pc 幅になると開いているドロワーを閉じる。

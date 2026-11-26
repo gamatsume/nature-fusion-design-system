@@ -1,23 +1,18 @@
-import { PageHeader, ShapeTable, PrimitiveTable, ElevationTable, PrimitiveNote } from '../../docs';
+import { PageHeader, ShapeTable, PrimitiveTable, PrimitiveNote } from '../../docs';
 
-<PageHeader title="Shape" status="beta" lead="角丸と影。" />
+<PageHeader title="Shape" status="beta" lead="角丸。" />
 
 ## Corner
 
 <ShapeTable />
 
-## Elevation
-
-<ElevationTable />
+影は [Motion](/styles/motion) の Elevation。
 
 ## 使い方
 
 ```css
 .card {
   border-radius: var(--nf-shape-corner-m);
-}
-.popup {
-  box-shadow: var(--nf-elevation-level1);
 }
 ```
 

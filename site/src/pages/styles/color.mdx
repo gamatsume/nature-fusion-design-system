@@ -46,15 +46,17 @@ import { PageHeader, ColorTokenTable, ColorPaletteGrid, DoDont, PrimitiveNote } 
   dont={<><span>primary-fill の上に surface-on-fill。</span><br /><span role="img" aria-label="読みにくい例：primary-fill の上に surface-on-fill の文字（コントラスト不足）"><span className="doc-pair-demo" data-bad data-text="送信する" /></span></>}
 />
 
-## Theme
+## Mode
 
-| 指定 | テーマ |
+| 指定 | Mode |
 |---|---|
 | なし | OS 設定（`prefers-color-scheme`） |
-| `<html data-theme="light">` | light |
-| `<html data-theme="dark">` | dark |
+| `<html data-mode="light">` | light |
+| `<html data-mode="dark">` | dark |
 
-`data-theme` は要素単位でも有効。ポップアップ（Select・Dialog）は `<html>` のテーマに従う。
+`data-mode` は要素単位でも有効。ポップアップ（Select・Dialog）は `<html>` の Mode に従う。
+
+Theme ごとの上書きは [Themes](/themes/overview)。
 
 ## Primitive palette（参照元）
 

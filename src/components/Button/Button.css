@@ -7,7 +7,9 @@
   line-height: var(--nf-typescale-label-lg-line-height);
   font-weight: var(--nf-typescale-label-lg-weight);
   cursor: pointer; text-decoration: none;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition:
+    background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing),
+    border-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
 .nf-button[data-size='m'] {
   min-height: 48px;
@@ -54,8 +56,4 @@
   color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent);
   border-color: transparent;
   cursor: not-allowed;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nf-button { transition: none; }
 }

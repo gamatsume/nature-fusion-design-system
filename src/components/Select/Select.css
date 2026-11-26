@@ -3,7 +3,7 @@
   text-align: left; cursor: pointer;
 }
 .nf-select__value[data-placeholder] { color: var(--nf-color-on-surface-variant); }
-.nf-select__icon { display: flex; color: var(--nf-color-on-surface-variant); transition: transform 0.15s; }
+.nf-select__icon { display: flex; color: var(--nf-color-on-surface-variant); transition: transform var(--nf-motion-current-duration) var(--nf-motion-current-easing); }
 .nf-select__trigger[data-disabled] .nf-select__value,
 .nf-select__trigger[data-disabled] .nf-select__icon { color: inherit; }
 .nf-select__trigger[data-popup-open] .nf-select__icon { transform: rotate(180deg); }
@@ -13,13 +13,21 @@
   padding: var(--nf-spacing-component-xs) 0;
   background: var(--nf-color-surface-overlay-fill); color: var(--nf-color-surface-overlay-on-fill);
   border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-s);
-  box-shadow: var(--nf-elevation-level1);
+  box-shadow: var(--nf-motion-surface-to);
   font-family: var(--nf-font-family-base);
-  transform-origin: var(--transform-origin);
-  transition: opacity 0.12s, transform 0.12s;
+  /* surface: rises into place while its shadow grows; settle: sinks away */
+  transition-property: opacity, translate, box-shadow;
+  transition-duration: var(--nf-motion-surface-duration);
+  transition-timing-function: var(--nf-motion-surface-easing);
 }
-.nf-select__popup[data-starting-style],
-.nf-select__popup[data-ending-style] { opacity: 0; transform: scale(0.98); }
+.nf-select__popup[data-starting-style] {
+  opacity: 0; translate: 0 var(--nf-motion-surface-distance); box-shadow: var(--nf-motion-surface-from);
+}
+.nf-select__popup[data-ending-style] {
+  opacity: 0; translate: 0 var(--nf-motion-settle-distance); box-shadow: var(--nf-motion-settle-to);
+  transition-duration: var(--nf-motion-settle-duration);
+  transition-timing-function: var(--nf-motion-settle-easing);
+}
 .nf-select__list { max-height: min(320px, var(--available-height)); overflow-y: auto; outline: none; }
 .nf-select__item {
   display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: var(--nf-spacing-component-s);
@@ -35,8 +43,3 @@
 .nf-select__item[data-disabled] { color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed; }
 .nf-select__item-indicator { grid-column: 1; display: flex; }
 .nf-select__item > :last-child { grid-column: 2; }
-
-@media (prefers-reduced-motion: reduce) {
-  .nf-select__icon,
-  .nf-select__popup { transition: none; }
-}

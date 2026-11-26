@@ -18,3 +18,12 @@ export const CloseIcon = (p: IconProps) => (
 export const ExternalIcon = (p: IconProps) => (
   <svg {...base} {...p}><path d="M9 3h4v4M13 3 7.5 8.5M11 9.5V12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
+export const MenuIcon = (p: IconProps) => (
+  <svg {...base} {...p}><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" /></svg>
+);
+export const ChevronLeftIcon = (p: IconProps) => (
+  <svg {...base} {...p}><path d="m10 4-4 4 4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+export const ChevronRightIcon = (p: IconProps) => (
+  <svg {...base} {...p}><path d="m6 4 4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);

@@ -1,0 +1,78 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { SampleHero } from '../../docs/samples';
+import { Noctiluca } from '@nf/effects';
+
+export const exampleCode = `
+<Hero
+  eyebrow="Nature Fusion"
+  title="大きく、静かな海へ"
+  lead="自然の情景をウェブサイトに溶け込ませる。"
+  actions={
+    <>
+      <Button>はじめる</Button>
+      <Button variant="secondary">詳しく見る</Button>
+    </>
+  }
+/>
+`;
+
+<PageHeader title="Hero" status="beta" lead="ページ冒頭の見出し・リード・CTA。" />
+
+<Preview flush code={exampleCode}>
+  <SampleHero />
+</Preview>
+
+## 使いどころ
+
+<Usage
+  use={['トップページ・ランディングページの冒頭']}
+  avoid={['下層ページの見出し', '1ページに2つ以上']}
+/>
+
+## バリアント
+
+| バリアント | 見た目 | 既定の Theme |
+|---|---|---|
+| `standard` | 弱い区分の面。見出し `display-sm` | base |
+| `ocean` | 全幅の深海＋上からの光。見出し `display-md`。最小の高さ 88vh（最大 960px） | ocean |
+
+`variant` 未指定 = Theme の既定。
+
+<Preview flush theme="ocean">
+  <SampleHero variant="ocean" effect={<Noctiluca />} />
+</Preview>
+
+## 背景と Effect
+
+| 層（奥から） | Prop | 定義 |
+|---|---|---|
+| 背景 | `background` | 画像・装飾。指定時はバリアントの背景の代わり |
+| Effect | `effect` | 動きの装飾（[Effects](/effects/overview)） |
+| 内容 | `title` ほか | 見出し・リード・CTA |
+
+```tsx
+<Hero
+  title="…"
+  background={<img src="/sea.jpg" alt="" />}
+  effect={<ThemeEffect />}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `'standard' \| 'ocean'` | Theme の既定 | 見た目 |
+| `title` | `ReactNode` | — | 見出し |
+| `lead` | `ReactNode` | — | リード文 |
+| `actions` | `ReactNode` | — | CTA（Button・Link） |
+| `eyebrow` | `ReactNode` | — | 見出しの上の短いラベル |
+| `background` | `ReactNode` | — | 背景（装飾） |
+| `effect` | `ReactNode` | — | Effect の層（装飾） |
+| `headingLevel` | `1 \| 2` | `1` | 見出しのレベル |
+
+## Accessibility
+
+- 見出しは既定で `h1`。ページに h1 が別にある場合は `headingLevel={2}`。
+- `background`・`effect` は `aria-hidden`、ポインタ操作を受けない。
+- 画像に意味がある場合は背景にせず本文に置く。

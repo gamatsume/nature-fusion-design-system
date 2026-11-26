@@ -1,10 +1,14 @@
 // Generates src/tokens/tokens.css and src/tokens/tokens.ts from tokens/**/*.json.
 //
 //   tokens/primitive/*.json  → --nf-ref-*   (raw values; not for direct use)
-//   tokens/semantic/*.json   → --nf-*       (values are {references} to primitives;
+//   tokens/semantic/*.json   → --nf-*       (values are {references} to primitives or other semantics;
 //                                            a value can be { sp, tablet, pc } per breakpoint
-//                                            or { light, dark } per theme)
-//   tokens/theme.json        → theme modes (:root / [data-theme] / prefers-color-scheme)
+//                                            or { light, dark } per mode)
+//   tokens/mode.json         → modes (:root / [data-mode] / prefers-color-scheme)
+//   tokens/themes/*.json     → themes ([data-theme]); semantic overrides + "$modes" (supported modes)
+//
+// Derived tokens: elevation.* ($type "elevation") holds a height; the box-shadow is computed
+// from light.* of the same theme × mode. motion.*.$reduced → prefers-reduced-motion values.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -12,14 +16,16 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PREFIX = 'nf';
 const BASE_FONT_PX = 16;
+const BASE_THEME = 'base';
 
 const readJson = (p) => JSON.parse(readFileSync(join(root, 'tokens', p), 'utf8'));
-const readDir = (dir) =>
+const listJson = (dir) =>
   readdirSync(join(root, 'tokens', dir))
     .filter((f) => f.endsWith('.json'))
-    .sort()
-    .map((f) => readJson(`${dir}/${f}`));
+    .sort();
+const readDir = (dir) => listJson(dir).map((f) => readJson(`${dir}/${f}`));
 const stripMeta = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith('$')));
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 
 /** Walk a token tree and return leaves: { path: string[], token }. */
 const leaves = (node, path = []) =>
@@ -28,9 +34,10 @@ const leaves = (node, path = []) =>
   );
 
 const breakpoints = readJson('breakpoint.json').breakpoint;
-const modes = Object.keys(breakpoints);
-const themeDefs = readJson('theme.json').theme;
-const themes = Object.keys(themeDefs);
+const bps = Object.keys(breakpoints);
+const modeDefs = readJson('mode.json').mode;
+const modes = Object.keys(modeDefs);
+const [defaultMode] = modes;
 
 // ---------- primitives ----------
 const primitiveTree = Object.assign({}, ...readDir('primitive').map(stripMeta));
@@ -53,81 +60,207 @@ for (const { path, token } of leaves(primitiveTree)) {
 }
 
 // ---------- semantics ----------
-const resolveOne = (v) => {
-  const m = typeof v === 'string' && v.match(/^\{(.+)\}$/);
-  if (!m) return { css: v, raw: v };
-  const p = primitives.get(m[1]);
-  if (!p) throw new Error(`Unknown reference ${v}`);
-  return { css: `var(${p.name})`, raw: p.raw };
+const semanticTree = Object.assign({}, ...readDir('semantic').map(stripMeta));
+const semantics = new Map(); // 'a.b' → { path, name, type, value }
+for (const { path, token } of leaves(semanticTree)) {
+  semantics.set(path.join('.'), { path, name: `--${PREFIX}-${path.join('-')}`, type: token.$type, value: token.$value });
+}
+const keys = [...semantics.keys()];
+
+/** "$reduced" on a group: { field: value } applied under prefers-reduced-motion. */
+const reduced = [];
+const collectReduced = (node, path = []) => {
+  if (!isObj(node) || '$value' in node) return;
+  if (node.$reduced)
+    for (const [field, v] of Object.entries(node.$reduced)) {
+      const key = [...path, field].join('.');
+      if (!semantics.has(key)) throw new Error(`$reduced: unknown token ${key}`);
+      reduced.push({ key, value: v });
+    }
+  for (const [k, v] of Object.entries(stripMeta(node))) collectReduced(v, [...path, k]);
 };
-const resolve = (v) => {
+collectReduced(semanticTree);
+
+// ---------- themes ----------
+const themeFiles = listJson('themes').map((f) => f.replace(/\.json$/, ''));
+if (!themeFiles.includes(BASE_THEME)) throw new Error(`tokens/themes/${BASE_THEME}.json is required`);
+const themeNames = [BASE_THEME, ...themeFiles.filter((t) => t !== BASE_THEME)];
+const themes = Object.fromEntries(
+  themeNames.map((name) => {
+    const src = readJson(`themes/${name}.json`);
+    const themeModes = src.$modes ?? modes;
+    for (const m of themeModes) if (!modes.includes(m)) throw new Error(`themes/${name}: unknown mode ${m}`);
+    const overrides = new Map();
+    for (const { path, token } of leaves(src)) {
+      const key = path.join('.');
+      if (!semantics.has(key)) throw new Error(`themes/${name}: unknown semantic token ${key}`);
+      overrides.set(key, token.$value);
+    }
+    if (name === BASE_THEME && overrides.size) throw new Error(`themes/${BASE_THEME}: must not override tokens`);
+    return [name, { name, modes: themeModes, overrides }];
+  }),
+);
+
+// ---------- resolution in a context { theme, mode, bp } ----------
+const pick = (v, ctx, label) => {
+  if (isObj(v) && modes.some((m) => m in v)) {
+    if (!(ctx.mode in v)) throw new Error(`${label}: missing mode value "${ctx.mode}"`);
+    return pick(v[ctx.mode], ctx, label);
+  }
+  if (isObj(v) && bps.some((b) => b in v)) {
+    const missing = bps.filter((b) => !(b in v));
+    if (missing.length) throw new Error(`${label}: missing breakpoint value(s) ${missing.join(', ')}`);
+    return pick(v[ctx.bp], ctx, label);
+  }
+  return v;
+};
+
+const round = (n, d = 1) => Math.round(n * 10 ** d) / 10 ** d;
+const hexToRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(' ');
+const black = primitives.get('color.black');
+
+/** box-shadow from a height and the context's light. */
+const shadow = (height, ctx) => {
+  const num = (k) => Number(valueOf(k, ctx).raw);
+  const angle = parseFloat(valueOf('light.angle', ctx).raw);
+  const intensity = num('light.intensity');
+  const softness = num('light.softness');
+  const h = Number(height);
+  const y = Math.round(h * Math.tan((angle * Math.PI) / 180));
+  const blur = Math.round(h * 2 * softness);
+  const alpha = h === 0 ? 0 : round(Math.min(1, intensity * (0.32 + 0.01 * h)), 3);
+  return {
+    css: `0 ${y}px ${blur}px color-mix(in srgb, var(${black.name}) ${round(alpha * 100)}%, transparent)`,
+    raw: `0 ${y}px ${blur}px rgb(${hexToRgb(black.raw)} / ${alpha})`,
+  };
+};
+
+const memo = new Map();
+const ctxId = (ctx) => `${ctx.theme}|${ctx.mode}|${ctx.bp}`;
+
+function resolveRef(v, ctx, label) {
   if (Array.isArray(v)) {
-    const parts = v.map(resolveOne);
+    const parts = v.map((x) => resolveRef(x, ctx, label));
     return { css: parts.map((p) => p.css).join(', '), raw: parts.map((p) => p.raw).flat() };
   }
-  return resolveOne(v);
-};
-const isModed = (v) => v && typeof v === 'object' && !Array.isArray(v) && modes.some((m) => m in v);
-const isThemed = (v) => v && typeof v === 'object' && !Array.isArray(v) && themes.some((t) => t in v);
+  const m = typeof v === 'string' && v.match(/^\{(.+)\}$/);
+  if (!m) return { css: String(v), raw: v };
+  const p = primitives.get(m[1]);
+  if (p) return { css: `var(${p.name})`, raw: p.raw };
+  // Semantic reference: inlined so it follows the element's own mode / theme.
+  if (semantics.has(m[1])) return valueOf(m[1], ctx);
+  throw new Error(`${label}: unknown reference ${v}`);
+}
 
-const semanticTree = Object.assign({}, ...readDir('semantic').map(stripMeta));
-const semantics = leaves(semanticTree).map(({ path, token }) => {
-  const name = `--${PREFIX}-${path.join('-')}`;
-  if (isThemed(token.$value)) {
-    const missing = themes.filter((t) => !(t in token.$value));
-    if (missing.length) throw new Error(`${name}: missing theme value(s) ${missing.join(', ')}`);
-    const byTheme = Object.fromEntries(themes.map((t) => [t, resolve(token.$value[t])]));
-    return { path, name, byTheme };
-  }
-  if (isModed(token.$value)) {
-    const byMode = Object.fromEntries(modes.map((m) => [m, resolve(token.$value[m])]));
-    return { path, name, byMode };
-  }
-  return { path, name, value: resolve(token.$value) };
-});
+function valueOf(key, ctx) {
+  const id = `${ctxId(ctx)}|${key}`;
+  if (memo.has(id)) return memo.get(id);
+  if (memo.get(`busy|${id}`)) throw new Error(`Circular reference at ${key}`);
+  memo.set(`busy|${id}`, true);
+  const tok = semantics.get(key);
+  const src = themes[ctx.theme].overrides.get(key) ?? tok.value;
+  const v = pick(src, ctx, tok.name);
+  const out = tok.type === 'elevation' ? shadow(v.height, ctx) : resolveRef(v, ctx, tok.name);
+  memo.set(id, out);
+  return out;
+}
+
+const css = (key, theme, mode, bp) => valueOf(key, { theme, mode, bp }).css;
+const raw = (key, theme, mode, bp) => valueOf(key, { theme, mode, bp }).raw;
+
+// Base: which tokens vary by mode / breakpoint.
+const modeDep = new Set(keys.filter((k) => bps.some((b) => new Set(modes.map((m) => css(k, BASE_THEME, m, b))).size > 1)));
+const bpDep = new Set(keys.filter((k) => modes.some((m) => new Set(bps.map((b) => css(k, BASE_THEME, m, b))).size > 1)));
+for (const k of keys)
+  if (modeDep.has(k) && bpDep.has(k)) throw new Error(`${semantics.get(k).name}: varying by both mode and breakpoint is not supported`);
 
 // ---------- CSS ----------
-const header = '/* Generated by scripts/build-tokens.mjs — do not edit by hand. */\n';
-let css = header + '\n/* Primitives (ref) — use semantic tokens instead */\n:root {\n';
-for (const p of primitives.values()) css += `  ${p.name}: ${p.css};\n`;
-css += '}\n\n/* Semantic */\n:root {\n';
-for (const s of semantics.filter((s) => !s.byTheme)) css += `  ${s.name}: ${s.byMode ? s.byMode[modes[0]].css : s.value.css};\n`;
-css += '}\n';
+const decl = (pad, k, value) => `${pad}${semantics.get(k).name}: ${value};\n`;
+const block = (selector, body, pad = '') => (body ? `${pad}${selector} {\n${body}${pad}}\n` : '');
+const [sp, ...largerBps] = bps;
 
-// Themes: first theme is the default; others apply via [data-theme] or prefers-color-scheme.
-const themed = semantics.filter((s) => s.byTheme);
-const themeBlock = (theme, indent) => {
-  const pad = ' '.repeat(indent);
-  let out = `${pad}  color-scheme: ${themeDefs[theme]['color-scheme'] ?? theme};\n`;
-  for (const s of themed) out += `${pad}  ${s.name}: ${s.byTheme[theme].css};\n`;
-  return out;
-};
-const [defaultTheme, ...otherThemes] = themes;
-css += `\n/* Theme: ${defaultTheme} (default) */\n:root,\n[data-theme="${defaultTheme}"] {\n${themeBlock(defaultTheme, 0)}}\n`;
-for (const theme of otherThemes) {
-  css += `\n/* Theme: ${theme} */\n[data-theme="${theme}"] {\n${themeBlock(theme, 0)}}\n`;
-  const scheme = themeDefs[theme]['color-scheme'];
+let out = '/* Generated by scripts/build-tokens.mjs — do not edit by hand. */\n';
+out += '\n/* Primitives (ref) — use semantic tokens instead */\n:root {\n';
+for (const p of primitives.values()) out += `  ${p.name}: ${p.css};\n`;
+out += '}\n\n/* Semantic */\n';
+out += block(':root', keys.filter((k) => !modeDep.has(k)).map((k) => decl('  ', k, css(k, BASE_THEME, defaultMode, sp))).join(''));
+
+// Modes: first mode is the default; others apply via [data-mode] or prefers-color-scheme.
+const modeBody = (mode, pad) =>
+  `${pad}color-scheme: ${modeDefs[mode]['color-scheme'] ?? mode};\n` +
+  keys.filter((k) => modeDep.has(k)).map((k) => decl(pad, k, css(k, BASE_THEME, mode, sp))).join('');
+out += `\n/* Mode: ${defaultMode} (default) */\n${block(`:root,\n[data-mode="${defaultMode}"]`, modeBody(defaultMode, '  '))}`;
+for (const mode of modes.slice(1)) {
+  out += `\n/* Mode: ${mode} */\n${block(`[data-mode="${mode}"]`, modeBody(mode, '  '))}`;
+  const scheme = modeDefs[mode]['color-scheme'];
   if (scheme === 'dark' || scheme === 'light') {
-    css += `\n/* Theme: ${theme} (system) */\n@media (prefers-color-scheme: ${scheme}) {\n`;
-    css += `  :root:not([data-theme="${defaultTheme}"]) {\n${themeBlock(theme, 2)}  }\n}\n`;
+    out += `\n/* Mode: ${mode} (system) */\n@media (prefers-color-scheme: ${scheme}) {\n`;
+    out += block(`:root:not([data-mode="${defaultMode}"])`, modeBody(mode, '    '), '  ');
+    out += '}\n';
   }
 }
-for (const mode of modes.slice(1)) {
-  css += `\n/* ${mode} */\n@media (min-width: ${breakpoints[mode]}) {\n  :root {\n`;
-  for (const s of semantics.filter((s) => s.byMode)) css += `    ${s.name}: ${s.byMode[mode].css};\n`;
-  css += '  }\n}\n';
+for (const bp of largerBps) {
+  const body = keys.filter((k) => bpDep.has(k)).map((k) => decl('    ', k, css(k, BASE_THEME, defaultMode, bp))).join('');
+  out += `\n/* ${bp} */\n@media (min-width: ${breakpoints[bp]}) {\n${block(':root', body, '  ')}}\n`;
+}
+
+// Themes: [data-theme="x"] (on <html> or any element). A theme other than base is fixed to one mode.
+for (const name of themeNames.slice(1)) {
+  const t = themes[name];
+  if (t.modes.length !== 1) throw new Error(`themes/${name}: only one mode per theme is supported ($modes)`);
+  const [mode] = t.modes;
+  const selector = `:root[data-theme="${name}"],\n[data-theme="${name}"]`;
+  // Every mode token (fixed to the theme's mode) + every token that differs from base.
+  const inBlock = keys.filter((k) => modeDep.has(k) || css(k, name, mode, sp) !== css(k, BASE_THEME, defaultMode, sp));
+  let body = `  color-scheme: ${modeDefs[mode]['color-scheme'] ?? mode};\n`;
+  body += inBlock.map((k) => decl('  ', k, css(k, name, mode, sp))).join('');
+  out += `\n/* Theme: ${name} (${mode}) */\n${block(selector, body)}`;
+  for (const bp of largerBps) {
+    const bpBody = keys
+      .filter((k) =>
+        inBlock.includes(k) ? css(k, name, mode, bp) !== css(k, name, mode, sp) : css(k, name, mode, bp) !== css(k, BASE_THEME, defaultMode, bp),
+      )
+      .map((k) => decl('    ', k, css(k, name, mode, bp)))
+      .join('');
+    if (bpBody) out += `@media (min-width: ${breakpoints[bp]}) {\n${block(selector.replace(/\n/g, '\n  '), bpBody, '  ')}}\n`;
+  }
+}
+
+// Reduced motion: last, so it wins over every mode / theme block.
+if (reduced.length) {
+  out += '\n/* prefers-reduced-motion */\n@media (prefers-reduced-motion: reduce) {\n';
+  out += block(':root,\n  :root[data-theme],\n  [data-theme]', reduced.map(({ key, value }) => decl('    ', key, resolveRef(value, { theme: BASE_THEME, mode: defaultMode, bp: sp }, key).css)).join(''), '  ');
+  out += '}\n';
 }
 
 // Typescale utility classes
 const roles = Object.keys(semanticTree.typescale);
-css += '\n/* Typescale classes */\n';
+out += '\n/* Typescale classes */\n';
 for (const r of roles) {
-  css += `.${PREFIX}-typescale-${r} {\n  font-family: var(--${PREFIX}-font-family-base);\n`;
-  css += `  font-size: var(--${PREFIX}-typescale-${r}-size);\n`;
-  css += `  line-height: var(--${PREFIX}-typescale-${r}-line-height);\n`;
-  css += `  font-weight: var(--${PREFIX}-typescale-${r}-weight);\n}\n`;
+  out += `.${PREFIX}-typescale-${r} {\n  font-family: var(--${PREFIX}-font-family-base);\n`;
+  out += `  font-size: var(--${PREFIX}-typescale-${r}-size);\n`;
+  out += `  line-height: var(--${PREFIX}-typescale-${r}-line-height);\n`;
+  out += `  font-weight: var(--${PREFIX}-typescale-${r}-weight);\n}\n`;
 }
-writeFileSync(join(root, 'src/tokens/tokens.css'), css);
+
+// Grid classes: container, grid, column spans (clamped to the current column count).
+const maxColumns = Math.max(
+  ...themeNames.flatMap((t) => themes[t].modes.flatMap((m) => bps.map((b) => Number(raw('grid.columns', t, m, b))))),
+);
+const v = (k) => `var(${semantics.get(k).name})`;
+out += '\n/* Grid classes */\n';
+out += `.${PREFIX}-container {\n  box-sizing: border-box;\n  width: 100%;\n  max-width: calc(${v('grid.max-width')} + ${v('grid.margin')} * 2);\n  margin-inline: auto;\n  padding-inline: ${v('grid.margin')};\n}\n`;
+out += `.${PREFIX}-grid {\n  display: grid;\n  grid-template-columns: repeat(${v('grid.columns')}, minmax(0, 1fr));\n  gap: ${v('grid.gutter')};\n}\n`;
+out += `.${PREFIX}-grid > * {\n  grid-column: span min(var(--${PREFIX}-col-span, ${v('grid.columns')}), ${v('grid.columns')});\n}\n`;
+out += `.${PREFIX}-grid > .${PREFIX}-col-span-full { grid-column: 1 / -1; }\n`;
+const spans = (bp) => {
+  const infix = bp === sp ? '' : `${bp}-`;
+  return Array.from({ length: maxColumns }, (_, i) => `.${PREFIX}-col-span-${infix}${i + 1} { --${PREFIX}-col-span: ${i + 1}; }\n`).join('');
+};
+out += spans(sp);
+for (const bp of largerBps) out += `@media (min-width: ${breakpoints[bp]}) {\n${spans(bp).replace(/^/gm, '  ')}}\n`;
+
+writeFileSync(join(root, 'src/tokens/tokens.css'), out);
 
 // ---------- TS ----------
 const setIn = (obj, path, value) => {
@@ -137,37 +270,62 @@ const setIn = (obj, path, value) => {
 };
 const ref = {};
 for (const [key, p] of primitives) setIn(ref, key.split('.'), p.raw);
+
+/** Raw value of a token in one theme: per mode / per breakpoint object when it varies. */
+const rawIn = (k, theme, themeModes) => {
+  const byMode = themeModes.map((m) => {
+    const byBp = bps.map((b) => raw(k, theme, m, b));
+    return new Set(byBp.map((x) => JSON.stringify(x))).size > 1 ? Object.fromEntries(bps.map((b, i) => [b, byBp[i]])) : byBp[0];
+  });
+  return new Set(byMode.map((x) => JSON.stringify(x))).size > 1 ? Object.fromEntries(themeModes.map((m, i) => [m, byMode[i]])) : byMode[0];
+};
 const tokens = {};
 const vars = {};
-for (const s of semantics) {
-  const raw = s.byTheme
-    ? Object.fromEntries(themes.map((t) => [t, s.byTheme[t].raw]))
-    : s.byMode
-      ? Object.fromEntries(modes.map((m) => [m, s.byMode[m].raw]))
-      : s.value.raw;
-  setIn(tokens, s.path, raw);
+for (const k of keys) {
+  const s = semantics.get(k);
+  const value = rawIn(k, BASE_THEME, modes);
+  // Mode-dependent tokens always keep the { light, dark } shape.
+  setIn(tokens, s.path, modeDep.has(k) && !(isObj(value) && defaultMode in value) ? Object.fromEntries(modes.map((m) => [m, value])) : value);
   setIn(vars, s.path, `var(${s.name})`);
 }
+const themeTokens = {};
+for (const name of themeNames) {
+  const t = themes[name];
+  themeTokens[name] = {};
+  for (const k of keys) {
+    const changed = t.modes.some((m) => bps.some((b) => css(k, name, m, b) !== css(k, BASE_THEME, m, b)));
+    if (changed) setIn(themeTokens[name], semantics.get(k).path, rawIn(k, name, t.modes));
+  }
+}
+const themeModes = Object.fromEntries(themeNames.map((n) => [n, themes[n].modes]));
 
 const j = (o) => JSON.stringify(o, null, 2);
 let ts = '// Generated by scripts/build-tokens.mjs — do not edit by hand.\n\n';
 ts += `export const breakpoints = ${j(breakpoints)} as const;\n\n`;
-ts += `/** Theme modes; the first is the default. Switch with <html data-theme="…">. */\n`;
-ts += `export const themes = ${JSON.stringify(themes)} as const;\n\n`;
+ts += `/** Modes; the first is the default. Switch with <html data-mode="…">. */\n`;
+ts += `export const modes = ${JSON.stringify(modes)} as const;\n\n`;
+ts += `/** Themes; the first is the default. Switch with <html data-theme="…">. */\n`;
+ts += `export const themeNames = ${JSON.stringify(themeNames)} as const;\n\n`;
+ts += `/** Modes each theme supports (a theme with one mode is fixed to it). */\n`;
+ts += `export const themeModes = ${JSON.stringify(themeModes)} as const;\n\n`;
 ts += `/** Primitive palettes in display order (hue = CIELCh D65 hue, null for gray). */\n`;
 ts += `export const colorPalettes = ${JSON.stringify(colorMeta.palettes)} as const;\n\n`;
 ts += `/** Primitive color tones (= CIE L*), light to dark. */\n`;
 ts += `export const colorTones = ${JSON.stringify(colorMeta.tones)} as const;\n\n`;
 ts += `/** Primitive raw values. Use semantic tokens in product code. */\nexport const ref = ${j(ref)} as const;\n\n`;
-ts += `/** Semantic raw values (resolved). Responsive tokens hold one value per breakpoint; themed tokens one per theme. */\nexport const tokens = ${j(tokens)} as const;\n\n`;
+ts += `/** Semantic raw values (resolved, base theme). Responsive tokens hold one value per breakpoint; mode tokens one per mode. */\nexport const tokens = ${j(tokens)} as const;\n\n`;
+ts += `/** Semantic raw values that differ from base, per theme (in the theme's own modes). */\nexport const themeTokens = ${j(themeTokens)} as const;\n\n`;
 ts += `/** Semantic CSS custom properties — use these in styles. */\nexport const vars = ${j(vars)} as const;\n\n`;
-ts += `export type Theme = (typeof themes)[number];\n`;
+ts += `export type Mode = (typeof modes)[number];\n`;
+ts += `export type ThemeName = (typeof themeNames)[number];\n`;
 ts += `export type ColorPalette = (typeof colorPalettes)[number]['name'];\n`;
 ts += `export type ColorTone = (typeof colorTones)[number];\n`;
 ts += `export type ColorRole = keyof typeof tokens.color;\n`;
 ts += `export type TypescaleRole = keyof typeof tokens.typescale;\n`;
+ts += `export type ElevationLevel = keyof typeof tokens.elevation;\n`;
+ts += `export type MotionName = keyof typeof tokens.motion;\n`;
 writeFileSync(join(root, 'src/tokens/tokens.ts'), ts);
 
 console.log(
-  `tokens: ${primitives.size} primitives, ${semantics.length} semantic tokens (${semantics.filter((s) => s.byMode).length} responsive, ${semantics.filter((s) => s.byTheme).length} themed: ${themes.join(' / ')})`,
+  `tokens: ${primitives.size} primitives, ${keys.length} semantic tokens (${bpDep.size} responsive, ${modeDep.size} by mode: ${modes.join(' / ')}); themes: ${themeNames.join(' / ')}`,
 );

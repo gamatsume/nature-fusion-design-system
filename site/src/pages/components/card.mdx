@@ -1,0 +1,81 @@
+import { PageHeader, Preview, Usage, DoDont } from '../../docs';
+import { Card } from '@nf/components/Card';
+import { SampleCards } from '../../docs/samples';
+
+export const exampleCode = `
+<Card
+  title="海面の光をトークンにする"
+  href="/articles/light"
+  meta="Color"
+  media={<img src="/light.jpg" alt="" />}
+>
+  <p>冷たい光を primary に。</p>
+</Card>
+`;
+
+export const staticCode = `
+<Card title="営業時間" meta="お知らせ">
+  <p>平日 10:00〜18:00</p>
+</Card>
+`;
+
+<PageHeader title="Card" status="beta" lead="1件の内容の要約と詳細へのリンク。" />
+
+<Preview code={exampleCode}>
+  <SampleCards />
+</Preview>
+
+## 使いどころ
+
+<Usage
+  use={['記事・事例・商品の一覧']}
+  avoid={['1件だけの強調（代わりに Hero・本文）']}
+/>
+
+## バリアント
+
+| バリアント | 見た目 |
+|---|---|
+| `standard` | 面＋境界線。全 Theme 共通 |
+
+## 状態
+
+| 状態 | 表示 | Motion |
+|---|---|---|
+| 通常 | 高さ level0 | — |
+| hover（リンク付き） | 浮上して level1、見出しに下線 | `surface` |
+| hover の解除 | level0 に戻る | `settle` |
+| フォーカス | カード全体に 2px の outline | — |
+| リンクなし | 動かない | — |
+
+<Preview code={staticCode}>
+  <div style={{ maxWidth: 320 }}>
+    <Card title="営業時間" meta="お知らせ">
+      <p>平日 10:00〜18:00</p>
+    </Card>
+  </div>
+</Preview>
+
+<DoDont
+  do="リンク付きカードの中は文と画像だけ。"
+  dont="リンク付きカードの中に別のリンク・ボタンを置く。"
+/>
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `'standard'` | Theme の既定 | 見た目 |
+| `title` | `ReactNode` | — | 見出し |
+| `href` | `string` | — | リンク先。指定でカード全体がリンク |
+| `linkRender` | `ReactElement` | — | ルーターのリンク（`<RouterLink to="…" />`） |
+| `media` | `ReactNode` | — | 画像。上端に 16:9 |
+| `meta` | `ReactNode` | — | 日付・分類。見出しの上に表示 |
+| `children` | `ReactNode` | — | 本文 |
+| `headingLevel` | `2 \| 3 \| 4` | `3` | 見出しのレベル |
+
+## Accessibility
+
+- リンクは見出しの1つだけ。カード全体がそのリンク（リンク名 = 見出し）。
+- 読み上げ順：見出し → 分類 → 本文 → 画像。画面上：画像 → 分類 → 見出し → 本文。
+- 装飾の画像は `alt=""`。

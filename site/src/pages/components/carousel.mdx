@@ -1,0 +1,60 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { SampleCarousel } from '../../docs/samples';
+
+export const exampleCode = `
+<Carousel label="注目の事例">
+  <Slide1 />
+  <Slide2 />
+  <Slide3 />
+</Carousel>
+`;
+
+<PageHeader title="Carousel" status="beta" lead="同列の内容を1枚ずつ切り替える。" />
+
+<Preview column code={exampleCode}>
+  <SampleCarousel />
+</Preview>
+
+## 使いどころ
+
+<Usage
+  use={['画像中心の事例・お知らせを少数（3〜6枚）見せる']}
+  avoid={['すべて読ませたい内容（一覧・Card を並べる）', '重要な情報を2枚目以降に置く']}
+/>
+
+## バリアント
+
+| バリアント | 見た目 |
+|---|---|
+| `standard` | 1枚表示＋前後ボタン＋位置（n / m）。全 Theme 共通 |
+
+## 動き
+
+| 動き | Motion |
+|---|---|
+| スライドの移動 | `current` |
+| 最後 → 最初・最初 → 最後 | 端で折り返す |
+| 自動再生 | なし |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `'standard'` | Theme の既定 | 見た目 |
+| `label` | `string` | — | カルーセルの名前（必須） |
+| `children` | `ReactNode` | — | 子1つ = スライド1枚 |
+| `index` / `defaultIndex` | `number` | `0` | 表示中のスライド |
+| `onIndexChange` | `(index: number) => void` | — | 変更時 |
+| `prevLabel` / `nextLabel` | `string` | `前のスライド` / `次のスライド` | ボタンの名前 |
+
+## Accessibility
+
+WAI-ARIA APG の Carousel パターン。自動再生なし。
+
+| 要素 | 属性 |
+|---|---|
+| 全体 | `<section aria-roledescription="carousel" aria-label={label}>` |
+| スライド | `role="group"`・`aria-roledescription="slide"`・`aria-label="n / m"`。表示中以外は `inert` |
+| 前後ボタン | `aria-label`・`aria-controls`（スライドの列） |
+| 位置 | `n / m`。`aria-live="polite"` で変更を読み上げ |
+| 順序 | 前後ボタン・位置 → スライド（DOM 順）。画面上はスライドの下 |

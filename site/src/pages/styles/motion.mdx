@@ -1,0 +1,70 @@
+import { PageHeader, LightTable, ElevationTable, MotionTable, PrimitiveTable, PrimitiveNote } from '../../docs';
+
+<PageHeader title="Motion" status="beta" lead="光 → 影 → 動き。" />
+
+## Light
+
+影を落とす光。
+
+<LightTable />
+
+## Elevation
+
+各レベル = 高さ。影 = 高さ × Light（angle・intensity・softness）。
+
+<ElevationTable />
+
+## Motion
+
+<MotionTable />
+
+## prefers-reduced-motion
+
+| 項目 | 値 |
+|---|---|
+| 移動距離 | 0 |
+| duration | 100ms（`current` は 0ms） |
+
+## 使い方
+
+```css
+.popup {
+  box-shadow: var(--nf-motion-surface-to);
+  transition-property: opacity, translate, box-shadow;
+  transition-duration: var(--nf-motion-surface-duration);
+  transition-timing-function: var(--nf-motion-surface-easing);
+}
+.popup[data-starting-style] {
+  opacity: 0;
+  translate: 0 var(--nf-motion-surface-distance);
+  box-shadow: var(--nf-motion-surface-from);
+}
+.popup[data-ending-style] {
+  opacity: 0;
+  translate: 0 var(--nf-motion-settle-distance);
+  box-shadow: var(--nf-motion-settle-to);
+  transition-duration: var(--nf-motion-settle-duration);
+  transition-timing-function: var(--nf-motion-settle-easing);
+}
+```
+
+| CSS 変数 | 定義 |
+|---|---|
+| `--nf-motion-{name}-duration` | 時間 |
+| `--nf-motion-{name}-easing` | 緩急 |
+| `--nf-motion-{name}-distance` | 移動距離 |
+| `--nf-motion-{name}-from` / `-to` | 始点 / 終点の影（box-shadow） |
+
+## Primitive（参照元）
+
+<PrimitiveNote>
+
+### Duration
+
+<PrimitiveTable group="duration" />
+
+### Easing
+
+<PrimitiveTable group="easing" />
+
+</PrimitiveNote>

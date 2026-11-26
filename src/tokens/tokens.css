@@ -90,6 +90,17 @@
   --nf-ref-color-220-85: #B4DBE5;
   --nf-ref-color-220-95: #D7F8FF;
   --nf-ref-color-220-98: #EDFDFE;
+  --nf-ref-color-235-5: #011319;
+  --nf-ref-color-235-15: #022A36;
+  --nf-ref-color-235-25: #19404E;
+  --nf-ref-color-235-35: #345765;
+  --nf-ref-color-235-45: #4C707E;
+  --nf-ref-color-235-55: #668998;
+  --nf-ref-color-235-65: #7EA3B4;
+  --nf-ref-color-235-75: #99BECF;
+  --nf-ref-color-235-85: #B3DAEC;
+  --nf-ref-color-235-95: #DEF4FF;
+  --nf-ref-color-235-98: #F3FBFE;
   --nf-ref-color-250-5: #011321;
   --nf-ref-color-250-15: #01293C;
   --nf-ref-color-250-25: #1C3F53;
@@ -158,6 +169,23 @@
   --nf-ref-color-gray-98: #F9F9F9;
   --nf-ref-color-white: #FFFFFF;
   --nf-ref-color-black: #000000;
+  --nf-ref-duration-0: 0ms;
+  --nf-ref-duration-100: 100ms;
+  --nf-ref-duration-150: 150ms;
+  --nf-ref-duration-200: 200ms;
+  --nf-ref-duration-250: 250ms;
+  --nf-ref-duration-300: 300ms;
+  --nf-ref-duration-400: 400ms;
+  --nf-ref-duration-500: 500ms;
+  --nf-ref-duration-600: 600ms;
+  --nf-ref-duration-800: 800ms;
+  --nf-ref-easing-linear: cubic-bezier(0, 0, 1, 1);
+  --nf-ref-easing-in: cubic-bezier(0.4, 0, 1, 1);
+  --nf-ref-easing-out: cubic-bezier(0.2, 0, 0, 1);
+  --nf-ref-easing-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --nf-ref-easing-out-gentle: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --nf-ref-easing-out-buoyant: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --nf-ref-easing-in-out-gentle: cubic-bezier(0.45, 0, 0.25, 1);
   --nf-ref-font-family-latin: "Montserrat";
   --nf-ref-font-family-ja: "Noto Sans JP";
   --nf-ref-font-size-12: 0.75rem;
@@ -171,6 +199,7 @@
   --nf-ref-font-size-192: 12rem;
   --nf-ref-font-weight-400: 400;
   --nf-ref-font-weight-500: 500;
+  --nf-ref-font-weight-600: 600;
   --nf-ref-font-weight-700: 700;
   --nf-ref-line-height-120: 1.2;
   --nf-ref-line-height-140: 1.4;
@@ -182,6 +211,8 @@
   --nf-ref-radius-12: 12px;
   --nf-ref-radius-16: 16px;
   --nf-ref-radius-9999: 9999px;
+  --nf-ref-size-1200: 1200px;
+  --nf-ref-size-1440: 1440px;
   --nf-ref-spacing-4: 4px;
   --nf-ref-spacing-8: 8px;
   --nf-ref-spacing-12: 12px;
@@ -202,7 +233,41 @@
 
 /* Semantic */
 :root {
+  --nf-color-scrim: var(--nf-ref-color-black);
+  --nf-elevation-level0: 0 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
   --nf-font-family-base: var(--nf-ref-font-family-latin), var(--nf-ref-font-family-ja), sans-serif;
+  --nf-font-weight-regular: var(--nf-ref-font-weight-400);
+  --nf-font-weight-medium: var(--nf-ref-font-weight-500);
+  --nf-font-weight-semibold: var(--nf-ref-font-weight-600);
+  --nf-font-weight-bold: var(--nf-ref-font-weight-700);
+  --nf-grid-columns: 4;
+  --nf-grid-gutter: var(--nf-ref-spacing-16);
+  --nf-grid-margin: var(--nf-ref-spacing-20);
+  --nf-grid-max-width: var(--nf-ref-size-1200);
+  --nf-light-angle: 27deg;
+  --nf-light-softness: 1;
+  --nf-motion-shimmer-duration: var(--nf-ref-duration-150);
+  --nf-motion-shimmer-easing: var(--nf-ref-easing-out);
+  --nf-motion-shimmer-distance: 0px;
+  --nf-motion-shimmer-from: 0 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
+  --nf-motion-shimmer-to: 0 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
+  --nf-motion-surface-duration: var(--nf-ref-duration-200);
+  --nf-motion-surface-easing: var(--nf-ref-easing-out);
+  --nf-motion-surface-distance: var(--nf-ref-spacing-4);
+  --nf-motion-surface-from: 0 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
+  --nf-motion-swell-duration: var(--nf-ref-duration-250);
+  --nf-motion-swell-easing: var(--nf-ref-easing-out);
+  --nf-motion-swell-distance: var(--nf-ref-spacing-16);
+  --nf-motion-swell-from: 0 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
+  --nf-motion-settle-duration: var(--nf-ref-duration-150);
+  --nf-motion-settle-easing: var(--nf-ref-easing-in);
+  --nf-motion-settle-distance: var(--nf-ref-spacing-4);
+  --nf-motion-settle-to: 0 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
+  --nf-motion-current-duration: var(--nf-ref-duration-200);
+  --nf-motion-current-easing: var(--nf-ref-easing-in-out);
+  --nf-motion-current-distance: 0px;
+  --nf-motion-current-from: 0 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
+  --nf-motion-current-to: 0 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
   --nf-shape-corner-none: var(--nf-ref-radius-0);
   --nf-shape-corner-xs: var(--nf-ref-radius-4);
   --nf-shape-corner-s: var(--nf-ref-radius-8);
@@ -263,9 +328,9 @@
   --nf-typescale-label-sm-weight: var(--nf-ref-font-weight-500);
 }
 
-/* Theme: light (default) */
+/* Mode: light (default) */
 :root,
-[data-theme="light"] {
+[data-mode="light"] {
   color-scheme: light;
   --nf-color-primary-fill: var(--nf-ref-color-300-15);
   --nf-color-primary-on-fill: var(--nf-ref-color-300-98);
@@ -308,14 +373,17 @@
   --nf-color-outline-variant: var(--nf-ref-color-gray-85);
   --nf-color-inverse-primary: var(--nf-ref-color-300-85);
   --nf-color-link-visited: var(--nf-ref-color-270-35);
-  --nf-color-scrim: var(--nf-ref-color-black);
-  --nf-elevation-level1: 0 4px 16px rgb(0 0 0 / 0.14);
-  --nf-elevation-level2: 0 12px 40px rgb(0 0 0 / 0.2);
+  --nf-elevation-level1: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
+  --nf-elevation-level2: 0 10px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
+  --nf-light-intensity: 0.35;
+  --nf-motion-surface-to: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
+  --nf-motion-swell-to: 0 10px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
+  --nf-motion-settle-from: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
   --nf-opacity-scrim: 40%;
 }
 
-/* Theme: dark */
-[data-theme="dark"] {
+/* Mode: dark */
+[data-mode="dark"] {
   color-scheme: dark;
   --nf-color-primary-fill: var(--nf-ref-color-300-85);
   --nf-color-primary-on-fill: var(--nf-ref-color-300-15);
@@ -358,15 +426,18 @@
   --nf-color-outline-variant: var(--nf-ref-color-gray-35);
   --nf-color-inverse-primary: var(--nf-ref-color-300-15);
   --nf-color-link-visited: var(--nf-ref-color-270-75);
-  --nf-color-scrim: var(--nf-ref-color-black);
-  --nf-elevation-level1: 0 4px 16px rgb(0 0 0 / 0.4);
-  --nf-elevation-level2: 0 12px 40px rgb(0 0 0 / 0.56);
+  --nf-elevation-level1: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
+  --nf-elevation-level2: 0 10px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
+  --nf-light-intensity: 1;
+  --nf-motion-surface-to: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
+  --nf-motion-swell-to: 0 10px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
+  --nf-motion-settle-from: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
   --nf-opacity-scrim: 64%;
 }
 
-/* Theme: dark (system) */
+/* Mode: dark (system) */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-mode="light"]) {
     color-scheme: dark;
     --nf-color-primary-fill: var(--nf-ref-color-300-85);
     --nf-color-primary-on-fill: var(--nf-ref-color-300-15);
@@ -409,9 +480,12 @@
     --nf-color-outline-variant: var(--nf-ref-color-gray-35);
     --nf-color-inverse-primary: var(--nf-ref-color-300-15);
     --nf-color-link-visited: var(--nf-ref-color-270-75);
-    --nf-color-scrim: var(--nf-ref-color-black);
-    --nf-elevation-level1: 0 4px 16px rgb(0 0 0 / 0.4);
-    --nf-elevation-level2: 0 12px 40px rgb(0 0 0 / 0.56);
+    --nf-elevation-level1: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
+    --nf-elevation-level2: 0 10px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
+    --nf-light-intensity: 1;
+    --nf-motion-surface-to: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
+    --nf-motion-swell-to: 0 10px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
+    --nf-motion-settle-from: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
     --nf-opacity-scrim: 64%;
   }
 }
@@ -419,8 +493,9 @@
 /* tablet */
 @media (min-width: 768px) {
   :root {
-    --nf-spacing-4xs: var(--nf-ref-spacing-4);
-    --nf-spacing-3xs: var(--nf-ref-spacing-8);
+    --nf-grid-columns: 8;
+    --nf-grid-gutter: var(--nf-ref-spacing-24);
+    --nf-grid-margin: var(--nf-ref-spacing-32);
     --nf-spacing-2xs: var(--nf-ref-spacing-16);
     --nf-spacing-xs: var(--nf-ref-spacing-24);
     --nf-spacing-s: var(--nf-ref-spacing-32);
@@ -441,8 +516,9 @@
 /* pc */
 @media (min-width: 1024px) {
   :root {
-    --nf-spacing-4xs: var(--nf-ref-spacing-4);
-    --nf-spacing-3xs: var(--nf-ref-spacing-8);
+    --nf-grid-columns: 12;
+    --nf-grid-gutter: var(--nf-ref-spacing-24);
+    --nf-grid-margin: var(--nf-ref-spacing-40);
     --nf-spacing-2xs: var(--nf-ref-spacing-16);
     --nf-spacing-xs: var(--nf-ref-spacing-24);
     --nf-spacing-s: var(--nf-ref-spacing-40);
@@ -457,6 +533,106 @@
     --nf-typescale-display-sm-size: var(--nf-ref-font-size-64);
     --nf-typescale-headline-size: var(--nf-ref-font-size-32);
     --nf-typescale-title-lg-size: var(--nf-ref-font-size-24);
+  }
+}
+
+/* Theme: ocean (dark) */
+:root[data-theme="ocean"],
+[data-theme="ocean"] {
+  color-scheme: dark;
+  --nf-color-primary-fill: var(--nf-ref-color-235-85);
+  --nf-color-primary-on-fill: var(--nf-ref-color-235-15);
+  --nf-color-primary-container-fill: var(--nf-ref-color-235-25);
+  --nf-color-primary-container-on-fill: var(--nf-ref-color-235-95);
+  --nf-color-secondary-fill: var(--nf-ref-color-250-75);
+  --nf-color-secondary-on-fill: var(--nf-ref-color-250-15);
+  --nf-color-secondary-container-fill: var(--nf-ref-color-250-35);
+  --nf-color-secondary-container-on-fill: var(--nf-ref-color-250-98);
+  --nf-color-tertiary-fill: var(--nf-ref-color-190-85);
+  --nf-color-tertiary-on-fill: var(--nf-ref-color-190-15);
+  --nf-color-tertiary-container-fill: var(--nf-ref-color-190-25);
+  --nf-color-tertiary-container-on-fill: var(--nf-ref-color-190-95);
+  --nf-color-error-fill: var(--nf-ref-color-10-85);
+  --nf-color-error-on-fill: var(--nf-ref-color-10-15);
+  --nf-color-error-container-fill: var(--nf-ref-color-10-25);
+  --nf-color-error-container-on-fill: var(--nf-ref-color-10-95);
+  --nf-color-success-fill: var(--nf-ref-color-160-85);
+  --nf-color-success-on-fill: var(--nf-ref-color-160-15);
+  --nf-color-success-container-fill: var(--nf-ref-color-160-25);
+  --nf-color-success-container-on-fill: var(--nf-ref-color-160-95);
+  --nf-color-warning-fill: var(--nf-ref-color-70-85);
+  --nf-color-warning-on-fill: var(--nf-ref-color-70-15);
+  --nf-color-warning-container-fill: var(--nf-ref-color-70-25);
+  --nf-color-warning-container-on-fill: var(--nf-ref-color-70-95);
+  --nf-color-surface-fill: var(--nf-ref-color-250-5);
+  --nf-color-surface-on-fill: var(--nf-ref-color-250-95);
+  --nf-color-surface-container-low-fill: var(--nf-ref-color-250-15);
+  --nf-color-surface-container-low-on-fill: var(--nf-ref-color-250-95);
+  --nf-color-surface-container-fill: var(--nf-ref-color-250-25);
+  --nf-color-surface-container-on-fill: var(--nf-ref-color-250-95);
+  --nf-color-surface-container-high-fill: var(--nf-ref-color-250-35);
+  --nf-color-surface-container-high-on-fill: var(--nf-ref-color-250-98);
+  --nf-color-surface-overlay-fill: var(--nf-ref-color-250-25);
+  --nf-color-surface-overlay-on-fill: var(--nf-ref-color-250-95);
+  --nf-color-inverse-surface-fill: var(--nf-ref-color-250-95);
+  --nf-color-inverse-surface-on-fill: var(--nf-ref-color-250-15);
+  --nf-color-on-surface-variant: var(--nf-ref-color-250-75);
+  --nf-color-outline: var(--nf-ref-color-250-65);
+  --nf-color-outline-variant: var(--nf-ref-color-250-35);
+  --nf-color-inverse-primary: var(--nf-ref-color-235-35);
+  --nf-color-link-visited: var(--nf-ref-color-270-75);
+  --nf-elevation-level1: 0 1px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
+  --nf-elevation-level2: 0 3px 60px color-mix(in srgb, var(--nf-ref-color-black) 36.4%, transparent);
+  --nf-grid-margin: var(--nf-ref-spacing-24);
+  --nf-grid-max-width: var(--nf-ref-size-1440);
+  --nf-light-angle: 8deg;
+  --nf-light-intensity: 0.7;
+  --nf-light-softness: 1.5;
+  --nf-motion-shimmer-duration: var(--nf-ref-duration-200);
+  --nf-motion-surface-duration: var(--nf-ref-duration-400);
+  --nf-motion-surface-easing: var(--nf-ref-easing-out-buoyant);
+  --nf-motion-surface-distance: var(--nf-ref-spacing-8);
+  --nf-motion-surface-to: 0 1px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
+  --nf-motion-swell-duration: var(--nf-ref-duration-600);
+  --nf-motion-swell-easing: var(--nf-ref-easing-out-gentle);
+  --nf-motion-swell-distance: var(--nf-ref-spacing-24);
+  --nf-motion-swell-to: 0 3px 60px color-mix(in srgb, var(--nf-ref-color-black) 36.4%, transparent);
+  --nf-motion-settle-duration: var(--nf-ref-duration-300);
+  --nf-motion-settle-easing: var(--nf-ref-easing-in-out-gentle);
+  --nf-motion-settle-distance: var(--nf-ref-spacing-8);
+  --nf-motion-settle-from: 0 1px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
+  --nf-motion-current-duration: var(--nf-ref-duration-400);
+  --nf-motion-current-easing: var(--nf-ref-easing-in-out-gentle);
+  --nf-opacity-scrim: 64%;
+}
+@media (min-width: 768px) {
+  :root[data-theme="ocean"],
+  [data-theme="ocean"] {
+    --nf-grid-gutter: var(--nf-ref-spacing-32);
+    --nf-grid-margin: var(--nf-ref-spacing-52);
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="ocean"],
+  [data-theme="ocean"] {
+    --nf-grid-gutter: var(--nf-ref-spacing-40);
+    --nf-grid-margin: var(--nf-ref-spacing-84);
+  }
+}
+
+/* prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :root[data-theme],
+  [data-theme] {
+    --nf-motion-shimmer-duration: var(--nf-ref-duration-100);
+    --nf-motion-surface-duration: var(--nf-ref-duration-100);
+    --nf-motion-surface-distance: 0px;
+    --nf-motion-swell-duration: var(--nf-ref-duration-100);
+    --nf-motion-swell-distance: 0px;
+    --nf-motion-settle-duration: var(--nf-ref-duration-100);
+    --nf-motion-settle-distance: 0px;
+    --nf-motion-current-duration: var(--nf-ref-duration-0);
   }
 }
 
@@ -533,3 +709,61 @@
   line-height: var(--nf-typescale-label-sm-line-height);
   font-weight: var(--nf-typescale-label-sm-weight);
 }
+
+/* Grid classes */
+.nf-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--nf-grid-max-width) + var(--nf-grid-margin) * 2);
+  margin-inline: auto;
+  padding-inline: var(--nf-grid-margin);
+}
+.nf-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--nf-grid-columns), minmax(0, 1fr));
+  gap: var(--nf-grid-gutter);
+}
+.nf-grid > * {
+  grid-column: span min(var(--nf-col-span, var(--nf-grid-columns)), var(--nf-grid-columns));
+}
+.nf-grid > .nf-col-span-full { grid-column: 1 / -1; }
+.nf-col-span-1 { --nf-col-span: 1; }
+.nf-col-span-2 { --nf-col-span: 2; }
+.nf-col-span-3 { --nf-col-span: 3; }
+.nf-col-span-4 { --nf-col-span: 4; }
+.nf-col-span-5 { --nf-col-span: 5; }
+.nf-col-span-6 { --nf-col-span: 6; }
+.nf-col-span-7 { --nf-col-span: 7; }
+.nf-col-span-8 { --nf-col-span: 8; }
+.nf-col-span-9 { --nf-col-span: 9; }
+.nf-col-span-10 { --nf-col-span: 10; }
+.nf-col-span-11 { --nf-col-span: 11; }
+.nf-col-span-12 { --nf-col-span: 12; }
+@media (min-width: 768px) {
+  .nf-col-span-tablet-1 { --nf-col-span: 1; }
+  .nf-col-span-tablet-2 { --nf-col-span: 2; }
+  .nf-col-span-tablet-3 { --nf-col-span: 3; }
+  .nf-col-span-tablet-4 { --nf-col-span: 4; }
+  .nf-col-span-tablet-5 { --nf-col-span: 5; }
+  .nf-col-span-tablet-6 { --nf-col-span: 6; }
+  .nf-col-span-tablet-7 { --nf-col-span: 7; }
+  .nf-col-span-tablet-8 { --nf-col-span: 8; }
+  .nf-col-span-tablet-9 { --nf-col-span: 9; }
+  .nf-col-span-tablet-10 { --nf-col-span: 10; }
+  .nf-col-span-tablet-11 { --nf-col-span: 11; }
+  .nf-col-span-tablet-12 { --nf-col-span: 12; }
+  }
+@media (min-width: 1024px) {
+  .nf-col-span-pc-1 { --nf-col-span: 1; }
+  .nf-col-span-pc-2 { --nf-col-span: 2; }
+  .nf-col-span-pc-3 { --nf-col-span: 3; }
+  .nf-col-span-pc-4 { --nf-col-span: 4; }
+  .nf-col-span-pc-5 { --nf-col-span: 5; }
+  .nf-col-span-pc-6 { --nf-col-span: 6; }
+  .nf-col-span-pc-7 { --nf-col-span: 7; }
+  .nf-col-span-pc-8 { --nf-col-span: 8; }
+  .nf-col-span-pc-9 { --nf-col-span: 9; }
+  .nf-col-span-pc-10 { --nf-col-span: 10; }
+  .nf-col-span-pc-11 { --nf-col-span: 11; }
+  .nf-col-span-pc-12 { --nf-col-span: 12; }
+  }

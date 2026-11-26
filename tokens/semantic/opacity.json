@@ -1,5 +1,5 @@
 {
-  "$description": "Semantic opacity. Values are { light, dark } per theme (tokens/theme.json).",
+  "$description": "Semantic opacity. Values are { light, dark } per mode (tokens/mode.json).",
   "opacity": {
     "scrim": {
       "$value": {

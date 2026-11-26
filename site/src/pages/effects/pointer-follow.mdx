@@ -1,0 +1,56 @@
+import { PageHeader, Preview } from '../../docs';
+import { PointerFollowDemo } from '../../docs/samples';
+
+export const exampleCode = `
+const ref = useRef<HTMLDivElement>(null);
+const enabled = usePointerFollow(ref, { follow: 'current' });
+
+<div ref={ref} className="glow" aria-hidden="true" />
+`;
+
+<PageHeader title="pointerFollow" status="beta" lead="ポインタ位置を滑らかに追う。" />
+
+<Preview code={exampleCode}>
+  <PointerFollowDemo />
+</Preview>
+
+## 出力
+
+| CSS 変数 | 値 |
+|---|---|
+| `--nf-pointer-x` / `--nf-pointer-y` | 要素の左上からの位置（px）。初期値 = 中央 |
+| `--nf-pointer-active` | ポインタが要素の上なら `1`、外なら `0` |
+| `--nf-pointer-trail-x` / `--nf-pointer-trail-y` | `trail` 指定時。1つ目の点を `trail` の遅れで追う2つ目の点（残光用） |
+| `data-pointer-follow` | `on` / `off` |
+
+```css
+.glow {
+  background: radial-gradient(circle 200px at var(--nf-pointer-x) var(--nf-pointer-y), …);
+  opacity: var(--nf-pointer-active);
+}
+```
+
+## 追従の遅れ
+
+`follow` = Motion の名前。遅れは現在の Theme の [Motion](/styles/motion) に従う。
+
+## API
+
+| 形 | 定義 |
+|---|---|
+| `pointerFollow(element, options)` | 要素に付ける。戻り値 = 解除の関数 |
+| `usePointerFollow(ref, options)` | React。戻り値 = 有効かどうか |
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `follow` | `MotionName` | `'current'` | 追従の遅れ |
+| `trail` | `MotionName` | — | 2つ目の点の遅れ |
+| `onEnabledChange` | `(enabled: boolean) => void` | — | 有効 / 無効の変化時（関数の形のみ） |
+
+## 無効・停止
+
+| 条件 | 動作 |
+|---|---|
+| `prefers-reduced-motion: reduce` | 無効 |
+| `pointer: coarse` | 無効 |
+| 停止 | 止まっているときと画面外では描画しない |

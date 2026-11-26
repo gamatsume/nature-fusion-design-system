@@ -1,5 +1,39 @@
-import { PageHeader, ComingSoon } from '../../docs';
+import { PageHeader, GridTable, GridDemo, PrimitiveTable, PrimitiveNote } from '../../docs';
 
-<PageHeader title="Grid" status="planned" />
+<PageHeader title="Grid" status="beta" lead="列・溝・余白・最大幅。" />
 
-<ComingSoon />
+<GridDemo />
+
+## トークン
+
+<GridTable />
+
+## クラス
+
+| クラス | 定義 |
+|---|---|
+| `.nf-container` | 幅 = 最大幅 + 左右の余白。中央寄せ |
+| `.nf-grid` | `--nf-grid-columns` 列、溝 `--nf-grid-gutter`。子の既定 = 全幅 |
+| `.nf-col-span-{n}` | n 列分（1〜12）。列数を超える n は全幅 |
+| `.nf-col-span-tablet-{n}` | tablet 以上で n 列分 |
+| `.nf-col-span-pc-{n}` | pc 以上で n 列分 |
+| `.nf-col-span-full` | 全幅 |
+
+## 使い方
+
+```html
+<div class="nf-container">
+  <div class="nf-grid">
+    <main class="nf-col-span-tablet-5 nf-col-span-pc-8">…</main>
+    <aside class="nf-col-span-tablet-3 nf-col-span-pc-4">…</aside>
+  </div>
+</div>
+```
+
+## Primitive（参照元）
+
+<PrimitiveNote>
+
+<PrimitiveTable group="size" />
+
+</PrimitiveNote>

@@ -1,0 +1,76 @@
+.nf-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  font-family: var(--nf-font-family-base);
+  color: var(--nf-color-surface-on-fill);
+}
+.nf-hero__background,
+.nf-hero__effect { position: absolute; inset: 0; pointer-events: none; }
+.nf-hero__background { z-index: -2; }
+.nf-hero__effect { z-index: -1; }
+.nf-hero__background > :is(img, video, svg) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nf-hero__content { position: relative; }
+.nf-hero__eyebrow {
+  margin: 0 0 var(--nf-spacing-3xs);
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-lg-size);
+  line-height: var(--nf-typescale-label-lg-line-height);
+  font-weight: var(--nf-typescale-label-lg-weight);
+}
+.nf-hero__title {
+  margin: 0; word-break: auto-phrase; text-wrap: balance;
+  font-size: var(--nf-typescale-display-sm-size);
+  line-height: var(--nf-typescale-display-sm-line-height);
+  font-weight: var(--nf-typescale-display-sm-weight);
+}
+.nf-hero__lead {
+  margin: var(--nf-spacing-2xs) 0 0; max-width: 40em;
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-lg-size);
+  line-height: var(--nf-typescale-body-lg-line-height);
+}
+.nf-hero__actions {
+  display: flex; flex-wrap: wrap; gap: var(--nf-spacing-component-s);
+  margin-top: var(--nf-spacing-s);
+}
+
+/* standard */
+.nf-hero[data-variant='standard'] { padding-block: var(--nf-spacing-xl); }
+.nf-hero[data-variant='standard'] .nf-hero__background { background: var(--nf-color-surface-container-low-fill); }
+
+/* ocean: full-bleed deep sea; light falls from the surface above */
+.nf-hero[data-variant='ocean'] {
+  display: flex; align-items: center;
+  min-height: min(88vh, 960px);
+  /* room for the ocean Header that overlaps the top */
+  padding-block: calc(var(--nf-header-height) + var(--nf-spacing-xl)) var(--nf-spacing-2xl);
+}
+.nf-hero[data-variant='ocean'] .nf-hero__background {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--nf-color-primary-fill) 12%, transparent), transparent 70%),
+    linear-gradient(
+      to bottom,
+      var(--nf-color-surface-container-fill),
+      var(--nf-color-surface-container-low-fill) 40%,
+      var(--nf-color-surface-fill) 85%
+    );
+}
+/* light shafts: tilted by --nf-light-angle, fading with depth */
+.nf-hero[data-variant='ocean'] .nf-hero__background::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    calc(90deg + var(--nf-light-angle)),
+    transparent 0 6%,
+    color-mix(in srgb, var(--nf-color-primary-fill) 5%, transparent) 6% 9%,
+    transparent 9% 15%
+  );
+  mask-image: linear-gradient(to bottom, #000, transparent 75%);
+}
+/* a custom background replaces the variant's own */
+.nf-hero[data-has-background] .nf-hero__background { background: none; }
+.nf-hero[data-has-background] .nf-hero__background::before { content: none; }
+.nf-hero[data-variant='ocean'] .nf-hero__content { width: 100%; }
+.nf-hero[data-variant='ocean'] .nf-hero__title {
+  font-size: var(--nf-typescale-display-md-size);
+  line-height: var(--nf-typescale-display-md-line-height);
+  font-weight: var(--nf-typescale-display-md-weight);
+}

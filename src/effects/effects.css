@@ -1,0 +1,48 @@
+/* Effects: decorative layers. Behind content, no pointer events. */
+.nf-effect {
+  position: absolute; inset: 0; overflow: hidden;
+  pointer-events: none;
+}
+.nf-effect:not([data-enabled]) { visibility: hidden; }
+
+/* Noctiluca: afterglow (trail) + glow + plankton revealed around the pointer */
+.nf-noctiluca > * {
+  position: absolute; inset: 0;
+  opacity: var(--nf-pointer-active, 0);
+  transition: opacity var(--nf-motion-swell-duration) var(--nf-motion-swell-easing);
+}
+.nf-noctiluca__glow {
+  background: radial-gradient(
+    circle 280px at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%),
+    color-mix(in srgb, var(--nf-color-primary-fill) 9%, transparent),
+    color-mix(in srgb, var(--nf-color-primary-fill) 6%, transparent) 30%,
+    transparent 70%
+  );
+}
+/* afterglow: a slower point; plankton keep glowing where the water was stirred */
+.nf-noctiluca__afterglow {
+  background:
+    radial-gradient(
+      circle 200px at var(--nf-pointer-trail-x, 50%) var(--nf-pointer-trail-y, 50%),
+      color-mix(in srgb, var(--nf-color-tertiary-fill) 6%, transparent),
+      transparent 70%
+    );
+}
+/* plankton: 3 dot layers, tile sizes that never line up (prime px), different size / strength.
+   Each layer drifts slightly against the pointer (different depth = different factor). */
+.nf-noctiluca__plankton {
+  --nf-px: var(--nf-pointer-x, 0px);
+  --nf-py: var(--nf-pointer-y, 0px);
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--nf-color-tertiary-fill) 50%, transparent) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle, color-mix(in srgb, var(--nf-color-primary-fill) 50%, transparent) 0 0.8px, transparent 1.3px),
+    radial-gradient(circle, color-mix(in srgb, var(--nf-color-tertiary-fill) 35%, transparent) 0 1.8px, transparent 2.6px);
+  background-size: 37px 41px, 53px 47px, 71px 79px;
+  background-position:
+    calc(var(--nf-px) * -0.03) calc(var(--nf-py) * -0.03),
+    calc(19px + var(--nf-px) * -0.05) calc(23px + var(--nf-py) * -0.05),
+    calc(31px + var(--nf-px) * -0.08) calc(11px + var(--nf-py) * -0.08);
+  mask-image:
+    radial-gradient(circle 170px at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%), #000, transparent 75%),
+    radial-gradient(circle 120px at var(--nf-pointer-trail-x, 50%) var(--nf-pointer-trail-y, 50%), rgb(0 0 0 / 0.6), transparent 75%);
+}

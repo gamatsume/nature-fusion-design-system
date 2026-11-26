@@ -1,0 +1,50 @@
+import { PageHeader, ThemeTable } from '../../docs';
+
+<PageHeader title="Themes" status="beta" lead="自然の情景ごとのスタイルとコンポーネントのセット。" />
+
+<ThemeTable />
+
+## Theme と Mode
+
+| 項目 | 定義 | 指定 | 未指定 |
+|---|---|---|---|
+| Mode | 明暗（light / dark） | `<html data-mode="light">` / `"dark"` | OS 設定（`prefers-color-scheme`） |
+| Theme | 自然の情景 | `<html data-theme="ocean">` | base |
+
+Mode が1つの Theme は `data-mode` に関係なくその Mode。
+
+## Theme の中身
+
+| 層 | 内容 |
+|---|---|
+| スタイル | セマンティックトークンの上書き（Color・Light・Elevation・Motion・Grid）。Primitive は共通 |
+| コンポーネント | `variant` 未指定時のバリアント |
+| Effect | 既定の Effect |
+
+## React
+
+```tsx
+import { NatureTheme } from '@nature-fusion/design-system';
+
+<NatureTheme theme="ocean">
+  <App />
+</NatureTheme>
+```
+
+| Props | 型 | 既定 | 定義 |
+|---|---|---|---|
+| `theme` | `'base' \| 'ocean'` | `'base'` | `<html data-theme>`。base = 属性なし |
+| `mode` | `'light' \| 'dark' \| 'system'` | `'system'` | `<html data-mode>`。system = 属性なし。Mode が1つの Theme では無視 |
+
+| Hook | 戻り値 |
+|---|---|
+| `useNatureTheme()` | `{ theme, mode, resolvedMode }` |
+| `useThemeComponents()` | 現在の Theme の既定バリアント |
+
+## CSS のみ
+
+```html
+<html data-theme="ocean">
+```
+
+`data-theme` は要素単位でも有効。既定バリアントは `NatureTheme` の中だけ。
