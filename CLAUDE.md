@@ -10,7 +10,7 @@ React + Base UI のウェブサイト用デザインシステム。
   2. `doc-checker` エージェントでレビュー → 指摘を反映
 - トークンは `tokens/*.json` だけを編集し、`npm run tokens` で再生成。`src/tokens/tokens.{css,ts}` は手で編集しない。
 - 個人情報・秘密情報（ローカルの絶対パス、メールアドレス、キー・トークン）をファイルに書かない。`npm run check:private` で検査（pre-commit フックでも実行）。
-- 完了前に `npm run check:private`、`npm run check:contrast`、`npm run typecheck`、`npm run site:build`、`npm run check:pages`、`npm run build-storybook` を通す。`check:pages` は全ページを描画して実行時エラーを検出する（pre-commit には入れない）。
+- 完了前に `npm run check:private`、`npm run check:contrast`、`npm run typecheck`、`npm run site:build`、`npm run check:pages`、`npm run check:devtools-excluded`、`npm run build-storybook` を通す。`check:pages` は全ページを描画して実行時エラーを検出する（pre-commit には入れない）。`check:devtools-excluded` は本番ビルドに `site/src/devtools` が含まれないことを検査する。
 
 ## 制作フロー
 

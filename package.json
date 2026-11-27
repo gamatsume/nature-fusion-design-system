@@ -39,7 +39,8 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:private": "node scripts/check-private.mjs",
     "prepare": "git config core.hooksPath .githooks || true",
-    "check:pages": "node scripts/check-pages.mjs"
+    "check:pages": "node scripts/check-pages.mjs",
+    "check:devtools-excluded": "npm run tokens && node scripts/check-devtools-excluded.mjs"
   },
   "peerDependencies": {
     "react": ">=19",

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Form } from '@base-ui/react/form';
 import { Link as RouterLink } from 'react-router';
 import { NatureTheme } from '@nf/themes';
@@ -7,6 +7,9 @@ import { TextField } from '@nf/components/TextField';
 import type { Mode, ThemeName } from '@nf/tokens';
 import { SwitchWithoutTransition } from '../Appearance';
 import './demos.css';
+
+// dev only: the production build drops this import (no chunk, no CSS)
+const DevTools = import.meta.env.DEV ? lazy(() => import('../devtools')) : null;
 
 /**
  * Full-screen demo: applies its theme (and mode) to <html> while mounted.
@@ -76,7 +79,7 @@ export function DemoShell({ theme, mode, title, children }: { theme: ThemeName; 
       <NatureTheme theme={theme} mode={mode}>
         <div className="demo" data-demo={theme} data-thumb={thumb || undefined}>
           {children}
-          {!thumb && <div className="demo-back" data-hidden={away || undefined} inert={away}>
+          {!thumb && <div className="demo-back" data-hidden={away || undefined} inert={away} {...(import.meta.env.DEV && { 'data-nf-devtools-ignore': '' })}>
             <Button size="s" variant="secondary" nativeButton={false} render={<RouterLink to="/demos" />}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M10 4 6 8l4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
@@ -86,6 +89,11 @@ export function DemoShell({ theme, mode, title, children }: { theme: ThemeName; 
           </div>}
         </div>
       </NatureTheme>
+      {DevTools && !thumb && (
+        <Suspense fallback={null}>
+          <DevTools />
+        </Suspense>
+      )}
     </>
   );
 }

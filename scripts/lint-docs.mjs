@@ -16,6 +16,7 @@ const files = [
   join(root, 'site/src/nav.ts'),
   join(root, 'site/src/Home.tsx'),
   join(root, 'README.md'),
+  join(root, 'site/src/devtools/README.md'),
 ];
 
 const BANNED = [
