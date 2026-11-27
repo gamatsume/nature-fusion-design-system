@@ -24,7 +24,8 @@ description: Nature Fusion Design System の制作フロー（指揮官用）。
    - 打ち切りで残った指摘 → ISSUES.md に追記（ID は `NF-連番`）
    - 制作役が「今回の範囲外」と判断したもの → 同じく ISSUES.md
    - 完了条件（PRODUCTION_FLOW.md）を確認
-   - ユーザーへの報告：変更点、ラリー回数、積み残し
+   - commit・push 後、PRODUCTION_FLOW.md の「デプロイ後の確認」を行う（本番の全ページでコンソールエラー0）
+   - ユーザーへの報告：変更点、ラリー回数、積み残し、デプロイ後の確認結果
 
 ## ルール
 

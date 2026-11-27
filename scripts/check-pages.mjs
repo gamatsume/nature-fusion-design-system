@@ -1,0 +1,79 @@
+// Renders every docs route to a string and fails on any runtime error (e.g. an MDX expression
+// like {min} in prose, or a component touching `window` during render).
+//
+//   Pages: every page in site/src/nav.ts, /, /demos, /demos/kikyo, /demos/whale-song
+//   How:   Vite ssrLoadModule (the site's own config: MDX, aliases) + react-dom/server renderToString
+//
+// Exits 1 when a page throws. Run: npm run check:pages
+import { createServer } from 'vite';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+const server = await createServer({
+  configFile: join(root, 'site/vite.config.ts'),
+  server: { middlewareMode: true, hmr: false },
+  appType: 'custom',
+  logLevel: 'error',
+  optimizeDeps: { noDiscovery: true, include: [] },
+});
+
+const load = (p) => server.ssrLoadModule(join(root, p));
+const failures = [];
+let count = 0;
+
+try {
+  const React = await import('react');
+  const { renderToString } = await import('react-dom/server');
+  const { MemoryRouter, Route, Routes } = await import('react-router');
+  const { sections } = await load('site/src/nav.ts');
+  const { Layout } = await load('site/src/Layout.tsx');
+  const { Home } = await load('site/src/Home.tsx');
+  const { mdxComponents } = await load('site/src/docs/index.tsx');
+  const { DemosIndex } = await load('site/src/demos/DemosIndex.tsx');
+  const { default: Kikyo } = await load('site/src/demos/Kikyo.tsx');
+  const { default: WhaleSong } = await load('site/src/demos/WhaleSong.tsx');
+  const h = React.createElement;
+
+  /** Render `element` at `path`, inside the docs Layout unless `bare`. */
+  const render = (path, element, bare = false) => {
+    count++;
+    try {
+      const routes = bare
+        ? h(Route, { path: '*', element })
+        : h(Route, { element: h(Layout) }, h(Route, { path: '*', element }));
+      renderToString(h(MemoryRouter, { initialEntries: [path] }, h(Routes, null, routes)));
+    } catch (error) {
+      failures.push({ path, error });
+    }
+  };
+
+  render('/', h(Home));
+  render('/demos', h(DemosIndex));
+  render('/demos/kikyo', h(Kikyo), true);
+  render('/demos/whale-song', h(WhaleSong), true);
+  for (const section of sections) {
+    for (const page of section.pages) {
+      const path = `/${section.id}/${page.slug}`;
+      try {
+        const { default: Content } = await page.load();
+        render(path, h(Content, { components: mdxComponents }));
+      } catch (error) {
+        count++;
+        failures.push({ path, error });
+      }
+    }
+  }
+} finally {
+  await server.close();
+}
+
+for (const { path, error } of failures) {
+  console.error(`FAIL ${path}\n  ${error?.stack?.split('\n').slice(0, 3).join('\n  ') ?? error}`);
+}
+if (failures.length) {
+  console.error(`\ncheck:pages: ${failures.length} of ${count} page(s) failed`);
+  process.exit(1);
+}
+console.log(`check:pages: ${count} pages rendered without errors`);

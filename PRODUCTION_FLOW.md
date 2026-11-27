@@ -43,5 +43,13 @@
 ## 完了条件
 
 - すべてのレビュー（アートディレクター・検査役。ページ・デモではユーザー・審査員も）が `OK`、または積み残しを [ISSUES.md](ISSUES.md) に登録済み
-- `npm run check:private` / `npm run check:contrast` / `npm run typecheck` / `npm run site:build` / `npm run build-storybook` が通る
+- `npm run check:private` / `npm run check:contrast` / `npm run typecheck` / `npm run site:build` / `npm run check:pages` / `npm run build-storybook` が通る
 - `npm run lint:docs` エラー0、`doc-checker` の指摘反映済み
+
+## デプロイ後の確認（指揮官）
+
+push すると Cloudflare Workers が自動でビルド・配信する（https://nature-fusion-design-system.ga-matsu-me.workers.dev）。
+
+1. 配信を待つ：本番の `index.html` が参照する JS のファイル名が、ローカルの `site-dist/index.html` と同じになるまで待つ
+2. 本番の全ページ（`npm run check:pages` と同じ一覧）をブラウザで開き、コンソールのエラーと「Unexpected Application Error」がないことを確認する
+3. エラーがあれば、制作役に修正を頼み、原因の種類を `check:pages` などの事前チェックで拾えるようにする

@@ -14,7 +14,7 @@ import './demos.css';
  */
 export function DemoShell({ theme, mode, title, children }: { theme: ThemeName; mode?: Mode; title: string; children: ReactNode }) {
   // Thumbnails on /demos load the page with ?thumb: no back link there
-  const thumb = new URLSearchParams(window.location.search).has('thumb');
+  const thumb = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('thumb');
   // Page title while mounted; the previous title comes back on unmount
   useLayoutEffect(() => {
     const prev = document.title;
@@ -93,6 +93,7 @@ export function DemoShell({ theme, mode, title, children }: { theme: ThemeName; 
 /** Starting mode: the mode chosen on the docs site (if any), else the OS setting. Not saved. */
 export function useInitialMode(): [Mode, (m: Mode) => void] {
   const [mode, setMode] = useState<Mode>(() => {
+    if (typeof window === 'undefined') return 'light'; // server render
     try {
       const m = localStorage.getItem('nf-mode');
       if (m === 'light' || m === 'dark') return m;
@@ -151,7 +152,7 @@ export function useReveal<T extends HTMLElement>() {
 
 /** matchMedia as state. */
 export function useMediaQuery(query: string) {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+  const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
   useEffect(() => {
     const mq = window.matchMedia(query);
     const update = () => setMatches(mq.matches);
