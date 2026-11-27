@@ -1,0 +1,54 @@
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink } from '../../docs';
+import { EffectStage } from '../../docs/samples';
+import { Yuki } from '@nf/effects';
+
+<PageHeader title="Yuki" status="beta" lead="ポインタの周りで風に流れる雪。" />
+
+<Preview flush>
+  <EffectStage>
+    <Yuki />
+    <p style={{ position: 'relative', margin: 0 }}>Yuki</p>
+  </EffectStage>
+</Preview>
+
+<PlaygroundLink name="yuki" />
+
+```tsx
+<Hero title="…" effect={<Yuki density={0.6} />} />
+```
+
+| 項目 | 値 |
+|---|---|
+| プリミティブ | `particleField`・`pointerFollow` |
+| 既定の Theme | なし |
+| 描画 | Canvas。解像度 = devicePixelRatio（上限 2） |
+| 粒の数 | 1,900px² あたり 1 × `density`（上限 700） |
+| ポインタ | 半径 120px（奥の粒は 72px）の内側の粒を外へ押し、ポインタの動く向きへ流す。追従 = `motion` |
+
+## 表現
+
+| 層 | 定義 |
+|---|---|
+| 雪 | 奥行き d = 0〜1。半径 (0.8 + 2.6d) × `size` px、落下 (16 + 46d) × `speed` px/s、不透明度 (0.4 + 0.6d) × `opacity`。左右に揺れ、`wind` の向きへ流れる |
+| 色（dark） | `color` |
+| 色（light） | 白い粒（`surface-fill`）＋ `color` の柔らかい縁（半径 1.35 倍・不透明度 45%） |
+
+## プリセット
+
+<EffectPresetsTable name="yuki" />
+
+## 本文のコントラスト
+
+Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める。
+
+値 = 既定値の計算値。
+
+<EffectContrastTable name="yuki" />
+
+## Props
+
+<EffectParamsTable name="yuki" />
+
+## Accessibility
+
+[Effects の共通ルール](/effects/overview)。

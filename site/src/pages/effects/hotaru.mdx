@@ -1,0 +1,55 @@
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink } from '../../docs';
+import { EffectStage } from '../../docs/samples';
+import { Hotaru } from '@nf/effects';
+
+<PageHeader title="Hotaru" status="beta" lead="明滅しながら漂い、ポインタに寄る蛍。" />
+
+<Preview flush theme="ocean">
+  <EffectStage>
+    <Hotaru />
+    <p style={{ position: 'relative', margin: 0 }}>Hotaru</p>
+  </EffectStage>
+</Preview>
+
+<PlaygroundLink name="hotaru" />
+
+```tsx
+<Hero title="…" effect={<Hotaru count={20} sync={0.6} />} />
+```
+
+| 項目 | 値 |
+|---|---|
+| プリミティブ | `particleField`・`pointerFollow` |
+| 既定の Theme | なし |
+| 向いている Mode | dark |
+| 描画 | Canvas。解像度 = devicePixelRatio（上限 2） |
+| ポインタ | ポインタの周り（半径 36〜106px）を回るように寄る。強さ = `attraction`、追従 = `motion` |
+
+## 表現
+
+| 層 | 定義 |
+|---|---|
+| 光 | 芯（半径 2.6 × `size` px）と光の輪（半径 13〜22 × `size` px、不透明度 40%）。明るさ = `opacity` |
+| light | 光の輪の不透明度 × 1.6 |
+| 明滅 | 1周期 = `blink` s（1つずつ ±15%）。18% で明るくなり、55% までに消え、残りは暗い |
+| そろい | 明滅の位相が互いに引き合う（`sync`）。1 に近いほど一斉に光る |
+
+## プリセット
+
+<EffectPresetsTable name="hotaru" />
+
+## 本文のコントラスト
+
+Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める。
+
+値 = 既定値の計算値。
+
+<EffectContrastTable name="hotaru" />
+
+## Props
+
+<EffectParamsTable name="hotaru" />
+
+## Accessibility
+
+[Effects の共通ルール](/effects/overview)。明滅の周期は 1.2s 以上。

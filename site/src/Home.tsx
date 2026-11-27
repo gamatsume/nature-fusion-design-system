@@ -24,6 +24,12 @@ export function Home() {
             <p>Theme ごとのウェブサイトのサンプル</p>
           </Link>
         </li>
+        <li>
+          <Link to="/playground" className="home-card">
+            <h2>Playground</h2>
+            <p>Effect を調整して試す（Beta）</p>
+          </Link>
+        </li>
       </ul>
     </div>
   );

@@ -1,0 +1,18 @@
+import { PageHeader } from '../../docs';
+
+<PageHeader title="pointerRipple" status="beta" lead="要素の上で押された位置を知らせる。" />
+
+```tsx
+useEffect(() => pointerRipple(ref.current!, { onRipple: ({ x, y }) => addRipple(x, y) }), []);
+```
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `onRipple` | `({ x, y }) => void` | — | 押した位置（要素の左上からの px） |
+| `allowTouch` | `boolean` | `false` | タッチ端末でも知らせる |
+| `allowReducedMotion` | `boolean` | `false` | 動きを減らす設定でも知らせる |
+
+| 項目 | 定義 |
+|---|---|
+| 判定 | window の `pointerdown` を要素の矩形で判定 |
+| 戻り値 | 解除の関数 |

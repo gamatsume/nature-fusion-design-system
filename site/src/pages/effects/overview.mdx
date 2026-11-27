@@ -8,13 +8,18 @@ import { PageHeader } from '../../docs';
 
 | 層 | 定義 | 例 |
 |---|---|---|
-| プリミティブ | 機能。値を CSS 変数で出す | [pointerFollow](/effects/pointer-follow) |
-| 名前付き Effect | プリミティブ＋表現。自然の名前 | [Noctiluca（夜光虫）](/effects/noctiluca)・[Komorebi（木漏れ日）](/effects/komorebi) |
+| プリミティブ | 機能。値を CSS 変数・Canvas に出す | [pointerFollow](/effects/pointer-follow)・[particleField](/effects/particle-field)・[pointerRipple](/effects/pointer-ripple)・[ambientTimer](/effects/ambient-timer) |
+| 名前付き Effect | プリミティブ＋表現。自然の名前 | [Noctiluca（夜光虫）](/effects/noctiluca)・[Komorebi（木漏れ日）](/effects/komorebi)・[Inazuma（稲妻）](/effects/inazuma)・[Yuki（雪）](/effects/yuki)・[Shigure（時雨）](/effects/shigure)・[Hotaru（蛍）](/effects/hotaru)・[Hanafubuki（花吹雪）](/effects/hanafubuki) |
 
 | 名前付き Effect | プリミティブ | 既定の Theme |
 |---|---|---|
 | `Noctiluca` | `pointerFollow` | ocean |
 | `Komorebi` | `pointerFollow` | base |
+| `Inazuma` | `particleField`・`ambientTimer`・`pointerFollow`・`pointerRipple` | — |
+| `Yuki` | `particleField`・`pointerFollow` | — |
+| `Shigure` | `particleField`・`pointerRipple`・`ambientTimer` | — |
+| `Hotaru` | `particleField`・`pointerFollow` | — |
+| `Hanafubuki` | `particleField`・`pointerFollow` | — |
 
 </div>
 
@@ -34,6 +39,8 @@ import { ThemeEffect } from '@nature-fusion/design-system/effects';
 | `<ThemeEffect />` | 現在の Theme の既定 Effect。なければ何も出さない |
 | `useThemeEffect()` | `{ name, Component }` または `undefined` |
 | `effects` | 名前 → コンポーネント |
+| `effectCatalog` | 全 Effect の定義（`defineEffect`）。表示順 |
+| `getEffectDefinition(name)` | 定義 1 件、または `undefined` |
 
 </div>
 
@@ -49,6 +56,40 @@ import { ThemeEffect } from '@nature-fusion/design-system/effects';
 | 読み上げ | `aria-hidden="true"` |
 | 操作 | `pointer-events: none` |
 | 重なり | 本文の後ろ（Hero の `effect` の層） |
-| 明るさ | Hero 内では本文の列で 20% に弱める。本文のコントラスト 4.5:1 以上を保つ |
+| 明るさ | Hero 内では本文の列で 15% に弱める。本文のコントラスト 4.5:1 以上を保つ |
 | 停止 | 止まっているときと画面外では描画しない |
-| 動き | Motion トークンの duration で追従の遅れを決める |
+| 動き | Motion トークンの duration で追従の遅れ・寿命を決める |
+| 色 | セマンティックカラーのロール名で指定（`effectColorRoles`）。生の色は受け取らない |
+| 光 | 点滅は1秒に3回まで（WCAG 2.3.1） |
+| 見本 | `demo` = 仮のポインタが動く。`still` = 静止した1フレーム（動きを減らす設定でも表示） |
+| コントラストの計算 | 各層の最大の不透明度を重ねた色で計算。半径 3px 未満の点は数えない |
+| 例外 | `allowTouch`・`allowReducedMotion` で無効を解除（[Playground](/playground) 用） |
+
+## パラメータ
+
+各 Effect の Props = params スキーマ。[Playground](/playground) のコントロールはスキーマから作る。
+
+| type | 値 | コントロール |
+|---|---|---|
+| `range` | `number`（`min`・`max`・`step`・`unit`） | スライダー |
+| `role` | `options` のロール名 | 色の選択 |
+| `motion` | `MotionName` | Motion の選択 |
+| `boolean` | `boolean` | スイッチ |
+
+## Effect の追加
+
+1. `src/effects/<Name>.tsx`：`defineParams` で params、`EffectProps<typeof params>` で Props、`defineEffect` で定義（名前・和名・ひとこと・プリセット・`contrast`・`bestMode`）
+2. 同じファイルで `ThemeEffects` に名前を足す（`declare module`）
+3. `src/effects/registry.tsx`：`effects` と `effectCatalog` に足す
+4. `src/effects/index.ts` で export、`site/src/pages/effects/<name>.mdx` と `site/src/nav.ts` にページ
+5. `npm run check:effects`：既定値・プリセット × Playground の全背景で本文 4.5:1
+
+```tsx
+export const yukiParams = defineParams({
+  density: { type: 'range', min: 0.05, max: 1, step: 0.05, default: 0.5, label: '量' },
+  color: { type: 'role', options: ['secondary', 'primary'], default: 'secondary', label: '色' },
+  motion: { type: 'motion', default: 'current', label: 'ポインタの追従' },
+  interaction: { type: 'boolean', default: true, label: 'ポインタを避ける' },
+});
+export type YukiProps = EffectProps<typeof yukiParams>;
+```

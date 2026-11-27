@@ -519,7 +519,16 @@ export const tokens = {
       "light": "#3A5477",
       "dark": "#A0BAE3"
     },
-    "scrim": "#000000"
+    "scrim": "#000000",
+    "effect-blossom": {
+      "light": "#DA84AA",
+      "dark": "#FFC4DD"
+    },
+    "effect-ember": {
+      "light": "#D9877A",
+      "dark": "#F7A392"
+    },
+    "effect-sunlight": "#F7CCAB"
   },
   "component": {
     "indicator": "3px",
@@ -846,7 +855,9 @@ export const themeTokens = {
       "on-surface-variant": "#9CBDD4",
       "outline": "#81A2B9",
       "outline-variant": "#365769",
-      "inverse-primary": "#345765"
+      "inverse-primary": "#345765",
+      "effect-blossom": "#FEC2F6",
+      "effect-sunlight": "#FFEDDF"
     },
     "elevation": {
       "level1": "0 1px 24px rgb(0 0 0 / 0.28)",
@@ -980,7 +991,10 @@ export const vars = {
     "outline-variant": "var(--nf-color-outline-variant)",
     "inverse-primary": "var(--nf-color-inverse-primary)",
     "link-visited": "var(--nf-color-link-visited)",
-    "scrim": "var(--nf-color-scrim)"
+    "scrim": "var(--nf-color-scrim)",
+    "effect-blossom": "var(--nf-color-effect-blossom)",
+    "effect-ember": "var(--nf-color-effect-ember)",
+    "effect-sunlight": "var(--nf-color-effect-sunlight)"
   },
   "component": {
     "indicator": "var(--nf-component-indicator)",

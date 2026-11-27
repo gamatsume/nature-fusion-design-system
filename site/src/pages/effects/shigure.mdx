@@ -1,0 +1,56 @@
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink } from '../../docs';
+import { EffectStage } from '../../docs/samples';
+import { Shigure } from '@nf/effects';
+
+<PageHeader title="Shigure" status="beta" lead="細い雨筋と、押した場所に広がる波紋。" />
+
+<Preview flush>
+  <EffectStage>
+    <Shigure />
+    <p style={{ position: 'relative', margin: 0 }}>Shigure</p>
+  </EffectStage>
+</Preview>
+
+<PlaygroundLink name="shigure" />
+
+```tsx
+<Hero title="…" effect={<Shigure angle={12} />} />
+```
+
+| 項目 | 値 |
+|---|---|
+| プリミティブ | `particleField`・`pointerRipple`・`ambientTimer` |
+| 既定の Theme | なし |
+| 描画 | Canvas。解像度 = devicePixelRatio（上限 2） |
+| 雨筋の数 | 2,200px² あたり 1 × `density`（上限 500） |
+| 押したとき | その位置に波紋（`ripple`） |
+| 水面の波紋 | 下 55% のどこかに小さな波紋。平均の間隔 2.6s ÷ `puddle`、最短 0.28s |
+
+## 表現
+
+| 層 | 定義 |
+|---|---|
+| 雨筋 | 奥行き d = 0〜1。長さ (10 + 24d) × `length` px、太さ 0.6〜1.4px、速さ (560 + 720d) × `speed` px/s、傾き `angle` |
+| 降ったりやんだり | 雨の量が約 15s の周期で 20〜100% に揺れる（`intermittent`） |
+| 波紋 | 3本の楕円（縦 = 横 × 0.4）。半径 6 → 96px、寿命 = `motion` の duration × 10。濃さ = `opacity` × 1.6 |
+| light | 雨筋・波紋の不透明度 × 1.4 |
+
+## プリセット
+
+<EffectPresetsTable name="shigure" />
+
+## 本文のコントラスト
+
+Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める。
+
+値 = 既定値の計算値。
+
+<EffectContrastTable name="shigure" />
+
+## Props
+
+<EffectParamsTable name="shigure" />
+
+## Accessibility
+
+[Effects の共通ルール](/effects/overview)。

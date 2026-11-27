@@ -83,8 +83,16 @@ export const sections: Section[] = [
     pages: [
       { slug: 'overview', title: 'Overview', load: () => import('./pages/effects/overview.mdx') },
       { slug: 'pointer-follow', title: 'pointerFollow', load: () => import('./pages/effects/pointer-follow.mdx') },
+      { slug: 'particle-field', title: 'particleField', load: () => import('./pages/effects/particle-field.mdx') },
+      { slug: 'pointer-ripple', title: 'pointerRipple', load: () => import('./pages/effects/pointer-ripple.mdx') },
+      { slug: 'ambient-timer', title: 'ambientTimer', load: () => import('./pages/effects/ambient-timer.mdx') },
       { slug: 'noctiluca', title: 'Noctiluca', load: () => import('./pages/effects/noctiluca.mdx') },
       { slug: 'komorebi', title: 'Komorebi', load: () => import('./pages/effects/komorebi.mdx') },
+      { slug: 'inazuma', title: 'Inazuma', load: () => import('./pages/effects/inazuma.mdx') },
+      { slug: 'yuki', title: 'Yuki', load: () => import('./pages/effects/yuki.mdx') },
+      { slug: 'shigure', title: 'Shigure', load: () => import('./pages/effects/shigure.mdx') },
+      { slug: 'hotaru', title: 'Hotaru', load: () => import('./pages/effects/hotaru.mdx') },
+      { slug: 'hanafubuki', title: 'Hanafubuki', load: () => import('./pages/effects/hanafubuki.mdx') },
     ],
   },
   {

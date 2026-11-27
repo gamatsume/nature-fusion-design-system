@@ -1,7 +1,7 @@
 // Renders every docs route to a string and fails on any runtime error (e.g. an MDX expression
 // like {min} in prose, or a component touching `window` during render).
 //
-//   Pages: every page in site/src/nav.ts, /, /demos, /demos/kikyo, /demos/whale-song
+//   Pages: every page in site/src/nav.ts, /, /demos, /playground, /demos/kikyo, /demos/whale-song
 //   How:   Vite ssrLoadModule (the site's own config: MDX, aliases) + react-dom/server renderToString
 //
 // Exits 1 when a page throws. Run: npm run check:pages
@@ -34,6 +34,7 @@ try {
   const { DemosIndex } = await load('site/src/demos/DemosIndex.tsx');
   const { default: Kikyo } = await load('site/src/demos/Kikyo.tsx');
   const { default: WhaleSong } = await load('site/src/demos/WhaleSong.tsx');
+  const { default: Playground } = await load('site/src/playground/Playground.tsx');
   const h = React.createElement;
 
   /** Render `element` at `path`, inside the docs Layout unless `bare`. */
@@ -51,6 +52,12 @@ try {
 
   render('/', h(Home));
   render('/demos', h(DemosIndex));
+  render('/playground', h(Playground));
+  render('/playground?e0=inazuma&e0.frequency=0.8&e1=hotaru&bg=ocean&on=surface', h(Playground));
+  // query values that name prototype keys must fall back to the defaults
+  for (const q of ['bg=toString', 'on=constructor', 'bg=__proto__', 'on=hasOwnProperty', 'e0=constructor', 'e0=__proto__', 'e0=yuki&e0.color=toString&e0.motion=__proto__&e0.density=constructor']) {
+    render(`/playground?${q}`, h(Playground));
+  }
   render('/demos/kikyo', h(Kikyo), true);
   render('/demos/whale-song', h(WhaleSong), true);
   for (const section of sections) {

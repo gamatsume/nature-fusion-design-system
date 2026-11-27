@@ -1,0 +1,21 @@
+import { PageHeader } from '../../docs';
+
+<PageHeader title="ambientTimer" status="beta" lead="不規則な間隔のイベント。" />
+
+```tsx
+const timer = ambientTimer({ mean: 6000, min: 1400, onEvent: strike });
+timer.start();
+```
+
+| Option | Type | Description |
+|---|---|---|
+| `mean` | `number` | 平均の間隔（ms） |
+| `min` | `number` | 最短の間隔（ms）。`fire()` にも適用 |
+| `onEvent` | `() => void` | イベント |
+
+| 項目 | 定義 |
+|---|---|
+| 間隔 | `min` + 指数分布（平均 `mean` − `min`） |
+| `start()` / `stop()` | 開始・再開 / 一時停止 |
+| `set({ mean, min })` | 次の間隔から反映 |
+| `fire()` | すぐ発生。前回から `min` 未満なら発生しない。戻り値 = 発生したか |

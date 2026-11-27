@@ -1,8 +1,11 @@
 import { useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react';
 import type { MDXComponents } from 'mdx/types';
+import { Link as RouterLink } from 'react-router';
 import { breakpoints, colorPalettes, colorTones, ref, modes, themeModes, themeNames, themeTokens, tokens, type Mode, type ThemeName } from '@nf/tokens';
 import { NatureTheme, themeDefinitions } from '@nf/themes';
 import { Button } from '@nf/components/Button';
+import { getEffectDefinition, type ParamSpec } from '@nf/effects';
+import { effectTextContrast, fmt, layersOf, modesOf } from './effectContrast';
 // Token sources: used only to show which primitive each semantic token refers to.
 import colorSrc from '../../../tokens/semantic/color.json';
 import typescaleSrc from '../../../tokens/semantic/typescale.json';
@@ -400,6 +403,11 @@ const colorGroups: Record<string, ColorRow[]> = {
     { role: 'success-container', use: '成功メッセージの面' },
     { role: 'warning', use: '警告の文字・アイコン' },
     { role: 'warning-container', use: '警告メッセージの面' },
+  ],
+  effect: [
+    { role: 'effect-blossom', use: 'Effect の装飾：桜の淡い紅（Hanafubuki）' },
+    { role: 'effect-ember', use: 'Effect の装飾：窯の灯り・熾火の橙（Komorebi の dark）' },
+    { role: 'effect-sunlight', use: 'Effect の装飾：暖かい日の光（Komorebi の light）' },
   ],
   link: [
     { role: 'primary', part: 'fill', use: 'リンク（未訪問）', textOn: 'surface' },
@@ -1033,6 +1041,78 @@ export function BreakpointTable() {
 /* ---------- styling for plain markdown inside .mdx ---------- */
 
 /** Markdown table: labels each cell with its column head for the SP stacked layout. */
+/* ---------- effects ---------- */
+
+const paramType = (p: ParamSpec) =>
+  p.type === 'range' ? 'number' : p.type === 'role' ? p.options.map((o) => `'${o}'`).join(' | ') : p.type === 'motion' ? 'MotionName' : 'boolean';
+const paramRange = (p: ParamSpec) => (p.type === 'range' ? `${p.min}〜${p.max}${p.unit ?? ''}` : '—');
+const effectDef = (name: string) => {
+  const def = getEffectDefinition(name);
+  if (!def) throw new Error(`Unknown effect: ${name}`);
+  return def;
+};
+
+/** Props of a named effect, from its params schema (+ the common props). */
+export function EffectParamsTable({ name }: { name: string }) {
+  const def = effectDef(name);
+  const rows: ReactNode[][] = Object.entries(def.params).map(([key, p]) => [
+    <code>{key}</code>,
+    <code className="doc-wrap">{paramType(p)}</code>,
+    <code>{typeof p.default === 'string' ? `'${p.default}'` : String(p.default)}</code>,
+    paramRange(p),
+    p.label,
+  ]);
+  rows.push(
+    [<code>allowTouch</code>, <code>boolean</code>, <code>false</code>, '—', 'タッチ端末でも動かす（Playground 用）'],
+    [<code>allowReducedMotion</code>, <code>boolean</code>, <code>false</code>, '—', '動きを減らす設定でも動かす（Playground 用）'],
+    [<code>demo</code>, <code>boolean</code>, <code>false</code>, '—', '仮のポインタがゆっくり動く。実際のポインタは無視（見本用）'],
+    [<code>still</code>, <code>boolean</code>, <code>false</code>, '—', '静止した1フレーム（見本用。動きを減らす設定でも表示）'],
+    [<code>className</code>, <code>string</code>, '—', '—', ''],
+  );
+  return <Table head={['Prop', 'Type', 'Default', '範囲', 'Description']} rows={rows} stack />;
+}
+
+/** Presets of a named effect. */
+export function EffectPresetsTable({ name }: { name: string }) {
+  const def = effectDef(name);
+  const rows = def.presets.map((p) => [
+    p.label,
+    <code>{p.id}</code>,
+    Object.keys(p.values).length ? (
+      <code className="doc-wrap">
+        {Object.entries(p.values)
+          .map(([k, v]) => `${k}=${typeof v === 'string' ? `'${v}'` : v}`)
+          .join(' ')}
+      </code>
+    ) : (
+      '既定値'
+    ),
+  ]);
+  return <Table head={['プリセット', 'id', '値']} rows={rows} stack />;
+}
+
+/** Link to the playground with this effect on the stage. */
+export function PlaygroundLink({ name }: { name: string }) {
+  return (
+    <p className="doc-playground-link">
+      <RouterLink to={`/playground?e0=${effectDef(name).name}`}>Playground で試す →</RouterLink>
+    </p>
+  );
+}
+
+/** Lead (on-surface-variant) on the Hero background, with the effect (defaults) at its strongest. */
+export function EffectContrastTable({ name }: { name: string }) {
+  const def = effectDef(name);
+  const rows: ReactNode[][] = [];
+  for (const theme of themeNames) {
+    for (const mode of modesOf(theme)) {
+      const r = effectTextContrast(layersOf(def, {}, mode), '--nf-color-on-surface-variant', '--nf-color-surface-container-low-fill', theme, mode);
+      rows.push([`${themeDefinitions[theme].label} ${mode}`, fmt(r.base), fmt(r.column), fmt(r.visibility)]);
+    }
+  }
+  return <Table head={['Theme・Mode', 'Effect なし', '本文の列（15%）', 'Effect の見え方（基準の対象外）']} rows={rows} stack />;
+}
+
 function MdxTable(props: ComponentPropsWithoutRef<'table'>) {
   const ref = useRef<HTMLTableElement>(null);
   useLayoutEffect(() => {

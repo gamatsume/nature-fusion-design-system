@@ -288,6 +288,27 @@
         "light": "{color.black}",
         "dark": "{color.black}"
       }
+    },
+    "effect-blossom": {
+      "$description": "Effect: sakura petals (Hanafubuki).",
+      "$value": {
+        "light": "{color.350.65}",
+        "dark": "{color.350.85}"
+      }
+    },
+    "effect-ember": {
+      "$description": "Effect: the glow of a kiln / embers (Komorebi dark).",
+      "$value": {
+        "light": "{color.40.65}",
+        "dark": "{color.40.75}"
+      }
+    },
+    "effect-sunlight": {
+      "$description": "Effect: warm sunlight (Komorebi light).",
+      "$value": {
+        "light": "{color.70.85}",
+        "dark": "{color.70.85}"
+      }
     }
   }
 }

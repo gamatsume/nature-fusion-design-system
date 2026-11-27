@@ -53,7 +53,10 @@
     "on-surface-variant": { "$value": "{color.250.75}" },
     "outline": { "$value": "{color.250.65}" },
     "outline-variant": { "$value": "{color.250.35}" },
-    "inverse-primary": { "$value": "{color.235.35}" }
+    "inverse-primary": { "$value": "{color.235.35}" },
+    "effect-blossom": { "$value": "{color.330.85}" },
+    "effect-ember": { "$value": "{color.40.75}" },
+    "effect-sunlight": { "$value": "{color.70.95}" }
   },
   "light": {
     "angle": { "$value": "8deg" },

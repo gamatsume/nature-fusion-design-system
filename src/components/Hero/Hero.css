@@ -7,17 +7,17 @@
 .nf-hero__effect { position: absolute; inset: 0; pointer-events: none; }
 .nf-hero__background { z-index: -2; }
 .nf-hero__effect { z-index: -1; }
-/* named effects stay quiet (20%) up to the right edge of the text (--nf-hero-text-end, measured),
-   then rise to full over one spacing-l; below pc the text spans the width: 20% everywhere */
+/* named effects stay quiet (15%) up to the right edge of the text (--nf-hero-text-end, measured),
+   then rise to full over one spacing-l; below pc the text spans the width: 15% everywhere */
 .nf-hero__effect > .nf-effect {
   mask-image: linear-gradient(
     to right,
-    rgb(0 0 0 / 0.2) 0 var(--nf-hero-text-end, 50%),
+    rgb(0 0 0 / 0.15) 0 var(--nf-hero-text-end, 50%),
     #000 calc(var(--nf-hero-text-end, 50%) + var(--nf-spacing-l))
   );
 }
 @media (max-width: 1023px) {
-  .nf-hero__effect > .nf-effect { mask-image: linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2)); }
+  .nf-hero__effect > .nf-effect { mask-image: linear-gradient(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.15)); }
 }
 .nf-hero__background > :is(img, video, svg) { display: block; width: 100%; height: 100%; object-fit: cover; }
 .nf-hero__content { position: relative; }

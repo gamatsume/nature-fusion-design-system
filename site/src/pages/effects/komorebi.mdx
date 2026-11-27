@@ -1,4 +1,4 @@
-import { PageHeader, Preview } from '../../docs';
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Komorebi } from '@nf/effects';
 
@@ -11,6 +11,8 @@ import { Komorebi } from '@nf/effects';
   </EffectStage>
 </Preview>
 
+<PlaygroundLink name="komorebi" />
+
 ```tsx
 <Hero title="…" effect={<Komorebi />} />
 ```
@@ -21,32 +23,34 @@ import { Komorebi } from '@nf/effects';
 | 既定の Theme | base |
 | 追従 | `swell` |
 | 現れる・消える | `swell` の duration・easing |
+| 濃さ・大きさ・量 | `strength` × 不透明度、`size` × 半径、`density` × 木漏れ日の数 |
+| 向いている Mode | dark |
 | 初回表示 | 光が一度だけ右側（本文の列の外）を横切る（`swell` の duration × 5）。その間は光の半径 1.4 倍 |
 
 ## 表現
 
 | Mode | 層 | 定義 |
 |---|---|---|
-| light | 光 | ポインタ中心の半径 280px。中心 `warning-container-fill` に `warning-fill` 12% を混ぜた色を不透明度 60% → 45% の位置で `warning-container-fill` 35% |
+| light | 光 | ポインタ中心の半径 280px。中心 = `effect-sunlight` に `effect-ember` 12%（不透明度 60%）、位置 45% = `effect-sunlight` 35% |
 | light | 葉の影 | 不規則な点群（半径 10〜26px）。`tertiary-fill` 30%。光の範囲だけに表示し、ゆっくり揺れる |
-| light | 木漏れ日 | 不規則な点群（半径 3〜11px）。`warning-container-fill` に `warning-fill` 30%。ポインタ周り 170px に表示 |
-| dark | 窯の灯り | ポインタ中心の半径 170px。`warning-fill` に `error-fill` 30% を混ぜた橙 44% → `error-fill` 20%。明るさと大きさが小さく揺らぐ |
+| light | 木漏れ日 | 不規則な点群（半径 3〜11px）。`effect-sunlight` に `effect-ember` 30%。ポインタ周り 170px に表示 |
+| dark | 窯の灯り | ポインタ中心の半径 170px。`effect-ember` 44% → 20%。明るさと大きさが小さく揺らぐ |
+
+## プリセット
+
+<EffectPresetsTable name="komorebi" />
 
 ## 本文のコントラスト
 
-Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 20% に弱める。
+Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める。
 
-| 本文 | 背景 | Effect なし | Effect の最大時 |
-|---|---|---|---|
-| リード（`on-surface-variant`）light | `surface-container-low` | 7.51:1 | 6.53:1（列の端 6.08:1） |
-| リード（`on-surface-variant`）dark | `surface-container-low` | 7.71:1 | 6.23:1（列の端 5.48:1） |
+値 = 既定値の計算値。
+
+<EffectContrastTable name="komorebi" />
 
 ## Props
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `follow` | `MotionName` | `'swell'` | 追従の遅れ |
-| `className` | `string` | — | |
+<EffectParamsTable name="komorebi" />
 
 ## Accessibility
 

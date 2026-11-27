@@ -44,6 +44,9 @@ export function Layout() {
               <NavLink to="/demos" className="site-sections__link">
                 Demos
               </NavLink>
+              <NavLink to="/playground" className="site-sections__link">
+                Playground<span className="site-sections__beta">Beta</span>
+              </NavLink>
               {/* On SP the page list of the current section lives inside the menu */}
               {current && (
                 <ul className="site-sections__pages">
@@ -68,7 +71,7 @@ export function Layout() {
 
           {menuOpen && <div className="site-menu-scrim" aria-hidden="true" onClick={() => setMenuOpen(false)} />}
 
-          <div className="site-body" data-has-sidebar={!!current}>
+          <div className="site-body" data-has-sidebar={!!current} data-wide={pathname.startsWith('/playground') || undefined}>
             {current && (
               <nav className="site-sidebar" aria-label={`${current.label} のページ`}>
                 <p className="site-sidebar__title">{current.label}</p>

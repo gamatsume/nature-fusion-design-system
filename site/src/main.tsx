@@ -10,6 +10,7 @@ import { mdxComponents } from './docs';
 import { DemosIndex } from './demos/DemosIndex';
 
 const Kikyo = lazy(() => import('./demos/Kikyo'));
+const Playground = lazy(() => import('./playground/Playground'));
 const WhaleSong = lazy(() => import('./demos/WhaleSong'));
 const demoPage = (Page: typeof Kikyo) => (
   <Suspense fallback={null}>
@@ -38,6 +39,14 @@ const router = createBrowserRouter(
           }),
         ]),
         { path: 'demos', element: <DemosIndex /> },
+        {
+          path: 'playground',
+          element: (
+            <Suspense fallback={<p className="site-loading">Loading…</p>}>
+              <Playground />
+            </Suspense>
+          ),
+        },
         { path: '*', element: <p>ページが見つかりません。</p> },
       ],
     },

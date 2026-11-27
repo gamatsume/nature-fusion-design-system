@@ -1,8 +1,40 @@
 // Entry: @nature-fusion/design-system/effects (Beta)
 export { pointerFollow, usePointerFollow, POINTER_FOLLOW_OFF } from './pointerFollow';
-export type { PointerFollowOptions } from './pointerFollow';
-export { Noctiluca } from './Noctiluca';
-export { Komorebi } from './Komorebi';
-export type { KomorebiProps } from './Komorebi';
+export type { PointerFollowOptions, PointerState } from './pointerFollow';
+export { particleField, useParticleField, glowSprite } from './particleField';
+export type { FieldState, ParticleField, ParticleFieldOptions } from './particleField';
+export { pointerRipple } from './pointerRipple';
+export type { PointerRippleOptions } from './pointerRipple';
+export { ambientTimer } from './ambientTimer';
+export type { AmbientTimer, AmbientTimerOptions } from './ambientTimer';
+export { defineEffect, defineParams, paramDefaults, withDefaults, effectColorRoles, motionNames } from './params';
+export type {
+  BooleanParam,
+  ContrastLayer,
+  EffectBaseProps,
+  EffectColorRole,
+  EffectDefinition,
+  EffectPreset,
+  EffectProps,
+  MotionParam,
+  ParamSchema,
+  ParamSpec,
+  ParamValues,
+  RangeParam,
+  RoleParam,
+} from './params';
+export { Noctiluca, noctilucaParams } from './Noctiluca';
+export { Komorebi, komorebiParams } from './Komorebi';
+export { Inazuma, inazumaParams } from './Inazuma';
+export { Yuki, yukiParams } from './Yuki';
+export { Shigure, shigureParams } from './Shigure';
+export { Hotaru, hotaruParams } from './Hotaru';
+export { Hanafubuki, hanafubukiParams } from './Hanafubuki';
 export type { NoctilucaProps } from './Noctiluca';
-export { effects, useThemeEffect, ThemeEffect } from './registry';
+export type { KomorebiProps } from './Komorebi';
+export type { InazumaProps } from './Inazuma';
+export type { YukiProps } from './Yuki';
+export type { ShigureProps } from './Shigure';
+export type { HotaruProps } from './Hotaru';
+export type { HanafubukiProps } from './Hanafubuki';
+export { effects, effectCatalog, getEffectDefinition, useThemeEffect, ThemeEffect } from './registry';

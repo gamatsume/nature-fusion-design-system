@@ -242,6 +242,7 @@
 /* Semantic */
 :root {
   --nf-color-scrim: var(--nf-ref-color-black);
+  --nf-color-effect-sunlight: var(--nf-ref-color-70-85);
   --nf-component-indicator: 3px;
   --nf-component-drawer-width: var(--nf-ref-size-360);
   --nf-component-hero-height: 88vh;
@@ -396,6 +397,8 @@
   --nf-color-outline-variant: var(--nf-ref-color-gray-85);
   --nf-color-inverse-primary: var(--nf-ref-color-300-85);
   --nf-color-link-visited: var(--nf-ref-color-270-35);
+  --nf-color-effect-blossom: var(--nf-ref-color-350-65);
+  --nf-color-effect-ember: var(--nf-ref-color-40-65);
   --nf-elevation-level1: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
   --nf-elevation-level2: 0 10px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
   --nf-light-intensity: 0.35;
@@ -449,6 +452,8 @@
   --nf-color-outline-variant: var(--nf-ref-color-gray-35);
   --nf-color-inverse-primary: var(--nf-ref-color-300-15);
   --nf-color-link-visited: var(--nf-ref-color-270-75);
+  --nf-color-effect-blossom: var(--nf-ref-color-350-85);
+  --nf-color-effect-ember: var(--nf-ref-color-40-75);
   --nf-elevation-level1: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
   --nf-elevation-level2: 0 10px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
   --nf-light-intensity: 1;
@@ -503,6 +508,8 @@
     --nf-color-outline-variant: var(--nf-ref-color-gray-35);
     --nf-color-inverse-primary: var(--nf-ref-color-300-15);
     --nf-color-link-visited: var(--nf-ref-color-270-75);
+    --nf-color-effect-blossom: var(--nf-ref-color-350-85);
+    --nf-color-effect-ember: var(--nf-ref-color-40-75);
     --nf-elevation-level1: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
     --nf-elevation-level2: 0 10px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
     --nf-light-intensity: 1;
@@ -604,6 +611,9 @@
   --nf-color-outline-variant: var(--nf-ref-color-250-35);
   --nf-color-inverse-primary: var(--nf-ref-color-235-35);
   --nf-color-link-visited: var(--nf-ref-color-270-75);
+  --nf-color-effect-blossom: var(--nf-ref-color-330-85);
+  --nf-color-effect-ember: var(--nf-ref-color-40-75);
+  --nf-color-effect-sunlight: var(--nf-ref-color-70-95);
   --nf-elevation-level1: 0 1px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
   --nf-elevation-level2: 0 3px 60px color-mix(in srgb, var(--nf-ref-color-black) 36.4%, transparent);
   --nf-grid-margin: var(--nf-ref-spacing-24);

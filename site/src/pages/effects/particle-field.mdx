@@ -1,0 +1,62 @@
+import { PageHeader } from '../../docs';
+
+
+<PageHeader title="particleField" status="beta" lead="粒の生成・更新・描画を Canvas で。" />
+
+```tsx
+const ref = useRef<HTMLDivElement>(null);
+const [enabled] = useParticleField(ref, {
+  count: (f) => (f.width * f.height) / 2000,
+  create: (f, initial) => ({ x: Math.random() * f.width, y: initial ? Math.random() * f.height : 0 }),
+  update: (p, f) => (p.y += 40 * f.dt) < f.height,
+  draw: (ctx, p, f) => {
+    ctx.fillStyle = f.color('secondary');
+    ctx.fillRect(p.x, p.y, 2, 2);
+  },
+});
+
+<div ref={ref} className="nf-effect" data-enabled={enabled || undefined} aria-hidden="true" />
+```
+
+## コールバック
+
+| Option | Type | 定義 |
+|---|---|---|
+| `count` | `number \| (field) => number` | 粒の数。増減は次のフレームで反映 |
+| `create` | `(field, initial) => P` | 新しい粒。`initial` = 最初の配置（全体に散らす） |
+| `update` | `(p, field) => boolean` | 1フレーム分動かす。`false` = 作り直す |
+| `draw` | `(ctx, p, field) => void` | 1粒を描く |
+| `before` / `after` | `(ctx, field) => …` | 粒の前 / 後の描画。`after` が `true` の間は粒が 0 でも描き続ける |
+| `follow` | `MotionName \| false` | ポインタの追従（[pointerFollow](/effects/pointer-follow)）。既定 `current` |
+| `maxDpr` | `number` | 解像度の上限。既定 2 |
+| `allowTouch` / `allowReducedMotion` | `boolean` | タッチ端末 / 動きを減らす設定でも動かす。既定 `false` |
+| `demo` | `boolean` | 仮のポインタ（[pointerFollow](/effects/pointer-follow) の `demo`） |
+| `still` | `boolean` | 1フレームだけ描いて止まる。動きを減らす設定でも表示 |
+
+## field
+
+| 値 | 定義 |
+|---|---|
+| `width` / `height` | 要素の大きさ（px） |
+| `dt` / `time` | 前のフレームからの秒（最大 0.05）/ 開始からの秒 |
+| `pointer` | `{ x, y, vx, vy, active }`。追従後の位置と速さ（px/s） |
+| `color(role)` | セマンティックカラーの値（Theme・Mode に追従） |
+| `duration(name)` | Motion の duration（ms） |
+| `mode` | `light` / `dark`（`surface-fill` の明るさ） |
+| `still` | 静止の1フレームか |
+
+## API
+
+| 形 | 定義 |
+|---|---|
+| `particleField(element, options)` | 要素の中に Canvas を足す。戻り値 = `{ update, wake, destroy }` |
+| `useParticleField(ref, options)` | React。戻り値 = `[有効かどうか, 制御の ref]` |
+| `glowSprite(color, core)` | 柔らかい丸（キャッシュ）。`core` = 中心の濃い部分の割合 |
+
+## 無効・停止
+
+| 条件 | 動作 |
+|---|---|
+| `prefers-reduced-motion: reduce`・`pointer: coarse` | 無効（`allow*` で解除） |
+| 画面外・タブが非表示 | 描画しない |
+| 粒が 0 で動くものがない | 描画しない。`wake()` で再開 |
