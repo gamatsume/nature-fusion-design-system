@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/color, /styles/typography]
+aliases: [グラフ, 棒グラフ, 折れ線]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { BarChart, Sparkline } from '@nf/components/Chart';
 import { dailyBars } from '../../docs/dashboard';
@@ -26,11 +33,22 @@ export const sparkCode = `
   </div>
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage use={['日・月ごとの回数や達成の推移', '数字の横の傾向（Sparkline）']} avoid={['軸・目盛りの読み取りが要る分析（代わりにグラフのライブラリ）']} />
 
-## BarChart
+### 根拠
+
+- 読み上げでも値を数字で聞けるように、値は見えない表に入れる（WCAG 1.1.1）。
+- Sparkline は名前に要約（最初・最後・最小・最大）を足し、線の要点を数字で伝える。
+
+参考：[WCAG Understanding 1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)
+
+## 使い方
+
+### BarChart
 
 | orientation | 定義 |
 |---|---|
@@ -56,7 +74,7 @@ export const sparkCode = `
 | `height` | `string` | `'4rem'` | 縦の棒の高さ |
 | `edgeLabels` | `boolean` | `true` | 縦：両端のラベル |
 
-## Sparkline
+### Sparkline
 
 <Preview theme="moss" code={sparkCode}>
   <Sparkline values={[6200, 8100, 7400, 9800, 5300, 8800, 10400]} label="歩数（7日）" area />
@@ -70,7 +88,15 @@ export const sparkCode = `
 | `area` | `boolean` | `false` | 線の下を塗る |
 | `width` / `height` | `number` | `96` / `24` | 大きさ |
 
-## Accessibility
+## アクセシビリティ
 
-- BarChart：棒は装飾（`aria-hidden`）。値は見えない `<table>` で読み上げ。
-- Sparkline：`role="img"`、名前 = `label`＋要約。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| BarChart | 棒は装飾（`aria-hidden`）。値は見えない `<table>`（名前 = `label`）で読み上げ | 1.1.1・1.3.1 |
+| Sparkline | `role="img"`。名前 = `label`＋要約（最初・最後・最小・最大）。`description` で要約の文を置き換え | 1.1.1・4.1.2 |
+| 線 | `data-fill` × 面 3:1 以上 | 1.4.11 |
+
+| 使う側 | 定義 |
+|---|---|
+| `label` | 何の値かが分かる名前（必須） |
+| `format` | 値の単位（「18日」） |

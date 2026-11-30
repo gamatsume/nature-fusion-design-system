@@ -1,7 +1,18 @@
+---
+principles: [2]
+from: [/styles/motion, /styles/color]
+aliases: [パーティクル, 粒子]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader } from '../../docs';
 
 
 <PageHeader title="particleField" status="beta" lead="粒の生成・更新・描画を Canvas で。" />
+
+## 使い方
+
+### 使用例
 
 ```tsx
 const ref = useRef<HTMLDivElement>(null);
@@ -18,7 +29,7 @@ const [enabled] = useParticleField(ref, {
 <div ref={ref} className="nf-effect" data-enabled={enabled || undefined} aria-hidden="true" />
 ```
 
-## コールバック
+### コールバック
 
 | Option | Type | 定義 |
 |---|---|---|
@@ -33,7 +44,7 @@ const [enabled] = useParticleField(ref, {
 | `demo` | `boolean` | 仮のポインタ（[pointerFollow](/effects/pointer-follow) の `demo`） |
 | `still` | `boolean` | 1フレームだけ描いて止まる。動きを減らす設定でも表示 |
 
-## field
+### field
 
 | 値 | 定義 |
 |---|---|
@@ -45,7 +56,7 @@ const [enabled] = useParticleField(ref, {
 | `mode` | `light` / `dark`（`surface-fill` の明るさ） |
 | `still` | 静止の1フレームか |
 
-## API
+### API
 
 | 形 | 定義 |
 |---|---|
@@ -53,10 +64,14 @@ const [enabled] = useParticleField(ref, {
 | `useParticleField(ref, options)` | React。戻り値 = `[有効かどうか, 制御の ref]` |
 | `glowSprite(color, core)` | 柔らかい丸（キャッシュ）。`core` = 中心の濃い部分の割合 |
 
-## 無効・停止
+## アクセシビリティ
 
-| 条件 | 動作 |
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
+| 停止 | 画面外・タブが非表示のとき、粒が 0 で動くものがないときは描画しない（`wake()` で再開） | — |
+
+| 使う側 | 定義 |
 |---|---|
-| `prefers-reduced-motion: reduce`・`pointer: coarse` | 無効（`allow*` で解除） |
-| 画面外・タブが非表示 | 描画しない |
-| 粒が 0 で動くものがない | 描画しない。`wake()` で再開 |
+| 要素 | 装飾なので `aria-hidden="true"` を付ける |

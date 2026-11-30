@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/color, /components/button]
+aliases: [トグルボタン, 切り替えボタン]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { ToggleButtonSample, ToggleButtonGroupSample } from '../../docs/samples';
 
@@ -20,11 +27,28 @@ export const groupCode = `
   <ToggleButtonSample />
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage use={['表示の絞り込み・切り替え（ラベルは同じまま）', 'お気に入り・ピン留め']} avoid={['押すとラベルが変わる操作（代わりに Button）', 'フォームの同意（代わりに Checkbox）', '設定の即時切り替えで、オン / オフの名前が要るもの']} />
 
-## 見た目
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Button](/components/button) | 押すとアクションを実行。状態を保たない |
+| [Checkbox](/components/checkbox) | フォームの同意・選択 |
+
+### 根拠
+
+- 何を切り替えるのかが分からなくなるため、押した状態でラベルを変えない（状態は `aria-pressed` が伝える）。
+
+参考：[WAI-ARIA APG Button（Toggle button）](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
+
+## 使い方
+
+### 見た目
 
 | 状態 | 見た目 |
 |---|---|
@@ -33,7 +57,7 @@ export const groupCode = `
 | hover / pressed | 面に on-fill を 8% / 12% 重ねる |
 | 無効 | Button と同じ |
 
-## グループ
+### グループ
 
 <Preview code={groupCode}>
   <ToggleButtonGroupSample />
@@ -49,7 +73,7 @@ export const groupCode = `
 | 選べる数 | 1つ（既定）。`multiple` で複数 |
 | キーボード | Tab で1か所に入り、矢印キーで移動。Enter / Space で切り替え |
 
-## Props
+### Props
 
 `ToggleButton`：Base UI Toggle の props（`pressed`・`defaultPressed`・`onPressedChange`・`value`・`disabled`）＋下表。
 
@@ -60,8 +84,18 @@ export const groupCode = `
 
 `ToggleButtonGroup`：Base UI ToggleGroup の props（`value`・`defaultValue`・`onValueChange`・`multiple`・`orientation`・`disabled`・`loopFocus`）＋`aria-label`。
 
-## Accessibility
+## アクセシビリティ
 
-- `<button aria-pressed>`（Base UI）。オン / オフは読み上げで伝わる。
-- ラベルは状態で変えない（「オン」かどうかは `aria-pressed` が伝える）。
-- グループ = `role="group"`。`aria-label` で名前を付ける。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 名前・役割・状態 | `<button aria-pressed>`（Base UI Toggle）。名前 = ラベルの文字 | 4.1.2 |
+| グループ | `role="group"`。名前 = `aria-label` | 4.1.2 |
+| キーボード | Enter・Space で切り替え。グループは Tab で1か所に入り、矢印キーで移動 | 2.1.1 |
+| フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
+| 文字と面 | オン = `primary-container-on-fill` × `primary-container-fill` 7:1 以上 | 1.4.3 |
+| 大きさ | 高さ = Button と同じ（28〜48px） | 2.5.8 |
+
+| 使う側 | 定義 |
+|---|---|
+| ラベル | 状態で変えない（オンかどうかは `aria-pressed` が伝える） |
+| グループの `aria-label` | グループの内容が分かる言葉 |

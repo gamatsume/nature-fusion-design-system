@@ -1,4 +1,11 @@
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink } from '../../docs';
+---
+principles: [1, 2]
+from: [/styles/motion, /styles/color, /effects/particle-field]
+aliases: [蛍]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Hotaru } from '@nf/effects';
 
@@ -13,9 +20,7 @@ import { Hotaru } from '@nf/effects';
 
 <PlaygroundLink name="hotaru" />
 
-```tsx
-<Hero title="…" effect={<Hotaru count={20} sync={0.6} />} />
-```
+## 概要
 
 | 項目 | 値 |
 |---|---|
@@ -25,7 +30,34 @@ import { Hotaru } from '@nf/effects';
 | 描画 | Canvas。解像度 = devicePixelRatio（上限 2） |
 | ポインタ | ポインタの周り（半径 36〜106px）を回るように寄る。強さ = `attraction`、追従 = `motion` |
 
-## 表現
+### 由来
+
+<ObservationNote>
+  <NoteObservation>
+    初夏の水辺の蛍。ゆっくり光って消え、暗い間が長い。
+
+    源氏蛍 = 大きく、ゆっくり、群れでそろう。平家蛍 = 小さく、速い。
+  </NoteObservation>
+  <NoteWords>
+    明滅・暗い間・漂う・寄る・そろい。
+  </NoteWords>
+  <NoteValues>
+    - [`blink`](#props) = 3.2s（1つずつ ±15%）。周期の 18% で明るくなり、55% までに消え、残りは暗い
+    - [`sync`](#props) = 0.2、[`speed`](#props) = 0.6、[`attraction`](#props) = 0.5（ポインタの周り 半径 36〜106px）
+    - 色 = [`color`](#props)（`tertiary`）
+    - プリセット：源氏蛍 = [`blink`](#props) 4・[`sync`](#props) 0.85、平家蛍 = 40 匹・[`size`](#props) 0.7・[`blink`](#props) 1.6
+  </NoteValues>
+</ObservationNote>
+
+## 使い方
+
+### 使用例
+
+```tsx
+<Hero title="…" effect={<Hotaru count={20} sync={0.6} />} />
+```
+
+### 表現
 
 | 層 | 定義 |
 |---|---|
@@ -34,11 +66,11 @@ import { Hotaru } from '@nf/effects';
 | 明滅 | 1周期 = `blink` s（1つずつ ±15%）。18% で明るくなり、55% までに消え、残りは暗い |
 | そろい | 明滅の位相が互いに引き合う（`sync`）。1 に近いほど一斉に光る |
 
-## プリセット
+### プリセット
 
 <EffectPresetsTable name="hotaru" />
 
-## 本文のコントラスト
+### 本文のコントラスト
 
 Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める。
 
@@ -46,10 +78,23 @@ Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effec
 
 <EffectContrastTable name="hotaru" />
 
-## Props
+### Props
 
 <EffectParamsTable name="hotaru" />
 
-## Accessibility
+## アクセシビリティ
 
-[Effects の共通ルール](/effects/overview)。明滅の周期は 1.2s 以上。
+[Effects の共通ルール](/effects/overview)。
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 読み上げ | `aria-hidden="true"`（装飾） | 1.1.1 |
+| 操作 | `pointer-events: none` | — |
+| 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
+| 文字（Hero 内） | 本文の列で Effect を 15% に弱める。見出し = `surface-on-fill`・本文 = `on-surface-variant` 4.5:1 以上（既定値・全プリセット。`check:effects`） | 1.4.3 |
+| 明滅 | 明滅の周期は 1.2s 以上（`blink` の下限） | 2.3.1 |
+
+| 使う側 | 定義 |
+|---|---|
+| 強さ・量 | 既定値・プリセットより上げたら、本文のコントラストを測る |

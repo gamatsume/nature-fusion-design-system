@@ -1,4 +1,11 @@
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink } from '../../docs';
+---
+principles: [1, 2]
+from: [/styles/motion, /styles/color, /effects/pointer-follow]
+aliases: [木漏れ日]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Komorebi } from '@nf/effects';
 
@@ -13,9 +20,7 @@ import { Komorebi } from '@nf/effects';
 
 <PlaygroundLink name="komorebi" />
 
-```tsx
-<Hero title="…" effect={<Komorebi />} />
-```
+## 概要
 
 | 項目 | 値 |
 |---|---|
@@ -27,7 +32,35 @@ import { Komorebi } from '@nf/effects';
 | 向いている Mode | dark |
 | 初回表示 | 光が一度だけ右側（本文の列の外）を横切る（`swell` の duration × 5）。その間は光の半径 1.4 倍 |
 
-## 表現
+### 由来
+
+<ObservationNote>
+  <NoteObservation>
+    木の葉のすき間から落ちる日の光。葉が揺れると光の斑も揺れ、影の中に小さな明るい点が散る。
+
+    夜は、窯の灯りのように小さく揺らぐ。
+  </NoteObservation>
+  <NoteWords>
+    まだら（葉の影と光の点）・ゆらぎ・遅れて追う。夜 = 窯の灯り。
+  </NoteWords>
+  <NoteValues>
+    - [`follow`](#props) = `swell`
+    - 葉の影 = 点 38 個（半径 10〜26px）、[`--nf-color-tertiary-fill`](/styles/color#アクション) 30%。揺れ = [`swell`](/styles/motion#motion) の duration × 12
+    - 木漏れ日 = 点 46 × [`density`](#props)（半径 3〜11px）、[`--nf-color-effect-sunlight`](/styles/color#effect)（70-85）に `effect-ember` 30%
+    - 窯の灯り（dark）= [`--nf-color-effect-ember`](/styles/color#effect)（40-75）44% → 20%、半径 170px。揺らぎ = [`shimmer`](/styles/motion#motion) の duration × 9
+    - 既定の Theme = [Base](/themes/base)
+  </NoteValues>
+</ObservationNote>
+
+## 使い方
+
+### 使用例
+
+```tsx
+<Hero title="…" effect={<Komorebi />} />
+```
+
+### 表現
 
 | Mode | 層 | 定義 |
 |---|---|---|
@@ -36,11 +69,11 @@ import { Komorebi } from '@nf/effects';
 | light | 木漏れ日 | 不規則な点群（半径 3〜11px）。`effect-sunlight` に `effect-ember` 30%。ポインタ周り 170px に表示 |
 | dark | 窯の灯り | ポインタ中心の半径 170px。`effect-ember` 44% → 20%。明るさと大きさが小さく揺らぐ |
 
-## プリセット
+### プリセット
 
 <EffectPresetsTable name="komorebi" />
 
-## 本文のコントラスト
+### 本文のコントラスト
 
 Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める。
 
@@ -48,10 +81,22 @@ Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effec
 
 <EffectContrastTable name="komorebi" />
 
-## Props
+### Props
 
 <EffectParamsTable name="komorebi" />
 
-## Accessibility
+## アクセシビリティ
 
 [Effects の共通ルール](/effects/overview)。
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 読み上げ | `aria-hidden="true"`（装飾） | 1.1.1 |
+| 操作 | `pointer-events: none` | — |
+| 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
+| 文字（Hero 内） | 本文の列で Effect を 15% に弱める。見出し = `surface-on-fill`・本文 = `on-surface-variant` 4.5:1 以上（既定値・全プリセット。`check:effects`） | 1.4.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| 強さ・量 | 既定値・プリセットより上げたら、本文のコントラストを測る |

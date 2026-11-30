@@ -32,7 +32,7 @@ const colorUse: Record<string, string> = {
   'surface-container-high': '強い面', 'on-surface-container-high': 'その上の文字',
   'surface-overlay': 'ポップアップ・Dialog', 'on-surface-overlay': 'その上の文字',
   'inverse-surface': '反転の面（トースト）', 'on-inverse-surface': 'その上の文字',
-  'on-surface-variant': '副文・日付・件数・表の見出し',
+  'on-surface-variant': '控えめな文字・日付・件数・表の見出し',
   outline: '入力欄の枠・強い区切り', 'outline-variant': 'カードの枠・区切り線',
   'inverse-primary': '反転の面の上のアクセント', 'link-visited': '訪問済みリンク',
   scrim: 'モーダルの背後', 'focus-ring': 'フォーカスの outline',

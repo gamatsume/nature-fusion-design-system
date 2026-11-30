@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/color, /assets/icons]
+aliases: [チェックボックス]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { Checkbox } from '@nf/components/Checkbox';
 
@@ -21,7 +28,9 @@ export const example2Code = `
   </div>
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage
   use={[
@@ -33,7 +42,23 @@ export const example2Code = `
   ]}
 />
 
-## 状態
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Radio Group](/components/radio-group) | 選択肢から1つだけ選ぶ |
+| [Toggle Button](/components/toggle-button) | 表示の切り替え。ボタンの形 |
+
+### 根拠
+
+- 振る舞いは Base UI の Checkbox に任せる。
+- `indeterminate` を持つ。子の一部だけが選ばれた状態を、親のチェックボックスで示すため。
+
+参考：[WAI-ARIA APG Checkbox](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/)
+
+## 使い方
+
+### 状態
 
 | 状態 | 指定 |
 |---|---|
@@ -49,7 +74,7 @@ export const example2Code = `
   </div>
 </Preview>
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -61,6 +86,17 @@ export const example2Code = `
 
 その他の props：[Base UI Checkbox](https://base-ui.com/react/components/checkbox)
 
-## Accessibility
+## アクセシビリティ
 
-- ラベル全体がクリック対象。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 名前・役割・状態 | `<label>` の中の Base UI Checkbox。名前 = ラベルの文字。オン・一部選択・無効を伝える | 4.1.2 |
+| 操作の範囲 | ラベル全体が操作の対象 | — |
+| キーボード | Tab でフォーカス、Space で切り替え（Base UI） | 2.1.1 |
+| フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
+| 枠線 | 枠（`outline`）× 地 = 3:1 以上 | 1.4.11 |
+| 状態の表し方 | オン = 塗り＋チェック、一部選択 = 塗り＋横線（色だけに頼らない） | 1.4.1 |
+
+| 使う側 | 定義 |
+|---|---|
+| ラベル | 選ぶ内容が分かる文 |

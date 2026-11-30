@@ -1,0 +1,44 @@
+// Cases for scripts/lint-docs.mjs: each exception area of WRITING_RULES.md, inside and outside.
+// expect = rule ids of the findings (R5 / R6 / …, or 'voice:' for a misplaced voice: narrative).
+
+const LONG = 'この一文は六十字を超えるように書いてある文で、例外の外では R6 の警告になり、例外の内では警告にならないことを確かめるための文である。';
+
+export const cases = [
+  // narrative (About・原則): です・ます (R5) and long sentences (R6)
+  { name: 'narrative の内：です・ます', file: 'site/src/pages/principles/overview.mdx', src: '---\nvoice: narrative\n---\n\n観察から言葉にします。\n', expect: [] },
+  { name: 'narrative の外：です・ます', file: 'site/src/pages/principles/overview.mdx', src: '観察から言葉にします。\n', expect: ['R5'] },
+  { name: 'narrative の内：長い文', file: 'site/src/pages/principles/about.mdx', src: `---\nvoice: narrative\n---\n\n${LONG}\n`, expect: [] },
+  { name: 'narrative の外：長い文', file: 'site/src/pages/principles/about.mdx', src: `${LONG}\n`, expect: ['R6'] },
+  { name: 'narrative の内でも R1 は検出', file: 'site/src/pages/principles/about.mdx', src: '---\nvoice: narrative\n---\n\nボタンをクリックすると開く。\n', expect: ['R1'] },
+  { name: 'narrative を置けないページ', file: 'site/src/pages/components/button.mdx', src: '---\nvoice: narrative\n---\n\n押すと送信します。\n', expect: ['voice:', 'R5'] },
+
+  // rationale: <ObservationNote> (R2)
+  {
+    name: '観察ノートの内：理由',
+    file: 'site/src/pages/themes/ocean.mdx',
+    src: '<ObservationNote>\n  <NoteWords>\n    深い水では光が真上から届くので、影の向きを区別しやすくなる。\n  </NoteWords>\n</ObservationNote>\n',
+    expect: [],
+  },
+  {
+    name: '観察ノートの外：理由',
+    file: 'site/src/pages/themes/ocean.mdx',
+    src: '<ObservationNote>\n  <NoteWords>深い海</NoteWords>\n</ObservationNote>\n\n影の向きを区別しやすくなる。\n',
+    expect: ['R2'],
+  },
+  { name: '観察ノートの内でも R5 は検出', file: 'site/src/pages/themes/ocean.mdx', src: '<ObservationNote>\n  <NoteWords>\n    深い海です。\n  </NoteWords>\n</ObservationNote>\n', expect: ['R5'] },
+
+  // rationale: 「由来」heading section (R2)
+  { name: '由来の節の内：理由', file: 'site/src/pages/effects/yuki.mdx', src: '## 由来\n\n奥の雪ほど小さく遅く、本文と区別しやすくなる。\n', expect: [] },
+  { name: '由来の節の外：理由', file: 'site/src/pages/effects/yuki.mdx', src: '## 由来\n\n奥の雪ほど小さい。\n\n## 表現\n\n本文と区別しやすくなる。\n', expect: ['R2'] },
+  // rationale: 「根拠」on component pages (R2)
+  { name: '部品の根拠の節の内：理由', file: 'site/src/pages/components/button.mdx', src: '### 根拠\n\n高さをそろえ、並べたときに区別しやすくなる。\n', expect: [] },
+  { name: '部品の根拠の節の外：理由', file: 'site/src/pages/components/button.mdx', src: '### 根拠\n\n高さは 40px。\n\n## 使い方\n\n並べたときに区別しやすくなる。\n', expect: ['R2'] },
+  { name: '部品でないページの根拠：理由', file: 'site/src/pages/styles/color.mdx', src: '## 根拠\n\n並べたときに区別しやすくなる。\n', expect: ['R2'] },
+  { name: '分野の原則の内：理由', file: 'site/src/pages/effects/overview.mdx', src: '## 原則\n\n- 装飾なので、本文と区別しやすくなる。\n', expect: [] },
+  { name: '場所の外の由来：理由', file: 'site/src/pages/components/button.mdx', src: '## 由来\n\n押した面が沈み、ほかの操作と区別しやすくなる。\n', expect: ['R2'] },
+  { name: '場所の外の観察ノート：理由', file: 'site/src/pages/components/button.mdx', src: '<ObservationNote>\n  <NoteWords>\n    押すと沈むので、ほかの操作と区別しやすくなる。\n  </NoteWords>\n</ObservationNote>\n', expect: ['R2'] },
+
+  // rationale: 「原則」heading section on a Style page (R2)
+  { name: 'Style の原則の内：根拠', file: 'site/src/pages/styles/color.mdx', src: '## 原則\n\n明度をそろえると対比を予測しやすくなる。\n', expect: [] },
+  { name: 'Style 以外の「原則」：根拠', file: 'site/src/pages/components/button.mdx', src: '## 原則\n\n明度をそろえると対比を予測しやすくなる。\n', expect: ['R2'] },
+];

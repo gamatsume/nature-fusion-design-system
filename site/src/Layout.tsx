@@ -1,30 +1,31 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Popover } from '@base-ui/react/popover';
-import { Link, NavLink, Outlet, useLocation } from 'react-router';
-import { sections } from './nav';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { anchorRedirects, DEMOS_AFTER, sectionHome, sectionOf, sections, type Section } from './nav';
 import { NatureTheme } from '@nf/themes';
 import { AppearancePopover, ModeSwitch, SwitchWithoutTransition, ThemeSwitch, useAppearance } from './Appearance';
 
-/** Top-level links of the bar. */
-const barLinks: { key: string; to: string; label: ReactNode }[] = [
-  ...sections.map((s) => ({ key: s.id, to: `/${s.id}`, label: s.label })),
-  { key: 'demos', to: '/demos', label: 'Demos' },
-  {
-    key: 'playground',
-    to: '/playground',
-    label: (
-      <>
-        Playground<span className="site-sections__beta">Beta</span>
-      </>
-    ),
-  },
-];
+/** Top-level links of the bar, in the order of the hierarchy (nav.ts). Playground sits apart, on the right. */
+const barLinks: { key: string; to: string; label: ReactNode }[] = sections.flatMap((s) => [
+  { key: s.id, to: sectionHome(s), label: s.label },
+  ...(s.id === DEMOS_AFTER ? [{ key: 'demos', to: '/demos', label: 'Demos' }] : []),
+]);
+const playgroundLabel = (
+  <>
+    Playground<span className="site-sections__beta">Beta</span>
+  </>
+);
 /**
- * pc: links that do not fit go into "その他", in this order (reference first: least visited).
+ * pc: links that do not fit go into "その他", in this order: from the end of the hierarchy (Guidelines → Assets → Demos),
+ * then Icons (準備中) and Themes. Principles always stays.
  * Links not listed follow from the end of the bar, so new sections never push the bar wider.
  */
-const OVERFLOW_ORDER = ['assets', 'guides', 'principles', 'playground', 'effects'];
-const overflowOrder = [...OVERFLOW_ORDER, ...barLinks.map((l) => l.key).filter((k) => !OVERFLOW_ORDER.includes(k)).reverse()];
+const OVERFLOW_ORDER = ['guidelines', 'assets', 'demos', 'icons', 'themes', 'effects'];
+/** Never sent to "その他": the top of the hierarchy. */
+const ALWAYS_SHOWN = ['principles'];
+const overflowOrder = [...OVERFLOW_ORDER, ...barLinks.map((l) => l.key).filter((k) => !OVERFLOW_ORDER.includes(k)).reverse()].filter(
+  (k) => !ALWAYS_SHOWN.includes(k),
+);
 
 /** Keys of bar links that do not fit the nav (pc only; SP / tablet use the toggle menu). */
 function useOverflow(nav: React.RefObject<HTMLElement | null>, measure: React.RefObject<HTMLElement | null>) {
@@ -63,22 +64,89 @@ function useOverflow(nav: React.RefObject<HTMLElement | null>, measure: React.Re
   return hidden;
 }
 
+const barClass = (active: boolean) => `site-sections__link${active ? ' active' : ''}`;
+
+/** Pages of a section; groups (Components: サイト用・ダッシュボード用) get a label. */
+function PageList({ section, className }: { section: Section; className?: string }) {
+  // unique per list: the sidebar and the SP menu can both be in the DOM
+  const uid = useId();
+  return (
+    <div className={className}>
+      {section.groups.map((g, i) => (
+        <div key={g.label ?? i} className="site-page-group">
+          {g.label && (
+            <p id={`${uid}-group-${i}`} className="site-page-group__label">
+              {g.label}
+            </p>
+          )}
+          <ul aria-labelledby={g.label ? `${uid}-group-${i}` : undefined}>
+            {g.pages.map((p) => (
+              <li key={p.path}>
+                <NavLink to={p.path} end>
+                  {p.title}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const current = sections.find((s) => pathname.startsWith(`/${s.id}`));
+  const navigate = useNavigate();
+  const current = sectionOf(pathname);
+  /** Key of the bar link for this page (section id, or demos). */
+  const activeKey = current?.id ?? (pathname.startsWith('/demos') ? 'demos' : undefined);
   const { mode, setMode, theme, setTheme } = useAppearance();
   const navRef = useRef<HTMLElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
+  const sidebarRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // SP / tablet menu: Esc closes it and returns focus to the menu button
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
   const hidden = useOverflow(navRef, measureRef);
   const [moreOpen, setMoreOpen] = useState(false);
-  const moreActive = hidden.some((k) => pathname.startsWith(`/${k}`));
+  const moreActive = !!activeKey && hidden.includes(activeKey);
+
+  // headings that moved to another page (nav.ts anchorRedirects)
+  useLayoutEffect(() => {
+    let id = hash;
+    try {
+      id = decodeURIComponent(hash);
+    } catch {}
+    const to = anchorRedirects[pathname + id];
+    if (!to) return;
+    const [toPath, toHash] = to.split('#');
+    navigate({ pathname: toPath, search, hash: toHash ? `#${toHash}` : '' }, { replace: true });
+  }, [pathname, search, hash, navigate]);
 
   useEffect(() => {
     setMenuOpen(false);
     setMoreOpen(false);
     // #section: the page's heading scrolls itself into view once loaded (docs/index.tsx DocHeading)
     if (!window.location.hash) window.scrollTo(0, 0);
+    // long sidebar (Components): bring the current page into the list's view, without moving the page
+    const sidebar = sidebarRef.current;
+    const active = sidebar?.querySelector<HTMLElement>('a.active');
+    if (sidebar && active) {
+      const top = active.getBoundingClientRect().top - sidebar.getBoundingClientRect().top + sidebar.scrollTop;
+      if (top < sidebar.scrollTop || top + active.offsetHeight > sidebar.scrollTop + sidebar.clientHeight)
+        sidebar.scrollTop = top - sidebar.clientHeight / 2;
+    }
   }, [pathname]);
 
   return (
@@ -93,6 +161,7 @@ export function Layout() {
               Nature Fusion <span>Design System</span>
             </Link>
             <button
+              ref={menuButtonRef}
               type="button"
               className="site-menu-button"
               aria-expanded={menuOpen}
@@ -111,12 +180,17 @@ export function Layout() {
                 ))}
                 <span data-key="__more" className="site-sections__link">その他</span>
               </div>
+              {/* SP / tablet: the entry pages first */}
+              <div className="site-sections__quick">
+                <NavLink to="/principles/about">About</NavLink>
+                <NavLink to="/principles/getting-started">Getting started</NavLink>
+              </div>
               {barLinks
                 .filter((l) => !hidden.includes(l.key))
                 .map((l) => (
-                  <NavLink key={l.key} to={l.to} className="site-sections__link">
+                  <Link key={l.key} to={l.to} className={barClass(l.key === activeKey)} aria-current={l.key === activeKey ? 'true' : undefined}>
                     {l.label}
-                  </NavLink>
+                  </Link>
                 ))}
               {/* pc: links that do not fit */}
               <Popover.Root open={moreOpen} onOpenChange={setMoreOpen}>
@@ -132,9 +206,9 @@ export function Layout() {
                           .filter((l) => hidden.includes(l.key))
                           .map((l) => (
                             <li key={l.key}>
-                              <NavLink to={l.to} className="site-sections__link" onClick={() => setMoreOpen(false)}>
+                              <Link to={l.to} className={barClass(l.key === activeKey)} aria-current={l.key === activeKey ? 'true' : undefined} onClick={() => setMoreOpen(false)}>
                                 {l.label}
-                              </NavLink>
+                              </Link>
                             </li>
                           ))}
                       </ul>
@@ -142,22 +216,27 @@ export function Layout() {
                   </Popover.Positioner>
                 </Popover.Portal>
               </Popover.Root>
-              {/* On SP the page list of the current section lives inside the menu */}
-              {current && (
-                <ul className="site-sections__pages">
-                  {current.pages.map((p) => (
-                    <li key={p.slug}>
-                      <NavLink to={`/${current.id}/${p.slug}`}>{p.title}</NavLink>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {/* SP / tablet: switches inside the menu */}
+              {/* SP / tablet: Playground apart from the sections */}
+              <NavLink to="/playground" className="site-sections__link site-sections__playground" data-sp>
+                {playgroundLabel}
+              </NavLink>
+              {/* SP / tablet: switches inside the menu, above the (long) page list */}
               <div className="site-sections__theme">
                 <ThemeSwitch theme={theme} onChange={setTheme} />
                 <ModeSwitch mode={mode} theme={theme} onChange={setMode} />
               </div>
+              {/* SP: the page list of the current section, opened on demand */}
+              {current && (
+                <details key={current.id} className="site-sections__pages">
+                  <summary>{current.label} のページ</summary>
+                  <PageList section={current} />
+                </details>
+              )}
             </nav>
+            {/* pc: Playground apart from the sections */}
+            <NavLink to="/playground" className="site-sections__link site-sections__playground" data-pc>
+              {playgroundLabel}
+            </NavLink>
             {/* pc: switches in a popover */}
             <div className="site-appearance-slot">
               <AppearancePopover mode={mode} theme={theme} onModeChange={setMode} onThemeChange={setTheme} />
@@ -168,15 +247,9 @@ export function Layout() {
 
           <div className="site-body" data-has-sidebar={!!current} data-wide={pathname.startsWith('/playground') || undefined}>
             {current && (
-              <nav className="site-sidebar" aria-label={`${current.label} のページ`}>
+              <nav ref={sidebarRef} className="site-sidebar" aria-label={`${current.label} のページ`}>
                 <p className="site-sidebar__title">{current.label}</p>
-                <ul>
-                  {current.pages.map((p) => (
-                    <li key={p.slug}>
-                      <NavLink to={`/${current.id}/${p.slug}`}>{p.title}</NavLink>
-                    </li>
-                  ))}
-                </ul>
+                <PageList section={current} />
               </nav>
             )}
             <main id="main" className="site-main" tabIndex={-1}>

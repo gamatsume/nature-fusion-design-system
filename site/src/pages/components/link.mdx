@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/color, /assets/icons]
+aliases: [リンク, テキストリンク]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, DoDont, Usage } from '../../docs';
 import { Link } from '@nf/components/Link';
 
@@ -16,7 +23,9 @@ export const example2Code = `
   <Link href="/styles/color">カラーの一覧</Link>
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage
   use={[
@@ -33,7 +42,24 @@ export const example2Code = `
   dont="「こちら」「詳しくはここ」"
 />
 
-## Variant
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Button](/components/button) | 送信・開閉などのアクション |
+| [Card](/components/card) | 1件の要約全体がリンク |
+
+### 根拠
+
+- リンクは色に加えて下線で示す。色だけでリンクと分からせない（WCAG 1.4.1）。
+- 新しいタブで開くリンクには、外部リンクの印と読み上げの文を足す。開き方が変わることを押す前に伝える。
+- ルーターのリンクは `render` で受ける（Base UI の useRender）。見た目を変えずに中身の要素を差し替える。
+
+参考：[WCAG Understanding 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)・新しいタブの予告：[WCAG G201](https://www.w3.org/WAI/WCAG22/Techniques/general/G201)
+
+## 使い方
+
+### Variant
 
 | Variant | 用途 |
 |---|---|
@@ -45,7 +71,7 @@ export const example2Code = `
   <Link href="https://base-ui.com" external>Base UI</Link>
 </Preview>
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -58,8 +84,16 @@ export const example2Code = `
 <Link render={<RouterLink to="/about" />}>About</Link>
 ```
 
-## Accessibility
+## アクセシビリティ
 
-- 下線あり。色だけで区別しない。
-- 訪問済み：`--nf-color-link-visited`
-- `external` の読み上げ用テキスト：「（新しいタブで開く）」
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 名前・役割 | `<a>`。名前 = リンクの文字 | 4.1.2 |
+| 色だけに頼らない | 下線あり（1px、hover 2px） | 1.4.1 |
+| 文字と面 | `primary-fill` × 面 4.5:1 以上。訪問済み（`--nf-color-link-visited`）4.5:1 以上 | 1.4.3 |
+| フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
+| 外部リンク | 読み上げ用テキスト「（新しいタブで開く）」。外部アイコンは `aria-hidden` | — |
+
+| 使う側 | 定義 |
+|---|---|
+| ラベル | 遷移先が分かる言葉 |

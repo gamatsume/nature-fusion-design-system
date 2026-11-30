@@ -74,26 +74,29 @@ export function ModeSwitch({ mode, theme, onChange }: { mode: ModeChoice; theme:
   const fixed = definition.modes.length === 1 ? definition.modes[0] : undefined;
   const current = fixed ?? mode;
   return (
-    <div className="site-theme" role="group" aria-label="モード" aria-describedby={fixed ? noteId : undefined} data-disabled={fixed ? true : undefined}>
-      {modeChoices.map((c) => (
-        <button
-          key={c.value}
-          type="button"
-          aria-pressed={current === c.value}
-          aria-label={c.label}
-          title={c.label}
-          disabled={!!fixed}
-          onClick={() => onChange(c.value)}
-        >
-          {c.icon}
-        </button>
-      ))}
+    <>
+      <div className="site-theme" role="group" aria-label="モード" aria-describedby={fixed ? noteId : undefined} data-disabled={fixed ? true : undefined}>
+        {modeChoices.map((c) => (
+          <button
+            key={c.value}
+            type="button"
+            aria-pressed={current === c.value}
+            aria-label={c.label}
+            title={c.label}
+            disabled={!!fixed}
+            onClick={() => onChange(c.value)}
+          >
+            {c.icon}
+          </button>
+        ))}
+      </div>
+      {/* why the row is off: shown, not only read */}
       {fixed && (
-        <span id={noteId} className="site-visually-hidden">
-          {definition.label} は {fixed === 'dark' ? 'ダーク' : 'ライト'} のみ
+        <span id={noteId} className="site-theme__note">
+          {definition.label} は{fixed === 'dark' ? 'ダーク' : 'ライト'}のみ
         </span>
       )}
-    </div>
+    </>
   );
 }
 

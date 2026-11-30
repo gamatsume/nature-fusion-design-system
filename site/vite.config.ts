@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react';
 import mdx from '@mdx-js/rollup';
 import remarkGfm from 'remark-gfm';
 import remarkHeadingIds from './remarkHeadingIds';
+import mdxFrontmatter from './mdxFrontmatter';
 import { fileURLToPath } from 'node:url';
 import { buildModeScript } from '../src/themes/modeScriptCore.ts';
 import { themeModes } from '../src/tokens/tokens.ts';
@@ -58,6 +59,7 @@ export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   base: process.env.SITE_BASE ?? '/',
   plugins: [
+    mdxFrontmatter(),
     { enforce: 'pre', ...mdx({ remarkPlugins: [remarkGfm, remarkHeadingIds] }) },
     thirdPartyLicenses(),
     react({ include: /\.(mdx|tsx?)$/ }),

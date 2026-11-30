@@ -1,10 +1,26 @@
+---
+principles: [2]
+from: [/styles/color, /styles/typography, /styles/grid]
+---
 import { PageHeader } from '../../docs';
 
 <PageHeader title="Dashboard" status="beta" lead="情報量の多い画面のための部品。" />
 
+## 原則
+
+- サイト用と同じ規則で作る（Base UI・セマンティックトークン）。情報量の多い画面の密度は Theme（Moss）の値が決める（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
+- 部品はデータの出入りを持たない（[範囲](#範囲)）。
+
+### 問い
+
+- 同じ情報を、サイト用の部品で表せないか。
+- この部品に、データの読み込みや書き込みを持たせていないか。
+
+## 一覧
+
 | 部品 | 定義 | 状態を持つ（`"use client"`） |
 |---|---|---|
-| [App Header](/dashboard/app-header) | タイトル・ナビ・ツール群の薄いヘッダー | — |
+| [App Header](/dashboard/app-header) | タイトル・ナビ・ツール群の薄いヘッダー | ○（sticky の高さ） |
 | [Mode Toggle](/dashboard/mode-toggle) | `data-mode` の light / dark 切り替えと保存 | ○ |
 | [Panel](/dashboard/panel) | 見出し・操作・本文・脚のカード枠 | — |
 | [Dashboard Grid](/dashboard/dashboard-grid) | 幅 1〜6・高さを詰める並び・並び替えと保存 | ○ |
@@ -27,4 +43,5 @@ import { PageHeader } from '../../docs';
 | 見た目・操作・保存（localStorage） | データの読み込み（Markdown・fs）・ルーティング・書き込み |
 
 - Theme = [Moss](/themes/moss) が既定の組合せ。他の Theme でも動作。
-- 配布物の JS はファイル先頭に `"use client"`。サーバーでの描画で `window` に触れない。
+- `index`・`effects` の入口は先頭に `"use client"`。`server` の入口は付けない。
+- サーバーでの描画で `window` に触れない。

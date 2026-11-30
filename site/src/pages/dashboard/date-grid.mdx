@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/color, /styles/typography]
+aliases: [カレンダー, 月表示]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { DateGridSample, DateGridPickSample, DateGridStatesSample } from '../../docs/dashboard';
 
@@ -24,11 +31,30 @@ export const code = `
   </div>
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage use={['習慣・記録の月ごとの達成']} avoid={['日付の入力（代わりに日付入力）', '予定の一覧']} />
 
-## 段階
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Activity Grid](/dashboard/activity-grid) | 長い期間（数か月）の続き具合 |
+
+### 根拠
+
+- 段階は3つ（できた・一部・できなかった）と記録なし。習慣の記録を月で見る用途から決めた。
+- 段階は色の濃さだけでなく、形でも区別する（WCAG 1.4.1）。
+  - 一部 = 輪＋低い塗り、できなかった = 細い輪、記録なし = 破線の輪
+- 押せる日は Tab で1か所、矢印キーで日を移る（APG の Grid の型）。31日分のボタンを Tab で順にたどらない。
+
+参考：[WAI-ARIA APG Grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/)
+
+## 使い方
+
+### 段階
 
 | level | 見た目 | 既定の名前 |
 |---|---|---|
@@ -39,7 +65,7 @@ export const code = `
 | これから（`today` より後で記録なし） | 印なし・数字だけ（`--nf-color-on-surface-variant`） | これからの日 |
 | 今日 | 外側の輪・太字（記録なしの日は点線の輪を描かない） | 今日・（段階の名前） |
 
-## 押せる日（onPickDay）
+### 押せる日（onPickDay）
 
 <Preview theme="moss" code={pickCode}>
   <DateGridPickSample />
@@ -58,7 +84,20 @@ export const code = `
   <DateGridStatesSample />
 </Preview>
 
-## Props
+### キーボード（onPickDay あり）
+
+| キー | 動き |
+|---|---|
+| Tab | 表に入るのは1か所：選択中の日 → 今日 → 最初の押せる日（印のある日のうち） |
+| ← / → | 前 / 次の押せる日 |
+| ↑ / ↓ | 前 / 次の週の同じ曜日（押せない日は飛ばし、さらに前 / 次の週へ） |
+| Home / End | その週の最初 / 最後の押せる日 |
+| Ctrl + Home / End | 月の最初 / 最後の押せる日 |
+| Enter / Space | その日を選ぶ（`onPickDay`）。矢印での移動は選ばない（`onFocusDay` だけ） |
+
+押せない日（記録なし）にはフォーカスが乗らない（飛ばす）。端では止まる。
+
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -75,22 +114,18 @@ export const code = `
 | `onFocusDay` | `(day: number) => void` | — | フォーカスが押せる日に移ったとき（矢印・Tab・クリック）。プレビュー用。確定は Enter / Space の `onPickDay` |
 | `dayLabel` | `(day, level) => string` | `{month}月{day}日 {段階の名前}`（今日は「（今日）」） | 押せる日の読み上げ名と title |
 
-## Accessibility
+## アクセシビリティ
 
-- `<table>`：列見出し = 曜日（`abbr` に「〜曜日」）。
-- 各日 = 日付＋段階の名前（読み上げ用の文字）。今日 = `aria-current="date"`。
-- 段階は色だけでなく塗り・輪の太さでも区別。
-- `onPickDay` あり：表 = `role="grid"`（APG の Grid パターン）。印のある日 = `<button>`（名前 = `dayLabel`）。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 構造 | `<table>`。列見出し = 曜日（`abbr` に「〜曜日」）。名前 = `caption` | 1.3.1 |
+| 各日 | 日付＋段階の名前（読み上げ用の文字）。今日 = `aria-current="date"` | 1.3.1・4.1.2 |
+| 段階 | 色だけでなく塗り・輪の太さでも区別 | 1.4.1 |
+| 凡例 | `<ul aria-label="凡例">`。印は装飾（`aria-hidden`） | 1.3.1 |
+| 押せる日（`onPickDay` あり） | 表 = `role="grid"`（APG の Grid パターン）。印のある日 = `<button>`（名前 = `dayLabel`）。キー操作は「使い方」の「キーボード（onPickDay あり）」 | 2.1.1・4.1.2 |
+| フォーカスの表示 | 押せる日に 2px の outline（`--nf-color-focus-ring`）。今日・選択の輪の外側 | 2.4.7 |
 
-### キーボード（onPickDay あり）
-
-| キー | 動き |
+| 使う側 | 定義 |
 |---|---|
-| Tab | 表に入るのは1か所：選択中の日 → 今日 → 最初の押せる日（印のある日のうち） |
-| ← / → | 前 / 次の押せる日 |
-| ↑ / ↓ | 前 / 次の週の同じ曜日（押せない日は飛ばし、さらに前 / 次の週へ） |
-| Home / End | その週の最初 / 最後の押せる日 |
-| Ctrl + Home / End | 月の最初 / 最後の押せる日 |
-| Enter / Space | その日を選ぶ（`onPickDay`）。矢印での移動は選ばない（`onFocusDay` だけ） |
-
-押せない日（記録なし）にはフォーカスが乗らない（飛ばす）。端では止まる。
+| `caption` | グリッドの名前 |
+| `dayLabel` | 押せる日の名前（日付＋段階） |

@@ -26,6 +26,7 @@ export function PagerSample({ withExtra }: { withExtra?: boolean }) {
 export function SampleHeader() {
   return (
     <AppHeader
+      headingLevel={2}
       title="苔庭の手帳"
       subtitle="11月30日（月）"
       nav={

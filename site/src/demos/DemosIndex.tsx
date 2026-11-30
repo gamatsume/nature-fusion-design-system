@@ -3,6 +3,7 @@ import { Link as RouterLink } from 'react-router';
 import { themeDefinitions } from '@nf/themes';
 import { PageHeader } from '../docs';
 import { demos } from './list';
+import { principleLinks, routeMeta } from '../nav';
 import './demos.css';
 
 const FRAME_W = 1280;
@@ -45,7 +46,29 @@ function DemoThumb({ slug }: { slug: string }) {
 export function DemosIndex() {
   return (
     <>
-      <PageHeader title="Demos" lead="Theme ごとのサイト・ダッシュボードのサンプル。" />
+      <PageHeader title="Demos" lead="Theme ごとのサイト・ダッシュボードのサンプル。" meta={routeMeta['/demos']} />
+      {/* field principles: same block as the .mdx pages (h2「原則」+ list, h3「問い」+ list) */}
+      <div className="doc-heading-row" data-level="h2">
+        <h2 id="原則" className="doc-heading">
+          原則
+        </h2>
+      </div>
+      <ul>
+        <li>
+          デモは、1つの Theme の情景を1つのサイトで通して見せる（<RouterLink to={principleLinks[1]}>原則 1</RouterLink>）。
+        </li>
+        <li>
+          部品と Effect はライブラリのものを使う。デモの CSS に許すのは、装飾とレイアウトの例外だけ（<RouterLink to={principleLinks[2]}>原則 2</RouterLink>）。
+        </li>
+      </ul>
+      <div className="doc-heading-row" data-level="h3">
+        <h3 id="問い" className="doc-heading">
+          問い
+        </h3>
+      </div>
+      <ul>
+        <li>このデモから、Theme の情景が伝わるか。</li>
+      </ul>
       <ul className="demo-index">
         {demos.map((d) => (
           <li key={d.slug}>

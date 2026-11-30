@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/spacing, /styles/grid, /styles/color]
+aliases: [アプリヘッダー, ツールバー]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { SampleHeader } from '../../docs/dashboard';
 
@@ -19,11 +26,28 @@ export const code = `
   <SampleHeader />
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage use={['ダッシュボード・管理画面の全ページ共通のヘッダー']} avoid={['ウェブサイトのヘッダー（代わりに Header）']} />
 
-## 構成
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Header](/components/header) | ウェブサイトの上部 |
+
+### 根拠
+
+- ページ内リンクの移動先とフォーカスがヘッダーの下に隠れないため、実測の高さを使う（WCAG 2.4.11）。
+- 高さは折り返しで変わるので、固定値にしない。
+
+参考：[WCAG Understanding 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)
+
+## 使い方
+
+### 構成
 
 | 部分 | 内容 |
 |---|---|
@@ -38,12 +62,12 @@ export const code = `
 - 現在のページ（`current`）だけを面の色で示す。hover の色は hover のある端末だけ。
 - タッチの端末（`pointer: coarse`）のツール：押せる高さ = 44px 以上。上下の見えない範囲で広げる（見た目・幅はそのまま）。
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `title` | `ReactNode` | — | 見出し |
-| `subtitle` | `ReactNode` | — | 見出しの横の副文 |
+| `subtitle` | `ReactNode` | — | 見出しの横の補足 |
 | `headingLevel` | `1 \| 2` | `1` | 見出しのレベル |
 | `nav` | `ReactNode` | — | ナビのリンク |
 | `navLabel` | `string` | `'メイン'` | ナビのランドマーク名 |
@@ -58,7 +82,18 @@ export const code = `
 | `render` | `ReactElement` | — | ルーターのリンク（`<NextLink href="…" />`） |
 | `current` | `boolean \| 'page' \| 'location'` | `false` | 現在のページ（`true` = `aria-current="page"`）。1ページの中の節は `'location'`（スクロール位置に合わせて利用側で移す） |
 
-## Accessibility
+## アクセシビリティ
 
-- `<header>` の中に見出し・`<nav aria-label>`・ツール群。
-- 現在のページは `aria-current="page"` と面の色で示す。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| ランドマーク | `<header>` の中に見出し・`<nav aria-label>`（`navLabel`）・ツール | 1.3.1・4.1.2 |
+| 現在の位置 | `aria-current="page"`（1ページの中の節は `"location"`）。面の色も併用 | 4.1.2・1.4.1 |
+| フォーカスの表示 | リンクに 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
+| 大きさ | リンクの高さ = `--nf-component-control-s`（28〜36px）。`pointer: coarse` は押せる高さ 44px（見えない範囲で広げる） | 2.5.8 |
+| 固定 | `sticky` のとき、ルートに `scroll-padding-top`（ヘッダーの高さ + 余白） | 2.4.11 |
+| 狭い画面のツール | 文字を見た目から隠し、アイコン＋名前で伝える | 4.1.2 |
+
+| 使う側 | 定義 |
+|---|---|
+| `navLabel` | 複数の `<nav>` を置くときは名前を変える |
+| 見出しのレベル | ページに h1 が別にあるとき `headingLevel={2}` |

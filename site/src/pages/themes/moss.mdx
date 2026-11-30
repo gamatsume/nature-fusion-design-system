@@ -1,7 +1,14 @@
-import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable } from '../../docs';
+---
+principles: [1, 2]
+from: [/styles/color, /styles/typography, /styles/grid, /dashboard/overview]
+---
+import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { ThemeSceneCard } from '../../ThemeScene';
 import { MossSample } from '../../docs/dashboard';
 
 <PageHeader title="Moss" status="beta" lead="地面に近く、小さく、密度の高い苔。" />
+
+<ThemeSceneCard theme="moss" />
 
 | 項目 | 値 |
 |---|---|
@@ -14,6 +21,25 @@ import { MossSample } from '../../docs/dashboard';
   <MossSample />
 </Preview>
 
+## 由来
+
+<ObservationNote>
+  <NoteObservation>
+    地面に近い苔。小さな葉が密に重なって影をほとんど作らず、地の灰色の中に緑が一つだけある。
+  </NoteObservation>
+  <NoteWords>
+    低い・小さい・密・平ら。色 = 無彩色の地＋苔の緑1系統、動き = 短く、わずかに。
+  </NoteWords>
+  <NoteValues>
+    - [`--nf-color-primary-fill`](#色の役割) = light 130-35 / dark 130-75。secondary・tertiary = gray
+    - [`--nf-typescale-body-md-size`](#typescale) = 14px / 1.6（Base 16px / 1.7）
+    - [`--nf-component-control-s`](#component-size) = 28px、`-m` = 32px、`-item` = 32px
+    - [`--nf-light-intensity`](#light-elevation) = light 0.25 / dark 0.8（Base 0.35 / 1）。Elevation の高さ = level1 4・level2 16（Base 8・20）
+    - [`swell`](#motion) = 200ms・8px、[`surface`](#motion) = 150ms・2px（Base 250ms・16px、200ms・4px）
+    - [`--nf-grid-max-width`](#grid) = 1600px、列 = 1 / 2 / 3 / 6
+  </NoteValues>
+</ObservationNote>
+
 ## 色の役割
 
 地 = 無彩色（dark はわずかに緑寄りの灰 `moss-gray`）、アクセント = 苔の緑（130）1系統。
@@ -24,7 +50,7 @@ import { MossSample } from '../../docs/dashboard';
 | 面（Panel） | `--nf-color-surface-fill` | Panel・Dialog・入力欄 |
 | 小片 | `--nf-color-surface-container-fill` | Tag・Badge（neutral）・選択中のナビ |
 | 本文 | `--nf-color-surface-on-fill` | 本文・見出し・数値 |
-| 副文 | `--nf-color-on-surface-variant` | 日付・出典・件数・表の見出し |
+| 控えめな文字 | `--nf-color-on-surface-variant` | 日付・出典・件数・表の見出し |
 | 線 | `--nf-color-outline-variant` / `--nf-color-outline` | Panel の枠・区切り / 入力欄の枠 |
 | アクセント | `--nf-color-primary-fill` | リンク・完了・Panel（primary）の線 |
 | データ | `--nf-color-data-fill` | グラフの棒・達成した日・メーター。primary より軽い緑（light 130-45 / dark 130-65）。数字とは 4.5:1 以上 |
@@ -40,7 +66,7 @@ import { MossSample } from '../../docs/dashboard';
 | 項目 | Base | Moss |
 |---|---|---|
 | 本文 | 16px / 1.7 | 14px / 1.6 |
-| 副文 | 14px | 12px |
+| 控えめな文字 | 14px | 12px |
 | 見出し | 21〜32px | 16px / 24px |
 | 操作部品の高さ | s 36 / m 48 / 項目 44 | s 28 / m 32 / 項目 32 |
 | 部品内の余白 | 4 / 8 / 12 / 16 / 24 | 4 / 6 / 8 / 12 / 16 |

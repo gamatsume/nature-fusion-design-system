@@ -5,6 +5,7 @@ import { NatureTheme } from '@nf/themes';
 import { Button } from '@nf/components/Button';
 import { tokens, type Mode, type ThemeName } from '@nf/tokens';
 import { PageHeader } from '../docs';
+import { routeMeta } from '../nav';
 import { colorValue, effectTextContrast, fmt, TEXT_COLUMN_DIM, type ContrastResult } from '../docs/effectContrast';
 import {
   backdrops,
@@ -595,7 +596,7 @@ export function Playground() {
 
   return (
     <div className="pg">
-      <PageHeader title="Playground" status="beta" lead="Effect の調整と比較。" />
+      <PageHeader title="Playground" status="beta" lead="Effect の調整と比較。" meta={routeMeta['/playground']} />
 
       {reduced && (
         <div className="pg-motion-note">

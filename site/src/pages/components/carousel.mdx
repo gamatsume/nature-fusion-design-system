@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/color, /styles/motion, /assets/icons]
+aliases: [カルーセル, スライダー]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { SampleCarousel } from '../../docs/samples';
 
@@ -15,20 +22,38 @@ export const exampleCode = `
   <SampleCarousel />
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage
   use={['画像中心の事例・お知らせを少数（3〜6枚）見せる']}
   avoid={['すべて読ませたい内容（一覧・Card を並べる）', '重要な情報を2枚目以降に置く']}
 />
 
-## バリアント
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Card](/components/card) | すべて読ませる内容は Card を並べる |
+| [Tabs](/components/tabs) | 同じ階層の内容の切り替え。見出しで選ぶ |
+
+### 根拠
+
+- 読んでいる途中で中身が動かないように、自動では切り替えない。
+- 表示と読み上げの位置をそろえるため、位置の文字はスライドが着いてから変える。
+
+参考：[WAI-ARIA APG Carousel](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/)
+
+## 使い方
+
+### バリアント
 
 | バリアント | 見た目 |
 |---|---|
 | `standard` | 1枚表示＋前後ボタン＋位置（n / m）。全 Theme 共通 |
 
-## 動き
+### 動き
 
 | 動き | Motion |
 |---|---|
@@ -36,7 +61,7 @@ export const exampleCode = `
 | 最後 → 最初・最初 → 最後 | 端で折り返す |
 | 自動再生 | なし |
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -47,14 +72,21 @@ export const exampleCode = `
 | `onIndexChange` | `(index: number) => void` | — | 変更時 |
 | `prevLabel` / `nextLabel` | `string` | `前のスライド` / `次のスライド` | ボタンの名前 |
 
-## Accessibility
+## アクセシビリティ
 
-WAI-ARIA APG の Carousel パターン。自動再生なし。
+WAI-ARIA APG の Carousel パターン。
 
-| 要素 | 属性 |
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 名前・役割 | `<section aria-roledescription="carousel" aria-label={label}>`。スライド = `role="group"`・`aria-roledescription="slide"`・`aria-label="n / m"` | 4.1.2 |
+| 前後ボタン | `aria-label`（`prevLabel` / `nextLabel`）・`aria-controls`（スライドの列）。48 × 48px | 4.1.2・2.5.8 |
+| 位置 | `n / m`。スライドの移動が終わってから更新し、`aria-live="polite"` で読み上げ | 4.1.3 |
+| 表示中以外 | スライドは `inert`（フォーカス・読み上げの対象外） | 2.4.3 |
+| 順序 | 前後ボタン・位置 → スライド（DOM 順）。画面上はスライドの下 | 1.3.2 |
+| 自動再生 | なし | 2.2.2 |
+| フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`） | 2.4.7 |
+
+| 使う側 | 定義 |
 |---|---|
-| 全体 | `<section aria-roledescription="carousel" aria-label={label}>` |
-| スライド | `role="group"`・`aria-roledescription="slide"`・`aria-label="n / m"`。表示中以外は `inert` |
-| 前後ボタン | `aria-label`・`aria-controls`（スライドの列） |
-| 位置 | `n / m`。スライドの移動が終わってから更新し、`aria-live="polite"` で読み上げ |
-| 順序 | 前後ボタン・位置 → スライド（DOM 順）。画面上はスライドの下 |
+| `label` | カルーセルの名前（必須） |
+| スライドの内容 | 画像の代替テキスト |

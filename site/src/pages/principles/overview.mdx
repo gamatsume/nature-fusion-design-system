@@ -1,11 +1,102 @@
-import { PageHeader, ComingSoon } from '../../docs';
+---
+voice: narrative
+principles: []
+from: []
+---
+import { PageHeader } from '../../docs';
 
-<PageHeader title="Principles" status="draft" />
+<PageHeader title="Principles" eyebrow />
 
-## About
+<div className="doc-prose doc-prose--narrow">
 
-ウェブサイトのためのデザインシステム。Figma と React で同じトークン・コンポーネントを使う。
+<div className="doc-thesis">
+  <p className="doc-thesis__title"><span>自然を、</span><span>Designに</span><span>溶け合わせて</span></p>
+  <p className="doc-thesis__en" lang="en">Nature, fused into design</p>
+  <p className="doc-thesis__body">自然が持つ美しさ。すべてを言葉にすることは、誰にもできません。<br />それでも、その知覚できる要素を少しでも抽出し、扱える言葉に置き換える。<br />その言葉を、形として設計する。</p>
+  <p className="doc-thesis__intro">この命題の下に、2つの原則を置きます。原則は唯一の正解ではなく、作るときと見直すときに判断をそろえるための道具です。</p>
+</div>
 
-## 原則
+## 原則 1　自然の観察からはじめ、言葉にする
 
-<ComingSoon />
+値は、自然の観察から生まれた言葉から決めます。観察した情景を、色・光・影・動きとして扱える言葉に置き換えるところまでが、この原則の範囲です。
+
+### 行動の指針
+
+- **新しい Theme・Effect・動きを作るときは、具体的な情景から始めます。** いつ・どこで・何が・どう見えたかを、1〜2文で書きます。
+- **観察から言葉を取り出し、値はその言葉から決めます。** 「ゆらぎ」「まだら」「遅れ」「浮力」のような言葉です。観察 → 言葉 → 値 の3段を、ページの「由来」に観察ノートとして残します。
+- **光 → 影 → 動きを、1つの観察から連ねて決めます。** 光の向きと柔らかさが影を決め、影の高さが動きの始点と終点になります。
+- **名前は、観察した自然から付けます。** Effect は情景の名前（Noctiluca = 夜光虫、Komorebi = 木漏れ日）、動きは水や空気の振る舞いの名前（`swell`・`settle`・`current`）です。
+
+### やらないこと
+
+- 見た目の好みや流行から先に値を決め、あとから自然の言葉をあてはめることはしません。
+- 自然の写実的な再現を目的にしません。取り出すのは知覚できる要素であって、情景そのものの模写ではありません。
+- 美しさのために、読みやすさや操作を犠牲にしません（[Accessibility](/principles/accessibility)）。Effect は本文の後ろに置き、本文のコントラストを保ちます。
+
+### 問い
+
+- この値は、どの観察から来たか。観察 → 言葉 → 値 を、観察ノートに書けるか。
+- 取り出した言葉で、ほかの人が同じ情景を思い浮かべられるか。
+- 光・影・動きは、同じ情景から来ているか。光は真上から柔らかいのに、動きだけが軽く速い、という食い違いはないか。
+- 模写になっていないか。取り出した要素は、それがなくなると情景が伝わらないものか。
+
+### 体現しているもの
+
+| 種類 | 何 | ページ |
+|---|---|---|
+| 観察ノート（Theme） | 情景 → 色・光・動き・グリッドの値 | [Base](/themes/base#由来)・[Ocean](/themes/ocean#由来)・[Moss](/themes/moss#由来) |
+| 観察ノート（Effect） | 現象 → 動きのトークン・params | [Noctiluca](/effects/noctiluca#由来)・[Komorebi](/effects/komorebi#由来)・[Inazuma](/effects/inazuma#由来)・[Yuki](/effects/yuki#由来)・[Shigure](/effects/shigure#由来)・[Hotaru](/effects/hotaru#由来)・[Hanafubuki](/effects/hanafubuki#由来)・[Kagerou](/effects/kagerou#由来) |
+| 光 → 影 → 動き | 光（向き・強さ・柔らかさ）→ 影（高さ × 光）→ 動き（始点と終点の影） | [Light](/styles/light#light)・[Elevation](/styles/light#elevation)・[Motion](/styles/motion#motion) |
+| 動きの名前 | `shimmer`・`surface`・`swell`・`settle`・`current` | [Motion](/styles/motion#motion) |
+| Effect の名前 | 夜光虫・木漏れ日・稲妻・雪・時雨・蛍・花吹雪・陽炎 | [Effects](/effects/overview) |
+
+## 原則 2　置き換えられた言葉は、誰が使っても同じ意味を持つ
+
+観察から生まれた言葉は、トークンや部品の名前として共有されます。誰が、どの Theme で、どの道具から使っても、同じ名前は同じ意味を指します。
+
+### 行動の指針
+
+- **名前は役割で付け、値では付けません。** `--nf-color-primary-fill` のように、何に使うかを名前にします。値は Theme と Mode によって変わっても、名前と役割は変わりません。
+- **Theme（情景）と Mode（明暗）は、別の属性として扱います。** どの Theme × Mode の組み合わせでも、同じトークン名が同じ役割を指します。
+- **定義は1か所に書きます。** トークンは1つの定義から CSS・TypeScript・Tailwind に同じ名前で出し、Effect の params も同じ動きの名前（`current`・`swell`）で受け取ります。
+- **名前を変えるときは、旧い名前を別名として残します。** 別名は新しい名前と同じ値を返し、移行の手順を書きます。
+
+### やらないこと
+
+- 同じ意味に、ページや Theme ごとに別の名前を付けることはしません。1つの名前を、Theme ごとに別の役割で使うこともしません。
+- 部品の中で、生の値やプリミティブ（`--nf-ref-*`）を直接使いません。部品はセマンティックトークンの名前だけで組みます。
+- 予告なく名前を消したり、意味を変えたりしません。
+
+### 問い
+
+- この名前を初めて見た人が、定義を読まずに役割を言い当てられるか。
+- どの Theme・Mode に置いても、同じ役割を果たすか。
+- 同じ意味の名前が、すでにほかにないか。
+- 名前や意味を変えたとき、今使っている人のコードは壊れないか。移行の手順は書いてあるか。
+
+### 体現しているもの
+
+| 種類 | 何 | ページ |
+|---|---|---|
+| トークンの命名 | 役割 × 面と文字の組（`fill` / `on-fill`） | [Semantic colors](/styles/color#semantic-colors)・[使い方](/styles/color#使い方) |
+| Theme と Mode | `data-theme`（情景）と `data-mode`（明暗）の2属性 | [Theme と Mode](/themes/overview#theme-と-mode) |
+| 道具をまたぐ同じ名前 | `--nf-spacing-xs` → `gap-nf-xs` | [Tailwind の名前の一覧](/guides/tailwind#名前の一覧) |
+| 互換の約束 | 旧い書き方からの移行の表、旧い保存キーの引き継ぎ | [data-mode への移行](/guides/tailwind#data-mode-への移行) |
+| params の名前 | Effect の params の型 `motion` = 動きのトークンの名前（`MotionName`） | [Effects のパラメータ](/effects/overview#パラメータ) |
+
+## 原則から下の層へ
+
+原則は、すべての層の上にあります。各層は原則を受け継ぎ、次の層に渡します。
+
+| 層 | 原則から受け継ぐもの | ページ |
+|---|---|---|
+| Style | 観察から取り出した言葉を、色・文字・余白・形・光・動きの値にする | [Style](/styles/color) |
+| アイコン | Style の線と形で、意味を1つの形にする | [Icons](/assets/icons) |
+| Effect | Style の光と動きで、情景の現象を画面に足す | [Effects](/effects/overview) |
+| 部品 | Style と Effect の名前だけで組む | [Components](/components/overview)・[Dashboard](/dashboard/overview) |
+| Theme | 情景ごとに値を差し替える。名前は共通 | [Themes](/themes/overview) |
+| デモ・アセット | Theme を、実際のページと画像にする | [Demos](/demos)・[Logo](/assets/logo) |
+| ガイドライン | ほかの道具からも同じ名前で使う | [Tailwind で使う](/guides/tailwind) |
+| Playground | 原則の外側で試す。形になったものを Theme と Effect に戻す | [Playground](/playground) |
+
+</div>

@@ -1,10 +1,17 @@
+---
+principles: [2]
+from: [/styles/typography, /styles/spacing, /styles/color]
+aliases: [フッター]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { SampleFooter } from '../../docs/samples';
 
 export const exampleCode = `
 <Footer
   logo={<a href="/">Nature Fusion</a>}
-  description="自然をデザインシステムに。"
+  description="Nature, fused into design"
   groups={[
     { title: 'サービス', links: [{ label: '制作', href: '/make' }, { label: '運用', href: '/run' }] },
     { title: '会社', links: [{ label: '会社概要', href: '/about' }, { label: '採用', href: '/jobs' }] },
@@ -19,14 +26,30 @@ export const exampleCode = `
   <SampleFooter />
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage
   use={['全ページ共通の下部（会社情報・規約・お問い合わせ）']}
   avoid={['ページ固有の操作・CTA（本文に置く）']}
 />
 
-## バリアント
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Header](/components/header) | 全ページ共通の上部 |
+
+### 根拠
+
+- 読み上げでフッターのナビへ飛べるように、リンクの群は `<nav>` に入れる。
+
+参考：[WAI-ARIA APG Landmark Regions](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/)
+
+## 使い方
+
+### バリアント
 
 | バリアント | 見た目 | 既定の Theme |
 |---|---|---|
@@ -39,14 +62,14 @@ export const exampleCode = `
   <SampleFooter variant="ocean" />
 </Preview>
 
-## レイアウト
+### レイアウト
 
 | 幅 | 配置 |
 |---|---|
 | SP・tablet | ロゴ → リンク群 → 著作権表示（縦） |
 | pc | ロゴ（1/3）とリンク群（2/3）を横並び |
 
-## 文字
+### 文字
 
 | 要素 | タイプスケール | 太さ・字間 | 色 |
 |---|---|---|---|
@@ -55,7 +78,7 @@ export const exampleCode = `
 | 説明 | `body-sm` | — | `on-surface-variant` |
 | 著作権表示 | `label-sm` | — | `on-surface-variant` |
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -66,8 +89,16 @@ export const exampleCode = `
 | `navigationLabel` | `string` | `フッター` | `<nav>` の名前 |
 | `copyright` | `ReactNode` | — | 著作権表示 |
 
-## Accessibility
+## アクセシビリティ
 
-- `<footer>` の中に `<nav aria-label="フッター">`。
-- リンクの高さ 36px。
-- 波の線は装飾（`aria-hidden`）。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| ランドマーク | `<footer>` の中に `<nav aria-label="フッター">`（`navigationLabel`） | 1.3.1・4.1.2 |
+| 大きさ | リンクの高さ 36px 以上 | 2.5.8 |
+| フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
+| 文字（`standard`） | 列の見出し・説明・著作権表示 = `on-surface-variant` × `surface-container-low` 4.5:1 以上 | 1.4.3 |
+| 波の線 | 装飾（`aria-hidden`） | — |
+
+| 使う側 | 定義 |
+|---|---|
+| リンクのラベル | 行き先が分かる言葉 |

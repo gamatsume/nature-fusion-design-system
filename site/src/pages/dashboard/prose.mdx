@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/typography, /styles/spacing]
+aliases: [本文, Markdown, 本文スタイル]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { Prose } from '@nf/components/Prose';
 
@@ -23,17 +30,42 @@ export const code = `
   </div>
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage use={['Panel の中のノート本文・説明']} avoid={['ページの見出し・本文（サイトの記事）']} />
+
+### 根拠
+
+- Markdown から作った HTML にはクラスを付けられない。そのため、1つのクラス（`.nf-prose`）の中の要素に見た目を当てる。
+
+参考：なし（このデザインシステムの判断）
+
+## 使い方
+
+### 要素
 
 | 要素 | 定義 |
 |---|---|
 | 見出し（h1〜h6） | h1・h2 = title-md、他 = label-lg。Panel の見出しより小さい |
 | リンク | primary の色＋下線 |
-| 引用 | 左の線・副文の色 |
+| 引用 | 左の線・控えめな色 |
 | コード | 面の色。等幅 = `--font-mono` |
-| 表 | 副文の大きさ・行の線 |
+| 表 | 小さい文字・行の線 |
 
 - `.nf-prose` クラスだけでも同じ。
 - Markdown の変換は含まない（react-markdown など）。
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| リンク | 下線あり。`primary-fill` 4.5:1 以上、訪問済み = `--nf-color-link-visited` 4.5:1 以上。`:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 1.4.1・1.4.3・2.4.7 |
+| 引用・表の見出し | `on-surface-variant` 4.5:1 以上 | 1.4.3 |
+| 構造 | 変換した HTML の要素（見出し・リスト・表）をそのまま使う。見出しの段は変えない | 1.3.1 |
+
+| 使う側 | 定義 |
+|---|---|
+| 見出しの階層 | Markdown の見出しの段をページの階層に合わせる |
+| 画像 | 代替テキスト |

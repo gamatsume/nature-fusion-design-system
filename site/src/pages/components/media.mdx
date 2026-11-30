@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/shape, /styles/spacing]
+aliases: [メディア, 画像, Figure]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { MediaSamples } from '../../docs/samples';
 
@@ -18,11 +25,28 @@ export const code = `
   <MediaSamples />
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage use={['本文中の写真・図', 'カード・Hero の画像の枠', '画像が届く前の仮の絵（placeholder）']} avoid={['アイコン', '背景の模様（代わりに Hero の background）']} />
 
-## 構成
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Hero](/components/hero) | 背景の模様は `background` |
+| [Card](/components/card) | 画像は `media` に置く |
+
+### 根拠
+
+- 画像の意味を読み上げでも伝えるため、意味のある画像は `alt` か `label` を書く。既定は装飾（`alt=""`）。
+
+参考：[WCAG Understanding 1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)
+
+## 使い方
+
+### 構成
 
 | 部分 | 定義 |
 |---|---|
@@ -33,7 +57,7 @@ export const code = `
 | `fill` | 親いっぱい（幅・高さ 100%）。枠はキャプションの上の残り全部。比率は使わない。`ratio="auto"` も同じ |
 | 外側の要素 | キャプションあり = `<figure>`、なし = `<div>` |
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -53,7 +77,14 @@ export const code = `
 | `rounded` | `boolean` | `false` | 角丸（`--nf-shape-corner-m`） |
 | `loading` | `'lazy' \| 'eager'` | `'lazy'` | `<img>` の読み込み |
 
-## Accessibility
+## アクセシビリティ
 
-- 意味のある画像：`alt`（`<img>`）または `label`（`children` / `placeholder`）。キャプションは図の説明として読まれる。
-- 装飾：`alt=""`、または `decorative`。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 画像 | `src` → `<img alt>`。`children` / `placeholder` は `label` で1枚の画像（`role="img"`）として読む | 1.1.1・4.1.2 |
+| 装飾 | `alt=""`、または `decorative`（`aria-hidden`） | 1.1.1 |
+| キャプション | キャプションあり = `<figure>`、`<figcaption>` が図の説明として読まれる | 1.3.1 |
+
+| 使う側 | 定義 |
+|---|---|
+| 代替テキスト | 意味のある画像は `alt` または `label` を書く |

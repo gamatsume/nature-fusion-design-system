@@ -1,13 +1,107 @@
-import { PageHeader, ComingSoon } from '../../docs';
+---
+principles: [1]
+from: [/principles/overview]
+---
+import { PageHeader } from '../../docs';
 
-<PageHeader title="Accessibility" status="draft" />
+<PageHeader title="Accessibility" status="beta" />
 
-## 方針
+<div className="doc-prose">
 
-- キーボード操作・フォーカス管理・ARIA：[Base UI](https://base-ui.com) に準拠
-- フォントサイズ：`rem`
-- Storybook の axe チェックで違反 0
+## 適合目標
+
+| 項目 | 値 |
+|---|---|
+| 基準 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) レベル AA |
+| 国内規格 | JIS X 8341-3:2016 の AA 相当 |
+| 達成基準の表記 | 番号＋[WAIC の日本語訳](https://waic.jp/translations/WCAG22/)の名前（例：2.5.8 ターゲットのサイズ（最低限）） |
+
+## 保証する範囲
+
+このデザインシステム（部品・トークン・Effect）として満たすもの。
+
+| 項目 | 値 | 達成基準 |
+|---|---|---|
+| 文字と背景 | `fill` × `on-fill` = 7:1 以上、`on-surface-variant`・リンク = 4.5:1 以上 | 1.4.3 |
+| 枠線・フォーカスリング | 3:1 以上 | 1.4.11 |
+| キーボード操作・フォーカス管理・ARIA | [Base UI](https://base-ui.com) に準拠。Base UI にないものだけ独自に追加 | 2.1.1・2.4.3・4.1.2 |
+| フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-primary-fill`）、offset 2px | 2.4.7 |
+| フォーカスが隠れない | 固定のヘッダー（[App Header](/dashboard/app-header) の `sticky`）= ルートに `scroll-padding-top`（ヘッダーの高さ + 余白） | 2.4.11 |
+| 文字の大きさ | `rem` | 1.4.4 |
+| 状態の表し方 | 色だけに頼らない（形・塗り・文字を併用） | 1.4.1 |
+| 動き | `prefers-reduced-motion: reduce` で移動距離 0・100ms（[Motion](/styles/motion#prefers-reduced-motion)） | 2.3.3（AAA） |
+| Effect | 本文のコントラスト 4.5:1 以上、点滅は1秒に3回まで、`aria-hidden="true"`（[共通ルール](/effects/overview#共通ルール)） | 1.4.3・2.3.1 |
+| Theme × Mode | 入れ子（dark の中の light など）でも上の値を保つ | 1.4.3 |
+
+注：2.2.2（一時停止・停止・非表示、レベル A）は適合の範囲に含めない。Effect は5秒より長く自動で動き、現在は OS の動きを減らす設定で止める。
+
+## 使う側の責任
+
+このデザインシステムの外で決まるもの。
+
+| 項目 | 内容 |
+|---|---|
+| 文章 | 見出しの順序、ボタン・リンクのラベル（行き先・動作を具体的に）、エラーの文面 |
+| 画像 | 代替テキスト。装飾の画像は空（`alt=""`） |
+| ページの構造 | `lang`、ランドマーク、見出しの階層、フォーカスの順序 |
+| 組み合わせ | `fill` と `on-fill` は同じロールどうし。このデザインシステムの外の色・独自の CSS で上書きした部分 |
+| Effect の調整 | 既定値・プリセットより強さ・量を上げた場合の本文のコントラスト |
+
+## 自動テスト
+
+| 検査 | 対象 | 見ているもの |
+|---|---|---|
+| axe（Storybook の a11y アドオン） | 全 story | axe-core の規則の違反。違反 = エラー |
+| `check:contrast` | 全 Theme × Mode のセマンティックカラー | 上の「文字と背景」「枠線・フォーカスリング」の比、Activity Grid の段階の明るさの差、表の縞の上の文字 |
+| `check:effects` | 全 Effect の既定値・プリセット × Playground の全背景 | Effect を重ねた本文の列（Effect を 15% に弱める）での、見出し・本文のコントラスト 4.5:1 |
+| `check:theme-nesting` | 全 Theme × Mode × 入れ子 | 入れ子の中の色トークンの計算値 = 期待する Theme × Mode の値 |
+| `check:pages` | ドキュメントの全ページ・デモ | 描画時のエラー0、h2・h3 に重ならない id |
+| 当たり判定（375px・`pointer: coarse`） | 全操作要素 | 準備中 |
+
+## 手動で確かめること
+
+| 項目 | 合格の条件 | 達成基準 |
+|---|---|---|
+| キーボード | Tab・Shift+Tab で全操作要素に届く。順序 = 表示順。フォーカスが常に見える。Esc で閉じ、フォーカスが開いた要素に戻る | 2.1.1・2.4.3・2.4.7 |
+| 読み上げ | VoiceOver（macOS・iOS）で、名前・役割・状態・値が読まれる。装飾（Effect・飾りの記号）は読まれない | 4.1.2・1.1.1 |
+| 拡大 | 200% の文字拡大と幅 320px で、内容と操作が欠けない。横スクロールなし（表・コードを除く） | 1.4.4・1.4.10 |
+| reduced-motion | 動きを減らす設定で、移動がなく、Effect が止まる | 2.3.3 |
+
+## SP の当たり判定
+
+対象 = `pointer: coarse`（タッチ端末）。見た目の大きさは変えず、見えない範囲で当たり判定を広げる。
+
+| 項目 | 値 |
+|---|---|
+| 目標 | 44 × 44px 以上（[2.5.5 ターゲットのサイズ（高度）](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)の水準） |
+| 最低 | 24 × 24px（[2.5.8 ターゲットのサイズ（最低限）](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)）。24px 未満は、2.5.8 の例外の規則（間隔・同じ機能の別の操作）を満たすものだけ |
+| 例外の対象 | 小さなマスが並ぶ部品（[Date Grid](/dashboard/date-grid#アクセシビリティ)・[Activity Grid](/dashboard/activity-grid#アクセシビリティ)） |
+| 例外の規則 | 44px 未満のマスは次のいずれかを満たす：間隔（直径 24px の円が隣と重ならない）／同じ機能の別の操作がある／SP では拡大して表示 |
 
 ## チェックリスト
 
-<ComingSoon />
+### 部品を作るとき
+
+- [保証する範囲](#保証する範囲)の各行を満たす
+- ARIA を足すのは Base UI にないものだけ。生の値・`--nf-ref-*` を使わない
+- [SP の当たり判定](#sp-の当たり判定)を満たす
+- [自動テスト](#自動テスト)をすべて通す
+- ページの「アクセシビリティ」節に、キーボード・読み上げ・例外を書く
+
+### 部品を使うとき
+
+- [使う側の責任](#使う側の責任)の各行を満たす
+- Effect の強さ・量を既定より上げたら、本文のコントラストを測る
+- [手動で確かめること](#手動で確かめること)を確かめる
+
+## 部品ごとの節
+
+各ページの「アクセシビリティ」節。
+
+| 分類 | ページ |
+|---|---|
+| Components | [Button](/components/button#アクセシビリティ)・[Toggle Button](/components/toggle-button#アクセシビリティ)・[Link](/components/link#アクセシビリティ)・[Text Field](/components/text-field#アクセシビリティ)・[Checkbox](/components/checkbox#アクセシビリティ)・[Radio Group](/components/radio-group#アクセシビリティ)・[Select](/components/select#アクセシビリティ)・[Accordion](/components/accordion#アクセシビリティ)・[Tabs](/components/tabs#アクセシビリティ)・[Dialog](/components/dialog#アクセシビリティ)・[Header](/components/header#アクセシビリティ)・[Footer](/components/footer#アクセシビリティ)・[Hero](/components/hero#アクセシビリティ)・[Section Heading](/components/section-heading#アクセシビリティ)・[Media](/components/media#アクセシビリティ)・[Card](/components/card#アクセシビリティ)・[Carousel](/components/carousel#アクセシビリティ)・[Reveal](/components/reveal#アクセシビリティ) |
+| Dashboard | [App Header](/dashboard/app-header#アクセシビリティ)・[Mode Toggle](/dashboard/mode-toggle#アクセシビリティ)・[Panel](/dashboard/panel#アクセシビリティ)・[Dashboard Grid](/dashboard/dashboard-grid#アクセシビリティ)・[Pager](/dashboard/pager#アクセシビリティ)・[Badge / Tag](/dashboard/badge#アクセシビリティ)・[Table](/dashboard/table#アクセシビリティ)・[Date Grid](/dashboard/date-grid#アクセシビリティ)・[Activity Grid](/dashboard/activity-grid#アクセシビリティ)・[Bar Chart / Sparkline](/dashboard/chart#アクセシビリティ)・[Stat](/dashboard/stat#アクセシビリティ)・[Checklist](/dashboard/checklist#アクセシビリティ) |
+| Effects | [Noctiluca](/effects/noctiluca#アクセシビリティ)・[Komorebi](/effects/komorebi#アクセシビリティ)・[Inazuma](/effects/inazuma#アクセシビリティ)・[Yuki](/effects/yuki#アクセシビリティ)・[Shigure](/effects/shigure#アクセシビリティ)・[Hotaru](/effects/hotaru#アクセシビリティ)・[Hanafubuki](/effects/hanafubuki#アクセシビリティ)・[Kagerou](/effects/kagerou#アクセシビリティ) |
+
+</div>

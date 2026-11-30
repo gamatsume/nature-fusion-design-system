@@ -1,4 +1,11 @@
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink } from '../../docs';
+---
+principles: [1, 2]
+from: [/styles/motion, /styles/color, /effects/pointer-ripple]
+aliases: [時雨, 雨]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Shigure } from '@nf/effects';
 
@@ -13,9 +20,7 @@ import { Shigure } from '@nf/effects';
 
 <PlaygroundLink name="shigure" />
 
-```tsx
-<Hero title="…" effect={<Shigure angle={12} />} />
-```
+## 概要
 
 | 項目 | 値 |
 |---|---|
@@ -26,7 +31,33 @@ import { Shigure } from '@nf/effects';
 | 押したとき | その位置に波紋（`ripple`） |
 | 水面の波紋 | 下 55% のどこかに小さな波紋。平均の間隔 2.6s ÷ `puddle`、最短 0.28s |
 
-## 表現
+### 由来
+
+<ObservationNote>
+  <NoteObservation>
+    晩秋から初冬の、降ったりやんだりする通り雨。細い雨筋が少し傾いて落ち、水たまりに輪が広がる。
+  </NoteObservation>
+  <NoteWords>
+    降ったりやんだり・細い・傾き・波紋・奥行き。奥行き d（0 = 奥、1 = 手前）で、雨筋の長さ・太さ・速さ・濃さをそろえて変える。
+  </NoteWords>
+  <NoteValues>
+    - [`intermittent`](#props) = 雨の量が約 15s の周期で 20〜100%
+    - [`angle`](#props) = 8°、雨筋の太さ 0.6〜1.4px、長さ (10 + 24d) × [`length`](#props) px
+    - 波紋 = 3本の楕円（縦 = 横 × 0.4）、半径 6 → 96px、寿命 = [`motion`](#props)（`swell`）の duration × 10
+    - 水面の波紋 = 平均の間隔 2.6s ÷ [`puddle`](#props)（0.4）
+    - 色 = [`color`](#props)（`secondary`）
+  </NoteValues>
+</ObservationNote>
+
+## 使い方
+
+### 使用例
+
+```tsx
+<Hero title="…" effect={<Shigure angle={12} />} />
+```
+
+### 表現
 
 | 層 | 定義 |
 |---|---|
@@ -35,11 +66,11 @@ import { Shigure } from '@nf/effects';
 | 波紋 | 3本の楕円（縦 = 横 × 0.4）。半径 6 → 96px、寿命 = `motion` の duration × 10。濃さ = `opacity` × 1.6 |
 | light | 雨筋・波紋の不透明度 × 1.4 |
 
-## プリセット
+### プリセット
 
 <EffectPresetsTable name="shigure" />
 
-## 本文のコントラスト
+### 本文のコントラスト
 
 Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める。
 
@@ -47,10 +78,22 @@ Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effec
 
 <EffectContrastTable name="shigure" />
 
-## Props
+### Props
 
 <EffectParamsTable name="shigure" />
 
-## Accessibility
+## アクセシビリティ
 
 [Effects の共通ルール](/effects/overview)。
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 読み上げ | `aria-hidden="true"`（装飾） | 1.1.1 |
+| 操作 | `pointer-events: none` | — |
+| 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
+| 文字（Hero 内） | 本文の列で Effect を 15% に弱める。見出し = `surface-on-fill`・本文 = `on-surface-variant` 4.5:1 以上（既定値・全プリセット。`check:effects`） | 1.4.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| 強さ・量 | 既定値・プリセットより上げたら、本文のコントラストを測る |

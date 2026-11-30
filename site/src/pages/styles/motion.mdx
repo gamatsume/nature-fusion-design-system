@@ -1,20 +1,24 @@
-import { PageHeader, LightTable, ElevationTable, MotionTable, PrimitiveTable, PrimitiveNote } from '../../docs';
+---
+principles: [1, 2]
+from: [/principles/overview, /styles/light]
+---
+import { PageHeader, MotionTable, PrimitiveTable, PrimitiveNote } from '../../docs';
 
 <PageHeader title="Motion" status="beta" lead="光 → 影 → 動き。" />
 
-## Light
+## 原則
 
-影を落とす光。
+- 動きの名前は、水と空気の振る舞いから付ける（`shimmer` きらめき・`surface` 浮上・`swell` うねり・`settle` 着地・`current` 潮流）（[原則 1](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)）。
+- 動きは名前で指定する。時間・緩急・移動距離・始点と終点の影を個別に書かない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
+- 始点と終点は Elevation の影。`prefers-reduced-motion` では移動距離 0。
 
-<LightTable />
+### 問い
 
-## Elevation
-
-各レベル = 高さ。影 = 高さ × Light（angle・intensity・softness）。
-
-<ElevationTable />
+- この動きは、5つの名前のどれか。名前で言えない動きを足していないか。
 
 ## Motion
+
+始点・終点の影 = [Elevation](/styles/light#elevation)。
 
 <MotionTable />
 

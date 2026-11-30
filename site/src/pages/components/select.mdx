@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/color, /styles/motion, /assets/icons]
+aliases: [セレクト, ドロップダウン, プルダウン]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { Select } from '@nf/components/Select';
 
@@ -35,7 +42,9 @@ export const items = [
   <Select label="都道府県" items={items} />
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage
   use={[
@@ -48,7 +57,24 @@ export const items = [
   ]}
 />
 
-## 状態
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Radio Group](/components/radio-group) | 選択肢が5個以下。すべて見せる |
+| [Checkbox](/components/checkbox) | 複数を選ぶ |
+
+### 根拠
+
+- 一覧の開閉・矢印キー・文字入力での移動は Base UI の Select に任せる。
+- エラーと必須のメッセージは欄の下に文で出す。枠の色だけで伝えない（WCAG 3.3.1）。
+- 一覧は Dialog・ドロワーより前面（z-index 110）。Dialog の中の Select が隠れない。
+
+参考：[Base UI Select](https://base-ui.com/react/components/select)
+
+## 使い方
+
+### 状態
 
 | 状態 | 指定 |
 |---|---|
@@ -59,7 +85,13 @@ export const items = [
   <Select label="都道府県" items={items} disabled />
 </Preview>
 
-## Props
+### 重なり
+
+| 項目 | 値 |
+|---|---|
+| 一覧 | Dialog・ドロワーより前面（z-index 110） |
+
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -72,12 +104,17 @@ export const items = [
 | `error` | `ReactNode` | — | エラーメッセージ。指定で invalid |
 | `required` / `disabled` | `boolean` | `false` | 必須（未選択時：「選択してください」）/ 無効 |
 
-## 重なり
+## アクセシビリティ
 
-| 項目 | 値 |
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 名前・役割 | Base UI Select。名前 = `label`。必須の `*` は `aria-hidden`（必須は `required` が伝える） | 4.1.2 |
+| キーボード | Tab でフォーカス、矢印キー・文字入力で項目を移動、Esc で閉じる（Base UI） | 2.1.1 |
+| フォーカスの表示 | トリガー = 2px の outline（`--nf-color-focus-ring`）。項目も同じ | 2.4.7 |
+| エラー | `error` = 枠（`error-fill`）＋メッセージの文。`required` で未選択のとき「選択してください」 | 3.3.1 |
+| 枠線 | 枠（`outline`）× 地 = 3:1 以上 | 1.4.11 |
+| 大きさ | トリガーの高さ = `--nf-component-control-m`（32〜48px）、項目 = `--nf-component-control-item`（32〜44px） | 2.5.8 |
+
+| 使う側 | 定義 |
 |---|---|
-| 一覧 | Dialog・ドロワーより前面（z-index 110） |
-
-## Accessibility
-
-- 矢印キー・文字入力で項目移動。Esc で閉じる。
+| `label` | 選ぶ内容が分かる言葉（必須） |

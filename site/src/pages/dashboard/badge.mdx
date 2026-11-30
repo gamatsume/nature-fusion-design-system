@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/color, /styles/shape]
+aliases: [バッジ, タグ, Chip]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { Badge, Tag } from '@nf/components/Badge';
 
@@ -24,11 +31,28 @@ export const tagCode = `
   <Badge variant="outline">12</Badge>
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage use={['Badge：件数・残り日数・状態', 'Tag：プロパティ（キー＋値）・分類']} avoid={['操作（代わりに Button）', '長い文']} />
 
-## Badge
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Button](/components/button) | 操作 |
+
+### 根拠
+
+- 件数や残り日数が変わっても幅が揺れないように、等幅数字にする。
+- 色だけに頼らないため、状態は文字で書き、`tone` の色は補いにする（WCAG 1.4.1）。
+
+参考：[WCAG Understanding 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
+
+## 使い方
+
+### Badge
 
 | tone | 用途 |
 |---|---|
@@ -42,7 +66,7 @@ export const tagCode = `
 | `soft` | 面（container の色） |
 | `outline` | 枠線のみ。並べたときに目立たせない方 |
 
-## Tag
+### Tag
 
 <Preview theme="moss" code={tagCode}>
   <Tag label="状態">進行中</Tag>
@@ -51,7 +75,7 @@ export const tagCode = `
 
 角丸 = `--nf-shape-inner`（Badge = full）。
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -60,9 +84,16 @@ export const tagCode = `
 
 | Tag の Prop | Type | Description |
 |---|---|---|
-| `label` | `ReactNode` | キー（値の前に副文の色で） |
+| `label` | `ReactNode` | キー（値の前に控えめな色で） |
 | `children` | `ReactNode` | 値 |
 
-## Accessibility
+## アクセシビリティ
 
-- 文字で意味を書く（「2日超過」）。色だけで状態を示さない。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 状態の表し方 | 文字で意味を書く（「2日超過」）。色だけで状態を示さない | 1.4.1 |
+| 文字と面 | `soft` = 各 `container` の `fill` × `on-fill` 7:1 以上。`outline` = `on-surface-variant` 4.5:1 以上 | 1.4.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| ラベル | 状態が分かる文字（「期限切れ」「2日超過」） |

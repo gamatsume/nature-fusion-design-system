@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/color, /styles/size, /assets/icons]
+aliases: [ページャー, ページネーション]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { PagerSample } from '../../docs/dashboard';
 
@@ -13,18 +20,35 @@ const [index, setIndex] = useState(0);
   <PagerSample withExtra />
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage use={['1枚ずつ見る記録（日・週・習慣）の切り替え', 'Panel の actions']} avoid={['一覧のページ送り（件数の多い一覧）']} />
 
-## order
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Panel](/dashboard/panel) | `actions` に置く |
+
+### 根拠
+
+- 前後の矢印の位置が動かず、続けて押せるように、「最新へ」の場所を残す。
+- フォーカスが行き場を失わないように、ボタンが消えるときは選ぶ欄へ移す。
+
+参考：[WCAG Understanding 2.4.3](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html)
+
+## 使い方
+
+### order
 
 | order | 対象 | ‹ / › | 最新へ |
 |---|---|---|---|
 | `timeline` | 日・週などの記録（新しい順） | 古い / 新しい | あり（`resetLabel`） |
 | `list` | 習慣・人などの一覧 | 前の項目 / 次の項目 | なし |
 
-## 並び
+### 並び
 
 | 部分 | 定義 |
 |---|---|
@@ -35,7 +59,7 @@ const [index, setIndex] = useState(0);
 | 最新へ | timeline のみ。`index = resetTo` の間も場所を取る（見えない・操作できない）。前後のボタンは送っても動かない |
 | 1件だけ | 送り操作なし。`children` のみ |
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -48,8 +72,16 @@ const [index, setIndex] = useState(0);
 | `resetLabel` | `ReactNode` | — | 戻るボタンの文字（なし = ボタンなし） |
 | `children` | `ReactNode` | — | 右端（達成数など） |
 
-## Accessibility
+## アクセシビリティ
 
-- `role="group"`、名前 = `{unit}の切り替え`。
-- 端では前 / 次が `aria-disabled`（フォーカスは残る。押しても動かない）。
-- 「最新へ」の後、フォーカスは `<select>` へ。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 名前・役割 | `role="group"`、名前 = `{unit}の切り替え`。前後ボタン = `aria-label`（`前の{unit}`・`次の{unit}`）、`<select>` = `aria-label`（`{unit}を選ぶ`） | 4.1.2 |
+| 端 | 前 / 次は `aria-disabled`（フォーカスは残る。押しても動かない） | 4.1.2 |
+| 最新へ | `index = resetTo` の間は `inert`・`aria-hidden`。操作後、フォーカスは `<select>` へ | 2.4.3 |
+| フォーカスの表示 | ボタン・`<select>` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
+| 大きさ | 高さ・ボタンの幅 = `--nf-component-control-s`（28〜36px） | 2.5.8 |
+
+| 使う側 | 定義 |
+|---|---|
+| `unit` | 切り替える単位の言葉（「日」「週」） |

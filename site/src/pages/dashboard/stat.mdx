@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/typography, /styles/color]
+aliases: [統計, KPI, 数値]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { Stat, StatGroup } from '@nf/components/Stat';
 
@@ -18,11 +25,28 @@ export const code = `
   </StatGroup>
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage use={['達成率・件数・合計など一目で見る数字']} avoid={['数字の比較の一覧（代わりに Table）']} />
 
-## Props
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Table](/dashboard/table) | 数字の比較の一覧 |
+
+### 根拠
+
+- 名前と値の対として読ませるため、StatGroup は `<dl>` にする（WCAG 1.3.1）。
+- 並べた数字の桁をそろえるため、等幅数字にする。
+
+参考：[WCAG Understanding 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)
+
+## 使い方
+
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -35,7 +59,10 @@ export const code = `
 
 `StatGroup` = `<dl>`。Stat は必ずその中に置く。
 
-## Accessibility
+## アクセシビリティ
 
-- 見出し = `<dt>`、数字 = `<dd>`。
-- `meter` は装飾（`aria-hidden`）。割合は `value` の文字で書く。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 構造 | `StatGroup` = `<dl>`。見出し = `<dt>`、数字 = `<dd>` | 1.3.1 |
+| `meter` | 装飾（`aria-hidden`）。割合は `value` の文字で書く | 1.4.1 |
+| 文字 | 見出し・注 = `on-surface-variant` 4.5:1 以上 | 1.4.3 |

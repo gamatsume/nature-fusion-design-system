@@ -1,7 +1,20 @@
+---
+principles: [2]
+from: [/styles/color, /styles/spacing, /styles/typography]
+---
 import { PageHeader } from '../../docs';
 import { TailwindTokenTable } from '../../docs/tailwind';
 
 <PageHeader title="Tailwind で使う" status="beta" lead="Tailwind v4 から NF のトークンを使う。" />
+
+## 原則
+
+- ほかの道具からも、同じ名前で使う。Tailwind には `nf-` で始まる名前を足すだけで、既定のクラスは変えない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
+- 値はトークンから生成する（`src/tokens/tailwind.css`）。手で書いた値を混ぜない。
+
+### 問い
+
+- このクラスは、CSS 変数と同じ名前の値を指しているか。
 
 | 項目 | 値 |
 |---|---|

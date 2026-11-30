@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/color, /styles/size, /styles/motion]
+aliases: [ボタン, CTA]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, DoDont, Usage } from '../../docs';
 import { Button } from '@nf/components/Button';
 
@@ -23,7 +30,9 @@ export const example3Code = `
   <Button variant="secondary">キャンセル</Button>
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage
   use={[
@@ -36,7 +45,25 @@ export const example3Code = `
   ]}
 />
 
-## Variant
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Link](/components/link) | ページ遷移 |
+| [Toggle Button](/components/toggle-button) | 押した状態を保つ |
+| [Mode Toggle](/dashboard/mode-toggle) | Mode（light / dark）の切り替え。Button の上に作る |
+
+### 根拠
+
+- 振る舞い（キーボード・無効・フォームの送信）は Base UI の Button に任せる。`<button>` の既定の動きを作り直さない。
+- 高さは Size のトークン（`--nf-component-control-m` / `-s`）から取る。Theme が密度を変えても、同じ Size の部品と高さがそろう。
+- hover・pressed は state layer で示す。primary は面に `on-fill` を 10%・16%、secondary は `primary-fill` を 8%・12% 重ねる。
+
+参考：[Base UI Button](https://base-ui.com/react/components/button)・[M3 State layers](https://m3.material.io/foundations/interaction/states/state-layers)（割合は独自）
+
+## 使い方
+
+### Variant
 
 | Variant | 用途 |
 |---|---|
@@ -48,7 +75,7 @@ export const example3Code = `
   dont="Primary を複数並べる。"
 />
 
-## Size
+### Size
 
 | Size | 用途 |
 |---|---|
@@ -60,14 +87,14 @@ export const example3Code = `
   <Button size="s">Small</Button>
 </Preview>
 
-## 状態
+### 状態
 
 <Preview code={example3Code}>
   <Button disabled>送信する</Button>
   <Button variant="secondary" disabled>キャンセル</Button>
 </Preview>
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -77,7 +104,19 @@ export const example3Code = `
 
 その他の props：[Base UI Button](https://base-ui.com/react/components/button)
 
-## Accessibility
+## アクセシビリティ
 
-- キーボード操作・フォーカス・無効状態に対応。
-- ラベルは動詞で具体的に（例：「送信する」）
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| キーボード | Tab でフォーカス、Enter・Space で実行（Base UI） | 2.1.1 |
+| フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`） | 2.4.7 |
+| 名前・役割 | `<button>`。名前 = ボタンの文字 | 4.1.2 |
+| 文字と面 | primary = `on-fill` × `fill` 7:1 以上。secondary = 文字（`primary-fill`）× 地 4.5:1 以上 | 1.4.3 |
+| 枠線 | secondary の枠（`outline`）× 地 = 3:1 以上 | 1.4.11 |
+| 大きさ | 高さ 28〜48px（Theme と Size による） | 2.5.8 |
+| 無効 | `disabled` = フォーカスの対象外 | — |
+
+| 使う側 | 定義 |
+|---|---|
+| ラベル | 動詞で具体的に（例：「送信する」） |
+| アイコンだけのボタン | `aria-label` で名前を付ける |

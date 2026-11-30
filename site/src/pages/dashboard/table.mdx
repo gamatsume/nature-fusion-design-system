@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/color, /styles/typography]
+aliases: [テーブル, 表, Data table]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { Table } from '@nf/components/Table';
 
@@ -37,11 +44,29 @@ export const code = `
   </div>
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage use={['同じ項目を持つ記録の比較（サブスク・支出・一覧）']} avoid={['レイアウト', '1件の詳細（代わりに Stat・説明リスト）']} />
 
-## 列の規約
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Stat](/dashboard/stat) | 1件の詳細・1つの数字 |
+
+### 根拠
+
+- 数値の列は `data-numeric` で右寄せ・等幅数字。桁の位置がそろい、上下で比べられる。
+- 横にはみ出す表は、表の中だけをスクロールする。スクロールするときだけ領域にフォーカスでき、キーボードでも動かせる（WCAG 2.1.1）。
+- 行見出しは文節の切れ目で折り返す（`word-break: auto-phrase`）。
+
+参考：[WCAG Understanding 2.1.1](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)
+
+## 使い方
+
+### 列の規約
 
 | 属性（th / td） | 定義 |
 |---|---|
@@ -51,12 +76,12 @@ export const code = `
 
 | 行 | 定義 |
 |---|---|
-| `thead` | 小さい副文の色。下に `outline` の線 |
+| `thead` | 小さく控えめな色。下に `outline` の線 |
 | `tbody` | 行の間に `outline-variant` の線。行見出しは `<th scope="row">` |
 | 行見出し | 最小幅 6em。文節で折り返す（`word-break: auto-phrase`。未対応のブラウザ向けに、名前の文節の間へ `<wbr>`） |
 | `tfoot` | 合計。上に `outline` の線 |
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -67,7 +92,15 @@ export const code = `
 | `maxHeight` | `string` | — | スクロール領域の最大の高さ |
 | `fullWidth` | `boolean` | `true` | 幅いっぱい |
 
-## Accessibility
+## アクセシビリティ
 
-- 名前 = `<caption>`。
-- はみ出すとき：領域にフォーカスが入り（`tabIndex=0`・`role="region"`）、キーでスクロール。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 構造 | `<table>`。名前 = `<caption>` | 1.3.1 |
+| はみ出すとき | 領域がフォーカスを受け（`tabIndex=0`・`role="region"`、名前 = `caption`）、キーでスクロール。`:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.1.1・2.4.7 |
+| 文字 | 縞（`zebra`）の上の `surface-on-fill`・`on-surface-variant` 4.5:1 以上 | 1.4.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| `caption` | 表の名前（必須） |
+| 見出しセル | `<th scope>` で行・列の見出しを示す |

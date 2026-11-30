@@ -1,6 +1,21 @@
+---
+principles: [1, 2]
+from: [/principles/overview]
+---
 import { PageHeader, ColorTokenTable, ColorPaletteGrid, DoDont, PrimitiveNote } from '../../docs';
 
 <PageHeader title="Color" status="beta" lead="役割ごとのセマンティックカラーとプリミティブパレット。" />
+
+## 原則
+
+- 色は役割で呼ぶ。面の `fill` と文字の `on-fill` を同じロールの対で使い、対のコントラストは 7:1 以上（`data` は 4.5:1）（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
+- 値は情景から決める。基準色は紺桔梗 #211E55、パレットの段は明度 L\*（[原則 1](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)）。
+- Effect の色は装飾専用。状態の意味を持たせない。
+
+### 問い
+
+- この色は、役割の名前で呼べるか。`fill` と `on-fill` は同じロールの対か。
+- Effect の色に、状態の意味を持たせていないか。
 
 ## Semantic colors
 

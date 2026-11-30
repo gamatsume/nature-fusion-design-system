@@ -1,6 +1,20 @@
+---
+principles: [1, 2]
+from: [/styles/color, /styles/light, /styles/motion, /components/overview, /effects/overview]
+---
 import { PageHeader, ThemeTable } from '../../docs';
 
 <PageHeader title="Themes" status="beta" lead="自然の情景ごとのスタイルとコンポーネントのセット。" />
+
+## 原則
+
+- Theme（情景）と Mode（明暗）は別の属性。どの組み合わせでも、同じトークンの名前が同じ役割を指す（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
+- Theme は同じ名前のトークンの値を上書きする（色・光・Grid など）。値は情景の観察から決め、観察ノートに残す（[原則 1](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)）。
+
+### 問い
+
+- この値の違いは、情景の違いから説明できるか。
+- どの Theme × Mode でも、本文のコントラストと部品の役割は保たれるか。
 
 <ThemeTable />
 

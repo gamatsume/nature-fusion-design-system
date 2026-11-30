@@ -1,0 +1,241 @@
+/*
+ * ThemeScene: the scene of a theme (one subject), from Style tokens and the Effects' point clouds. No image.
+ * Used by the home (full screen, with an entrance: home.css) and the Theme pages (a still card).
+ * Sizes in cq units: the scene is its own container (the viewport on the home, the card on the Theme pages).
+ *
+ * 例外（V2-05 でトークン化）：情景の絵の寸法と色。生の値は次のとおり。
+ *   - 情景の色：--scene-c-*（color-mix の混合率）、下地の 4%、層の帯の (6 − n) × 3%
+ *   - 光の帯（Base）：幅 max(min(effect-glow × 1.3, 52cqw), 38cqw)、位置 top −30%・left 34%（SP −14%）・高さ 170%
+ *   - ぼけの量：葉の影（Base）blur 18px、手前の葉と雫（Moss）blur 10px（--scene-near-blur）
+ *   - 回転：航跡（Ocean）−16deg、葉（Moss）32deg。光の帯は --nf-light-angle
+ *   - 葉と雫（Moss）の寸法：葉 60 × 96cqmin（SP 56 × 84cqmin）、雫 9cqmin（SP 11cqmin）
+ *   - 地面の帯（Moss）の波：アーチ 31・19・23・13cqw、ずれ 7・3cqw
+ *   - 点の模様のタイル：241・467・293・409・197・157px
+ *   - Theme のページのカードの高さ 320px、航跡（Ocean）の縁の線を消す clip-path: inset(2px)
+ *   - 地面の色 --scene-c-earth（tertiary・primary の混合率）
+ */
+
+
+/* ---------- scene colors (local; tokens: V2-05) ---------- */
+[data-scene] {
+  /* entrance unit */
+  --scene-u: var(--nf-motion-swell-duration);
+  /* the page under the scene picks up a few % of its color */
+  --scene-ground: color-mix(in oklab, var(--site-bg), var(--scene-c-light) 4%);
+
+  /* Base light: Komorebi — warm shade of the canopy, one shaft of sunlight, dust in it */
+  --scene-c-light: var(--nf-color-effect-sunlight);
+  --scene-c-sky: color-mix(in oklab, color-mix(in oklab, var(--nf-color-tertiary-fill), var(--nf-color-effect-sunlight) 65%) 52%, var(--nf-color-surface-fill));
+  --scene-c-beam: color-mix(in oklab, var(--nf-color-effect-sunlight) 22%, var(--nf-color-surface-fill));
+  --scene-c-dust: var(--nf-color-surface-fill);
+  --scene-c-leaf: color-mix(in oklab, var(--nf-color-tertiary-fill) 30%, transparent);
+  /* the ground under the layers (home) */
+  --scene-c-earth: color-mix(in oklab, var(--nf-color-tertiary-fill) 12%, var(--nf-color-surface-container-high-fill));
+}
+/* Base dark: 月の光 — the same angle (Light tokens), a cold white shaft into the dark */
+[data-mode='dark'] [data-scene='base'] {
+  --scene-c-light: color-mix(in oklab, var(--nf-color-surface-on-fill), var(--nf-color-effect-sunlight) 12%);
+  --scene-c-sky: color-mix(in oklab, var(--nf-color-primary-container-fill) 55%, var(--nf-color-surface-fill));
+  --scene-c-beam: color-mix(in oklab, var(--scene-c-light) 20%, transparent);
+  --scene-c-dust: color-mix(in oklab, var(--scene-c-light) 75%, transparent);
+  --scene-c-leaf: color-mix(in oklab, var(--nf-color-surface-fill) 70%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode='light']) [data-scene='base'] {
+    --scene-c-light: color-mix(in oklab, var(--nf-color-surface-on-fill), var(--nf-color-effect-sunlight) 12%);
+    --scene-c-sky: color-mix(in oklab, var(--nf-color-primary-container-fill) 55%, var(--nf-color-surface-fill));
+    --scene-c-beam: color-mix(in oklab, var(--scene-c-light) 20%, transparent);
+    --scene-c-dust: color-mix(in oklab, var(--scene-c-light) 75%, transparent);
+    --scene-c-leaf: color-mix(in oklab, var(--nf-color-surface-fill) 70%, transparent);
+  }
+}
+/* Ocean: shafts of light from above; at their end, one group of plankton glowing in a wake (Noctiluca) */
+[data-scene='ocean'] {
+  /* heavy water: a longer unit, still under 5s in all */
+  --scene-u: calc(var(--nf-motion-swell-duration) * 0.5);
+  --scene-c-light: var(--nf-color-tertiary-fill);
+  --scene-c-sky: color-mix(in oklab, var(--nf-color-primary-container-fill) 70%, var(--nf-color-surface-fill));
+  --scene-c-beam: color-mix(in oklab, var(--nf-color-tertiary-fill) 7%, transparent);
+  /* deeper water below */
+  --scene-c-earth: var(--nf-color-surface-fill);
+}
+/* Moss: close to the ground — a leaf and a drop near the eye (out of focus), the moss behind in focus */
+[data-scene='moss'] {
+  /* the near plane: leaf and drop, blurred alike */
+  --scene-near-blur: 10px;
+  --scene-c-light: var(--nf-color-primary-container-fill);
+  --scene-c-earth: color-mix(in oklab, var(--nf-color-primary-fill) 6%, var(--nf-color-surface-container-fill));
+  --scene-c-sky: color-mix(in oklab, var(--nf-color-primary-container-fill) 60%, var(--nf-color-surface-container-low-fill));
+  --scene-c-leaf: color-mix(in oklab, var(--nf-color-primary-fill) 38%, transparent);
+  /* the point of light: the brightest color of the mode */
+  --scene-c-glint: var(--nf-color-surface-fill);
+}
+[data-mode='dark'] [data-scene='moss'] { --scene-c-glint: var(--nf-color-surface-on-fill); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode='light']) [data-scene='moss'] { --scene-c-glint: var(--nf-color-surface-on-fill); }
+}
+
+.theme-scene { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+/* Theme pages: a still card */
+.theme-scene-card { position: relative; height: 320px; margin-block: var(--nf-spacing-s); border-radius: var(--nf-shape-corner-l); overflow: hidden; border: 1px solid var(--nf-color-outline-variant); }
+.theme-scene-card .theme-scene { --scene-ground: color-mix(in oklab, var(--nf-color-surface-container-low-fill), var(--scene-c-light) 4%); }
+.theme-scene__sky, .theme-scene__shade, .theme-scene__light { position: absolute; inset: 0; }
+.theme-scene__subject, .theme-scene__motes { position: absolute; }
+.theme-scene__motes { inset: 0; }
+.theme-scene__sky { background: linear-gradient(var(--scene-c-sky), var(--scene-ground) 82%); }
+
+/* Base: one shaft of light along --nf-light-angle, dust in it; leaves of the canopy in the corners */
+[data-scene='base'] .theme-scene__subject {
+  top: -30%; left: 34%;
+  width: max(min(calc(var(--nf-component-effect-glow) * 1.3), 52cqw), 38cqw); height: 170%;
+  transform-origin: 50% 0; rotate: calc(-1 * var(--nf-light-angle));
+  background: linear-gradient(90deg, transparent, var(--scene-c-beam) 28%, var(--scene-c-beam) 64%, transparent);
+  mask-image: linear-gradient(#000 25%, transparent 78%);
+}
+[data-scene='base'] .theme-scene__motes {
+  background: var(--scene-c-dust);
+  mask-image:
+    var(--scene-dust),
+    linear-gradient(90deg, transparent 15%, #000 35% 60%, transparent 85%),
+    linear-gradient(transparent 20%, #000 35% 55%, transparent 70%);
+  mask-size: 241px 241px, 100% 100%, 100% 100%;
+  mask-repeat: repeat, no-repeat, no-repeat;
+  mask-composite: intersect;
+}
+[data-scene='base'] .theme-scene__shade { filter: blur(18px); }
+[data-scene='base'] .theme-scene__shade::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--scene-c-leaf);
+  mask-image:
+    var(--scene-leaves),
+    radial-gradient(ellipse 34% 48% at 0% 0%, #000, transparent 80%),
+    radial-gradient(ellipse 30% 40% at 100% 0%, #000, transparent 80%);
+  mask-size: 467px 467px, 100% 100%, 100% 100%;
+  mask-repeat: repeat, no-repeat, no-repeat;
+  mask-composite: intersect, add;
+}
+
+/* Ocean: shafts from above (shade), a wake of plankton at their end (subject) */
+[data-scene='ocean'] .theme-scene__shade {
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -10%, color-mix(in oklab, var(--nf-color-tertiary-fill) 16%, transparent), transparent 72%),
+    repeating-linear-gradient(
+      calc(90deg - var(--nf-light-angle)),
+      transparent 0 8%,
+      var(--scene-c-beam) 10% 11%,
+      transparent 14% 21%
+    );
+  mask-image: linear-gradient(#000 10%, transparent 62%);
+}
+[data-scene='ocean'] .theme-scene__subject {
+  left: 40%; top: 28%; width: 74%; height: 36%;
+  rotate: -16deg;
+  /* no hairline at the rotated box's edges */
+  clip-path: inset(2px);
+  background: radial-gradient(ellipse 50% 40% at 62% 50%, color-mix(in oklab, var(--nf-color-tertiary-fill) 20%, transparent), transparent 75%);
+}
+[data-scene='ocean'] .theme-scene__motes::before,
+[data-scene='ocean'] .theme-scene__motes::after {
+  content: ''; position: absolute; inset: 0;
+  mask-repeat: repeat, no-repeat, no-repeat;
+  mask-composite: intersect;
+}
+[data-scene='ocean'] .theme-scene__motes::before {
+  background: var(--nf-color-tertiary-fill);
+  mask-image:
+    var(--scene-plankton-a),
+    linear-gradient(transparent 10%, #000 40% 60%, transparent 90%),
+    linear-gradient(90deg, transparent, #000 45% 75%, transparent);
+  mask-size: 293px 293px, 100% 100%, 100% 100%;
+}
+[data-scene='ocean'] .theme-scene__motes::after {
+  background: var(--nf-color-primary-fill);
+  mask-image:
+    var(--scene-plankton-b),
+    linear-gradient(transparent 20%, #000 45% 55%, transparent 80%),
+    linear-gradient(90deg, transparent 10%, #000 55% 80%, transparent);
+  mask-size: 409px 409px, 100% 100%, 100% 100%;
+}
+@container (max-width: 767px) {
+  [data-scene='base'] .theme-scene__subject { left: -14%; }
+  [data-scene='ocean'] .theme-scene__subject { left: 8%; top: 6%; width: 110%; height: 18%; }
+}
+
+/* Moss: the near plane (a leaf and a drop, out of focus) and the far plane (grains of moss, in focus) */
+[data-scene='moss'] .theme-scene__sky {
+  background:
+    linear-gradient(transparent 55%, color-mix(in oklab, var(--nf-color-surface-fill) 30%, transparent) 74%, transparent),
+    linear-gradient(var(--scene-c-sky), var(--scene-ground) 85%);
+}
+/*
+ * the moss on the ground, in focus: a band along the bottom with a wavy top edge (two rows of arches),
+ * larger and denser grains in front (::before), smaller and sparser behind (::after, a little higher);
+ * fainter behind the thesis (left)
+ */
+[data-scene='moss'] .theme-scene__sky::before,
+[data-scene='moss'] .theme-scene__sky::after {
+  content: ''; position: absolute; inset: auto 0 0;
+  --scene-moss-text: linear-gradient(90deg, rgb(0 0 0 / 0.1) 0 60%, #000 92%);
+  --scene-moss-wave-a: radial-gradient(50% 100% at 50% 100%, #000 80%, transparent);
+  --scene-moss-wave-b: radial-gradient(50% 100% at 50% 100%, #000 80%, transparent);
+  mask-repeat: repeat, no-repeat, repeat-x, repeat-x;
+  mask-composite: intersect, intersect, add;
+}
+[data-scene='moss'] .theme-scene__sky::before {
+  height: 16%;
+  background: color-mix(in oklab, var(--nf-color-primary-fill) 70%, transparent);
+  mask-image: var(--scene-grains-near), var(--scene-moss-text), var(--scene-moss-wave-a), var(--scene-moss-wave-b);
+  mask-size: 197px 197px, 100% 100%, 31cqw 62%, 19cqw 84%;
+  mask-position: 0 0, 0 0, 0 100%, 7cqw 100%;
+}
+[data-scene='moss'] .theme-scene__sky::after {
+  bottom: 10%; height: 14%;
+  background: color-mix(in oklab, var(--nf-color-primary-fill) 50%, transparent);
+  mask-image: var(--scene-grains-far), var(--scene-moss-text), var(--scene-moss-wave-a), var(--scene-moss-wave-b);
+  mask-size: 157px 157px, 100% 100%, 23cqw 70%, 13cqw 90%;
+  mask-position: 0 0, 0 0, 3cqw 100%, 0 100%;
+}
+/* near: one leaf */
+[data-scene='moss'] .theme-scene__shade::before {
+  content: ''; position: absolute;
+  right: -14%; top: -22%; width: 60cqmin; height: 96cqmin;
+  border-radius: 100% 0;
+  rotate: 32deg;
+  background: linear-gradient(135deg, var(--scene-c-leaf), color-mix(in oklab, var(--nf-color-primary-fill) 18%, transparent));
+  filter: blur(var(--scene-near-blur));
+}
+/* near: one drop on the leaf, blurred like the leaf */
+[data-scene='moss'] .theme-scene__subject {
+  left: 78%; top: 30%;
+  width: 9cqmin; aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, var(--scene-c-glint) 0 12%, transparent 22%),
+    radial-gradient(circle at 50% 58%, transparent 50%, color-mix(in oklab, var(--nf-color-primary-fill) 30%, transparent) 70%, transparent 74%),
+    color-mix(in oklab, var(--nf-color-primary-container-fill) 40%, transparent);
+  filter: blur(var(--scene-near-blur));
+}
+/* the point of light in the drop */
+[data-scene='moss'] .theme-scene__motes {
+  inset: -150%;
+  background: radial-gradient(circle at 43% 42%, color-mix(in oklab, var(--scene-c-glint) 85%, transparent), color-mix(in oklab, var(--scene-c-glint) 20%, transparent) 6%, transparent 22%);
+}
+@container (min-width: 768px) and (max-width: 1023px) {
+  /* tablet: the drop well inside the leaf */
+  [data-scene='moss'] .theme-scene__subject { left: 74%; top: 17%; }
+}
+@container (max-width: 767px) {
+  /* the leaf inside the screen (top right, most of it in view), the drop on it */
+  [data-scene='moss'] .theme-scene__shade::before { right: -4%; top: 2%; width: 56cqmin; height: 84cqmin; }
+  [data-scene='moss'] .theme-scene__subject { left: 66%; top: 22%; width: 11cqmin; }
+  /* SP: one subject only (the leaf and the drop); no ground band */
+  [data-scene='moss'] .theme-scene__sky::before,
+  [data-scene='moss'] .theme-scene__sky::after { display: none; }
+}
+
+
+/* a wide, low card (Theme pages): the leaf inside, the drop on it */
+@container (min-aspect-ratio: 2/1) {
+  [data-scene='moss'] .theme-scene__shade::before { right: 6%; top: -8%; }
+  [data-scene='moss'] .theme-scene__subject { left: 80%; top: 30%; }
+}

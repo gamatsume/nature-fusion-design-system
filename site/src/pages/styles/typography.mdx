@@ -1,6 +1,21 @@
+---
+principles: [2]
+from: [/principles/overview]
+---
 import { PageHeader, TypescaleSamples, TypescaleTable, LetterSpacingTable, PrimitiveTable, PrimitiveNote } from '../../docs';
 
 <PageHeader title="Typography" status="beta" lead="書体と、役割ごとのサイズ・行間・太さ。" />
+
+## 原則
+
+- 文字は役割の段で選ぶ（display・headline・title・body・label）。サイズを px で指定しない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
+- 書体は Montserrat と Noto Sans JP の1組。段の値は Theme が上書きし、段の名前は変えない。
+- 太さは 400・500・600・700 の4段。既定は本文 400・ラベル 500・見出し 700。
+- 600（semibold）は Moss の headline・title-md。部品の中の強調にも使う（Panel・Stat・Table・Prose）。
+
+### 問い
+
+- この文字は、どの役割の段か。段にない大きさや太さを作っていないか。
 
 ## Font family
 

@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/typography, /styles/spacing]
+aliases: [セクション見出し, 見出し]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { SectionHeadingSample } from '../../docs/samples';
 
@@ -16,11 +23,28 @@ export const code = `
   <SectionHeadingSample lead />
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage use={['ページ内の節の冒頭', '一覧の見出しと「すべて見る」']} avoid={['ページ冒頭（代わりに Hero）', 'カードの中の見出し']} />
 
-## 構成
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Hero](/components/hero) | ページ冒頭の見出し |
+| [Card](/components/card) | 1件の要約。カードの中の見出しは Card の `title` |
+
+### 根拠
+
+- 節を見出しの名前で呼べるように（`aria-labelledby`）、見出しに `id` を渡せる。
+
+参考：[WCAG Understanding 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)
+
+## 使い方
+
+### 構成
 
 | 部分 | 定義 |
 |---|---|
@@ -35,7 +59,7 @@ export const code = `
   <SectionHeadingSample />
 </Preview>
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -46,7 +70,15 @@ export const code = `
 | `level` | `2 \| 3 \| 4` | `2` | 見出しのレベル |
 | `id` | `string` | — | 見出し要素の id（`aria-labelledby`・ページ内リンク） |
 
-## Accessibility
+## アクセシビリティ
 
-- 節を `<section aria-labelledby={id}>` で囲むと、見出しが節の名前になる。
-- 眉は見出しの前に読まれる（見出しの一部ではない）。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 見出し | `h2`（`level` で `h3`・`h4`）。`id` を指定できる | 1.3.1 |
+| 読み上げ順 | 眉 → 見出し → リード（DOM 順）。眉は見出しの一部ではない | 1.3.2 |
+| 文字 | 眉 = `primary-fill`、リード = `on-surface-variant`（どちらも 4.5:1 以上） | 1.4.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| 節の名前 | `<section aria-labelledby={id}>` で囲むと、見出しが節の名前になる |
+| 見出しの階層 | ページの構造に合わせて `level` を指定 |

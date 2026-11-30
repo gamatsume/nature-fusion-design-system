@@ -4,11 +4,18 @@
 //   Pages: every page in site/src/nav.ts, /, /demos, /playground, /demos/kikyo, /demos/whale-song, /demos/kokeniwa
 //   How:   Vite ssrLoadModule (the site's own config: MDX, aliases) + react-dom/server renderToString
 //   Docs pages: every h2 / h3 of the page text (outside live examples) has an id, no id repeats
+//   Links: every nav link (bar, sidebar, section indexes, redirects) reaches a page, and every internal link
+//          (href="/…" in the rendered pages outside live examples, and ](/…) in the .mdx sources) reaches a
+//          route or a redirect to one (nav.ts redirects / anchorRedirects); #id must exist on a docs page
+//   Old anchors: every h2 / h3 id of 0.1.0 (scripts/anchors-0.1.0.json) still resolves (in place or redirected)
+//   Component / Effect pages: aliases, revision, updated set in the frontmatter; component pages: 根拠 with a 参考 line
+//   Inheritance: every page sets principles and from (frontmatter / routeMeta); from must name an existing page
 //
 // Exits 1 when a page throws. Run: npm run check:pages
 import { createServer } from 'vite';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -23,21 +30,156 @@ const server = await createServer({
 const load = (p) => server.ssrLoadModule(join(root, p));
 const failures = [];
 let count = 0;
+let linkCount = 0;
 
 try {
   const React = await import('react');
   const { renderToString } = await import('react-dom/server');
   const { MemoryRouter, Route, Routes } = await import('react-router');
-  const { sections } = await load('site/src/nav.ts');
+  const { sections, pages, redirects, anchorRedirects, sectionHome, routeMeta, principleLinks } = await load('site/src/nav.ts');
   const { Layout } = await load('site/src/Layout.tsx');
   const { Home } = await load('site/src/Home.tsx');
-  const { mdxComponents } = await load('site/src/docs/index.tsx');
+  const { mdxComponents, PageMetaContext } = await load('site/src/docs/index.tsx');
   const { DemosIndex } = await load('site/src/demos/DemosIndex.tsx');
   const { default: Kikyo } = await load('site/src/demos/Kikyo.tsx');
   const { default: WhaleSong } = await load('site/src/demos/WhaleSong.tsx');
   const { default: Kokeniwa } = await load('site/src/demos/Kokeniwa.tsx');
   const { default: Playground } = await load('site/src/playground/Playground.tsx');
   const h = React.createElement;
+
+  // ---- links ----
+  /** Routes of main.tsx that are not docs pages. Keep in sync: every literal `path: '…'` there must be here. */
+  const STANDALONE = ['/', '/demos', '/playground', '/demos/kikyo', '/demos/whale-song', '/demos/kokeniwa'];
+  /** Files served next to the site (written by the build). */
+  const STATIC = ['/licenses.txt'];
+  const mainSrc = readFileSync(join(root, 'site/src/main.tsx'), 'utf8');
+  for (const [, p] of mainSrc.matchAll(/\bpath: '([^'*]+)'/g)) {
+    if (!STANDALONE.includes(`/${p}`)) failures.push({ path: 'site/src/main.tsx', error: new Error(`route /${p} missing from STANDALONE in check-pages.mjs`) });
+  }
+  const pagePaths = new Set(pages.map((p) => p.path));
+  const routes = new Set([...pagePaths, ...STANDALONE, ...STATIC]);
+  /** ids on each rendered page (all elements, outside examples or not: any #id there scrolls). */
+  const idsOf = new Map();
+  /** [source, href] of every internal link. */
+  const links = [];
+  const decode = (t) => {
+    try {
+      return decodeURIComponent(t);
+    } catch {
+      return t;
+    }
+  };
+  const unescape = (t) => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
+  /** ids and internal hrefs of a rendered page. Links inside live examples (.doc-preview / .doc-dodont) are samples. */
+  function collectLinks(path, html) {
+    idsOf.set(path, new Set([...html.matchAll(/\bid="([^"]*)"/g)].map((m) => decode(unescape(m[1])))));
+    let skip = 0;
+    const stack = [];
+    for (const m of html.matchAll(/<(\/?)([a-zA-Z0-9]+)([^>]*?)(\/?)>/g)) {
+      const [, close, tag, attrs, selfClose] = m;
+      if (/^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i.test(tag) || selfClose) continue;
+      if (close) {
+        if (stack.pop()) skip--;
+        continue;
+      }
+      const example = /class="[^"]*\bdoc-(preview|dodont)\b/.test(attrs);
+      stack.push(example);
+      if (example) skip++;
+      const href = tag.toLowerCase() === 'a' && attrs.match(/\bhref="(\/[^"]*)"/)?.[1];
+      if (href && !skip && !href.startsWith('//')) links.push([path, unescape(href)]);
+    }
+  }
+
+  /** ](/…) links of the .mdx sources, outside code fences and inline code. */
+  const mdxFiles = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? mdxFiles(join(dir, e.name)) : e.name.endsWith('.mdx') ? [join(dir, e.name)] : []));
+  for (const file of mdxFiles(join(root, 'site/src/pages'))) {
+    let fence = false;
+    for (const line of readFileSync(file, 'utf8').split('\n')) {
+      if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+      if (fence) continue;
+      for (const m of line.replace(/`[^`]*`/g, '').matchAll(/\]\((\/[^)\s]*)\)/g)) links.push([relative(root, file), m[1]]);
+    }
+  }
+
+  /** Where an internal href ends up: { path, hash } after redirects, or an error message. */
+  const resolveLink = (href) => {
+    const [, rawPath, , rawHash = ''] = href.match(/^([^?#]*)(\?[^#]*)?(?:#(.*))?$/);
+    let path = rawPath.replace(/\/$/, '') || '/';
+    let hash = decode(rawHash);
+    const moved = hash && anchorRedirects[`${path}#${hash}`];
+    if (moved) [path, hash = ''] = moved.split('#');
+    for (let hops = 0; redirects[path] && hops < 5; hops++) path = redirects[path];
+    if (!routes.has(path)) return { error: `no route ${path}` };
+    if (hash && pagePaths.has(path) && !idsOf.get(path)?.has(hash)) return { error: `no #${hash} on ${path}` };
+    return { path, hash };
+  };
+
+  /**
+   * Headings of the 0.1.0 release (h2 / h3 ids of every .mdx page, scripts/anchors-0.1.0.json): links from outside
+   * may point at them, so each must still exist or be redirected (nav.ts anchorRedirects / redirects).
+   */
+  const baseline = JSON.parse(readFileSync(join(root, 'scripts/anchors-0.1.0.json'), 'utf8'));
+  for (const [path, ids] of Object.entries(baseline)) for (const id of ids) links.push(['anchors-0.1.0.json', `${path}#${id}`]);
+
+  function checkLinks() {
+    const nav = [
+      ...sections.map((s) => ['nav: bar', sectionHome(s)]),
+      ['nav: bar', '/demos'],
+      ['nav: bar', '/playground'],
+      ...pages.map((p) => ['nav: sidebar', p.path]),
+      ...Object.keys(redirects).map((from) => ['nav: redirect', from]),
+      ...Object.keys(anchorRedirects).map((from) => ['nav: anchor redirect', from]),
+    ];
+    for (const [from, to] of Object.entries(redirects)) {
+      if (pagePaths.has(from)) failures.push({ path: from, error: new Error('redirect hides a page with the same path') });
+    }
+    const broken = new Map();
+    for (const [source, href] of [...nav, ...links]) {
+      const { error } = resolveLink(href);
+      if (error) broken.set(`${source} → ${href}`, error);
+    }
+    for (const [where, error] of broken) failures.push({ path: where, error: new Error(error) });
+    linkCount = new Set([...nav, ...links].map(([, href]) => href)).size;
+  }
+
+  /**
+   * Inheritance (V1-05): every page sets principles (1 / 2) and from (upper-layer pages) — .mdx in its frontmatter,
+   * other routes in routeMeta. Only the principles page itself may leave both empty. from must reach a page.
+   * from = pages the code actually references (tokens, effect primitives, icons), 2–3 per page;
+   * list pages (overview) and Theme pages may name up to 5.
+   */
+  function checkMeta(path, meta, where = 'frontmatter') {
+    const problems = [];
+    if (!meta || !Array.isArray(meta.principles)) problems.push(`${where}: principles not set`);
+    if (!meta || !Array.isArray(meta.from)) problems.push(`${where}: from not set`);
+    if (meta && Array.isArray(meta.principles) && Array.isArray(meta.from)) {
+      for (const n of meta.principles) if (!principleLinks[n]) problems.push(`principles: no principle ${n}`);
+      if (path !== '/principles/overview' && !meta.principles.length) problems.push('principles: empty');
+      if (path !== '/principles/overview' && !meta.from.length) problems.push('from: empty');
+      for (const to of meta.from) {
+        if (to === path) problems.push(`from: points to itself`);
+        else if (!pagePaths.has(to) && !STANDALONE.includes(to)) problems.push(`from: no page ${to}`);
+        else links.push([`${path} (from)`, to]);
+      }
+    }
+    // component pages: the「根拠」section ends with a「参考：」line (a source, or 参考：なし（このデザインシステムの判断）)
+    if (/^\/(components|dashboard)\/(?!overview$)/.test(path)) {
+      const page = pages.find((p) => p.path === path);
+      const src = page ? readFileSync(join(root, 'site/src/pages', `${path.slice(1)}.mdx`), 'utf8') : '';
+      const section = src.match(/^### 根拠\n([\s\S]*?)(?=^## )/m)?.[1];
+      if (!section) problems.push('no「### 根拠」section');
+      else if (!/^参考：/m.test(section)) problems.push('「根拠」has no「参考：」line');
+    }
+    // component and Effect pages: 別名・改訂 (frontmatter aliases / revision / updated)
+    if (/^\/(components|dashboard|effects)\/(?!overview$)/.test(path)) {
+      if (!Array.isArray(meta?.aliases) || !meta.aliases.length) problems.push(`${where}: aliases not set`);
+      if (typeof meta?.revision !== 'number') problems.push(`${where}: revision not set`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(meta?.updated ?? ''))) problems.push(`${where}: updated not set (YYYY-MM-DD)`);
+    }
+    if (problems.length) failures.push({ path, error: new Error(problems.join(', ')) });
+  }
 
   /** Render `element` at `path`, inside the docs Layout unless `bare`. */
   const render = (path, element, bare = false) => {
@@ -57,6 +199,7 @@ try {
   const checkHeadings = (path, html) => {
     const problems = [];
     const ids = new Map();
+    collectLinks(path, html);
     let skip = 0; // depth inside an example
     const stack = [];
     for (const m of html.matchAll(/<(\/?)([a-zA-Z0-9]+)([^>]*?)(\/?)>/g)) {
@@ -82,8 +225,8 @@ try {
     if (problems.length) failures.push({ path, error: new Error(`headings: ${problems.join(', ')}`) });
   };
 
-  render('/', h(Home));
-  render('/demos', h(DemosIndex));
+  collectLinks('/', render('/', h(Home)));
+  collectLinks('/demos', render('/demos', h(DemosIndex)));
   render('/playground', h(Playground));
   render('/playground?e0=inazuma&e0.frequency=0.8&e1=hotaru&bg=ocean&on=surface', h(Playground));
   // query values that name prototype keys must fall back to the defaults
@@ -93,18 +236,19 @@ try {
   render('/demos/kikyo', h(Kikyo), true);
   render('/demos/whale-song', h(WhaleSong), true);
   render('/demos/kokeniwa', h(Kokeniwa), true);
-  for (const section of sections) {
-    for (const page of section.pages) {
-      const path = `/${section.id}/${page.slug}`;
-      try {
-        const { default: Content } = await page.load();
-        checkHeadings(path, render(path, h(Content, { components: mdxComponents })));
-      } catch (error) {
-        count++;
-        failures.push({ path, error });
-      }
+  for (const page of pages) {
+    const path = page.path;
+    try {
+      const { default: Content, frontmatter } = await page.load();
+      checkMeta(path, frontmatter);
+      checkHeadings(path, render(path, h(PageMetaContext.Provider, { value: frontmatter }, h(Content, { components: mdxComponents }))));
+    } catch (error) {
+      count++;
+      failures.push({ path, error });
     }
   }
+  for (const path of STANDALONE.filter((p) => p !== '/')) checkMeta(path, routeMeta[path], 'routeMeta in site/src/nav.ts');
+  checkLinks();
 } finally {
   await server.close();
 }
@@ -116,4 +260,4 @@ if (failures.length) {
   console.error(`\ncheck:pages: ${failures.length} of ${count} page(s) failed`);
   process.exit(1);
 }
-console.log(`check:pages: ${count} pages rendered without errors`);
+console.log(`check:pages: ${count} pages rendered without errors, ${linkCount} internal links resolve`);

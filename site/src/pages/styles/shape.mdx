@@ -1,12 +1,26 @@
+---
+principles: [2]
+from: [/principles/overview]
+---
 import { PageHeader, ShapeTable, PrimitiveTable, PrimitiveNote } from '../../docs';
 
 <PageHeader title="Shape" status="beta" lead="角丸。" />
+
+## 原則
+
+- 角丸は役割で選ぶ（card・control・button・inner）。数値で選ばない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
+- 外側ほど角を大きく、内側ほど小さく：card 12 > control 8 > inner 4（Base の値）。button は全丸で、この順の例外。
+- Moss は card 8 > control 6 > inner 4、button 6。
+
+### 問い
+
+- この角丸は、外側の面から内側の部品へ小さくなる順に合っているか。
 
 ## Corner
 
 <ShapeTable />
 
-影は [Motion](/styles/motion) の Elevation。
+影は [Light](/styles/light#elevation) の Elevation。
 
 ## 使い方
 

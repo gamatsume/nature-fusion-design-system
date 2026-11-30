@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/motion]
+aliases: [ポインタ追従, マウス追従]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview } from '../../docs';
 import { PointerFollowDemo } from '../../docs/samples';
 
@@ -14,7 +21,9 @@ const enabled = usePointerFollow(ref, { follow: 'current' });
   <PointerFollowDemo />
 </Preview>
 
-## 出力
+## 使い方
+
+### 出力
 
 | CSS 変数 | 値 |
 |---|---|
@@ -30,11 +39,11 @@ const enabled = usePointerFollow(ref, { follow: 'current' });
 }
 ```
 
-## 追従の遅れ
+### 追従の遅れ
 
 `follow` = Motion の名前。遅れは現在の Theme の [Motion](/styles/motion) に従う。
 
-## API
+### API
 
 | 形 | 定義 |
 |---|---|
@@ -52,10 +61,14 @@ const enabled = usePointerFollow(ref, { follow: 'current' });
 | `demo` | `boolean` | `false` | 仮のポインタがゆっくり動く。実際のポインタは無視 |
 | `still` | `boolean` | `false` | 定位置に止まった点（`active` = 1）。フレームなし。動きを減らす設定でも有効 |
 
-## 無効・停止
+## アクセシビリティ
 
-| 条件 | 動作 |
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
+| 停止 | 止まっているときと画面外では描画しない | — |
+
+| 使う側 | 定義 |
 |---|---|
-| `prefers-reduced-motion: reduce` | 無効（`allowReducedMotion` で解除） |
-| `pointer: coarse` | 無効（`allowTouch` で解除） |
-| 停止 | 止まっているときと画面外では描画しない |
+| 要素 | 装飾なので `aria-hidden="true"` を付ける |

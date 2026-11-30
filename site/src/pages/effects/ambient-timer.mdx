@@ -1,17 +1,32 @@
+---
+principles: [2]
+from: [/principles/overview]
+aliases: [不規則なタイマー, ランダム間隔]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader } from '../../docs';
 
 <PageHeader title="ambientTimer" status="beta" lead="不規則な間隔のイベント。" />
+
+## 使い方
+
+### 使用例
 
 ```tsx
 const timer = ambientTimer({ mean: 6000, min: 1400, onEvent: strike });
 timer.start();
 ```
 
+### Options
+
 | Option | Type | Description |
 |---|---|---|
 | `mean` | `number` | 平均の間隔（ms） |
 | `min` | `number` | 最短の間隔（ms）。`fire()` にも適用 |
 | `onEvent` | `() => void` | イベント |
+
+### 動作
 
 | 項目 | 定義 |
 |---|---|

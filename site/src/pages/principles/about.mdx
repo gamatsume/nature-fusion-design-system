@@ -1,0 +1,81 @@
+---
+voice: narrative
+principles: [1, 2]
+from: [/principles/overview]
+---
+import { PageHeader } from '../../docs';
+
+<PageHeader title="About" />
+
+<div className="doc-prose">
+
+## Nature Fusion Design System
+
+自然を、Designに溶け合わせて｜Nature, fused into design
+
+自然の観察から取り出した言葉を、トークン・部品・Effect・Theme として形にしたデザインシステムです。React と [Base UI](https://base-ui.com) で作り、同じ名前のトークンを CSS・TypeScript・Tailwind から使えます。考え方は[原則](/principles/overview)に書いています。
+
+## 作っている人
+
+Koon Katakuri（GitHub: gamatsume）の個人プロジェクトです。企業や団体の製品ではありません。
+
+## 作り方
+
+画像と、命題（原則のページ）の文面はオーナー（Koon Katakuri）によるものです。画像は Midjourney で生成し、選んでいます。それ以外はすべて AI（Claude）が制作しています。
+
+| 何 | 誰が |
+|---|---|
+| 画像（情景のイメージ） | オーナーが Midjourney で生成・選定 |
+| 命題（[原則](/principles/overview)のページ） | オーナー |
+| コード・文章・トークン・SVG の図とロゴ | AI（Claude） |
+
+制作は、役割ごとに別の AI が担当します。作る役とレビューする役を分け、進行と課題の管理は指揮役の AI が受け持ちます。各レビューは、指摘と修正の往復を5回までとしています。
+
+| 役割 | 見ること |
+|---|---|
+| 制作役 | 指示とレビューの指摘を受けて、コード・トークン・文章を作る |
+| アートディレクター | デザインシステムとしての美しさ、近接・整列・反復・対比 |
+| 検査役 | トークンとの一致、アクセシビリティ、指示どおりか |
+| ユーザー役 | はじめて来た人として、魅力・愛着・使いやすさ |
+| 審査員 | Web デザインアワードの審査の目で、質・破綻・新しさ |
+
+ユーザー役・審査員は、ページ・デモのときだけ加わります。
+
+人（オーナー）が判断するのは、次のことです。
+
+| 判断 | 内容 |
+|---|---|
+| 方針 | 何を作るか、どの順で作るか |
+| 原則 | 命題と原則の文面 |
+| 採否 | レビューを経た成果を採るか、やり直すか |
+| 公開 | サイトと配布物をいつ公開するか |
+
+## 使ってよい範囲
+
+| 対象 | 条件 |
+|---|---|
+| このデザインシステム（コード・トークン・文章） | [MIT ライセンス](https://github.com/gamatsume/nature-fusion-design-system/blob/main/LICENSE) |
+| このサイトに含むサードパーティのパッケージ | 各パッケージのライセンス（[一覧](/licenses.txt)） |
+
+## 免責
+
+このデザインシステムは、MIT ライセンスの条文のとおり「現状のまま（AS IS）」で提供しています。動作・品質・特定の目的への適合・権利の非侵害について、保証はありません。
+
+使ったことで生じた損害やトラブルについて、制作者は責任を負いません。使う環境と目的に合うかは、使う人が確かめる前提です。
+
+アクセシビリティの検査は通していますが、組み合わせ方や環境によらず適合することを保証するものではありません（[Accessibility](/principles/accessibility)）。
+
+状態が Beta の部品・Effect は、予告なく名前・見た目・振る舞いが変わる場合があります。
+
+この説明と LICENSE の条文が食い違う場合は、LICENSE の条文が優先します。
+
+## 版
+
+| 項目 | 値 |
+|---|---|
+| 版 | 0.2.0（[変更履歴](/principles/changelog)） |
+| リポジトリ | [GitHub](https://github.com/gamatsume/nature-fusion-design-system) |
+| 配布 | リポジトリの `dist` ブランチ |
+| 問い合わせ | [GitHub の Issue](https://github.com/gamatsume/nature-fusion-design-system/issues) |
+
+</div>

@@ -1,10 +1,23 @@
+---
+principles: [2]
+from: [/effects/pointer-follow]
+aliases: [波紋, リップル]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader } from '../../docs';
 
 <PageHeader title="pointerRipple" status="beta" lead="要素の上で押された位置を知らせる。" />
 
+## 使い方
+
+### 使用例
+
 ```tsx
 useEffect(() => pointerRipple(ref.current!, { onRipple: ({ x, y }) => addRipple(x, y) }), []);
 ```
+
+### Options
 
 | Option | Type | Default | Description |
 |---|---|---|---|
@@ -12,7 +25,16 @@ useEffect(() => pointerRipple(ref.current!, { onRipple: ({ x, y }) => addRipple(
 | `allowTouch` | `boolean` | `false` | タッチ端末でも知らせる |
 | `allowReducedMotion` | `boolean` | `false` | 動きを減らす設定でも知らせる |
 
+### 動作
+
 | 項目 | 定義 |
 |---|---|
 | 判定 | window の `pointerdown` を要素の矩形で判定 |
 | 戻り値 | 解除の関数 |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |

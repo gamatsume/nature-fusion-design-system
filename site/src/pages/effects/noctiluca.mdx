@@ -1,4 +1,11 @@
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink } from '../../docs';
+---
+principles: [1, 2]
+from: [/styles/motion, /styles/color, /effects/pointer-follow]
+aliases: [夜光虫]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Noctiluca } from '@nf/effects';
 
@@ -13,9 +20,7 @@ import { Noctiluca } from '@nf/effects';
 
 <PlaygroundLink name="noctiluca" />
 
-```tsx
-<Hero title="…" effect={<Noctiluca />} />
-```
+## 概要
 
 | 項目 | 値 |
 |---|---|
@@ -28,7 +33,32 @@ import { Noctiluca } from '@nf/effects';
 | 向いている Mode | dark |
 | 初回表示 | 光が一度だけ右側（本文の列の外）を横切る（`swell` の duration × 4）。その間は光の半径 1.5 倍・中心 50% |
 
-## 表現
+### 由来
+
+<ObservationNote>
+  <NoteObservation>
+    夜の海で、波や船がかき混ぜた水だけが青白く光る。光はかき混ぜた跡に残り、遅れて消える。
+  </NoteObservation>
+  <NoteWords>
+    かき混ぜる → 光る → 遅れて消える。光と残光は追う速さを分け、夜光虫は細かい点にする。
+  </NoteWords>
+  <NoteValues>
+    - [`follow`](#props) = `current`（光）、[`trail`](#props) = `swell`（残光）
+    - 光 = [`--nf-color-primary-fill`](/themes/ocean#color) 30%・半径 280px、残光 = [`--nf-color-tertiary-fill`](/themes/ocean#color) 18%・半径 200px
+    - 夜光虫 = 点の半径 0.7〜2.4px、2層 × [`density`](#props)
+    - 既定の Theme = [Ocean](/themes/ocean)
+  </NoteValues>
+</ObservationNote>
+
+## 使い方
+
+### 使用例
+
+```tsx
+<Hero title="…" effect={<Noctiluca />} />
+```
+
+### 表現
 
 | 層 | 定義 |
 |---|---|
@@ -36,11 +66,11 @@ import { Noctiluca } from '@nf/effects';
 | 残光 | 遅れて追う2つ目の点に半径 200px のぼかし。`tertiary-fill` 18% |
 | 夜光虫 | 不規則な点群2層（半径 0.7〜2.4px）。ポインタ周り 170px（`tertiary-fill`）・残光周り 120px（`primary-fill`）に表示。層ごとにポインタと逆へわずかにずれる |
 
-## プリセット
+### プリセット
 
 <EffectPresetsTable name="noctiluca" />
 
-## 本文のコントラスト
+### 本文のコントラスト
 
 Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める。
 
@@ -48,10 +78,22 @@ Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effec
 
 <EffectContrastTable name="noctiluca" />
 
-## Props
+### Props
 
 <EffectParamsTable name="noctiluca" />
 
-## Accessibility
+## アクセシビリティ
 
 [Effects の共通ルール](/effects/overview)。
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 読み上げ | `aria-hidden="true"`（装飾） | 1.1.1 |
+| 操作 | `pointer-events: none` | — |
+| 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
+| 文字（Hero 内） | 本文の列で Effect を 15% に弱める。見出し = `surface-on-fill`・本文 = `on-surface-variant` 4.5:1 以上（既定値・全プリセット。`check:effects`） | 1.4.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| 強さ・量 | 既定値・プリセットより上げたら、本文のコントラストを測る |

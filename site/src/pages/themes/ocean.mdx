@@ -1,12 +1,40 @@
-import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable } from '../../docs';
+---
+principles: [1, 2]
+from: [/styles/color, /styles/light, /styles/grid, /effects/noctiluca, /components/overview]
+---
+import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { ThemeSceneCard } from '../../ThemeScene';
 import { SampleSite, SampleCarousel } from '../../docs/samples';
 
 <PageHeader title="Ocean" status="beta" lead="クジラが泳ぐ、大きく冷たい海。" />
+
+<ThemeSceneCard theme="ocean" />
 
 | 項目 | 値 |
 |---|---|
 | 指定 | `<html data-theme="ocean">` / `<NatureTheme theme="ocean">` |
 | Mode | dark のみ |
+
+## 由来
+
+<ObservationNote>
+  <NoteObservation>
+    クジラが泳ぐ、大きく冷たい海。深い水の中では光が真上から届き、輪郭がにじむ。
+
+    浮かぶものはゆっくり上がり、少し行き過ぎて戻る。
+  </NoteObservation>
+  <NoteWords>
+    深い・冷たい・大きい・浮力。光 = ほぼ真上から柔らかく、動き = 長く、浮力で少し行き過ぎる。
+  </NoteWords>
+  <NoteValues>
+    - [`--nf-color-primary-fill`](#color) = 235-85、[`--nf-color-surface-fill`](#color) = 250-5（冷たい青の色相）。Mode = dark のみ
+    - [`--nf-light-angle`](#light) = 8deg（Base 27deg）、[`--nf-light-softness`](#light) = 1.5（Base 1）
+    - [`swell`](#motion) = 600ms・`out-gentle`・24px（Base 250ms・`out`・16px）
+    - [`surface`](#motion) = 400ms・`out-buoyant` = cubic-bezier(0.3, 1.6, 0.5, 1)（行き過ぎて戻る）
+    - [`--nf-grid-max-width`](#grid) = 1440px（Base 1200px）
+    - 夜の海の光 → [Noctiluca](/effects/noctiluca)
+  </NoteValues>
+</ObservationNote>
 
 ## Color
 

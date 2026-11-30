@@ -7,7 +7,7 @@ const meta = {
   parameters: { layout: 'fullscreen' },
   args: {
     logo: <a href="#home">Nature Fusion</a>,
-    description: '自然をデザインシステムに。',
+    description: 'Nature, fused into design',
     groups: [
       { title: 'サービス', links: [{ label: '制作', href: '#make' }, { label: '運用', href: '#run' }] },
       { title: '会社', links: [{ label: '会社概要', href: '#about' }, { label: '採用', href: '#jobs' }] },

@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/typography, /styles/color]
+aliases: [メタ情報, 出典]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview } from '../../docs';
 import { MetaLine } from '@nf/components/MetaLine';
 
@@ -15,15 +22,36 @@ export const code = `
   <MetaLine>{'苔の便り'}{'11月30日'}{'3分'}</MetaLine>
 </Preview>
 
+## 概要
+
+### 根拠
+
+- 要約や本文まで小さくすると読みにくいため、メタ情報（出典・日付・作者）だけを小さく控えめな色にする。
+- 区切りの記号が続かないように、空の要素は飛ばす。
+
+参考：なし（このデザインシステムの判断）
+
+## 使い方
+
+### 構成
+
 | 項目 | 定義 |
 |---|---|
 | 区切り | `separator`（既定「・」）。読み上げない |
 | 空の要素 | 飛ばす |
-| 文字 | 副文の大きさ・色、等幅数字 |
+| 文字 | 小さく控えめな色、等幅数字 |
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `children` | `ReactNode` | — | 要素（並べた順に区切る） |
 | `separator` | `ReactNode` | `'・'` | 区切り |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 構造 | `<p>`。要素を並べた順に読む | 1.3.1 |
+| 区切り | `aria-hidden`（読み上げない） | 1.3.1 |
+| 文字 | `on-surface-variant` 4.5:1 以上 | 1.4.3 |

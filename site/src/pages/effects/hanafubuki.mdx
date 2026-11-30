@@ -1,4 +1,11 @@
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink } from '../../docs';
+---
+principles: [1, 2]
+from: [/styles/motion, /styles/color, /effects/particle-field]
+aliases: [花吹雪, 桜]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Hanafubuki } from '@nf/effects';
 
@@ -13,9 +20,7 @@ import { Hanafubuki } from '@nf/effects';
 
 <PlaygroundLink name="hanafubuki" />
 
-```tsx
-<Hero title="…" effect={<Hanafubuki wind={0.6} />} />
-```
+## 概要
 
 | 項目 | 値 |
 |---|---|
@@ -25,7 +30,32 @@ import { Hanafubuki } from '@nf/effects';
 | 花びらの数 | 4,200px² あたり 1 × `density`（上限 320） |
 | ポインタ | 半径 140px の内側の花びらを、ポインタの動く向きへ運び、周りに渦を巻かせる。追従 = `motion` |
 
-## 表現
+### 由来
+
+<ObservationNote>
+  <NoteObservation>
+    散りぎわの桜。風が吹くと花びらがまとめて舞い、回りながら裏返り、平らに向くとゆっくり落ちる。
+  </NoteObservation>
+  <NoteWords>
+    舞い・裏返り・風・渦。花びら = 先に切れ込みのある形。
+  </NoteWords>
+  <NoteValues>
+    - [`flutter`](#props) = 0.6。平らなときの落ちる速さ × 0.55、裏の不透明度 × 0.75
+    - [`wind`](#props) = 0.45、ポインタ = 半径 140px の内側を運び、渦を巻かせる
+    - 色 = [`color`](#props) = [`--nf-color-effect-blossom`](/styles/color#effect)（light 350-65 / dark 350-85）
+    - プリセット = 散り初め・花吹雪・花嵐（[プリセット](#プリセット)）
+  </NoteValues>
+</ObservationNote>
+
+## 使い方
+
+### 使用例
+
+```tsx
+<Hero title="…" effect={<Hanafubuki wind={0.6} />} />
+```
+
+### 表現
 
 | 層 | 定義 |
 |---|---|
@@ -33,11 +63,11 @@ import { Hanafubuki } from '@nf/effects';
 | 舞い | 回転と裏返り（`flutter`）。平らなときは落ちる速さ × 0.55 |
 | 風 | `wind` の向きへ流れる。上端と風上から入る |
 
-## プリセット
+### プリセット
 
 <EffectPresetsTable name="hanafubuki" />
 
-## 本文のコントラスト
+### 本文のコントラスト
 
 Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める。
 
@@ -45,10 +75,22 @@ Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effec
 
 <EffectContrastTable name="hanafubuki" />
 
-## Props
+### Props
 
 <EffectParamsTable name="hanafubuki" />
 
-## Accessibility
+## アクセシビリティ
 
 [Effects の共通ルール](/effects/overview)。
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 読み上げ | `aria-hidden="true"`（装飾） | 1.1.1 |
+| 操作 | `pointer-events: none` | — |
+| 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
+| 文字（Hero 内） | 本文の列で Effect を 15% に弱める。見出し = `surface-on-fill`・本文 = `on-surface-variant` 4.5:1 以上（既定値・全プリセット。`check:effects`） | 1.4.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| 強さ・量 | 既定値・プリセットより上げたら、本文のコントラストを測る |

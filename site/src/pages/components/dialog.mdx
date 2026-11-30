@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/motion, /styles/spacing, /assets/icons]
+aliases: [ダイアログ, モーダル, Modal]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, DoDont, Usage } from '../../docs';
 import { Button } from '@nf/components/Button';
 import { Dialog, DialogClose } from '@nf/components/Dialog';
@@ -32,7 +39,9 @@ export const exampleCode = `
   />
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage
   use={[
@@ -50,7 +59,23 @@ export const exampleCode = `
   dont="主要アクションを左端に置く。"
 />
 
-## レイアウト
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Header](/components/header) | SP のメニューは右端のドロワー（Dialog）で開く |
+
+### 根拠
+
+- フォーカスの閉じ込め・Esc・戻り先は Base UI の Dialog に任せる。
+- 画面より高いときも、タイトルと操作のボタンを見えたままにする（値は[レイアウト](#レイアウト)）。
+- 現れ方は Motion の `swell`（大きな面が現れる）。影の始点と終点もその名前で決まる。
+
+参考：[Base UI Dialog](https://base-ui.com/react/components/dialog)
+
+## 使い方
+
+### レイアウト
 
 | 項目 | 値 |
 |---|---|
@@ -59,7 +84,7 @@ export const exampleCode = `
 | 画面より高いとき | タイトル・説明・フッターは固定。本文だけがスクロール |
 | 閉じるアニメーション中 | 背景と本体はタップを受けない |
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -78,7 +103,18 @@ export const exampleCode = `
 |---|---|---|---|
 | `render` | `ReactElement` | — | 閉じるボタンにする要素 |
 
-## Accessibility
+## アクセシビリティ
 
-- 表示中はフォーカスをダイアログ内に閉じ込める。閉じるとトリガーへ戻る。
-- Esc・閉じるボタン・背景クリックで閉じる。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 名前・役割 | Base UI Dialog。名前 = `title`、説明 = `description` | 4.1.2 |
+| フォーカス | 表示中はダイアログ内に閉じ込める。閉じるとトリガーへ戻る | 2.4.3 |
+| 閉じる | Esc・閉じるボタン（`aria-label="閉じる"`）・背景クリック | 2.1.1 |
+| フォーカスの表示 | 閉じるボタンに 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
+| 大きさ | 閉じるボタン = `--nf-component-control-m`（32〜48px） | 2.5.8 |
+| 文字と面 | 文字 = `surface-overlay-on-fill` × `surface-overlay-fill`。説明 = `on-surface-variant` 4.5:1 以上 | 1.4.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| `title` | 操作の内容が分かる言葉（必須） |
+| `footer` | 動詞で具体的なボタンのラベル |

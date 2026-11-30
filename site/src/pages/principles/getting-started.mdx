@@ -1,0 +1,137 @@
+---
+principles: [2]
+from: [/principles/overview]
+---
+import { PageHeader, Preview } from '../../docs';
+import { Button } from '@nf/components/Button';
+
+export const firstCode = `
+import '@nature-fusion/design-system/styles.css';
+import { Button } from '@nature-fusion/design-system';
+
+export function SaveForm() {
+  return <Button type="submit">保存する</Button>;
+}
+`;
+
+<PageHeader title="Getting started" lead="入れてから、最初の部品を置くまで。" />
+
+| 項目 | 値 |
+|---|---|
+| パッケージ | `@nature-fusion/design-system` |
+| 対象 | React 19 以上 |
+| 入口 | `@nature-fusion/design-system`（部品・トークン・`NatureTheme`。先頭に `"use client"`） |
+| 〃 | `@nature-fusion/design-system/server`（`modeScript`・`tokens`・`tailwindTokens`。`"use client"` なし） |
+| 〃 | `@nature-fusion/design-system/effects`（Effect） |
+
+## 入れ方
+
+git の依存（配布用ブランチ `dist` のコミットを固定）：
+
+```json
+{
+  "dependencies": {
+    "@nature-fusion/design-system": "github:gamatsume/nature-fusion-design-system#<dist ブランチのコミット>"
+  }
+}
+```
+
+最新の `dist` のコミット：[GitHub の dist ブランチ](https://github.com/gamatsume/nature-fusion-design-system/commits/dist)、または次の1行。
+
+```sh
+git ls-remote https://github.com/gamatsume/nature-fusion-design-system.git refs/heads/dist
+```
+
+| ブランチ | 中身 |
+|---|---|
+| `dist` | ビルド済み（`dist/`・`tokens/`・LICENSE・README・配布用の package.json）。`prepare` なし、devDependencies なし |
+| `main` | ソース。指すと `prepare` がビルドする（devDependencies も入る） |
+
+- Next.js：`transpilePackages` は不要。`dist/` はビルド済みの ESM で、JS から CSS を import しない。
+- lockfile には `git+ssh://` と記録される。SSH の鍵がなくても、npm が https に切り替えて入る。
+
+## CSS
+
+| 配布物 | 中身 |
+|---|---|
+| `styles.css` | トークン（`:root` / `[data-theme]` / `[data-mode]`）と部品・Effect の CSS |
+| `tokens.css` | トークンだけ |
+| `tailwind.css` | Tailwind v4 の `@theme inline`（名前はすべて `nf-`） |
+
+Tailwind なし：
+
+```tsx
+import '@nature-fusion/design-system/styles.css';
+```
+
+Tailwind v4：
+
+```css
+@import "tailwindcss";
+@import "@nature-fusion/design-system/styles.css" layer(components);
+@import "@nature-fusion/design-system/tailwind.css";
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+```
+
+順番と `layer(components)`：[Tailwind で使う](/guides/tailwind#css)。
+
+書体（Montserrat・Noto Sans JP）は読み込まない。読み込みは使う側：
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+JP:wght@100..900&display=swap" />
+```
+
+## Theme と Mode
+
+```html
+<html lang="ja" data-theme="moss" data-mode="light">
+```
+
+| 属性 | 値 | 未指定 |
+|---|---|---|
+| `data-theme` | `base` / `moss` / `ocean` | base |
+| `data-mode` | `light` / `dark`（`ocean` は `dark` のみ） | OS 設定 |
+
+描画前に `data-mode` を決める：`modeScript()`（`@nature-fusion/design-system/server`）。保存キーは [Mode Toggle](/dashboard/mode-toggle) と共通（既定 `nf-mode`）。
+
+```tsx
+// app/layout.tsx (Next.js App Router)
+import { modeScript } from '@nature-fusion/design-system/server';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ja" data-theme="moss" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: modeScript() }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+| `modeScript` の引数 | 定義 |
+|---|---|
+| `storageKey` | 保存した Mode のキー。既定 `nf-mode` |
+| `legacyStorageKey` | `storageKey` が空のときに読む旧いキー |
+| `theme` | `<html data-theme>` に書く Theme |
+| `themeStorageKey` | 保存した Theme のキー。値があれば `theme` より先に読む |
+| `resolveSystem` | 保存がないとき OS 設定で決める。既定 `true` |
+
+ページの一部だけ別の Theme・Mode：[`NatureTheme`](/themes/overview)。
+
+## 最初の部品
+
+<Preview code={firstCode}>
+  <Button type="submit">保存する</Button>
+</Preview>
+
+## 次に読む
+
+| ページ | 内容 |
+|---|---|
+| [原則](/principles/overview) | 命題と2つの原則 |
+| [Components](/components/overview) | サイト用・ダッシュボード用の部品 |
+| [Tailwind で使う](/guides/tailwind) | `nf-` のクラス名・移行の表 |
+| [変更履歴](/principles/changelog) | 版ごとの変更 |

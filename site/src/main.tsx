@@ -1,15 +1,16 @@
 import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
+import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'react-router';
 import '@nf/tokens/tokens.css';
 import './site.css';
-import { sections } from './nav';
+import { pages, redirects } from './nav';
 import { Layout } from './Layout';
 import { Home } from './Home';
-import { mdxComponents } from './docs';
+import { mdxComponents, PageMetaContext } from './docs';
 import { DemosIndex } from './demos/DemosIndex';
 import { DemoLoading, type DemoLayout } from './demos/DemoLoading';
 import type { ThemeName } from '@nf/tokens';
+import type { MDXProps } from 'mdx/types';
 
 const Kikyo = lazy(() => import('./demos/Kikyo'));
 const Playground = lazy(() => import('./playground/Playground'));
@@ -20,6 +21,12 @@ const demoPage = (Page: typeof Kikyo, theme: ThemeName, layout: DemoLayout) => (
     <Page />
   </Suspense>
 );
+
+/** Path redirect that keeps the query and the #heading. */
+function Redirect({ to }: { to: string }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: to, search, hash }} replace />;
+}
 
 /** Docs page / playground loading: a quiet skeleton in the content column. */
 const PageLoading = () => (
@@ -37,20 +44,29 @@ const router = createBrowserRouter(
       element: <Layout />,
       children: [
         { index: true, element: <Home /> },
-        ...sections.flatMap((section) => [
-          { path: section.id, element: <Navigate to={section.pages[0].slug} replace /> },
-          ...section.pages.map((page) => {
-            const Content = lazy(page.load);
+        ...pages.map((page) => {
+          // the page's frontmatter (principles / from) reaches its PageHeader
+          const Content = lazy(async () => {
+            const { default: Page, frontmatter } = await page.load();
             return {
-              path: `${section.id}/${page.slug}`,
-              element: (
-                <Suspense fallback={<PageLoading />}>
-                  <Content components={mdxComponents} />
-                </Suspense>
+              default: (props: MDXProps) => (
+                <PageMetaContext.Provider value={frontmatter}>
+                  <Page {...props} />
+                </PageMetaContext.Provider>
               ),
             };
-          }),
-        ]),
+          });
+          return {
+            path: page.path.slice(1),
+            element: (
+              <Suspense fallback={<PageLoading />}>
+                <Content components={mdxComponents} />
+              </Suspense>
+            ),
+          };
+        }),
+        // section indexes and old URLs (nav.ts)
+        ...Object.entries(redirects).map(([from, to]) => ({ path: from.slice(1), element: <Redirect to={to} /> })),
         { path: 'demos', element: <DemosIndex /> },
         {
           path: 'playground',

@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/color, /styles/shape]
+aliases: [ラジオボタン, Radio]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { RadioGroup, Radio } from '@nf/components/Radio';
 
@@ -24,7 +31,9 @@ export const example2Code = `
   </RadioGroup>
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage
   use={[
@@ -37,7 +46,22 @@ export const example2Code = `
   ]}
 />
 
-## 状態
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Select](/components/select) | 選択肢が6個以上 |
+| [Checkbox](/components/checkbox) | 複数を選ぶ |
+
+### 根拠
+
+- Tab をグループで1か所に止めるため、Base UI の RadioGroup を使う。
+
+参考：[WAI-ARIA APG Radio Group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/)
+
+## 使い方
+
+### 状態
 
 <Preview column code={example2Code}>
   <RadioGroup label="受け取り方法" defaultValue="home">
@@ -46,7 +70,7 @@ export const example2Code = `
   </RadioGroup>
 </Preview>
 
-## Props
+### Props
 
 | Component | Prop | Type | Default | Description |
 |---|---|---|---|---|
@@ -57,6 +81,15 @@ export const example2Code = `
 | `Radio` | `value` | `string` | — | 必須 |
 | `Radio` | `disabled` | `boolean` | `false` | 無効 |
 
-## Accessibility
+## アクセシビリティ
 
-- 矢印キーで選択移動。グループ名は `label` を関連付け。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 名前・役割 | Base UI RadioGroup。グループ名 = `label`（`aria-labelledby`）。各項目の名前 = ラベルの文字 | 4.1.2 |
+| キーボード | Tab でグループに入り、矢印キーで選択を移動（Base UI） | 2.1.1 |
+| フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
+| 枠線 | 円の枠（`outline`）× 地 = 3:1 以上 | 1.4.11 |
+
+| 使う側 | 定義 |
+|---|---|
+| `label` | 選ぶ内容が分かる言葉（必須） |

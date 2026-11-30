@@ -1,10 +1,12 @@
 import { useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react';
 import type { MDXComponents } from 'mdx/types';
-import { Link as RouterLink } from 'react-router';
+import { Link as RouterLink, useLocation } from 'react-router';
 import { breakpoints, colorPalettes, colorTones, ref, modes, themeModes, themeNames, themeTokens, tokens, type Mode, type ThemeName } from '@nf/tokens';
 import { NatureTheme, themeDefinitions } from '@nf/themes';
 import { Button } from '@nf/components/Button';
 import { getEffectDefinition, type ParamSpec } from '@nf/effects';
+import { Lineage, PageFacts } from './lineage';
+import type { PageMeta } from '../nav';
 import { effectTextContrast, fmt, layersOf, modesOf } from './effectContrast';
 // Token sources: used only to show which primitive each semantic token refers to.
 import colorSrc from '../../../tokens/semantic/color.json';
@@ -26,6 +28,9 @@ const themeSrc = Object.fromEntries(
 
 /* ---------- building blocks used inside .mdx pages ---------- */
 
+export { PageMetaContext } from './lineage';
+export { ObservationNote, NoteObservation, NoteWords, NoteValues } from './observation';
+
 export type Status = 'stable' | 'beta' | 'draft' | 'planned';
 const statusLabel: Record<Status, string> = {
   stable: 'Stable',
@@ -39,13 +44,28 @@ export function StatusBadge({ status }: { status: Status }) {
 }
 
 /** Page title block. */
-export function PageHeader({ title, lead, status }: { title: string; lead?: ReactNode; status?: Status }) {
+export function PageHeader({
+  title,
+  lead,
+  status,
+  meta,
+  eyebrow,
+}: {
+  title: string;
+  lead?: ReactNode;
+  status?: Status;
+  meta?: Partial<PageMeta>;
+  /** Title set small, above content that carries the page (Principles: the thesis). Still the page's h1. */
+  eyebrow?: boolean;
+}) {
   return (
     <header className="doc-header">
-      <h1>
+      <h1 data-eyebrow={eyebrow || undefined}>
         {title} {status && <StatusBadge status={status} />}
       </h1>
       {lead && <p className="doc-lead">{lead}</p>}
+      <PageFacts />
+      <Lineage meta={meta} />
     </header>
   );
 }
@@ -1185,18 +1205,42 @@ const plainText = (node: ReactNode): string =>
         : '';
 
 /** h2 / h3 of a page: id from the MDX plugin (site/remarkHeadingIds.ts) + "#" link to the section. */
+/** h2「原則 N　題」(principles page) → eyebrow "Principle 0N" above the title. The id stays the heading's text. */
+function principleHeading(tag: 'h2' | 'h3', children: ReactNode) {
+  const m = tag === 'h2' && typeof children === 'string' ? children.match(/^原則 (\d)\u3000(.+)$/) : null;
+  if (!m) return children;
+  return (
+    <>
+      <span className="doc-heading__eyebrow" lang="en" aria-hidden="true">
+        Principle {m[1].padStart(2, '0')}
+      </span>
+      <span className="site-visually-hidden">原則 {m[1]}　</span>
+      {m[2]}
+    </>
+  );
+}
+
 function DocHeading({ as: Tag, id, children, ...props }: ComponentPropsWithoutRef<'h2'> & { as: 'h2' | 'h3' }) {
-  // the page loads after the route: scroll to #id once this heading exists
+  // scroll to #id once this heading exists (the page loads after the route), and again when the hash changes
+  // to it later (a redirect of an old #anchor lands on a page that is already shown)
+  const { hash } = useLocation();
   useLayoutEffect(() => {
-    if (!id || decodeURIComponent(window.location.hash.slice(1)) !== id) return;
-    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
-    return () => cancelAnimationFrame(frame);
-  }, [id]);
+    let target = hash.slice(1);
+    try {
+      target = decodeURIComponent(target);
+    } catch {}
+    if (!id || target !== id) return;
+    // now (the heading exists), and once more after the rest of the page has laid out
+    const scroll = () => document.getElementById(id)?.scrollIntoView();
+    scroll();
+    const timer = setTimeout(scroll, 100);
+    return () => clearTimeout(timer);
+  }, [id, hash]);
   // the "#" link sits after the heading (not inside it): the heading's name stays its text
   return (
     <div className="doc-heading-row" data-level={Tag}>
       <Tag id={id} className="doc-heading" {...props}>
-        {children}
+        {principleHeading(Tag, children)}
       </Tag>
       {id && (
         <a className="doc-heading__anchor" href={`#${id}`} aria-label={`「${plainText(children)}」へのリンク`}>

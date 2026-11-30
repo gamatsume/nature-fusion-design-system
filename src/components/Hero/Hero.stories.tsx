@@ -9,7 +9,7 @@ const meta = {
   args: {
     eyebrow: 'Nature Fusion',
     title: '大きく、静かな海へ',
-    lead: '自然の情景をウェブサイトに溶け込ませるデザインシステム。',
+    lead: 'Nature, fused into design',
     actions: (
       <>
         <Button>はじめる</Button>

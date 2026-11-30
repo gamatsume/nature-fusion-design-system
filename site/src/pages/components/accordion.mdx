@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/typography, /styles/motion, /assets/icons]
+aliases: [アコーディオン, 開閉, Disclosure]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { Accordion, AccordionItem } from '@nf/components/Accordion';
 
@@ -24,7 +31,9 @@ export const example2Code = `
   </Accordion>
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage
   use={[
@@ -37,7 +46,22 @@ export const example2Code = `
   ]}
 />
 
-## 状態
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Tabs](/components/tabs) | 同じ階層の内容の切り替え。1つだけ表示 |
+
+### 根拠
+
+- 開閉・見出しとボタンの組み・キーボードは Base UI の Accordion に任せる。
+- 子は `AccordionItem` に限る。見出しと中身の組みを部品の側でそろえる。
+
+参考：[WAI-ARIA APG Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
+
+## 使い方
+
+### 状態
 
 <Preview column code={example2Code}>
   <Accordion multiple defaultValue={['shipping']}>
@@ -46,7 +70,7 @@ export const example2Code = `
   </Accordion>
 </Preview>
 
-## Props
+### Props
 
 | Component | Prop | Type | Default | Description |
 |---|---|---|---|---|
@@ -57,6 +81,15 @@ export const example2Code = `
 | `AccordionItem` | `value` | `string` | — | 項目の値 |
 | `AccordionItem` | `disabled` | `boolean` | `false` | 無効 |
 
-## Accessibility
+## アクセシビリティ
 
-- 見出し（`h3`）内のボタン。Enter / Space で開閉。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 構造 | 見出し（`h3`）の中のボタン（Base UI）。項目の名前 = `title` | 4.1.2 |
+| キーボード | Tab でフォーカス、Enter・Space で開閉 | 2.1.1 |
+| フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`） | 2.4.7 |
+| 大きさ | ボタンの高さ 56px 以上 | 2.5.8 |
+
+| 使う側 | 定義 |
+|---|---|
+| `title` | 内容が分かる言葉 |

@@ -1,0 +1,14 @@
+---
+principles: [2]
+from: [/principles/overview]
+---
+import { PageHeader } from '../../docs';
+import Changelog from '../../../../CHANGELOG.md';
+
+<PageHeader title="Changelog" lead="版ごとの変更と、互換の約束。" />
+
+<div className="doc-prose">
+
+<Changelog components={{ ...props.components, h1: () => null }} />
+
+</div>

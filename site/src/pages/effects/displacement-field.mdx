@@ -1,6 +1,17 @@
+---
+principles: [2]
+from: [/effects/particle-field]
+aliases: [ゆがみ, ディスプレイスメント]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader } from '../../docs';
 
 <PageHeader title="displacementField" status="beta" lead="自前の描画を、行ごとに波でずらす。" />
+
+## 使い方
+
+### 使用例
 
 ```tsx
 const ref = useRef<HTMLDivElement>(null);
@@ -16,7 +27,7 @@ const enabled = useDisplacementField(ref, {
 <div ref={ref} className="nf-effect" data-enabled={enabled || undefined} aria-hidden="true" />
 ```
 
-## 仕組み
+### 仕組み
 
 | 段階 | 定義 |
 |---|---|
@@ -28,7 +39,7 @@ const enabled = useDisplacementField(ref, {
 
 ゆがむのは `source` の描画だけ。ページの文字・画像はゆがまない。
 
-## Options
+### Options
 
 | Option | Type | 定義 |
 |---|---|---|
@@ -43,7 +54,7 @@ const enabled = useDisplacementField(ref, {
 | `allowTouch` / `allowReducedMotion` | `boolean` | タッチ端末 / 動きを減らす設定でも動かす。既定 `false` |
 | `still` | `boolean` | 1フレーム（t = 1.7s。波の曲がった瞬間）だけ描いて止まる |
 
-## API
+### API
 
 | 形 | 定義 |
 |---|---|
@@ -51,11 +62,16 @@ const enabled = useDisplacementField(ref, {
 | `useDisplacementField(ref, options)` | React。戻り値 = 有効かどうか |
 | `shimmer(y, t, wavelength)` | 波の値（−1〜1） |
 
-## 無効・停止
+## アクセシビリティ
 
 [particleField](/effects/particle-field) と同じ（Canvas・解像度・停止の条件は particleField の上に作る）。
 
-| 条件 | 動作 |
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
+| 停止 | 画面外・タブが非表示のときは描画しない | — |
+
+| 使う側 | 定義 |
 |---|---|
-| `prefers-reduced-motion: reduce`・`pointer: coarse` | 無効（`allow*` で解除） |
-| 画面外・タブが非表示 | 描画しない |
+| 要素 | 装飾なので `aria-hidden="true"` を付ける |

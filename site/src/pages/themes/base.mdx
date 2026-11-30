@@ -1,12 +1,38 @@
-import { PageHeader } from '../../docs';
+---
+principles: [1, 2]
+from: [/styles/color, /styles/light, /effects/komorebi]
+---
+import { PageHeader, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { ThemeSceneCard } from '../../ThemeScene';
 
 <PageHeader title="Base" status="beta" lead="紺桔梗を基準色にした、既定の Theme。" />
+
+<ThemeSceneCard theme="base" />
 
 | 項目 | 値 |
 |---|---|
 | 指定 | 属性なし / `<NatureTheme theme="base">` |
 | Mode | light / dark |
 | スタイル | [Styles](/styles/typography) の値そのまま |
+
+## 由来
+
+<ObservationNote>
+  <NoteObservation>
+    桔梗の花の、深く沈んだ青紫。日なたでは、光が斜め上から差し、影は短く柔らかい。
+
+    夜の暗がりでは、ものの下の影がいっそう濃く沈んで、形の重なりを見せる。
+  </NoteObservation>
+  <NoteWords>
+    紺桔梗 = 基準の色、光 = 斜め上から。暗い面では影が見えにくいので、dark の影は濃くする。
+  </NoteWords>
+  <NoteValues>
+    - [`--nf-color-primary-fill`](/styles/color#アクション) = light 300-15 #211E55（紺桔梗）/ dark 300-85
+    - [`--nf-light-angle`](/styles/light#light) = 27deg、[`--nf-light-softness`](/styles/light#light) = 1
+    - [`--nf-light-intensity`](/styles/light#light) = light 0.35 / dark 1
+    - 日なたの光 → [Komorebi](/effects/komorebi)
+  </NoteValues>
+</ObservationNote>
 
 ## 既定コンポーネント
 

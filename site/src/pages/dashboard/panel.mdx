@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/typography, /styles/spacing, /styles/light]
+aliases: [パネル, ウィジェット]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage, DoDont } from '../../docs';
 import { Panel } from '@nf/components/Panel';
 import { PanelEmphasisSample } from '../../docs/dashboard';
@@ -19,11 +26,28 @@ export const emptyCode = `
   <PanelEmphasisSample />
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage use={['ダッシュボードの1区画（タスク・予定・フィード・表）']} avoid={['一覧の1件とその詳細へのリンク（代わりに Card）']} />
 
-## 優先度（emphasis）
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Card](/components/card) | 一覧の1件とその詳細へのリンク |
+
+### 根拠
+
+- `emphasis` の3段（primary・default・quiet）は、区画が並ぶと、どれから見るかが伝わらない課題から足した。
+- 空のときの既定（`empty` を見出しの行に1行）は、空の区画が全幅の帯として場所を取る課題から決めた。
+
+参考：なし（このデザインシステムの判断）
+
+## 使い方
+
+### 優先度（emphasis）
 
 | emphasis | 見た目 | 用途 |
 |---|---|---|
@@ -33,7 +57,7 @@ export const emptyCode = `
 
 <DoDont do="primary は今日やること・期限のあるものだけ。" dont="全部の Panel を primary にする。" />
 
-## 空の表示
+### 空の表示
 
 `children` が空（`null`・`false`・`[]`）で `empty` があるとき、本文の代わりに表示。
 
@@ -47,7 +71,7 @@ export const emptyCode = `
   <Panel title="予定タスク" empty="今日の予定タスクなし" emptyLayout="block">{[]}</Panel>
 </Preview>
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -64,7 +88,15 @@ export const emptyCode = `
 - 高さ = 中身なり（行の高さに引き伸ばさない）。
 - 中の Tabs は左右の余白なし。
 
-## Accessibility
+## アクセシビリティ
 
-- `<section aria-labelledby>`：見出しが区画の名前。
-- 優先度は色だけでなく線の有無・見出しの大きさでも示す。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 名前・役割 | `<section aria-labelledby>`。見出しが区画の名前 | 1.3.1・4.1.2 |
+| 優先度 | 色だけでなく線の有無・見出しの大きさでも示す | 1.4.1 |
+| 文字と面 | 本文 = `surface-on-fill` × `surface-fill` 7:1 以上。控えめな文字 = `on-surface-variant` 4.5:1 以上 | 1.4.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| `title` | 区画の内容が分かる言葉 |
+| 見出しのレベル | ページの階層に合わせて指定 |

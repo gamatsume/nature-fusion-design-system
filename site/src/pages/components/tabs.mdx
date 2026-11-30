@@ -1,3 +1,10 @@
+---
+principles: [2]
+from: [/styles/color, /styles/motion, /styles/size]
+aliases: [タブ]
+revision: 1
+updated: 2026-12-01
+---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { Tabs } from '@nf/components/Tabs';
 
@@ -35,7 +42,9 @@ export const example2Code = `
   />
 </Preview>
 
-## 使いどころ
+## 概要
+
+### 使いどころ
 
 <Usage
   use={[
@@ -47,7 +56,24 @@ export const example2Code = `
   ]}
 />
 
-## 状態
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Link](/components/link) | ページ遷移 |
+| [Accordion](/components/accordion) | 見出しから必要な項目だけ開く。複数同時に開ける |
+
+### 根拠
+
+- タブの役割・左右キー・パネルとの結び付けは Base UI の Tabs に任せる。
+- 選択中は文字の色に加えて下の線（`--nf-component-indicator`）で示す。色だけに頼らない（WCAG 1.4.1）。
+- ボタン・入力欄と同じ高さのトークンを使う。同じ行に並べたとき、高さがそろう。
+
+参考：[Base UI Tabs](https://base-ui.com/react/components/tabs)
+
+## 使い方
+
+### 状態
 
 <Preview column code={example2Code}>
   <Tabs
@@ -59,7 +85,7 @@ export const example2Code = `
   />
 </Preview>
 
-## Props
+### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -68,6 +94,18 @@ export const example2Code = `
 | `onValueChange` | `(value: string) => void` | — | 変更時 |
 | `aria-label` | `string` | — | タブリストの名前 |
 
-## Accessibility
+## アクセシビリティ
 
-- 左右キーでタブ移動。Tab キーでパネルへ。
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 名前・役割 | Base UI Tabs。`tablist`（名前 = `aria-label`）・`tab`・`tabpanel` | 4.1.2 |
+| キーボード | 左右キーでタブ移動、Tab でパネルへ（Base UI） | 2.1.1 |
+| フォーカスの表示 | タブ・パネルに 2px の outline（`--nf-color-focus-ring`） | 2.4.7 |
+| 選択中 | `primary-fill` の文字＋下の 3px の線（色だけに頼らない） | 1.4.1 |
+| 文字 | 選択中でないタブ = `on-surface-variant` 4.5:1 以上 | 1.4.3 |
+| 大きさ | タブの高さ = `--nf-component-control-m`（32〜48px） | 2.5.8 |
+
+| 使う側 | 定義 |
+|---|---|
+| `aria-label` | タブリストの名前 |
+| `label` | 内容が分かる短い言葉 |

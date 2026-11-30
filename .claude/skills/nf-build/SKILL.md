@@ -26,10 +26,32 @@ src/components/<Name>/
   <Name>.css          .nf-<name> 系クラス。状態は Base UI の data-* 属性で書く
   <Name>.stories.tsx  全バリアント・状態・ライト / ダーク
   index.ts
-site/src/pages/components/<name>.mdx   ドキュメント（Preview / Props / ガイドライン / Accessibility）
+site/src/pages/components/<name>.mdx   ドキュメント（下の「部品ページの型」）
 site/src/nav.ts                         ページ登録
 src/index.ts                            export
 ```
+
+## 部品ページの型
+
+見本：`site/src/pages/components/button.mdx`。見出しで分ける（タブにしない：`#id` のリンク・検索・印刷のため）。
+
+```
+PageHeader（title・status・lead）＋ 代表の Preview
+## 概要
+  ### 使いどころ      <Usage use / avoid>
+  ### 関連            表：部品 | 違い（リンク）
+## 使い方
+  ### <Variant・Size・状態・構成など>   表・Preview・DoDont
+  ### Props          表 ＋ Base UI へのリンク
+## アクセシビリティ
+  表：項目 | 定義 | 達成基準（番号）
+  表：使う側 | 定義（ラベル・代替テキストなど、使う側が決めるもの）
+```
+
+- 節の名前と順は固定。中身のない節は置かない（関連・使う側は省いてよい）。
+- 部品ごとの見出しは「使い方」の h3。h4 以下は使わない。
+- 達成基準は番号だけ（名前は Accessibility のページ）。満たすと確かめたものだけ書く。
+- `#accessibility` へのリンクを壊さない：`nav.ts` の `anchorRedirects` に `'/<path>#accessibility': '/<path>#アクセシビリティ'`。
 
 ## 状態の表現
 

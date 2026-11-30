@@ -1,10 +1,25 @@
+---
+principles: [2]
+from: [/principles/overview]
+---
 import { PageHeader, BreakpointTable } from '../../docs';
 
 <PageHeader title="Breakpoints" status="beta" />
 
+## 原則
+
+- 画面幅の切り替えは、この表の値だけ。部品ごとに独自の幅で切り替えない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
+- SP の値から決め、広い画面では変わる値だけを足す。
+
+### 問い
+
+- この切り替えの幅は、表の値か。
+
+## 値
+
 <BreakpointTable />
 
-モバイルファースト。値のない大きいブレイクポイントは、ひとつ前の値を引き継ぐ。
+値のない大きいブレイクポイントは、ひとつ前の値を引き継ぐ。
 
 wide = ダッシュボードの Grid（Moss）だけが使う。
 

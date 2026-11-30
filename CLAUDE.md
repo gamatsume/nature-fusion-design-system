@@ -1,6 +1,6 @@
 # Nature Fusion Design System
 
-React + Base UI のウェブサイト用デザインシステム。
+React + Base UI のデザインシステム。Nature, fused into design.
 
 ## 制作ルール
 

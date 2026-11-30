@@ -1,4 +1,11 @@
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink } from '../../docs';
+---
+principles: [1, 2]
+from: [/styles/motion, /styles/color, /effects/ambient-timer]
+aliases: [稲妻, 雷]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Inazuma } from '@nf/effects';
 
@@ -13,9 +20,7 @@ import { Inazuma } from '@nf/effects';
 
 <PlaygroundLink name="inazuma" />
 
-```tsx
-<Hero title="…" effect={<Inazuma frequency={0.3} />} />
-```
+## 概要
 
 | 項目 | 値 |
 |---|---|
@@ -26,7 +31,32 @@ import { Inazuma } from '@nf/effects';
 | 間隔 | 平均 9s − 6.8s × `frequency`（`demo` では 2.6s）。最短 1.4s |
 | ポインタ | ポインタが上にあるとき、その近くへ落ちる。押すとその場所へ落ちる（最短の間隔は同じ）。切替 = `interaction` |
 
-## 表現
+### 由来
+
+<ObservationNote>
+  <NoteObservation>
+    遠い雷雨の夜。雲の中がときどき光り、稲光は一瞬で走って枝分かれし、残像を残して消える。
+  </NoteObservation>
+  <NoteWords>
+    間（ときどき）・一瞬・枝分かれ・残像。光る回数は数えて上限を決める（光の安全）。
+  </NoteWords>
+  <NoteValues>
+    - [`frequency`](#props) = 0.35 → 平均の間隔 9s − 6.8s × 0.35。最短 1.4s
+    - 立ち上がり 30ms、減衰 = [`motion`](#props)（`swell`）の duration × 0.9、稲光の残像 = その 1.8 倍
+    - [`branches`](#props) = 0.5、[`intensity`](#props) = 0.6（雲間の光は最大 10% × intensity）
+    - 1回の落雷で点滅は最大 2 回（[光の安全](#光の安全)）
+  </NoteValues>
+</ObservationNote>
+
+## 使い方
+
+### 使用例
+
+```tsx
+<Hero title="…" effect={<Inazuma frequency={0.3} />} />
+```
+
+### 表現
 
 | 層 | 定義 |
 |---|---|
@@ -34,7 +64,7 @@ import { Inazuma } from '@nf/effects';
 | 稲光 | 雲から落ちるギザギザの線（太さ 2.2px、光の輪 10px）と枝（`branches`）。不透明度 最大 90% × `intensity`。遠くの稲光は 0.6 倍の太さ・半分の濃さ |
 | 減衰 | 立ち上がり 30ms、減衰 = `motion` の duration × 0.9（稲光はその 1.8 倍で残像） |
 
-## 光の安全
+### 光の安全
 
 | 項目 | 値 |
 |---|---|
@@ -42,11 +72,11 @@ import { Inazuma } from '@nf/effects';
 | ページ全体 | 間隔の下限 = ページ内の全 Inazuma で共有 |
 | 明るさの変化 | 面の光は不透明度 10% まで |
 
-## プリセット
+### プリセット
 
 <EffectPresetsTable name="inazuma" />
 
-## 本文のコントラスト
+### 本文のコントラスト
 
 Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める。
 
@@ -54,10 +84,23 @@ Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effec
 
 <EffectContrastTable name="inazuma" />
 
-## Props
+### Props
 
 <EffectParamsTable name="inazuma" />
 
-## Accessibility
+## アクセシビリティ
 
 [Effects の共通ルール](/effects/overview)。
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 読み上げ | `aria-hidden="true"`（装飾） | 1.1.1 |
+| 操作 | `pointer-events: none` | — |
+| 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
+| 文字（Hero 内） | 本文の列で Effect を 15% に弱める。見出し = `surface-on-fill`・本文 = `on-surface-variant` 4.5:1 以上（既定値・全プリセット。`check:effects`） | 1.4.3 |
+| 点滅 | 1回の落雷で最大 2 回。落雷どうしは 1.4s 以上空ける（ページ内の全 Inazuma で共有）→ 1秒に 2 回まで | 2.3.1 |
+
+| 使う側 | 定義 |
+|---|---|
+| 強さ・量 | 既定値・プリセットより上げたら、本文のコントラストを測る |

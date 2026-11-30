@@ -1,4 +1,11 @@
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink } from '../../docs';
+---
+principles: [1, 2]
+from: [/styles/motion, /styles/color, /effects/particle-field]
+aliases: [雪]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Yuki } from '@nf/effects';
 
@@ -13,9 +20,7 @@ import { Yuki } from '@nf/effects';
 
 <PlaygroundLink name="yuki" />
 
-```tsx
-<Hero title="…" effect={<Yuki density={0.6} />} />
-```
+## 概要
 
 | 項目 | 値 |
 |---|---|
@@ -25,7 +30,34 @@ import { Yuki } from '@nf/effects';
 | 粒の数 | 1,900px² あたり 1 × `density`（上限 700） |
 | ポインタ | 半径 120px（奥の粒は 72px）の内側の粒を外へ押し、ポインタの動く向きへ流す。追従 = `motion` |
 
-## 表現
+### 由来
+
+<ObservationNote>
+  <NoteObservation>
+    降る雪は、手前の粒ほど大きく速く、奥の粒は小さくゆっくり落ちる。風に流され、左右に揺れる。
+  </NoteObservation>
+  <NoteWords>
+    奥行き・ゆれ・流れ。奥行き d 1つで、大きさ・速さ・濃さをそろえて変える。
+  </NoteWords>
+  <NoteValues>
+    - 半径 (0.8 + 2.6d) × [`size`](#props) px
+    - 落下 (16 + 46d) × [`speed`](#props) px/s
+    - 不透明度 (0.4 + 0.6d) × [`opacity`](#props)（0.6）
+    - [`wind`](#props) = 0.15、粒 = 1,900px² あたり 1 × [`density`](#props)（0.5）
+    - ポインタ = 半径 120 × (0.6 + 0.6d) px（奥 72〜手前 144px）、追従 [`motion`](#props) = `current`
+    - プリセット = 粉雪・ぼたん雪・吹雪（[プリセット](#プリセット)）
+  </NoteValues>
+</ObservationNote>
+
+## 使い方
+
+### 使用例
+
+```tsx
+<Hero title="…" effect={<Yuki density={0.6} />} />
+```
+
+### 表現
 
 | 層 | 定義 |
 |---|---|
@@ -33,11 +65,11 @@ import { Yuki } from '@nf/effects';
 | 色（dark） | `color` |
 | 色（light） | 白い粒（`surface-fill`）＋ `color` の柔らかい縁（半径 1.35 倍・不透明度 45%） |
 
-## プリセット
+### プリセット
 
 <EffectPresetsTable name="yuki" />
 
-## 本文のコントラスト
+### 本文のコントラスト
 
 Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める。
 
@@ -45,10 +77,22 @@ Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effec
 
 <EffectContrastTable name="yuki" />
 
-## Props
+### Props
 
 <EffectParamsTable name="yuki" />
 
-## Accessibility
+## アクセシビリティ
 
 [Effects の共通ルール](/effects/overview)。
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 読み上げ | `aria-hidden="true"`（装飾） | 1.1.1 |
+| 操作 | `pointer-events: none` | — |
+| 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
+| 文字（Hero 内） | 本文の列で Effect を 15% に弱める。見出し = `surface-on-fill`・本文 = `on-surface-variant` 4.5:1 以上（既定値・全プリセット。`check:effects`） | 1.4.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| 強さ・量 | 既定値・プリセットより上げたら、本文のコントラストを測る |

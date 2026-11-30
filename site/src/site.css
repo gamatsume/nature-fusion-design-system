@@ -97,6 +97,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .site-sections__link:hover { color: var(--site-text); }
 .site-sections__link.active { color: var(--site-accent); background: var(--site-accent-soft); }
 .site-sections__pages { display: none; }
+/* Playground: apart from the sections (pc: right of the bar, before the appearance switch) */
+.site-sections__playground { flex-shrink: 0; white-space: nowrap; }
+.site-sections__playground[data-sp] { display: none; }
 .site-menu-button { display: none; }
 .site-menu-scrim { display: none; }
 
@@ -157,6 +160,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .site-appearance .site-theme[data-text] button { width: auto; padding-inline: var(--nf-spacing-component-m); }
 .site-appearance__label { color: var(--site-muted); font-size: var(--nf-typescale-label-sm-size); font-weight: 600; }
 .site-sections__theme { display: flex; align-items: center; gap: var(--nf-spacing-3xs); }
+.site-theme__note { color: var(--site-muted); font-size: var(--nf-typescale-label-sm-size); }
+.site-appearance .site-theme__note { grid-column: 2; margin-top: calc(-1 * var(--nf-spacing-component-s)); }
+.site-sections__theme .site-theme__note { flex-basis: 100%; }
+/* SP / tablet menu: About・Getting started above the sections */
+.site-sections__quick { display: none; }
 .site-visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
@@ -167,6 +175,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .site-sidebar {
   flex: 0 0 var(--site-sidebar-w);
   position: sticky; top: var(--site-header-h); align-self: flex-start;
+  /* long sections (Components): the list scrolls on its own */
+  max-height: calc(100vh - var(--site-header-h)); overflow-y: auto; overscroll-behavior: contain;
   padding: var(--nf-spacing-s) var(--nf-spacing-xs);
   font-size: var(--nf-typescale-body-sm-size);
 }
@@ -174,7 +184,12 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   margin: 0 0 var(--nf-spacing-3xs); font-weight: 700; color: var(--site-muted);
   font-size: var(--nf-typescale-label-sm-size); text-transform: uppercase; letter-spacing: var(--nf-letter-spacing-wider);
 }
-.site-sidebar ul, .site-sections__pages { list-style: none; margin: 0; padding: 0; }
+.site-sidebar ul, .site-sections__pages ul { list-style: none; margin: 0; padding: 0; }
+.site-page-group + .site-page-group { margin-top: var(--nf-spacing-2xs); }
+.site-page-group__label {
+  margin: 0 0 var(--nf-spacing-4xs); padding-inline: var(--nf-spacing-3xs);
+  color: var(--site-muted); font-size: var(--nf-typescale-label-sm-size); font-weight: 600;
+}
 .site-sidebar a, .site-sections__pages a {
   display: block; padding: var(--nf-spacing-4xs) var(--nf-spacing-3xs); border-radius: 6px;
   color: var(--site-text); text-decoration: none;
@@ -223,6 +238,20 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 /* SP / tablet: sections, theme and mode go into a toggle menu */
 @media (max-width: 1023px) {
   .site-appearance-slot { display: none; }
+  .site-sections__playground[data-pc] { display: none; }
+  .site-sections__quick {
+    display: flex; flex-wrap: wrap; gap: 0 var(--nf-spacing-xs);
+    margin-bottom: var(--nf-spacing-3xs); padding-bottom: var(--nf-spacing-3xs); border-bottom: 1px solid var(--site-border);
+  }
+  .site-sections__quick a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    color: var(--site-text); font-size: var(--nf-typescale-body-sm-size); text-decoration: none;
+  }
+  .site-sections__quick a.active { color: var(--site-accent); font-weight: 600; }
+  .site-sections__playground[data-sp] {
+    display: block; margin-top: var(--nf-spacing-3xs); padding-top: var(--nf-spacing-3xs);
+    border-top: 1px solid var(--site-border); border-radius: 0;
+  }
   .site-menu-button {
     display: block; flex-shrink: 0; margin-left: auto; font: inherit; font-size: var(--nf-typescale-body-sm-size);
     padding: var(--nf-spacing-4xs) var(--nf-spacing-2xs); border: 1px solid var(--site-border);
@@ -230,7 +259,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   }
   .site-sections {
     display: none; position: absolute; top: var(--site-header-h); left: 0; right: 0;
-    flex-direction: column; align-items: stretch; gap: 0; padding: var(--nf-spacing-2xs) var(--nf-spacing-xs);
+    flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: var(--nf-spacing-2xs) var(--nf-spacing-xs);
     background: var(--site-surface); border-bottom: 1px solid var(--site-border);
     max-height: calc(100vh - var(--site-header-h)); overflow-y: auto;
   }
@@ -238,6 +267,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   /* link text aligns with the logo; the pill extends outward */
   .site-sections__link { margin-inline: calc(-1 * var(--nf-spacing-2xs)); }
   .site-sections__pages a { margin-inline: calc(-1 * var(--nf-spacing-3xs)); }
+  .site-sections__pages .site-page-group__label { padding-inline: 0; }
   .site-menu-scrim {
     display: block; position: fixed; inset: var(--site-header-h) 0 0; z-index: 55;
     background: color-mix(in srgb, var(--nf-color-scrim) var(--nf-opacity-scrim), transparent);
@@ -257,32 +287,28 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
     display: block; margin-top: var(--nf-spacing-3xs); padding-top: var(--nf-spacing-3xs);
     border-top: 1px solid var(--site-border);
   }
+  .site-sections__pages summary {
+    display: flex; align-items: center; justify-content: space-between; min-height: 44px;
+    color: var(--site-text); font-size: var(--nf-typescale-body-md-size); font-weight: 600; cursor: pointer;
+    list-style: none;
+  }
+  .site-sections__pages summary::-webkit-details-marker { display: none; }
+  .site-sections__pages summary::after {
+    content: ''; width: 8px; height: 8px; margin-inline-end: var(--nf-spacing-3xs);
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    rotate: 45deg; translate: 0 -2px;
+    transition: rotate var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
+  }
+  .site-sections__pages[open] summary::after { rotate: 225deg; translate: 0 2px; }
+  .site-sections__pages summary:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 2px; border-radius: 4px; }
+  /* sections: body size, text color; pages: smaller, muted */
+  .site-sections > .site-sections__link { font-size: var(--nf-typescale-body-md-size); }
+  .site-sections > .site-sections__link:not(.active) { color: var(--site-text); }
+  .site-sections__pages a { color: var(--site-muted); font-size: var(--nf-typescale-body-sm-size); }
   .site-sidebar { display: none; }
 }
 
-/* ---------- home ---------- */
-.home-hero { padding: var(--nf-spacing-l) 0 var(--nf-spacing-m); }
-.home-hero__eyebrow {
-  margin: 0; color: var(--site-muted); font-size: var(--nf-typescale-body-sm-size);
-  text-transform: uppercase; letter-spacing: var(--nf-letter-spacing-wider);
-}
-.site-main .home-hero h1 {
-  margin: 0; font-size: min(var(--nf-typescale-display-lg-size), 12vw);
-  line-height: 1; letter-spacing: var(--nf-letter-spacing-tight);
-}
-.home-hero__lead { font-size: var(--nf-typescale-title-lg-size); color: var(--site-muted); margin: var(--nf-spacing-xs) 0 0; }
-.home-cards {
-  list-style: none; margin: 0; padding: 0; display: grid; gap: var(--nf-spacing-2xs);
-  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
-}
-.home-card {
-  display: block; height: 100%; padding: var(--nf-spacing-xs);
-  background: var(--site-surface); border: 1px solid var(--site-border); border-radius: 16px;
-  color: inherit; text-decoration: none; transition: border-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
-}
-.home-card:hover { border-color: var(--site-accent); }
-.site-main .home-card h2 { margin: 0 0 var(--nf-spacing-3xs); font-size: var(--nf-typescale-title-lg-size); }
-.home-card p { margin: 0; color: var(--site-muted); font-size: var(--nf-typescale-body-sm-size); }
+/* ---------- home: site/src/home.css ---------- */
 
 /* ---------- doc content ---------- */
 :where(.site-main) h1 { font-size: var(--nf-typescale-headline-size); line-height: 1.3; margin: 0; }
@@ -307,7 +333,99 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .doc-header { margin-bottom: var(--nf-spacing-s); }
 .doc-header h1 { display: flex; align-items: center; gap: var(--nf-spacing-2xs); flex-wrap: wrap; }
 .doc-lead { font-size: var(--nf-typescale-title-md-size); color: var(--site-muted); margin: var(--nf-spacing-3xs) 0 0; }
+/* inheritance: 受け継ぐ原則 ／ 上の層 (frontmatter principles / from) */
+.doc-lineage {
+  display: flex; flex-wrap: wrap; gap: var(--nf-spacing-3xs) var(--nf-spacing-xs);
+  margin: var(--nf-spacing-2xs) 0 0;
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-md-size); line-height: var(--nf-typescale-label-md-line-height);
+}
+.doc-lineage > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--nf-spacing-3xs); }
+/* 別名・改訂 (component / Effect pages): one quiet line above the lineage */
+.doc-facts {
+  display: flex; flex-wrap: wrap; gap: var(--nf-spacing-4xs) var(--nf-spacing-xs);
+  margin: var(--nf-spacing-2xs) 0 0;
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-md-size); line-height: var(--nf-typescale-label-md-line-height);
+}
+.doc-facts > div { display: flex; gap: var(--nf-spacing-3xs); }
+.doc-facts dt { font-weight: 600; }
+.doc-facts dd { margin: 0; }
+/* the label as a small band */
+.doc-lineage dt {
+  padding: 0 var(--nf-spacing-3xs); border-radius: var(--nf-shape-corner-xs);
+  background: var(--nf-color-surface-container-fill); color: var(--nf-color-surface-container-on-fill);
+  font-size: var(--nf-typescale-label-sm-size); font-weight: 600;
+}
+.doc-lineage dd { margin: 0; }
+/* SP: one row each; links are 44px tall targets */
+@media (max-width: 767px) {
+  .doc-lineage { flex-direction: column; gap: 0; }
+  .doc-lineage a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+.doc-lineage a { color: inherit; text-underline-offset: 0.2em; }
+.doc-lineage a:hover { color: var(--site-accent); }
 .doc-muted { color: var(--site-muted); }
+
+/* Principles: the thesis above principle 1・2 */
+/* About・Principles・Accessibility: long cells wrap (the first column stays on one line) */
+.doc-prose .doc-table td { white-space: normal; }
+.doc-prose .doc-table td:first-child { white-space: nowrap; }
+
+.doc-thesis {
+  /* a door: a thin rule above, set like the top page's thesis; the rule of the first h2 closes it */
+  margin: var(--nf-spacing-s) 0 0; padding: var(--nf-spacing-2xl) 0 var(--nf-spacing-xs);
+  border-top: 1px solid var(--site-border);
+}
+.doc-thesis .doc-thesis__intro { margin-top: var(--nf-spacing-m); }
+.doc-thesis p { margin: 0; }
+.site-main .doc-thesis__title {
+  font-size: var(--nf-typescale-display-sm-size); font-weight: var(--nf-font-weight-regular);
+  line-height: 1.3; letter-spacing: var(--nf-letter-spacing-wide);
+}
+.doc-thesis__title span { display: inline-block; }
+.doc-thesis .doc-thesis__en { margin-top: var(--nf-spacing-3xs); color: var(--site-muted); font-size: var(--nf-typescale-title-md-size); letter-spacing: var(--nf-letter-spacing-wide); }
+.doc-thesis .doc-thesis__body { margin-top: var(--nf-spacing-s); font-size: var(--nf-typescale-body-lg-size); line-height: 2; word-break: auto-phrase; }
+/* 10. the principles page: a readable measure */
+/* text column 40em; wide column (thesis: one sentence per line on pc, tables) 46em */
+.doc-prose--narrow > p, .doc-prose--narrow > ul, .doc-prose--narrow > .doc-heading-row { max-width: 40em; }
+.doc-prose--narrow > .doc-thesis, .doc-prose--narrow > .doc-table-wrap { max-width: 46em; }
+.doc-prose--narrow .doc-thesis__intro { max-width: 40em; }
+/* page title as a small eyebrow (the page's h1 stays; the thesis below carries the page) */
+.site-main .doc-header h1[data-eyebrow] {
+  color: var(--site-muted); font-size: var(--nf-typescale-label-md-size); font-weight: 600;
+  text-transform: uppercase; letter-spacing: var(--nf-letter-spacing-widest);
+}
+/* 読み物のページ (.doc-prose): h2 = the title of a new part (rule + room xl); 原則 N → eyebrow above the title */
+.doc-prose .doc-heading-row[data-level='h2'] {
+  margin: var(--nf-spacing-xl) 0 var(--nf-spacing-2xs); padding-top: var(--nf-spacing-xl);
+  border-top: 1px solid var(--site-border);
+}
+.site-main .doc-prose .doc-heading-row > h2.doc-heading {
+  color: var(--site-text); font-size: var(--nf-typescale-title-lg-size); font-weight: var(--nf-font-weight-semibold);
+  text-transform: none; letter-spacing: normal;
+}
+.doc-heading__eyebrow {
+  display: block; margin-bottom: var(--nf-spacing-3xs);
+  color: var(--site-muted); font-size: var(--nf-typescale-label-md-size); font-weight: 600;
+  text-transform: uppercase; letter-spacing: var(--nf-letter-spacing-widest);
+}
+/* 11・12. 問い (principles) and 原則 (Style pages): a quiet block with a line on the left, like the observation note */
+.doc-heading-row:has(> h3[id^='問い']) + ul,
+.doc-heading-row:has(> h2#原則) + ul {
+  margin: var(--nf-spacing-2xs) 0; padding: var(--nf-spacing-3xs) 0 var(--nf-spacing-3xs) calc(var(--nf-spacing-xs) + 1.2em);
+  border-left: 1px solid var(--site-border); color: var(--site-muted);
+  font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height);
+}
+/* the 問い heading itself: small, like the block it introduces */
+.doc-heading-row:has(> h3[id^='問い']) { margin: var(--nf-spacing-xs) 0 0; }
+.site-main .doc-heading-row > h3.doc-heading[id^='問い'] {
+  color: var(--site-muted); font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-font-weight-semibold);
+}
+.doc-heading-row:has(> h3[id^='問い']) + ul li + li,
+.doc-heading-row:has(> h2#原則) + ul li + li { margin-top: var(--nf-spacing-4xs); }
+/* 14. lists: same spacing for tight and loose items */
+.doc-prose li > p { margin: 0; }
 
 .doc-badge {
   display: inline-block; font-size: var(--nf-typescale-label-sm-size); font-weight: 600; line-height: 1;
@@ -481,6 +599,16 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 
 /* ---------- usage / details / swatch demo ---------- */
+/* Observation note (由来): one step quieter than body text */
+.doc-observation { margin: var(--nf-spacing-2xs) 0; padding-left: var(--nf-spacing-xs); border-left: 1px solid var(--site-border); color: var(--site-muted); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }
+.doc-observation__step { display: grid; grid-template-columns: 3em 1fr; gap: var(--nf-spacing-xs); padding: var(--nf-spacing-3xs) 0; }
+.doc-observation dt { font-size: var(--nf-typescale-label-sm-size); font-weight: var(--nf-typescale-label-sm-weight); line-height: inherit; letter-spacing: var(--nf-letter-spacing-wide); }
+.doc-observation dd { margin: 0; min-width: 0; }
+.doc-observation dd > :first-child { margin-top: 0; }
+.doc-observation dd > :last-child { margin-bottom: 0; }
+.doc-observation dd ul { padding-left: 1.2em; }
+.site-main .doc-observation :not(pre) > code { background: none; padding: 0; color: inherit; }
+.doc-observation dd li + li { margin-top: var(--nf-spacing-4xs); }
 .doc-usage { display: grid; gap: var(--nf-spacing-2xs); grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); margin: var(--nf-spacing-2xs) 0; }
 .doc-usage > div { padding: var(--nf-spacing-2xs); border-radius: var(--nf-shape-corner-s); background: var(--site-surface); }
 .doc-usage strong { display: block; }
@@ -769,8 +897,23 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 @media (hover: none) {
   .doc-heading__anchor { opacity: 0.6; }
 }
-.doc-heading-row[data-level='h2'] { margin: var(--nf-spacing-m) 0 var(--nf-spacing-2xs); }
+/*
+ * Two page types (WRITING_RULES.md「ページの型」):
+ *   参照のページ (default): h2 = a divider (rule + room + small spaced label); h3 = the title of a block. Holds in Moss too
+ *   読み物のページ (.doc-prose: 原則・About・Accessibility・変更履歴): h2 = a title (see .doc-prose rules)
+ */
+.doc-heading-row[data-level='h2'] {
+  margin: var(--nf-spacing-l) 0 var(--nf-spacing-xs); padding-top: var(--nf-spacing-xs);
+  border-top: 1px solid var(--site-border);
+}
+.site-main .doc-heading-row > h2.doc-heading {
+  color: var(--site-muted); font-size: var(--nf-typescale-label-md-size); line-height: var(--nf-typescale-label-md-line-height);
+  font-weight: var(--nf-font-weight-semibold); letter-spacing: var(--nf-letter-spacing-wider);
+}
 .doc-heading-row[data-level='h3'] { margin: var(--nf-spacing-s) 0 var(--nf-spacing-3xs); }
+.site-main .doc-heading-row > h3.doc-heading { font-size: var(--nf-typescale-title-md-size); font-weight: var(--nf-font-weight-semibold); }
+/* a block right under a divider: no second gap */
+.doc-heading-row[data-level='h2'] + .doc-heading-row[data-level='h3'] { margin-top: var(--nf-spacing-2xs); }
 .site-main .doc-heading-row > .doc-heading { margin: 0; min-width: 0; }
 .doc-heading__anchor:hover { color: var(--site-accent); }
 .doc-heading__anchor:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }

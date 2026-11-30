@@ -8,8 +8,8 @@ koon-dashboard（Next.js 16 / Tailwind v4）側の作業用。DS 側の参照先
 |---|---|---|
 | Theme | `moss`（light / dark。本文 14px・操作部品 28〜32px・Grid 1 / 2 / 3 / 6 列・最大 1600px） | `tokens/themes/moss.json`、サイト：Themes → Moss |
 | Tailwind の橋渡し | `@nature-fusion/design-system/tailwind.css`（すべて `nf-` で始まる名前を**足す**。Tailwind 既定は変えない） | `src/tokens/tailwind.css`（生成物）→ `dist/tailwind.css` |
-| 部品 | AppHeader / AppHeaderLink / ModeToggle / Panel / DashboardGrid / Pager / Badge / Tag / Table / DateGrid / BarChart / Sparkline / Stat / StatGroup / EmptyState / MetaLine / Checklist / ChecklistItem / Prose（`.nf-prose`） | `src/components/*`、サイト：Dashboard |
-| 描画前スクリプト | `modeScript({ storageKey, legacyStorageKey })`。import 先は `@nature-fusion/design-system/server`（`"use client"` なし。layout.tsx から呼べる） | `src/themes/modeScript.ts`、`src/server.ts`、サイト：Dashboard → Mode Toggle |
+| 部品 | AppHeader / AppHeaderLink / ModeToggle / Panel / DashboardGrid / Pager / Badge / Tag / Table / DateGrid / BarChart / Sparkline / Stat / StatGroup / EmptyState / MetaLine / Checklist / ChecklistItem / Prose（`.nf-prose`） | `src/components/*`、サイト：Components → ダッシュボード用 |
+| 描画前スクリプト | `modeScript({ storageKey, legacyStorageKey })`。import 先は `@nature-fusion/design-system/server`（`"use client"` なし。layout.tsx から呼べる） | `src/themes/modeScript.ts`、`src/server.ts`、サイト：Components → ダッシュボード用 → Mode Toggle |
 | デモ | 苔庭の手帳（`/demos/kokeniwa`） | `site/src/demos/Kokeniwa.tsx` |
 
 - 列の切り替わり：moss は 768px で 2列、1024px で 3列、1280px で 6列。koon の今の SortableGrid（`lg` 1024px で 3列、`xl` 1280px で 6列）と同じ。違いは 768〜1023px が 1列から 2列になることだけ。span（1〜6）は 列数 × span ÷ 6 を切り上げ。
@@ -152,7 +152,7 @@ koon に残すもの：ViewCard の出し分け、HabitCard 全体の組み立�
 | R-004 | 幅 1024px 固定 | Moss の Grid：最大 1600px、1 / 2 / 3 / 6 列 |
 | R-006 | 「2026-W31」が2回 | Pager のラベルと Panel の見出しを分ける（本文の見出しは Prose で小さく） |
 | R-007 | 優先度が伝わらない | Panel の `emphasis`：primary（緑の線・濃い枠・大きい見出し）/ default / quiet |
-| R-008 | フィードの要約が小さい灰色 | 要約は本文の大きさ・色（`text-nf-body-md text-nf-on-surface`）、メタだけ MetaLine で副文 |
+| R-008 | フィードの要約が小さい灰色 | 要約は本文の大きさ・色（`text-nf-body-md text-nf-on-surface`）、メタだけ MetaLine で小さく控えめな色 |
 | R-009 | リンクの青だけ浮く | リンク = アクセントと同じ苔の緑＋下線 |
 | R-023 | テーマ切り替えを全ページに | AppHeader の `tools` に ModeToggle（共通ヘッダー） |
 
