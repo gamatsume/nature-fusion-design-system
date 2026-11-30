@@ -31,6 +31,7 @@ export const code = `
 | `nav` | `AppHeaderLink` の並び。`<nav>` で囲む |
 | `tools` | 右端。ModeToggle・更新ボタン・今後の Theme 切り替え |
 
+- ページ全体の見出しとして1ページに1つ。`sticky` の AppHeader が高さの変数（`--nf-app-header-height`）を書く（複数あるときは最初に描かれたもの）。
 - 幅 = Grid の最大幅 + 余白（本文と同じ左右の端）。
 - 狭い画面（< 768px）：1段目 = 見出し＋ツール、2段目 = ナビ。
 - 狭い画面のツール：`.nf-tool-label` の文字を見た目から隠す（アイコン＋アクセシブルネーム、ModeToggle は対応済み）。

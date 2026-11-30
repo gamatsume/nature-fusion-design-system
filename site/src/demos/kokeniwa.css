@@ -69,3 +69,6 @@
 
 /* yearly plan: the monthly share under the price, quieter */
 .kk-sub-per { display: block; color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }
+
+.kk-habit__month { display: flex; flex-direction: column; gap: var(--nf-spacing-component-s); }
+.kk-habit__picked { color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }

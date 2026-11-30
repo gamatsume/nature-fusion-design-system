@@ -18,7 +18,7 @@ export interface PanelProps {
    * default: framed. quiet: no frame, smaller title (reference, quotes).
    */
   emphasis?: PanelEmphasis;
-  /** Shown instead of the body when children is empty (null, false, []). */
+  /** Shown instead of the body when children is empty (null, false, []). Text (string / number) is wrapped in EmptyState; anything else is shown as is. */
   empty?: ReactNode;
   /** inline (default): the empty message joins the heading row; the panel is one line tall. block: in the body. */
   emptyLayout?: 'inline' | 'block';
@@ -49,6 +49,9 @@ export function Panel({
   const Heading = `h${headingLevel}` as const;
   const showEmpty = empty !== undefined && isEmpty(children);
   const inlineEmpty = showEmpty && emptyLayout === 'inline';
+  // text (string / number) → EmptyState; anything else (element, array, fragment) as is:
+  // no EmptyState inside EmptyState (<p> > <div>)
+  const emptyIsElement = !(typeof empty === 'string' || typeof empty === 'number');
   return (
     <section
       id={id}
@@ -62,11 +65,12 @@ export function Panel({
           {title}
         </Heading>
         {meta && <span className="nf-panel__meta">{meta}</span>}
-        {inlineEmpty && <EmptyState className="nf-panel__empty">{empty}</EmptyState>}
+        {inlineEmpty &&
+          (emptyIsElement ? <div className="nf-panel__empty">{empty}</div> : <EmptyState className="nf-panel__empty">{empty}</EmptyState>)}
         {actions && <div className="nf-panel__actions">{actions}</div>}
       </div>
       {!inlineEmpty && (
-        <div className="nf-panel__body">{showEmpty ? <EmptyState size="block">{empty}</EmptyState> : children}</div>
+        <div className="nf-panel__body">{showEmpty ? emptyIsElement ? empty : <EmptyState size="block">{empty}</EmptyState> : children}</div>
       )}
       {footer && <div className="nf-panel__footer">{footer}</div>}
     </section>

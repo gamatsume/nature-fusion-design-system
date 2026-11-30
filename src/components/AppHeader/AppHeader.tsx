@@ -21,6 +21,13 @@ export interface AppHeaderProps {
   className?: string;
 }
 
+/**
+ * Sticky headers on the page, in mount order. Only the first writes --nf-app-header-height;
+ * when it leaves, the next one takes over (or the variable is removed).
+ */
+const stickyHeaders: { el: HTMLElement; write: () => void }[] = [];
+const HEIGHT_VAR = '--nf-app-header-height';
+
 /** Thin header for dashboards: title, navigation, tools. Width follows the grid (max-width + margin). */
 export function AppHeader({ title, subtitle, headingLevel = 1, nav, navLabel = 'メイン', tools, sticky, className }: AppHeaderProps) {
   const Heading = `h${headingLevel}` as const;
@@ -30,13 +37,19 @@ export function AppHeader({ title, subtitle, headingLevel = 1, nav, navLabel = '
     const el = ref.current;
     if (!sticky || !el) return;
     const root = document.documentElement;
-    const update = () => root.style.setProperty('--nf-app-header-height', `${el.offsetHeight}px`);
+    const entry = { el, write: () => root.style.setProperty(HEIGHT_VAR, `${el.offsetHeight}px`) };
+    stickyHeaders.push(entry);
+    const update = () => stickyHeaders[0] === entry && entry.write();
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => {
       ro.disconnect();
-      root.style.removeProperty('--nf-app-header-height');
+      const wasFirst = stickyHeaders[0] === entry;
+      stickyHeaders.splice(stickyHeaders.indexOf(entry), 1);
+      if (!wasFirst) return;
+      if (stickyHeaders.length) stickyHeaders[0].write();
+      else root.style.removeProperty(HEIGHT_VAR);
     };
   }, [sticky]);
   return (

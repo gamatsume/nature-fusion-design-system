@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DateGrid, type DateLevel } from './DateGrid';
 
@@ -18,3 +19,14 @@ export const Default: Story = {};
 export const MondayStart: Story = { args: { weekStart: 1 } };
 export const WithoutLegend: Story = { args: { legend: false } };
 export const Dark: Story = { globals: { theme: 'moss', mode: 'dark' } };
+export const Pickable: Story = {
+  render: function Render(args) {
+    const [day, setDay] = useState<number | null>(null);
+    return (
+      <>
+        <DateGrid {...args} onPickDay={setDay} />
+        <p style={{ fontSize: 12 }}>{day ? `11月${day}日を選択` : '印のある日を選ぶ'}</p>
+      </>
+    );
+  },
+};

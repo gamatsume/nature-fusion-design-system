@@ -26,12 +26,31 @@ export interface DateGridProps {
   levelLabels?: Partial<Record<LevelOrNone, string>>;
   /** Legend under the grid. Default: true. */
   legend?: boolean;
+  /** Days with a record (not none) become buttons; called with the day of the month. */
+  onPickDay?: (day: number) => void;
+  /** Accessible name (and title) of a pickable day. Default: {month}月{day}日 {level name} (today: 今日). */
+  dayLabel?: (day: number, level: DateLevel) => string;
   className?: string;
 }
 
-/** Month calendar: each day full / part / zero / none. */
-export function DateGrid({ year, month, values, caption, hideCaption, weekStart = 0, today, levelLabels, legend = true, className }: DateGridProps) {
+/** Month calendar: each day full / part / zero / none. With onPickDay, days with a record are buttons. */
+export function DateGrid({
+  year,
+  month,
+  values,
+  caption,
+  hideCaption,
+  weekStart = 0,
+  today,
+  levelLabels,
+  legend = true,
+  onPickDay,
+  dayLabel,
+  className,
+}: DateGridProps) {
   const labels = { ...DEFAULT_LABELS, ...levelLabels };
+  const nameOf = (day: number, level: DateLevel) =>
+    dayLabel ? dayLabel(day, level) : `${month}月${day}日${day === today ? '（今日）' : ''} ${labels[level]}`;
   const first = new Date(year, month - 1, 1).getDay();
   const days = new Date(year, month, 0).getDate();
   const lead = (first - weekStart + 7) % 7;
@@ -58,6 +77,25 @@ export function DateGrid({ year, month, values, caption, hideCaption, weekStart 
               {week.map((day, i) => {
                 if (day === null) return <td key={i} />;
                 const level: LevelOrNone = values[day] ?? 'none';
+                // a day with a record, when pickable: a button named by dayLabel
+                if (onPickDay && level !== 'none') {
+                  const name = nameOf(day, level);
+                  return (
+                    <td key={i} aria-current={day === today ? 'date' : undefined}>
+                      <button
+                        type="button"
+                        className="nf-date-grid__mark nf-date-grid__pick"
+                        data-level={level}
+                        data-today={day === today || undefined}
+                        aria-label={name}
+                        title={name}
+                        onClick={() => onPickDay(day)}
+                      >
+                        {day}
+                      </button>
+                    </td>
+                  );
+                }
                 return (
                   <td key={i} aria-current={day === today ? 'date' : undefined}>
                     <span className="nf-date-grid__mark" data-level={level} data-today={day === today || undefined}>

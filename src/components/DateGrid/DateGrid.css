@@ -47,3 +47,13 @@
   color: var(--nf-color-on-surface-variant);
 }
 .nf-date-grid__legend li { display: inline-flex; align-items: center; gap: var(--nf-spacing-component-xs); }
+
+/* pickable day: a button that looks like the mark */
+.nf-date-grid__pick {
+  padding: 0; font: inherit; cursor: pointer;
+  background-color: transparent;
+  transition: box-shadow var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
+}
+.nf-date-grid__pick:hover { box-shadow: 0 0 0 3px var(--nf-color-surface-container-high-fill); }
+.nf-date-grid__pick:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+.nf-date-grid__pick[data-today]:focus-visible { outline-offset: 4px; }

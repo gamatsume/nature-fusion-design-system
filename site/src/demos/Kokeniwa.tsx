@@ -185,6 +185,8 @@ const LEVEL_TEXT = ['できなかった・記録なし', '少し', 'できた'];
 
 function HabitPanel({ today }: { today: Date }) {
   const [h, setH] = useState(0);
+  // the day picked on the calendar (its record is shown under it)
+  const [picked, setPicked] = useState<number | null>(null);
   const year = today.getFullYear();
   const month = today.getMonth() + 1;
   const { values, daily, rate, streak } = useMemo(() => {
@@ -208,13 +210,28 @@ function HabitPanel({ today }: { today: Date }) {
     return { values, daily, streak, rate: today.getDate() > 1 ? full / (today.getDate() - 1) : 0 };
   }, [today, h, year, month]);
   return (
-    <Panel title="習慣" actions={<Pager order="list" labels={habits} index={h} onIndexChange={setH} unit="習慣" />}>
+    <Panel title="習慣" actions={<Pager order="list" labels={habits} index={h} onIndexChange={(i) => { setH(i); setPicked(null); }} unit="習慣" />}>
       <div className="kk-habit">
         <StatGroup>
           <Stat label="今月の達成率（できた日）" value={Math.round(rate * 100)} unit="%" meter={rate} />
           <Stat label="連続（昨日まで）" value={streak} unit="日" />
         </StatGroup>
-        <DateGrid year={year} month={month} values={values} caption={`${month}月の${habits[h]}`} today={today.getDate()} levelLabels={{ full: 'できた', part: '少し', zero: 'できなかった' }} />
+        <div className="kk-habit__month">
+          <DateGrid
+            year={year}
+            month={month}
+            values={values}
+            caption={`${month}月の${habits[h]}`}
+            today={today.getDate()}
+            levelLabels={{ full: 'できた', part: '少し', zero: 'できなかった' }}
+            onPickDay={setPicked}
+          />
+          <p className="kk-habit__picked" role="status">
+            {picked !== null && values[picked]
+              ? `${month}月${picked}日の記録：${{ full: 'できた', part: '少し', zero: 'できなかった' }[values[picked]!]}（${habits[h]}）`
+              : '印のある日を選ぶと、その日の記録'}
+          </p>
+        </div>
         <BarChart data={daily} label="日ごとの記録（直近14日。高 = できた、半分 = 少し）" showLabel max={2} format={(v) => LEVEL_TEXT[v]} />
       </div>
     </Panel>

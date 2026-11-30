@@ -11,3 +11,4 @@ FB ラリーの積み残し（上限打ち切り・未対応の提案）。解�
 | NF-020 | ドキュメントの見出し | 制作役 | 見出しに id がなく、節へのリンク（例：Ocean の Effect の色）が張れない | MDX の見出しに id を自動付与する仕組みを追加 |
 | NF-021 | Theme × Mode のセレクタ（入れ子の Mode） | 検査役 | dark の中の light の中の `data-theme` 要素が dark になる（Theme × Mode のセレクタの詳細度が同じで後勝ち） | 対応：Theme 要素そのものに `data-mode` を付けると正しく出る（themes/overview に注記済み）。根本対応は `@scope` 等で近さを効かせる |
 | NF-022 | DashboardGrid の 2〜3 列 | 審査員 | 2〜3 列のとき列の下端がそろわない（中身の量しだい） | 案：一番余りの大きい列の最後のカードを伸ばす仕組み、またはデモの末尾に全幅の帯を置く |
+| NF-023 | DateGrid の onPickDay | 検査役 | 押せる日がすべて Tab の順番に入る（例：26日） | APG の Grid パターン（roving tabindex、矢印キーで日を移動）にする |

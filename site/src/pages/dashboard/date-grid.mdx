@@ -1,5 +1,10 @@
 import { PageHeader, Preview, Usage } from '../../docs';
-import { DateGridSample } from '../../docs/dashboard';
+import { DateGridSample, DateGridPickSample } from '../../docs/dashboard';
+
+export const pickCode = `
+const [day, setDay] = useState<number | null>(null);
+<DateGrid year={2026} month={11} values={values} caption="11月の朝の散歩" onPickDay={setDay} />
+`;
 
 export const code = `
 <DateGrid
@@ -33,6 +38,12 @@ export const code = `
 | なし | 点線の輪 | 記録なし |
 | 今日 | 外側の輪・太字（記録なしの日は点線の輪を描かない） | 今日・（段階の名前） |
 
+## 押せる日（onPickDay）
+
+<Preview theme="moss" code={pickCode}>
+  <DateGridPickSample />
+</Preview>
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -45,9 +56,13 @@ export const code = `
 | `today` | `number` | — | 今日の日 |
 | `levelLabels` | `{ full?, part?, zero?, none? }` | 上の表 | 段階の名前 |
 | `legend` | `boolean` | `true` | 凡例 |
+| `onPickDay` | `(day: number) => void` | — | 印のある日（none 以外）を押せる日にする |
+| `dayLabel` | `(day, level) => string` | `{month}月{day}日 {段階の名前}`（今日は「（今日）」） | 押せる日の読み上げ名と title |
 
 ## Accessibility
 
 - `<table>`：列見出し = 曜日（`abbr` に「〜曜日」）。
 - 各日 = 日付＋段階の名前（読み上げ用の文字）。今日 = `aria-current="date"`。
 - 段階は色だけでなく塗り・輪の太さでも区別。
+- `onPickDay` あり：印のある日 = `<button>`（名前 = `dayLabel`）。表の構造はそのまま。
+- 押せる日：Tab で順にたどる。hover = 薄い地色の輪、フォーカス = フォーカスリング。

@@ -77,6 +77,21 @@ export function DateGridSample({ weekStart }: { weekStart?: 0 | 1 }) {
   return <DateGrid year={2026} month={11} values={month} caption="11月の朝の散歩" today={30} weekStart={weekStart} />;
 }
 
+const levelText = { full: 'できた', part: '一部', zero: 'できなかった' } as const;
+/** Pickable days: the picked day and its level under the grid. */
+export function DateGridPickSample() {
+  const [day, setDay] = useState<number | null>(null);
+  const level = day !== null ? month[day] : undefined;
+  return (
+    <div style={{ width: '100%', maxWidth: 280 }}>
+      <DateGrid year={2026} month={11} values={month} caption="11月の朝の散歩" today={30} onPickDay={setDay} />
+      <p role="status" style={{ margin: 'var(--nf-spacing-component-s) 0 0', fontSize: 'var(--nf-typescale-body-sm-size)', color: 'var(--nf-color-on-surface-variant)' }}>
+        {level ? `選んだ日：11月${day}日（${levelText[level]}）` : '印のある日を選ぶ'}
+      </p>
+    </div>
+  );
+}
+
 export const dailyBars = [3, 2, 3, 1, 0, 3, 2, 3, 3, 1, 2, 3, 2, 3].map((value, i) => ({ label: `11/${i + 16}`, value }));
 
 /** Moss in one panel row: header, primary panel, stats, chart. */
