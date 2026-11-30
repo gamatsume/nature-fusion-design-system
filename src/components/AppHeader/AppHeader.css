@@ -65,3 +65,15 @@
   }
   .nf-app-header__tools .nf-button:has(.nf-tool-label) { padding-inline: var(--nf-spacing-component-s); }
 }
+
+/* touch: every tool's target is at least 44px tall (an invisible area above and below; the width stays the
+   button's, so neighbours never overlap) */
+@media (pointer: coarse) {
+  .nf-app-header__tools > :is(button, a, .nf-button, [role='button']),
+  .nf-app-header__tools > * > :is(button, a, .nf-button, [role='button']) { position: relative; }
+  .nf-app-header__tools > :is(button, a, .nf-button, [role='button'])::before,
+  .nf-app-header__tools > * > :is(button, a, .nf-button, [role='button'])::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: 100%; height: max(100%, 44px);
+  }
+}

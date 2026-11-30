@@ -1,0 +1,42 @@
+/* Overlay caption offsets (custom properties; set on .nf-media to move the label):
+   --nf-media-caption-inset-block / --nf-media-caption-inset-inline (default: spacing-component-s) */
+.nf-media {
+  position: relative; margin: 0; min-width: 0;
+  font-family: var(--nf-font-family-base);
+}
+/* a set ratio keeps its shape when a grid / flex row stretches the item */
+.nf-media[data-ratio]:not([data-fill]) { align-self: start; }
+.nf-media__frame {
+  position: relative; overflow: hidden;
+  aspect-ratio: var(--nf-media-ratio, auto);
+  background: var(--nf-color-surface-container-fill);
+}
+/* fill (or ratio auto): the figure fills its parent, the frame takes the space above a caption */
+.nf-media[data-fill] { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; }
+.nf-media[data-fill] > .nf-media__frame { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
+.nf-media[data-rounded] > .nf-media__frame { border-radius: var(--nf-shape-corner-m); }
+.nf-media__frame > :is(img, video, picture, svg, .nf-media__placeholder) {
+  display: block; width: 100%; height: 100%;
+}
+.nf-media:is([data-ratio], [data-fill]) > .nf-media__frame > :is(img, video, picture, svg, .nf-media__placeholder) { position: absolute; inset: 0; }
+.nf-media__frame > :is(img, video) { object-fit: var(--nf-media-fit, cover); object-position: var(--nf-media-position, center); }
+.nf-media[data-fit='contain'] { --nf-media-fit: contain; }
+.nf-media__placeholder > svg { display: block; width: 100%; height: 100%; }
+
+.nf-media__caption {
+  margin-top: var(--nf-spacing-component-s);
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height);
+}
+/* overlay: a small pill in a corner of the frame */
+.nf-media[data-caption='overlay'] .nf-media__caption {
+  position: absolute; margin: 0; padding: 0 var(--nf-spacing-component-s);
+  border-radius: var(--nf-shape-corner-full);
+  background: color-mix(in srgb, var(--nf-color-surface-fill) 80%, transparent);
+  font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height);
+  font-weight: var(--nf-typescale-label-sm-weight);
+}
+.nf-media[data-caption-position^='top'] .nf-media__caption { top: var(--nf-media-caption-inset-block, var(--nf-spacing-component-s)); }
+.nf-media[data-caption-position^='bottom'] .nf-media__caption { bottom: var(--nf-media-caption-inset-block, var(--nf-spacing-component-s)); }
+.nf-media[data-caption-position$='start'] .nf-media__caption { inset-inline-start: var(--nf-media-caption-inset-inline, var(--nf-spacing-component-s)); }
+.nf-media[data-caption-position$='end'] .nf-media__caption { inset-inline-end: var(--nf-media-caption-inset-inline, var(--nf-spacing-component-s)); }

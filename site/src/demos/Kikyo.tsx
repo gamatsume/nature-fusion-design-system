@@ -10,13 +10,15 @@ import { Dialog, DialogClose } from '@nf/components/Dialog';
 import { Footer } from '@nf/components/Footer';
 import { Header } from '@nf/components/Header';
 import { Hero } from '@nf/components/Hero';
+import { SectionHeading } from '@nf/components/SectionHeading';
+import { useReveal } from '@nf/components/Reveal';
 import { Link } from '@nf/components/Link';
 import { Navigation } from '@nf/components/Navigation';
 import { Radio, RadioGroup } from '@nf/components/Radio';
 import { Select } from '@nf/components/Select';
 import { Tabs } from '@nf/components/Tabs';
 import { TextField } from '@nf/components/TextField';
-import { DemoShell, LetterForm, useSectionSpy, withLocation, Summary, formValues, upcomingDates, useHashAccordion, useInitialMode, useMediaQuery, useReveal } from './DemoShell';
+import { DemoShell, LetterForm, useSectionSpy, withLocation, Summary, formValues, upcomingDates, useHashAccordion, useInitialMode, useMediaQuery } from './DemoShell';
 import { ThemeEffect } from '@nf/effects';
 import { Bellflower, DemoImage, type DemoScene } from './DemoImage';
 
@@ -52,11 +54,7 @@ const moonIcon = (
 /** Section heading: small Japanese label + title. */
 function Heading({ id, label, children, more }: { id: string; label: string; children: ReactNode; more?: ReactNode }) {
   return (
-    <div className="demo-heading" data-reveal>
-      <p className="demo-eyebrow">{label}</p>
-      <h2 id={id} className="demo-title">{children}</h2>
-      {more}
-    </div>
+    <SectionHeading className="demo-heading nf-reveal" id={id} eyebrow={label} title={children} actions={more} />
   );
 }
 
@@ -73,12 +71,12 @@ type Tool = {
 };
 
 const tools: Tool[] = [
-  { title: '藍釉の飯碗', kind: 'utsuwa', meta: '器｜桔梗 信楽工房', price: '¥4,400', note: '手に収まる、径11.5cm。', scene: 'bowl', caption: '写真：藍釉の飯碗', tag: '定番', detail: '信楽の土に、藍の釉を一度だけ掛けた飯碗。縁の釉だまりが、器ごとに違う表情になります。', size: '径11.5cm・高さ6cm', care: '食洗機・電子レンジ可' },
-  { title: '藍染の手ぬぐい', kind: 'nuno', meta: '布｜徳島・藍屋はなだ', price: '¥1,980', note: '洗うほどに、色が澄む。', scene: 'tenugui', caption: '写真：手ぬぐいの柄', detail: '藍の甕に10回あまりくぐらせた、総柄の手ぬぐい。はじめの数回は色落ちします。', size: '90×34cm', care: '手洗い・陰干し' },
-  { title: '栗の木のへら', kind: 'ki', meta: '木と竹｜飛騨・木工ささめ', price: '¥2,750', note: '鍋肌に沿う、片減りの形。', scene: 'spatula', caption: '写真：栗の木べら', tag: '数量限定', detail: '鍋肌に沿う片減りの形。使うほど、手の形に削れていきます。', size: '長さ28cm', care: '洗ったらよく乾かす' },
-  { title: '白磁の片口', kind: 'utsuwa', meta: '器｜有田・青窯', price: '¥5,500', note: '注ぎ口から、しずくが切れる。', scene: 'katakuchi', caption: '写真：片口と桔梗', detail: '注ぎ口の角度を何度も直し、しずくが切れる形にしました。', size: '径12cm・容量300ml', care: '食洗機可・電子レンジ不可' },
-  { title: '麻のランチョンマット', kind: 'nuno', meta: '布｜近江・麻工房いと', price: '¥3,300', note: '2枚重ねの、張りのある麻。', scene: 'mat', caption: '写真：食卓の麻布', detail: '近江の麻を2枚重ねにした、張りのあるマット。洗うほど柔らかくなります。', size: '45×33cm', care: '洗濯機可（ネット使用）' },
-  { title: '竹の盛りかご', kind: 'ki', meta: '木と竹｜別府・竹工ゆう', price: '¥6,600', note: '青竹から、5年で飴色に。', scene: 'basket', caption: '写真：竹の盛りかご', detail: '青竹を割って編んだかご。5年ほどで、飴色に変わります。', size: '径24cm・高さ7cm', care: '水洗い後によく乾かす' },
+  { title: '藍釉の飯碗', kind: 'utsuwa', meta: '器｜桔梗 信楽工房', price: '¥4,400', note: '手に収まる、径11.5cm。', scene: 'bowl', caption: '仮の図：藍釉の飯碗', tag: '定番', detail: '信楽の土に、藍の釉を一度だけ掛けた飯碗。縁の釉だまりが、器ごとに違う表情になります。', size: '径11.5cm・高さ6cm', care: '食洗機・電子レンジ可' },
+  { title: '藍染の手ぬぐい', kind: 'nuno', meta: '布｜徳島・藍屋はなだ', price: '¥1,980', note: '洗うほどに、色が澄む。', scene: 'tenugui', caption: '仮の図：手ぬぐいの柄', detail: '藍の甕に10回あまりくぐらせた、総柄の手ぬぐい。はじめの数回は色落ちします。', size: '90×34cm', care: '手洗い・陰干し' },
+  { title: '栗の木のへら', kind: 'ki', meta: '木と竹｜飛騨・木工ささめ', price: '¥2,750', note: '鍋肌に沿う、片減りの形。', scene: 'spatula', caption: '仮の図：栗の木べら', tag: '数量限定', detail: '鍋肌に沿う片減りの形。使うほど、手の形に削れていきます。', size: '長さ28cm', care: '洗ったらよく乾かす' },
+  { title: '白磁の片口', kind: 'utsuwa', meta: '器｜有田・青窯', price: '¥5,500', note: '注ぎ口から、しずくが切れる。', scene: 'katakuchi', caption: '仮の図：片口と桔梗', detail: '注ぎ口の角度を何度も直し、しずくが切れる形にしました。', size: '径12cm・容量300ml', care: '食洗機可・電子レンジ不可' },
+  { title: '麻のランチョンマット', kind: 'nuno', meta: '布｜近江・麻工房いと', price: '¥3,300', note: '2枚重ねの、張りのある麻。', scene: 'mat', caption: '仮の図：食卓の麻布', detail: '近江の麻を2枚重ねにした、張りのあるマット。洗うほど柔らかくなります。', size: '45×33cm', care: '洗濯機可（ネット使用）' },
+  { title: '竹の盛りかご', kind: 'ki', meta: '木と竹｜別府・竹工ゆう', price: '¥6,600', note: '青竹から、5年で飴色に。', scene: 'basket', caption: '仮の図：竹の盛りかご', detail: '青竹を割って編んだかご。5年ほどで、飴色に変わります。', size: '径24cm・高さ7cm', care: '水洗い後によく乾かす' },
 ];
 
 function ToolGrid({ items, onOpen }: { items: Tool[]; onOpen: (t: Tool) => void }) {
@@ -92,7 +90,7 @@ function ToolGrid({ items, onOpen }: { items: Tool[]; onOpen: (t: Tool) => void 
             meta={t.meta}
             media={
               <>
-                <DemoImage scene={t.scene} caption={t.caption} />
+                <DemoImage scene={t.scene} caption={t.caption} fill />
                 {/* the tag sits on the image, so every card keeps the same height */}
                 {t.tag && <span className="demo-tag kikyo-tool__tag">{t.tag}</span>}
               </>
@@ -290,7 +288,7 @@ export default function Kikyo() {
   }, []);
   const dark = mode === 'dark';
   return (
-    <DemoShell theme="base" mode={mode} title="桔梗 KIKYO — 暮らしの道具">
+    <DemoShell theme="base" mode={mode} name="kikyo" title="桔梗 KIKYO — 暮らしの道具">
       <div ref={ref} className="kikyo" id="top">
         <Header
           logo={
@@ -343,32 +341,29 @@ export default function Kikyo() {
               </>
             }
             effect={<ThemeEffect />}
-            background={
-              <>
-                <DemoImage scene="wheel" ratio="auto" caption="写真：ろくろを挽く手元" className="kikyo-hero__image" />
-                <Mark className="kikyo-hero__mark" />
-              </>
-            }
+            variant="split"
+            media={<DemoImage scene="wheel" fill caption="仮の図：ろくろを挽く手元" captionPosition={compactHeader ? 'bottom-end' : 'top-end'} className="kikyo-hero__image" />}
+            background={<Mark className="kikyo-hero__mark" />}
           />
 
           {/* intro */}
           <section className="demo-section kikyo-intro" aria-labelledby="kikyo-intro-title">
             <div className="nf-container nf-grid">
-              <div className="kikyo-intro__head nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-3" data-reveal>
-                <p className="demo-eyebrow">はじめに</p>
+              <div className="kikyo-intro__head nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-3 nf-reveal">
+                <p className="nf-section-heading__eyebrow">はじめに</p>
                 <h2 id="kikyo-intro-title" className="kikyo-intro__title">
                   道具は、<br />季節とともに育つ。
                 </h2>
               </div>
-              <div className="kikyo-intro__body nf-col-span-4 nf-col-span-tablet-5 nf-col-span-pc-5" data-reveal>
+              <div className="kikyo-intro__body nf-col-span-4 nf-col-span-tablet-5 nf-col-span-pc-5 nf-reveal">
                 <p className="demo-lead">土を挽き、藍を建て、木を割る。桔梗の道具は、どれも自然の素材が持つ時間から生まれます。</p>
                 <p>使うほどに手になじみ、欠けたら直して、また使う。100年先の食卓まで残る道具を、工房の人たちと一緒に考えています。</p>
                 <p>
                   <Link href="#journal">桔梗の考え方を読む</Link>
                 </p>
               </div>
-              <div className="nf-col-span-4 nf-col-span-tablet-3 nf-col-span-pc-4" data-reveal>
-                <DemoImage scene="room" caption="写真：窓辺の棚" meaningful className="kikyo-intro__image" />
+              <div className="nf-col-span-4 nf-col-span-tablet-3 nf-col-span-pc-4 nf-reveal">
+                <DemoImage scene="room" caption="仮の図：窓辺の棚" meaningful className="kikyo-intro__image" />
               </div>
             </div>
           </section>
@@ -389,9 +384,9 @@ export default function Kikyo() {
               onPointerLeave={track.handlers.onPointerUp}
             >
               {steps.map((s, i) => (
-                <li key={s.n} className="kikyo-step" data-reveal style={{ '--kikyo-step': i } as CSSProperties}>
+                <li key={s.n} className="kikyo-step nf-reveal" style={{ '--kikyo-step': i } as CSSProperties}>
                   <span className="kikyo-step__kanji" aria-hidden="true">{s.kanji}</span>
-                  <DemoImage scene={s.scene} ratio="4 / 3" caption={`写真：${s.title}`} />
+                  <DemoImage scene={s.scene} ratio="4 / 3" caption={`仮の図：${s.title}`} />
                   <p className="kikyo-step__n">{s.n}</p>
                   <h3 className="kikyo-step__title">{s.title}</h3>
                   <p className="kikyo-step__text">{s.text}</p>
@@ -410,10 +405,10 @@ export default function Kikyo() {
             <span id="tools-nuno" className="kikyo-anchor" />
             <span id="tools-ki" className="kikyo-anchor" />
             <div className="nf-container">
-              <Heading id="kikyo-tools-title" label="道具" more={<Link href="#tools" className="demo-heading__more">すべての道具（128）</Link>}>
+              <Heading id="kikyo-tools-title" label="道具" more={<Link href="#tools">すべての道具（128）</Link>}>
                 定番の道具
               </Heading>
-              <div data-reveal>
+              <div className="nf-reveal">
                 <Tabs
                   aria-label="道具の種類"
                   className="kikyo-tabs"
@@ -440,7 +435,7 @@ export default function Kikyo() {
                   { n: '100', unit: '年', text: '欠けても、割れても、直して使う。修理は何度でも受け付けます。' },
                   { n: '0', unit: 'プラスチック', text: '梱包は紙と布だけ。届いた箱は、そのまま収納に。' },
                 ].map((p) => (
-                  <li key={p.n} className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 kikyo-promise__item" data-reveal>
+                  <li key={p.n} className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 kikyo-promise__item nf-reveal">
                     <p className="kikyo-promise__number">
                       {p.n}
                       <span className="kikyo-promise__unit">{p.unit}</span>
@@ -455,18 +450,15 @@ export default function Kikyo() {
           {/* seasons */}
           <section id="seasons" className="demo-section kikyo-seasons" data-season={season} aria-labelledby="kikyo-seasons-title">
             <div className="nf-container nf-grid">
-              <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 kikyo-seasons__text" data-reveal>
-                <p className="demo-eyebrow">工房の四季</p>
-                <h2 id="kikyo-seasons-title" className="demo-title">
-                  窯の火も、藍の甕も、<br />季節で表情を変える。
-                </h2>
+              <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 kikyo-seasons__text nf-reveal">
+                <SectionHeading className="demo-heading-inline" eyebrow="工房の四季" id="kikyo-seasons-title" title={<>窯の火も、藍の甕も、<br />季節で表情を変える。</>} />
                 <p>工房の一年を、季節ごとに。</p>
               </div>
-              <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8" data-reveal>
+              <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 nf-reveal">
                 <Carousel label="工房の四季" index={season} onIndexChange={setSeason}>
                   {seasons.map((s) => (
                     <figure key={s.season} className="kikyo-season">
-                      <DemoImage scene={s.scene} ratio="16 / 9" caption={`写真：${s.title}`} />
+                      <DemoImage scene={s.scene} ratio="16 / 9" caption={`仮の図：${s.title}`} />
                       <figcaption className="kikyo-season__caption">
                         <span className="kikyo-season__name" aria-hidden="true">{s.season}</span>
                         <span>
@@ -489,15 +481,15 @@ export default function Kikyo() {
             <div className="nf-container">
               <Heading id="kikyo-journal-title" label="読みもの">工房をたずねて</Heading>
               <div className="nf-grid kikyo-journal__grid">
-                <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-7 kikyo-journal__cards" data-reveal>
-                  <Card className="kikyo-journal__lead" title="藍は、生きている" href="#journal" meta="工房をたずねて｜徳島" media={<DemoImage scene="vat" caption="写真：藍甕の水面" />}>
+                <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-7 kikyo-journal__cards nf-reveal">
+                  <Card className="kikyo-journal__lead" title="藍は、生きている" href="#journal" meta="工房をたずねて｜徳島" media={<DemoImage scene="vat" caption="仮の図：藍甕の水面" fill />}>
                     <p>すくもを発酵させ、毎朝かき混ぜる。藍屋はなだの一日。</p>
                   </Card>
-                  <Card title="金継ぎのある食卓" href="#journal" meta="使い手の声" media={<DemoImage scene="kintsugi" caption="写真：金継ぎした飯碗" />}>
+                  <Card title="金継ぎのある食卓" href="#journal" meta="使い手の声" media={<DemoImage scene="kintsugi" caption="仮の図：金継ぎした飯碗" fill />}>
                     <p>割れた飯碗が、家族でいちばん好きな器になるまで。</p>
                   </Card>
                 </div>
-                <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-5 kikyo-news" data-reveal>
+                <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-5 kikyo-news nf-reveal">
                   <h3 className="kikyo-news__title">お知らせ</h3>
                   <ul className="demo-news">
                     {news.map((n) => (
@@ -518,11 +510,12 @@ export default function Kikyo() {
 
           {/* visit */}
           <section id="visit" className="kikyo-visit" aria-labelledby="kikyo-visit-title">
-            <DemoImage scene="kiln" focus="xMidYMax" caption="写真：信楽の登り窯" className="kikyo-visit__image" />
+            <div className="kikyo-visit__image">
+              <DemoImage scene="kiln" focus="xMidYMax" caption="仮の図：信楽の登り窯" captionPosition="top-end" fill />
+            </div>
             <div className="nf-container kikyo-visit__inner">
-              <div className="kikyo-visit__panel" data-reveal>
-                <p className="demo-eyebrow">工房見学</p>
-                <h2 id="kikyo-visit-title" className="demo-title">つくる場所を、訪ねる。</h2>
+              <div className="kikyo-visit__panel nf-reveal">
+                <SectionHeading className="demo-heading-inline" eyebrow="工房見学" id="kikyo-visit-title" title="つくる場所を、訪ねる。" />
                 <p>信楽・徳島・飛騨の3つの工房で、毎週土曜に見学を受け付けています。ろくろ体験つきの回もあります。</p>
                 <Button aria-haspopup="dialog" onClick={() => setVisitOpen(true)}>見学を予約する</Button>
               </div>
@@ -532,11 +525,10 @@ export default function Kikyo() {
           {/* faq */}
           <section id="faq" className="demo-section kikyo-faq" aria-labelledby="kikyo-faq-title">
             <div className="nf-container nf-grid">
-              <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4" data-reveal>
-                <p className="demo-eyebrow">よくある質問</p>
-                <h2 id="kikyo-faq-title" className="demo-title">お手入れと、修理のこと。</h2>
+              <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
+                <SectionHeading className="demo-heading-inline" eyebrow="よくある質問" id="kikyo-faq-title" title="お手入れと、修理のこと。" />
               </div>
-              <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8" data-reveal>
+              <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 nf-reveal">
                 <Accordion {...faq}>
                   <AccordionItem value="repair" id="repair" title="欠けた器の修理はできますか？">
                     桔梗で買った器は、金継ぎ・共直しで修理します。費用は見積もりのうえ、3,000円からです。
@@ -558,10 +550,9 @@ export default function Kikyo() {
           {/* letter (CTA) */}
           <section className="demo-section kikyo-letter" aria-labelledby="kikyo-letter-title">
             <div className="nf-container nf-grid">
-              <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-6" data-reveal>
+              <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-6 nf-reveal">
                 <Mark className="kikyo-letter__mark" />
-                <p className="demo-eyebrow">季節のたより</p>
-                <h2 id="kikyo-letter-title" className="demo-title">月に一度、工房から。</h2>
+                <SectionHeading className="demo-heading-inline" eyebrow="季節のたより" id="kikyo-letter-title" title="月に一度、工房から。" />
                 <p>新しい道具と、工房の便りをお届けします。</p>
                 <p className="kikyo-letter__past">
                   <Link href="#journal">これまでのたより</Link>

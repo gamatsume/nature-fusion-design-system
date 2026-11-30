@@ -24,6 +24,7 @@ description: Nature Fusion Design System の検査役のチェック手順。作
 - `npm run check:private` が 0 件か（ローカルの絶対パス・メールアドレス・キー）
 - `npm run check:pages` が通るか（全ページ・デモを描画して実行時エラーがない）
 - `npm run check:devtools-excluded` が通るか（本番ビルドに `site/src/devtools` が含まれない）
+- `npm run check:theme-nesting` が通るか（全 Theme × Mode × 入れ子の計算値。ローカルの Chrome が必要）
 - `--nf-ref-*` を直接使っていないか
 - 文字はタイプスケール（`--nf-typescale-*`）、余白は `--nf-spacing-component-*`、角丸は `--nf-shape-*`
 - ドキュメントの記述とコードの値が一致しているか

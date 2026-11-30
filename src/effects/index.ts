@@ -6,6 +6,8 @@ export type { FieldState, ParticleField, ParticleFieldOptions } from './particle
 export { pointerRipple } from './pointerRipple';
 export type { PointerRippleOptions } from './pointerRipple';
 export { ambientTimer } from './ambientTimer';
+export { displacementField, useDisplacementField, shimmer } from './displacementField';
+export type { DisplacementField, DisplacementFieldOptions } from './displacementField';
 export type { AmbientTimer, AmbientTimerOptions } from './ambientTimer';
 export { defineEffect, defineParams, paramDefaults, withDefaults, effectColorRoles, motionNames } from './params';
 export type {
@@ -30,6 +32,7 @@ export { Yuki, yukiParams } from './Yuki';
 export { Shigure, shigureParams } from './Shigure';
 export { Hotaru, hotaruParams } from './Hotaru';
 export { Hanafubuki, hanafubukiParams } from './Hanafubuki';
+export { Kagerou, kagerouParams } from './Kagerou';
 export type { NoctilucaProps } from './Noctiluca';
 export type { KomorebiProps } from './Komorebi';
 export type { InazumaProps } from './Inazuma';
@@ -37,4 +40,5 @@ export type { YukiProps } from './Yuki';
 export type { ShigureProps } from './Shigure';
 export type { HotaruProps } from './Hotaru';
 export type { HanafubukiProps } from './Hanafubuki';
+export type { KagerouProps } from './Kagerou';
 export { effects, effectCatalog, getEffectDefinition, useThemeEffect, ThemeEffect } from './registry';

@@ -34,3 +34,4 @@ export const Saved: Story = { args: { storageKey: 'nf-story-grid' } };
 export const NotReorderable: Story = { args: { reorderable: false } };
 export const NotDense: Story = { args: { dense: false } };
 export const Editing: Story = { args: { editing: true } };
+export const FillColumns: Story = { args: { fillColumns: true } };

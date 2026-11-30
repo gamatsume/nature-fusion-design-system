@@ -4,6 +4,7 @@ import { join as pathJoin } from 'node:path';
 import react from '@vitejs/plugin-react';
 import mdx from '@mdx-js/rollup';
 import remarkGfm from 'remark-gfm';
+import remarkHeadingIds from './remarkHeadingIds';
 import { fileURLToPath } from 'node:url';
 import { buildModeScript } from '../src/themes/modeScriptCore.ts';
 import { themeModes } from '../src/tokens/tokens.ts';
@@ -57,7 +58,7 @@ export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   base: process.env.SITE_BASE ?? '/',
   plugins: [
-    { enforce: 'pre', ...mdx({ remarkPlugins: [remarkGfm] }) },
+    { enforce: 'pre', ...mdx({ remarkPlugins: [remarkGfm, remarkHeadingIds] }) },
     thirdPartyLicenses(),
     react({ include: /\.(mdx|tsx?)$/ }),
     // Saved theme / mode before first paint (see src/Appearance.tsx). Fixed-mode themes come from themeModes.
@@ -74,7 +75,7 @@ export default defineConfig({
   server: { port: 5180 },
   // Pre-bundle every Base UI entry point so first visits don't trigger a reload.
   optimizeDeps: {
-    include: ['accordion', 'button', 'checkbox', 'dialog', 'field', 'input', 'merge-props', 'form', 'navigation-menu', 'popover', 'radio', 'radio-group', 'select', 'tabs', 'use-render'].map(
+    include: ['accordion', 'button', 'checkbox', 'dialog', 'field', 'input', 'merge-props', 'form', 'navigation-menu', 'popover', 'radio', 'radio-group', 'select', 'tabs', 'toggle', 'toggle-group', 'use-render'].map(
       (p) => `@base-ui/react/${p}`,
     ),
   },

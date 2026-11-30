@@ -1,0 +1,59 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { MediaSamples } from '../../docs/samples';
+
+export const code = `
+<Media ratio="4 / 3" caption="丘と日の出（below）" label="丘と日の出の絵">
+  <svg … />
+</Media>
+<Media ratio="16 / 9" caption="写真：海辺の朝" captionPlacement="overlay" rounded label="海辺の朝の絵">
+  <svg … />
+</Media>
+<Media ratio="1 / 1" caption="画像なし（placeholder）" />
+// photo: <Media src="/photo.jpg" alt="窓辺の棚に並ぶ器" ratio="4 / 3" caption="窓辺の棚" />
+`;
+
+<PageHeader title="Media" status="beta" lead="画像＋キャプションの figure。比率を固定。" />
+
+<Preview code={code}>
+  <MediaSamples />
+</Preview>
+
+## 使いどころ
+
+<Usage use={['本文中の写真・図', 'カード・Hero の画像の枠', '画像が届く前の仮の絵（placeholder）']} avoid={['アイコン', '背景の模様（代わりに Hero の background）']} />
+
+## 構成
+
+| 部分 | 定義 |
+|---|---|
+| 枠（`.nf-media__frame`） | `aspect-ratio` = `ratio`（CSS 変数 `--nf-media-ratio`）。中身は `object-fit`（`fit`）で枠を埋める。地 = `--nf-color-surface-container-fill` |
+| 中身 | `src` → `<img>`。`children` → その要素（picture・video・svg）。どちらもなし → `placeholder`（既定は地の色だけ、比率 4 / 3） |
+| キャプション | `below`：枠の下（body-sm、on-surface-variant）。`overlay`：枠の角の小さな札（`captionPosition`。角からの距離 = `--nf-media-caption-inset-block` / `-inline`、既定 `--nf-spacing-component-s`） |
+| 比率あり | grid・flex の行で引き伸ばされない（`align-self: start`） |
+| `fill` | 親いっぱい（幅・高さ 100%）。枠はキャプションの上の残り全部。比率は使わない。`ratio="auto"` も同じ |
+| 外側の要素 | キャプションあり = `<figure>`、なし = `<div>` |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` | `string` | — | 画像の URL |
+| `alt` | `string` | `''` | 代替テキスト（`''` = 装飾） |
+| `children` | `ReactNode` | — | `<img>` の代わりの中身 |
+| `placeholder` | `ReactNode` | 地の色 | 中身がないときの表示 |
+| `ratio` | `string` | 画像の比率（placeholder は `4 / 3`） | 枠の比率。例 `16 / 9`・`auto` |
+| `fit` | `'cover' \| 'contain'` | `'cover'` | 枠の埋め方 |
+| `position` | `string` | `center` | `object-position` |
+| `caption` | `ReactNode` | — | キャプション（`<figcaption>`） |
+| `captionPlacement` | `'below' \| 'overlay'` | `'below'` | キャプションの位置 |
+| `captionPosition` | `'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end'` | `'bottom-end'` | `overlay` の札の角 |
+| `fill` | `boolean` | `false` | 親を埋める（カードの画像枠・背景など、大きさの決まった場所） |
+| `label` | `string` | — | `children` / `placeholder` を1枚の画像として読む名前（`role="img"`） |
+| `decorative` | `boolean` | `false` | 全体を支援技術から隠す |
+| `rounded` | `boolean` | `false` | 角丸（`--nf-shape-corner-m`） |
+| `loading` | `'lazy' \| 'eager'` | `'lazy'` | `<img>` の読み込み |
+
+## Accessibility
+
+- 意味のある画像：`alt`（`<img>`）または `label`（`children` / `placeholder`）。キャプションは図の説明として読まれる。
+- 装飾：`alt=""`、または `decorative`。

@@ -1,5 +1,5 @@
 .nf-table {
-  overflow: auto; min-width: 0;
+  position: relative; overflow: auto; min-width: 0;
   font-family: var(--nf-font-family-base);
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);

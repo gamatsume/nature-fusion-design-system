@@ -1,0 +1,82 @@
+.nf-activity-grid {
+  /* cell = 12px (pickable: 24px), gap = 3px: nf-build exceptions (icon-size marks / target size) */
+  --nf-activity-grid-cell: 12px;
+  --nf-activity-grid-gap: 3px;
+  font-family: var(--nf-font-family-base);
+  color: var(--nf-color-surface-on-fill);
+  font-size: var(--nf-typescale-label-sm-size);
+  line-height: var(--nf-typescale-label-sm-line-height);
+}
+/* the cells' outer spacing hangs outside the box (cells line up with the text); the scroll area spans it too */
+.nf-activity-grid__scroll { position: relative; overflow-x: auto; overflow-y: hidden; margin-inline: calc(var(--nf-activity-grid-gap) * -1); }
+/* pickable: 24px targets (WCAG 2.5.8); focus scrolls the cell into view */
+.nf-activity-grid[data-pickable] { --nf-activity-grid-cell: 24px; }
+.nf-activity-grid__scroll[tabindex]:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+.nf-activity-grid__table { border-collapse: separate; border-spacing: var(--nf-activity-grid-gap); margin-block: calc(var(--nf-activity-grid-gap) * -1); }
+.nf-activity-grid__caption {
+  caption-side: top; text-align: left; padding: 0 var(--nf-activity-grid-gap) var(--nf-spacing-component-s);
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}
+.nf-activity-grid td { padding: 0; width: var(--nf-activity-grid-cell); height: var(--nf-activity-grid-cell); line-height: 0; }
+/* month names: start at their week, may run over the next columns */
+.nf-activity-grid__month { position: relative; height: auto; vertical-align: bottom; }
+.nf-activity-grid td.nf-activity-grid__month { height: var(--nf-typescale-label-sm-line-height); }
+.nf-activity-grid__month > span {
+  position: absolute; left: 0; bottom: 0; white-space: nowrap;
+  color: var(--nf-color-on-surface-variant); line-height: var(--nf-typescale-label-sm-line-height);
+}
+/* last two weeks: the name ends at the grid's right edge */
+.nf-activity-grid__month[data-end] > span { left: auto; right: 0; }
+.nf-activity-grid td.nf-activity-grid__corner { width: 0; }
+.nf-activity-grid td.nf-activity-grid__corner[data-shown] { width: auto; }
+.nf-activity-grid__weekday {
+  padding: 0 var(--nf-spacing-component-xs) 0 0; text-align: right;
+  color: var(--nf-color-on-surface-variant); font-weight: var(--nf-font-weight-regular);
+  line-height: var(--nf-activity-grid-cell);
+}
+.nf-activity-grid__weekday abbr { text-decoration: none; }
+
+/* steps 0…levels: data-fill mixed into surface-container at k / levels (set inline). srgb-linear: the
+   luminance changes in equal steps; 0 = surface-container (quietest), levels = data-fill */
+.nf-activity-grid__cell {
+  box-sizing: border-box; display: block; flex-shrink: 0;
+  width: var(--nf-activity-grid-cell); height: var(--nf-activity-grid-cell);
+  border: 0; border-radius: var(--nf-shape-corner-xs); padding: 0;
+  background: color-mix(in srgb-linear, var(--nf-color-data-fill) var(--nf-activity-grid-mix, 100%), var(--nf-color-surface-container-fill));
+}
+/* no record: an empty outlined square */
+.nf-activity-grid__cell[data-level='none'] { background: transparent; border: 1px solid var(--nf-color-outline-variant); }
+/* future (after today, no record): nothing drawn */
+.nf-activity-grid__cell[data-level='future'] { background: transparent; }
+.nf-activity-grid__cell[data-today] { box-shadow: 0 0 0 2px var(--nf-color-surface-fill), 0 0 0 3px var(--nf-color-surface-on-fill); }
+
+/* pickable day */
+.nf-activity-grid__pick { cursor: pointer; font: inherit; }
+.nf-activity-grid__pick:not([data-today], [data-selected]):hover { box-shadow: 0 0 0 2px var(--nf-color-outline); }
+/* selected: the step stays; a thick (3px) on-surface ring hugging the cell (today: its thin ring outside) */
+.nf-activity-grid__pick[data-selected] { box-shadow: 0 0 0 3px var(--nf-color-surface-on-fill); }
+.nf-activity-grid__pick[data-selected][data-today] {
+  box-shadow: 0 0 0 3px var(--nf-color-surface-on-fill), 0 0 0 5px var(--nf-color-surface-fill), 0 0 0 6px var(--nf-color-surface-on-fill);
+}
+/* focus: the focus-ring outline outside every ring */
+.nf-activity-grid__pick:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+.nf-activity-grid__pick:is([data-today], [data-selected]):focus-visible { outline-offset: 5px; }
+.nf-activity-grid__pick[data-today][data-selected]:focus-visible { outline-offset: 8px; }
+
+.nf-activity-grid__legend {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-activity-grid-gap);
+  margin-top: var(--nf-spacing-component-s);
+  color: var(--nf-color-on-surface-variant);
+}
+.nf-activity-grid__legend > span:not(.nf-activity-grid__cell) { line-height: var(--nf-typescale-label-sm-line-height); }
+.nf-activity-grid__legend > :first-child { margin-inline-end: var(--nf-spacing-4xs); }
+.nf-activity-grid__legend > .nf-activity-grid__cell + span { margin-inline-start: var(--nf-spacing-4xs); }
+.nf-activity-grid__legend-none { margin-inline-start: var(--nf-spacing-component-m); }
+/* legend squares stay small when the pickable cells grow */
+.nf-activity-grid__legend > .nf-activity-grid__cell { width: min(var(--nf-activity-grid-cell), 16px); height: min(var(--nf-activity-grid-cell), 16px); }
+/* pickable: room for the selected ring and the focus outline inside the scroll area (the area clips) */
+.nf-activity-grid[data-pickable] .nf-activity-grid__scroll {
+  padding: 10px; margin: -10px calc(var(--nf-activity-grid-gap) * -1 - 10px);
+}

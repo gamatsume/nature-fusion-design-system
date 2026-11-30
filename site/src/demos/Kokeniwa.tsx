@@ -2,10 +2,11 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { AppHeader, AppHeaderLink } from '@nf/components/AppHeader';
 import { Badge, Tag } from '@nf/components/Badge';
 import { Button } from '@nf/components/Button';
-import { BarChart, Sparkline } from '@nf/components/Chart';
+import { Sparkline } from '@nf/components/Chart';
 import { Checklist, ChecklistItem } from '@nf/components/Checklist';
 import { DashboardGrid, type DashboardGridItem } from '@nf/components/DashboardGrid';
 import { DateGrid, type DateLevel } from '@nf/components/DateGrid';
+import { ActivityGrid, activityDateKey, activityRange } from '@nf/components/ActivityGrid';
 import { Link } from '@nf/components/Link';
 import { MetaLine } from '@nf/components/MetaLine';
 import { ModeToggle } from '@nf/components/ModeToggle';
@@ -16,19 +17,23 @@ import { Stat, StatGroup } from '@nf/components/Stat';
 import { Table } from '@nf/components/Table';
 import { Tabs } from '@nf/components/Tabs';
 import type { Mode } from '@nf/tokens';
-import { DemoShell, useInitialMode, useSectionSpy } from './DemoShell';
+import { DemoShell, useSectionSpy } from './DemoShell';
+import { DEMO_MODE_KEYS, demoStartMode } from './DemoLoading';
 import './kokeniwa.css';
 
-const GripIcon = () => (
+/** 並び替え: up and down arrows. */
+const SortIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-    <path d="M5 4h6M5 8h6M5 12h6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    <path d="M5 13V3M2.5 5.5 5 3l2.5 2.5M11 3v10M8.5 10.5 11 13l2.5-2.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
 /* Kokeniwa (苔庭の手帳): a fictional personal dashboard. Theme: moss. All data is made up. */
 
-const MODE_KEY = 'nf-demo-kokeniwa-mode';
+const MODE_KEY = DEMO_MODE_KEYS.kokeniwa!;
 const ORDER_KEY = 'nf-demo-kokeniwa-order';
+/** Base date of the demo (fixed: dates, rates and the streak agree on every visit). */
+const TODAY = new Date(2026, 10, 26);
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 const md = (d: Date) => `${d.getMonth() + 1}月${d.getDate()}日`;
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -61,7 +66,7 @@ function MustPanel({ onMail }: { onMail: () => void }) {
 }
 
 const weeks = [
-  { label: '第48週（11/24〜）', goals: ['北側の石の下に砂苔を植える', '道具小屋の棚を一段ふやす'], note: '雨が多い週。水やりは控えめに。' },
+  { label: '第48週（11/23〜）', goals: ['北側の石の下に砂苔を植える', '道具小屋の棚を一段ふやす'], note: '雨が多い週。水やりは控えめに。' },
   { label: '第47週（11/17〜）', goals: ['苔の図鑑を3種ぶん読む', '飛び石の目地を掃除'], note: '霜が降りた朝が一度あった。' },
   { label: '第46週（11/10〜）', goals: ['落ち葉用の熊手を買う', '苔玉を二つ植え替える'], note: '晴れが続き、朝夕だけ水やり。' },
 ];
@@ -181,15 +186,12 @@ const levelOn = (d: Date, habit: number): DateLevel | undefined => {
   return r < 0.62 ? 'full' : r < 0.82 ? 'part' : r < 0.95 ? 'zero' : undefined;
 };
 const LEVEL_VALUE: Record<DateLevel, number> = { full: 2, part: 1, zero: 0 };
-const LEVEL_TEXT = ['できなかった・記録なし', '少し', 'できた'];
 
-function HabitPanel({ today }: { today: Date }) {
-  const [h, setH] = useState(0);
-  // the day picked on the calendar (its record is shown under it)
-  const [picked, setPicked] = useState<number | null>(null);
+/** Records of one habit for the panels below (this month up to yesterday, the last 17 weeks, the streak). */
+function useHabit(today: Date, h: number) {
   const year = today.getFullYear();
   const month = today.getMonth() + 1;
-  const { values, daily, rate, streak } = useMemo(() => {
+  return useMemo(() => {
     // this month, up to yesterday
     const values: Partial<Record<number, DateLevel>> = {};
     let full = 0;
@@ -198,19 +200,43 @@ function HabitPanel({ today }: { today: Date }) {
       if (level) values[d] = level;
       if (level === 'full') full++;
     }
-    // the last 14 days (may reach into last month): the same records as bars
-    const daily = Array.from({ length: 14 }, (_, i) => {
-      const d = addDays(today, i - 14);
+    // the last 17 weeks up to yesterday: 2 = できた, 1 = 少し, 0 = できなかった
+    const weeks: Record<string, number> = {};
+    // exactly the days the grid shows (Monday start, 17 weeks, up to yesterday): the summary counts the same days
+    const { days } = activityRange(addDays(today, -1), 17, 1);
+    for (const d of days) {
       const level = levelOn(d, h);
-      return { label: `${d.getMonth() + 1}/${d.getDate()}`, value: level ? LEVEL_VALUE[level] : 0 };
-    });
+      if (level) weeks[activityDateKey(d)] = LEVEL_VALUE[level];
+    }
+    // summary of the 17 weeks: days with a record, the longest run of できた, できた this week (Monday to yesterday)
+    let recorded = 0;
+    let longest = 0;
+    let run = 0;
+    for (const d of days) {
+      const level = levelOn(d, h);
+      if (level) recorded++;
+      run = level === 'full' ? run + 1 : 0;
+      longest = Math.max(longest, run);
+    }
+    const sinceMonday = (today.getDay() + 6) % 7;
+    let thisWeek = 0;
+    for (let i = 1; i <= sinceMonday; i++) if (levelOn(addDays(today, -i), h) === 'full') thisWeek++;
     // consecutive "full" days back from yesterday
     let streak = 0;
     while (levelOn(addDays(today, -1 - streak), h) === 'full') streak++;
-    return { values, daily, streak, rate: today.getDate() > 1 ? full / (today.getDate() - 1) : 0 };
+    return { year, month, values, weeks, recorded, longest, thisWeek, sinceMonday, streak, rate: today.getDate() > 1 ? full / (today.getDate() - 1) : 0 };
   }, [today, h, year, month]);
+}
+
+function HabitPanel({ today, habit, onHabit }: { today: Date; habit: number; onHabit: (h: number) => void }) {
+  // the day picked on the calendar (its record is shown under it)
+  const [picked, setPicked] = useState<number | null>(null);
+  // the focused day (arrow keys) previews its record; Enter / click picks it
+  const [focused, setFocused] = useState<number | null>(null);
+  const shown = focused ?? picked;
+  const { year, month, values, rate, streak } = useHabit(today, habit);
   return (
-    <Panel title="習慣" actions={<Pager order="list" labels={habits} index={h} onIndexChange={(i) => { setH(i); setPicked(null); }} unit="習慣" />}>
+    <Panel title="習慣" actions={<Pager order="list" labels={habits} index={habit} onIndexChange={(i) => { onHabit(i); setPicked(null); setFocused(null); }} unit="習慣" />}>
       <div className="kk-habit">
         <StatGroup>
           <Stat label="今月の達成率（できた日）" value={Math.round(rate * 100)} unit="%" meter={rate} />
@@ -221,19 +247,46 @@ function HabitPanel({ today }: { today: Date }) {
             year={year}
             month={month}
             values={values}
-            caption={`${month}月の${habits[h]}`}
+            caption={`${month}月の${habits[habit]}`}
             today={today.getDate()}
             levelLabels={{ full: 'できた', part: '少し', zero: 'できなかった' }}
             onPickDay={setPicked}
+            onFocusDay={setFocused}
+            selectedDay={picked ?? undefined}
           />
           <p className="kk-habit__picked" role="status">
-            {picked !== null && values[picked]
-              ? `${month}月${picked}日の記録：${{ full: 'できた', part: '少し', zero: 'できなかった' }[values[picked]!]}（${habits[h]}）`
+            {shown !== null && values[shown]
+              ? `${month}月${shown}日の記録：${{ full: 'できた', part: '少し', zero: 'できなかった' }[values[shown]!]}（${habits[habit]}）${shown !== picked ? '　Enter で選ぶ' : ''}`
               : '印のある日を選ぶと、その日の記録'}
           </p>
         </div>
-        <BarChart data={daily} label="日ごとの記録（直近14日。高 = できた、半分 = 少し）" showLabel max={2} format={(v) => LEVEL_TEXT[v]} />
       </div>
+    </Panel>
+  );
+}
+
+/** The same habit over 17 weeks (ActivityGrid). */
+function StreakPanel({ today, habit }: { today: Date; habit: number }) {
+  const { weeks, recorded, longest, thisWeek, sinceMonday } = useHabit(today, habit);
+  return (
+    <Panel title="続き具合" meta={habits[habit]}>
+      <div className="kk-streak-wrap"><div className="kk-streak">
+      <ActivityGrid
+        end={addDays(today, -1)}
+        weekStart={1}
+        values={weeks}
+        max={2}
+        levels={2}
+        caption={`直近17週間の${habits[habit]}（昨日まで）`}
+        formatValue={(v) => (v === null ? '記録なし' : ['できなかった', '少し', 'できた'][v])}
+        legendLabels={{ less: 'できなかった', more: 'できた' }}
+      />
+      <StatGroup className="kk-streak__stats">
+        <Stat size="s" label="記録した日" value={recorded} unit="日" />
+        <Stat size="s" label="最長の連続" value={longest} unit="日" />
+        <Stat size="s" label="今週できた" value={thisWeek} unit={`/ ${sinceMonday}日`} />
+      </StatGroup>
+      </div></div>
     </Panel>
   );
 }
@@ -354,26 +407,16 @@ function MemoPanel() {
 /* ---------- page ---------- */
 
 export default function Kokeniwa() {
-  const [initial] = useInitialMode();
-  const [mode, setMode] = useState<Mode>(initial);
-  // saved choice of this demo wins over the docs site's mode
-  useEffect(() => {
-    try {
-      const m = localStorage.getItem(MODE_KEY);
-      if (m === 'light' || m === 'dark') setMode(m);
-    } catch {
-      /* storage unavailable */
-    }
-  }, []);
+  // saved choice of this demo wins over the docs site's mode (same rule as the loading screen)
+  const [mode, setMode] = useState<Mode>(() => demoStartMode('moss', 'kokeniwa'));
   const [editing, setEditing] = useState(false);
   // the nav marks the part of the page in view (subs / memo; above them = ホーム)
   const section = useSectionSpy(['subs', 'memo']) ?? 'top';
   // the "メール" link in 今日のマスト opens the mail tab of フィード
   const [feedTab, setFeedTab] = useState('sns');
-  const [today] = useState(() => {
-    const d = new Date();
-    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  });
+  // fixed base date of the demo (late in the month: the calendar and the streak have records)
+  const today = TODAY;
+  const [habit, setHabit] = useState(0);
 
   // span 2 everywhere: three lanes that pack like masonry (dense fills the shortest lane). Primary first.
   const items = useMemo<DashboardGridItem[]>(() => [
@@ -382,13 +425,14 @@ export default function Kokeniwa() {
     { id: 'week', label: '今週', span: 2, node: <WeekPanel /> },
     { id: 'tasks', label: '予定タスク', span: 2, node: <Panel title="予定タスク" empty="今日の予定タスクなし" actions={<Link href="#schedule">予定を見る</Link>}>{[]}</Panel> },
     { id: 'feed', label: 'フィード', span: 2, node: <FeedPanel tab={feedTab} onTab={setFeedTab} /> },
-    { id: 'habit', label: '習慣', span: 2, node: <HabitPanel today={today} /> },
+    { id: 'habit', label: '習慣', span: 2, node: <HabitPanel today={today} habit={habit} onHabit={setHabit} /> },
+    { id: 'streak', label: '続き具合', span: 2, node: <StreakPanel today={today} habit={habit} /> },
     { id: 'subs', label: 'サブスク', span: 2, node: <SubsPanel /> },
     { id: 'memo', label: '気になるメモ', span: 2, node: <MemoPanel /> },
     { id: 'body', label: 'からだ', span: 2, node: <BodyPanel /> },
     // closing line: quiet, full width, under three lanes that end together
     { id: 'quote', label: '今日の格言', span: 6, node: <QuotePanel /> },
-  ], [today, feedTab]);
+  ], [today, feedTab, habit]);
 
   return (
     <DemoShell theme="moss" mode={mode} title="苔庭の手帳 — Moss のダッシュボード">
@@ -410,7 +454,7 @@ export default function Kokeniwa() {
             <>
               {/* the label says what a press does (並び替え ⇄ 完了); no aria-pressed */}
               <Button variant="secondary" className="kk-sort" data-on={editing || undefined} onClick={() => setEditing((v) => !v)}>
-                <GripIcon />
+                <SortIcon />
                 <span className="nf-tool-label">{editing ? '完了' : '並び替え'}</span>
               </Button>
               <ModeToggle storageKey={MODE_KEY} onModeChange={setMode} />
@@ -418,7 +462,7 @@ export default function Kokeniwa() {
           }
         />
         <main className="kokeniwa__main" id="top">
-          <DashboardGrid items={items} storageKey={ORDER_KEY} editing={editing} />
+          <DashboardGrid items={items} storageKey={ORDER_KEY} editing={editing} fillColumns />
           <p className="kokeniwa__note">表示しているのは架空のデータで、団体・人物の名前はすべて架空です。並び順はこのブラウザに保存。Nature Fusion Design System のデモ。</p>
         </main>
       </div>

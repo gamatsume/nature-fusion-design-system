@@ -57,3 +57,13 @@
 }
 /* drop target wins over the editing outline */
 .nf-dashboard-grid .nf-dashboard-grid__item[data-over] { outline: 2px dashed var(--nf-color-outline); }
+/* fillColumns: the last item of a column fills its area; the gap stays below it. The first child (the card) stretches */
+.nf-dashboard-grid__item[data-fill] { align-self: stretch; display: flex; flex-direction: column; }
+.nf-dashboard-grid__item[data-fill] > .nf-dashboard-grid__content {
+  flex: 1 0 auto; display: flex; flex-direction: column;
+  margin-bottom: var(--nf-grid-gutter);
+}
+.nf-dashboard-grid__item[data-fill] > .nf-dashboard-grid__content > :first-child { flex: 1 0 auto; }
+/* measuring natural heights (DashboardGrid sets data-measuring for one synchronous read) */
+.nf-dashboard-grid__items[data-measuring] .nf-dashboard-grid__item[data-fill] { align-self: start; display: block; }
+.nf-dashboard-grid__items[data-measuring] .nf-dashboard-grid__item[data-fill] > .nf-dashboard-grid__content { display: block; margin-bottom: 0; }

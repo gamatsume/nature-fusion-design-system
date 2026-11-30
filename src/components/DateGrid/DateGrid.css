@@ -40,7 +40,14 @@
 /* today without a record: only the today ring (no dashed ring inside it) */
 .nf-date-grid__mark[data-level='none'][data-today] { border-color: transparent; }
 .nf-date-grid__swatch[data-level='none'] { border: 1.5px dashed var(--nf-color-outline); }
-.nf-date-grid__mark[data-today] { outline: 2px solid var(--nf-color-surface-on-fill); outline-offset: 1px; font-weight: var(--nf-font-weight-bold); }
+/* future (after today, no record): no mark, the digits only (told apart by the missing mark and the name) */
+.nf-date-grid [data-level='future'] { color: var(--nf-color-on-surface-variant); font-weight: var(--nf-font-weight-regular); }
+.nf-date-grid__swatch[data-level='future'] { font-size: var(--nf-typescale-label-sm-size); line-height: 1; }
+/* today: bold + a thin (1px) on-surface ring, 2px outside the mark */
+.nf-date-grid__mark[data-today] {
+  font-weight: var(--nf-font-weight-bold);
+  box-shadow: 0 0 0 2px var(--nf-color-surface-fill), 0 0 0 3px var(--nf-color-surface-on-fill);
+}
 .nf-date-grid__legend {
   display: flex; flex-wrap: wrap; gap: var(--nf-spacing-component-xs) var(--nf-spacing-component-m);
   margin: var(--nf-spacing-component-s) 0 0; padding: 0; list-style: none;
@@ -54,6 +61,13 @@
   background-color: transparent;
   transition: box-shadow var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
-.nf-date-grid__pick:hover { box-shadow: 0 0 0 3px var(--nf-color-surface-container-high-fill); }
+.nf-date-grid__pick:not([data-today], [data-selected]):hover { box-shadow: 0 0 0 3px var(--nf-color-surface-container-high-fill); }
+/* selected (selectedDay): the level stays; a thick (3px) on-surface ring hugging the mark. Today too: its thin ring outside */
+.nf-date-grid .nf-date-grid__pick[data-selected] { box-shadow: 0 0 0 3px var(--nf-color-surface-on-fill); }
+.nf-date-grid .nf-date-grid__pick[data-selected][data-today] {
+  box-shadow: 0 0 0 3px var(--nf-color-surface-on-fill), 0 0 0 5px var(--nf-color-surface-fill), 0 0 0 6px var(--nf-color-surface-on-fill);
+}
+/* focus: the focus-ring outline outside every ring */
 .nf-date-grid__pick:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
-.nf-date-grid__pick[data-today]:focus-visible { outline-offset: 4px; }
+.nf-date-grid__pick:is([data-today], [data-selected]):focus-visible { outline-offset: 5px; }
+.nf-date-grid__pick[data-today][data-selected]:focus-visible { outline-offset: 8px; }

@@ -212,7 +212,7 @@ for (const bp of largerBps) {
 }
 
 // Themes: [data-theme="x"] (on <html> or any element). The theme's first mode ($modes) is its default.
-// One mode: fixed to it. Several modes: [data-mode] (on the element, an ancestor or a descendant) /
+// One mode: fixed to it. Several modes: [data-mode] (on the element, the nearest ancestor or a descendant) /
 // prefers-color-scheme switch within the theme.
 // base comes first as an explicit reset ([data-theme="base"] inside another theme): every token any theme changes.
 const changedByThemes = new Set(
@@ -253,22 +253,39 @@ for (const name of themeNames) {
       .join('');
     if (bpBody) out += `@media (min-width: ${breakpoints[bp]}) {\n${block(selector.replace(/\n/g, '\n  '), bpBody, '  ')}}\n`;
   }
-  if (t.modes.length === 1) continue;
+  if (t.modes.length === 1) {
+    // One mode: a data-mode element inside the theme (no other theme between) keeps the theme's mode.
+    // Browsers without @scope: the base mode applies there (as before).
+    if (!isBase) {
+      out += `\n/* Theme: ${name} (data-mode inside it) */\n@scope ([data-theme="${name}"]) to ([data-theme]) {\n`;
+      out += block(':scope [data-mode]:not([data-theme])', modeBlock(first, '    ', modeKeys), '  ');
+      out += '}\n';
+    }
+    continue;
+  }
   // Explicit mode: on the theme element, on an ancestor (theme element without its own data-mode), or on a descendant.
   for (const mode of t.modes) {
     const sel = [
       `:root[data-theme="${name}"][data-mode="${mode}"]`,
       `[data-theme="${name}"][data-mode="${mode}"]`,
       `[data-mode="${mode}"] [data-theme="${name}"]:not([data-mode])`,
-      `[data-theme="${name}"] [data-mode="${mode}"]`,
+      // a descendant with its own data-mode (not a theme element: those follow their own theme)
+      `[data-theme="${name}"] [data-mode="${mode}"]:not([data-theme])`,
     ].join(',\n');
     out += `\n/* Theme: ${name} × Mode: ${mode} */\n${block(sel, modeBlock(mode, '  ', modeKeys))}`;
   }
-  // No data-mode anywhere: follow prefers-color-scheme.
+  // Nested modes (dark > light > theme): the nearest ancestor's data-mode wins (@scope proximity).
+  // Same specificity as the ancestor rule above (:scope counts); browsers without @scope keep that rule.
+  for (const mode of t.modes) {
+    out += `\n/* Theme: ${name} × Mode: ${mode} (nearest ancestor) */\n@scope ([data-mode="${mode}"]) {\n`;
+    out += block(`:scope [data-theme="${name}"]:not([data-mode])`, modeBlock(mode, '    ', modeKeys), '  ');
+    out += '}\n';
+  }
+  // No data-mode on the element or any ancestor: follow prefers-color-scheme.
   for (const mode of t.modes.slice(1)) {
     const scheme = modeDefs[mode]['color-scheme'];
     if (scheme !== 'dark' && scheme !== 'light') continue;
-    const sel = [`:root[data-theme="${name}"]:not([data-mode])`, `:root:not([data-mode]) [data-theme="${name}"]:not([data-mode])`].join(',\n    ');
+    const sel = [`:root[data-theme="${name}"]:not([data-mode])`, `[data-theme="${name}"]:not([data-mode]):not([data-mode] *)`].join(',\n    ');
     out += `\n/* Theme: ${name} × Mode: ${mode} (system) */\n@media (prefers-color-scheme: ${scheme}) {\n${block(sel, modeBlock(mode, '    ', modeKeys), '  ')}}\n`;
   }
 }

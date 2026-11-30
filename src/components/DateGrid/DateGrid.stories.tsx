@@ -24,7 +24,7 @@ export const Pickable: Story = {
     const [day, setDay] = useState<number | null>(null);
     return (
       <>
-        <DateGrid {...args} onPickDay={setDay} />
+        <DateGrid {...args} onPickDay={setDay} selectedDay={day ?? undefined} />
         <p style={{ fontSize: 12 }}>{day ? `11月${day}日を選択` : '印のある日を選ぶ'}</p>
       </>
     );

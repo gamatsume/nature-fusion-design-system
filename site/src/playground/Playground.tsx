@@ -17,6 +17,7 @@ import {
   HEADING_VAR,
   MAX_PANES,
   matchingPreset,
+  bestBackdrop,
   nextSlot,
   randomValues,
   resolve,
@@ -518,7 +519,7 @@ export function Playground() {
   const setValue = (key: string, v: Value) => setSlot(slotIndex, { ...slot, values: { ...slot.values, [key]: v } });
   const choose = (d: Def) => {
     setSlot(slotIndex, { effect: d.name, values: resolve(d, {}) });
-    if (d.bestMode === 'dark' && backdrops[state.backdrop].mode !== 'dark') setState((s) => ({ ...s, backdrop: d.theme === 'ocean' ? 'ocean' : 'base-dark' }));
+    setState((s) => ({ ...s, backdrop: bestBackdrop(d, s.backdrop) }));
   };
   // after a pane is removed: focus the next pane's select button, or the panel title when one is left
   const focusAfterRemove = useRef<number | null>(null);

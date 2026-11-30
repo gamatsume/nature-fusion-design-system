@@ -4,10 +4,14 @@
 //   on-surface-variant on surface / container(-low) / overlay   ≥ 4.5:1
 //   primary-fill, link-visited on surface / container-low     ≥ 4.5:1
 //   outline, focus-ring on surface / container(-low) / overlay  ≥ 3:1
+//   data-fill (ActivityGrid's darkest step) on surface / container(-low)  ≥ 3:1
+//   ActivityGrid steps (container → data-fill in srgb-linear, 4 steps): luminance monotonic, neighbours ≥ 0.05 apart
+//   CSS (src, site/src): text in an outline color (color: var(--nf-color-outline…)) — outline is ≥ 3:1 only, text needs
+//   4.5:1. A line marked "decorative" (aria-hidden marks) is allowed.
 //   text on table-stripe                                       ≥ 4.5:1
 //
 // Exits 1 when any check fails.
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -27,6 +31,7 @@ const SINGLES = [
   ['link-visited', ['link-visited'], ['surface', 'surface-container-low'], 4.5],
   ['outline', ['outline'], SURFACES, 3],
   ['focus-ring', ['focus-ring'], SURFACES, 3],
+  ['data-fill (darkest step)', ['data', 'fill'], ['surface', 'surface-container-low', 'surface-container'], 3],
 ];
 
 const primitive = readJson('primitive/color.json').color;
@@ -70,6 +75,14 @@ const contrast = (a, b) => {
   return (x + 0.05) / (y + 0.05);
 };
 
+// ActivityGrid steps: color-mix(in srgb-linear, data-fill p%, surface-container)
+const toLinear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+const fromLinear = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+const hexToLinear = (hex) => [1, 3, 5].map((i) => toLinear(parseInt(hex.slice(i, i + 2), 16) / 255));
+const linearToHex = (rgb) => '#' + rgb.map((c) => Math.round(Math.min(1, Math.max(0, fromLinear(c))) * 255).toString(16).padStart(2, '0')).join('');
+const ACTIVITY_LEVELS = 4;
+const ACTIVITY_MIN_STEP = 0.05;
+
 let failures = 0;
 const report = (context, label, a, b, min) => {
   const ratio = contrast(a, b);
@@ -95,6 +108,18 @@ for (const theme of themeFiles) {
         report(context, `${label} / ${bg}`, valueIn(token, mode), valueIn(colors[bg].fill, mode), min);
       }
     }
+    // ActivityGrid steps: level k = data-fill k / levels mixed into surface-container (srgb-linear)
+    {
+      const from = hexToLinear(valueIn(colors['surface-container'].fill, mode));
+      const to = hexToLinear(valueIn(colors.data.fill, mode));
+      const steps = Array.from({ length: ACTIVITY_LEVELS + 1 }, (_, k) => linearToHex(from.map((v, i) => v + ((to[i] - v) * k) / ACTIVITY_LEVELS)));
+      const lum = steps.map(luminance);
+      const dir = Math.sign(lum.at(-1) - lum[0]);
+      const diffs = lum.slice(1).map((v, i) => (v - lum[i]) * dir);
+      const ok = dir !== 0 && diffs.every((d) => d >= ACTIVITY_MIN_STEP);
+      if (!ok) failures++;
+      console.log(`${ok ? 'ok  ' : 'FAIL'} ${context.padEnd(11)} ${'activity steps (luminance, min step 0.05)'.padEnd(44)} ${steps.join(' ')}  ${lum.map((v) => v.toFixed(3)).join(' ')}`);
+    }
     // text on single-color backgrounds (zebra rows): surface text ≥ 7, variant / link ≥ 4.5
     for (const [bg, fgs] of Object.entries(SINGLE_BACKGROUNDS)) {
       const back = valueIn(colors[bg], mode);
@@ -104,6 +129,18 @@ for (const theme of themeFiles) {
         report(context, `${fg} / ${bg}`, valueIn(token, mode), back, 4.5);
       }
     }
+  }
+}
+
+// text in an outline color
+const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+for (const dir of ['src', 'site/src']) {
+  for (const file of walk(join(root, dir)).filter((f) => f.endsWith('.css'))) {
+    readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+      if (!/(^|[^-\w])color:\s*var\(--nf-color-outline(-variant)?\)/.test(line) || /decorative/.test(line)) return;
+      failures++;
+      console.log(`FAIL text in outline color  ${file.slice(root.length + 1)}:${i + 1}  ${line.trim()}`);
+    });
   }
 }
 

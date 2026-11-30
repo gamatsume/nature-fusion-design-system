@@ -132,9 +132,17 @@ export function fromSearch(search: URLSearchParams): State {
   return {
     slots: slots.length ? slots : initialState.slots,
     // own keys only: ?bg=toString / __proto__ must not match
-    backdrop: bg && own(backdrops, bg) ? bg : initialState.backdrop,
+    // no bg in the URL: the backdrop the first effect is made for
+    backdrop: bg && own(backdrops, bg) ? bg : slots.length ? bestBackdrop(getEffectDefinition(slots[0].effect)!, initialState.backdrop) : initialState.backdrop,
     surface: on && own(surfaces, on) ? on : initialState.surface,
   };
+}
+
+/** Backdrop for an effect's bestMode; the current one when it already fits (or the effect suits both). */
+export function bestBackdrop(def: { bestMode?: Mode; theme?: ThemeName }, current: Backdrop): Backdrop {
+  if (!def.bestMode || backdrops[current].mode === def.bestMode) return current;
+  if (def.bestMode === 'light') return 'base-light';
+  return def.theme === 'ocean' ? 'ocean' : 'base-dark';
 }
 
 export function toSearch(state: State): URLSearchParams {

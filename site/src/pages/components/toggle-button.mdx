@@ -1,0 +1,67 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { ToggleButtonSample, ToggleButtonGroupSample } from '../../docs/samples';
+
+export const code = `
+const [on, setOn] = useState(false);
+<ToggleButton pressed={on} onPressedChange={setOn}>お気に入り</ToggleButton>
+`;
+
+export const groupCode = `
+<ToggleButtonGroup aria-label="時間帯" value={value} onValueChange={setValue}>
+  <ToggleButton value="all" size="s">すべて</ToggleButton>
+  <ToggleButton value="day" size="s">昼</ToggleButton>
+  <ToggleButton value="night" size="s">夜</ToggleButton>
+</ToggleButtonGroup>
+`;
+
+<PageHeader title="Toggle Button" status="beta" lead="押すたびにオン / オフ。" />
+
+<Preview code={code}>
+  <ToggleButtonSample />
+</Preview>
+
+## 使いどころ
+
+<Usage use={['表示の絞り込み・切り替え（ラベルは同じまま）', 'お気に入り・ピン留め']} avoid={['押すとラベルが変わる操作（代わりに Button）', 'フォームの同意（代わりに Checkbox）', '設定の即時切り替えで、オン / オフの名前が要るもの']} />
+
+## 見た目
+
+| 状態 | 見た目 |
+|---|---|
+| オフ | Button `secondary`（枠線） |
+| オン | `--nf-color-primary-container-fill` の面、枠 = `--nf-color-primary-fill` |
+| hover / pressed | 面に on-fill を 8% / 12% 重ねる |
+| 無効 | Button と同じ |
+
+## グループ
+
+<Preview code={groupCode}>
+  <ToggleButtonGroupSample />
+</Preview>
+
+<Preview>
+  <ToggleButtonGroupSample multiple />
+</Preview>
+
+| 項目 | 定義 |
+|---|---|
+| 並び | 隣どうしの枠線を重ねてつなぐ。`orientation="vertical"` で縦 |
+| 選べる数 | 1つ（既定）。`multiple` で複数 |
+| キーボード | Tab で1か所に入り、矢印キーで移動。Enter / Space で切り替え |
+
+## Props
+
+`ToggleButton`：Base UI Toggle の props（`pressed`・`defaultPressed`・`onPressedChange`・`value`・`disabled`）＋下表。
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'s' \| 'm'` | Theme の既定（`m`） | 大きさ（Button と同じ） |
+| `className` | `string` | — | 追加のクラス |
+
+`ToggleButtonGroup`：Base UI ToggleGroup の props（`value`・`defaultValue`・`onValueChange`・`multiple`・`orientation`・`disabled`・`loopFocus`）＋`aria-label`。
+
+## Accessibility
+
+- `<button aria-pressed>`（Base UI）。オン / オフは読み上げで伝わる。
+- ラベルは状態で変えない（「オン」かどうかは `aria-pressed` が伝える）。
+- グループ = `role="group"`。`aria-label` で名前を付ける。

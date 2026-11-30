@@ -3,6 +3,7 @@ import { AppHeader, AppHeaderLink } from '@nf/components/AppHeader';
 import { Badge } from '@nf/components/Badge';
 import { BarChart } from '@nf/components/Chart';
 import { Checklist, ChecklistItem } from '@nf/components/Checklist';
+import { ActivityGrid, activityDateKey } from '@nf/components/ActivityGrid';
 import { DashboardGrid } from '@nf/components/DashboardGrid';
 import { DateGrid, type DateLevel } from '@nf/components/DateGrid';
 import { ModeToggle } from '@nf/components/ModeToggle';
@@ -84,11 +85,70 @@ export function DateGridPickSample() {
   const level = day !== null ? month[day] : undefined;
   return (
     <div style={{ width: '100%', maxWidth: 280 }}>
-      <DateGrid year={2026} month={11} values={month} caption="11月の朝の散歩" today={30} onPickDay={setDay} />
+      <DateGrid year={2026} month={11} values={month} caption="11月の朝の散歩" today={30} onPickDay={setDay} selectedDay={day ?? undefined} />
       <p role="status" style={{ margin: 'var(--nf-spacing-component-s) 0 0', fontSize: 'var(--nf-typescale-body-sm-size)', color: 'var(--nf-color-on-surface-variant)' }}>
         {level ? `選んだ日：11月${day}日（${levelText[level]}）` : '印のある日を選ぶ'}
       </p>
     </div>
+  );
+}
+
+// 17 weeks up to 2026-11-30 (fictional): share of the day's habits done, 0–1; some days without a record
+export const activityValues: Record<string, number> = {};
+for (let i = 0; i < 17 * 7; i++) {
+  const x = Math.abs((Math.sin((i + 3) * 12.9898) * 43758.5453) % 1);
+  if (x < 0.1) continue;
+  activityValues[activityDateKey(new Date(2026, 10, 30 - i))] = Math.round(x * 3) / 3;
+}
+const pct = (v: number | null) => (v === null ? '記録なし' : `${Math.round(v * 100)}%`);
+
+export function ActivityGridSample({ weekdayLabels, levels }: { weekdayLabels?: boolean; levels?: number }) {
+  return (
+    <ActivityGrid end="2026-11-30" today="2026-11-30" weekStart={1} values={activityValues} max={1} levels={levels} caption="直近17週間の記録" weekdayLabels={weekdayLabels} formatValue={pct} />
+  );
+}
+
+export function ActivityGridPickSample() {
+  const [day, setDay] = useState<string | undefined>();
+  return (
+    <div style={{ width: '100%', minWidth: 0 }}>
+      <ActivityGrid end="2026-11-30" today="2026-11-30" weekStart={1} values={activityValues} max={1} caption="直近17週間の記録" formatValue={pct} onPick={(d) => setDay(d)} selected={day} />
+      <p role="status" style={{ margin: 'var(--nf-spacing-component-s) 0 0', fontSize: 'var(--nf-typescale-body-sm-size)', color: 'var(--nf-color-on-surface-variant)' }}>
+        {day ? `選んだ日：${Number(day.slice(5, 7))}月${Number(day.slice(8))}日（${pct(activityValues[day] ?? null)}）` : '記録のある日を選ぶ'}
+      </p>
+    </div>
+  );
+}
+
+/** States of a pickable day side by side (focus drawn as it shows with the keyboard). */
+export function DateGridStatesSample() {
+  const focus = (rings: number) => ({ outline: '2px solid var(--nf-color-focus-ring)', outlineOffset: [2, 5, 8][rings] });
+  const states: { label: string; today?: boolean; selected?: boolean; focus?: boolean }[] = [
+    { label: '通常' },
+    { label: '今日', today: true },
+    { label: '選択', selected: true },
+    { label: 'フォーカス', focus: true },
+    { label: '選択＋フォーカス', selected: true, focus: true },
+    { label: '選択＋今日＋フォーカス', selected: true, today: true, focus: true },
+  ];
+  return (
+    <ul className="nf-date-grid" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--nf-spacing-s)', margin: 0, padding: 0, listStyle: 'none' }}>
+      {states.map((st) => (
+        <li key={st.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--nf-spacing-component-s)', minWidth: 48 }}>
+          <span
+            className="nf-date-grid__mark nf-date-grid__pick"
+            data-level="full"
+            data-today={st.today || undefined}
+            data-selected={st.selected || undefined}
+            style={{ width: 24, ...(st.focus ? focus(Number(!!st.today) + Number(!!st.selected)) : {}) }}
+            aria-hidden="true"
+          >
+            12
+          </span>
+          <span style={{ color: 'var(--nf-color-on-surface-variant)' }}>{st.label}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 

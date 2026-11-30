@@ -35,6 +35,7 @@ export const exampleCode = `
 |---|---|---|
 | `standard` | 弱い区分の面。見出し `display-sm` | base |
 | `ocean` | 全幅の深海＋上からの光。見出し `display-md`。最小の高さ 88vh（最大 960px） | ocean |
+| `split` | 文字＋画像（`media`）。pc 未満：画像が上（幅の 62%、tablet 52% の高さ）、文字が下。pc：画像が右 52%（画面の端まで）、文字が左 40%。最小の高さ = `ocean` と同じ | — |
 
 `variant` 未指定 = Theme の既定。
 
@@ -42,11 +43,20 @@ export const exampleCode = `
   <SampleHero variant="ocean" effect={<Noctiluca />} />
 </Preview>
 
+<Preview flush>
+  <SampleHero variant="split" />
+</Preview>
+
+```tsx
+<Hero variant="split" title="…" media={<Media src="/craft.jpg" alt="" ratio="auto" />} />
+```
+
 ## 背景と Effect
 
 | 層（奥から） | Prop | 定義 |
 |---|---|---|
 | 背景 | `background` | 画像・装飾。指定時はバリアントの背景の代わり |
+| 画像（`split`） | `media` | 文字の横（pc 未満は上）の画像。領域いっぱいに広がる |
 | Effect | `effect` | 動きの装飾（[Effects](/effects/overview)） |
 | 内容 | `title` ほか | 見出し・リード・CTA |
 
@@ -62,13 +72,14 @@ export const exampleCode = `
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'standard' \| 'ocean'` | Theme の既定 | 見た目 |
+| `variant` | `'standard' \| 'ocean' \| 'split'` | Theme の既定 | 見た目 |
 | `title` | `ReactNode` | — | 見出し |
 | `lead` | `ReactNode` | — | リード文 |
 | `actions` | `ReactNode` | — | CTA（Button・Link） |
 | `eyebrow` | `ReactNode` | — | 見出しの上の短いラベル |
 | `background` | `ReactNode` | — | 背景（装飾） |
 | `effect` | `ReactNode` | — | Effect の層（装飾） |
+| `media` | `ReactNode` | — | `split` の画像（装飾なら `alt=""` / `decorative`） |
 | `headingLevel` | `1 \| 2` | `1` | 見出しのレベル |
 
 ## Accessibility
@@ -76,4 +87,4 @@ export const exampleCode = `
 - 見出しは既定で `h1`。ページに h1 が別にある場合は `headingLevel={2}`。
 - `background`・`effect` は `aria-hidden`、ポインタ操作を受けない。
 - Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める。
-- 画像に意味がある場合は背景にせず本文に置く。
+- 画像に意味がある場合は背景にせず本文に置く（`split` の `media` は読まれる。装飾なら `alt=""` / `decorative`）。

@@ -1,4 +1,5 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
+import { Media } from '@nf/components/Media';
 
 /*
  * Image placeholder for the demos. Swap for <img> later: same ratio, same caption slot.
@@ -64,7 +65,8 @@ const scenes = {
       ))}
       <path d="M180 200c-6-40 0-70 10-90h60c10 20 16 50 10 90z" fill={indigo} />
       <ellipse cx="220" cy="110" rx="30" ry="6" fill={indigoSoft} />
-      <path d="M110 150c30-10 54 0 72 14M330 150c-30-10-54 0-72 14" stroke={c('on-surface-variant')} strokeWidth="18" strokeLinecap="round" fill="none" opacity="0.4" />
+      {/* turning: a soft arc around the pot */}
+      <path d="M96 214a128 40 0 0 0 250 0" fill="none" stroke={indigoSoft} strokeWidth="3" strokeLinecap="round" opacity="0.7" />
     </>
   ),
   room: () => (
@@ -378,27 +380,36 @@ export interface DemoImageProps {
   focus?: string;
   /** CSS aspect-ratio, e.g. "16 / 9". Default: 4 / 3 (or the class's own). */
   ratio?: string;
-  /** What the final image shows, e.g. "写真：工房の手元". Shown small at the bottom right. */
+  /** What the final image shows, e.g. "仮の図：工房の手元" (a placeholder until the photo). Shown small at the bottom right. */
   caption: string;
-  /** Standalone image: read as an image with the caption as its name. Default: decorative. */
+  /** Fills its parent (card media slot, backdrop). */
+  fill?: boolean;
+  /** Corner of the caption. Default: bottom-end. */
+  captionPosition?: 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end';
+  /** Standalone image: a figure read with its caption. Default: decorative. */
   meaningful?: boolean;
   className?: string;
   style?: CSSProperties;
 }
 
-/** Placeholder image: one scene, fixed ratio, a small caption naming the photo to come. */
-export function DemoImage({ scene, seed = 1, focus = 'xMidYMid', ratio, caption, meaningful, className, style }: DemoImageProps) {
+/** Placeholder image (Media): one scene, fixed ratio, a small caption naming the photo to come. */
+export function DemoImage({ scene, seed = 1, focus = 'xMidYMid', ratio, caption, meaningful, fill, captionPosition, className, style }: DemoImageProps) {
   const id = useId();
   return (
-    <div
+    <Media
       className={['demo-image', className].filter(Boolean).join(' ')}
-      style={ratio ? { aspectRatio: ratio, ...style } : style}
-      {...(meaningful ? { role: 'img', 'aria-label': caption } : { 'aria-hidden': true })}
+      style={style}
+      ratio={ratio}
+      caption={caption}
+      captionPlacement="overlay"
+      captionPosition={captionPosition}
+      fill={fill}
+      decorative={!meaningful}
+      rounded={meaningful}
     >
       <svg viewBox="0 0 400 300" preserveAspectRatio={`${focus} slice`} focusable="false" aria-hidden="true">
         {scenes[scene](id, seed)}
       </svg>
-      <span className="demo-image__caption" aria-hidden="true">{caption}</span>
-    </div>
+    </Media>
   );
 }

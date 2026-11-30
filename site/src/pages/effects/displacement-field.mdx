@@ -1,0 +1,61 @@
+import { PageHeader } from '../../docs';
+
+<PageHeader title="displacementField" status="beta" lead="自前の描画を、行ごとに波でずらす。" />
+
+```tsx
+const ref = useRef<HTMLDivElement>(null);
+const enabled = useDisplacementField(ref, {
+  amplitude: 6,
+  wavelength: 48,
+  source: (ctx, f) => {
+    ctx.fillStyle = f.color('outline');
+    ctx.fillRect(0, f.height * 0.8, f.width, 1);
+  },
+});
+
+<div ref={ref} className="nf-effect" data-enabled={enabled || undefined} aria-hidden="true" />
+```
+
+## 仕組み
+
+| 段階 | 定義 |
+|---|---|
+| 元の絵 | `source` が画面外の Canvas に描く（毎フレーム。色は Theme・Mode に追従） |
+| 行のずらし | 高さ `slice` px の行ごとに、横へ `dx` = 波(y) × `amplitude` × `profile(y)` |
+| 列のずらし | 幅 `slice` px の列ごとに、縦へ `dy` = 別の波(x) × `amplitudeY`（横の線が波打つ） |
+| 波 | `shimmer(y, t, wavelength)`：周期の異なる3つの sin の和（−1〜1）。列は `wavelengthY` |
+| 端 | 行は左右に `amplitude`、列は上下に `amplitudeY` ずつ広げて写す（ずらしても隙間が出ない） |
+
+ゆがむのは `source` の描画だけ。ページの文字・画像はゆがまない。
+
+## Options
+
+| Option | Type | 定義 |
+|---|---|---|
+| `source` | `(ctx, field) => void` | 元の絵（CSS px）。`field` は [particleField](/effects/particle-field) と同じ |
+| `amplitude` | `number` | 横のずれの最大（px）。既定 6 |
+| `amplitudeY` | `number` | 列ごとの縦のずれの最大（px）。既定 `amplitude` × 0.4 |
+| `wavelength` | `number` | 行のずらしの波の長さ（px）。既定 48 |
+| `wavelengthY` | `number` | 列のずらしの波の長さ（px）。既定 `wavelength` × 1.6 |
+| `speed` | `number` | 波の速さ（1 = 既定） |
+| `slice` | `number` | 行の高さ・列の幅（px）。既定 2 |
+| `profile` | `(y) => number` | 高さ（0 = 上、1 = 下）ごとの横のずれの強さ 0〜1。既定 1 |
+| `allowTouch` / `allowReducedMotion` | `boolean` | タッチ端末 / 動きを減らす設定でも動かす。既定 `false` |
+| `still` | `boolean` | 1フレーム（t = 1.7s。波の曲がった瞬間）だけ描いて止まる |
+
+## API
+
+| 形 | 定義 |
+|---|---|
+| `displacementField(element, options)` | 要素の中に Canvas を足す。戻り値 = `{ update, destroy }` |
+| `useDisplacementField(ref, options)` | React。戻り値 = 有効かどうか |
+| `shimmer(y, t, wavelength)` | 波の値（−1〜1） |
+
+## 無効・停止
+
+[particleField](/effects/particle-field) と同じ（Canvas・解像度・停止の条件は particleField の上に作る）。
+
+| 条件 | 動作 |
+|---|---|
+| `prefers-reduced-motion: reduce`・`pointer: coarse` | 無効（`allow*` で解除） |
+| 画面外・タブが非表示 | 描画しない |

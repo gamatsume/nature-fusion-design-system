@@ -1,0 +1,124 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { ActivityGridSample, ActivityGridPickSample } from '../../docs/dashboard';
+
+export const code = `
+<ActivityGrid
+  end="2026-11-30"
+  today="2026-11-30"
+  weekStart={1}
+  values={{ '2026-11-30': 1, '2026-11-29': 0.67, '2026-11-28': 0 }}
+  max={1}
+  caption="直近17週間の記録"
+  formatValue={(v) => (v === null ? '記録なし' : \`\${Math.round(v * 100)}%\`)}
+/>
+`;
+
+export const pickCode = `
+const [day, setDay] = useState<string>();
+<ActivityGrid end="2026-11-30" values={values} max={1} caption="直近17週間の記録" onPick={(date) => setDay(date)} selected={day} />
+`;
+
+<PageHeader title="Activity Grid" status="beta" lead="週×曜日のマス目。日ごとの量を段階の濃さで。" />
+
+<Preview theme="moss" code={code}>
+  <ActivityGridSample />
+</Preview>
+
+## 使いどころ
+
+<Usage use={['長い期間（数か月）の続き具合', '日ごとの量（回数・割合）']} avoid={['1か月を日付つきで読む（代わりに Date Grid）', '正確な値の比較（代わりに Bar Chart）']} />
+
+## 並び
+
+| 項目 | 定義 |
+|---|---|
+| 列 | 週（`weeks`、既定 17）。右端 = `end` を含む週。`end` より後の日は空 |
+| 行 | 曜日（`weekStart` から7行） |
+| 月の名前 | 表示している日（`end` まで）に1日がある週の上だけ |
+| 曜日の名前 | `weekdayLabels` で表示。読み上げは常に |
+
+<Preview theme="moss">
+  <ActivityGridSample weekdayLabels levels={3} />
+</Preview>
+
+## 段階
+
+| 段階 | 見た目 |
+|---|---|
+| 記録なし（`values` にない日） | 枠だけ（`--nf-color-outline-variant`） |
+| これからの日（`today` より後で記録なし） | 何も描かない。読み上げ「これからの日」 |
+| 0〜`levels` | 段 k = `--nf-color-surface-container-fill` に `--nf-color-data-fill` を k ÷ `levels` 混ぜた色（`srgb-linear`）。0 = surface-container（いちばん静か）、`levels` = data-fill |
+| 今日 | 外側の輪 |
+| 選択（`selected`） | 段の色はそのまま。`--nf-color-surface-on-fill` の太い輪（3px、マスに密着）。今日 = 細い輪（1px、2px 離す）。フォーカス = `--nf-color-focus-ring` の外枠（輪の外側） |
+
+| 項目 | 定義 |
+|---|---|
+| 値 → 段階 | `toLevel(value, max, levels)`。既定 = `activityLevel`：`max` を `levels` 等分して切り上げ（0 より大きければ 1 以上） |
+| `max` | 既定 = 値の最大（1 以上） |
+| 明るさ | 段ごとに相対輝度が等しい差で変わる（light は暗く、dark は明るく）。4段で隣との差 ≥ 0.05（`check:contrast`） |
+| コントラスト | 最も濃い段と面（surface / container-low / container）≥ 3:1（`check:contrast`） |
+
+## 押せる日（onPick）
+
+<Preview theme="moss" code={pickCode}>
+  <ActivityGridPickSample />
+</Preview>
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `end` | `Date \| string` | — | 最後の日（`YYYY-MM-DD`） |
+| `weeks` | `number` | `17` | 週の数 |
+| `weekStart` | `0 \| 1` | `0` | 週の始まり（0 = 日曜） |
+| `values` | `{ [YYYY-MM-DD]: number }` | — | 日ごとの値 |
+| `levels` | `number` | `4` | 0 より上の段階の数 |
+| `max` | `number` | 値の最大 | 最も濃い段の値 |
+| `toLevel` | `(value, max, levels) => number` | `activityLevel` | 値 → 段階（0〜`levels`） |
+| `caption` | `ReactNode` | — | 表の名前 |
+| `hideCaption` | `boolean` | `false` | 名前を見た目から隠す |
+| `summary` | `ReactNode \| false` | 期間・記録のある日数 | 読み上げ用の要約（名前の後） |
+| `today` | `Date \| string` | — | 今日（`aria-current="date"`） |
+| `monthLabels` | `boolean` | `true` | 月の名前 |
+| `weekdayLabels` | `boolean` | `false` | 曜日の名前 |
+| `legend` | `boolean` | `true` | 凡例（少ない〜多い・記録なし） |
+| `legendLabels` | `{ less?, more?, none? }` | `少ない` / `多い` / `記録なし` | 凡例の言葉 |
+| `formatValue` | `(value \| null, date) => string` | 数値 / `記録なし` | 値の読み上げと `title` |
+| `onPick` | `(date, value) => void` | — | 記録のある日を押せる日にする |
+| `selected` | `string` | — | 選択中の日（`aria-selected`、太い輪） |
+| `onFocusDay` | `(date, value) => void` | — | フォーカスが記録のある日に移ったとき（矢印・Tab・クリック）。プレビュー用。確定は Enter / Space の `onPick` |
+| `scrollLabel` | `string` | `{caption}（横にスクロール）` | 横スクロールの領域の名前（`onPick` なし） |
+
+| 関数 | 定義 |
+|---|---|
+| `activityRange(end, weeks, weekStart)` | 格子に出る日 `{ first, last, days }`。集計を格子と同じ範囲にそろえる |
+| `activityLevel(value, max, levels)` | 既定の値 → 段階 |
+| `activityDateKey(date)` | `YYYY-MM-DD` |
+
+| 寸法 | 値 |
+|---|---|
+| マス（`--nf-activity-grid-cell`） | 12px。`onPick` あり = 24px |
+| 間（`--nf-activity-grid-gap`） | 3px |
+| 週が入りきらないとき | 横にスクロール。`onPick` なし = 領域が `role="region"`・`tabindex="0"`（名前 = `scrollLabel`）。`onPick` あり = 領域にはフォーカスを置かず、矢印キーで移動したマスが見える位置までスクロール |
+
+## Accessibility
+
+- `<table>`：行見出し = 曜日。名前（`caption`）の後に要約（期間・記録のある日数）。
+- 各マス = 日付＋値（`formatValue`）。今日 = `aria-current="date"`。
+- 月の名前・凡例：読み上げない（各マスが日付と値を持つ）。
+- 段階は濃さの差（両 Mode）。記録なし = 枠だけ、0 = 灰色の面。
+- `onPick` あり：表 = `role="grid"`。記録のある日 = `<button>`（名前 = 日付＋値）。
+- 押せるマスは 24px（WCAG 2.5.8 の的の大きさ）。
+
+### キーボード（onPick あり）
+
+| キー | 動き |
+|---|---|
+| Tab | 表に入るのは1か所：選択中の日 → 今日 → 最も新しい記録のある日 |
+| ← / → | 前 / 次の週の同じ曜日（記録のない日は飛ばす） |
+| ↑ / ↓ | 同じ週の前 / 次の記録のある日 |
+| Home / End | 同じ曜日の最初 / 最後の週 |
+| Ctrl + Home / End | 最初 / 最後の記録のある日 |
+| Enter / Space | その日を選ぶ（`onPick`）。矢印での移動は選ばない（`onFocusDay` だけ） |
+
+記録のない日にはフォーカスが乗らない（飛ばす）。端では止まる。

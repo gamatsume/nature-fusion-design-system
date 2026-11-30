@@ -6,4 +6,4 @@
   line-height: var(--nf-typescale-body-sm-line-height);
   font-variant-numeric: tabular-nums;
 }
-.nf-meta-line__sep { margin-inline: 0.1em; color: var(--nf-color-outline); }
+.nf-meta-line__sep { margin-inline: 0.1em; color: var(--nf-color-outline); } /* decorative: aria-hidden separator */

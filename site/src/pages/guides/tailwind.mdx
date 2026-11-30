@@ -137,6 +137,7 @@ light / dark の組 → 役割 → 1つのトークン。値 = Moss（light / da
 |---|---|
 | `@theme inline` | `dist/tailwind.css` の `@theme inline` は1ブロック。名前の一覧・検証はこの1ブロックを読む（仕様） |
 | 負の値 | 生成される（Tailwind 4.3.3 で確認）。`-mx-nf-component-s` → `margin-inline: calc(var(--nf-spacing-component-s) * -1)` |
+| 負の余白で左右に広げる | `div`・`li` は負の余白だけで広がる。`<button>` は `display:flex` でも中身の幅に縮むので幅も指定する（例 `w-[calc(100%+var(--nf-spacing-component-s)*2)]`） |
 | 負の値が出ないとき | クラス名を文字列の組み立てで作っていて Tailwind が検出できていない。クラス名をそのまま書く。または `style` で `calc(var(--nf-spacing-component-s) * -1)` |
 | 存在しない名前 | エラーにならず、何も出ない（例：`py-nf-component-4xs`）。使っている `nf-` のクラスを `tailwindTokens` と突き合わせて検出する |
 

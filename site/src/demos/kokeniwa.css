@@ -72,3 +72,14 @@
 
 .kk-habit__month { display: flex; flex-direction: column; gap: var(--nf-spacing-component-s); }
 .kk-habit__picked { color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }
+
+/* 続き具合: the grid (koon's cell size) and the summary beside it; narrow panels put the summary below */
+.kk-streak { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--nf-spacing-component-m) var(--nf-spacing-component-l); }
+.kk-streak > .nf-activity-grid { flex: 0 0 auto; }
+.kk-streak__stats.nf-stat-group { flex: 1 1 5.5em; flex-direction: column; gap: var(--nf-spacing-component-m); }
+/* narrow: the summary goes under the grid, the three side by side */
+.kk-streak-wrap { container-type: inline-size; }
+@container (max-width: 360px) {
+  .kk-streak { justify-content: center; }
+  .kk-streak__stats.nf-stat-group { flex: 1 1 100%; flex-direction: row; gap: var(--nf-spacing-component-s) var(--nf-spacing-component-xl); }
+}

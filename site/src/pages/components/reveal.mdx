@@ -1,0 +1,47 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { RevealSample } from '../../docs/samples';
+
+export const code = `
+<Reveal as="section">…</Reveal>
+
+// many at once: one observer for the container
+const ref = useReveal<HTMLDivElement>();
+<div ref={ref}>
+  <p className="nf-reveal">…</p>
+  <p className="nf-reveal">…</p>
+</div>
+`;
+
+<PageHeader title="Reveal" status="beta" lead="スクロールで現れる。" />
+
+<Preview code={code} column>
+  <RevealSample />
+</Preview>
+
+## 使いどころ
+
+<Usage use={['節・カードの最初の表示']} avoid={['操作の結果の表示（その場で出す）', 'ページ冒頭（最初から見えている内容）']} />
+
+## 動き
+
+| 項目 | 値 |
+|---|---|
+| 開始 | 画面の下端の 10% 手前に入ったとき（1回だけ） |
+| 動き | Motion `surface`：不透明度 0 → 1、`--nf-motion-surface-distance` 下から |
+| ページ内リンクの移動後 | 画面内のものはすぐ表示 |
+| `prefers-reduced-motion: reduce` | 動きなしで表示 |
+| JavaScript なし・IntersectionObserver なし | 最初から表示 |
+| サーバーでの描画 | 隠した状態で出力（`data-shown` なし）。表示はブラウザで |
+
+## API
+
+| 名前 | 定義 |
+|---|---|
+| `<Reveal as? className? …>` | 要素1つ（既定 `div`）。`.nf-reveal` |
+| `useReveal<T>()` | コンテナの ref。中の `.nf-reveal` 要素すべてを1つの監視で表示 |
+| `.nf-reveal` / `[data-shown]` | 隠れている状態 / 表示後。動きを変えるときはこの2つを上書き |
+
+## Accessibility
+
+- 隠れている間も読み上げ・フォーカスの対象（不透明度だけ）。
+- 動きは短い Motion（surface）だけ。

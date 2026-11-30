@@ -744,7 +744,7 @@
 :root[data-theme="base"][data-mode="light"],
 [data-theme="base"][data-mode="light"],
 [data-mode="light"] [data-theme="base"]:not([data-mode]),
-[data-theme="base"] [data-mode="light"] {
+[data-theme="base"] [data-mode="light"]:not([data-theme]) {
   color-scheme: light;
   --nf-color-primary-fill: var(--nf-ref-color-300-15);
   --nf-color-primary-on-fill: var(--nf-ref-color-300-98);
@@ -806,7 +806,7 @@
 :root[data-theme="base"][data-mode="dark"],
 [data-theme="base"][data-mode="dark"],
 [data-mode="dark"] [data-theme="base"]:not([data-mode]),
-[data-theme="base"] [data-mode="dark"] {
+[data-theme="base"] [data-mode="dark"]:not([data-theme]) {
   color-scheme: dark;
   --nf-color-primary-fill: var(--nf-ref-color-300-85);
   --nf-color-primary-on-fill: var(--nf-ref-color-300-15);
@@ -864,10 +864,132 @@
   --nf-opacity-scrim: 64%;
 }
 
+/* Theme: base × Mode: light (nearest ancestor) */
+@scope ([data-mode="light"]) {
+  :scope [data-theme="base"]:not([data-mode]) {
+    color-scheme: light;
+    --nf-color-primary-fill: var(--nf-ref-color-300-15);
+    --nf-color-primary-on-fill: var(--nf-ref-color-300-98);
+    --nf-color-primary-container-fill: var(--nf-ref-color-300-95);
+    --nf-color-primary-container-on-fill: var(--nf-ref-color-300-15);
+    --nf-color-secondary-fill: var(--nf-ref-color-270-35);
+    --nf-color-secondary-on-fill: var(--nf-ref-color-270-98);
+    --nf-color-secondary-container-fill: var(--nf-ref-color-270-95);
+    --nf-color-secondary-container-on-fill: var(--nf-ref-color-270-15);
+    --nf-color-tertiary-fill: var(--nf-ref-color-130-35);
+    --nf-color-tertiary-on-fill: var(--nf-ref-color-130-98);
+    --nf-color-tertiary-container-fill: var(--nf-ref-color-130-95);
+    --nf-color-tertiary-container-on-fill: var(--nf-ref-color-130-15);
+    --nf-color-error-fill: var(--nf-ref-color-10-35);
+    --nf-color-error-on-fill: var(--nf-ref-color-10-98);
+    --nf-color-error-container-fill: var(--nf-ref-color-10-95);
+    --nf-color-error-container-on-fill: var(--nf-ref-color-10-15);
+    --nf-color-success-fill: var(--nf-ref-color-160-35);
+    --nf-color-success-on-fill: var(--nf-ref-color-160-98);
+    --nf-color-success-container-fill: var(--nf-ref-color-160-95);
+    --nf-color-success-container-on-fill: var(--nf-ref-color-160-15);
+    --nf-color-warning-fill: var(--nf-ref-color-70-35);
+    --nf-color-warning-on-fill: var(--nf-ref-color-70-98);
+    --nf-color-warning-container-fill: var(--nf-ref-color-70-95);
+    --nf-color-warning-container-on-fill: var(--nf-ref-color-70-15);
+    --nf-color-data-fill: var(--nf-ref-color-300-35);
+    --nf-color-data-on-fill: var(--nf-ref-color-300-98);
+    --nf-color-surface-fill: var(--nf-ref-color-white);
+    --nf-color-surface-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-surface-container-low-fill: var(--nf-ref-color-gray-98);
+    --nf-color-surface-container-low-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-surface-container-fill: var(--nf-ref-color-gray-95);
+    --nf-color-surface-container-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-surface-container-high-fill: var(--nf-ref-color-gray-85);
+    --nf-color-surface-container-high-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-surface-overlay-fill: var(--nf-ref-color-white);
+    --nf-color-surface-overlay-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-inverse-surface-fill: var(--nf-ref-color-gray-15);
+    --nf-color-inverse-surface-on-fill: var(--nf-ref-color-gray-95);
+    --nf-color-on-surface-variant: var(--nf-ref-color-gray-35);
+    --nf-color-outline: var(--nf-ref-color-gray-55);
+    --nf-color-outline-variant: var(--nf-ref-color-gray-85);
+    --nf-color-table-stripe: var(--nf-ref-color-gray-98);
+    --nf-color-inverse-primary: var(--nf-ref-color-300-85);
+    --nf-color-link-visited: var(--nf-ref-color-270-35);
+    --nf-color-effect-blossom: var(--nf-ref-color-350-65);
+    --nf-color-effect-ember: var(--nf-ref-color-40-65);
+    --nf-color-focus-ring: var(--nf-ref-color-300-15);
+    --nf-elevation-level1: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
+    --nf-elevation-level2: 0 10px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
+    --nf-light-intensity: 0.35;
+    --nf-motion-surface-to: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
+    --nf-motion-swell-to: 0 10px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
+    --nf-motion-settle-from: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
+    --nf-opacity-scrim: 40%;
+  }
+}
+
+/* Theme: base × Mode: dark (nearest ancestor) */
+@scope ([data-mode="dark"]) {
+  :scope [data-theme="base"]:not([data-mode]) {
+    color-scheme: dark;
+    --nf-color-primary-fill: var(--nf-ref-color-300-85);
+    --nf-color-primary-on-fill: var(--nf-ref-color-300-15);
+    --nf-color-primary-container-fill: var(--nf-ref-color-300-25);
+    --nf-color-primary-container-on-fill: var(--nf-ref-color-300-95);
+    --nf-color-secondary-fill: var(--nf-ref-color-270-85);
+    --nf-color-secondary-on-fill: var(--nf-ref-color-270-15);
+    --nf-color-secondary-container-fill: var(--nf-ref-color-270-25);
+    --nf-color-secondary-container-on-fill: var(--nf-ref-color-270-95);
+    --nf-color-tertiary-fill: var(--nf-ref-color-130-85);
+    --nf-color-tertiary-on-fill: var(--nf-ref-color-130-15);
+    --nf-color-tertiary-container-fill: var(--nf-ref-color-130-25);
+    --nf-color-tertiary-container-on-fill: var(--nf-ref-color-130-95);
+    --nf-color-error-fill: var(--nf-ref-color-10-85);
+    --nf-color-error-on-fill: var(--nf-ref-color-10-15);
+    --nf-color-error-container-fill: var(--nf-ref-color-10-25);
+    --nf-color-error-container-on-fill: var(--nf-ref-color-10-95);
+    --nf-color-success-fill: var(--nf-ref-color-160-85);
+    --nf-color-success-on-fill: var(--nf-ref-color-160-15);
+    --nf-color-success-container-fill: var(--nf-ref-color-160-25);
+    --nf-color-success-container-on-fill: var(--nf-ref-color-160-95);
+    --nf-color-warning-fill: var(--nf-ref-color-70-85);
+    --nf-color-warning-on-fill: var(--nf-ref-color-70-15);
+    --nf-color-warning-container-fill: var(--nf-ref-color-70-25);
+    --nf-color-warning-container-on-fill: var(--nf-ref-color-70-95);
+    --nf-color-data-fill: var(--nf-ref-color-300-65);
+    --nf-color-data-on-fill: var(--nf-ref-color-300-5);
+    --nf-color-surface-fill: var(--nf-ref-color-gray-5);
+    --nf-color-surface-on-fill: var(--nf-ref-color-gray-95);
+    --nf-color-surface-container-low-fill: var(--nf-ref-color-gray-15);
+    --nf-color-surface-container-low-on-fill: var(--nf-ref-color-gray-95);
+    --nf-color-surface-container-fill: var(--nf-ref-color-gray-25);
+    --nf-color-surface-container-on-fill: var(--nf-ref-color-gray-95);
+    --nf-color-surface-container-high-fill: var(--nf-ref-color-gray-35);
+    --nf-color-surface-container-high-on-fill: var(--nf-ref-color-gray-98);
+    --nf-color-surface-overlay-fill: var(--nf-ref-color-gray-25);
+    --nf-color-surface-overlay-on-fill: var(--nf-ref-color-gray-95);
+    --nf-color-inverse-surface-fill: var(--nf-ref-color-gray-95);
+    --nf-color-inverse-surface-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-on-surface-variant: var(--nf-ref-color-gray-75);
+    --nf-color-outline: var(--nf-ref-color-gray-65);
+    --nf-color-outline-variant: var(--nf-ref-color-gray-35);
+    --nf-color-table-stripe: var(--nf-ref-color-gray-15);
+    --nf-color-inverse-primary: var(--nf-ref-color-300-15);
+    --nf-color-link-visited: var(--nf-ref-color-270-75);
+    --nf-color-effect-blossom: var(--nf-ref-color-350-85);
+    --nf-color-effect-ember: var(--nf-ref-color-40-75);
+    --nf-color-focus-ring: var(--nf-ref-color-300-85);
+    --nf-elevation-level1: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
+    --nf-elevation-level2: 0 10px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
+    --nf-light-intensity: 1;
+    --nf-motion-surface-to: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
+    --nf-motion-swell-to: 0 10px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
+    --nf-motion-settle-from: 0 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
+    --nf-opacity-scrim: 64%;
+  }
+}
+
 /* Theme: base × Mode: dark (system) */
 @media (prefers-color-scheme: dark) {
   :root[data-theme="base"]:not([data-mode]),
-    :root:not([data-mode]) [data-theme="base"]:not([data-mode]) {
+    [data-theme="base"]:not([data-mode]):not([data-mode] *) {
     color-scheme: dark;
     --nf-color-primary-fill: var(--nf-ref-color-300-85);
     --nf-color-primary-on-fill: var(--nf-ref-color-300-15);
@@ -1071,7 +1193,7 @@
 :root[data-theme="moss"][data-mode="light"],
 [data-theme="moss"][data-mode="light"],
 [data-mode="light"] [data-theme="moss"]:not([data-mode]),
-[data-theme="moss"] [data-mode="light"] {
+[data-theme="moss"] [data-mode="light"]:not([data-theme]) {
   color-scheme: light;
   --nf-color-primary-fill: var(--nf-ref-color-130-35);
   --nf-color-primary-on-fill: var(--nf-ref-color-130-98);
@@ -1133,7 +1255,7 @@
 :root[data-theme="moss"][data-mode="dark"],
 [data-theme="moss"][data-mode="dark"],
 [data-mode="dark"] [data-theme="moss"]:not([data-mode]),
-[data-theme="moss"] [data-mode="dark"] {
+[data-theme="moss"] [data-mode="dark"]:not([data-theme]) {
   color-scheme: dark;
   --nf-color-primary-fill: var(--nf-ref-color-130-75);
   --nf-color-primary-on-fill: var(--nf-ref-color-130-15);
@@ -1191,10 +1313,132 @@
   --nf-opacity-scrim: 64%;
 }
 
+/* Theme: moss × Mode: light (nearest ancestor) */
+@scope ([data-mode="light"]) {
+  :scope [data-theme="moss"]:not([data-mode]) {
+    color-scheme: light;
+    --nf-color-primary-fill: var(--nf-ref-color-130-35);
+    --nf-color-primary-on-fill: var(--nf-ref-color-130-98);
+    --nf-color-primary-container-fill: var(--nf-ref-color-130-95);
+    --nf-color-primary-container-on-fill: var(--nf-ref-color-130-15);
+    --nf-color-secondary-fill: var(--nf-ref-color-gray-35);
+    --nf-color-secondary-on-fill: var(--nf-ref-color-gray-98);
+    --nf-color-secondary-container-fill: var(--nf-ref-color-gray-95);
+    --nf-color-secondary-container-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-tertiary-fill: var(--nf-ref-color-gray-25);
+    --nf-color-tertiary-on-fill: var(--nf-ref-color-gray-98);
+    --nf-color-tertiary-container-fill: var(--nf-ref-color-gray-85);
+    --nf-color-tertiary-container-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-error-fill: var(--nf-ref-color-10-35);
+    --nf-color-error-on-fill: var(--nf-ref-color-10-98);
+    --nf-color-error-container-fill: var(--nf-ref-color-10-95);
+    --nf-color-error-container-on-fill: var(--nf-ref-color-10-15);
+    --nf-color-success-fill: var(--nf-ref-color-130-35);
+    --nf-color-success-on-fill: var(--nf-ref-color-130-98);
+    --nf-color-success-container-fill: var(--nf-ref-color-130-95);
+    --nf-color-success-container-on-fill: var(--nf-ref-color-130-15);
+    --nf-color-warning-fill: var(--nf-ref-color-100-35);
+    --nf-color-warning-on-fill: var(--nf-ref-color-100-98);
+    --nf-color-warning-container-fill: var(--nf-ref-color-100-95);
+    --nf-color-warning-container-on-fill: var(--nf-ref-color-100-15);
+    --nf-color-data-fill: var(--nf-ref-color-130-45);
+    --nf-color-data-on-fill: var(--nf-ref-color-130-98);
+    --nf-color-surface-fill: var(--nf-ref-color-white);
+    --nf-color-surface-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-surface-container-low-fill: var(--nf-ref-color-gray-98);
+    --nf-color-surface-container-low-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-surface-container-fill: var(--nf-ref-color-gray-95);
+    --nf-color-surface-container-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-surface-container-high-fill: var(--nf-ref-color-gray-85);
+    --nf-color-surface-container-high-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-surface-overlay-fill: var(--nf-ref-color-white);
+    --nf-color-surface-overlay-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-inverse-surface-fill: var(--nf-ref-color-gray-15);
+    --nf-color-inverse-surface-on-fill: var(--nf-ref-color-gray-95);
+    --nf-color-on-surface-variant: var(--nf-ref-color-gray-45);
+    --nf-color-outline: var(--nf-ref-color-gray-55);
+    --nf-color-outline-variant: var(--nf-ref-color-gray-85);
+    --nf-color-table-stripe: var(--nf-ref-color-gray-98);
+    --nf-color-inverse-primary: var(--nf-ref-color-130-85);
+    --nf-color-link-visited: var(--nf-ref-color-130-25);
+    --nf-color-effect-blossom: var(--nf-ref-color-350-65);
+    --nf-color-effect-ember: var(--nf-ref-color-40-65);
+    --nf-color-focus-ring: var(--nf-ref-color-130-35);
+    --nf-elevation-level1: 0 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
+    --nf-elevation-level2: 0 8px 32px color-mix(in srgb, var(--nf-ref-color-black) 12%, transparent);
+    --nf-light-intensity: 0.25;
+    --nf-motion-surface-to: 0 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
+    --nf-motion-swell-to: 0 8px 32px color-mix(in srgb, var(--nf-ref-color-black) 12%, transparent);
+    --nf-motion-settle-from: 0 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
+    --nf-opacity-scrim: 40%;
+  }
+}
+
+/* Theme: moss × Mode: dark (nearest ancestor) */
+@scope ([data-mode="dark"]) {
+  :scope [data-theme="moss"]:not([data-mode]) {
+    color-scheme: dark;
+    --nf-color-primary-fill: var(--nf-ref-color-130-75);
+    --nf-color-primary-on-fill: var(--nf-ref-color-130-15);
+    --nf-color-primary-container-fill: var(--nf-ref-color-130-25);
+    --nf-color-primary-container-on-fill: var(--nf-ref-color-130-95);
+    --nf-color-secondary-fill: var(--nf-ref-color-gray-75);
+    --nf-color-secondary-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-secondary-container-fill: var(--nf-ref-color-moss-gray-25);
+    --nf-color-secondary-container-on-fill: var(--nf-ref-color-gray-95);
+    --nf-color-tertiary-fill: var(--nf-ref-color-gray-85);
+    --nf-color-tertiary-on-fill: var(--nf-ref-color-gray-15);
+    --nf-color-tertiary-container-fill: var(--nf-ref-color-moss-gray-35);
+    --nf-color-tertiary-container-on-fill: var(--nf-ref-color-gray-98);
+    --nf-color-error-fill: var(--nf-ref-color-10-85);
+    --nf-color-error-on-fill: var(--nf-ref-color-10-15);
+    --nf-color-error-container-fill: var(--nf-ref-color-10-25);
+    --nf-color-error-container-on-fill: var(--nf-ref-color-10-95);
+    --nf-color-success-fill: var(--nf-ref-color-130-75);
+    --nf-color-success-on-fill: var(--nf-ref-color-130-15);
+    --nf-color-success-container-fill: var(--nf-ref-color-130-25);
+    --nf-color-success-container-on-fill: var(--nf-ref-color-130-95);
+    --nf-color-warning-fill: var(--nf-ref-color-100-85);
+    --nf-color-warning-on-fill: var(--nf-ref-color-100-15);
+    --nf-color-warning-container-fill: var(--nf-ref-color-100-25);
+    --nf-color-warning-container-on-fill: var(--nf-ref-color-100-95);
+    --nf-color-data-fill: var(--nf-ref-color-130-65);
+    --nf-color-data-on-fill: var(--nf-ref-color-130-5);
+    --nf-color-surface-fill: var(--nf-ref-color-moss-gray-15);
+    --nf-color-surface-on-fill: var(--nf-ref-color-gray-95);
+    --nf-color-surface-container-low-fill: var(--nf-ref-color-moss-gray-5);
+    --nf-color-surface-container-low-on-fill: var(--nf-ref-color-gray-95);
+    --nf-color-surface-container-fill: var(--nf-ref-color-moss-gray-25);
+    --nf-color-surface-container-on-fill: var(--nf-ref-color-gray-95);
+    --nf-color-surface-container-high-fill: var(--nf-ref-color-moss-gray-35);
+    --nf-color-surface-container-high-on-fill: var(--nf-ref-color-gray-98);
+    --nf-color-surface-overlay-fill: var(--nf-ref-color-moss-gray-25);
+    --nf-color-surface-overlay-on-fill: var(--nf-ref-color-gray-95);
+    --nf-color-inverse-surface-fill: var(--nf-ref-color-gray-95);
+    --nf-color-inverse-surface-on-fill: var(--nf-ref-color-moss-gray-15);
+    --nf-color-on-surface-variant: var(--nf-ref-color-gray-75);
+    --nf-color-outline: var(--nf-ref-color-gray-65);
+    --nf-color-outline-variant: var(--nf-ref-color-moss-gray-25);
+    --nf-color-table-stripe: var(--nf-ref-color-moss-gray-20);
+    --nf-color-inverse-primary: var(--nf-ref-color-130-35);
+    --nf-color-link-visited: var(--nf-ref-color-130-85);
+    --nf-color-effect-blossom: var(--nf-ref-color-350-85);
+    --nf-color-effect-ember: var(--nf-ref-color-40-75);
+    --nf-color-focus-ring: var(--nf-ref-color-130-75);
+    --nf-elevation-level1: 0 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 28.8%, transparent);
+    --nf-elevation-level2: 0 8px 32px color-mix(in srgb, var(--nf-ref-color-black) 38.4%, transparent);
+    --nf-light-intensity: 0.8;
+    --nf-motion-surface-to: 0 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 28.8%, transparent);
+    --nf-motion-swell-to: 0 8px 32px color-mix(in srgb, var(--nf-ref-color-black) 38.4%, transparent);
+    --nf-motion-settle-from: 0 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 28.8%, transparent);
+    --nf-opacity-scrim: 64%;
+  }
+}
+
 /* Theme: moss × Mode: dark (system) */
 @media (prefers-color-scheme: dark) {
   :root[data-theme="moss"]:not([data-mode]),
-    :root:not([data-mode]) [data-theme="moss"]:not([data-mode]) {
+    [data-theme="moss"]:not([data-mode]):not([data-mode] *) {
     color-scheme: dark;
     --nf-color-primary-fill: var(--nf-ref-color-130-75);
     --nf-color-primary-on-fill: var(--nf-ref-color-130-15);
@@ -1365,6 +1609,67 @@
   :root[data-theme="ocean"],
   [data-theme="ocean"] {
     --nf-grid-gutter: var(--nf-ref-spacing-40);
+  }
+}
+
+/* Theme: ocean (data-mode inside it) */
+@scope ([data-theme="ocean"]) to ([data-theme]) {
+  :scope [data-mode]:not([data-theme]) {
+    color-scheme: dark;
+    --nf-color-primary-fill: var(--nf-ref-color-235-85);
+    --nf-color-primary-on-fill: var(--nf-ref-color-235-15);
+    --nf-color-primary-container-fill: var(--nf-ref-color-235-25);
+    --nf-color-primary-container-on-fill: var(--nf-ref-color-235-95);
+    --nf-color-secondary-fill: var(--nf-ref-color-250-75);
+    --nf-color-secondary-on-fill: var(--nf-ref-color-250-15);
+    --nf-color-secondary-container-fill: var(--nf-ref-color-250-35);
+    --nf-color-secondary-container-on-fill: var(--nf-ref-color-250-98);
+    --nf-color-tertiary-fill: var(--nf-ref-color-190-85);
+    --nf-color-tertiary-on-fill: var(--nf-ref-color-190-15);
+    --nf-color-tertiary-container-fill: var(--nf-ref-color-190-25);
+    --nf-color-tertiary-container-on-fill: var(--nf-ref-color-190-95);
+    --nf-color-error-fill: var(--nf-ref-color-10-85);
+    --nf-color-error-on-fill: var(--nf-ref-color-10-15);
+    --nf-color-error-container-fill: var(--nf-ref-color-10-25);
+    --nf-color-error-container-on-fill: var(--nf-ref-color-10-95);
+    --nf-color-success-fill: var(--nf-ref-color-160-85);
+    --nf-color-success-on-fill: var(--nf-ref-color-160-15);
+    --nf-color-success-container-fill: var(--nf-ref-color-160-25);
+    --nf-color-success-container-on-fill: var(--nf-ref-color-160-95);
+    --nf-color-warning-fill: var(--nf-ref-color-70-85);
+    --nf-color-warning-on-fill: var(--nf-ref-color-70-15);
+    --nf-color-warning-container-fill: var(--nf-ref-color-70-25);
+    --nf-color-warning-container-on-fill: var(--nf-ref-color-70-95);
+    --nf-color-data-fill: var(--nf-ref-color-235-65);
+    --nf-color-data-on-fill: var(--nf-ref-color-235-5);
+    --nf-color-surface-fill: var(--nf-ref-color-250-5);
+    --nf-color-surface-on-fill: var(--nf-ref-color-250-95);
+    --nf-color-surface-container-low-fill: var(--nf-ref-color-250-15);
+    --nf-color-surface-container-low-on-fill: var(--nf-ref-color-250-95);
+    --nf-color-surface-container-fill: var(--nf-ref-color-250-25);
+    --nf-color-surface-container-on-fill: var(--nf-ref-color-250-95);
+    --nf-color-surface-container-high-fill: var(--nf-ref-color-250-35);
+    --nf-color-surface-container-high-on-fill: var(--nf-ref-color-250-98);
+    --nf-color-surface-overlay-fill: var(--nf-ref-color-250-25);
+    --nf-color-surface-overlay-on-fill: var(--nf-ref-color-250-95);
+    --nf-color-inverse-surface-fill: var(--nf-ref-color-250-95);
+    --nf-color-inverse-surface-on-fill: var(--nf-ref-color-250-15);
+    --nf-color-on-surface-variant: var(--nf-ref-color-250-75);
+    --nf-color-outline: var(--nf-ref-color-250-65);
+    --nf-color-outline-variant: var(--nf-ref-color-250-35);
+    --nf-color-table-stripe: var(--nf-ref-color-250-15);
+    --nf-color-inverse-primary: var(--nf-ref-color-235-35);
+    --nf-color-link-visited: var(--nf-ref-color-270-75);
+    --nf-color-effect-blossom: var(--nf-ref-color-330-85);
+    --nf-color-effect-ember: var(--nf-ref-color-40-75);
+    --nf-color-focus-ring: var(--nf-ref-color-235-85);
+    --nf-elevation-level1: 0 1px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
+    --nf-elevation-level2: 0 3px 60px color-mix(in srgb, var(--nf-ref-color-black) 36.4%, transparent);
+    --nf-light-intensity: 0.7;
+    --nf-motion-surface-to: 0 1px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
+    --nf-motion-swell-to: 0 3px 60px color-mix(in srgb, var(--nf-ref-color-black) 36.4%, transparent);
+    --nf-motion-settle-from: 0 1px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
+    --nf-opacity-scrim: 64%;
   }
 }
 

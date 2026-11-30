@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
 import { Form } from '@base-ui/react/form';
 import { Link as RouterLink } from 'react-router';
 import { NatureTheme } from '@nf/themes';
@@ -15,7 +15,7 @@ const DevTools = import.meta.env.DEV ? lazy(() => import('../devtools')) : null;
  * Full-screen demo: applies its theme (and mode) to <html> while mounted.
  * On leave, NatureTheme restores the previous attributes and the docs Layout re-applies the site settings.
  */
-export function DemoShell({ theme, mode, title, children }: { theme: ThemeName; mode?: Mode; title: string; children: ReactNode }) {
+export function DemoShell({ theme, mode, title, name, children }: { theme: ThemeName; mode?: Mode; title: string; /** Set as <html data-demo> while mounted: demo CSS that also reaches portals. */ name?: string; children: ReactNode }) {
   // Thumbnails on /demos load the page with ?thumb: no back link there
   const thumb = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('thumb');
   // Page title while mounted; the previous title comes back on unmount
@@ -27,6 +27,14 @@ export function DemoShell({ theme, mode, title, children }: { theme: ThemeName; 
       document.title = prev;
     };
   }, [title]);
+  useLayoutEffect(() => {
+    if (!name) return;
+    const root = document.documentElement;
+    root.dataset.demo = name;
+    return () => {
+      delete root.dataset.demo;
+    };
+  }, [name]);
 
   // Back link: hidden while scrolling down and at the very bottom (it would cover the text); back when scrolling up
   const [hidden, setHidden] = useState(false);
@@ -49,7 +57,7 @@ export function DemoShell({ theme, mode, title, children }: { theme: ThemeName; 
   useEffect(() => {
     let last = window.scrollY;
     // controls near the bottom-right corner: the link steps aside while one is under it
-    const AVOID = '.ws-listen__player, .nf-carousel__controls, .kikyo-process__pos, .demo-heading__more, .ws-support__actions, .kikyo-letter__form, .ws-letter__form, .ws-tour__body .nf-button';
+    const AVOID = '.ws-listen__player, .nf-carousel__controls, .kikyo-process__pos, .nf-section-heading__actions, .ws-support__actions, .kikyo-letter__form, .ws-letter__form, .ws-tour__body .nf-button';
     const overlapsControl = () => {
       // resting place of the link (offset* ignores the slide-away transform)
       const el = document.querySelector<HTMLElement>('.demo-back');
@@ -113,51 +121,6 @@ export function useInitialMode(): [Mode, (m: Mode) => void] {
   return [mode, setMode];
 }
 
-/** Adds data-shown to the element once it scrolls into view (CSS animates with motion tokens). */
-export function useReveal<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  useLayoutEffect(() => {
-    const root = ref.current;
-    if (!root) return;
-    const targets = root.querySelectorAll<HTMLElement>('[data-reveal]');
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            (e.target as HTMLElement).dataset.shown = '';
-            io.unobserve(e.target);
-          }
-        }),
-      { rootMargin: '0px 0px 10% 0px' },
-    );
-    targets.forEach((t) => io.observe(t));
-    // after an in-page jump the observer can lag a frame: show anything already in view at once
-    let frame = 0;
-    const sweep = () => {
-      frame = 0;
-      const limit = window.innerHeight * 1.1;
-      targets.forEach((t) => {
-        if (t.dataset.shown === undefined && t.getBoundingClientRect().top < limit) {
-          t.dataset.shown = '';
-          io.unobserve(t);
-        }
-      });
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(sweep);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('hashchange', sweep);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('hashchange', sweep);
-    };
-  }, []);
-  return ref;
-}
-
 /** matchMedia as state. */
 export function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
@@ -176,12 +139,11 @@ export function LetterForm({ className }: { className: string }) {
   const [sent, setSent] = useState(false);
   return (
     <Form
-      className={className}
+      className={`${className} nf-reveal`}
       onSubmit={(e) => {
         e.preventDefault();
         setSent(true);
       }}
-      data-reveal
     >
       <TextField label="メールアドレス" type="email" name="letter-email" autoComplete="email" placeholder="you@example.com" required />
       <Button type="submit">登録する</Button>

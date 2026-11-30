@@ -1,0 +1,55 @@
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink } from '../../docs';
+import { EffectStage } from '../../docs/samples';
+import { Kagerou } from '@nf/effects';
+
+<PageHeader title="Kagerou" status="beta" lead="地平の上の空気が揺らぎ、線がゆがむ。" />
+
+<Preview flush>
+  <EffectStage>
+    <Kagerou />
+    <p style={{ position: 'relative', margin: 0 }}>Kagerou</p>
+  </EffectStage>
+</Preview>
+
+<PlaygroundLink name="kagerou" />
+
+```tsx
+<Hero title="…" effect={<Kagerou mirage />} />
+```
+
+| 項目 | 値 |
+|---|---|
+| プリミティブ | [`displacementField`](/effects/displacement-field) |
+| 既定の Theme | なし |
+| 向く Mode | light |
+| 描画 | Canvas。解像度 = devicePixelRatio（上限 2）。ゆがむのは Effect の帯だけ（本文はゆがまない） |
+
+## 表現
+
+| 層 | 定義 |
+|---|---|
+| かすみ | 地平（高さ × `horizon`）を中心に幅 `band` の帯。色 = `color`（既定 effect-ember）に effect-ember を `warmth`（既定 0）混ぜた淡い暖色。濃さ = `opacity`（light は × 1.2）、帯の中ほどで最大、上下の端へゆるやかに 0 |
+| 屈折のにじみ | かすみの中の明るい帯3本（light = surface、dark = effect-sunlight。中心の濃さ = `opacity` × 0.7、ふちは透明） |
+| 地平の線 | 2本（1px）。色 `lines`、濃さ = `opacity` × 0.9 × 0.5〜1 |
+| 逃げ水（`mirage`） | 地平の少し下の、途切れた明るい帯（`effect-sunlight`、濃さ = `opacity` × 1.2） |
+| 揺らぎ | 行ごとに横 `amplitude` px（地平で最大、帯の幅で 0）、列ごとに縦 `amplitude` × 0.6 px。波の長さ = 横 44 × `scale` px、縦（大きなうねり）180 × `scale` px |
+
+## プリセット
+
+<EffectPresetsTable name="kagerou" />
+
+## 本文のコントラスト
+
+Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める。
+
+値 = 既定値の計算値。
+
+<EffectContrastTable name="kagerou" />
+
+## Props
+
+<EffectParamsTable name="kagerou" />
+
+## Accessibility
+
+[Effects の共通ルール](/effects/overview)。

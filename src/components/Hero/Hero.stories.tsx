@@ -17,7 +17,7 @@ const meta = {
       </>
     ),
   },
-  argTypes: { variant: { control: 'inline-radio', options: [undefined, 'standard', 'ocean'] } },
+  argTypes: { variant: { control: 'inline-radio', options: [undefined, 'standard', 'ocean', 'split'] } },
 } satisfies Meta<typeof Hero>;
 export default meta;
 
@@ -30,4 +30,15 @@ export const WithEffectSlot: Story = {
     effect: <div style={{ position: 'absolute', inset: 0, border: '2px dashed currentColor', opacity: 0.3 }} />,
   },
   globals: { theme: 'ocean' },
+};
+export const Split: Story = {
+  args: {
+    variant: 'split',
+    media: (
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="300" fill="var(--nf-color-surface-container-high-fill)" />
+        <path d="M0 230q120-60 230-10t170-10v90H0z" fill="var(--nf-color-primary-fill)" />
+      </svg>
+    ),
+  },
 };

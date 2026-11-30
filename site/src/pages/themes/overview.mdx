@@ -51,4 +51,12 @@ import { NatureTheme } from '@nature-fusion/design-system';
 
 `data-theme` は要素単位でも有効（`data-theme="base"` = 外側の Theme を打ち消す）。既定バリアントは `NatureTheme` の中だけ。
 
-Theme 要素が祖先の Mode に従うのは1段まで。入れ子で切り替えるときは Theme 要素そのものに `data-mode` を付ける。
+| 入れ子 | Theme 要素の Mode |
+|---|---|
+| Theme 要素に `data-mode` | その値 |
+| 祖先に `data-mode`（例：dark > light > Theme） | いちばん近い祖先の値（`@scope`） |
+| `data-mode` なし（要素・祖先とも） | OS 設定（`prefers-color-scheme`） |
+| Mode が1つの Theme の中の `data-mode` | Theme の Mode のまま（`@scope`） |
+| 別の Theme の中の Theme 要素 | 自分の Theme（`data-mode` は自分か、いちばん近い祖先の値） |
+
+`@scope` のないブラウザ：祖先に light と dark の両方があると、近さではなく後に書かれた規則（dark）が勝つ。Theme 要素そのものに `data-mode` を付ければ正しく出る。

@@ -77,7 +77,8 @@ export function Layout() {
   useEffect(() => {
     setMenuOpen(false);
     setMoreOpen(false);
-    window.scrollTo(0, 0);
+    // #section: the page's heading scrolls itself into view once loaded (docs/index.tsx DocHeading)
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, [pathname]);
 
   return (

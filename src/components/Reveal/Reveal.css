@@ -1,0 +1,11 @@
+/* Rises with the short surface motion, started just before it enters (data-shown set by Reveal / useReveal).
+   Hidden only while scripting runs; reduced motion: shown at once. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .nf-reveal {
+    opacity: 0; translate: 0 var(--nf-motion-surface-distance);
+    transition:
+      opacity var(--nf-motion-surface-duration) var(--nf-motion-surface-easing),
+      translate var(--nf-motion-surface-duration) var(--nf-motion-surface-easing);
+  }
+  .nf-reveal[data-shown] { opacity: 1; translate: 0 0; }
+}

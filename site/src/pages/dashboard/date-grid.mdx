@@ -1,9 +1,9 @@
 import { PageHeader, Preview, Usage } from '../../docs';
-import { DateGridSample, DateGridPickSample } from '../../docs/dashboard';
+import { DateGridSample, DateGridPickSample, DateGridStatesSample } from '../../docs/dashboard';
 
 export const pickCode = `
 const [day, setDay] = useState<number | null>(null);
-<DateGrid year={2026} month={11} values={values} caption="11月の朝の散歩" onPickDay={setDay} />
+<DateGrid year={2026} month={11} values={values} caption="11月の朝の散歩" onPickDay={setDay} selectedDay={day ?? undefined} />
 `;
 
 export const code = `
@@ -36,12 +36,26 @@ export const code = `
 | `part` | 輪＋下の方だけ塗り（data。凡例では半分） | 一部 |
 | `zero` | 細い輪 | できなかった |
 | なし | 点線の輪 | 記録なし |
+| これから（`today` より後で記録なし） | 印なし・数字だけ（`--nf-color-on-surface-variant`） | これからの日 |
 | 今日 | 外側の輪・太字（記録なしの日は点線の輪を描かない） | 今日・（段階の名前） |
 
 ## 押せる日（onPickDay）
 
 <Preview theme="moss" code={pickCode}>
   <DateGridPickSample />
+</Preview>
+
+### 押せる日の状態
+
+| 状態 | 見た目 |
+|---|---|
+| 選択（`selectedDay`） | 段階の塗りはそのまま。`--nf-color-surface-on-fill` の太い輪（3px、印に密着） |
+| 今日 | 太字＋細い輪（`--nf-color-surface-on-fill`、1px、2px 離す）。選択と重なると選択の輪の外側 |
+| フォーカス | `--nf-color-focus-ring` の外枠（2px）。輪があるときはその外側 |
+| hover | 薄い地色の輪（今日・選択を除く） |
+
+<Preview theme="moss">
+  <DateGridStatesSample />
 </Preview>
 
 ## Props
@@ -54,9 +68,11 @@ export const code = `
 | `hideCaption` | `boolean` | `false` | 名前を見た目から隠す |
 | `weekStart` | `0 \| 1` | `0` | 週の始まり（0 = 日曜） |
 | `today` | `number` | — | 今日の日 |
-| `levelLabels` | `{ full?, part?, zero?, none? }` | 上の表 | 段階の名前 |
+| `levelLabels` | `{ full?, part?, zero?, none?, future? }` | 上の表 | 段階の名前 |
 | `legend` | `boolean` | `true` | 凡例 |
 | `onPickDay` | `(day: number) => void` | — | 印のある日（none 以外）を押せる日にする |
+| `selectedDay` | `number` | — | 選択中の日（`aria-selected`、太い輪）。Tab で最初に入る日 |
+| `onFocusDay` | `(day: number) => void` | — | フォーカスが押せる日に移ったとき（矢印・Tab・クリック）。プレビュー用。確定は Enter / Space の `onPickDay` |
 | `dayLabel` | `(day, level) => string` | `{month}月{day}日 {段階の名前}`（今日は「（今日）」） | 押せる日の読み上げ名と title |
 
 ## Accessibility
@@ -64,5 +80,17 @@ export const code = `
 - `<table>`：列見出し = 曜日（`abbr` に「〜曜日」）。
 - 各日 = 日付＋段階の名前（読み上げ用の文字）。今日 = `aria-current="date"`。
 - 段階は色だけでなく塗り・輪の太さでも区別。
-- `onPickDay` あり：印のある日 = `<button>`（名前 = `dayLabel`）。表の構造はそのまま。
-- 押せる日：Tab で順にたどる。hover = 薄い地色の輪、フォーカス = フォーカスリング。
+- `onPickDay` あり：表 = `role="grid"`（APG の Grid パターン）。印のある日 = `<button>`（名前 = `dayLabel`）。
+
+### キーボード（onPickDay あり）
+
+| キー | 動き |
+|---|---|
+| Tab | 表に入るのは1か所：選択中の日 → 今日 → 最初の押せる日（印のある日のうち） |
+| ← / → | 前 / 次の押せる日 |
+| ↑ / ↓ | 前 / 次の週の同じ曜日（押せない日は飛ばし、さらに前 / 次の週へ） |
+| Home / End | その週の最初 / 最後の押せる日 |
+| Ctrl + Home / End | 月の最初 / 最後の押せる日 |
+| Enter / Space | その日を選ぶ（`onPickDay`）。矢印での移動は選ばない（`onFocusDay` だけ） |
+
+押せない日（記録なし）にはフォーカスが乗らない（飛ばす）。端では止まる。

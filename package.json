@@ -48,6 +48,7 @@
     "check:pages": "node scripts/check-pages.mjs",
     "check:devtools-excluded": "npm run tokens && node scripts/check-devtools-excluded.mjs",
     "check:effects": "node scripts/check-effects.mjs",
+    "check:theme-nesting": "npm run tokens && node scripts/check-theme-nesting.mjs",
     "release:dist": "node scripts/release-dist.mjs"
   },
   "peerDependencies": {

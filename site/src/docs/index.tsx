@@ -1174,7 +1174,42 @@ function MdxTable(props: ComponentPropsWithoutRef<'table'>) {
   );
 }
 
+/** Plain text of heading children (for the anchor's name). */
+const plainText = (node: ReactNode): string =>
+  typeof node === 'string' || typeof node === 'number'
+    ? String(node)
+    : Array.isArray(node)
+      ? node.map(plainText).join('')
+      : node && typeof node === 'object' && 'props' in node
+        ? plainText((node.props as { children?: ReactNode }).children)
+        : '';
+
+/** h2 / h3 of a page: id from the MDX plugin (site/remarkHeadingIds.ts) + "#" link to the section. */
+function DocHeading({ as: Tag, id, children, ...props }: ComponentPropsWithoutRef<'h2'> & { as: 'h2' | 'h3' }) {
+  // the page loads after the route: scroll to #id once this heading exists
+  useLayoutEffect(() => {
+    if (!id || decodeURIComponent(window.location.hash.slice(1)) !== id) return;
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, [id]);
+  // the "#" link sits after the heading (not inside it): the heading's name stays its text
+  return (
+    <div className="doc-heading-row" data-level={Tag}>
+      <Tag id={id} className="doc-heading" {...props}>
+        {children}
+      </Tag>
+      {id && (
+        <a className="doc-heading__anchor" href={`#${id}`} aria-label={`「${plainText(children)}」へのリンク`}>
+          #
+        </a>
+      )}
+    </div>
+  );
+}
+
 export const mdxComponents: MDXComponents = {
+  h2: (props) => <DocHeading as="h2" {...props} />,
+  h3: (props) => <DocHeading as="h3" {...props} />,
   table: MdxTable,
   pre: (props) => <ScrollPre {...props} />,
   td: ({ children, ...props }) => (

@@ -29,6 +29,12 @@ export interface DashboardGridProps {
   editing?: boolean;
   /** Pack heights: each item is as tall as its content; holes are filled by later, smaller items. Default: true. */
   dense?: boolean;
+  /**
+   * Items stretch down to the next item below them (the last of a column: to the bottom of the grid), so columns
+   * end level. Only the frame grows (the item's first child fills the height); its content stays at the top.
+   * With dense. Default: false.
+   */
+  fillColumns?: boolean;
   /** Accessible name of the move handle. Default: 「{label}」を移動（矢印キー）. */
   handleLabel?: (label: string) => string;
   /** Reset button text (shown while a saved order exists). Default: 並び順を元に戻す. */
@@ -70,6 +76,7 @@ export function DashboardGrid({
   reorderable = true,
   editing = false,
   dense = true,
+  fillColumns = false,
   handleLabel = (label) => `「${label}」を移動（矢印キー）`,
   resetLabel = '並び順を元に戻す',
   editingHint = 'ドラッグ、矢印キー、または「前へ」「後ろへ」で移動',
@@ -115,11 +122,13 @@ export function DashboardGrid({
     setFocusId(part === 'handle' ? moved : `${moved}:${part}`);
   };
 
-  // packing: measure each item; rows of ROW px, span = height + gap
+  // packing: measure each item; rows of ROW px, span = height + gap (+ fill: rows down to the next item / the bottom)
   const [rows, setRows] = useState<Record<string, number>>({});
+  const [fill, setFill] = useState<Record<string, number>>({});
   const nodes = useRef(new Map<string, HTMLElement>());
   const grid = useRef<HTMLDivElement>(null);
   const packed = dense && ids.length > 0 && ids.every((id) => rows[id] !== undefined);
+  const filling = packed && fillColumns;
   const register = useCallback((id: string) => (el: HTMLElement | null) => {
     if (el) nodes.current.set(id, el);
     else nodes.current.delete(id);
@@ -127,21 +136,54 @@ export function DashboardGrid({
   useEffect(() => {
     if (!dense || !grid.current) return;
     const el = grid.current;
+    const sameMap = (a: Record<string, number>, b: Record<string, number>) =>
+      Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => a[k] === b[k]);
     const measure = () => {
       const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-      setRows((prev) => {
-        const next: Record<string, number> = {};
-        for (const [id, node] of nodes.current) next[id] = Math.ceil((node.getBoundingClientRect().height + gap) / ROW);
-        const same = Object.keys(next).length === Object.keys(prev).length && Object.keys(next).every((k) => prev[k] === next[k]);
-        return same ? prev : next;
-      });
+      // natural heights: the stretch (data-fill) is off while measuring (synchronous, never painted)
+      el.dataset.measuring = '';
+      const next: Record<string, number> = {};
+      for (const [id, node] of nodes.current) next[id] = Math.ceil((node.getBoundingClientRect().height + gap) / ROW);
+      const extra: Record<string, number> = {};
+      if (fillColumns && nodes.current.size) {
+        // lay out with the natural spans, then extend each item over the gap below it
+        const boxes: { id: string; item: HTMLElement; prev: string; left: number; right: number; top: number; bottom: number }[] = [];
+        for (const [id, node] of nodes.current) {
+          const item = node.parentElement;
+          if (!item) continue;
+          boxes.push({ id, item, prev: item.style.gridRowEnd, left: 0, right: 0, top: 0, bottom: 0 });
+          item.style.gridRowEnd = `span ${next[id]}`;
+        }
+        for (const b of boxes) {
+          const r = b.item.getBoundingClientRect();
+          Object.assign(b, { left: r.left, right: r.right, top: r.top, bottom: r.top + next[b.id] * ROW });
+        }
+        for (const b of boxes) b.item.style.gridRowEnd = b.prev;
+        const lowest = Math.max(...boxes.map((b) => b.bottom));
+        for (const b of boxes) {
+          // down to the nearest item below it in its columns, else to the lowest bottom
+          const below = boxes.filter((o) => o !== b && o.top >= b.bottom - 1 && o.left < b.right - 1 && o.right > b.left + 1);
+          const target = below.length ? Math.min(...below.map((o) => o.top)) : lowest;
+          const rows = Math.max(0, Math.round((target - b.bottom) / ROW));
+          extra[b.id] = rows;
+        }
+      }
+      delete el.dataset.measuring;
+      setRows((prev) => (sameMap(prev, next) ? prev : next));
+      setFill((prev) => (sameMap(prev, extra) ? prev : extra));
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     for (const node of nodes.current.values()) ro.observe(node);
-    return () => ro.disconnect();
-  }, [dense, ordered]);
+    // a stretched item does not resize when its content grows inside the stretch: watch the content too
+    const mo = fillColumns ? new MutationObserver(measure) : null;
+    for (const node of nodes.current.values()) mo?.observe(node, { subtree: true, childList: true, characterData: true });
+    return () => {
+      ro.disconnect();
+      mo?.disconnect();
+    };
+  }, [dense, fillColumns, ordered]);
 
   // one column: the move buttons point up / down
   const [oneColumn, setOneColumn] = useState(false);
@@ -175,7 +217,7 @@ export function DashboardGrid({
           </Button>}
         </div>
       )}
-      <div ref={grid} className="nf-dashboard-grid__items" data-packed={packed || undefined} style={packed ? { gridAutoRows: `${ROW}px` } : undefined}>
+      <div ref={grid} className="nf-dashboard-grid__items" data-packed={packed || undefined} data-fill-columns={filling || undefined} style={packed ? { gridAutoRows: `${ROW}px` } : undefined}>
         {ordered.map((item, index) => (
           <div
             key={item.id}
@@ -183,7 +225,8 @@ export function DashboardGrid({
             data-span={item.span}
             data-dragging={dragging === item.id || undefined}
             data-over={over === item.id || undefined}
-            style={{ '--nf-dashboard-span': item.span, gridRowEnd: packed ? `span ${rows[item.id]}` : undefined } as CSSProperties}
+            data-fill={(filling && fill[item.id] !== undefined) || undefined}
+            style={{ '--nf-dashboard-span': item.span, gridRowEnd: packed ? `span ${rows[item.id] + (filling ? (fill[item.id] ?? 0) : 0)}` : undefined } as CSSProperties}
             draggable={reorderable && armed === item.id}
             onDragStart={(e) => {
               e.dataTransfer.effectAllowed = 'move';

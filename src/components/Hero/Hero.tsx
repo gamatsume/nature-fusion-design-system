@@ -4,8 +4,11 @@ import { cx } from '../_shared/cx';
 import '../_shared/shared.css';
 import './Hero.css';
 
-/** standard = container surface. ocean = full-bleed deep sea with light from the surface. */
-export type HeroVariant = 'standard' | 'ocean';
+/**
+ * standard = container surface. ocean = full-bleed deep sea with light from the surface.
+ * split = text + media (media): media on top below pc, on the right half (to the edge) from pc.
+ */
+export type HeroVariant = 'standard' | 'ocean' | 'split';
 
 declare module '../../themes/defineTheme' {
   interface ThemeComponentVariants {
@@ -26,13 +29,15 @@ export interface HeroProps {
   background?: ReactNode;
   /** Effect layer between background and content (decorative: aria-hidden, no pointer events). */
   effect?: ReactNode;
+  /** Image / Media of the split variant (fills its area; mark it decorative when it is). Ignored by other variants. */
+  media?: ReactNode;
   /** Heading level of the title. Default: 1. */
   headingLevel?: 1 | 2;
   className?: string;
 }
 
 /** Top-of-page section: heading, lead, CTAs over a background. */
-export function Hero({ variant, title, lead, actions, eyebrow, background, effect, headingLevel = 1, className }: HeroProps) {
+export function Hero({ variant, title, lead, actions, eyebrow, background, effect, media, headingLevel = 1, className }: HeroProps) {
   const resolved = useThemeVariant('Hero', variant, 'standard');
   const Heading = headingLevel === 1 ? 'h1' : 'h2';
   const sectionRef = useRef<HTMLElement>(null);
@@ -78,6 +83,7 @@ export function Hero({ variant, title, lead, actions, eyebrow, background, effec
         {lead && <p className="nf-hero__lead">{lead}</p>}
         {actions && <div className="nf-hero__actions">{actions}</div>}
       </div>
+      {resolved === 'split' && media && <div className="nf-hero__media">{media}</div>}
     </section>
   );
 }

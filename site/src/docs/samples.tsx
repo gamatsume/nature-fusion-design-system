@@ -1,4 +1,4 @@
-import { useId, useRef, type ReactNode } from 'react';
+import { useId, useRef, useState, type ReactNode } from 'react';
 import { ThemeEffect, usePointerFollow } from '@nf/effects';
 import { Button } from '@nf/components/Button';
 import { Card } from '@nf/components/Card';
@@ -7,6 +7,11 @@ import { Footer, type FooterVariant } from '@nf/components/Footer';
 import { Header, type HeaderVariant } from '@nf/components/Header';
 import { Hero, type HeroVariant } from '@nf/components/Hero';
 import { Navigation } from '@nf/components/Navigation';
+import { Media } from '@nf/components/Media';
+import { Reveal } from '@nf/components/Reveal';
+import { SectionHeading } from '@nf/components/SectionHeading';
+import { ToggleButton, ToggleButtonGroup } from '@nf/components/ToggleButton';
+import { Link } from '@nf/components/Link';
 
 /* Example content shared by the component pages and the theme pages. Links stay on the page (#…). */
 
@@ -28,10 +33,24 @@ export function SampleHeader({ variant }: { variant?: HeaderVariant }) {
   );
 }
 
+/** Placeholder picture: hills and a sun in semantic colors (follows theme and mode). */
+export function SampleScene() {
+  const c = (role: string) => `var(--nf-color-${role})`;
+  return (
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <rect width="400" height="300" fill={c('surface-container-high-fill')} />
+      <circle cx="290" cy="90" r="34" fill={c('primary-container-fill')} />
+      <path d="M0 210q90-70 190-20t210-30v140H0z" fill={c('primary-fill')} opacity="0.5" />
+      <path d="M0 250q120-50 230-10t170-10v70H0z" fill={c('primary-fill')} opacity="0.8" />
+    </svg>
+  );
+}
+
 export function SampleHero({ variant, effect }: { variant?: HeroVariant; effect?: ReactNode }) {
   return (
     <Hero
       variant={variant}
+      media={variant === 'split' ? <Media decorative ratio="auto"><SampleScene /></Media> : undefined}
       headingLevel={2}
       eyebrow="Nature Fusion"
       title="大きく、静かな海へ"
@@ -165,4 +184,68 @@ export function PointerFollowDemo() {
 /** Ocean surface for an effect preview. */
 export function EffectStage({ children }: { children: ReactNode }) {
   return <div className="doc-effect-stage">{children}</div>;
+}
+
+export function MediaSamples() {
+  return (
+    <div style={{ display: 'grid', gap: 'var(--nf-spacing-xs)', gridTemplateColumns: 'repeat(auto-fit, minmax(12rem, 1fr))', width: '100%' }}>
+      <Media ratio="4 / 3" caption="丘と日の出（below）" label="丘と日の出の絵">
+        <SampleScene />
+      </Media>
+      <Media ratio="16 / 9" caption="写真：海辺の朝" captionPlacement="overlay" rounded label="海辺の朝の絵">
+        <SampleScene />
+      </Media>
+      <Media ratio="1 / 1" caption="画像なし（placeholder）" />
+    </div>
+  );
+}
+
+export function SectionHeadingSample({ lead }: { lead?: boolean }) {
+  return (
+    <div style={{ width: '100%' }}>
+      <SectionHeading
+        eyebrow="Journal"
+        title="季節のたより"
+        lead={lead ? '工房と海辺の、月に一度の記録。' : undefined}
+        actions={<Link href="#sample-journal">すべて見る</Link>}
+      />
+    </div>
+  );
+}
+
+export function RevealSample() {
+  return (
+    <div style={{ display: 'grid', gap: 'var(--nf-spacing-xs)', width: '100%' }}>
+      {['ひとつめ', 'ふたつめ', 'みっつめ'].map((t) => (
+        <Reveal key={t} style={{ padding: 'var(--nf-spacing-xs)', borderRadius: 'var(--nf-shape-corner-m)', background: 'var(--nf-color-surface-container-fill)' }}>
+          {t}
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+export function ToggleButtonSample() {
+  const [on, setOn] = useState(false);
+  return (
+    <ToggleButton pressed={on} onPressedChange={setOn}>
+      お気に入り
+    </ToggleButton>
+  );
+}
+
+export function ToggleButtonGroupSample({ multiple }: { multiple?: boolean }) {
+  const [value, setValue] = useState<string[]>(multiple ? ['ki'] : ['all']);
+  const items = multiple
+    ? [{ value: 'utsuwa', label: '器' }, { value: 'nuno', label: '布' }, { value: 'ki', label: '木' }]
+    : [{ value: 'all', label: 'すべて' }, { value: 'day', label: '昼' }, { value: 'night', label: '夜' }];
+  return (
+    <ToggleButtonGroup aria-label={multiple ? '素材' : '時間帯'} multiple={multiple} value={value} onValueChange={(v) => (multiple || v.length ? setValue(v) : undefined)}>
+      {items.map((i) => (
+        <ToggleButton key={i.value} value={i.value} size="s">
+          {i.label}
+        </ToggleButton>
+      ))}
+    </ToggleButtonGroup>
+  );
 }

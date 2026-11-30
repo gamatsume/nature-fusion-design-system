@@ -1,0 +1,52 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { SectionHeadingSample } from '../../docs/samples';
+
+export const code = `
+<SectionHeading
+  eyebrow="Journal"
+  title="季節のたより"
+  lead="工房と海辺の、月に一度の記録。"
+  actions={<Link href="/journal">すべて見る</Link>}
+/>
+`;
+
+<PageHeader title="Section Heading" status="beta" lead="節の見出し。眉・見出し・リード・操作。" />
+
+<Preview code={code}>
+  <SectionHeadingSample lead />
+</Preview>
+
+## 使いどころ
+
+<Usage use={['ページ内の節の冒頭', '一覧の見出しと「すべて見る」']} avoid={['ページ冒頭（代わりに Hero）', 'カードの中の見出し']} />
+
+## 構成
+
+| 部分 | 定義 |
+|---|---|
+| 眉（`eyebrow`） | label-md・太字・字間 wider・大文字。色 = `--nf-color-primary-fill` |
+| 見出し（`title`） | headline。`h2`（`level` で h3・h4） |
+| リード（`lead`） | body-lg・on-surface-variant。最大 40em |
+| 操作（`actions`） | 行の右端、最後の行にそろえる。折り返さない |
+
+外側の余白なし。節の本文との間は置く側で決める。
+
+<Preview>
+  <SectionHeadingSample />
+</Preview>
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | — | 見出し |
+| `eyebrow` | `ReactNode` | — | 見出しの上の短いラベル |
+| `lead` | `ReactNode` | — | 見出しの下の1文 |
+| `actions` | `ReactNode` | — | 行の右端のリンク・ボタン |
+| `level` | `2 \| 3 \| 4` | `2` | 見出しのレベル |
+| `id` | `string` | — | 見出し要素の id（`aria-labelledby`・ページ内リンク） |
+
+## Accessibility
+
+- 節を `<section aria-labelledby={id}>` で囲むと、見出しが節の名前になる。
+- 眉は見出しの前に読まれる（見出しの一部ではない）。

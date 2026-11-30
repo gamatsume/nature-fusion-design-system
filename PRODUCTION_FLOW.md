@@ -43,7 +43,7 @@
 ## 完了条件
 
 - すべてのレビュー（アートディレクター・検査役。ページ・デモではユーザー・審査員も）が `OK`、または積み残しを [ISSUES.md](ISSUES.md) に登録済み
-- `npm run check:private` / `npm run check:contrast` / `npm run check:effects` / `npm run typecheck` / `npm run site:build` / `npm run check:pages` / `npm run check:devtools-excluded` / `npm run build-storybook` が通る
+- `npm run check:private` / `npm run check:contrast` / `npm run check:effects` / `npm run typecheck` / `npm run site:build` / `npm run check:pages` / `npm run check:devtools-excluded` / `npm run check:theme-nesting`（ローカルの Chrome が必要）/ `npm run build-storybook` が通る
 - `npm run lint:docs` エラー0、`doc-checker` の指摘反映済み
 
 ## デプロイ後の確認（指揮官）

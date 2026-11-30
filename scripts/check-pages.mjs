@@ -3,6 +3,7 @@
 //
 //   Pages: every page in site/src/nav.ts, /, /demos, /playground, /demos/kikyo, /demos/whale-song, /demos/kokeniwa
 //   How:   Vite ssrLoadModule (the site's own config: MDX, aliases) + react-dom/server renderToString
+//   Docs pages: every h2 / h3 of the page text (outside live examples) has an id, no id repeats
 //
 // Exits 1 when a page throws. Run: npm run check:pages
 import { createServer } from 'vite';
@@ -45,10 +46,40 @@ try {
       const routes = bare
         ? h(Route, { path: '*', element })
         : h(Route, { element: h(Layout) }, h(Route, { path: '*', element }));
-      renderToString(h(MemoryRouter, { initialEntries: [path] }, h(Routes, null, routes)));
+      return renderToString(h(MemoryRouter, { initialEntries: [path] }, h(Routes, null, routes)));
     } catch (error) {
       failures.push({ path, error });
+      return '';
     }
+  };
+
+  /** h2 / h3 of the page text: ids present and unique. Live examples (.doc-preview / .doc-dodont) are skipped. */
+  const checkHeadings = (path, html) => {
+    const problems = [];
+    const ids = new Map();
+    let skip = 0; // depth inside an example
+    const stack = [];
+    for (const m of html.matchAll(/<(\/?)([a-zA-Z0-9]+)([^>]*?)(\/?)>/g)) {
+      const [, close, tag, attrs, selfClose] = m;
+      const name = tag.toLowerCase();
+      if (/^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/.test(name) || selfClose) {
+        continue;
+      }
+      if (close) {
+        const top = stack.pop();
+        if (top?.example) skip--;
+        continue;
+      }
+      const example = /class="[^"]*\bdoc-(preview|dodont)\b/.test(attrs);
+      stack.push({ name, example });
+      if (example) skip++;
+      if (skip || (name !== 'h2' && name !== 'h3')) continue;
+      const id = attrs.match(/\bid="([^"]*)"/)?.[1];
+      if (!id) problems.push(`<${name}> without id`);
+      else if (ids.has(id)) problems.push(`repeated id "${id}"`);
+      else ids.set(id, true);
+    }
+    if (problems.length) failures.push({ path, error: new Error(`headings: ${problems.join(', ')}`) });
   };
 
   render('/', h(Home));
@@ -67,7 +98,7 @@ try {
       const path = `/${section.id}/${page.slug}`;
       try {
         const { default: Content } = await page.load();
-        render(path, h(Content, { components: mdxComponents }));
+        checkHeadings(path, render(path, h(Content, { components: mdxComponents })));
       } catch (error) {
         count++;
         failures.push({ path, error });
