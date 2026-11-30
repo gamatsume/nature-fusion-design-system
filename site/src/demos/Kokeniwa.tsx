@@ -130,8 +130,8 @@ function QuotePanel() {
 
 const feeds = {
   sns: [
-    { title: '朝露の杉苔、今朝がいちばんきれいだった', source: '@moss_walker', time: '6:52', summary: '日の出から30分だけ、葉先の露が光る。撮るなら東側から低い角度で。' },
-    { title: '苔テラリウムの蓋は少しだけ開ける', source: '@kokedama_lab', time: '昨日', summary: '閉めきるとカビやすい。指一本ぶんの隙間で湿度はじゅうぶん保てる。' },
+    { title: '朝露の杉苔、今朝がいちばんきれいだった', source: '@moss_walker_demo', time: '6:52', summary: '日の出から30分だけ、葉先の露が光る。撮るなら東側から低い角度で。' },
+    { title: '苔テラリウムの蓋は少しだけ開ける', source: '@kokedama_lab_demo', time: '昨日', summary: '閉めきるとカビやすい。指一本ぶんの隙間で湿度はじゅうぶん保てる。' },
   ],
   news: [
     { title: '冬の庭、苔を守る3つの手入れ', source: '庭と暮らし', time: '8:10', summary: '霜柱で根が浮かないよう、落ち葉は全部どけずに薄く残す。踏み固めない。' },
@@ -402,7 +402,7 @@ export default function Kokeniwa() {
         />
         <main className="kokeniwa__main" id="top">
           <DashboardGrid items={items} storageKey={ORDER_KEY} editing={editing} />
-          <p className="kokeniwa__note">表示しているのは架空のデータ。並び順はこのブラウザに保存。</p>
+          <p className="kokeniwa__note">表示しているのは架空のデータで、団体・人物の名前はすべて架空です。並び順はこのブラウザに保存。Nature Fusion Design System のデモ。</p>
         </main>
       </div>
     </DemoShell>

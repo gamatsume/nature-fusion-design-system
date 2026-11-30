@@ -73,7 +73,7 @@ type Tool = {
 };
 
 const tools: Tool[] = [
-  { title: '藍釉の飯碗', kind: 'utsuwa', meta: '器｜信楽・丸十窯', price: '¥4,400', note: '手に収まる、径11.5cm。', scene: 'bowl', caption: '写真：藍釉の飯碗', tag: '定番', detail: '信楽の土に、藍の釉を一度だけ掛けた飯碗。縁の釉だまりが、器ごとに違う表情になります。', size: '径11.5cm・高さ6cm', care: '食洗機・電子レンジ可' },
+  { title: '藍釉の飯碗', kind: 'utsuwa', meta: '器｜桔梗 信楽工房', price: '¥4,400', note: '手に収まる、径11.5cm。', scene: 'bowl', caption: '写真：藍釉の飯碗', tag: '定番', detail: '信楽の土に、藍の釉を一度だけ掛けた飯碗。縁の釉だまりが、器ごとに違う表情になります。', size: '径11.5cm・高さ6cm', care: '食洗機・電子レンジ可' },
   { title: '藍染の手ぬぐい', kind: 'nuno', meta: '布｜徳島・藍屋はなだ', price: '¥1,980', note: '洗うほどに、色が澄む。', scene: 'tenugui', caption: '写真：手ぬぐいの柄', detail: '藍の甕に10回あまりくぐらせた、総柄の手ぬぐい。はじめの数回は色落ちします。', size: '90×34cm', care: '手洗い・陰干し' },
   { title: '栗の木のへら', kind: 'ki', meta: '木と竹｜飛騨・木工ささめ', price: '¥2,750', note: '鍋肌に沿う、片減りの形。', scene: 'spatula', caption: '写真：栗の木べら', tag: '数量限定', detail: '鍋肌に沿う片減りの形。使うほど、手の形に削れていきます。', size: '長さ28cm', care: '洗ったらよく乾かす' },
   { title: '白磁の片口', kind: 'utsuwa', meta: '器｜有田・青窯', price: '¥5,500', note: '注ぎ口から、しずくが切れる。', scene: 'katakuchi', caption: '写真：片口と桔梗', detail: '注ぎ口の角度を何度も直し、しずくが切れる形にしました。', size: '径12cm・容量300ml', care: '食洗機可・電子レンジ不可' },
@@ -121,7 +121,7 @@ const news = [
 ];
 
 const studios = [
-  { label: '信楽・丸十窯（滋賀）', value: 'shigaraki' },
+  { label: '桔梗 信楽工房（滋賀）', value: 'shigaraki' },
   { label: '徳島・藍屋はなだ（徳島）', value: 'tokushima' },
   { label: '飛騨・木工ささめ（岐阜）', value: 'hida' },
 ];
@@ -587,7 +587,7 @@ export default function Kikyo() {
           ]}
           copyright={
             <>
-              © 2026 KIKYO<span className="demo-fiction">桔梗は架空のブランドです。Nature Fusion Design System のデモ。</span>
+              © 2026 KIKYO<span className="demo-fiction">桔梗と、登場する工房・団体・人物の名前はすべて架空です。Nature Fusion Design System のデモ。</span>
             </>
           }
         />

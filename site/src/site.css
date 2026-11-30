@@ -196,9 +196,13 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   background: var(--nf-color-tertiary-container-fill); color: var(--nf-color-tertiary-container-on-fill);
 }
 .site-footer {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-spacing-3xs) var(--nf-spacing-xs);
   padding: var(--nf-spacing-xs); border-top: 1px solid var(--site-border);
   color: var(--site-muted); font-size: var(--nf-typescale-label-sm-size);
 }
+.site-footer__link { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; border-radius: 4px; }
+.site-footer__link:hover { color: var(--site-text); }
+.site-footer__link:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 2px; }
 .site-loading { color: var(--site-muted); }
 
 /* below 1440: logo without "Design System" */

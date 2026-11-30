@@ -183,7 +183,13 @@ export function Layout() {
             </main>
           </div>
 
-          <footer className="site-footer">© Nature Fusion Design System</footer>
+          <footer className="site-footer">
+            © Nature Fusion Design System
+            {/* written by the site build (site/vite.config.ts) */}
+            <a className="site-footer__link" href={`${import.meta.env.BASE_URL}licenses.txt`}>
+              サードパーティのライセンス
+            </a>
+          </footer>
         </div>
       </NatureTheme>
     </>

@@ -702,7 +702,7 @@ export default function WhaleSong() {
           ]}
           copyright={
             <>
-              © 2026 Whale Song Foundation<span className="demo-fiction">鯨の歌財団は架空の団体です。Nature Fusion Design System のデモ。</span>
+              © 2026 Whale Song Foundation<span className="demo-fiction">鯨の歌財団と、登場する団体・人物の名前はすべて架空です。Nature Fusion Design System のデモ。</span>
             </>
           }
         />
