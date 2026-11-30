@@ -169,6 +169,21 @@
         }
       }
     },
+    "data": {
+      "fill": {
+        "$value": {
+          "light": "{color.300.35}",
+          "dark": "{color.300.65}"
+        },
+        "$description": "Data marks: bars, filled days, meters."
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.300.98}",
+          "dark": "{color.300.5}"
+        }
+      }
+    },
     "surface": {
       "fill": {
         "$value": {
@@ -271,6 +286,13 @@
         "dark": "{color.gray.35}"
       }
     },
+    "table-stripe": {
+      "$description": "Even rows of a zebra table: one step above surface.",
+      "$value": {
+        "light": "{color.gray.98}",
+        "dark": "{color.gray.15}"
+      }
+    },
     "inverse-primary": {
       "$value": {
         "light": "{color.300.85}",
@@ -308,6 +330,13 @@
       "$value": {
         "light": "{color.70.85}",
         "dark": "{color.70.85}"
+      }
+    },
+    "focus-ring": {
+      "$description": "Outline of :focus-visible.",
+      "$value": {
+        "light": "{color.300.15}",
+        "dark": "{color.300.85}"
       }
     }
   }

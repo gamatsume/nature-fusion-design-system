@@ -108,9 +108,10 @@ const pick = (v, ctx, label) => {
     return pick(v[ctx.mode], ctx, label);
   }
   if (isObj(v) && bps.some((b) => b in v)) {
-    const missing = bps.filter((b) => !(b in v));
-    if (missing.length) throw new Error(`${label}: missing breakpoint value(s) ${missing.join(', ')}`);
-    return pick(v[ctx.bp], ctx, label);
+    // mobile first: the first breakpoint is required; a missing larger one takes the previous value
+    if (!(bps[0] in v)) throw new Error(`${label}: missing breakpoint value ${bps[0]}`);
+    const at = bps.slice(0, bps.indexOf(ctx.bp) + 1).reverse().find((b) => b in v);
+    return pick(v[at], ctx, label);
   }
   return v;
 };
@@ -199,15 +200,29 @@ for (const mode of modes.slice(1)) {
     out += '}\n';
   }
 }
+const prevBp = (bp) => bps[bps.indexOf(bp) - 1];
 for (const bp of largerBps) {
-  const body = keys.filter((k) => bpDep.has(k)).map((k) => decl('    ', k, css(k, BASE_THEME, defaultMode, bp))).join('');
+  // only what changes at this breakpoint (min-width rules cascade)
+  const body = keys
+    .filter((k) => bpDep.has(k) && css(k, BASE_THEME, defaultMode, bp) !== css(k, BASE_THEME, defaultMode, prevBp(bp)))
+    .map((k) => decl('    ', k, css(k, BASE_THEME, defaultMode, bp)))
+    .join('');
+  if (!body) continue;
   out += `\n/* ${bp} */\n@media (min-width: ${breakpoints[bp]}) {\n${block(':root', body, '  ')}}\n`;
 }
 
 // Themes: [data-theme="x"] (on <html> or any element). The theme's first mode ($modes) is its default.
-// One mode: fixed to it. Several modes: [data-mode] / prefers-color-scheme switch within the theme.
-for (const name of themeNames.slice(1)) {
+// One mode: fixed to it. Several modes: [data-mode] (on the element, an ancestor or a descendant) /
+// prefers-color-scheme switch within the theme.
+// base comes first as an explicit reset ([data-theme="base"] inside another theme): every token any theme changes.
+const changedByThemes = new Set(
+  keys.filter((k) =>
+    themeNames.slice(1).some((n) => themes[n].modes.some((m) => bps.some((b) => css(k, n, m, b) !== css(k, BASE_THEME, m, b)))),
+  ),
+);
+for (const name of themeNames) {
   const t = themes[name];
+  const isBase = name === BASE_THEME;
   const [first] = t.modes;
   const varies = (k, by) => new Set(by.map((x) => x())).size > 1;
   // Tokens that differ between the theme's own modes.
@@ -216,32 +231,45 @@ for (const name of themeNames.slice(1)) {
     if (t.modes.some((m) => varies(k, bps.map((b) => () => css(k, name, m, b)))))
       throw new Error(`themes/${name}: ${semantics.get(k).name} varies by both mode and breakpoint`);
   // Every mode token + every token that differs from base: the theme block is complete on its own.
-  const inBlock = keys.filter((k) => modeDep.has(k) || themeModeDep.has(k) || css(k, name, first, sp) !== css(k, BASE_THEME, defaultMode, sp));
-  const modeBlock = (mode, pad) =>
-    `${pad}color-scheme: ${modeDefs[mode]['color-scheme'] ?? mode};\n` + inBlock.map((k) => decl(pad, k, css(k, name, mode, sp))).join('');
+  const inBlock = keys.filter((k) =>
+    isBase ? changedByThemes.has(k) || modeDep.has(k) : modeDep.has(k) || themeModeDep.has(k) || css(k, name, first, sp) !== css(k, BASE_THEME, defaultMode, sp),
+  );
+  // Mode blocks hold only what changes with the mode (the rest, incl. responsive values, comes from the theme block).
+  const modeKeys = inBlock.filter((k) => modeDep.has(k) || themeModeDep.has(k));
+  const modeBlock = (mode, pad, list = inBlock) =>
+    `${pad}color-scheme: ${modeDefs[mode]['color-scheme'] ?? mode};\n` + list.map((k) => decl(pad, k, css(k, name, mode, sp))).join('');
   const selector = `:root[data-theme="${name}"],\n[data-theme="${name}"]`;
-  out += `\n/* Theme: ${name} (${t.modes.length === 1 ? first : `${t.modes.join(' / ')}, default ${first}`}) */\n${block(selector, modeBlock(first, '  '))}`;
+  const label = isBase ? 'explicit reset inside another theme' : t.modes.length === 1 ? first : `${t.modes.join(' / ')}, default ${first}`;
+  out += `\n/* Theme: ${name} (${label}) */\n${block(selector, modeBlock(first, '  '))}`;
   for (const bp of largerBps) {
-    const bpBody = keys
+    const bpBody = inBlock
+      .concat(isBase ? [] : keys.filter((k) => !inBlock.includes(k)))
       .filter((k) =>
-        inBlock.includes(k) ? css(k, name, first, bp) !== css(k, name, first, sp) : css(k, name, first, bp) !== css(k, BASE_THEME, defaultMode, bp),
+        // changed since the previous breakpoint, or (not in the theme block) different from base here
+        css(k, name, first, bp) !== css(k, name, first, prevBp(bp)) ||
+        (!inBlock.includes(k) && css(k, name, first, bp) !== css(k, BASE_THEME, defaultMode, bp)),
       )
       .map((k) => decl('    ', k, css(k, name, first, bp)))
       .join('');
     if (bpBody) out += `@media (min-width: ${breakpoints[bp]}) {\n${block(selector.replace(/\n/g, '\n  '), bpBody, '  ')}}\n`;
   }
   if (t.modes.length === 1) continue;
-  // Explicit mode on the theme element or on a descendant (wins over the base [data-mode] blocks).
+  // Explicit mode: on the theme element, on an ancestor (theme element without its own data-mode), or on a descendant.
   for (const mode of t.modes) {
-    const sel = [`:root[data-theme="${name}"][data-mode="${mode}"]`, `[data-theme="${name}"][data-mode="${mode}"]`, `[data-theme="${name}"] [data-mode="${mode}"]`].join(',\n');
-    out += `\n/* Theme: ${name} × Mode: ${mode} */\n${block(sel, modeBlock(mode, '  '))}`;
+    const sel = [
+      `:root[data-theme="${name}"][data-mode="${mode}"]`,
+      `[data-theme="${name}"][data-mode="${mode}"]`,
+      `[data-mode="${mode}"] [data-theme="${name}"]:not([data-mode])`,
+      `[data-theme="${name}"] [data-mode="${mode}"]`,
+    ].join(',\n');
+    out += `\n/* Theme: ${name} × Mode: ${mode} */\n${block(sel, modeBlock(mode, '  ', modeKeys))}`;
   }
-  // No data-mode: follow prefers-color-scheme.
+  // No data-mode anywhere: follow prefers-color-scheme.
   for (const mode of t.modes.slice(1)) {
     const scheme = modeDefs[mode]['color-scheme'];
     if (scheme !== 'dark' && scheme !== 'light') continue;
-    const sel = [`:root[data-theme="${name}"]:not([data-mode])`, `:root:not([data-mode="${first}"]) [data-theme="${name}"]:not([data-mode])`].join(',\n    ');
-    out += `\n/* Theme: ${name} × Mode: ${mode} (system) */\n@media (prefers-color-scheme: ${scheme}) {\n${block(sel, modeBlock(mode, '    '), '  ')}}\n`;
+    const sel = [`:root[data-theme="${name}"]:not([data-mode])`, `:root:not([data-mode]) [data-theme="${name}"]:not([data-mode])`].join(',\n    ');
+    out += `\n/* Theme: ${name} × Mode: ${mode} (system) */\n@media (prefers-color-scheme: ${scheme}) {\n${block(sel, modeBlock(mode, '    ', modeKeys), '  ')}}\n`;
   }
 }
 
@@ -280,6 +308,57 @@ out += spans(sp);
 for (const bp of largerBps) out += `@media (min-width: ${breakpoints[bp]}) {\n${spans(bp).replace(/^/gm, '  ')}}\n`;
 
 writeFileSync(join(root, 'src/tokens/tokens.css'), out);
+
+// ---------- Tailwind v4 bridge ----------
+// One @theme inline block: semantic tokens as Tailwind theme variables, all under "nf-" (adds, never replaces
+// Tailwind's own names). Values are var(--nf-*), so they follow data-theme / data-mode.
+const tw = []; // { ns, name, source, key }
+const twAdd = (ns, name, key, prop = semantics.get(key).name) => tw.push({ ns, name: `--${ns}-${PREFIX}-${name}`, source: prop, key });
+for (const k of keys) {
+  const [group, ...rest] = semantics.get(k).path;
+  const tail = rest.join('-');
+  if (group === 'color') {
+    if (rest[0].startsWith('effect-')) continue;
+    if (rest.at(-1) === 'fill') twAdd('color', rest.slice(0, -1).join('-'), k);
+    else if (rest.at(-1) === 'on-fill') twAdd('color', `on-${rest.slice(0, -1).join('-')}`, k);
+    else twAdd('color', tail, k);
+  } else if (group === 'spacing') twAdd('spacing', tail, k);
+  else if (group === 'component' && rest[0].startsWith('control-')) twAdd('spacing', tail, k);
+  else if (group === 'shape') twAdd('radius', tail.replace(/^corner-/, ''), k);
+  else if (group === 'elevation') twAdd('shadow', tail, k);
+  else if (group === 'font-weight') twAdd('font-weight', tail, k);
+  else if (group === 'letter-spacing') twAdd('tracking', tail, k);
+  else if (group === 'grid' && rest[0] === 'max-width') twAdd('container', 'grid', k);
+  else if (group === 'motion' && rest[1] === 'easing') twAdd('ease', rest[0], k);
+}
+for (const r of roles) {
+  const n = `--text-${PREFIX}-${r}`;
+  tw.push({ ns: 'text', name: n, source: `--${PREFIX}-typescale-${r}-size`, key: `typescale.${r}.size` });
+  tw.push({ ns: 'text', name: `${n}--line-height`, source: `--${PREFIX}-typescale-${r}-line-height`, key: `typescale.${r}.line-height` });
+  tw.push({ ns: 'text', name: `${n}--font-weight`, source: `--${PREFIX}-typescale-${r}-weight`, key: `typescale.${r}.weight` });
+}
+const nsOrder = ['color', 'text', 'font-weight', 'tracking', 'spacing', 'radius', 'shadow', 'ease', 'container'];
+tw.sort((a, b) => nsOrder.indexOf(a.ns) - nsOrder.indexOf(b.ns));
+const fontBase = valueOf('font-family.base', { theme: BASE_THEME, mode: defaultMode, bp: sp }).raw;
+const fontFallback = toCss(['font-family'], fontBase);
+let twCss = '/* Generated by scripts/build-tokens.mjs — do not edit by hand. */\n';
+twCss += '/* Tailwind CSS v4 bridge for Nature Fusion. Import after tailwindcss and the NF styles:\n';
+twCss += ' *   @import "tailwindcss";\n *   @import "@nature-fusion/design-system/styles.css";\n *   @import "@nature-fusion/design-system/tailwind.css";\n';
+twCss += ' * Every name is under "nf-": Tailwind\'s own theme (text-sm, zinc-*, --spacing …) is unchanged. */\n\n';
+twCss += '@theme inline {\n';
+let lastNs = '';
+for (const t of tw) {
+  if (t.ns !== lastNs) twCss += `${lastNs ? '\n' : ''}  /* ${t.ns} */\n`;
+  lastNs = t.ns;
+  twCss += `  ${t.name}: var(${t.source});\n`;
+}
+twCss += '\n  /* font */\n';
+twCss += `  --font-${PREFIX}-base: var(--${PREFIX}-font-family-base);\n`;
+twCss += `  --font-${PREFIX}-mono: var(--font-mono, ui-monospace, monospace);\n`;
+twCss += '}\n\n';
+twCss += '/* NF components use the app\'s --font-sans (e.g. next/font). The NF font is the fallback. */\n';
+twCss += `:root {\n  --${PREFIX}-font-family-base: var(--font-sans, ${fontFallback});\n}\n`;
+writeFileSync(join(root, 'src/tokens/tailwind.css'), twCss);
 
 // ---------- TS ----------
 const setIn = (obj, path, value) => {
@@ -335,6 +414,8 @@ ts += `/** Primitive raw values. Use semantic tokens in product code. */\nexport
 ts += `/** Semantic raw values (resolved, base theme). Responsive tokens hold one value per breakpoint; mode tokens one per mode. */\nexport const tokens = ${j(tokens)} as const;\n\n`;
 ts += `/** Semantic raw values that differ from base, per theme (in the theme's own modes). */\nexport const themeTokens = ${j(themeTokens)} as const;\n\n`;
 ts += `/** Semantic CSS custom properties — use these in styles. */\nexport const vars = ${j(vars)} as const;\n\n`;
+const twList = tw.map((t) => ({ name: t.name, source: t.source, token: t.key, values: Object.fromEntries(themeNames.map((n) => [n, rawIn(t.key, n, themes[n].modes)])) }));
+ts += `/** Tailwind v4 theme variables in dist/tailwind.css: name, source token, raw value per theme. */\nexport const tailwindTokens = ${j(twList)} as const;\n\n`;
 ts += `export type Mode = (typeof modes)[number];\n`;
 ts += `export type ThemeName = (typeof themeNames)[number];\n`;
 ts += `export type ColorPalette = (typeof colorPalettes)[number]['name'];\n`;

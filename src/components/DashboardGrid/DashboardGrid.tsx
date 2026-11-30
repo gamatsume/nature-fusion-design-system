@@ -1,0 +1,281 @@
+'use client';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { Button } from '../Button';
+import { cx } from '../_shared/cx';
+import { storage } from '../_shared/storage';
+import { GripIcon } from '../_shared/icons-extra';
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from '../_shared/icons';
+import '../_shared/shared.css';
+import './DashboardGrid.css';
+
+export type DashboardSpan = 1 | 2 | 3 | 4 | 5 | 6;
+
+export interface DashboardGridItem {
+  id: string;
+  /** Name used by the move handle and announcements. */
+  label: string;
+  /** Width in sixths of the row (6 = full). Narrower grids round up (3 columns: 2 → 1, 3 → 2). */
+  span: DashboardSpan;
+  node: ReactNode;
+}
+
+export interface DashboardGridProps {
+  items: DashboardGridItem[];
+  /** Saves the order in localStorage under this key. No key: the order lives only in memory. */
+  storageKey?: string;
+  /** Move handles (drag, arrow keys). Default: true. */
+  reorderable?: boolean;
+  /** Reordering mode: handles always shown. Touch devices (no hover) show handles only while editing. */
+  editing?: boolean;
+  /** Pack heights: each item is as tall as its content; holes are filled by later, smaller items. Default: true. */
+  dense?: boolean;
+  /** Accessible name of the move handle. Default: 「{label}」を移動（矢印キー）. */
+  handleLabel?: (label: string) => string;
+  /** Reset button text (shown while a saved order exists). Default: 並び順を元に戻す. */
+  resetLabel?: string;
+  /** Line above the grid while editing. Default: ドラッグ、矢印キー、または「前へ」「後ろへ」で移動. */
+  editingHint?: ReactNode;
+  /** Accessible names of the move buttons shown while editing. Default: 「{label}」を前へ / 「{label}」を後ろへ. */
+  prevLabel?: (label: string) => string;
+  nextLabel?: (label: string) => string;
+  onOrderChange?: (ids: string[]) => void;
+  className?: string;
+}
+
+const noSubscribe = () => () => {};
+const parse = (raw: string | null): string[] | null => {
+  if (!raw) return null;
+  try {
+    const v: unknown = JSON.parse(raw);
+    return Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === 'string'))] : null;
+  } catch {
+    return null;
+  }
+};
+/** Saved order first; items not in it follow in their given order. */
+const applyOrder = (items: DashboardGridItem[], saved: string[] | null) => {
+  if (!saved) return items;
+  const byId = new Map(items.map((i) => [i.id, i]));
+  const head = saved.map((id) => byId.get(id)).filter((i): i is DashboardGridItem => !!i);
+  return [...head, ...items.filter((i) => !saved.includes(i.id))];
+};
+
+/** Row unit (px) of the packed layout. */
+const ROW = 4;
+
+/** Dashboard layout: spans of 1–6, packed heights, keyboard / drag reordering, saved order. */
+export function DashboardGrid({
+  items,
+  storageKey,
+  reorderable = true,
+  editing = false,
+  dense = true,
+  handleLabel = (label) => `「${label}」を移動（矢印キー）`,
+  resetLabel = '並び順を元に戻す',
+  editingHint = 'ドラッグ、矢印キー、または「前へ」「後ろへ」で移動',
+  prevLabel = (label) => `「${label}」を前へ`,
+  nextLabel = (label) => `「${label}」を後ろへ`,
+  onOrderChange,
+  className,
+}: DashboardGridProps) {
+  // order: storage (with a key) or memory. Server render = no saved order.
+  const [memoryOrder, setMemoryOrder] = useState<string | null>(null);
+  const saved = useSyncExternalStore(
+    storageKey ? storage.subscribe : noSubscribe,
+    () => (storageKey ? storage.get(storageKey) : memoryOrder),
+    () => null,
+  );
+  const ordered = useMemo(() => applyOrder(items, parse(saved)), [items, saved]);
+  const ids = ordered.map((i) => i.id);
+  // reset only while the order differs from the given one
+  const changed = ids.some((id, i) => id !== items[i]?.id);
+  const write = (value: string | null) => (storageKey ? storage.set(storageKey, value) : setMemoryOrder(value));
+
+  const [announce, setAnnounce] = useState('');
+  // focus follows the moved item: its handle, or the move button that was pressed ("id:part")
+  const handles = useRef(new Map<string, HTMLElement>());
+  const [focusId, setFocusId] = useState<string | null>(null);
+  useEffect(() => {
+    if (focusId) handles.current.get(focusId)?.focus();
+  }, [focusId, saved]);
+  const refFor = (key: string) => (el: HTMLElement | null) => {
+    if (el) handles.current.set(key, el);
+    else handles.current.delete(key);
+  };
+
+  const move = (from: number, to: number, part: 'handle' | 'prev' | 'next' = 'handle') => {
+    if (from < 0 || to < 0 || to >= ids.length || from === to) return;
+    const next = [...ids];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    write(JSON.stringify(next));
+    onOrderChange?.(next);
+    const label = ordered[from].label;
+    setAnnounce(`「${label}」を ${to + 1} 番目へ移動（全 ${ids.length} 件）`);
+    setFocusId(part === 'handle' ? moved : `${moved}:${part}`);
+  };
+
+  // packing: measure each item; rows of ROW px, span = height + gap
+  const [rows, setRows] = useState<Record<string, number>>({});
+  const nodes = useRef(new Map<string, HTMLElement>());
+  const grid = useRef<HTMLDivElement>(null);
+  const packed = dense && ids.length > 0 && ids.every((id) => rows[id] !== undefined);
+  const register = useCallback((id: string) => (el: HTMLElement | null) => {
+    if (el) nodes.current.set(id, el);
+    else nodes.current.delete(id);
+  }, []);
+  useEffect(() => {
+    if (!dense || !grid.current) return;
+    const el = grid.current;
+    const measure = () => {
+      const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+      setRows((prev) => {
+        const next: Record<string, number> = {};
+        for (const [id, node] of nodes.current) next[id] = Math.ceil((node.getBoundingClientRect().height + gap) / ROW);
+        const same = Object.keys(next).length === Object.keys(prev).length && Object.keys(next).every((k) => prev[k] === next[k]);
+        return same ? prev : next;
+      });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    for (const node of nodes.current.values()) ro.observe(node);
+    return () => ro.disconnect();
+  }, [dense, ordered]);
+
+  // one column: the move buttons point up / down
+  const [oneColumn, setOneColumn] = useState(false);
+  useEffect(() => {
+    const el = grid.current;
+    if (!el) return;
+    const update = () => setOneColumn(getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length === 1);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // drag
+  const [armed, setArmed] = useState<string | null>(null);
+  const [dragging, setDragging] = useState<string | null>(null);
+  const [over, setOver] = useState<string | null>(null);
+  const endDrag = () => {
+    setArmed(null);
+    setDragging(null);
+    setOver(null);
+  };
+
+  return (
+    <div className={cx('nf-dashboard-grid', className)} data-editing={(reorderable && editing) || undefined}>
+      {reorderable && (editing || changed) && (
+        <div className="nf-dashboard-grid__toolbar">
+          {editing && <p className="nf-dashboard-grid__hint">{editingHint}</p>}
+          {changed && <Button size="s" variant="secondary" onClick={() => { write(null); onOrderChange?.(items.map((i) => i.id)); setAnnounce('並び順を元に戻しました'); if (reorderable && items[0]) setFocusId(items[0].id); }}>
+            {resetLabel}
+          </Button>}
+        </div>
+      )}
+      <div ref={grid} className="nf-dashboard-grid__items" data-packed={packed || undefined} style={packed ? { gridAutoRows: `${ROW}px` } : undefined}>
+        {ordered.map((item, index) => (
+          <div
+            key={item.id}
+            className="nf-dashboard-grid__item"
+            data-span={item.span}
+            data-dragging={dragging === item.id || undefined}
+            data-over={over === item.id || undefined}
+            style={{ '--nf-dashboard-span': item.span, gridRowEnd: packed ? `span ${rows[item.id]}` : undefined } as CSSProperties}
+            draggable={reorderable && armed === item.id}
+            onDragStart={(e) => {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', item.id);
+              setDragging(item.id);
+            }}
+            onDragOver={(e) => {
+              if (!dragging || dragging === item.id) return;
+              e.preventDefault();
+              e.dataTransfer.dropEffect = 'move';
+              if (over !== item.id) setOver(item.id);
+            }}
+            onDrop={(e) => {
+              e.preventDefault();
+              if (dragging) move(ids.indexOf(dragging), index);
+              endDrag();
+            }}
+            onDragEnd={endDrag}
+          >
+            {reorderable && (
+              <div className="nf-dashboard-grid__bar">
+              {editing && (
+                <Button
+                  ref={refFor(`${item.id}:prev`)}
+                  size="s"
+                  variant="secondary"
+                  className="nf-dashboard-grid__step"
+                  aria-label={prevLabel(item.label)}
+                  disabled={index === 0}
+                  focusableWhenDisabled
+                  onClick={() => move(index, index - 1, 'prev')}
+                >
+                  {oneColumn ? <ChevronUpIcon /> : <ChevronLeftIcon />}
+                </Button>
+              )}
+              <button
+                type="button"
+                ref={refFor(item.id)}
+                className="nf-dashboard-grid__handle"
+                aria-label={handleLabel(item.label)}
+                title="ドラッグ・矢印キーで並び替え"
+                onPointerDown={() => setArmed(item.id)}
+                onPointerUp={() => setArmed(null)}
+                onBlur={() => setFocusId((f) => (f === item.id ? null : f))}
+                onKeyDown={(e) => {
+                  // several columns: ← / → (order runs across rows; ↑ / ↓ would not match the screen).
+                  // one column: ↑ / ↓ as well.
+                  const oneColumn = !!grid.current && getComputedStyle(grid.current).gridTemplateColumns.trim().split(/\s+/).length === 1;
+                  const back = e.key === 'ArrowLeft' || (oneColumn && e.key === 'ArrowUp');
+                  const forward = e.key === 'ArrowRight' || (oneColumn && e.key === 'ArrowDown');
+                  if (back) {
+                    e.preventDefault();
+                    move(index, index - 1);
+                  } else if (forward) {
+                    e.preventDefault();
+                    move(index, index + 1);
+                  } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    move(index, 0);
+                  } else if (e.key === 'End') {
+                    e.preventDefault();
+                    move(index, ids.length - 1);
+                  }
+                }}
+              >
+                <GripIcon />
+              </button>
+              {editing && (
+                <Button
+                  ref={refFor(`${item.id}:next`)}
+                  size="s"
+                  variant="secondary"
+                  className="nf-dashboard-grid__step"
+                  aria-label={nextLabel(item.label)}
+                  disabled={index === ordered.length - 1}
+                  focusableWhenDisabled
+                  onClick={() => move(index, index + 1, 'next')}
+                >
+                  {oneColumn ? <ChevronDownIcon /> : <ChevronRightIcon />}
+                </Button>
+              )}
+              </div>
+            )}
+            <div ref={register(item.id)} className="nf-dashboard-grid__content">
+              {item.node}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="nf-visually-hidden" role="status">
+        {announce}
+      </p>
+    </div>
+  );
+}

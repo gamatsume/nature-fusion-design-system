@@ -2,7 +2,7 @@
   box-sizing: border-box;
   display: inline-flex; align-items: center; justify-content: center;
   gap: var(--nf-spacing-component-s);
-  border: 1px solid transparent; border-radius: var(--nf-shape-corner-full);
+  border: 1px solid transparent; border-radius: var(--nf-shape-button);
   font-family: var(--nf-font-family-base);
   line-height: var(--nf-typescale-label-lg-line-height);
   font-weight: var(--nf-typescale-label-lg-weight);
@@ -12,12 +12,12 @@
     border-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
 .nf-button[data-size='m'] {
-  min-height: 48px;
+  min-height: var(--nf-component-control-m);
   padding: 0 var(--nf-spacing-component-xl);
   font-size: var(--nf-typescale-label-lg-size);
 }
 .nf-button[data-size='s'] {
-  min-height: 36px;
+  min-height: var(--nf-component-control-s);
   padding: 0 var(--nf-spacing-component-l);
   font-size: var(--nf-typescale-label-md-size);
 }
@@ -47,8 +47,14 @@
   background: color-mix(in srgb, var(--nf-color-primary-fill) 12%, transparent);
 }
 
+/* toggle (aria-pressed): on = tinted with the accent */
+.nf-button[data-variant='secondary'][aria-pressed='true'] {
+  background: var(--nf-color-primary-container-fill);
+  color: var(--nf-color-primary-container-on-fill);
+  border-color: var(--nf-color-primary-fill);
+}
 .nf-button:focus-visible {
-  outline: 2px solid var(--nf-color-primary-fill);
+  outline: 2px solid var(--nf-color-focus-ring);
   outline-offset: 2px;
 }
 .nf-button[data-disabled] {

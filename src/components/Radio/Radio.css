@@ -18,7 +18,7 @@
 }
 .nf-radio__circle:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
 .nf-radio__circle[data-checked] { border-color: var(--nf-color-primary-fill); }
-.nf-radio__circle:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
+.nf-radio__circle:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-radio__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--nf-color-primary-fill); }
 .nf-radio:has([data-disabled]) {
   color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed;

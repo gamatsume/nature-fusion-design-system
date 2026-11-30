@@ -1,0 +1,49 @@
+.nf-date-grid {
+  font-family: var(--nf-font-family-base);
+  color: var(--nf-color-surface-on-fill);
+  font-size: var(--nf-typescale-label-sm-size);
+  line-height: var(--nf-typescale-label-sm-line-height);
+  font-variant-numeric: tabular-nums;
+}
+.nf-date-grid__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.nf-date-grid__caption {
+  caption-side: top; text-align: left; padding-bottom: var(--nf-spacing-component-s);
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}
+.nf-date-grid th {
+  padding-bottom: var(--nf-spacing-component-xs);
+  color: var(--nf-color-on-surface-variant); font-weight: var(--nf-font-weight-regular);
+}
+.nf-date-grid td { padding: var(--nf-spacing-4xs) 0; text-align: center; }
+.nf-date-grid__mark,
+.nf-date-grid__swatch {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid transparent; border-radius: var(--nf-shape-corner-full);
+}
+/* mark = icon size (24), swatch = 12: nf-build exceptions (icon sizes) */
+.nf-date-grid__mark { width: 100%; max-width: 24px; aspect-ratio: 1; }
+.nf-date-grid__swatch { width: 12px; height: 12px; }
+/* full: filled. part: ring + fill level. zero: thin ring. none: number only */
+.nf-date-grid [data-level='full'] { background: var(--nf-color-data-fill); color: var(--nf-color-data-on-fill); }
+/* part: a ring and a low fill level (shape, not only line weight); digits stay above the level */
+.nf-date-grid [data-level='part'] {
+  color: var(--nf-color-surface-on-fill);
+  border: 2px solid var(--nf-color-data-fill);
+  background: linear-gradient(to top, var(--nf-color-data-fill) 28%, transparent 28%);
+}
+.nf-date-grid__swatch[data-level='part'] { background: linear-gradient(to top, var(--nf-color-data-fill) 50%, transparent 50%); }
+.nf-date-grid [data-level='zero'] { border-color: var(--nf-color-outline); color: var(--nf-color-surface-on-fill); }
+.nf-date-grid [data-level='none'] { color: var(--nf-color-on-surface-variant); }
+.nf-date-grid__mark[data-level='none'] { border: 1.5px dashed var(--nf-color-outline); }
+/* today without a record: only the today ring (no dashed ring inside it) */
+.nf-date-grid__mark[data-level='none'][data-today] { border-color: transparent; }
+.nf-date-grid__swatch[data-level='none'] { border: 1.5px dashed var(--nf-color-outline); }
+.nf-date-grid__mark[data-today] { outline: 2px solid var(--nf-color-surface-on-fill); outline-offset: 1px; font-weight: var(--nf-font-weight-bold); }
+.nf-date-grid__legend {
+  display: flex; flex-wrap: wrap; gap: var(--nf-spacing-component-xs) var(--nf-spacing-component-m);
+  margin: var(--nf-spacing-component-s) 0 0; padding: 0; list-style: none;
+  color: var(--nf-color-on-surface-variant);
+}
+.nf-date-grid__legend li { display: inline-flex; align-items: center; gap: var(--nf-spacing-component-xs); }

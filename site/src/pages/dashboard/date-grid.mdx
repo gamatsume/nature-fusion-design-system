@@ -1,0 +1,53 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { DateGridSample } from '../../docs/dashboard';
+
+export const code = `
+<DateGrid
+  year={2026}
+  month={11}
+  values={{ 1: 'full', 2: 'part', 3: 'zero' }}
+  caption="11月の朝の散歩"
+  today={30}
+/>
+`;
+
+<PageHeader title="Date Grid" status="beta" lead="月のカレンダー格子。日ごとに3段＋なし。" />
+
+<Preview theme="moss" code={code}>
+  <div style={{ width: '100%', maxWidth: 280 }}>
+    <DateGridSample />
+  </div>
+</Preview>
+
+## 使いどころ
+
+<Usage use={['習慣・記録の月ごとの達成']} avoid={['日付の入力（代わりに日付入力）', '予定の一覧']} />
+
+## 段階
+
+| level | 見た目 | 既定の名前 |
+|---|---|---|
+| `full` | 塗り（`--nf-color-data-fill`） | できた |
+| `part` | 輪＋下の方だけ塗り（data。凡例では半分） | 一部 |
+| `zero` | 細い輪 | できなかった |
+| なし | 点線の輪 | 記録なし |
+| 今日 | 外側の輪・太字（記録なしの日は点線の輪を描かない） | 今日・（段階の名前） |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `year` / `month` | `number` | — | 年 / 月（1〜12） |
+| `values` | `{ [day]: 'full' \| 'part' \| 'zero' }` | — | 日ごとの段階 |
+| `caption` | `ReactNode` | — | 表の名前 |
+| `hideCaption` | `boolean` | `false` | 名前を見た目から隠す |
+| `weekStart` | `0 \| 1` | `0` | 週の始まり（0 = 日曜） |
+| `today` | `number` | — | 今日の日 |
+| `levelLabels` | `{ full?, part?, zero?, none? }` | 上の表 | 段階の名前 |
+| `legend` | `boolean` | `true` | 凡例 |
+
+## Accessibility
+
+- `<table>`：列見出し = 曜日（`abbr` に「〜曜日」）。
+- 各日 = 日付＋段階の名前（読み上げ用の文字）。今日 = `aria-current="date"`。
+- 段階は色だけでなく塗り・輪の太さでも区別。

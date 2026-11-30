@@ -45,7 +45,7 @@ function DemoThumb({ slug }: { slug: string }) {
 export function DemosIndex() {
   return (
     <>
-      <PageHeader title="Demos" lead="Theme ごとのウェブサイトのサンプル。" />
+      <PageHeader title="Demos" lead="Theme ごとのサイト・ダッシュボードのサンプル。" />
       <ul className="demo-index">
         {demos.map((d) => (
           <li key={d.slug}>

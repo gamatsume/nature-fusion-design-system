@@ -58,7 +58,7 @@
 }
 .nf-footer__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .nf-footer__link:focus-visible,
-.nf-footer__logo a:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
+.nf-footer__logo a:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-footer__copyright {
   margin: 0; padding-top: var(--nf-spacing-xs);
   border-top: 1px solid var(--nf-color-outline-variant);

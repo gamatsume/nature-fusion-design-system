@@ -1,0 +1,144 @@
+import { PageHeader } from '../../docs';
+import { TailwindTokenTable } from '../../docs/tailwind';
+
+<PageHeader title="Tailwind で使う" status="beta" lead="Tailwind v4 から NF のトークンを使う。" />
+
+| 項目 | 値 |
+|---|---|
+| 配布物 | `@nature-fusion/design-system/tailwind.css`（`dist/tailwind.css`） |
+| 対象 | Tailwind CSS v4（`@theme inline`） |
+| 名前 | すべて `nf-` で始まる。Tailwind 既定の名前・値（`text-sm`・`zinc-*`・`--spacing`）は変えない |
+| 値 | `var(--nf-*)`：`data-theme` / `data-mode` に追従 |
+| 書体 | `--nf-font-family-base` = `var(--font-sans)`。未定義なら NF の書体 |
+
+## 入れ方
+
+git の依存（コミットを固定）：
+
+```json
+{
+  "dependencies": {
+    "@nature-fusion/design-system": "github:gamatsume/nature-fusion-design-system#<commit>"
+  }
+}
+```
+
+- インストール時に `prepare` が `dist/` を作る。
+- Next.js：`next.config.ts` に `transpilePackages`。
+
+```ts
+// next.config.ts
+const nextConfig = { transpilePackages: ['@nature-fusion/design-system'] };
+```
+
+## CSS
+
+```css
+@import "tailwindcss";
+@import "@nature-fusion/design-system/styles.css" layer(components);
+@import "@nature-fusion/design-system/tailwind.css";
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+```
+
+| 順番 | 内容 |
+|---|---|
+| 1. `tailwindcss` | Tailwind 本体 |
+| 2. `styles.css` | トークン（`:root` / `[data-theme]` / `[data-mode]`）とコンポーネントの CSS。`layer(components)` 推奨：Tailwind のユーティリティ（`className="w-full"` など）が NF の CSS に勝つ |
+| 3. `tailwind.css` | `@theme inline` と `--nf-font-family-base` の上書き（`styles.css` より後） |
+
+## Theme と Mode
+
+```html
+<html lang="ja" data-theme="moss" data-mode="light">
+```
+
+| 属性 | 値 | 未指定 |
+|---|---|---|
+| `data-theme` | `base` / `moss` / `ocean` | base |
+| `data-mode` | `light` / `dark` | OS 設定 |
+
+描画前に `data-mode` を決めるスクリプト：[Mode Toggle](/dashboard/mode-toggle) の `modeScript()`（`@nature-fusion/design-system/server`）。
+
+## Next.js（App Router）
+
+```tsx
+// app/layout.tsx
+import { modeScript } from '@nature-fusion/design-system/server';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ja" data-theme="moss" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: modeScript({ storageKey: 'nf-mode', legacyStorageKey: 'theme' }) }} />
+      </head>
+      <body className="bg-nf-surface-container-low text-nf-on-surface font-nf-base">{children}</body>
+    </html>
+  );
+}
+```
+
+- コンポーネント（`@nature-fusion/design-system`）は先頭に `"use client"`。サーバーコンポーネントから import して描画。
+- サーバーで呼ぶ関数・値（`modeScript`・`tokens`・`tailwindTokens`）は `@nature-fusion/design-system/server`。
+- 関数の props（`onIndexChange` など）はクライアントコンポーネントから渡す。
+
+```tsx
+<section className="rounded-nf-card border border-nf-outline-variant bg-nf-surface p-nf-component-xl">
+  <h2 className="text-nf-label-lg font-nf-semibold">今日のマスト</h2>
+  <p className="text-nf-body-sm text-nf-on-surface-variant">1 / 3</p>
+</section>
+```
+
+## data-mode への移行
+
+`data-theme="light|dark"` で Mode を表していた場合の書き換え：
+
+| 箇所 | 前 | 後 |
+|---|---|---|
+| 描画前スクリプト | `setAttribute("data-theme", t)` | `modeScript({ legacyStorageKey: 'theme' })`（`data-mode`） |
+| 切り替えボタン | `data-theme` を読み書き | `<ModeToggle legacyStorageKey="theme" />` |
+| `@custom-variant dark` | `[data-theme="dark"]` | `[data-mode="dark"]` |
+| ダークの変数 | `:root[data-theme="dark"]` | `:root[data-mode="dark"]`（`<html data-theme>` は Theme 名になる） |
+| `color-scheme` の行 | `:root` とダークのブロックに `color-scheme` | 削除。`styles.css` を `layer(components)` で入れると、層の外の `:root { color-scheme }` が常に勝つ |
+| 保存キー | `theme` | `nf-mode`（旧キーは初回に移す） |
+
+## zinc からの置き換え
+
+light / dark の組 → 役割 → 1つのトークン。値 = Moss（light / dark）。
+
+| 前（light / dark） | 役割 | 後 | Moss の値 |
+|---|---|---|---|
+| `text-black` / `dark:text-zinc-50` | ページの見出し | `text-nf-on-surface` | #262626 / #F1F1F1 |
+| `text-zinc-800` / `dark:text-zinc-200` | 項目名・強い本文 | `text-nf-on-surface` | 〃 |
+| `text-zinc-700` / `dark:text-zinc-300` | 本文・ボタンの文字 | `text-nf-on-surface` | 〃 |
+| `text-zinc-600` / `dark:text-zinc-400` | 要約・引用の本文 | `text-nf-on-surface`（要約）/ `text-nf-on-surface-variant`（補足） | — |
+| `text-zinc-500`（dark も同じ） | 日付・出典・件数・カード見出し・ナビ | `text-nf-on-surface-variant` | #6A6A6A / #B9B9B9 |
+| `text-zinc-400`（dark も同じ） | 空の表示・薄い記号 | `text-nf-on-surface-variant`（zinc-400 は白地で 4.5:1 未満） | 〃 |
+| `bg-zinc-50` / `dark:bg-black` | ページの地 | `bg-nf-surface-container-low` | #F9F9F9 / #141614 |
+| `bg-white` / `dark:bg-zinc-900` | カード・ボタンの面 | `bg-nf-surface` | #FFFFFF / #232724 |
+| `bg-zinc-100` / `dark:bg-zinc-800` | 小片・hover の面 | `bg-nf-surface-container` | #F1F1F1 / #383C39 |
+| `bg-zinc-200` / `dark:bg-zinc-700` | 進捗のトラック | `bg-nf-surface-container` | 〃 |
+| `bg-zinc-300` / `dark:bg-zinc-600` | 一部の達成の塗り | `bg-nf-surface-container-high` | #D4D4D4 / #4F5350 |
+| `bg-zinc-800` / `dark:bg-zinc-100` | 達成の塗り（データ） | `bg-nf-data` | #537346 / #84A777 |
+| `bg-zinc-800` / `dark:bg-zinc-100` | 選択中（タブ・ボタン） | `bg-nf-primary` `text-nf-on-primary`（無彩色なら `bg-nf-secondary`） | #3A5A2F / #9FC390 |
+| `border-zinc-200` / `dark:border-zinc-800` | カードの枠・表の線 | `border-nf-outline-variant` | #D4D4D4 / #383C39 |
+| `divide-zinc-100` / `dark:divide-zinc-800` | 行の区切り | `divide-nf-outline-variant` | 〃 |
+| `border-zinc-300` / `dark:border-zinc-700` | ボタン・入力欄の枠 | `border-nf-outline` | #848484 / #9E9E9E |
+| `hover:border-zinc-400` / `dark:hover:border-zinc-500` | 枠の hover | `hover:border-nf-on-surface` | — |
+| `text-blue-600` / `dark:text-blue-400` | リンク | `text-nf-primary` `underline` | #3A5A2F / #9FC390 |
+| `bg-red-100 text-red-700` / `dark:…` | 期限切れ | `<Badge tone="error">` | — |
+| `bg-amber-50 text-amber-700` / `dark:…` | 注意 | `bg-nf-warning-container` `text-nf-on-warning-container` | — |
+
+置き換えた箇所の `dark:` は不要（トークンが Mode に追従）。
+
+## 名前の一覧
+
+| 規則 | 例 |
+|---|---|
+| `--nf-<group>-<name>` → `<utility>-nf-<name>` | `--nf-spacing-xs` → `gap-nf-xs` |
+| 色の組（`fill` / `on-fill`）→ `nf-<role>` / `nf-on-<role>` | `bg-nf-surface` / `text-nf-on-surface` |
+| 角丸は `corner-` を省く | `--nf-shape-corner-s` → `rounded-nf-s` |
+
+<TailwindTokenTable theme="moss" />
+
+`text-nf-<role>` は大きさ・行間（`--line-height`）・太さ（`--font-weight`）を一度に指定。

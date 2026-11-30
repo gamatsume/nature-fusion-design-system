@@ -1,0 +1,44 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { Checklist, ChecklistItem } from '@nf/components/Checklist';
+import { Badge } from '@nf/components/Badge';
+
+export const code = `
+<Checklist>
+  <ChecklistItem done>朝の散歩</ChecklistItem>
+  <ChecklistItem meta={<Badge tone="error">今日まで</Badge>}>見積もりの返事</ChecklistItem>
+</Checklist>
+`;
+
+<PageHeader title="Checklist" status="beta" lead="チェック項目の行（表示のみ）。" />
+
+<Preview theme="moss" code={code}>
+  <Checklist>
+    <ChecklistItem done>朝の散歩</ChecklistItem>
+    <ChecklistItem meta={<Badge tone="error">今日まで</Badge>}>見積もりの返事</ChecklistItem>
+    <ChecklistItem>落ち葉拾い</ChecklistItem>
+  </Checklist>
+</Preview>
+
+## 使いどころ
+
+<Usage use={['読み込んだタスクの表示（Markdown のチェックボックスなど）']} avoid={['チェックの入力（代わりに Checkbox）']} />
+
+| 状態 | 見た目 |
+|---|---|
+| 未完了 | 小さな点（`outline` の色） |
+| 完了（`done`） | チェックの記号（data の色）、文に取り消し線・副文の色 |
+
+- 枠のある四角・カーソルの変化なし（操作できる見た目にしない）。
+- 操作できるチェックが要るときは [Checkbox](/components/checkbox) を使う。
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `done` | `boolean` | `false` | 完了 |
+| `meta` | `ReactNode` | — | 右端（期限・Badge） |
+| `doneLabel` / `todoLabel` | `string` | `'完了'` / `'未完了'` | 読み上げる状態 |
+
+## Accessibility
+
+- 入力ではない：記号は装飾（`aria-hidden`）。状態は文字（「完了：」「未完了：」）で読み上げ。

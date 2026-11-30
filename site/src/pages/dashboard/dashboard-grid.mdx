@@ -1,0 +1,84 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { GridSample } from '../../docs/dashboard';
+
+export const code = `
+<DashboardGrid
+  storageKey="my-dashboard:order"
+  items={[
+    { id: 'must', label: '今日のマスト', span: 2, node: <Panel …/> },
+    { id: 'feed', label: 'フィード', span: 4, node: <Panel …/> },
+  ]}
+/>
+`;
+
+<PageHeader title="Dashboard Grid" status="beta" lead="幅 1〜6 の区画を高さを詰めて並べる。" />
+
+<Preview flush theme="moss" code={code}>
+  <div style={{ width: '100%', padding: 'var(--nf-grid-margin)', background: 'var(--nf-color-surface-container-low-fill)' }}>
+    <GridSample />
+  </div>
+</Preview>
+
+## 使いどころ
+
+<Usage use={['Panel を並べるダッシュボードの本体']} avoid={['ページの段組み（代わりに Grid の .nf-grid）']} />
+
+## 並び
+
+| 項目 | 定義 |
+|---|---|
+| 列数 | `--nf-grid-columns`（Moss：SP 1 / tablet 2 / pc 3 / wide 6。768 / 1024 / 1280px で切り替え） |
+| `span` | 6分の幾つか。列数 × span ÷ 6 を切り上げ（最小 1） |
+| 高さ | 中身なり。行を 4px に刻み、実測の高さぶん占める |
+| 隙間 | 広い区画の後ろに空いた列へ、後の小さい区画が入る（`grid-auto-flow: dense`） |
+| 測る前 | 通常のグリッド（サーバーでの描画・初回） |
+
+| span | 1列 | 2列 | 3列 | 6列 |
+|---|---|---|---|---|
+| 1 | 1 | 1 | 1 | 1 |
+| 2 | 1 | 1 | 1 | 2 |
+| 3 | 1 | 1 | 2 | 3 |
+| 4 | 1 | 2 | 2 | 4 |
+| 5 | 1 | 2 | 3 | 5 |
+| 6 | 1 | 2 | 3 | 6 |
+
+## 並び替え
+
+| 操作 | 定義 |
+|---|---|
+| 取っ手 | 区画の上端の中央。hover・フォーカス・並び替え中（`editing`）で表示。hover のない端末（タッチ）では並び替え中だけ |
+| ドラッグ | 取っ手を押してから区画をドラッグ |
+| キー | 下の表 |
+| 保存 | `storageKey` があれば localStorage（JSON の id の配列）。なければメモリのみ |
+| 新しい区画 | 保存した順の後ろに、渡した順で |
+| 並び替え中 | 上に1行の説明（`editingHint`）。区画の上端に ‹ 前へ・› 後ろへ（1列では ↑ ↓。Button。キーと同じ移動・読み上げ。端では無効） |
+| 元に戻す | 並びが `items` の順と違うときだけ、上に「並び順を元に戻す」 |
+
+## キーボード（取っ手にフォーカス）
+
+| キー | 複数列 | 1列 |
+|---|---|---|
+| ← / → | 1つ前 / 後へ | 1つ前 / 後へ |
+| ↑ / ↓ | 何もしない | 1つ前 / 後へ |
+| Home / End | 先頭 / 末尾へ | 先頭 / 末尾へ |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `{ id, label, span, node }[]` | — | 区画 |
+| `storageKey` | `string` | — | 並び順の保存キー。既定値なし |
+| `reorderable` | `boolean` | `true` | 並び替え |
+| `editing` | `boolean` | `false` | 並び替え中：取っ手を常に表示・区画に点線。切り替えのボタンは利用側（例：文字を「並び替え」⇄「完了」に変える。文字を変えるときは `aria-pressed` を付けない） |
+| `dense` | `boolean` | `true` | 高さを詰める |
+| `handleLabel` | `(label) => string` | `「{label}」を移動（矢印キー）` | 取っ手の読み上げ名 |
+| `resetLabel` | `string` | `'並び順を元に戻す'` | 元に戻すボタン |
+| `editingHint` | `ReactNode` | `'ドラッグ、矢印キー、または「前へ」「後ろへ」で移動'` | 並び替え中の説明 |
+| `prevLabel` / `nextLabel` | `(label) => string` | `「{label}」を前へ` / `「{label}」を後ろへ` | 前へ・後ろへのボタンの読み上げ名 |
+| `onOrderChange` | `(ids) => void` | — | 並びが変わった後 |
+
+## Accessibility
+
+- 取っ手 = `<button>`。名前に区画名を含む。
+- 移動の後、`role="status"` で「「区画名」を 3 番目へ移動（全 8 件）」を読み上げ、フォーカスは取っ手に残る。
+- 見た目の順 = DOM の順（`dense` で前に詰めた区画を除く）。

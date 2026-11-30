@@ -21,7 +21,7 @@
 }
 .nf-accordion__trigger:not([data-disabled]):hover { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
 .nf-accordion__trigger:not([data-disabled]):active { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 12%, transparent); }
-.nf-accordion__trigger:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: -2px; }
+.nf-accordion__trigger:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }
 .nf-accordion__trigger[data-disabled] { color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed; }
 .nf-accordion__icon { flex-shrink: 0; transition: transform var(--nf-motion-current-duration) var(--nf-motion-current-easing); }
 .nf-accordion__trigger[data-panel-open] .nf-accordion__icon { transform: rotate(180deg); }

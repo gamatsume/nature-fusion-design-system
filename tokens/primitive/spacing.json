@@ -1,8 +1,14 @@
 {
   "$description": "Primitive spacing (px). Use via semantic spacing.",
   "spacing": {
+    "2": {
+      "$value": "2px"
+    },
     "4": {
       "$value": "4px"
+    },
+    "6": {
+      "$value": "6px"
     },
     "8": {
       "$value": "8px"

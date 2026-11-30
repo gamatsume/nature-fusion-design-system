@@ -1,0 +1,71 @@
+/* Kokeniwa (苔庭の手帳): dashboard demo, Theme moss. Semantic tokens only. */
+:root:has(.kokeniwa) body { background: var(--nf-color-surface-container-low-fill); }
+.demo:has(.kokeniwa) { background: var(--nf-color-surface-container-low-fill); }
+.kokeniwa {
+  min-height: 100vh;
+  background: var(--nf-color-surface-container-low-fill);
+  font-size: var(--nf-typescale-body-md-size);
+  line-height: var(--nf-typescale-body-md-line-height);
+}
+.kokeniwa__main {
+  box-sizing: border-box; width: 100%;
+  max-width: calc(var(--nf-grid-max-width) + var(--nf-grid-margin) * 2);
+  margin-inline: auto;
+  padding: var(--nf-spacing-s) var(--nf-grid-margin) var(--nf-spacing-2xl);
+}
+.kokeniwa__note {
+  margin-top: var(--nf-spacing-s);
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}
+
+/* rows: date / main / badge, divided by hairlines */
+.kk-rows > li {
+  display: flex; align-items: center; gap: var(--nf-spacing-component-m);
+  padding-block: var(--nf-spacing-component-s);
+  border-bottom: 1px solid var(--nf-color-outline-variant);
+}
+.kk-rows > li:first-child { padding-top: 0; }
+.kk-rows > li:last-child { padding-bottom: 0; border-bottom: 0; }
+.kk-rows__date { flex-shrink: 0; width: 7.5em; white-space: nowrap; color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); font-variant-numeric: tabular-nums; }
+.kk-rows__main { flex: 1 1 auto; min-width: 0; }
+
+.kk-quote { margin: 0; }
+.kk-quote blockquote { margin: 0 0 var(--nf-spacing-component-s); }
+.kk-quote blockquote p {
+  font-size: var(--nf-typescale-body-lg-size);
+  line-height: var(--nf-typescale-body-lg-line-height);
+  text-wrap: pretty;
+}
+
+/* feed: title link, summary in body text (not small grey), meta last */
+.kk-feed { display: flex; flex-direction: column; gap: var(--nf-spacing-component-l); }
+.kk-feed > li { display: flex; flex-direction: column; gap: var(--nf-spacing-4xs); }
+.kk-feed > li > p { margin: 0; }
+.kk-feed__title { font-weight: var(--nf-font-weight-medium); }
+.kk-feed__summary { max-width: 40em; text-wrap: pretty; }
+
+.kk-habit { display: flex; flex-direction: column; gap: var(--nf-spacing-component-xl); }
+
+.kk-memo { display: flex; flex-direction: column; gap: var(--nf-spacing-component-m); }
+.kk-memo > li { display: flex; flex-direction: column; gap: var(--nf-spacing-4xs); }
+.kk-memo__tags { display: flex; flex-wrap: wrap; gap: var(--nf-spacing-component-xs); }
+
+/* narrow panels: the date goes above the title */
+.kk-rows { container-type: inline-size; }
+@container (max-width: 22em) {
+  .kk-rows > li { flex-wrap: wrap; row-gap: 0; }
+  .kk-rows__date { flex-basis: 100%; }
+}
+
+.kk-nowrap { white-space: nowrap; }
+/* 並び替え toggle: on = accent tint */
+.kk-sort[data-on] {
+  background: var(--nf-color-primary-container-fill);
+  color: var(--nf-color-primary-container-on-fill);
+  border-color: var(--nf-color-primary-fill);
+}
+
+/* yearly plan: the monthly share under the price, quieter */
+.kk-sub-per { display: block; color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }

@@ -1,0 +1,59 @@
+.nf-dashboard-grid { font-family: var(--nf-font-family-base); }
+.nf-dashboard-grid__toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+  gap: var(--nf-spacing-component-s) var(--nf-spacing-component-m);
+  margin-bottom: var(--nf-spacing-component-xl);
+}
+.nf-dashboard-grid__hint {
+  margin: 0 auto 0 0;
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}
+.nf-dashboard-grid__items {
+  display: grid;
+  grid-template-columns: repeat(var(--nf-grid-columns), minmax(0, 1fr));
+  gap: var(--nf-grid-gutter);
+  /* holes left by wide items are filled by later, smaller ones */
+  grid-auto-flow: row dense;
+}
+.nf-dashboard-grid__items[data-packed] { row-gap: 0; }
+/* span in sixths → current column count, rounded up */
+.nf-dashboard-grid__item {
+  position: relative; min-width: 0; align-self: start;
+  grid-column: span max(1, round(up, calc(var(--nf-grid-columns) * var(--nf-dashboard-span) / 6), 1));
+  border-radius: var(--nf-shape-card);
+  transition: opacity var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
+}
+.nf-dashboard-grid__item[data-dragging] { opacity: 0.4; }
+.nf-dashboard-grid__item[data-over] { outline: 2px dashed var(--nf-color-outline); outline-offset: 2px; }
+/* bar on the item's top edge (clear of its content): handle; while editing, also ‹ / › */
+.nf-dashboard-grid__bar {
+  position: absolute; z-index: 1; top: 0; left: 50%; translate: -50% -50%;
+  display: flex; align-items: center; gap: var(--nf-spacing-component-xs);
+}
+.nf-dashboard-grid__handle {
+  display: flex; align-items: center; justify-content: center;
+  width: var(--nf-component-control-m); height: var(--nf-component-control-s); padding: 0;
+  border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-full);
+  background: var(--nf-color-surface-fill); color: var(--nf-color-on-surface-variant);
+  cursor: grab; touch-action: none;
+  opacity: 0;
+  transition: opacity var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
+}
+.nf-dashboard-grid__step.nf-button { padding: 0; width: var(--nf-component-control-s); background: var(--nf-color-surface-fill); }
+.nf-dashboard-grid__handle svg { rotate: 90deg; }
+.nf-dashboard-grid__handle:active { cursor: grabbing; }
+.nf-dashboard-grid__item:hover .nf-dashboard-grid__handle,
+.nf-dashboard-grid__handle:focus-visible { opacity: 1; }
+.nf-dashboard-grid__handle:hover { color: var(--nf-color-surface-on-fill); background: var(--nf-color-surface-container-fill); }
+.nf-dashboard-grid__handle:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+/* reordering mode: handles always shown */
+.nf-dashboard-grid[data-editing] .nf-dashboard-grid__handle { opacity: 1; }
+.nf-dashboard-grid[data-editing] .nf-dashboard-grid__item { outline: 1px dashed var(--nf-color-outline-variant); outline-offset: 2px; }
+/* touch (no hover): handles only while editing */
+@media (hover: none) {
+  .nf-dashboard-grid:not([data-editing]) .nf-dashboard-grid__handle { display: none; }
+}
+/* drop target wins over the editing outline */
+.nf-dashboard-grid .nf-dashboard-grid__item[data-over] { outline: 2px dashed var(--nf-color-outline); }

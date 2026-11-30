@@ -1,0 +1,21 @@
+.nf-checklist {
+  display: flex; flex-direction: column; gap: var(--nf-spacing-component-s);
+  margin: 0; padding: 0; list-style: none;
+  font-family: var(--nf-font-family-base);
+  font-size: var(--nf-typescale-body-md-size);
+  line-height: var(--nf-typescale-body-md-line-height);
+  color: var(--nf-color-surface-on-fill);
+}
+.nf-checklist__item { display: flex; align-items: flex-start; gap: var(--nf-spacing-component-m); }
+.nf-checklist__mark {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 1lh;
+  color: var(--nf-color-data-fill);
+}
+.nf-checklist__dot { width: 6px; height: 6px; border-radius: var(--nf-shape-corner-full); background: var(--nf-color-outline); }
+.nf-checklist__item[data-done] .nf-checklist__text {
+  color: var(--nf-color-on-surface-variant);
+  text-decoration: line-through; text-decoration-color: var(--nf-color-outline); text-decoration-thickness: 1px;
+}
+.nf-checklist__text { flex: 1 1 auto; min-width: 0; }
+.nf-checklist__meta { flex-shrink: 0; margin-left: auto; color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); line-height: inherit; }

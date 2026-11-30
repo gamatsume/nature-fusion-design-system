@@ -613,6 +613,24 @@
     },
     "black": {
       "$value": "#000000"
+    },
+    "moss-gray": {
+      "$description": "Moss dark grounds: neutral with a faint green (not a palette; tones = approx. L*).",
+      "5": {
+        "$value": "#141614"
+      },
+      "15": {
+        "$value": "#232724"
+      },
+      "20": {
+        "$value": "#2D312E"
+      },
+      "25": {
+        "$value": "#383C39"
+      },
+      "35": {
+        "$value": "#4F5350"
+      }
     }
   }
 }

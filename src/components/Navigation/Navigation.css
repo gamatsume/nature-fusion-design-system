@@ -16,7 +16,7 @@
 }
 .nf-navigation__link:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
 .nf-navigation__link:active { background: color-mix(in srgb, currentColor 12%, transparent); }
-.nf-navigation__link:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
+.nf-navigation__link:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 
 /* current page: bold + a primary line (indicator) (bar: bottom, drawer: left) */
 .nf-navigation__link:is([aria-current='page'], [aria-current='location']) { font-weight: var(--nf-font-weight-bold); }

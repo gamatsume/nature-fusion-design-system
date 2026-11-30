@@ -12,11 +12,16 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    },
     "./effects": {
       "types": "./dist/effects/index.d.ts",
       "import": "./dist/effects.js"
     },
     "./tokens.css": "./dist/tokens.css",
+    "./tailwind.css": "./dist/tailwind.css",
     "./styles.css": "./dist/index.css"
   },
   "files": [
@@ -29,7 +34,7 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
     "dev": "npm run tokens && storybook dev",
-    "build": "npm run tokens && tsc -p tsconfig.build.json && vite build && cp src/tokens/tokens.css dist/tokens.css",
+    "build": "npm run tokens && tsc -p tsconfig.build.json && vite build && cp src/tokens/tokens.css dist/tokens.css && cp src/tokens/tailwind.css dist/tailwind.css",
     "build-storybook": "npm run tokens && storybook build",
     "typecheck": "tsc --noEmit",
     "site:dev": "npm run tokens && vite --config site/vite.config.ts",
@@ -38,7 +43,7 @@
     "lint:docs": "node scripts/lint-docs.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:private": "node scripts/check-private.mjs",
-    "prepare": "git config core.hooksPath .githooks || true",
+    "prepare": "node scripts/prepare.mjs",
     "check:pages": "node scripts/check-pages.mjs",
     "check:devtools-excluded": "npm run tokens && node scripts/check-devtools-excluded.mjs",
     "check:effects": "node scripts/check-effects.mjs"

@@ -35,7 +35,7 @@ import { NatureTheme } from '@nature-fusion/design-system';
 
 | Props | 型 | 既定 | 定義 |
 |---|---|---|---|
-| `theme` | `'base' \| 'ocean'` | `'base'` | `<html data-theme>`。base = 属性なし |
+| `theme` | `'base' \| 'moss' \| 'ocean'` | `'base'` | `<html data-theme>`。base = 属性なし（`scope="element"` では `data-theme="base"`） |
 | `mode` | `'light' \| 'dark' \| 'system'` | `'system'` | `<html data-mode>`。system = 属性なし。Mode が1つの Theme では無視 |
 
 | Hook | 戻り値 |
@@ -49,4 +49,6 @@ import { NatureTheme } from '@nature-fusion/design-system';
 <html data-theme="ocean">
 ```
 
-`data-theme` は要素単位でも有効。既定バリアントは `NatureTheme` の中だけ。
+`data-theme` は要素単位でも有効（`data-theme="base"` = 外側の Theme を打ち消す）。既定バリアントは `NatureTheme` の中だけ。
+
+Theme 要素が祖先の Mode に従うのは1段まで。入れ子で切り替えるときは Theme 要素そのものに `data-mode` を付ける。

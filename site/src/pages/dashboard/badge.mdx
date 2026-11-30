@@ -1,0 +1,68 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { Badge, Tag } from '@nf/components/Badge';
+
+export const code = `
+<Badge>あと3日</Badge>
+<Badge tone="accent">完了</Badge>
+<Badge tone="warning">明日</Badge>
+<Badge tone="error">2日超過</Badge>
+<Badge variant="outline">12</Badge>
+`;
+
+export const tagCode = `
+<Tag label="状態">進行中</Tag>
+<Tag>読書</Tag>
+`;
+
+<PageHeader title="Badge / Tag" status="beta" lead="件数・残り日数・状態の小片。" />
+
+<Preview theme="moss" code={code}>
+  <Badge>あと3日</Badge>
+  <Badge tone="accent">完了</Badge>
+  <Badge tone="warning">明日</Badge>
+  <Badge tone="error">2日超過</Badge>
+  <Badge variant="outline">12</Badge>
+</Preview>
+
+## 使いどころ
+
+<Usage use={['Badge：件数・残り日数・状態', 'Tag：プロパティ（キー＋値）・分類']} avoid={['操作（代わりに Button）', '長い文']} />
+
+## Badge
+
+| tone | 用途 |
+|---|---|
+| `neutral` | 件数・残り日数 |
+| `accent` | 完了・新着 |
+| `warning` | 期限間近 |
+| `error` | 期限切れ |
+
+| variant | 見た目 |
+|---|---|
+| `soft` | 面（container の色） |
+| `outline` | 枠線のみ。並べたときに目立たせない方 |
+
+## Tag
+
+<Preview theme="moss" code={tagCode}>
+  <Tag label="状態">進行中</Tag>
+  <Tag>読書</Tag>
+</Preview>
+
+角丸 = `--nf-shape-inner`（Badge = full）。
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tone` | `'neutral' \| 'accent' \| 'warning' \| 'error'` | `'neutral'` | 意味 |
+| `variant` | `'soft' \| 'outline'` | `'soft'` | 見た目 |
+
+| Tag の Prop | Type | Description |
+|---|---|---|
+| `label` | `ReactNode` | キー（値の前に副文の色で） |
+| `children` | `ReactNode` | 値 |
+
+## Accessibility
+
+- 文字で意味を書く（「2日超過」）。色だけで状態を示さない。

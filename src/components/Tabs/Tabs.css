@@ -4,7 +4,7 @@
   border-bottom: 1px solid var(--nf-color-outline-variant);
 }
 .nf-tabs__tab {
-  flex-shrink: 0; min-height: 48px;
+  flex-shrink: 0; min-height: var(--nf-component-control-m);
   padding: 0 var(--nf-spacing-component-l);
   border: 0; background: none; cursor: pointer;
   color: var(--nf-color-on-surface-variant);
@@ -16,7 +16,7 @@
 .nf-tabs__tab:not([data-disabled]):hover { color: var(--nf-color-surface-on-fill); background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
 .nf-tabs__tab:not([data-disabled]):active { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 12%, transparent); }
 .nf-tabs__tab[data-active] { color: var(--nf-color-primary-fill); }
-.nf-tabs__tab:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: -2px; }
+.nf-tabs__tab:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }
 .nf-tabs__tab[data-disabled] { color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed; }
 .nf-tabs__indicator {
   position: absolute; bottom: 0; left: 0;
@@ -32,4 +32,4 @@
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
 }
-.nf-tabs__panel:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
+.nf-tabs__panel:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }

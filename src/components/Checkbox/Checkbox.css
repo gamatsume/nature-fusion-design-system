@@ -11,7 +11,7 @@
   display: flex; align-items: center; justify-content: center;
   width: 20px; height: 20px; padding: 0;
   font-size: inherit; line-height: inherit; margin: calc((1lh - 20px) / 2) 0 0; /* centre on the first text line */
-  border: 2px solid var(--nf-color-outline); border-radius: var(--nf-shape-corner-xs);
+  border: 2px solid var(--nf-color-outline); border-radius: var(--nf-shape-inner);
   background: var(--nf-color-surface-fill); color: var(--nf-color-primary-on-fill);
   cursor: inherit;
 }
@@ -20,7 +20,7 @@
 .nf-checkbox__box[data-indeterminate] {
   background: var(--nf-color-primary-fill); border-color: var(--nf-color-primary-fill);
 }
-.nf-checkbox__box:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
+.nf-checkbox__box:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-checkbox__box[data-invalid] { border-color: var(--nf-color-error-fill); }
 .nf-checkbox__indicator { display: flex; }
 .nf-checkbox__minus { display: none; }

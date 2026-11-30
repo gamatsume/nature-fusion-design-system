@@ -1,0 +1,37 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { EmptyState } from '@nf/components/EmptyState';
+import { Button } from '@nf/components/Button';
+
+export const code = `
+<EmptyState>予定なし</EmptyState>
+<EmptyState size="block" description="今週の予定はまだない。" action={<Button variant="secondary">予定を見る</Button>}>
+  予定なし
+</EmptyState>
+`;
+
+<PageHeader title="Empty State" status="beta" lead="「予定なし」など空の表示。" />
+
+<Preview theme="moss" code={code} column>
+  <EmptyState>予定なし</EmptyState>
+  <EmptyState size="block" description="今週の予定はまだない。" action={<Button variant="secondary">予定を見る</Button>}>予定なし</EmptyState>
+</Preview>
+
+## 使いどころ
+
+<Usage use={['中身のない Panel・リスト・表']} avoid={['読み込み中', 'エラー']} />
+
+| size | 定義 |
+|---|---|
+| `inline` | 副文の色で1行 |
+| `block` | 中央寄せ・点線の枠。説明と操作を足せる |
+
+Panel の `empty` prop = Empty State を自動で表示。
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'inline' \| 'block'` | `'inline'` | 大きさ |
+| `children` | `ReactNode` | — | 文（「予定なし」） |
+| `description` | `ReactNode` | — | block：2行目 |
+| `action` | `ReactNode` | — | block：ボタン・リンク |

@@ -1,0 +1,42 @@
+.nf-bar-chart { margin: 0; min-width: 0; font-family: var(--nf-font-family-base); color: var(--nf-color-surface-on-fill); }
+.nf-chart__label {
+  margin-bottom: var(--nf-spacing-component-s);
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}
+.nf-bar-chart__columns {
+  display: flex; align-items: stretch; gap: 2px;
+  border-bottom: 1px solid var(--nf-color-outline-variant);
+}
+.nf-bar-chart__column { position: relative; flex: 1 1 0; min-width: 2px; }
+.nf-bar-chart__column > .nf-bar-chart__bar { position: absolute; inset: auto 0 0; border-radius: var(--nf-shape-inner) var(--nf-shape-inner) 0 0; }
+.nf-bar-chart__bar { display: block; background: var(--nf-color-data-fill); }
+.nf-bar-chart__bar[data-secondary] { background: var(--nf-color-surface-container-high-fill); }
+.nf-bar-chart__edges {
+  display: flex; justify-content: space-between; padding-top: var(--nf-spacing-component-xs);
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-sm-size);
+  line-height: var(--nf-typescale-label-sm-line-height);
+  font-variant-numeric: tabular-nums;
+}
+.nf-bar-chart__rows { display: flex; flex-direction: column; gap: var(--nf-spacing-component-s); margin: 0; padding: 0; list-style: none; }
+.nf-bar-chart__rows li {
+  display: grid; grid-template-columns: minmax(3em, auto) 1fr minmax(3em, auto); align-items: center;
+  gap: var(--nf-spacing-component-m);
+  font-size: var(--nf-typescale-label-sm-size);
+  line-height: var(--nf-typescale-label-sm-line-height);
+  font-variant-numeric: tabular-nums;
+}
+.nf-bar-chart__row-label { color: var(--nf-color-on-surface-variant); white-space: nowrap; }
+.nf-bar-chart__track {
+  position: relative; height: var(--nf-spacing-component-s); overflow: hidden;
+  border-radius: var(--nf-shape-corner-full); background: var(--nf-color-surface-container-fill);
+}
+.nf-bar-chart__track > .nf-bar-chart__bar { position: absolute; inset: 0 auto 0 0; border-radius: inherit; }
+.nf-bar-chart__value { text-align: right; white-space: nowrap; }
+
+.nf-sparkline { display: inline-block; vertical-align: middle; overflow: visible; }
+.nf-sparkline__line { fill: none; stroke: var(--nf-color-data-fill); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.nf-sparkline__area { fill: var(--nf-color-surface-container-fill); }
+.nf-sparkline__dot { fill: var(--nf-color-data-fill); }

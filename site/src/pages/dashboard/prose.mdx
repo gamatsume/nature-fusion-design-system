@@ -1,0 +1,39 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { Prose } from '@nf/components/Prose';
+
+export const code = `
+<Prose>
+  <ReactMarkdown>{body}</ReactMarkdown>
+</Prose>
+`;
+
+<PageHeader title="Prose" status="beta" lead="Markdown を描いた本文の見た目。" />
+
+<Preview theme="moss" code={code}>
+  <div style={{ maxWidth: 420 }}>
+    <Prose>
+      <h2>今週の目的</h2>
+      <p>苔庭の手入れを <a href="#guide">手順書</a> どおりに進める。<strong>水やりは朝</strong>。</p>
+      <ul>
+        <li>杉苔の区画を広げる</li>
+        <li>落ち葉を <code>週2回</code> 拾う</li>
+      </ul>
+      <blockquote>小さく、続ける。</blockquote>
+    </Prose>
+  </div>
+</Preview>
+
+## 使いどころ
+
+<Usage use={['Panel の中のノート本文・説明']} avoid={['ページの見出し・本文（サイトの記事）']} />
+
+| 要素 | 定義 |
+|---|---|
+| 見出し（h1〜h6） | h1・h2 = title-md、他 = label-lg。Panel の見出しより小さい |
+| リンク | primary の色＋下線 |
+| 引用 | 左の線・副文の色 |
+| コード | 面の色。等幅 = `--font-mono` |
+| 表 | 副文の大きさ・行の線 |
+
+- `.nf-prose` クラスだけでも同じ。
+- Markdown の変換は含まない（react-markdown など）。

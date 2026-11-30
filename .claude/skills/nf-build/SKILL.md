@@ -10,7 +10,7 @@ description: Nature Fusion Design System の制作役の手順。指揮官の指
 - `CLAUDE.md`、`WRITING_RULES.md` に従う。
 - トークンは `tokens/**/*.json` だけを編集 → `npm run tokens`。生成物 `src/tokens/*` は触らない。
 - 色・余白・文字・角丸はセマンティックトークン（`--nf-*`）だけを使う。`--nf-ref-*` と生の値は使わない。
-  - 例外：1px / 2px の線、outline-offset、アイコンサイズ、高さ（s 36 / m 48 / 項目 44 / Accordion 56 / Header 64）
+  - 例外：1px / 2px の線、outline-offset、アイコンサイズ、高さ（Accordion 56 / Header 64）。操作部品の高さは `--nf-component-control-s / -m / -item`
   - 例外：ドロワーの画面端の残り（48px = 高さ m）、`@media` の幅（breakpoint と同値。CSS 変数を使えない）、Effect の模様の内部値（点の半径・タイルの寸法・位相）、Effect の強さ・倍率・揺らぎ、Hero のマスクの位置
   - 例外（Playground：`site/src/playground`）：レイアウト寸法（カード・パネルの幅、プレビュー・ペインの高さ、文字の列の幅、sticky のステージの高さ）。`playground.css` 冒頭の `--pg-*` にまとめる
 - 例外（デモ・装飾：`site/src/demos`）：vw によるレイアウト、keyframes の移動量、装飾 SVG の寸法・不透明度、マスクの `#000`、装飾マークの寸法、`color-mix()` の混合率、行長（`max-width` の em）、em による列幅・字下げ、下線のオフセット（`text-underline-offset`）、`vh`、スクロール連動アニメーションの `linear`、0s の切り替え。アニメーションの時間と緩急は motion トークンから計算する（例：`calc(var(--nf-motion-swell-duration) * 48)`）

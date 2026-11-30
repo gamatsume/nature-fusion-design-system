@@ -1,0 +1,62 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { SampleHeader } from '../../docs/dashboard';
+
+export const code = `
+<AppHeader
+  title="苔庭の手帳"
+  subtitle="11月30日（月）"
+  nav={<>
+    <AppHeaderLink href="/" current>ホーム</AppHeaderLink>
+    <AppHeaderLink href="/subs">サブスク</AppHeaderLink>
+  </>}
+  tools={<ModeToggle />}
+/>
+`;
+
+<PageHeader title="App Header" status="beta" lead="タイトル・ナビ・ツール群の薄いヘッダー。" />
+
+<Preview flush theme="moss" code={code}>
+  <SampleHeader />
+</Preview>
+
+## 使いどころ
+
+<Usage use={['ダッシュボード・管理画面の全ページ共通のヘッダー']} avoid={['ウェブサイトのヘッダー（代わりに Header）']} />
+
+## 構成
+
+| 部分 | 内容 |
+|---|---|
+| `title` / `subtitle` | 見出し（h1）と日付など |
+| `nav` | `AppHeaderLink` の並び。`<nav>` で囲む |
+| `tools` | 右端。ModeToggle・更新ボタン・今後の Theme 切り替え |
+
+- 幅 = Grid の最大幅 + 余白（本文と同じ左右の端）。
+- 狭い画面（< 768px）：1段目 = 見出し＋ツール、2段目 = ナビ。
+- 狭い画面のツール：`.nf-tool-label` の文字を見た目から隠す（アイコン＋アクセシブルネーム、ModeToggle は対応済み）。
+- 現在のページ（`current`）だけを面の色で示す。hover の色は hover のある端末だけ。
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | — | 見出し |
+| `subtitle` | `ReactNode` | — | 見出しの横の副文 |
+| `headingLevel` | `1 \| 2` | `1` | 見出しのレベル |
+| `nav` | `ReactNode` | — | ナビのリンク |
+| `navLabel` | `string` | `'メイン'` | ナビのランドマーク名 |
+| `tools` | `ReactNode` | — | 右端の操作 |
+| `sticky` | `boolean` | `false` | 上端に固定。ページ内リンクの移動先がヘッダーの下に来るよう、ルートに `scroll-padding-top`（実測の高さ `--nf-app-header-height` + `--nf-spacing-component-m`） |
+
+### AppHeaderLink
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `href` | `string` | — | リンク先 |
+| `render` | `ReactElement` | — | ルーターのリンク（`<NextLink href="…" />`） |
+| `current` | `boolean \| 'page' \| 'location'` | `false` | 現在のページ（`true` = `aria-current="page"`）。1ページの中の節は `'location'`（スクロール位置に合わせて利用側で移す） |
+
+## Accessibility
+
+- `<header>` の中に見出し・`<nav aria-label>`・ツール群。
+- 現在のページは `aria-current="page"` と面の色で示す。

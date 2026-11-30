@@ -1,0 +1,29 @@
+import { PageHeader } from '../../docs';
+
+<PageHeader title="Dashboard" status="beta" lead="情報量の多い画面のための部品。" />
+
+| 部品 | 定義 | 状態を持つ（`"use client"`） |
+|---|---|---|
+| [App Header](/dashboard/app-header) | タイトル・ナビ・ツール群の薄いヘッダー | — |
+| [Mode Toggle](/dashboard/mode-toggle) | `data-mode` の light / dark 切り替えと保存 | ○ |
+| [Panel](/dashboard/panel) | 見出し・操作・本文・脚のカード枠 | — |
+| [Dashboard Grid](/dashboard/dashboard-grid) | 幅 1〜6・高さを詰める並び・並び替えと保存 | ○ |
+| [Pager](/dashboard/pager) | 前 / 次 / 選ぶ / 最新へ | ○ |
+| [Badge / Tag](/dashboard/badge) | 件数・残り日数・状態 / プロパティの小片 | — |
+| [Table](/dashboard/table) | 数値右寄せ・ゼブラ・ヘッダ固定の表 | ○ |
+| [Date Grid](/dashboard/date-grid) | 月のカレンダー格子（3段＋なし） | — |
+| [Bar Chart / Sparkline](/dashboard/chart) | 依存なしの棒グラフ・折れ線 | — |
+| [Stat](/dashboard/stat) | 数字と見出し | — |
+| [Empty State](/dashboard/empty-state) | 空の表示 | — |
+| [Meta Line](/dashboard/meta-line) | メタ情報1行 | — |
+| [Checklist](/dashboard/checklist) | チェック項目の行（表示のみ） | — |
+| [Prose](/dashboard/prose) | Markdown の本文 | — |
+
+## 範囲
+
+| 含む | 含まない |
+|---|---|
+| 見た目・操作・保存（localStorage） | データの読み込み（Markdown・fs）・ルーティング・書き込み |
+
+- Theme = [Moss](/themes/moss) が既定の組合せ。他の Theme でも動作。
+- 配布物の JS はファイル先頭に `"use client"`。サーバーでの描画で `window` に触れない。

@@ -1,0 +1,9 @@
+.nf-meta-line {
+  margin: 0; min-width: 0;
+  font-family: var(--nf-font-family-base);
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+  font-variant-numeric: tabular-nums;
+}
+.nf-meta-line__sep { margin-inline: 0.1em; color: var(--nf-color-outline); }

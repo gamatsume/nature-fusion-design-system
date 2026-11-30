@@ -1,0 +1,29 @@
+import { PageHeader, Preview } from '../../docs';
+import { MetaLine } from '@nf/components/MetaLine';
+
+export const code = `
+<MetaLine>
+  {'苔の便り'}
+  {'11月30日'}
+  {'3分'}
+</MetaLine>
+`;
+
+<PageHeader title="Meta Line" status="beta" lead="出典・日付などメタ情報の1行。" />
+
+<Preview theme="moss" code={code}>
+  <MetaLine>{'苔の便り'}{'11月30日'}{'3分'}</MetaLine>
+</Preview>
+
+| 項目 | 定義 |
+|---|---|
+| 区切り | `separator`（既定「・」）。読み上げない |
+| 空の要素 | 飛ばす |
+| 文字 | 副文の大きさ・色、等幅数字 |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | 要素（並べた順に区切る） |
+| `separator` | `ReactNode` | `'・'` | 区切り |

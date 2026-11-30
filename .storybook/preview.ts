@@ -37,6 +37,7 @@ const preview: Preview = {
         icon: 'paintbrush',
         items: [
           { value: 'base', title: 'Base' },
+          { value: 'moss', title: 'Moss' },
           { value: 'ocean', title: 'Ocean (dark)' },
         ],
         dynamicTitle: true,

@@ -1,0 +1,108 @@
+import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable } from '../../docs';
+import { MossSample } from '../../docs/dashboard';
+
+<PageHeader title="Moss" status="beta" lead="地面に近く、小さく、密度の高い苔。" />
+
+| 項目 | 値 |
+|---|---|
+| 指定 | `<html data-theme="moss">` / `<NatureTheme theme="moss">` |
+| Mode | light / dark（既定 light。`data-mode` / OS 設定で切り替え） |
+| 用途 | ダッシュボード・管理画面など情報量の多い画面 |
+| デモ | [苔庭の手帳](/demos/kokeniwa) |
+
+<Preview flush theme="moss">
+  <MossSample />
+</Preview>
+
+## 色の役割
+
+地 = 無彩色（dark はわずかに緑寄りの灰 `moss-gray`）、アクセント = 苔の緑（130）1系統。
+
+| 役割 | トークン | 用途 |
+|---|---|---|
+| 地（ページ） | `--nf-color-surface-container-low-fill` | ページの背景 |
+| 面（Panel） | `--nf-color-surface-fill` | Panel・Dialog・入力欄 |
+| 小片 | `--nf-color-surface-container-fill` | Tag・Badge（neutral）・選択中のナビ |
+| 本文 | `--nf-color-surface-on-fill` | 本文・見出し・数値 |
+| 副文 | `--nf-color-on-surface-variant` | 日付・出典・件数・表の見出し |
+| 線 | `--nf-color-outline-variant` / `--nf-color-outline` | Panel の枠・区切り / 入力欄の枠 |
+| アクセント | `--nf-color-primary-fill` | リンク・完了・Panel（primary）の線 |
+| データ | `--nf-color-data-fill` | グラフの棒・達成した日・メーター。primary より軽い緑（light 130-45 / dark 130-65）。数字とは 4.5:1 以上 |
+| 縞 | `--nf-color-table-stripe` | ゼブラの表の偶数行（面より一段上） |
+| リンク | `--nf-color-primary-fill` + 下線 | アクセントと同じ緑。区別は下線 |
+| フォーカス | `--nf-color-focus-ring` | 全コンポーネントの `:focus-visible` |
+| 状態 | `--nf-color-error-*` / `--nf-color-warning-*` | 期限切れ / 期限間近（warning = 黄土の 100） |
+
+<ThemeTokenTable theme="moss" group="color" />
+
+## 密度
+
+| 項目 | Base | Moss |
+|---|---|---|
+| 本文 | 16px / 1.7 | 14px / 1.6 |
+| 副文 | 14px | 12px |
+| 見出し | 21〜32px | 16px / 24px |
+| 操作部品の高さ | s 36 / m 48 / 項目 44 | s 28 / m 32 / 項目 32 |
+| 部品内の余白 | 4 / 8 / 12 / 16 / 24 | 4 / 6 / 8 / 12 / 16 |
+| 角丸（card / control / inner） | 12 / 8 / 4 | 8 / 6 / 4 |
+| Button の角丸 | full | 6 |
+| Grid | 4 / 8 / 12 列、最大 1200px | 1 / 2 / 3 / 6 列（768 / 1024 / 1280px）、最大 1600px |
+
+### Typescale
+
+<ThemeTokenTable theme="moss" group="typescale" />
+
+### Spacing
+
+<ThemeTokenTable theme="moss" group="spacing" />
+
+### Shape
+
+<ThemeTokenTable theme="moss" group="shape" />
+
+### Component size
+
+<ThemeTokenTable theme="moss" group="component" />
+
+## Light・Elevation
+
+カードは平ら（level0）、浮くのはモーダル（level2）だけ。
+
+<ThemeTokenTable theme="moss" group="light" />
+
+<ThemeTokenTable theme="moss" group="elevation" />
+
+## Motion
+
+短く、移動量は小さく。
+
+<MotionTable theme="moss" />
+
+## Grid
+
+<GridTable theme="moss" />
+
+## 既定コンポーネント
+
+| コンポーネント | 既定 |
+|---|---|
+| [Button](/components/button) | `size="s"`（28px） |
+
+| 部品セット | 定義 |
+|---|---|
+| [App Header](/dashboard/app-header) | 薄いヘッダー |
+| [Mode Toggle](/dashboard/mode-toggle) | light / dark の切り替え |
+| [Panel](/dashboard/panel) | カード枠。優先度3段・空の表示 |
+| [Dashboard Grid](/dashboard/dashboard-grid) | 幅 1〜6、高さを詰める並び |
+| [Pager](/dashboard/pager) | 前 / 次 / 選ぶ / 最新へ |
+| [Badge / Tag](/dashboard/badge) | 件数・残り日数・状態 |
+| [Table](/dashboard/table) | 数値右寄せ・ゼブラ・ヘッダ固定 |
+| [Date Grid](/dashboard/date-grid) | 月のカレンダー格子 |
+| [Bar Chart / Sparkline](/dashboard/chart) | 依存なしのグラフ |
+| [Stat](/dashboard/stat) | 数字と見出し |
+| [Empty State](/dashboard/empty-state) | 空の表示 |
+| [Prose](/dashboard/prose) | Markdown の本文 |
+
+## Effect
+
+なし。

@@ -12,6 +12,7 @@ import { DemosIndex } from './demos/DemosIndex';
 const Kikyo = lazy(() => import('./demos/Kikyo'));
 const Playground = lazy(() => import('./playground/Playground'));
 const WhaleSong = lazy(() => import('./demos/WhaleSong'));
+const Kokeniwa = lazy(() => import('./demos/Kokeniwa'));
 const demoPage = (Page: typeof Kikyo) => (
   <Suspense fallback={null}>
     <Page />
@@ -53,6 +54,7 @@ const router = createBrowserRouter(
     // Demos: full screen, outside the docs layout
     { path: 'demos/kikyo', element: demoPage(Kikyo) },
     { path: 'demos/whale-song', element: demoPage(WhaleSong) },
+    { path: 'demos/kokeniwa', element: demoPage(Kokeniwa) },
   ],
   { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
 );

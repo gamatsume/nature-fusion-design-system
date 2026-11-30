@@ -1,10 +1,22 @@
 {
-  "$description": "Dimensions shared by components (not spacing). Heights of controls stay in component CSS (see nf-build exceptions).",
+  "$description": "Dimensions shared by components (not spacing). control-* = control heights (themes can make them compact). Header / Accordion heights stay in component CSS.",
   "component": {
     "$type": "dimension",
     "indicator": {
       "$value": "3px",
       "$description": "Current page / active tab line (Navigation, Tabs)."
+    },
+    "control-s": {
+      "$value": "36px",
+      "$description": "Height of small controls (Button s, Pager)."
+    },
+    "control-m": {
+      "$value": "48px",
+      "$description": "Height of controls (Button m, text field, select, tab, dialog close)."
+    },
+    "control-item": {
+      "$value": "44px",
+      "$description": "Height of list items (Select options)."
     },
     "drawer-width": {
       "$value": "{size.360}",
@@ -14,7 +26,9 @@
       "$value": "88vh",
       "$description": "Full-bleed Hero (ocean) min height, capped by hero-max-height."
     },
-    "hero-max-height": { "$value": "{size.960}" },
+    "hero-max-height": {
+      "$value": "{size.960}"
+    },
     "header-blur": {
       "$value": "12px",
       "$description": "Backdrop blur of translucent headers (ocean)."

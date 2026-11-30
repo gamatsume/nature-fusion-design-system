@@ -2,7 +2,7 @@
   position: relative; display: flex; flex-direction: column; overflow: hidden;
   font-family: var(--nf-font-family-base);
   background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
-  border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-m);
+  border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-card);
   /* rest: level0. Leaving hover = settle */
   box-shadow: var(--nf-motion-settle-to);
   transition-property: translate, box-shadow;
@@ -46,5 +46,5 @@
 }
 .nf-card[data-linked]:hover .nf-card__link { text-decoration: underline; text-underline-offset: 0.2em; }
 .nf-card[data-linked]:has(.nf-card__link:focus-visible) {
-  outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px;
+  outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px;
 }

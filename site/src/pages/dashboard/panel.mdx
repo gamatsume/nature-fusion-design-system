@@ -1,0 +1,70 @@
+import { PageHeader, Preview, Usage, DoDont } from '../../docs';
+import { Panel } from '@nf/components/Panel';
+import { PanelEmphasisSample } from '../../docs/dashboard';
+
+export const code = `
+<Panel title="今日のマスト" emphasis="primary" meta="1 / 3" actions={<Pager … />} footer="更新 7:42">
+  <Checklist>…</Checklist>
+</Panel>
+`;
+
+export const emptyCode = `
+<Panel title="予定タスク" empty="今日の予定タスクなし">{tasks.map(…)}</Panel>
+<Panel title="予定タスク" empty="今日の予定タスクなし" emptyLayout="block">{[]}</Panel>
+`;
+
+<PageHeader title="Panel" status="beta" lead="見出し・操作・本文・脚のカード枠。" />
+
+<Preview theme="moss" code={code}>
+  <PanelEmphasisSample />
+</Preview>
+
+## 使いどころ
+
+<Usage use={['ダッシュボードの1区画（タスク・予定・フィード・表）']} avoid={['一覧の1件とその詳細へのリンク（代わりに Card）']} />
+
+## 優先度（emphasis）
+
+| emphasis | 見た目 | 用途 |
+|---|---|---|
+| `primary` | 先頭の緑の線・濃い枠・大きい見出し | 最初に見るもの。1画面に1〜2個 |
+| `default` | 枠＋面 | 通常の区画 |
+| `quiet` | 枠なし・ページの地・小さい見出し | 参照用（格言・メモ・リンク集） |
+
+<DoDont do="primary は今日やること・期限のあるものだけ。" dont="全部の Panel を primary にする。" />
+
+## 空の表示
+
+`children` が空（`null`・`false`・`[]`）で `empty` があるとき、本文の代わりに表示。
+
+| emptyLayout | 表示 |
+|---|---|
+| `inline`（既定） | 見出しの行に1行。Panel の高さ = 1行 |
+| `block` | 本文の位置に枠線つきで |
+
+<Preview theme="moss" code={emptyCode} column>
+  <Panel title="予定タスク" empty="今日の予定タスクなし">{[]}</Panel>
+  <Panel title="予定タスク" empty="今日の予定タスクなし" emptyLayout="block">{[]}</Panel>
+</Preview>
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | — | 見出し |
+| `headingLevel` | `2 \| 3 \| 4` | `2` | 見出しのレベル |
+| `meta` | `ReactNode` | — | 見出しの横（件数・期間） |
+| `actions` | `ReactNode` | — | 見出しの行の右端（Pager・リンク・小さいボタン） |
+| `emphasis` | `'primary' \| 'default' \| 'quiet'` | `'default'` | 優先度 |
+| `empty` | `ReactNode` | — | 空のときの表示 |
+| `emptyLayout` | `'inline' \| 'block'` | `'inline'` | 空の表示の位置 |
+| `footer` | `ReactNode` | — | 本文の下（出典・更新時刻） |
+| `id` | `string` | — | ページ内リンクの行き先 |
+
+- 高さ = 中身なり（行の高さに引き伸ばさない）。
+- 中の Tabs は左右の余白なし。
+
+## Accessibility
+
+- `<section aria-labelledby>`：見出しが区画の名前。
+- 優先度は色だけでなく線の有無・見出しの大きさでも示す。

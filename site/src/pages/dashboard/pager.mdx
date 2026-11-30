@@ -1,0 +1,55 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { PagerSample } from '../../docs/dashboard';
+
+export const code = `
+const [index, setIndex] = useState(0);
+<Pager labels={['11月30日', '11月29日', '11月27日']} index={index} onIndexChange={setIndex} unit="日" resetLabel="今日" />
+`;
+
+<PageHeader title="Pager" status="beta" lead="前 / 次 / 選ぶ / 最新へ の送り操作。" />
+
+<Preview theme="moss" code={code} column>
+  <PagerSample />
+  <PagerSample withExtra />
+</Preview>
+
+## 使いどころ
+
+<Usage use={['1枚ずつ見る記録（日・週・習慣）の切り替え', 'Panel の actions']} avoid={['一覧のページ送り（件数の多い一覧）']} />
+
+## order
+
+| order | 対象 | ‹ / › | 最新へ |
+|---|---|---|---|
+| `timeline` | 日・週などの記録（新しい順） | 古い / 新しい | あり（`resetLabel`） |
+| `list` | 習慣・人などの一覧 | 前の項目 / 次の項目 | なし |
+
+## 並び
+
+| 部分 | 定義 |
+|---|---|
+| `labels` | 新しい順（0 = 最新） |
+| 前（‹） | timeline：古い方へ（index + 1）。list：前の項目へ（index − 1） |
+| 次（›） | timeline：新しい方へ（index − 1）。list：次の項目へ（index + 1） |
+| 選ぶ | ネイティブの `<select>` |
+| 最新へ | timeline のみ。`index = resetTo` の間も場所を取る（見えない・操作できない）。前後のボタンは送っても動かない |
+| 1件だけ | 送り操作なし。`children` のみ |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `labels` | `string[]` | — | ページの名前（timeline = 新しい順、list = 表示順） |
+| `order` | `'timeline' \| 'list'` | `'timeline'` | 時系列（日・週）か一覧（習慣・人） |
+| `index` | `number` | — | 現在の位置 |
+| `onIndexChange` | `(index) => void` | — | 位置の変更 |
+| `unit` | `string` | `'ページ'` | 読み上げ名：`前の{unit}` `次の{unit}` `{unit}を選ぶ` |
+| `resetTo` | `number` | `0` | 戻るボタンの行き先 |
+| `resetLabel` | `ReactNode` | — | 戻るボタンの文字（なし = ボタンなし） |
+| `children` | `ReactNode` | — | 右端（達成数など） |
+
+## Accessibility
+
+- `role="group"`、名前 = `{unit}の切り替え`。
+- 端では前 / 次が `aria-disabled`（フォーカスは残る。押しても動かない）。
+- 「最新へ」の後、フォーカスは `<select>` へ。

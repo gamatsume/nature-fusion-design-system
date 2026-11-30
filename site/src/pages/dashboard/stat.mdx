@@ -1,0 +1,41 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { Stat, StatGroup } from '@nf/components/Stat';
+
+export const code = `
+<StatGroup>
+  <Stat label="今月の達成率" value="72" unit="%" meter={0.72} />
+  <Stat label="連続" value="4" unit="日" note="最長 12日" />
+</StatGroup>
+`;
+
+<PageHeader title="Stat" status="beta" lead="数字と見出し。" />
+
+<Preview theme="moss" code={code}>
+  <StatGroup>
+    <Stat label="今月の達成率" value="72" unit="%" meter={0.72} />
+    <Stat label="連続" value="4" unit="日" note="最長 12日" />
+    <Stat size="s" label="歩数" value="10,400" unit="歩" />
+  </StatGroup>
+</Preview>
+
+## 使いどころ
+
+<Usage use={['達成率・件数・合計など一目で見る数字']} avoid={['数字の比較の一覧（代わりに Table）']} />
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | — | 見出し |
+| `value` | `ReactNode` | — | 数字 |
+| `unit` | `ReactNode` | — | 単位（小さく） |
+| `note` | `ReactNode` | — | 下の補足（前月比など） |
+| `meter` | `number` | — | 0〜1。数字の下の細い棒 |
+| `size` | `'s' \| 'm'` | `'m'` | s = 見出しと数字を1行に |
+
+`StatGroup` = `<dl>`。Stat は必ずその中に置く。
+
+## Accessibility
+
+- 見出し = `<dt>`、数字 = `<dd>`。
+- `meter` は装飾（`aria-hidden`）。割合は `value` の文字で書く。

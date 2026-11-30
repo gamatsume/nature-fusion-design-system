@@ -1,0 +1,146 @@
+# 受け渡しメモ：koon-dashboard へ Nature Fusion（Theme moss）を入れる
+
+koon-dashboard（Next.js 16 / Tailwind v4）側の作業用。DS 側の参照先はリポジトリ内のパスとサイトのページ名で書く。
+
+## 1. 何が入るか
+
+| 種類 | 名前 | 場所 |
+|---|---|---|
+| Theme | `moss`（light / dark。本文 14px・操作部品 28〜32px・Grid 1 / 2 / 3 / 6 列・最大 1600px） | `tokens/themes/moss.json`、サイト：Themes → Moss |
+| Tailwind の橋渡し | `@nature-fusion/design-system/tailwind.css`（すべて `nf-` で始まる名前を**足す**。Tailwind 既定は変えない） | `src/tokens/tailwind.css`（生成物）→ `dist/tailwind.css` |
+| 部品 | AppHeader / AppHeaderLink / ModeToggle / Panel / DashboardGrid / Pager / Badge / Tag / Table / DateGrid / BarChart / Sparkline / Stat / StatGroup / EmptyState / MetaLine / Checklist / ChecklistItem / Prose（`.nf-prose`） | `src/components/*`、サイト：Dashboard |
+| 描画前スクリプト | `modeScript({ storageKey, legacyStorageKey })`。import 先は `@nature-fusion/design-system/server`（`"use client"` なし。layout.tsx から呼べる） | `src/themes/modeScript.ts`、`src/server.ts`、サイト：Dashboard → Mode Toggle |
+| デモ | 苔庭の手帳（`/demos/kokeniwa`） | `site/src/demos/Kokeniwa.tsx` |
+
+- 列の切り替わり：moss は 768px で 2列、1024px で 3列、1280px で 6列。koon の今の SortableGrid（`lg` 1024px で 3列、`xl` 1280px で 6列）と同じ。違いは 768〜1023px が 1列から 2列になることだけ。span（1〜6）は 列数 × span ÷ 6 を切り上げ。
+
+## 2. 入れ方
+
+```json
+"@nature-fusion/design-system": "github:gamatsume/nature-fusion-design-system#<commit>"
+```
+
+- インストール時に `prepare`（`scripts/prepare.mjs`）が `dist/` を作る。
+- `next.config.ts`：`transpilePackages: ['@nature-fusion/design-system']`。
+- コンポーネント（`@nature-fusion/design-system`）は先頭に `"use client"`。サーバーコンポーネントから import して描画してよい。
+- `modeScript`・`tokens`・`tailwindTokens` など、サーバーで呼ぶものは `@nature-fusion/design-system/server` から import する（`"use client"` の入口から呼ぶと「Attempted to call modeScript() from the server」で落ちる）。関数の props（`onIndexChange` など）を渡すのはクライアントコンポーネントから。
+
+`app/globals.css`：
+
+```css
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "@nature-fusion/design-system/styles.css" layer(components);
+@import "@nature-fusion/design-system/tailwind.css";
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+```
+
+- `layer(components)`：DS の CSS を Tailwind の components 層に入れる。ユーティリティ（`className="w-full"` など）が DS の CSS に勝つ（Tailwind 4.3.3 でコンパイルして確認済み）。
+- `@theme inline { --font-sans: var(--font-geist-sans); … }` はそのまま。DS の部品も `--font-sans`（Geist）で描かれる。
+- koon の `:root` / ダークのブロック（`--background` / `--foreground` / `color-scheme`）は §3 の #4・#5 で書き換える。`--background` / `--foreground` は §5 の手順7 まで残す。
+
+## 3. `data-mode` への移行（書き換えるのは6か所）
+
+DS の仕様：Mode = `data-mode="light|dark"`、Theme = `data-theme="base|moss|ocean"`。koon の `data-theme="light|dark"` は `data-mode` に移す。
+
+**保証**：`@custom-variant dark` を `(&:where([data-mode="dark"], [data-mode="dark"] *))` に差し替えれば、既存の `dark:` 199 箇所はそのまま動く。
+
+| # | 箇所 | 前 | 後 |
+|---|---|---|---|
+| 1 | 描画前スクリプト（`app/layout.tsx`） | `themeScript`（`data-theme` に書く） | `modeScript({ storageKey: 'nf-mode', legacyStorageKey: 'theme' })` |
+| 2 | ThemeToggle（`components/ThemeToggle.tsx`） | `data-theme` を読み書き、キー `theme` | `<ModeToggle storageKey="nf-mode" legacyStorageKey="theme" />` |
+| 3 | `@custom-variant dark`（`app/globals.css`） | `[data-theme="dark"]` | `[data-mode="dark"]` |
+| 4 | ダークの変数のセレクタ（`app/globals.css`） | `:root[data-theme="dark"] { --background; --foreground; … }` | `:root[data-mode="dark"] { --background; --foreground; }`。`<html>` の `data-theme` は `moss` になるので、そのままでは当たらない（ダークでも文字 #171717・地が白） |
+| 5 | `color-scheme` の行（`app/globals.css`） | `:root { color-scheme: light }` / ダークのブロックの `color-scheme: dark` | 2行とも削除。DS の CSS は `layer(components)` の中にあり、層の外の koon の `:root { color-scheme }` が常に勝つ。削除すると DS の `[data-mode]` の `color-scheme`（dark / light）が効く |
+| 6 | localStorage の旧キー `theme` | — | `legacyStorageKey: 'theme'`：描画前スクリプトが旧キーも読み、ModeToggle が初回に `nf-mode` へ移して旧キーを消す |
+
+`app/layout.tsx` の例：
+
+```tsx
+import { modeScript } from '@nature-fusion/design-system/server';
+
+<html lang="ja" data-theme="moss" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+  <head>
+    <script dangerouslySetInnerHTML={{ __html: modeScript({ storageKey: 'nf-mode', legacyStorageKey: 'theme' }) }} />
+  </head>
+```
+
+ModeToggle のラベルは CSS で出し分け（`[data-mode="dark"]` のとき「ライト」、それ以外は「ダーク」）。現在の Mode を読むのはクリック時だけ。サーバーとクライアントで同じ HTML。
+
+## 4. トークン名の一覧
+
+- サイト：Guides → Tailwind で使う（名前・用途・Moss の light / dark の値）。
+- 機械で読むなら：`dist/tailwind.css` の `@theme inline` ブロック（1つだけ）、または `tailwindTokens`（`src/tokens/tokens.ts`、export 済み）。
+- 規則：`--nf-<group>-<name>` → `<utility>-nf-<name>`。色の組は `nf-<role>` / `nf-on-<role>`、角丸は `corner-` を省く。
+
+| 種類 | 例 |
+|---|---|
+| 色 | `bg-nf-surface` `bg-nf-surface-container-low` `bg-nf-surface-container` `text-nf-on-surface` `text-nf-on-surface-variant` `border-nf-outline-variant` `border-nf-outline` `text-nf-primary` `outline-nf-focus-ring` `bg-nf-data`（グラフ・達成） `bg-nf-table-stripe`（ゼブラ） |
+| 文字 | `text-nf-body-md`（14px / 1.6）`text-nf-body-sm`（12px）`text-nf-label-lg` `text-nf-title-lg`（16px）`text-nf-headline`（24px） |
+| 余白 | `p-nf-component-xl`（16px）`gap-nf-component-m`（8px）`gap-nf-xs`（12px） |
+| 高さ | `h-nf-control-s`（28px）`h-nf-control-m`（32px） |
+| 角丸 | `rounded-nf-card`（8px）`rounded-nf-control`（6px）`rounded-nf-inner`（4px）`rounded-nf-full` |
+| 影 | `shadow-nf-level0`（Panel）`shadow-nf-level2`（モーダル） |
+| 幅 | `max-w-nf-grid`（1600px） |
+
+### koon の zinc の対応先（役割ベース）
+
+koon の components/ の使い方から、light / dark の組を役割ごとに1つのトークンへ。値 = Moss（light / dark）。
+
+| koon（light / dark） | 役割 | DS | Moss の値 |
+|---|---|---|---|
+| `text-zinc-800` / `dark:text-zinc-200` | 項目名・強い本文（タスク名・数値） | `text-nf-on-surface` | #262626 / #F1F1F1 |
+| `text-zinc-700` / `dark:text-zinc-300` | 本文・ボタンの文字・表の値 | `text-nf-on-surface` | 〃 |
+| `text-zinc-500`（dark も同じ） | 日付・出典・件数・カード見出し・ヘッダーのリンク | `text-nf-on-surface-variant` | #6A6A6A / #B9B9B9 |
+| `text-zinc-400`（dark も同じ） | 空の表示・薄い記号 | `text-nf-on-surface-variant`（zinc-400 は白地で 4.5:1 未満） | 〃 |
+| `text-zinc-600` / `dark:text-zinc-400` | フィードの要約・格言の本文 | `text-nf-on-surface`（要約：R-008）/ 補足なら `text-nf-on-surface-variant` | — |
+| `border-zinc-200` / `dark:border-zinc-800` | カードの枠・表の見出しの線 | `border-nf-outline-variant` | #D4D4D4 / #383C39 |
+| `border-zinc-300` / `dark:border-zinc-700` | ボタン・select の枠 | `border-nf-outline` | #848484 / #9E9E9E |
+| `border-zinc-300` / `dark:border-zinc-600` | 格言の左の線 | `border-nf-outline-variant` | #D4D4D4 / #383C39 |
+| `bg-zinc-100` / `dark:bg-zinc-800` | プロパティのチップ・hover の面 | `bg-nf-surface-container` | #F1F1F1 / #383C39 |
+| `bg-zinc-200` / `dark:bg-zinc-700` | 進捗のトラック | `bg-nf-surface-container` | 〃 |
+| `bg-zinc-300` / `dark:bg-zinc-600` | 一部の達成 | `bg-nf-surface-container-high` | #D4D4D4 / #4F5350 |
+| `bg-zinc-800` / `dark:bg-zinc-100` | 達成の塗り（HabitCard の棒） | `bg-nf-data` | #537346 / #84A777 |
+| `bg-zinc-800` / `dark:bg-zinc-100` | 選択中（タブ・切り替えボタン） | `bg-nf-primary text-nf-on-primary`（無彩色にしたいなら `bg-nf-secondary text-nf-on-secondary`） | #3A5A2F / #9FC390 |
+| `divide-zinc-100` / `dark:divide-zinc-800` | 行の区切り | `divide-nf-outline-variant` | #D4D4D4 / #383C39 |
+| `bg-white` / `dark:bg-zinc-900` | カード | `bg-nf-surface`（または `<Panel>`） | #FFFFFF / #232724 |
+| `bg-zinc-50` / `dark:bg-black` | ページの地 | `bg-nf-surface-container-low` | #F9F9F9 / #141614 |
+| `text-black` / `dark:text-zinc-50` | ページの見出し | `text-nf-on-surface` | #262626 / #F1F1F1 |
+| `text-blue-600` / `dark:text-blue-400` | 外部リンク | `text-nf-primary underline`（R-009） | #3A5A2F / #9FC390 |
+| `bg-red-100 text-red-700` / `dark:…` | 期限切れ | `<Badge tone="error">` | — |
+| `bg-amber-50 text-amber-700` / `dark:…` | 注意 | `bg-nf-warning-container text-nf-on-warning-container` | — |
+
+置き換えた箇所では `dark:` の対は消す（トークンが Mode に追従する）。
+
+## 5. 置き換えの順番（提案）
+
+1. **依存と CSS の追加（§2）と `data-mode` への移行（§3 の6か所）を1回で行う。**
+   - 分けられない：koon の今の themeScript は `<html data-theme>` を light / dark で上書きするので、移行前に `data-theme="moss"` を付けても moss は効かない。
+   - §3 の6か所をすべて書き換える。#4（`:root[data-mode="dark"]` へ）と #5（`color-scheme` の行の削除）が抜けると、ダークで body の文字・地・スクロールバーがライトのままになる。
+   - 書き換え後：`color-scheme`（スクロールバー・フォーム部品の地色）は DS の `[data-mode]` から決まる。`--background` / `--foreground` は koon の値のまま。
+   - この段階で変わらないもの：`dark:` 199 箇所と zinc の色（`nf-` は足すだけ）。
+2. ヘッダーを `AppHeader` + `AppHeaderLink` + `ModeToggle` に（全ページ共通。R-023）。
+3. ページの地とカードの枠：`bg-zinc-50 dark:bg-black` → `bg-nf-surface-container-low`、ViewCard の `card` → `<Panel>`。
+4. `SortableGrid` → `<DashboardGrid storageKey="koon-dashboard:card-order">`（`width` → `span`）。保存済みの並びはキーを同じにすれば引き継ぐ。
+5. 部品ごとに置き換え：CardPager の `PagerBar` → `<Pager>`、`daysBadge` → `<Badge>`、`ShownProperties` → `<Tag>`、table ビュー → `<Table>`、MetaLine / ChecklistItems → `<MetaLine>` / `<ChecklistItem>`、HabitCard の月カレンダー → `<DateGrid>`、日次バー → `<BarChart>`、達成率 → `<Stat>`。
+6. 残りの zinc を §4 の表で置き換え、`dark:` の対を消す。
+7. `globals.css` の `--background` / `--foreground`（`:root` と `:root[data-mode="dark"]`）と、それを使う `body` の指定を消す（地と文字は `bg-nf-surface-container-low` / `text-nf-on-surface`）。koon の `@theme inline` の `--color-background` / `--color-foreground` も消す。
+
+koon に残すもの：ViewCard の出し分け、HabitCard 全体の組み立て、ViewSettingsBuilder、Modal の配線、NoteView の Markdown の配線（本文の見た目は `.nf-prose` / `<Prose>` を使える）。
+
+## 6. 対応する R-xxx
+
+| R | 内容 | DS での答え |
+|---|---|---|
+| R-001 | 上段カードの高さが揃って間延び | DashboardGrid：高さ = 中身なり（4px 刻みの行で詰める） |
+| R-002 | 「予定タスク」が空でも全幅の帯 | Panel の `empty`：空のときは見出しの行に1行（Panel の高さ = 1行） |
+| R-003 / R-024 | 最下段に1枚だけ取り残される | DashboardGrid：`grid-auto-flow: dense` で後ろの小さい区画が隙間に入る |
+| R-004 | 幅 1024px 固定 | Moss の Grid：最大 1600px、1 / 2 / 3 / 6 列 |
+| R-006 | 「2026-W31」が2回 | Pager のラベルと Panel の見出しを分ける（本文の見出しは Prose で小さく） |
+| R-007 | 優先度が伝わらない | Panel の `emphasis`：primary（緑の線・濃い枠・大きい見出し）/ default / quiet |
+| R-008 | フィードの要約が小さい灰色 | 要約は本文の大きさ・色（`text-nf-body-md text-nf-on-surface`）、メタだけ MetaLine で副文 |
+| R-009 | リンクの青だけ浮く | リンク = アクセントと同じ苔の緑＋下線 |
+| R-023 | テーマ切り替えを全ページに | AppHeader の `tools` に ModeToggle（共通ヘッダー） |
+
+デモ「苔庭の手帳」で R-001〜003・007〜009 の答えを並べて確認できる。

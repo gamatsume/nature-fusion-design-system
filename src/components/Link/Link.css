@@ -7,5 +7,5 @@
 }
 .nf-link:hover { text-decoration-thickness: 2px; }
 .nf-link:visited { color: var(--nf-color-link-visited); }
-.nf-link:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
+.nf-link:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-link__external { display: inline-block; width: 0.9em; height: 0.9em; margin-left: 0.2em; vertical-align: -0.05em; }

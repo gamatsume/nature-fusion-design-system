@@ -1,0 +1,76 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { BarChart, Sparkline } from '@nf/components/Chart';
+import { dailyBars } from '../../docs/dashboard';
+
+export const code = `
+<BarChart data={[{ label: '11/16', value: 3 }, …]} label="日ごとの回数（直近14日）" showLabel max={3} />
+`;
+
+export const rowsCode = `
+<BarChart
+  orientation="horizontal"
+  data={[{ label: '9月', value: 18 }, { label: '10月', value: 22 }, { label: '11月', value: 25 }]}
+  label="月ごとの達成日数" max={30} format={(v) => \`\${v}日\`}
+/>
+`;
+
+export const sparkCode = `
+<Sparkline values={[6200, 8100, 7400, 9800, 5300, 8800, 10400]} label="歩数（7日）" area />
+`;
+
+<PageHeader title="Bar Chart / Sparkline" status="beta" lead="依存なしの最小のグラフ。" />
+
+<Preview theme="moss" code={code}>
+  <div style={{ width: '100%', maxWidth: 320 }}>
+    <BarChart data={dailyBars} label="日ごとの回数（直近14日）" showLabel max={3} />
+  </div>
+</Preview>
+
+## 使いどころ
+
+<Usage use={['日・月ごとの回数や達成の推移', '数字の横の傾向（Sparkline）']} avoid={['軸・目盛りの読み取りが要る分析（代わりにグラフのライブラリ）']} />
+
+## BarChart
+
+| orientation | 定義 |
+|---|---|
+| `vertical` | 縦の棒。両端の下にラベル |
+| `horizontal` | 行ごとにラベル・棒・値 |
+
+棒の色 = `--nf-color-data-fill`。`secondary` = 棒の後ろの淡い棒（記録した日数と達成日数など）。
+
+<Preview theme="moss" code={rowsCode}>
+  <div style={{ width: '100%', maxWidth: 320 }}>
+    <BarChart orientation="horizontal" data={[{ label: '9月', value: 18, secondary: 24 }, { label: '10月', value: 22, secondary: 27 }, { label: '11月', value: 25, secondary: 28 }]} label="月ごとの達成日数" max={30} format={(v) => `${v}日`} />
+  </div>
+</Preview>
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `data` | `{ label, value, secondary? }[]` | — | 値 |
+| `label` | `string` | — | 名前（読み上げ用の表の見出し） |
+| `showLabel` | `boolean` | `false` | 名前を上に表示 |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | 向き |
+| `max` | `number` | 最大値 | 目盛りの上端 |
+| `format` | `(v) => ReactNode` | 数値 | 値の表示 |
+| `height` | `string` | `'4rem'` | 縦の棒の高さ |
+| `edgeLabels` | `boolean` | `true` | 縦：両端のラベル |
+
+## Sparkline
+
+<Preview theme="moss" code={sparkCode}>
+  <Sparkline values={[6200, 8100, 7400, 9800, 5300, 8800, 10400]} label="歩数（7日）" area />
+</Preview>
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `values` | `number[]` | — | 値 |
+| `label` | `string` | — | 名前。要約（最初・最後・最小・最大）を足して読み上げ |
+| `description` | `string` | — | 要約の代わりの文 |
+| `area` | `boolean` | `false` | 線の下を塗る |
+| `width` / `height` | `number` | `96` / `24` | 大きさ |
+
+## Accessibility
+
+- BarChart：棒は装飾（`aria-hidden`）。値は見えない `<table>` で読み上げ。
+- Sparkline：`role="img"`、名前 = `label`＋要約。

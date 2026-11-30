@@ -235,7 +235,9 @@ function Table({
   );
 }
 
-const bps = Object.keys(breakpoints) as (keyof typeof breakpoints)[];
+/** Breakpoints shown in the token tables (wide is used only by dashboard grids: GridTable). */
+const bps = ['sp', 'tablet', 'pc'] as const;
+const allBps = Object.keys(breakpoints) as (keyof typeof breakpoints)[];
 type Responsive = Record<(typeof bps)[number], string | number>;
 const isResponsive = (v: unknown): v is Responsive => !!v && typeof v === 'object' && 'sp' in v;
 const px = (v: string | number) => String(v).replace('px', '');
@@ -377,6 +379,7 @@ const colorGroups: Record<string, ColorRow[]> = {
     { role: 'surface-container-high', use: '強い区分' },
     { role: 'surface-overlay', use: 'ダイアログ・ポップアップの面' },
     { role: 'inverse-surface', use: '周囲と明暗を反転させる面' },
+    { role: 'table-stripe', use: 'ゼブラの表の偶数行（surface より一段上）' },
     { role: 'scrim', use: 'ダイアログ背後の幕（不透明度：`--nf-opacity-scrim`）' },
   ],
   text: [
@@ -387,14 +390,16 @@ const colorGroups: Record<string, ColorRow[]> = {
   border: [
     { role: 'outline', use: '入力欄・チェックボックス・Secondary ボタンの枠' },
     { role: 'outline-variant', use: '区切り線・カード・ポップアップの枠、無効状態の枠' },
+    { role: 'focus-ring', use: '`:focus-visible` の outline' },
   ],
   action: [
-    { role: 'primary', use: 'Primary ボタン・選択中の状態・フォーカスリング' },
+    { role: 'primary', use: 'Primary ボタン・選択中の状態' },
     { role: 'primary-container', use: '弱い強調の面（お知らせ・バッジ）' },
     { role: 'secondary', use: 'primary に次ぐ強調・イラストの補助色' },
     { role: 'secondary-container', use: 'タグ（分類・状態）' },
     { role: 'tertiary', use: 'primary と対比させるアクセント（見出し上のラベル・数値の単位・Effect の光）' },
     { role: 'tertiary-container', use: '目立たせるタグ（新着など）' },
+    { role: 'data', use: 'データの塗り（グラフの棒・達成した日・メーター）。primary より軽く。上の数字とは 4.5:1 以上' },
   ],
   status: [
     { role: 'error', use: 'エラーの文字・枠・必須マーク' },
@@ -677,7 +682,10 @@ export function ComponentSpacingTable() {
 }
 
 const componentSizeUse: Record<string, string> = {
-  indicator: '現在ページ・選択中タブの線（Navigation・Tabs）',
+  indicator: '現在ページ・選択中タブの線（Navigation・Tabs）、Panel（primary）の線',
+  'control-s': '小さい操作部品の高さ（Button s・Pager・AppHeader のリンク）',
+  'control-m': '操作部品の高さ（Button m・入力欄・セレクト・タブ・Dialog の閉じる）',
+  'control-item': 'リストの項目の高さ（Select の選択肢）',
   'drawer-width': 'Header のドロワーの幅',
   'hero-height': '全幅 Hero（ocean）の最小の高さ',
   'hero-max-height': '`hero-height` の上限',
@@ -735,7 +743,11 @@ const shapeUse: Record<string, string> = {
   'corner-s': '入力欄・セレクトのポップアップ',
   'corner-m': 'カード・カルーセル・画像',
   'corner-l': 'ダイアログ',
-  'corner-full': 'ボタン・ラジオ・アイコンボタン',
+  'corner-full': 'ラジオ・アイコンボタン・Badge',
+  card: 'カード状の枠（Card・Panel）',
+  control: '入力欄・セレクト・Pager・AppHeader のリンク',
+  button: 'Button',
+  inner: '枠の中の小片（Tag・チェックボックス・表・棒）',
 };
 
 export function ShapeTable() {
@@ -910,10 +922,11 @@ export function GridTable({ theme = 'base' }: { theme?: ThemeName }) {
   return (
     <Table
       stack
-      only={{ 2: 'pc', 3: 'pc', 4: 'pc', 5: 'sp' }}
-      head={['トークン', '定義', '値 SP', '値 tablet', '値 pc', '値']}
+      only={{ 2: 'pc', 3: 'pc', 4: 'pc', 5: 'pc', 6: 'sp' }}
+      head={['トークン', '定義', '値 SP', '値 tablet', '値 pc', '値 wide', '値']}
       rows={(Object.keys(gridDef) as (keyof typeof gridDef)[]).map((name) => {
-        const v = bpText(values[name]);
+        const raw = values[name];
+        const v = isResponsive(raw) ? allBps.map((b) => px((raw as Record<string, string | number>)[b])) : allBps.map(() => px(raw as string));
         return [<code className="doc-name">--nf-grid-{name}</code>, <Use>{gridDef[name]}</Use>, ...v, spSizes(v)];
       })}
     />
@@ -953,6 +966,7 @@ export function GridDemo() {
 
 const themeScene: Record<ThemeName, string> = {
   base: '—',
+  moss: '地面に近く、小さく、密度の高い苔',
   ocean: 'クジラが泳ぐ、大きく冷たい海',
 };
 
@@ -995,11 +1009,41 @@ const srcRef = (tree: unknown, path: string[], mode: Mode) => {
 };
 
 /** Tokens a theme changes in one group: token, base value, theme value. */
-export function ThemeTokenTable({ theme, group }: { theme: ThemeName; group: 'color' | 'light' | 'elevation' | 'motion' | 'grid' }) {
-  const mode = themeModes[theme][0];
+export function ThemeTokenTable({
+  theme,
+  group,
+}: {
+  theme: ThemeName;
+  group: 'color' | 'light' | 'elevation' | 'motion' | 'grid' | 'typescale' | 'spacing' | 'shape' | 'component';
+}) {
+  const themeModeList = themeModes[theme] as readonly Mode[];
+  const mode = themeModeList[0];
   const label = themeDefinitions[theme].label;
   const rows = flatten((themeTokens[theme] as Tree)[group]).filter((r) => r.path.length);
   const isColor = group === 'color';
+  // Several modes and the group changes by mode: one column per mode (no base column)
+  const byMode = themeModeList.length > 1 && rows.some((r) => !!r.value && typeof r.value === 'object' && mode in (r.value as object));
+  if (byMode) {
+    const modeCell = (v: unknown, m: Mode, ref?: string) => (
+      <span className="doc-theme-value">
+        {isColor && <span className="doc-color-sample" style={{ background: valueText(v, m) }} aria-hidden="true" />}
+        <code className="doc-wrap">{[ref, valueText(v, m)].filter(Boolean).join(' ')}</code>
+      </span>
+    );
+    return (
+      <Table
+        stack
+        head={['トークン', ...themeModeList.map((m) => `${label}（${modeLabel[m]}）`)]}
+        rows={rows.map(({ path, value }) => {
+          const full = [group, ...path];
+          return [
+            <code className="doc-name">{breakable(`--nf-${full.join('-')}`)}</code>,
+            ...themeModeList.map((m) => modeCell(value, m, isColor ? srcRef(themeSrc[theme], full, m) : undefined)),
+          ];
+        })}
+      />
+    );
+  }
   const cell = (v: unknown, ref?: string) => (
     <span className="doc-theme-value">
       {isColor && <span className="doc-color-sample" style={{ background: valueText(v, mode) }} aria-hidden="true" />}

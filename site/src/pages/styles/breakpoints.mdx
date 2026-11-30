@@ -4,9 +4,12 @@ import { PageHeader, BreakpointTable } from '../../docs';
 
 <BreakpointTable />
 
-モバイルファースト。
+モバイルファースト。値のない大きいブレイクポイントは、ひとつ前の値を引き継ぐ。
+
+wide = ダッシュボードの Grid（Moss）だけが使う。
 
 ```css
 @media (min-width: 768px) { /* tablet 〜 */ }
 @media (min-width: 1024px) { /* pc 〜 */ }
+@media (min-width: 1280px) { /* wide 〜 */ }
 ```

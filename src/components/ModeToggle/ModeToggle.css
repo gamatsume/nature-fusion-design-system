@@ -1,0 +1,11 @@
+.nf-mode-toggle__to-dark,
+.nf-mode-toggle__to-light { display: inline-flex; align-items: center; gap: var(--nf-spacing-component-s); }
+.nf-mode-toggle__to-light { display: none; }
+[data-mode='dark'] .nf-mode-toggle__to-light { display: inline-flex; }
+[data-mode='dark'] .nf-mode-toggle__to-dark { display: none; }
+[data-mode='light'] .nf-mode-toggle__to-light { display: none; }
+[data-mode='light'] .nf-mode-toggle__to-dark { display: inline-flex; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) .nf-mode-toggle__to-light { display: inline-flex; }
+  :root:not([data-mode]) .nf-mode-toggle__to-dark { display: none; }
+}

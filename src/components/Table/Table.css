@@ -1,0 +1,48 @@
+.nf-table {
+  overflow: auto; min-width: 0;
+  font-family: var(--nf-font-family-base);
+  font-size: var(--nf-typescale-body-md-size);
+  line-height: var(--nf-typescale-body-md-line-height);
+  color: var(--nf-color-surface-on-fill);
+  border-radius: var(--nf-shape-inner);
+}
+.nf-table:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+.nf-table__table { border-collapse: separate; border-spacing: 0; }
+.nf-table__table[data-full] { width: 100%; }
+.nf-table__caption {
+  caption-side: top; text-align: left;
+  padding-bottom: var(--nf-spacing-component-s);
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}
+.nf-table :is(th, td) {
+  padding: var(--nf-spacing-component-s) var(--nf-spacing-component-m);
+  text-align: left; vertical-align: baseline;
+  border-bottom: 1px solid var(--nf-color-outline-variant);
+}
+.nf-table :is(th, td):first-child { padding-left: 0; }
+.nf-table :is(th, td):last-child { padding-right: 0; }
+.nf-table thead th {
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-sm-size);
+  line-height: var(--nf-typescale-label-sm-line-height);
+  font-weight: var(--nf-typescale-label-sm-weight);
+  white-space: nowrap;
+  border-bottom-color: var(--nf-color-outline);
+  background: var(--nf-color-surface-fill);
+}
+.nf-table tbody th {
+  font-weight: var(--nf-font-weight-medium);
+  /* row heads keep a width and break between phrases (auto-phrase; <wbr> in the text where it is not supported) */
+  min-width: 6em;
+  word-break: keep-all; word-break: auto-phrase; line-break: strict; overflow-wrap: anywhere;
+}
+.nf-table tbody tr:last-child > * { border-bottom: 0; }
+.nf-table tfoot :is(th, td) { border-top: 1px solid var(--nf-color-outline); border-bottom: 0; font-weight: var(--nf-font-weight-semibold); }
+.nf-table [data-numeric] { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nf-table [data-width='fit'] { width: 1%; white-space: nowrap; }
+.nf-table[data-sticky] thead th { position: sticky; top: 0; z-index: 1; }
+.nf-table[data-zebra] tbody tr:nth-child(even) > * { background: var(--nf-color-table-stripe); }
+.nf-table[data-zebra] :is(th, td):first-child { padding-left: var(--nf-spacing-component-s); }
+.nf-table[data-zebra] :is(th, td):last-child { padding-right: var(--nf-spacing-component-s); }

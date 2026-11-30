@@ -1,7 +1,7 @@
 // Renders every docs route to a string and fails on any runtime error (e.g. an MDX expression
 // like {min} in prose, or a component touching `window` during render).
 //
-//   Pages: every page in site/src/nav.ts, /, /demos, /playground, /demos/kikyo, /demos/whale-song
+//   Pages: every page in site/src/nav.ts, /, /demos, /playground, /demos/kikyo, /demos/whale-song, /demos/kokeniwa
 //   How:   Vite ssrLoadModule (the site's own config: MDX, aliases) + react-dom/server renderToString
 //
 // Exits 1 when a page throws. Run: npm run check:pages
@@ -34,6 +34,7 @@ try {
   const { DemosIndex } = await load('site/src/demos/DemosIndex.tsx');
   const { default: Kikyo } = await load('site/src/demos/Kikyo.tsx');
   const { default: WhaleSong } = await load('site/src/demos/WhaleSong.tsx');
+  const { default: Kokeniwa } = await load('site/src/demos/Kokeniwa.tsx');
   const { default: Playground } = await load('site/src/playground/Playground.tsx');
   const h = React.createElement;
 
@@ -60,6 +61,7 @@ try {
   }
   render('/demos/kikyo', h(Kikyo), true);
   render('/demos/whale-song', h(WhaleSong), true);
+  render('/demos/kokeniwa', h(Kokeniwa), true);
   for (const section of sections) {
     for (const page of section.pages) {
       const path = `/${section.id}/${page.slug}`;

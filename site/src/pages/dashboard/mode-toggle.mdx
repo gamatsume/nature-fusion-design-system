@@ -1,0 +1,76 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { ModeToggle } from '@nf/components/ModeToggle';
+
+export const code = `
+<ModeToggle storageKey="nf-mode" legacyStorageKey="theme" />
+`;
+
+<PageHeader title="Mode Toggle" status="beta" lead="light / dark の切り替えと保存。" />
+
+<Preview theme="moss" code={code}>
+  <ModeToggle storageKey="nf-docs-sample-mode" />
+</Preview>
+
+## 使いどころ
+
+<Usage use={['AppHeader の tools']} avoid={['Theme の選択（Theme 用の切り替えを隣に並べる）']} />
+
+## 動き
+
+| 項目 | 定義 |
+|---|---|
+| 切り替え先 | `<html data-mode>`（`"light"` / `"dark"`） |
+| 現在の Mode | クリックの時だけ `<html data-mode>` を読む。なければ OS 設定 |
+| ラベル | CSS で出し分け（`[data-mode="dark"]` のとき「ライト」、それ以外は「ダーク」）。サーバーとクライアントで同じ HTML |
+| 保存 | `localStorage[storageKey]` |
+| 旧キー | `legacyStorageKey` の値（`"light"` / `"dark"`）を初回に `storageKey` へ移して削除 |
+
+## 描画前スクリプト
+
+`modeScript()` = 保存した Mode を描画前に `<html data-mode>` へ。ModeToggle と同じキーを読む。
+
+| 入口 | 内容 |
+|---|---|
+| `@nature-fusion/design-system/server` | `"use client"` なし。modeScript・トークンの値・Theme のメタ情報。サーバーコンポーネントから呼べる |
+| `@nature-fusion/design-system` | `"use client"` つき。コンポーネント |
+
+```tsx
+import { modeScript } from '@nature-fusion/design-system/server';
+
+// <head> の中
+<script dangerouslySetInnerHTML={{ __html: modeScript({ storageKey: 'nf-mode', legacyStorageKey: 'theme' }) }} />
+```
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `storageKey` | `string` | `'nf-mode'` | 保存キー |
+| `legacyStorageKey` | `string` | — | `storageKey` が空のときに読む旧キー |
+| `resolveSystem` | `boolean` | `true` | 保存なし：OS 設定から `data-mode` を付ける（`false` = 付けない） |
+| `theme` | `ThemeName` | — | `<html data-theme>` |
+| `themeStorageKey` | `string` | — | 保存した Theme のキー |
+
+コピー用（`storageKey = nf-mode`、旧キー `theme`）：
+
+```js
+(function(){try{var m=localStorage.getItem("nf-mode");
+if(m!=="light"&&m!=="dark")m=localStorage.getItem("theme");
+if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.setAttribute("data-mode",m)}catch(e){}})()
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `storageKey` | `string` | `'nf-mode'` | 保存キー |
+| `legacyStorageKey` | `string` | — | 引き継ぐ旧キー |
+| `darkLabel` | `ReactNode` | `'ダーク'` | light のときのラベル |
+| `lightLabel` | `ReactNode` | `'ライト'` | dark のときのラベル |
+| `onModeChange` | `(mode) => void` | — | 切り替えの後 |
+
+その他の props：[Button](/components/button)（`variant` 既定 `secondary`、`size` 既定 Theme の既定）
+
+## Accessibility
+
+- ボタン名 = 切り替え先（「ダーク」/「ライト」）。表示していない方のラベルは `display: none` で名前に入らない。
+- アイコンは装飾（`aria-hidden`）。

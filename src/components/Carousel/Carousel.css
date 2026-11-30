@@ -30,4 +30,4 @@
 }
 .nf-carousel__button:hover { background: color-mix(in srgb, var(--nf-color-primary-fill) 8%, transparent); }
 .nf-carousel__button:active { background: color-mix(in srgb, var(--nf-color-primary-fill) 12%, transparent); }
-.nf-carousel__button:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
+.nf-carousel__button:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }

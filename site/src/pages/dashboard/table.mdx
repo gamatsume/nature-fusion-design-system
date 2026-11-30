@@ -1,0 +1,73 @@
+import { PageHeader, Preview, Usage } from '../../docs';
+import { Table } from '@nf/components/Table';
+
+export const code = `
+<Table caption="サブスク" zebra>
+  <thead>
+    <tr>
+      <th scope="col">名称</th>
+      <th scope="col" data-width="fit">周期</th>
+      <th scope="col" data-numeric>金額（円）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">音楽の配信</th><td data-width="fit">月</td><td data-numeric>980</td></tr>
+  </tbody>
+</Table>
+`;
+
+<PageHeader title="Table" status="beta" lead="数値と項目を行と列で比べる表。" />
+
+<Preview theme="moss" code={code}>
+  <div style={{ width: '100%', maxWidth: 420 }}>
+    <Table caption="サブスク" zebra>
+      <thead>
+        <tr>
+          <th scope="col">名称</th>
+          <th scope="col" data-width="fit">周期</th>
+          <th scope="col" data-numeric>金額（円）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">音楽の配信</th><td data-width="fit">月</td><td data-numeric>980</td></tr>
+        <tr><th scope="row">植物図鑑アプリ</th><td data-width="fit">年</td><td data-numeric>2,400</td></tr>
+        <tr><th scope="row">クラウド保存</th><td data-width="fit">月</td><td data-numeric>250</td></tr>
+      </tbody>
+    </Table>
+  </div>
+</Preview>
+
+## 使いどころ
+
+<Usage use={['同じ項目を持つ記録の比較（サブスク・支出・一覧）']} avoid={['レイアウト', '1件の詳細（代わりに Stat・説明リスト）']} />
+
+## 列の規約
+
+| 属性（th / td） | 定義 |
+|---|---|
+| `data-numeric` | 右寄せ・等幅数字・折り返さない。見出しの th にも付ける |
+| `data-width="fit"` | 中身の幅（短い分類・日付・Badge） |
+| なし | 残りの幅を分け合う（名称） |
+
+| 行 | 定義 |
+|---|---|
+| `thead` | 小さい副文の色。下に `outline` の線 |
+| `tbody` | 行の間に `outline-variant` の線。行見出しは `<th scope="row">` |
+| 行見出し | 最小幅 6em。文節で折り返す（`word-break: auto-phrase`。未対応のブラウザ向けに、名前の文節の間へ `<wbr>`） |
+| `tfoot` | 合計。上に `outline` の線 |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `caption` | `ReactNode` | — | 表の名前（`<caption>`） |
+| `hideCaption` | `boolean` | `false` | 名前を見た目から隠す |
+| `zebra` | `boolean` | `false` | 偶数行に `--nf-color-table-stripe` |
+| `stickyHeader` | `boolean` | `false` | 見出しの行を固定（`maxHeight` と） |
+| `maxHeight` | `string` | — | スクロール領域の最大の高さ |
+| `fullWidth` | `boolean` | `true` | 幅いっぱい |
+
+## Accessibility
+
+- 名前 = `<caption>`。
+- はみ出すとき：領域にフォーカスが入り（`tabIndex=0`・`role="region"`）、キーでスクロール。

@@ -24,7 +24,8 @@ export interface NatureThemeProps {
   mode?: Mode | 'system';
   /**
    * document (default): sets data-theme / data-mode on <html>.
-   * element: wraps children in a <div> with the attributes instead (previews). Portals stay on <html>'s theme.
+   * element: wraps children in a <div> with the attributes instead (previews). base is set explicitly
+   * (data-theme="base" resets another theme's tokens). Portals stay on <html>'s theme.
    */
   scope?: 'document' | 'element';
   /** Class of the wrapper <div> (scope="element"). */
@@ -62,7 +63,7 @@ export function NatureTheme({ theme = 'base', mode = 'system', scope = 'document
   return (
     <ThemeContext.Provider value={value}>
       {scope === 'element' ? (
-        <div className={className} data-theme={theme === 'base' ? undefined : theme} data-mode={resolvedMode}>
+        <div className={className} data-theme={theme} data-mode={resolvedMode}>
           {children}
         </div>
       ) : (
