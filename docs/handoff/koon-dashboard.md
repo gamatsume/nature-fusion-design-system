@@ -117,6 +117,15 @@ koon の components/ の使い方から、light / dark の組を役割ごとに1
 
 置き換えた箇所では `dark:` の対は消す（トークンが Mode に追従する）。
 
+### Tailwind で使うときの注意
+
+- `dist/tailwind.css` の `@theme inline` は1ブロックに保つ（DS の仕様）。名前の検証はこの1ブロック、または `/server` の `tailwindTokens` を読む。
+- **負の値のユーティリティは生成される**。Tailwind 4.3.3 でコンパイルして確かめた（`-mx-nf-component-s` → `margin-inline: calc(var(--nf-spacing-component-s) * -1)`）。koon のビルド済みの CSS にも `.-mx-nf-4xs` が出ている。
+  - 出ないように見えるときは、クラス名を文字列の組み立てで作っていて、Tailwind が見つけられていないことが多い。クラス名をそのまま書く。
+  - `style={{ marginInline: 'calc(var(--nf-spacing-component-s) * -1)' }}` も可。
+- **存在しない `nf-` のクラス**（例 `py-nf-component-4xs`）は、エラーにならずに何も出ない。
+  - 使っている `nf-` のクラスを集めて、`tailwindTokens` と突き合わせて検出する。スクリプトの例はサイトの Guides → Tailwind で使う「注意」にある（`node scripts/check-nf-classes.mjs app components`。見つからない名前があると終了コード 1）。
+
 ## 5. 置き換えの順番（提案）
 
 1. **依存と CSS の追加（§2）と `data-mode` への移行（§3 の6か所）を1回で行う。**

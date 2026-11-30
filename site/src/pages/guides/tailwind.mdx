@@ -131,6 +131,39 @@ light / dark の組 → 役割 → 1つのトークン。値 = Moss（light / da
 
 置き換えた箇所の `dark:` は不要（トークンが Mode に追従）。
 
+## 注意
+
+| 項目 | 定義 |
+|---|---|
+| `@theme inline` | `dist/tailwind.css` の `@theme inline` は1ブロック。名前の一覧・検証はこの1ブロックを読む（仕様） |
+| 負の値 | 生成される（Tailwind 4.3.3 で確認）。`-mx-nf-component-s` → `margin-inline: calc(var(--nf-spacing-component-s) * -1)` |
+| 負の値が出ないとき | クラス名を文字列の組み立てで作っていて Tailwind が検出できていない。クラス名をそのまま書く。または `style` で `calc(var(--nf-spacing-component-s) * -1)` |
+| 存在しない名前 | エラーにならず、何も出ない（例：`py-nf-component-4xs`）。使っている `nf-` のクラスを `tailwindTokens` と突き合わせて検出する |
+
+突き合わせの例（`@nature-fusion/design-system/server` の `tailwindTokens` を使う）：
+
+```js
+// Lists nf- utility classes used in the sources that have no token in @nature-fusion/design-system.
+// Usage: node scripts/check-nf-classes.mjs app components
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { tailwindTokens } from '@nature-fusion/design-system/server';
+
+// "--spacing-nf-component-s" → "component-s" (text sub-keys like "--line-height" are skipped)
+const names = new Set(tailwindTokens.map((t) => t.name.replace(/^--[a-z-]+?-nf-/, '')).filter((n) => !n.includes('--')));
+names.add('base').add('mono'); // font-nf-base / font-nf-mono
+
+const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+const files = process.argv.slice(2).flatMap(walk).filter((f) => /\.(tsx?|jsx?|mdx?|html)$/.test(f));
+const unknown = new Map();
+for (const f of files)
+  for (const [, cls, name] of readFileSync(f, 'utf8').matchAll(/(?<![\w-])((?:[\w-]+:)*-?[a-z][\w-]*?-nf-([a-z0-9-]+))(?:\/\d+)?(?![\w-])/g))
+    if (!names.has(name)) unknown.set(cls, [...(unknown.get(cls) ?? []), f]);
+for (const [cls, where] of unknown) console.log(`✖ ${cls}  (${[...new Set(where)].join(', ')})`);
+console.log(`${unknown.size} unknown nf- class(es) in ${files.length} files`);
+process.exit(unknown.size ? 1 : 0);
+```
+
 ## 名前の一覧
 
 | 規則 | 例 |
