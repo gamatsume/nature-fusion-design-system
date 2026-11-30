@@ -24,7 +24,8 @@ koon-dashboard（Next.js 16 / Tailwind v4）側の作業用。DS 側の参照先
   - 中身：`dist/`・`tokens/`・LICENSE・README・配布用の package.json。
   - `prepare` も devDependencies（storybook・vite など）も入っていない。インストールでビルドは走らない。
 - main を直接指した場合だけ、`prepare`（`scripts/prepare.mjs`）が devDependencies を入れて `dist/` を作る。
-- `next.config.ts`：`transpilePackages: ['@nature-fusion/design-system']`。
+- lockfile の `resolved` は `git+ssh://` で始まる GitHub の URL として記録される（npm が `github:` の短縮形をこの形に直す）。SSH の鍵がなくても入る。npm が https（codeload）に切り替えるため（SSH を使えない状態で確認済み）。
+- `transpilePackages` は不要。`dist/` はビルド済みの ESM で、JS から CSS を import しない。入れても害はない。
 - コンポーネント（`@nature-fusion/design-system`）は先頭に `"use client"`。サーバーコンポーネントから import して描画してよい。
 - `modeScript`・`tokens`・`tailwindTokens` など、サーバーで呼ぶものは `@nature-fusion/design-system/server` から import する（`"use client"` の入口から呼ぶと「Attempted to call modeScript() from the server」で落ちる）。関数の props（`onIndexChange` など）を渡すのはクライアントコンポーネントから。
 

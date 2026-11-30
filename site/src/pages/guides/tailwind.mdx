@@ -27,12 +27,9 @@ git の依存（配布用ブランチ `dist` のコミットを固定）：
 |---|---|
 | `dist` | ビルド済み（`dist/`・`tokens/`・LICENSE・README・配布用の package.json）。`prepare` なし、devDependencies なし |
 | `main` | ソース。指すと `prepare` がビルドする（devDependencies も入る） |
-- Next.js：`next.config.ts` に `transpilePackages`。
 
-```ts
-// next.config.ts
-const nextConfig = { transpilePackages: ['@nature-fusion/design-system'] };
-```
+- Next.js：`transpilePackages` は不要。`dist/` はビルド済みの ESM で、JS から CSS を import しない。
+- lockfile には `git+ssh://` と記録される。SSH の鍵がなくても、npm が https に切り替えて入る。
 
 ## CSS
 
