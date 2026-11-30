@@ -13,17 +13,20 @@ import { TailwindTokenTable } from '../../docs/tailwind';
 
 ## 入れ方
 
-git の依存（コミットを固定）：
+git の依存（配布用ブランチ `dist` のコミットを固定）：
 
 ```json
 {
   "dependencies": {
-    "@nature-fusion/design-system": "github:gamatsume/nature-fusion-design-system#<commit>"
+    "@nature-fusion/design-system": "github:gamatsume/nature-fusion-design-system#<dist ブランチのコミット>"
   }
 }
 ```
 
-- インストール時に `prepare` が `dist/` を作る。
+| ブランチ | 中身 |
+|---|---|
+| `dist` | ビルド済み（`dist/`・`tokens/`・LICENSE・README・配布用の package.json）。`prepare` なし、devDependencies なし |
+| `main` | ソース。指すと `prepare` がビルドする（devDependencies も入る） |
 - Next.js：`next.config.ts` に `transpilePackages`。
 
 ```ts

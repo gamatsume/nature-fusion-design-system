@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Nature Fusion Design System — React + Base UI component library for websites",
+  "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -46,7 +47,8 @@
     "prepare": "node scripts/prepare.mjs",
     "check:pages": "node scripts/check-pages.mjs",
     "check:devtools-excluded": "npm run tokens && node scripts/check-devtools-excluded.mjs",
-    "check:effects": "node scripts/check-effects.mjs"
+    "check:effects": "node scripts/check-effects.mjs",
+    "release:dist": "node scripts/release-dist.mjs"
   },
   "peerDependencies": {
     "react": ">=19",

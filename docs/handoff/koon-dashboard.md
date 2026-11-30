@@ -17,10 +17,13 @@ koon-dashboard（Next.js 16 / Tailwind v4）側の作業用。DS 側の参照先
 ## 2. 入れ方
 
 ```json
-"@nature-fusion/design-system": "github:gamatsume/nature-fusion-design-system#<commit>"
+"@nature-fusion/design-system": "github:gamatsume/nature-fusion-design-system#<dist ブランチのコミット>"
 ```
 
-- インストール時に `prepare`（`scripts/prepare.mjs`）が `dist/` を作る。
+- 指すのは配布用ブランチ `dist` のコミット（`npm run release:dist` で作るビルド済みのブランチ）。
+  - 中身：`dist/`・`tokens/`・LICENSE・README・配布用の package.json。
+  - `prepare` も devDependencies（storybook・vite など）も入っていない。インストールでビルドは走らない。
+- main を直接指した場合だけ、`prepare`（`scripts/prepare.mjs`）が devDependencies を入れて `dist/` を作る。
 - `next.config.ts`：`transpilePackages: ['@nature-fusion/design-system']`。
 - コンポーネント（`@nature-fusion/design-system`）は先頭に `"use client"`。サーバーコンポーネントから import して描画してよい。
 - `modeScript`・`tokens`・`tailwindTokens` など、サーバーで呼ぶものは `@nature-fusion/design-system/server` から import する（`"use client"` の入口から呼ぶと「Attempted to call modeScript() from the server」で落ちる）。関数の props（`onIndexChange` など）を渡すのはクライアントコンポーネントから。

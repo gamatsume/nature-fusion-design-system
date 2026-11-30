@@ -49,6 +49,7 @@ site/                     ← ドキュメントサイト（Principles / Styles 
 | `npm run site:build` | ドキュメントサイトを `site-dist/` にビルド（`SITE_BASE=/path/` でサブパス配信） |
 | `npm run lint:docs` | 文章ルールのチェック |
 | `npm run check:private` | 個人情報・秘密情報のチェック（pre-commit フックで自動実行。`npm install` で有効化） |
+| `npm run release:dist` | ビルドして配布用ブランチ `dist` にコミット（push しない） |
 
 ## トークン
 
@@ -95,6 +96,17 @@ import { Button, TextField, vars } from '@nature-fusion/design-system';
 サーバーコンポーネントで使う値・関数（`modeScript`・`tokens`）：`@nature-fusion/design-system/server`（`"use client"` なし）
 
 Tailwind CSS v4：`@import "@nature-fusion/design-system/tailwind.css";`（名前はすべて `nf-`。サイトの Guides → Tailwind で使う）
+
+## リリース
+
+1. main にコミット（未コミットの変更があると `release:dist` は止まる）
+2. `npm run release:dist` → `dist` ブランチに `release: build of <main のハッシュ>` をコミット
+3. `git push origin dist`
+4. 使う側は `github:gamatsume/nature-fusion-design-system#<dist のコミット>` を指す
+
+## ライセンス
+
+MIT（[LICENSE](LICENSE)）
 
 ## Figma連携の方針
 
