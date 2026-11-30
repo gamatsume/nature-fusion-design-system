@@ -18,6 +18,12 @@ export interface DashboardGridProps {
     editing?: boolean;
     /** Pack heights: each item is as tall as its content; holes are filled by later, smaller items. Default: true. */
     dense?: boolean;
+    /**
+     * Items stretch down to the next item below them (the last of a column: to the bottom of the grid), so columns
+     * end level. Only the frame grows (the item's first child fills the height); its content stays at the top.
+     * With dense. Default: false.
+     */
+    fillColumns?: boolean;
     /** Accessible name of the move handle. Default: 「{label}」を移動（矢印キー）. */
     handleLabel?: (label: string) => string;
     /** Reset button text (shown while a saved order exists). Default: 並び順を元に戻す. */
@@ -31,4 +37,4 @@ export interface DashboardGridProps {
     className?: string;
 }
 /** Dashboard layout: spans of 1–6, packed heights, keyboard / drag reordering, saved order. */
-export declare function DashboardGrid({ items, storageKey, reorderable, editing, dense, handleLabel, resetLabel, editingHint, prevLabel, nextLabel, onOrderChange, className, }: DashboardGridProps): import('react').JSX.Element;
+export declare function DashboardGrid({ items, storageKey, reorderable, editing, dense, fillColumns, handleLabel, resetLabel, editingHint, prevLabel, nextLabel, onOrderChange, className, }: DashboardGridProps): import('react').JSX.Element;

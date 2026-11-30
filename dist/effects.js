@@ -348,8 +348,85 @@ function D({ mean: e, min: t, onEvent: n }) {
 		}
 	};
 }
+// src/effects/displacementField.ts
+var O = (e, t, n) => {
+	let r = Math.PI * 2 / n;
+	return Math.sin(e * r + t * 2.1) * .55 + Math.sin(e * r * 2.73 - t * 3.7 + 1.3) * .3 + Math.sin(e * r * .41 + t * 1.1 + 4.2) * .15;
+};
+function k(e, t) {
+	let n = t;
+	if (typeof document > "u") return {
+		update: () => {},
+		destroy: () => {}
+	};
+	let r = document.createElement("canvas"), i = r.getContext("2d"), a = document.createElement("canvas"), o = a.getContext("2d"), s = 1, c = b(e, {
+		count: 0,
+		follow: !1,
+		create: () => void 0,
+		update: () => !1,
+		draw: () => {},
+		after: (e, t) => {
+			if (!i || !o || t.width <= 0 || t.height <= 0) return !!i && !!o && !t.still;
+			s = e.getTransform().a || 1;
+			let c = Math.round(t.width * s), l = Math.round(t.height * s);
+			for (let e of [r, a]) (e.width !== c || e.height !== l) && (e.width = c, e.height = l);
+			i.setTransform(1, 0, 0, 1, 0, 0), i.clearRect(0, 0, c, l), i.setTransform(s, 0, 0, s, 0, 0), n.source(i, t);
+			let u = t.still ? 1.7 : t.time * (n.speed ?? 1), d = n.amplitude ?? 6, f = n.amplitudeY ?? d * .4, p = Math.max(4, n.wavelength ?? 48), m = Math.max(4, n.wavelengthY ?? p * 1.6), h = Math.max(1, n.slice ?? 2), g = n.profile ?? (() => 1);
+			o.setTransform(1, 0, 0, 1, 0, 0), o.clearRect(0, 0, c, l);
+			let _ = Math.round(h * s);
+			for (let e = 0; e < t.height; e += h) {
+				let n = g((e + h / 2) / t.height), i = n > 0 ? O(e, u, p) * d * n : 0;
+				o.drawImage(r, 0, Math.round(e * s), c, _, Math.round((i - d) * s), Math.round(e * s), c + Math.round(2 * d * s), _);
+			}
+			e.save(), e.setTransform(1, 0, 0, 1, 0, 0), e.globalAlpha = 1;
+			for (let n = 0; n < t.width; n += h) {
+				let t = f > 0 ? O(n + p * .5, u * .8 + 2, m) * f : 0;
+				e.drawImage(a, Math.round(n * s), 0, _, l, Math.round(n * s), Math.round((t - f) * s), _, l + Math.round(2 * f * s));
+			}
+			return e.restore(), !t.still;
+		},
+		allowTouch: n.allowTouch,
+		allowReducedMotion: n.allowReducedMotion,
+		still: n.still,
+		onEnabledChange: n.onEnabledChange
+	});
+	return {
+		update(e) {
+			n = {
+				...n,
+				...e
+			}, c.wake();
+		},
+		destroy() {
+			c.destroy();
+		}
+	};
+}
+function A(e, n) {
+	let [a, o] = i(!1), s = r(null), c = r(n);
+	c.current = n;
+	let { allowTouch: l, allowReducedMotion: u, still: d } = n;
+	return t(() => {
+		let t = e.current;
+		if (!t) return;
+		let n = k(t, {
+			...c.current,
+			onEnabledChange: o
+		});
+		return s.current = n, () => {
+			n.destroy(), s.current = null;
+		};
+	}, [
+		e,
+		l,
+		u,
+		d
+	]), t(() => {
+		s.current?.update(c.current);
+	}), a;
+}
 // src/effects/intro.ts
-function O(e, t, n, r) {
+function j(e, t, n, r) {
 	let i = n, a = () => ((i = i * 16807 % 2147483647) - 1) / 2147483646, o = "";
 	for (let n = 0; n < t; n++) {
 		let t = r[0] + a() * (r[1] - r[0]), n = (.35 + a() * .65).toFixed(2);
@@ -357,7 +434,7 @@ function O(e, t, n, r) {
 	}
 	return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${e}' height='${e}'>${o}</svg>`)}")`;
 }
-function k(e, n, r = "swell", i = 4) {
+function M(e, n, r = "swell", i = 4) {
 	t(() => {
 		let t = e.current;
 		if (!t || !n || s.some((e) => window.matchMedia(e).matches)) return;
@@ -390,7 +467,7 @@ function k(e, n, r = "swell", i = 4) {
 	]);
 }
 // src/effects/Noctiluca.tsx
-var A = m({
+var N = m({
 	follow: {
 		type: "motion",
 		default: "current",
@@ -426,7 +503,7 @@ var A = m({
 		label: "夜光虫の量"
 	}
 });
-function j({ follow: e = "current", trail: t = "swell", strength: i = 1, size: s = 1, density: c = 1, className: l, allowTouch: u, allowReducedMotion: f, demo: p, still: m }) {
+function P({ follow: e = "current", trail: t = "swell", strength: i = 1, size: s = 1, density: c = 1, className: l, allowTouch: u, allowReducedMotion: f, demo: p, still: m }) {
 	let h = r(null), g = d(h, {
 		follow: e,
 		trail: t,
@@ -435,10 +512,10 @@ function j({ follow: e = "current", trail: t = "swell", strength: i = 1, size: s
 		demo: p,
 		still: m
 	});
-	k(h, g && !p && !m, "swell", 4);
+	M(h, g && !p && !m, "swell", 4);
 	let _ = n(() => ({
-		"--nf-noctiluca-dots-a": O(293, Math.round(130 * c), 3, [.9, 2.4]),
-		"--nf-noctiluca-dots-b": O(409, Math.round(150 * c), 11, [.7, 1.8]),
+		"--nf-noctiluca-dots-a": j(293, Math.round(130 * c), 3, [.9, 2.4]),
+		"--nf-noctiluca-dots-b": j(409, Math.round(150 * c), 11, [.7, 1.8]),
 		"--nf-effect-strength": i,
 		"--nf-effect-size": s
 	}), [
@@ -463,13 +540,13 @@ function j({ follow: e = "current", trail: t = "swell", strength: i = 1, size: s
 		]
 	});
 }
-var M = _({
+var F = _({
 	name: "noctiluca",
 	title: "Noctiluca",
 	nameJa: "夜光虫",
 	description: "ポインタがかき混ぜた水が光る。",
-	component: j,
-	params: A,
+	component: P,
+	params: N,
 	presets: [
 		{
 			id: "nagisa",
@@ -503,7 +580,7 @@ var M = _({
 	theme: "ocean",
 	bestMode: "dark",
 	primitives: ["pointerFollow"]
-}), N = m({
+}), I = m({
 	follow: {
 		type: "motion",
 		default: "swell",
@@ -534,7 +611,7 @@ var M = _({
 		label: "木漏れ日の量"
 	}
 });
-function P({ follow: e = "swell", strength: t = 1, size: i = 1, density: s = 1, className: c, allowTouch: l, allowReducedMotion: u, demo: f, still: p }) {
+function L({ follow: e = "swell", strength: t = 1, size: i = 1, density: s = 1, className: c, allowTouch: l, allowReducedMotion: u, demo: f, still: p }) {
 	let m = r(null), h = d(m, {
 		follow: e,
 		allowTouch: l,
@@ -542,10 +619,10 @@ function P({ follow: e = "swell", strength: t = 1, size: i = 1, density: s = 1, 
 		demo: f,
 		still: p
 	});
-	k(m, h && !f && !p, "swell", 5);
+	M(m, h && !f && !p, "swell", 5);
 	let g = n(() => ({
-		"--nf-komorebi-flecks": O(331, Math.round(46 * s), 7, [3, 11]),
-		"--nf-komorebi-leaves": O(467, 38, 19, [10, 26]),
+		"--nf-komorebi-flecks": j(331, Math.round(46 * s), 7, [3, 11]),
+		"--nf-komorebi-leaves": j(467, 38, 19, [10, 26]),
 		"--nf-effect-strength": t,
 		"--nf-effect-size": i
 	}), [
@@ -570,13 +647,13 @@ function P({ follow: e = "swell", strength: t = 1, size: i = 1, density: s = 1, 
 		]
 	});
 }
-var F = _({
+var R = _({
 	name: "komorebi",
 	title: "Komorebi",
 	nameJa: "木漏れ日",
 	description: "葉の影ごしの光がポインタを追う。dark では窯の灯り。",
-	component: P,
-	params: N,
+	component: L,
+	params: I,
 	presets: [{
 		id: "gogo",
 		label: "午後",
@@ -599,7 +676,7 @@ var F = _({
 	theme: "base",
 	bestMode: "dark",
 	primitives: ["pointerFollow"]
-}), I = m({
+}), z = m({
 	frequency: {
 		type: "range",
 		min: .1,
@@ -646,8 +723,8 @@ var F = _({
 		default: "swell",
 		label: "光の減衰"
 	}
-}), L = 1400, R = .1, ee = .9, te = .9, z = 30, ne = { last: -Infinity }, re = 2600, ie = .18;
-function ae(e, t, n, r, i = performance.now()) {
+}), ee = 1400, B = .1, te = .9, ne = .9, V = 30, re = { last: -Infinity }, ie = 2600, ae = .18;
+function oe(e, t, n, r, i = performance.now()) {
 	let a = n ? n.x + (Math.random() - .5) * e * .2 : e * (.1 + Math.random() * .8), o = t * (.06 + Math.random() * .18), s = Array.from({ length: 5 }, () => [
 		(Math.random() - .5) * e * .35,
 		(Math.random() - .3) * t * .2,
@@ -658,11 +735,11 @@ function ae(e, t, n, r, i = performance.now()) {
 			x: n.x + (Math.random() - .5) * 90,
 			y: Math.min(t, n.y + 10 + Math.random() * 50)
 		};
-		l = se({
+		l = ce({
 			x: a,
 			y: o
 		}, e, r, !0);
-	} else Math.random() < .4 && (l = se({
+	} else Math.random() < .4 && (l = ce({
 		x: a,
 		y: o
 	}, {
@@ -678,7 +755,7 @@ function ae(e, t, n, r, i = performance.now()) {
 		bolt: l
 	};
 }
-function oe(e, t, n, r) {
+function se(e, t, n, r) {
 	let i = [e, t], a = Math.hypot(t.x - e.x, t.y - e.y) * r;
 	for (let e = 0; e < n; e++) {
 		let e = [i[0]];
@@ -693,11 +770,11 @@ function oe(e, t, n, r) {
 	}
 	return i;
 }
-function se(e, t, n, r) {
-	let i = oe(e, t, 6, .22), a = [], o = Math.round(n * (r ? 5 : 3));
+function ce(e, t, n, r) {
+	let i = se(e, t, 6, .22), a = [], o = Math.round(n * (r ? 5 : 3));
 	for (let n = 0; n < o; n++) {
 		let n = i[Math.floor((.15 + Math.random() * .6) * i.length)], r = Math.hypot(t.x - e.x, t.y - e.y) * (.15 + Math.random() * .3), o = t.x - e.x, s = Math.atan2(t.y - e.y, o) + (Math.random() < .5 ? -1 : 1) * (.4 + Math.random() * .6);
-		a.push(oe(n, {
+		a.push(se(n, {
 			x: n.x + Math.cos(s) * r,
 			y: n.y + Math.sin(s) * r
 		}, 4, .3));
@@ -708,8 +785,8 @@ function se(e, t, n, r) {
 		near: r
 	};
 }
-function B({ className: e, allowTouch: n, allowReducedMotion: i, demo: o, still: s, ...c }) {
-	let l = g(I, c), u = r(null), d = r([]), f = r(null), p = r(null), m = r(null), [h, _] = x(u, {
+function le({ className: e, allowTouch: n, allowReducedMotion: i, demo: o, still: s, ...c }) {
+	let l = g(z, c), u = r(null), d = r([]), f = r(null), p = r(null), m = r(null), [h, _] = x(u, {
 		count: 0,
 		follow: l.interaction ? l.motion : !1,
 		allowTouch: n,
@@ -723,7 +800,7 @@ function B({ className: e, allowTouch: n, allowReducedMotion: i, demo: o, still:
 			f.current = t;
 			let n = `${Math.round(t.width)}x${Math.round(t.height)}|${l.branches}`;
 			if (t.still && p.current?.key !== n) {
-				let e = ae(t.width, t.height, {
+				let e = oe(t.width, t.height, {
 					x: t.width * .7,
 					y: t.height * .6
 				}, l.branches, 0);
@@ -732,9 +809,9 @@ function B({ className: e, allowTouch: n, allowReducedMotion: i, demo: o, still:
 					key: n
 				};
 			}
-			let r = t.still && p.current ? p.current.t0 + z : performance.now(), i = t.duration(l.motion) * te, a = (e, t) => e.pulses.reduce((n, i) => {
+			let r = t.still && p.current ? p.current.t0 + V : performance.now(), i = t.duration(l.motion) * ne, a = (e, t) => e.pulses.reduce((n, i) => {
 				let a = r - e.t0 - i;
-				return a < 0 ? n : Math.max(n, a < z ? a / z : Math.exp(-(a - z) / t));
+				return a < 0 ? n : Math.max(n, a < V ? a / V : Math.exp(-(a - V) / t));
 			}, 0), s = t.color(l.color), c = T(s, 0), u = t.still && p.current ? [p.current] : d.current = d.current.filter((e) => r - e.t0 < e.pulses[e.pulses.length - 1] + i * 7);
 			if (o) {
 				let e = [...u].reverse().find((e) => e.bolt);
@@ -744,13 +821,13 @@ function B({ className: e, allowTouch: n, allowReducedMotion: i, demo: o, still:
 				let r = a(n, i);
 				if (r > .002) {
 					let i = Math.max(t.width, t.height) * .5;
-					e.globalAlpha = R * l.intensity * r * .5, e.drawImage(c, n.cx - i, n.cy - i, i * 2, i * 2);
-					for (let [t, i, a] of n.lumps) e.globalAlpha = R * l.intensity * r * .1, e.drawImage(c, n.cx + t - a, n.cy + i - a, a * 2, a * 2);
+					e.globalAlpha = B * l.intensity * r * .5, e.drawImage(c, n.cx - i, n.cy - i, i * 2, i * 2);
+					for (let [t, i, a] of n.lumps) e.globalAlpha = B * l.intensity * r * .1, e.drawImage(c, n.cx + t - a, n.cy + i - a, a * 2, a * 2);
 				}
 				if (n.bolt) {
-					let t = o && n === m.current ? Math.max(a(n, i * 1.8), ie) : a(n, i * 1.8);
+					let t = o && n === m.current ? Math.max(a(n, i * 1.8), ae) : a(n, i * 1.8);
 					if (t < .002) continue;
-					let r = ee * l.intensity * t * (n.bolt.near ? 1 : .5);
+					let r = te * l.intensity * t * (n.bolt.near ? 1 : .5);
 					e.strokeStyle = s, e.lineJoin = "round", e.lineCap = "round";
 					let c = (t, n, r) => {
 						e.globalAlpha = r, e.lineWidth = n, e.beginPath(), t.forEach((t, n) => n ? e.lineTo(t.x, t.y) : e.moveTo(t.x, t.y)), e.stroke();
@@ -768,13 +845,13 @@ function B({ className: e, allowTouch: n, allowReducedMotion: i, demo: o, still:
 		if (!e || !h || s) return;
 		let t = (t) => {
 			let n = performance.now();
-			if (n - ne.last < L) return;
-			ne.last = n;
+			if (n - re.last < ee) return;
+			re.last = n;
 			let { width: r, height: i } = e.getBoundingClientRect(), a = f.current;
-			d.current.push(ae(r, i, t ?? (b && a?.pointer.active ? a.pointer : void 0), y)), _.current?.wake();
+			d.current.push(oe(r, i, t ?? (b && a?.pointer.active ? a.pointer : void 0), y)), _.current?.wake();
 		}, r, a = D({
-			mean: o ? re : 9e3 - v * 6800,
-			min: L,
+			mean: o ? ie : 9e3 - v * 6800,
+			min: ee,
 			onEvent: () => {
 				t(r), r = void 0;
 			}
@@ -811,13 +888,13 @@ function B({ className: e, allowTouch: n, allowReducedMotion: i, demo: o, still:
 		"aria-hidden": "true"
 	});
 }
-var ce = _({
+var ue = _({
 	name: "inazuma",
 	title: "Inazuma",
 	nameJa: "稲妻",
 	description: "遠くの雲間がときどき光り、ポインタの近くに稲光が走る。",
-	component: B,
-	params: I,
+	component: le,
+	params: z,
 	presets: [
 		{
 			id: "enrai",
@@ -846,10 +923,10 @@ var ce = _({
 	],
 	contrast: (e) => [{
 		role: e.color,
-		alpha: R * e.intensity
+		alpha: B * e.intensity
 	}, {
 		role: e.color,
-		alpha: ee * e.intensity
+		alpha: te * e.intensity
 	}],
 	theme: "ocean",
 	bestMode: "dark",
@@ -859,7 +936,7 @@ var ce = _({
 		"pointerFollow",
 		"pointerRipple"
 	]
-}), V = m({
+}), de = m({
 	density: {
 		type: "range",
 		min: .05,
@@ -922,10 +999,10 @@ var ce = _({
 		default: "current",
 		label: "ポインタの追従"
 	}
-}), le = 1900, ue = 700, de = 120, H = .45;
-function U({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still: o, ...s }) {
-	let c = g(V, s), l = r(null), u, d, f = !1, [p] = x(l, {
-		count: (e) => Math.min(ue, e.width * e.height / le * c.density),
+}), fe = 1900, pe = 700, me = 120, he = .45;
+function H({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still: o, ...s }) {
+	let c = g(de, s), l = r(null), u, d, f = !1, [p] = x(l, {
+		count: (e) => Math.min(pe, e.width * e.height / fe * c.density),
 		follow: c.interaction ? c.motion : !1,
 		allowTouch: t,
 		allowReducedMotion: n,
@@ -950,7 +1027,7 @@ function U({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still:
 		update: (e, t) => {
 			let { dt: n, pointer: r } = t;
 			if (e.phase += n * (.6 + e.depth * .5), c.interaction && r.active) {
-				let t = e.x - r.x, i = e.y - r.y, a = Math.hypot(t, i) || 1, o = de * (.6 + e.depth * .6);
+				let t = e.x - r.x, i = e.y - r.y, a = Math.hypot(t, i) || 1, o = me * (.6 + e.depth * .6);
 				if (a < o) {
 					let s = (1 - a / o) ** 2;
 					e.vx += t / a * s * 900 * n + r.vx * s * 2.2 * n, e.vy += i / a * s * 500 * n + r.vy * s * 1.2 * n;
@@ -965,7 +1042,7 @@ function U({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still:
 			if (!u) return;
 			let n = (.4 + t.depth * .6) * c.opacity, r = t.r * 2.4;
 			if (d) {
-				e.globalAlpha = n * H;
+				e.globalAlpha = n * he;
 				let i = r * 1.35;
 				e.drawImage(d, t.x - i, t.y - i + .5, i * 2, i * 2), e.globalAlpha = Math.min(1, n * 1.3);
 			} else e.globalAlpha = n;
@@ -983,13 +1060,13 @@ function U({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still:
 		"aria-hidden": "true"
 	});
 }
-var fe = _({
+var ge = _({
 	name: "yuki",
 	title: "Yuki",
 	nameJa: "雪",
 	description: "大きさと速さの違う雪。ポインタの周りで風に流れる。",
-	component: U,
-	params: V,
+	component: H,
+	params: de,
 	presets: [
 		{
 			id: "konayuki",
@@ -1027,7 +1104,7 @@ var fe = _({
 	],
 	contrast: (e, t) => t === "light" ? [{
 		role: e.color,
-		alpha: e.opacity * H
+		alpha: e.opacity * he
 	}] : [{
 		role: e.color,
 		alpha: e.opacity
@@ -1037,7 +1114,7 @@ var fe = _({
 		mode: "dark"
 	},
 	primitives: ["particleField", "pointerFollow"]
-}), W = m({
+}), U = m({
 	density: {
 		type: "range",
 		min: .05,
@@ -1114,20 +1191,20 @@ var fe = _({
 		default: "swell",
 		label: "波紋の速さ"
 	}
-}), pe = 2200, me = 500, he = 10, ge = [
+}), _e = 2200, ve = 500, ye = 10, be = [
 	0,
 	.16,
 	.32
-], _e = 1.6, G = (e) => e === "light" ? 1.4 : 1, ve = (e) => {
+], xe = 1.6, W = (e) => e === "light" ? 1.4 : 1, Se = (e) => {
 	let t = Math.sin(e * .41) * .5 + Math.sin(e * .17 + 1.3) * .35 + Math.sin(e * .07 + 4) * .15;
 	return .2 + .8 * Math.min(1, Math.max(0, t * .5 + .55));
 };
-function K({ className: e, allowTouch: n, allowReducedMotion: i, demo: o, still: s, ...c }) {
-	let l = g(W, c), u = r(null), d = r([]), f = l.angle * Math.PI / 180, p = {
+function G({ className: e, allowTouch: n, allowReducedMotion: i, demo: o, still: s, ...c }) {
+	let l = g(U, c), u = r(null), d = r([]), f = l.angle * Math.PI / 180, p = {
 		x: Math.sin(f),
 		y: Math.cos(f)
 	}, [m, h] = x(u, {
-		count: (e) => Math.min(me, e.width * e.height / pe * l.density),
+		count: (e) => Math.min(ve, e.width * e.height / _e * l.density),
 		follow: !1,
 		allowTouch: n,
 		allowReducedMotion: i,
@@ -1149,19 +1226,19 @@ function K({ className: e, allowTouch: n, allowReducedMotion: i, demo: o, still:
 			return e.x += p.x * n, e.y += p.y * n, e.y < t.height + 60;
 		},
 		draw: (e, t, n) => {
-			let r = l.intermittent ? ve(n.time) : 1, i = Math.min(1, (r - t.k) * 6);
+			let r = l.intermittent ? Se(n.time) : 1, i = Math.min(1, (r - t.k) * 6);
 			if (i <= 0) return;
 			let a = (10 + t.depth * 24) * l.length;
-			e.globalAlpha = Math.min(1, (.3 + t.depth * .7) * l.opacity * i * G(n.mode)), e.lineWidth = .6 + t.depth * .8, e.beginPath(), e.moveTo(t.x, t.y), e.lineTo(t.x - p.x * a, t.y - p.y * a), e.stroke();
+			e.globalAlpha = Math.min(1, (.3 + t.depth * .7) * l.opacity * i * W(n.mode)), e.lineWidth = .6 + t.depth * .8, e.beginPath(), e.moveTo(t.x, t.y), e.lineTo(t.x - p.x * a, t.y - p.y * a), e.stroke();
 		},
 		after: (e, t) => {
-			let n = performance.now(), r = t.duration(l.motion) * he, i = d.current = d.current.filter((e) => n - e.t0 < r * 1.4);
+			let n = performance.now(), r = t.duration(l.motion) * ye, i = d.current = d.current.filter((e) => n - e.t0 < r * 1.4);
 			e.strokeStyle = t.color(l.color), e.lineWidth = 1;
-			for (let a of i) for (let i of ge) {
+			for (let a of i) for (let i of be) {
 				let o = (n - a.t0) / r - i;
 				if (o <= 0 || o >= 1) continue;
 				let s = (6 + (1 - (1 - o) ** 3) * 90) * a.scale;
-				e.globalAlpha = (1 - o) ** 2 * Math.min(1, l.opacity * _e * G(t.mode)) * (1 - i), e.beginPath(), e.ellipse(a.x, a.y, s, s * .4, 0, 0, Math.PI * 2), e.stroke();
+				e.globalAlpha = (1 - o) ** 2 * Math.min(1, l.opacity * xe * W(t.mode)) * (1 - i), e.beginPath(), e.ellipse(a.x, a.y, s, s * .4, 0, 0, Math.PI * 2), e.stroke();
 			}
 			return i.length > 0;
 		}
@@ -1213,13 +1290,13 @@ function K({ className: e, allowTouch: n, allowReducedMotion: i, demo: o, still:
 		"aria-hidden": "true"
 	});
 }
-var ye = _({
+var Ce = _({
 	name: "shigure",
 	title: "Shigure",
 	nameJa: "時雨",
 	description: "細い雨筋と、押した場所に広がる波紋。",
-	component: K,
-	params: W,
+	component: G,
+	params: U,
 	presets: [
 		{
 			id: "shigure",
@@ -1255,7 +1332,7 @@ var ye = _({
 	],
 	contrast: (e, t) => [{
 		role: e.color,
-		alpha: Math.min(1, e.opacity * _e * G(t))
+		alpha: Math.min(1, e.opacity * xe * W(t))
 	}],
 	gallery: {
 		theme: "ocean",
@@ -1266,7 +1343,7 @@ var ye = _({
 		"pointerRipple",
 		"ambientTimer"
 	]
-}), q = m({
+}), K = m({
 	count: {
 		type: "range",
 		min: 3,
@@ -1341,12 +1418,12 @@ var ye = _({
 		default: "swell",
 		label: "ポインタの追従"
 	}
-}), J = Math.PI * 2, be = .4, xe = 2.6, Se = (e) => e === "light" ? 1.6 : 1, Y = 40, Ce = (e) => {
+}), q = Math.PI * 2, we = .4, Te = 2.6, Ee = (e) => e === "light" ? 1.6 : 1, J = 40, De = (e) => {
 	let t = (e) => e * e * (3 - 2 * e);
 	return e < .18 ? t(e / .18) : e < .55 ? 1 - t((e - .18) / .37) : 0;
 };
-function X({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still: o, ...s }) {
-	let c = g(q, s), l = r(null), u, d, f = {
+function Y({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still: o, ...s }) {
+	let c = g(K, s), l = r(null), u, d, f = {
 		r: 0,
 		psi: 0
 	}, p = [], [m] = x(l, {
@@ -1357,15 +1434,15 @@ function X({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still:
 		demo: i,
 		still: o,
 		create: (e) => ({
-			x: Y + Math.random() * Math.max(1, e.width - 80),
-			y: Y + Math.random() * Math.max(1, e.height - 80),
+			x: J + Math.random() * Math.max(1, e.width - 80),
+			y: J + Math.random() * Math.max(1, e.height - 80),
 			vx: 0,
 			vy: 0,
-			heading: Math.random() * J,
+			heading: Math.random() * q,
 			turn: 0,
 			phase: Math.random(),
 			rate: .85 + Math.random() * .3,
-			orbit: Math.random() * J,
+			orbit: Math.random() * q,
 			orbitR: 36 + Math.random() * 70,
 			glow: 0
 		}),
@@ -1373,7 +1450,7 @@ function X({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still:
 			let n = t.color(c.color);
 			u = T(n, .02), d = T(n, .45);
 			let r = 0, i = 0;
-			for (let e of p) r += Math.cos(e.phase * J), i += Math.sin(e.phase * J);
+			for (let e of p) r += Math.cos(e.phase * q), i += Math.sin(e.phase * q);
 			let a = p.length || 1;
 			f = {
 				r: Math.hypot(r, i) / a,
@@ -1383,23 +1460,23 @@ function X({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still:
 		update: (e, t) => {
 			let { dt: n, pointer: r } = t;
 			p.push(e);
-			let i = c.sync * 1.6 * f.r * Math.sin(f.psi - e.phase * J);
-			e.phase = (e.phase + n * (e.rate / c.blink + i / J)) % 1, e.phase < 0 && (e.phase += 1), e.glow = t.still ? .3 + (e.rate - .85) / .3 * .7 : Ce(e.phase), e.turn += (Math.random() - .5) * n * 6, e.turn *= Math.exp(-n * 1.5), e.heading += e.turn * n;
+			let i = c.sync * 1.6 * f.r * Math.sin(f.psi - e.phase * q);
+			e.phase = (e.phase + n * (e.rate / c.blink + i / q)) % 1, e.phase < 0 && (e.phase += 1), e.glow = t.still ? .3 + (e.rate - .85) / .3 * .7 : De(e.phase), e.turn += (Math.random() - .5) * n * 6, e.turn *= Math.exp(-n * 1.5), e.heading += e.turn * n;
 			let a = 16 * c.speed, o = Math.cos(e.heading) * a, s = Math.sin(e.heading) * a * .7;
 			if (c.attraction > 0 && r.active) {
 				e.orbit += n * (.35 + c.speed * .3);
 				let t = r.x + Math.cos(e.orbit) * e.orbitR - e.x, i = r.y + Math.sin(e.orbit) * e.orbitR * .7 - e.y, a = Math.hypot(t, i) || 1, l = Math.min(a * .9, 70 * (.5 + c.speed)) * c.attraction;
 				o = o * (1 - c.attraction * .6) + t / a * l, s = s * (1 - c.attraction * .6) + i / a * l;
 			}
-			e.x < Y && (o += (Y - e.x) * .8), e.x > t.width - Y && (o -= (e.x - t.width + Y) * .8), e.y < Y && (s += (Y - e.y) * .8), e.y > t.height - Y && (s -= (e.y - t.height + Y) * .8);
+			e.x < J && (o += (J - e.x) * .8), e.x > t.width - J && (o -= (e.x - t.width + J) * .8), e.y < J && (s += (J - e.y) * .8), e.y > t.height - J && (s -= (e.y - t.height + J) * .8);
 			let l = Math.min(1, n * 1.4);
 			return e.vx += (o - e.vx) * l, e.vy += (s - e.vy) * l, e.x += e.vx * n, e.y += e.vy * n, !0;
 		},
 		draw: (e, t, n) => {
 			if (!u || !d) return;
 			let r = t.glow, i = 22 * c.size * (.6 + .4 * r);
-			e.globalAlpha = Math.min(1, be * r * c.opacity * Se(n.mode)), e.drawImage(u, t.x - i, t.y - i, i * 2, i * 2);
-			let a = xe * c.size;
+			e.globalAlpha = Math.min(1, we * r * c.opacity * Ee(n.mode)), e.drawImage(u, t.x - i, t.y - i, i * 2, i * 2);
+			let a = Te * c.size;
 			e.globalAlpha = (.12 + .88 * r) * c.opacity, e.drawImage(d, t.x - a, t.y - a, a * 2, a * 2);
 		}
 	});
@@ -1414,13 +1491,13 @@ function X({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still:
 		"aria-hidden": "true"
 	});
 }
-var we = _({
+var Oe = _({
 	name: "hotaru",
 	title: "Hotaru",
 	nameJa: "蛍",
 	description: "ゆっくり明滅しながら漂い、ポインタに寄ってくる光。",
-	component: X,
-	params: q,
+	component: Y,
+	params: K,
 	presets: [
 		{
 			id: "yoi",
@@ -1452,15 +1529,15 @@ var we = _({
 	],
 	contrast: (e, t) => [{
 		role: e.color,
-		alpha: Math.min(1, be * e.opacity * Se(t))
-	}, ...xe * e.size >= 3 ? [{
+		alpha: Math.min(1, we * e.opacity * Ee(t))
+	}, ...Te * e.size >= 3 ? [{
 		role: e.color,
 		alpha: e.opacity
 	}] : []],
 	theme: "ocean",
 	bestMode: "dark",
 	primitives: ["particleField", "pointerFollow"]
-}), Z = m({
+}), X = m({
 	density: {
 		type: "range",
 		min: .05,
@@ -1531,13 +1608,13 @@ var we = _({
 		default: "current",
 		label: "ポインタの追従"
 	}
-}), Te = 4200, Ee = 320, De = 140;
-function Oe(e) {
+}), ke = 4200, Ae = 320, je = 140;
+function Me(e) {
 	e.beginPath(), e.moveTo(0, 0), e.bezierCurveTo(.25, -.42, .78, -.4, .94, -.12), e.lineTo(.84, 0), e.lineTo(.94, .12), e.bezierCurveTo(.78, .4, .25, .42, 0, 0), e.closePath();
 }
-function Q({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still: o, ...s }) {
-	let c = g(Z, s), l = r(null), [u] = x(l, {
-		count: (e) => Math.min(Ee, e.width * e.height / Te * c.density),
+function Z({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still: o, ...s }) {
+	let c = g(X, s), l = r(null), [u] = x(l, {
+		count: (e) => Math.min(Ae, e.width * e.height / ke * c.density),
 		follow: c.interaction ? c.motion : !1,
 		allowTouch: t,
 		allowReducedMotion: n,
@@ -1566,8 +1643,8 @@ function Q({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still:
 			let { dt: n, pointer: r } = t, i = c.flutter;
 			if (e.phase += n * (.8 + e.depth * .6), e.angle += e.spin * n * (.4 + i), e.flip += e.flipRate * n * (.3 + i), c.interaction && r.active) {
 				let t = e.x - r.x, i = e.y - r.y, a = Math.hypot(t, i) || 1;
-				if (a < De) {
-					let o = (1 - a / De) ** 2;
+				if (a < je) {
+					let o = (1 - a / je) ** 2;
 					e.vx += (r.vx * 2.4 - i / a * 220 + t / a * 160) * o * n, e.vy += (r.vy * 2.4 + t / a * 220 + i / a * 100 - 120) * o * n, e.spin += (Math.random() - .5) * o * 6 * n;
 				}
 			}
@@ -1578,7 +1655,7 @@ function Q({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still:
 		},
 		draw: (e, t) => {
 			let n = Math.cos(t.flip);
-			e.globalAlpha = (.45 + t.depth * .55) * c.opacity * (n < 0 ? .75 : 1), e.save(), e.translate(t.x, t.y), e.rotate(t.angle), e.scale(t.len, t.len * Math.max(.15, Math.abs(n))), Oe(e), e.fill(), e.restore();
+			e.globalAlpha = (.45 + t.depth * .55) * c.opacity * (n < 0 ? .75 : 1), e.save(), e.translate(t.x, t.y), e.rotate(t.angle), e.scale(t.len, t.len * Math.max(.15, Math.abs(n))), Me(e), e.fill(), e.restore();
 		}
 	});
 	return /* @__PURE__ */ a("div", {
@@ -1592,13 +1669,13 @@ function Q({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still:
 		"aria-hidden": "true"
 	});
 }
-var ke = _({
+var Ne = _({
 	name: "hanafubuki",
 	title: "Hanafubuki",
 	nameJa: "花吹雪",
 	description: "風に舞う花びら。ポインタの風で巻き上がる。",
-	component: Q,
-	params: Z,
+	component: Z,
+	params: X,
 	presets: [
 		{
 			id: "chirisome",
@@ -1637,35 +1714,265 @@ var ke = _({
 		mode: "dark"
 	},
 	primitives: ["particleField", "pointerFollow"]
-}), Ae = {
-	noctiluca: j,
-	komorebi: P,
-	inazuma: B,
-	yuki: U,
-	shigure: K,
-	hotaru: X,
-	hanafubuki: Q
-}, $ = [
-	M,
-	F,
-	ce,
-	fe,
-	ye,
-	we,
-	ke
-];
-function je(e) {
-	return $.find((t) => t.name === e);
+}), Q = m({
+	horizon: {
+		type: "range",
+		min: .3,
+		max: 1,
+		step: .05,
+		default: .75,
+		label: "地平の高さ（上 0 〜 下 1）"
+	},
+	band: {
+		type: "range",
+		min: .15,
+		max: .8,
+		step: .05,
+		default: .6,
+		label: "帯の幅"
+	},
+	amplitude: {
+		type: "range",
+		min: 1,
+		max: 14,
+		step: 1,
+		default: 5,
+		label: "揺らぎ",
+		unit: "px"
+	},
+	scale: {
+		type: "range",
+		min: .5,
+		max: 2,
+		step: .1,
+		default: 1,
+		label: "揺らぎの大きさ"
+	},
+	speed: {
+		type: "range",
+		min: .3,
+		max: 2,
+		step: .1,
+		default: 1,
+		label: "速さ"
+	},
+	opacity: {
+		type: "range",
+		min: .1,
+		max: .6,
+		step: .05,
+		default: .25,
+		label: "濃さ"
+	},
+	color: {
+		type: "role",
+		options: [
+			"on-surface-variant",
+			"outline",
+			"effect-ember",
+			"effect-sunlight",
+			"tertiary",
+			"secondary"
+		],
+		default: "effect-ember",
+		label: "空気の色"
+	},
+	warmth: {
+		type: "range",
+		min: 0,
+		max: .6,
+		step: .05,
+		default: 0,
+		label: "暖かさ（ember を混ぜる）"
+	},
+	lines: {
+		type: "role",
+		options: [
+			"outline",
+			"on-surface-variant",
+			"primary",
+			"tertiary"
+		],
+		default: "outline",
+		label: "地平の線の色"
+	},
+	mirage: {
+		type: "boolean",
+		default: !1,
+		label: "逃げ水（地面の光る帯）"
+	}
+}), Pe = [[-.05, 1], [.4, .5]], Fe = [
+	[-.4, .08],
+	[-.12, .14],
+	[.22, .2]
+], Ie = .7, Le = {
+	light: 1.2,
+	dark: 1
+}, Re = .9, ze = 1.2, Be = (e, t, n) => {
+	if (!/^#[0-9a-f]{6}$/i.test(e) || !/^#[0-9a-f]{6}$/i.test(t)) return e;
+	let r = (e, t) => parseInt(e.slice(1 + t * 2, 3 + t * 2), 16);
+	return "#" + [
+		0,
+		1,
+		2
+	].map((i) => Math.round(r(e, i) * (1 - n) + r(t, i) * n).toString(16).padStart(2, "0")).join("");
+}, Ve = (e) => e === "light" ? "surface" : "effect-sunlight", $ = (e, t) => /^#[0-9a-f]{6}$/i.test(e) ? `${e}${Math.round(Math.min(1, Math.max(0, t)) * 255).toString(16).padStart(2, "0")}` : e;
+function He({ className: e, allowTouch: t, allowReducedMotion: n, demo: i, still: o, ...s }) {
+	let c = g(Q, s), l = r(null), u = (e, t) => t.color(e), d = A(l, {
+		allowTouch: t,
+		allowReducedMotion: n,
+		still: o,
+		amplitude: c.amplitude,
+		amplitudeY: c.amplitude * .6,
+		wavelengthY: 180 * c.scale,
+		wavelength: 44 * c.scale,
+		speed: c.speed * (i ? 1.2 : 1),
+		profile: (e) => {
+			let t = Math.abs(e - c.horizon) / Math.max(.05, c.band);
+			return Math.max(0, 1 - t * t);
+		},
+		source: (e, t) => {
+			let n = t.height * c.horizon, r = t.height * c.band / 2, i = e.createLinearGradient(0, n - r, 0, Math.min(t.height, n + r)), a = Be(u(c.color, t), u("effect-ember", t), c.warmth), o = Math.min(1, c.opacity * Le[t.mode]);
+			for (let [e, t] of [
+				[0, 0],
+				[.2, .12],
+				[.38, .5],
+				[.55, .92],
+				[.65, 1],
+				[.78, .6],
+				[.9, .18],
+				[1, 0]
+			]) i.addColorStop(e, $(a, o * t));
+			e.fillStyle = i, e.fillRect(0, n - r, t.width, 2 * r);
+			let s = u(Ve(t.mode), t);
+			for (let [i, a] of Fe) {
+				let o = n + i * r, l = Math.max(2, a * r), u = e.createLinearGradient(0, o - l, 0, o + l);
+				u.addColorStop(0, $(s, 0)), u.addColorStop(.5, $(s, Math.min(1, c.opacity * Ie))), u.addColorStop(1, $(s, 0)), e.fillStyle = u, e.fillRect(0, o - l, t.width, 2 * l);
+			}
+			e.fillStyle = u(c.lines, t);
+			for (let [i, a] of Pe) {
+				let o = n + i * r;
+				o < 0 || o > t.height || (e.globalAlpha = Math.min(1, c.opacity * Re * a), e.fillRect(0, Math.round(o), t.width, 1));
+			}
+			if (c.mirage) {
+				e.globalAlpha = Math.min(1, c.opacity * ze), e.fillStyle = u("effect-sunlight", t);
+				let i = n + r * .18, a = Math.max(2, r * .1);
+				for (let n = -40; n < t.width; n += 260) e.fillRect(n + 30, i, 180, a);
+			}
+			e.globalAlpha = 1;
+		}
+	});
+	return /* @__PURE__ */ a("div", {
+		ref: l,
+		className: [
+			"nf-effect",
+			"nf-kagerou",
+			e
+		].filter(Boolean).join(" "),
+		"data-enabled": d || void 0,
+		"aria-hidden": "true"
+	});
 }
-function Me() {
+var Ue = _({
+	name: "kagerou",
+	title: "Kagerou",
+	nameJa: "陽炎",
+	description: "地平の上の空気が揺らぎ、線がゆがむ。逃げ水も。",
+	component: He,
+	params: Q,
+	presets: [
+		{
+			id: "haru",
+			label: "春の陽炎",
+			values: {}
+		},
+		{
+			id: "nigemizu",
+			label: "夏の逃げ水",
+			values: {
+				horizon: .9,
+				band: .3,
+				amplitude: 8,
+				speed: 1.4,
+				opacity: .15,
+				color: "effect-sunlight",
+				warmth: 0,
+				mirage: !0
+			}
+		},
+		{
+			id: "tooi-michi",
+			label: "遠い道",
+			values: {
+				horizon: .6,
+				band: .2,
+				amplitude: 3,
+				scale: .6,
+				speed: .7,
+				opacity: .25
+			}
+		}
+	],
+	contrast: (e, t) => [
+		{
+			role: e.color,
+			alpha: Math.min(1, e.opacity * Le[t]) * (1 - e.warmth)
+		},
+		{
+			role: "effect-ember",
+			alpha: Math.min(1, e.opacity * Le[t]) * e.warmth
+		},
+		{
+			role: Ve(t),
+			alpha: Math.min(1, e.opacity * Ie)
+		},
+		{
+			role: e.lines,
+			alpha: Math.min(1, e.opacity * Re)
+		},
+		...e.mirage ? [{
+			role: "effect-sunlight",
+			alpha: Math.min(1, e.opacity * ze)
+		}] : []
+	],
+	theme: "base",
+	bestMode: "light",
+	gallery: {
+		theme: "base",
+		mode: "light"
+	},
+	primitives: ["displacementField"]
+}), We = {
+	noctiluca: P,
+	komorebi: L,
+	inazuma: le,
+	yuki: H,
+	shigure: G,
+	hotaru: Y,
+	hanafubuki: Z,
+	kagerou: He
+}, Ge = [
+	F,
+	R,
+	ue,
+	ge,
+	Ce,
+	Oe,
+	Ne,
+	Ue
+];
+function Ke(e) {
+	return Ge.find((t) => t.name === e);
+}
+function qe() {
 	let { theme: t } = e();
 	if (t.effect) return {
 		name: t.effect,
-		Component: Ae[t.effect]
+		Component: We[t.effect]
 	};
 }
-function Ne() {
-	let e = Me();
+function Je() {
+	let e = qe();
 	return e ? /* @__PURE__ */ a(e.Component, {}) : null;
 }
-export { Q as Hanafubuki, X as Hotaru, B as Inazuma, P as Komorebi, j as Noctiluca, s as POINTER_FOLLOW_OFF, K as Shigure, Ne as ThemeEffect, U as Yuki, D as ambientTimer, _ as defineEffect, m as defineParams, $ as effectCatalog, f as effectColorRoles, Ae as effects, je as getEffectDefinition, T as glowSprite, Z as hanafubukiParams, q as hotaruParams, I as inazumaParams, N as komorebiParams, p as motionNames, A as noctilucaParams, h as paramDefaults, b as particleField, u as pointerFollow, E as pointerRipple, W as shigureParams, x as useParticleField, d as usePointerFollow, Me as useThemeEffect, g as withDefaults, V as yukiParams };
+export { Z as Hanafubuki, Y as Hotaru, le as Inazuma, He as Kagerou, L as Komorebi, P as Noctiluca, s as POINTER_FOLLOW_OFF, G as Shigure, Je as ThemeEffect, H as Yuki, D as ambientTimer, _ as defineEffect, m as defineParams, k as displacementField, Ge as effectCatalog, f as effectColorRoles, We as effects, Ke as getEffectDefinition, T as glowSprite, X as hanafubukiParams, K as hotaruParams, z as inazumaParams, Q as kagerouParams, I as komorebiParams, p as motionNames, N as noctilucaParams, h as paramDefaults, b as particleField, u as pointerFollow, E as pointerRipple, U as shigureParams, O as shimmer, A as useDisplacementField, x as useParticleField, d as usePointerFollow, qe as useThemeEffect, g as withDefaults, de as yukiParams };

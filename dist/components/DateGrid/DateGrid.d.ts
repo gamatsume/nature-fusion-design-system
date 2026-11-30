@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 export type DateLevel = 'full' | 'part' | 'zero';
-type LevelOrNone = DateLevel | 'none';
+/** none = a past day (or today) without a record; future = after `today`, without a record. */
+type LevelOrNone = DateLevel | 'none' | 'future';
 export interface DateGridProps {
     year: number;
     /** 1–12. */
@@ -18,12 +19,22 @@ export interface DateGridProps {
     levelLabels?: Partial<Record<LevelOrNone, string>>;
     /** Legend under the grid. Default: true. */
     legend?: boolean;
-    /** Days with a record (not none) become buttons; called with the day of the month. */
+    /**
+     * Days with a record (not none) become buttons; called with the day of the month.
+     * Keyboard: one Tab stop (selectedDay → today → first pickable day); arrows move between pickable days.
+     */
     onPickDay?: (day: number) => void;
+    /** Day of the month shown as selected (aria-selected) and focused first. With onPickDay. */
+    selectedDay?: number;
+    /**
+     * Called when focus moves to a pickable day (arrow keys, Tab, click), before Enter / Space picks it.
+     * For a preview of the focused day; onPickDay stays the confirmation.
+     */
+    onFocusDay?: (day: number) => void;
     /** Accessible name (and title) of a pickable day. Default: {month}月{day}日 {level name} (today: 今日). */
     dayLabel?: (day: number, level: DateLevel) => string;
     className?: string;
 }
 /** Month calendar: each day full / part / zero / none. With onPickDay, days with a record are buttons. */
-export declare function DateGrid({ year, month, values, caption, hideCaption, weekStart, today, levelLabels, legend, onPickDay, dayLabel, className, }: DateGridProps): import('react').JSX.Element;
+export declare function DateGrid({ year, month, values, caption, hideCaption, weekStart, today, levelLabels, legend, onPickDay, selectedDay, onFocusDay, dayLabel, className, }: DateGridProps): import('react').JSX.Element;
 export {};
