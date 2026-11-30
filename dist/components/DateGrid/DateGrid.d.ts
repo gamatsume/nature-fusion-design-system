@@ -18,8 +18,12 @@ export interface DateGridProps {
     levelLabels?: Partial<Record<LevelOrNone, string>>;
     /** Legend under the grid. Default: true. */
     legend?: boolean;
+    /** Days with a record (not none) become buttons; called with the day of the month. */
+    onPickDay?: (day: number) => void;
+    /** Accessible name (and title) of a pickable day. Default: {month}月{day}日 {level name} (today: 今日). */
+    dayLabel?: (day: number, level: DateLevel) => string;
     className?: string;
 }
-/** Month calendar: each day full / part / zero / none. */
-export declare function DateGrid({ year, month, values, caption, hideCaption, weekStart, today, levelLabels, legend, className }: DateGridProps): import('react').JSX.Element;
+/** Month calendar: each day full / part / zero / none. With onPickDay, days with a record are buttons. */
+export declare function DateGrid({ year, month, values, caption, hideCaption, weekStart, today, levelLabels, legend, onPickDay, dayLabel, className, }: DateGridProps): import('react').JSX.Element;
 export {};

@@ -13,7 +13,7 @@ export interface PanelProps {
      * default: framed. quiet: no frame, smaller title (reference, quotes).
      */
     emphasis?: PanelEmphasis;
-    /** Shown instead of the body when children is empty (null, false, []). */
+    /** Shown instead of the body when children is empty (null, false, []). Text (string / number) is wrapped in EmptyState; anything else is shown as is. */
     empty?: ReactNode;
     /** inline (default): the empty message joins the heading row; the panel is one line tall. block: in the body. */
     emptyLayout?: 'inline' | 'block';
