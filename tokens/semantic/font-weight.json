@@ -1,0 +1,17 @@
+{
+  "$description": "Semantic font weights outside the typescale roles (emphasis inside a role).",
+  "font-weight": {
+    "regular": {
+      "$value": "{font-weight.400}"
+    },
+    "medium": {
+      "$value": "{font-weight.500}"
+    },
+    "semibold": {
+      "$value": "{font-weight.600}"
+    },
+    "bold": {
+      "$value": "{font-weight.700}"
+    }
+  }
+}

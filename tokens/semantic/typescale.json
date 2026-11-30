@@ -1,0 +1,157 @@
+{
+  "$description": "Semantic type roles (M3-style). size may vary by breakpoint (sp / tablet / pc).",
+  "typescale": {
+    "display-lg": {
+      "size": {
+        "$value": {
+          "sp": "{font-size.64}",
+          "tablet": "{font-size.96}",
+          "pc": "{font-size.192}"
+        }
+      },
+      "line-height": {
+        "$value": "{line-height.120}"
+      },
+      "weight": {
+        "$value": "{font-weight.700}"
+      }
+    },
+    "display-md": {
+      "size": {
+        "$value": {
+          "sp": "{font-size.32}",
+          "tablet": "{font-size.64}",
+          "pc": "{font-size.96}"
+        }
+      },
+      "line-height": {
+        "$value": "{line-height.120}"
+      },
+      "weight": {
+        "$value": "{font-weight.700}"
+      }
+    },
+    "display-sm": {
+      "size": {
+        "$value": {
+          "sp": "{font-size.32}",
+          "tablet": "{font-size.32}",
+          "pc": "{font-size.64}"
+        }
+      },
+      "line-height": {
+        "$value": "{line-height.120}"
+      },
+      "weight": {
+        "$value": "{font-weight.700}"
+      }
+    },
+    "headline": {
+      "size": {
+        "$value": {
+          "sp": "{font-size.24}",
+          "tablet": "{font-size.32}",
+          "pc": "{font-size.32}"
+        }
+      },
+      "line-height": {
+        "$value": "{line-height.140}"
+      },
+      "weight": {
+        "$value": "{font-weight.700}"
+      }
+    },
+    "title-lg": {
+      "size": {
+        "$value": {
+          "sp": "{font-size.21}",
+          "tablet": "{font-size.24}",
+          "pc": "{font-size.24}"
+        }
+      },
+      "line-height": {
+        "$value": "{line-height.150}"
+      },
+      "weight": {
+        "$value": "{font-weight.700}"
+      }
+    },
+    "title-md": {
+      "size": {
+        "$value": "{font-size.21}"
+      },
+      "line-height": {
+        "$value": "{line-height.150}"
+      },
+      "weight": {
+        "$value": "{font-weight.700}"
+      }
+    },
+    "body-lg": {
+      "size": {
+        "$value": "{font-size.21}"
+      },
+      "line-height": {
+        "$value": "{line-height.170}"
+      },
+      "weight": {
+        "$value": "{font-weight.400}"
+      }
+    },
+    "body-md": {
+      "size": {
+        "$value": "{font-size.16}"
+      },
+      "line-height": {
+        "$value": "{line-height.170}"
+      },
+      "weight": {
+        "$value": "{font-weight.400}"
+      }
+    },
+    "body-sm": {
+      "size": {
+        "$value": "{font-size.14}"
+      },
+      "line-height": {
+        "$value": "{line-height.170}"
+      },
+      "weight": {
+        "$value": "{font-weight.400}"
+      }
+    },
+    "label-lg": {
+      "size": {
+        "$value": "{font-size.16}"
+      },
+      "line-height": {
+        "$value": "{line-height.140}"
+      },
+      "weight": {
+        "$value": "{font-weight.500}"
+      }
+    },
+    "label-md": {
+      "size": {
+        "$value": "{font-size.14}"
+      },
+      "line-height": {
+        "$value": "{line-height.140}"
+      },
+      "weight": {
+        "$value": "{font-weight.500}"
+      }
+    },
+    "label-sm": {
+      "size": {
+        "$value": "{font-size.12}"
+      },
+      "line-height": {
+        "$value": "{line-height.140}"
+      },
+      "weight": {
+        "$value": "{font-weight.500}"
+      }
+    }
+  }
+}

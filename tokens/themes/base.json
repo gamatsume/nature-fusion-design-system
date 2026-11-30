@@ -1,0 +1,4 @@
+{
+  "$description": "Theme: base. No overrides (tokens/semantic as defined). Metadata: src/themes/base.ts.",
+  "$modes": ["light", "dark"]
+}

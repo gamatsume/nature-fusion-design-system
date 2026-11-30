@@ -1,0 +1,7 @@
+{
+  "$description": "Modes (light / dark). Semantic values can be { light, dark } (1:1 with Figma Variables modes). Switch with <html data-mode>; none = prefers-color-scheme.",
+  "mode": {
+    "light": { "color-scheme": "light" },
+    "dark": { "color-scheme": "dark" }
+  }
+}

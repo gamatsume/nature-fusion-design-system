@@ -1,0 +1,39 @@
+{
+  "$description": "Semantic corner radius.",
+  "shape": {
+    "corner-none": {
+      "$value": "{radius.0}"
+    },
+    "corner-xs": {
+      "$value": "{radius.4}"
+    },
+    "corner-s": {
+      "$value": "{radius.8}"
+    },
+    "corner-m": {
+      "$value": "{radius.12}"
+    },
+    "corner-l": {
+      "$value": "{radius.16}"
+    },
+    "corner-full": {
+      "$value": "{radius.9999}"
+    },
+    "card": {
+      "$value": "{radius.12}",
+      "$description": "Card-like containers (Card, Panel)."
+    },
+    "control": {
+      "$value": "{radius.8}",
+      "$description": "Inputs, select triggers, small controls inside panels."
+    },
+    "button": {
+      "$value": "{radius.9999}",
+      "$description": "Button."
+    },
+    "inner": {
+      "$value": "{radius.4}",
+      "$description": "Small pieces inside a container (chips, cells, bars)."
+    }
+  }
+}

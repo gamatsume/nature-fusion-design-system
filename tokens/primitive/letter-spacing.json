@@ -1,0 +1,11 @@
+{
+  "$description": "Primitive letter spacing (em). Use via semantic letter-spacing.",
+  "letter-spacing": {
+    "$type": "dimension",
+    "minus-2": { "$value": "-0.02em" },
+    "0": { "$value": "0em" },
+    "4": { "$value": "0.04em" },
+    "12": { "$value": "0.12em" },
+    "20": { "$value": "0.2em" }
+  }
+}

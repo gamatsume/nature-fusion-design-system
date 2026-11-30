@@ -1,0 +1,9 @@
+{
+  "$description": "Modes for responsive semantic tokens (mobile first, min-width). A responsive value may stop early: a missing breakpoint takes the value of the one before it (wide is used only by dashboard grids).",
+  "breakpoint": {
+    "sp": "0px",
+    "tablet": "768px",
+    "pc": "1024px",
+    "wide": "1280px"
+  }
+}

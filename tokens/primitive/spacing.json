@@ -1,0 +1,60 @@
+{
+  "$description": "Primitive spacing (px). Use via semantic spacing.",
+  "spacing": {
+    "2": {
+      "$value": "2px"
+    },
+    "4": {
+      "$value": "4px"
+    },
+    "6": {
+      "$value": "6px"
+    },
+    "8": {
+      "$value": "8px"
+    },
+    "12": {
+      "$value": "12px"
+    },
+    "16": {
+      "$value": "16px"
+    },
+    "20": {
+      "$value": "20px"
+    },
+    "24": {
+      "$value": "24px"
+    },
+    "32": {
+      "$value": "32px"
+    },
+    "40": {
+      "$value": "40px"
+    },
+    "52": {
+      "$value": "52px"
+    },
+    "64": {
+      "$value": "64px"
+    },
+    "84": {
+      "$value": "84px"
+    },
+    "104": {
+      "$value": "104px"
+    },
+    "136": {
+      "$value": "136px"
+    },
+    "168": {
+      "$value": "168px"
+    },
+    "212": {
+      "$value": "212px"
+    },
+    "220": {
+      "$value": "220px"
+    },
+    "$type": "dimension"
+  }
+}

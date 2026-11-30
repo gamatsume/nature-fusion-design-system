@@ -1,0 +1,3197 @@
+export declare const breakpoints: {
+    readonly sp: "0px";
+    readonly tablet: "768px";
+    readonly pc: "1024px";
+    readonly wide: "1280px";
+};
+/** Modes; the first is the default. Switch with <html data-mode="…">. */
+export declare const modes: readonly ["light", "dark"];
+/** Themes; the first is the default. Switch with <html data-theme="…">. */
+export declare const themeNames: readonly ["base", "moss", "ocean"];
+/** Modes each theme supports (a theme with one mode is fixed to it). */
+export declare const themeModes: {
+    readonly base: readonly ["light", "dark"];
+    readonly moss: readonly ["light", "dark"];
+    readonly ocean: readonly ["dark"];
+};
+/** Primitive palettes in display order (hue = CIELCh D65 hue, null for gray). */
+export declare const colorPalettes: readonly [{
+    readonly name: "350";
+    readonly hue: 350;
+}, {
+    readonly name: "330";
+    readonly hue: 330;
+}, {
+    readonly name: "300";
+    readonly hue: 300.6;
+}, {
+    readonly name: "270";
+    readonly hue: 270;
+}, {
+    readonly name: "250";
+    readonly hue: 250;
+}, {
+    readonly name: "235";
+    readonly hue: 235;
+}, {
+    readonly name: "220";
+    readonly hue: 220;
+}, {
+    readonly name: "190";
+    readonly hue: 190;
+}, {
+    readonly name: "160";
+    readonly hue: 160;
+}, {
+    readonly name: "130";
+    readonly hue: 130;
+}, {
+    readonly name: "100";
+    readonly hue: 100;
+}, {
+    readonly name: "70";
+    readonly hue: 70;
+}, {
+    readonly name: "40";
+    readonly hue: 40;
+}, {
+    readonly name: "10";
+    readonly hue: 10;
+}, {
+    readonly name: "gray";
+    readonly hue: null;
+}];
+/** Primitive color tones (= CIE L*), light to dark. */
+export declare const colorTones: readonly [98, 95, 85, 75, 65, 55, 45, 35, 25, 15, 5];
+/** Primitive raw values. Use semantic tokens in product code. */
+export declare const ref: {
+    readonly color: {
+        readonly "10": {
+            readonly "5": "#2B000C";
+            readonly "15": "#52001E";
+            readonly "25": "#6E1D34";
+            readonly "35": "#893749";
+            readonly "45": "#A55061";
+            readonly "55": "#C16A7A";
+            readonly "65": "#DF8493";
+            readonly "75": "#FB9EAD";
+            readonly "85": "#FFC7CE";
+            readonly "95": "#FFECEE";
+            readonly "98": "#FEF7F7";
+        };
+        readonly "40": {
+            readonly "5": "#2E0002";
+            readonly "15": "#4E0D05";
+            readonly "25": "#69241C";
+            readonly "35": "#853E31";
+            readonly "45": "#A0554A";
+            readonly "55": "#BD6F60";
+            readonly "65": "#D9877A";
+            readonly "75": "#F7A392";
+            readonly "85": "#FFC8BD";
+            readonly "95": "#FFEDEA";
+            readonly "98": "#FFF9F6";
+        };
+        readonly "70": {
+            readonly "5": "#220A00";
+            readonly "15": "#3A2000";
+            readonly "25": "#53351B";
+            readonly "35": "#6B4B2F";
+            readonly "45": "#856346";
+            readonly "55": "#A37D5E";
+            readonly "65": "#BD9776";
+            readonly "75": "#DCB192";
+            readonly "85": "#F7CCAB";
+            readonly "95": "#FFEDDF";
+            readonly "98": "#FFF9F4";
+        };
+        readonly "100": {
+            readonly "5": "#121100";
+            readonly "15": "#292601";
+            readonly "25": "#3E3D19";
+            readonly "35": "#57542E";
+            readonly "45": "#716C44";
+            readonly "55": "#8A855E";
+            readonly "65": "#A49F78";
+            readonly "75": "#C0B990";
+            readonly "85": "#DCD5AC";
+            readonly "95": "#F8F2C6";
+            readonly "98": "#FFFADA";
+        };
+        readonly "130": {
+            readonly "5": "#021501";
+            readonly "15": "#0E2C00";
+            readonly "25": "#234318";
+            readonly "35": "#3A5A2F";
+            readonly "45": "#537346";
+            readonly "55": "#6B8E5D";
+            readonly "65": "#84A777";
+            readonly "75": "#9FC390";
+            readonly "85": "#B9DFAC";
+            readonly "95": "#D5FBC8";
+            readonly "98": "#EBFFE1";
+        };
+        readonly "160": {
+            readonly "5": "#00160A";
+            readonly "15": "#002C1B";
+            readonly "25": "#184430";
+            readonly "35": "#315B46";
+            readonly "45": "#47745E";
+            readonly "55": "#638D78";
+            readonly "65": "#7BA791";
+            readonly "75": "#97C4AB";
+            readonly "85": "#B0DFC6";
+            readonly "95": "#CCFBE2";
+            readonly "98": "#E6FFF0";
+        };
+        readonly "190": {
+            readonly "5": "#001414";
+            readonly "15": "#022B28";
+            readonly "25": "#1A4140";
+            readonly "35": "#325957";
+            readonly "45": "#4A716F";
+            readonly "55": "#628C89";
+            readonly "65": "#7CA5A3";
+            readonly "75": "#97C0BB";
+            readonly "85": "#B1DDD9";
+            readonly "95": "#CDF9F5";
+            readonly "98": "#E1FFFC";
+        };
+        readonly "220": {
+            readonly "5": "#00131A";
+            readonly "15": "#002A32";
+            readonly "25": "#1C4149";
+            readonly "35": "#335860";
+            readonly "45": "#4D7079";
+            readonly "55": "#658A92";
+            readonly "65": "#7DA4AE";
+            readonly "75": "#99BEC9";
+            readonly "85": "#B4DBE5";
+            readonly "95": "#D7F8FF";
+            readonly "98": "#EDFDFE";
+        };
+        readonly "235": {
+            readonly "5": "#011319";
+            readonly "15": "#022A36";
+            readonly "25": "#19404E";
+            readonly "35": "#345765";
+            readonly "45": "#4C707E";
+            readonly "55": "#668998";
+            readonly "65": "#7EA3B4";
+            readonly "75": "#99BECF";
+            readonly "85": "#B3DAEC";
+            readonly "95": "#DEF4FF";
+            readonly "98": "#F3FBFE";
+        };
+        readonly "250": {
+            readonly "5": "#011321";
+            readonly "15": "#01293C";
+            readonly "25": "#1C3F53";
+            readonly "35": "#365769";
+            readonly "45": "#4D6E83";
+            readonly "55": "#69889D";
+            readonly "65": "#81A2B9";
+            readonly "75": "#9CBDD4";
+            readonly "85": "#B6D9F2";
+            readonly "95": "#E3F4FE";
+            readonly "98": "#F4FAFF";
+        };
+        readonly "270": {
+            readonly "5": "#001126";
+            readonly "15": "#002645";
+            readonly "25": "#1E3D5E";
+            readonly "35": "#3A5477";
+            readonly "45": "#526C91";
+            readonly "55": "#6B85AA";
+            readonly "65": "#869FC6";
+            readonly "75": "#A0BAE3";
+            readonly "85": "#BCD6FD";
+            readonly "95": "#E8F1FF";
+            readonly "98": "#F8F9FF";
+        };
+        readonly "300": {
+            readonly "5": "#06093E";
+            readonly "15": "#211E55";
+            readonly "25": "#3A326E";
+            readonly "35": "#524A88";
+            readonly "45": "#6C62A3";
+            readonly "55": "#887BBC";
+            readonly "65": "#A297DA";
+            readonly "75": "#BDB0F4";
+            readonly "85": "#DBCEFF";
+            readonly "95": "#F3EDFF";
+            readonly "98": "#F9F8FF";
+        };
+        readonly "330": {
+            readonly "5": "#280024";
+            readonly "15": "#440C41";
+            readonly "25": "#5E265B";
+            readonly "35": "#783E71";
+            readonly "45": "#93568B";
+            readonly "55": "#AD70A6";
+            readonly "65": "#C98AC1";
+            readonly "75": "#E6A4DC";
+            readonly "85": "#FEC2F6";
+            readonly "95": "#FFEBFD";
+            readonly "98": "#FFF7FE";
+        };
+        readonly "350": {
+            readonly "5": "#2A0017";
+            readonly "15": "#50002F";
+            readonly "25": "#691E45";
+            readonly "35": "#84375F";
+            readonly "45": "#9F5076";
+            readonly "55": "#BC6A91";
+            readonly "65": "#DA84AA";
+            readonly "75": "#F6A0C6";
+            readonly "85": "#FFC4DD";
+            readonly "95": "#FFEBF4";
+            readonly "98": "#FFF8FC";
+        };
+        readonly gray: {
+            readonly "5": "#151011";
+            readonly "15": "#262626";
+            readonly "25": "#3B3B3B";
+            readonly "35": "#525152";
+            readonly "45": "#6A6A6A";
+            readonly "55": "#848484";
+            readonly "65": "#9E9E9E";
+            readonly "75": "#B9B9B9";
+            readonly "85": "#D4D4D4";
+            readonly "95": "#F1F1F1";
+            readonly "98": "#F9F9F9";
+        };
+        readonly white: "#FFFFFF";
+        readonly black: "#000000";
+        readonly "moss-gray": {
+            readonly "5": "#141614";
+            readonly "15": "#232724";
+            readonly "20": "#2D312E";
+            readonly "25": "#383C39";
+            readonly "35": "#4F5350";
+        };
+    };
+    readonly duration: {
+        readonly "0": "0ms";
+        readonly "100": "100ms";
+        readonly "150": "150ms";
+        readonly "200": "200ms";
+        readonly "250": "250ms";
+        readonly "300": "300ms";
+        readonly "400": "400ms";
+        readonly "500": "500ms";
+        readonly "600": "600ms";
+        readonly "800": "800ms";
+    };
+    readonly easing: {
+        readonly linear: "cubic-bezier(0, 0, 1, 1)";
+        readonly in: "cubic-bezier(0.4, 0, 1, 1)";
+        readonly out: "cubic-bezier(0.2, 0, 0, 1)";
+        readonly "in-out": "cubic-bezier(0.4, 0, 0.2, 1)";
+        readonly "out-gentle": "cubic-bezier(0.05, 0.7, 0.1, 1)";
+        readonly "out-buoyant": "cubic-bezier(0.3, 1.6, 0.5, 1)";
+        readonly "in-out-gentle": "cubic-bezier(0.45, 0, 0.25, 1)";
+    };
+    readonly "font-family": {
+        readonly latin: readonly ["Montserrat"];
+        readonly ja: readonly ["Noto Sans JP"];
+    };
+    readonly "font-size": {
+        readonly "12": "12px";
+        readonly "13": "13px";
+        readonly "14": "14px";
+        readonly "16": "16px";
+        readonly "21": "21px";
+        readonly "24": "24px";
+        readonly "32": "32px";
+        readonly "64": "64px";
+        readonly "96": "96px";
+        readonly "192": "192px";
+    };
+    readonly "font-weight": {
+        readonly "400": 400;
+        readonly "500": 500;
+        readonly "600": 600;
+        readonly "700": 700;
+    };
+    readonly "letter-spacing": {
+        readonly "0": "0em";
+        readonly "4": "0.04em";
+        readonly "12": "0.12em";
+        readonly "20": "0.2em";
+        readonly "minus-2": "-0.02em";
+    };
+    readonly "line-height": {
+        readonly "120": 1.2;
+        readonly "130": 1.3;
+        readonly "140": 1.4;
+        readonly "150": 1.5;
+        readonly "160": 1.6;
+        readonly "170": 1.7;
+    };
+    readonly radius: {
+        readonly "0": "0px";
+        readonly "4": "4px";
+        readonly "6": "6px";
+        readonly "8": "8px";
+        readonly "12": "12px";
+        readonly "16": "16px";
+        readonly "9999": "9999px";
+    };
+    readonly size: {
+        readonly "140": "140px";
+        readonly "360": "360px";
+        readonly "960": "960px";
+        readonly "1200": "1200px";
+        readonly "1440": "1440px";
+        readonly "1600": "1600px";
+    };
+    readonly spacing: {
+        readonly "2": "2px";
+        readonly "4": "4px";
+        readonly "6": "6px";
+        readonly "8": "8px";
+        readonly "12": "12px";
+        readonly "16": "16px";
+        readonly "20": "20px";
+        readonly "24": "24px";
+        readonly "32": "32px";
+        readonly "40": "40px";
+        readonly "52": "52px";
+        readonly "64": "64px";
+        readonly "84": "84px";
+        readonly "104": "104px";
+        readonly "136": "136px";
+        readonly "168": "168px";
+        readonly "212": "212px";
+        readonly "220": "220px";
+    };
+};
+/** Semantic raw values (resolved, base theme). Responsive tokens hold one value per breakpoint; mode tokens one per mode. */
+export declare const tokens: {
+    readonly color: {
+        readonly primary: {
+            readonly fill: {
+                readonly light: "#211E55";
+                readonly dark: "#DBCEFF";
+            };
+            readonly "on-fill": {
+                readonly light: "#F9F8FF";
+                readonly dark: "#211E55";
+            };
+        };
+        readonly "primary-container": {
+            readonly fill: {
+                readonly light: "#F3EDFF";
+                readonly dark: "#3A326E";
+            };
+            readonly "on-fill": {
+                readonly light: "#211E55";
+                readonly dark: "#F3EDFF";
+            };
+        };
+        readonly secondary: {
+            readonly fill: {
+                readonly light: "#3A5477";
+                readonly dark: "#BCD6FD";
+            };
+            readonly "on-fill": {
+                readonly light: "#F8F9FF";
+                readonly dark: "#002645";
+            };
+        };
+        readonly "secondary-container": {
+            readonly fill: {
+                readonly light: "#E8F1FF";
+                readonly dark: "#1E3D5E";
+            };
+            readonly "on-fill": {
+                readonly light: "#002645";
+                readonly dark: "#E8F1FF";
+            };
+        };
+        readonly tertiary: {
+            readonly fill: {
+                readonly light: "#3A5A2F";
+                readonly dark: "#B9DFAC";
+            };
+            readonly "on-fill": {
+                readonly light: "#EBFFE1";
+                readonly dark: "#0E2C00";
+            };
+        };
+        readonly "tertiary-container": {
+            readonly fill: {
+                readonly light: "#D5FBC8";
+                readonly dark: "#234318";
+            };
+            readonly "on-fill": {
+                readonly light: "#0E2C00";
+                readonly dark: "#D5FBC8";
+            };
+        };
+        readonly error: {
+            readonly fill: {
+                readonly light: "#893749";
+                readonly dark: "#FFC7CE";
+            };
+            readonly "on-fill": {
+                readonly light: "#FEF7F7";
+                readonly dark: "#52001E";
+            };
+        };
+        readonly "error-container": {
+            readonly fill: {
+                readonly light: "#FFECEE";
+                readonly dark: "#6E1D34";
+            };
+            readonly "on-fill": {
+                readonly light: "#52001E";
+                readonly dark: "#FFECEE";
+            };
+        };
+        readonly success: {
+            readonly fill: {
+                readonly light: "#315B46";
+                readonly dark: "#B0DFC6";
+            };
+            readonly "on-fill": {
+                readonly light: "#E6FFF0";
+                readonly dark: "#002C1B";
+            };
+        };
+        readonly "success-container": {
+            readonly fill: {
+                readonly light: "#CCFBE2";
+                readonly dark: "#184430";
+            };
+            readonly "on-fill": {
+                readonly light: "#002C1B";
+                readonly dark: "#CCFBE2";
+            };
+        };
+        readonly warning: {
+            readonly fill: {
+                readonly light: "#6B4B2F";
+                readonly dark: "#F7CCAB";
+            };
+            readonly "on-fill": {
+                readonly light: "#FFF9F4";
+                readonly dark: "#3A2000";
+            };
+        };
+        readonly "warning-container": {
+            readonly fill: {
+                readonly light: "#FFEDDF";
+                readonly dark: "#53351B";
+            };
+            readonly "on-fill": {
+                readonly light: "#3A2000";
+                readonly dark: "#FFEDDF";
+            };
+        };
+        readonly data: {
+            readonly fill: {
+                readonly light: "#524A88";
+                readonly dark: "#A297DA";
+            };
+            readonly "on-fill": {
+                readonly light: "#F9F8FF";
+                readonly dark: "#06093E";
+            };
+        };
+        readonly surface: {
+            readonly fill: {
+                readonly light: "#FFFFFF";
+                readonly dark: "#151011";
+            };
+            readonly "on-fill": {
+                readonly light: "#262626";
+                readonly dark: "#F1F1F1";
+            };
+        };
+        readonly "surface-container-low": {
+            readonly fill: {
+                readonly light: "#F9F9F9";
+                readonly dark: "#262626";
+            };
+            readonly "on-fill": {
+                readonly light: "#262626";
+                readonly dark: "#F1F1F1";
+            };
+        };
+        readonly "surface-container": {
+            readonly fill: {
+                readonly light: "#F1F1F1";
+                readonly dark: "#3B3B3B";
+            };
+            readonly "on-fill": {
+                readonly light: "#262626";
+                readonly dark: "#F1F1F1";
+            };
+        };
+        readonly "surface-container-high": {
+            readonly fill: {
+                readonly light: "#D4D4D4";
+                readonly dark: "#525152";
+            };
+            readonly "on-fill": {
+                readonly light: "#262626";
+                readonly dark: "#F9F9F9";
+            };
+        };
+        readonly "surface-overlay": {
+            readonly fill: {
+                readonly light: "#FFFFFF";
+                readonly dark: "#3B3B3B";
+            };
+            readonly "on-fill": {
+                readonly light: "#262626";
+                readonly dark: "#F1F1F1";
+            };
+        };
+        readonly "inverse-surface": {
+            readonly fill: {
+                readonly light: "#262626";
+                readonly dark: "#F1F1F1";
+            };
+            readonly "on-fill": {
+                readonly light: "#F1F1F1";
+                readonly dark: "#262626";
+            };
+        };
+        readonly "on-surface-variant": {
+            readonly light: "#525152";
+            readonly dark: "#B9B9B9";
+        };
+        readonly outline: {
+            readonly light: "#848484";
+            readonly dark: "#9E9E9E";
+        };
+        readonly "outline-variant": {
+            readonly light: "#D4D4D4";
+            readonly dark: "#525152";
+        };
+        readonly "table-stripe": {
+            readonly light: "#F9F9F9";
+            readonly dark: "#262626";
+        };
+        readonly "inverse-primary": {
+            readonly light: "#DBCEFF";
+            readonly dark: "#211E55";
+        };
+        readonly "link-visited": {
+            readonly light: "#3A5477";
+            readonly dark: "#A0BAE3";
+        };
+        readonly scrim: "#000000";
+        readonly "effect-blossom": {
+            readonly light: "#DA84AA";
+            readonly dark: "#FFC4DD";
+        };
+        readonly "effect-ember": {
+            readonly light: "#D9877A";
+            readonly dark: "#F7A392";
+        };
+        readonly "effect-sunlight": "#F7CCAB";
+        readonly "focus-ring": {
+            readonly light: "#211E55";
+            readonly dark: "#DBCEFF";
+        };
+    };
+    readonly component: {
+        readonly indicator: "3px";
+        readonly "control-s": "36px";
+        readonly "control-m": "48px";
+        readonly "control-item": "44px";
+        readonly "drawer-width": "360px";
+        readonly "hero-height": "88vh";
+        readonly "hero-max-height": "960px";
+        readonly "header-blur": "12px";
+        readonly "footer-column-min": "140px";
+        readonly "effect-glow": "280px";
+        readonly "effect-afterglow": "200px";
+        readonly "effect-reveal": "170px";
+        readonly "effect-reveal-trail": "120px";
+    };
+    readonly elevation: {
+        readonly level0: "0 0px 0px rgb(0 0 0 / 0)";
+        readonly level1: {
+            readonly light: "0 4px 16px rgb(0 0 0 / 0.14)";
+            readonly dark: "0 4px 16px rgb(0 0 0 / 0.4)";
+        };
+        readonly level2: {
+            readonly light: "0 10px 40px rgb(0 0 0 / 0.182)";
+            readonly dark: "0 10px 40px rgb(0 0 0 / 0.52)";
+        };
+    };
+    readonly "font-family": {
+        readonly base: readonly ["Montserrat", "Noto Sans JP", "sans-serif"];
+    };
+    readonly "font-weight": {
+        readonly regular: 400;
+        readonly medium: 500;
+        readonly semibold: 600;
+        readonly bold: 700;
+    };
+    readonly grid: {
+        readonly columns: {
+            readonly sp: 4;
+            readonly tablet: 8;
+            readonly pc: 12;
+            readonly wide: 12;
+        };
+        readonly gutter: {
+            readonly sp: "16px";
+            readonly tablet: "24px";
+            readonly pc: "24px";
+            readonly wide: "24px";
+        };
+        readonly margin: {
+            readonly sp: "20px";
+            readonly tablet: "32px";
+            readonly pc: "40px";
+            readonly wide: "40px";
+        };
+        readonly "max-width": "1200px";
+    };
+    readonly "letter-spacing": {
+        readonly tight: "-0.02em";
+        readonly normal: "0em";
+        readonly wide: "0.04em";
+        readonly wider: "0.12em";
+        readonly widest: "0.2em";
+    };
+    readonly light: {
+        readonly angle: "27deg";
+        readonly intensity: {
+            readonly light: 0.35;
+            readonly dark: 1;
+        };
+        readonly softness: 1;
+    };
+    readonly motion: {
+        readonly shimmer: {
+            readonly duration: "150ms";
+            readonly easing: "cubic-bezier(0.2, 0, 0, 1)";
+            readonly distance: "0px";
+            readonly from: "0 0px 0px rgb(0 0 0 / 0)";
+            readonly to: "0 0px 0px rgb(0 0 0 / 0)";
+        };
+        readonly surface: {
+            readonly duration: "200ms";
+            readonly easing: "cubic-bezier(0.2, 0, 0, 1)";
+            readonly distance: "4px";
+            readonly from: "0 0px 0px rgb(0 0 0 / 0)";
+            readonly to: {
+                readonly light: "0 4px 16px rgb(0 0 0 / 0.14)";
+                readonly dark: "0 4px 16px rgb(0 0 0 / 0.4)";
+            };
+        };
+        readonly swell: {
+            readonly duration: "250ms";
+            readonly easing: "cubic-bezier(0.2, 0, 0, 1)";
+            readonly distance: "16px";
+            readonly from: "0 0px 0px rgb(0 0 0 / 0)";
+            readonly to: {
+                readonly light: "0 10px 40px rgb(0 0 0 / 0.182)";
+                readonly dark: "0 10px 40px rgb(0 0 0 / 0.52)";
+            };
+        };
+        readonly settle: {
+            readonly duration: "150ms";
+            readonly easing: "cubic-bezier(0.4, 0, 1, 1)";
+            readonly distance: "4px";
+            readonly from: {
+                readonly light: "0 4px 16px rgb(0 0 0 / 0.14)";
+                readonly dark: "0 4px 16px rgb(0 0 0 / 0.4)";
+            };
+            readonly to: "0 0px 0px rgb(0 0 0 / 0)";
+        };
+        readonly current: {
+            readonly duration: "200ms";
+            readonly easing: "cubic-bezier(0.4, 0, 0.2, 1)";
+            readonly distance: "0px";
+            readonly from: "0 0px 0px rgb(0 0 0 / 0)";
+            readonly to: "0 0px 0px rgb(0 0 0 / 0)";
+        };
+    };
+    readonly opacity: {
+        readonly scrim: {
+            readonly light: "40%";
+            readonly dark: "64%";
+        };
+    };
+    readonly shape: {
+        readonly "corner-none": "0px";
+        readonly "corner-xs": "4px";
+        readonly "corner-s": "8px";
+        readonly "corner-m": "12px";
+        readonly "corner-l": "16px";
+        readonly "corner-full": "9999px";
+        readonly card: "12px";
+        readonly control: "8px";
+        readonly button: "9999px";
+        readonly inner: "4px";
+    };
+    readonly spacing: {
+        readonly "4xs": "4px";
+        readonly "3xs": "8px";
+        readonly "2xs": {
+            readonly sp: "12px";
+            readonly tablet: "16px";
+            readonly pc: "16px";
+            readonly wide: "16px";
+        };
+        readonly xs: {
+            readonly sp: "20px";
+            readonly tablet: "24px";
+            readonly pc: "24px";
+            readonly wide: "24px";
+        };
+        readonly s: {
+            readonly sp: "32px";
+            readonly tablet: "32px";
+            readonly pc: "40px";
+            readonly wide: "40px";
+        };
+        readonly m: {
+            readonly sp: "52px";
+            readonly tablet: "52px";
+            readonly pc: "64px";
+            readonly wide: "64px";
+        };
+        readonly l: {
+            readonly sp: "64px";
+            readonly tablet: "84px";
+            readonly pc: "84px";
+            readonly wide: "84px";
+        };
+        readonly xl: {
+            readonly sp: "84px";
+            readonly tablet: "104px";
+            readonly pc: "104px";
+            readonly wide: "104px";
+        };
+        readonly "2xl": {
+            readonly sp: "104px";
+            readonly tablet: "136px";
+            readonly pc: "136px";
+            readonly wide: "136px";
+        };
+        readonly "3xl": {
+            readonly sp: "136px";
+            readonly tablet: "168px";
+            readonly pc: "168px";
+            readonly wide: "168px";
+        };
+        readonly "4xl": {
+            readonly sp: "212px";
+            readonly tablet: "212px";
+            readonly pc: "220px";
+            readonly wide: "220px";
+        };
+        readonly component: {
+            readonly xs: "4px";
+            readonly s: "8px";
+            readonly m: "12px";
+            readonly l: "16px";
+            readonly xl: "24px";
+        };
+    };
+    readonly typescale: {
+        readonly "display-lg": {
+            readonly size: {
+                readonly sp: "64px";
+                readonly tablet: "96px";
+                readonly pc: "192px";
+                readonly wide: "192px";
+            };
+            readonly "line-height": 1.2;
+            readonly weight: 700;
+        };
+        readonly "display-md": {
+            readonly size: {
+                readonly sp: "32px";
+                readonly tablet: "64px";
+                readonly pc: "96px";
+                readonly wide: "96px";
+            };
+            readonly "line-height": 1.2;
+            readonly weight: 700;
+        };
+        readonly "display-sm": {
+            readonly size: {
+                readonly sp: "32px";
+                readonly tablet: "32px";
+                readonly pc: "64px";
+                readonly wide: "64px";
+            };
+            readonly "line-height": 1.2;
+            readonly weight: 700;
+        };
+        readonly headline: {
+            readonly size: {
+                readonly sp: "24px";
+                readonly tablet: "32px";
+                readonly pc: "32px";
+                readonly wide: "32px";
+            };
+            readonly "line-height": 1.4;
+            readonly weight: 700;
+        };
+        readonly "title-lg": {
+            readonly size: {
+                readonly sp: "21px";
+                readonly tablet: "24px";
+                readonly pc: "24px";
+                readonly wide: "24px";
+            };
+            readonly "line-height": 1.5;
+            readonly weight: 700;
+        };
+        readonly "title-md": {
+            readonly size: "21px";
+            readonly "line-height": 1.5;
+            readonly weight: 700;
+        };
+        readonly "body-lg": {
+            readonly size: "21px";
+            readonly "line-height": 1.7;
+            readonly weight: 400;
+        };
+        readonly "body-md": {
+            readonly size: "16px";
+            readonly "line-height": 1.7;
+            readonly weight: 400;
+        };
+        readonly "body-sm": {
+            readonly size: "14px";
+            readonly "line-height": 1.7;
+            readonly weight: 400;
+        };
+        readonly "label-lg": {
+            readonly size: "16px";
+            readonly "line-height": 1.4;
+            readonly weight: 500;
+        };
+        readonly "label-md": {
+            readonly size: "14px";
+            readonly "line-height": 1.4;
+            readonly weight: 500;
+        };
+        readonly "label-sm": {
+            readonly size: "12px";
+            readonly "line-height": 1.4;
+            readonly weight: 500;
+        };
+    };
+};
+/** Semantic raw values that differ from base, per theme (in the theme's own modes). */
+export declare const themeTokens: {
+    readonly base: {};
+    readonly moss: {
+        readonly color: {
+            readonly primary: {
+                readonly fill: {
+                    readonly light: "#3A5A2F";
+                    readonly dark: "#9FC390";
+                };
+                readonly "on-fill": {
+                    readonly light: "#EBFFE1";
+                    readonly dark: "#0E2C00";
+                };
+            };
+            readonly "primary-container": {
+                readonly fill: {
+                    readonly light: "#D5FBC8";
+                    readonly dark: "#234318";
+                };
+                readonly "on-fill": {
+                    readonly light: "#0E2C00";
+                    readonly dark: "#D5FBC8";
+                };
+            };
+            readonly secondary: {
+                readonly fill: {
+                    readonly light: "#525152";
+                    readonly dark: "#B9B9B9";
+                };
+                readonly "on-fill": {
+                    readonly light: "#F9F9F9";
+                    readonly dark: "#262626";
+                };
+            };
+            readonly "secondary-container": {
+                readonly fill: {
+                    readonly light: "#F1F1F1";
+                    readonly dark: "#383C39";
+                };
+                readonly "on-fill": {
+                    readonly light: "#262626";
+                    readonly dark: "#F1F1F1";
+                };
+            };
+            readonly tertiary: {
+                readonly fill: {
+                    readonly light: "#3B3B3B";
+                    readonly dark: "#D4D4D4";
+                };
+                readonly "on-fill": {
+                    readonly light: "#F9F9F9";
+                    readonly dark: "#262626";
+                };
+            };
+            readonly "tertiary-container": {
+                readonly fill: {
+                    readonly light: "#D4D4D4";
+                    readonly dark: "#4F5350";
+                };
+                readonly "on-fill": {
+                    readonly light: "#262626";
+                    readonly dark: "#F9F9F9";
+                };
+            };
+            readonly success: {
+                readonly fill: {
+                    readonly light: "#3A5A2F";
+                    readonly dark: "#9FC390";
+                };
+                readonly "on-fill": {
+                    readonly light: "#EBFFE1";
+                    readonly dark: "#0E2C00";
+                };
+            };
+            readonly "success-container": {
+                readonly fill: {
+                    readonly light: "#D5FBC8";
+                    readonly dark: "#234318";
+                };
+                readonly "on-fill": {
+                    readonly light: "#0E2C00";
+                    readonly dark: "#D5FBC8";
+                };
+            };
+            readonly warning: {
+                readonly fill: {
+                    readonly light: "#57542E";
+                    readonly dark: "#DCD5AC";
+                };
+                readonly "on-fill": {
+                    readonly light: "#FFFADA";
+                    readonly dark: "#292601";
+                };
+            };
+            readonly "warning-container": {
+                readonly fill: {
+                    readonly light: "#F8F2C6";
+                    readonly dark: "#3E3D19";
+                };
+                readonly "on-fill": {
+                    readonly light: "#292601";
+                    readonly dark: "#F8F2C6";
+                };
+            };
+            readonly data: {
+                readonly fill: {
+                    readonly light: "#537346";
+                    readonly dark: "#84A777";
+                };
+                readonly "on-fill": {
+                    readonly light: "#EBFFE1";
+                    readonly dark: "#021501";
+                };
+            };
+            readonly surface: {
+                readonly fill: {
+                    readonly light: "#FFFFFF";
+                    readonly dark: "#232724";
+                };
+            };
+            readonly "surface-container-low": {
+                readonly fill: {
+                    readonly light: "#F9F9F9";
+                    readonly dark: "#141614";
+                };
+            };
+            readonly "surface-container": {
+                readonly fill: {
+                    readonly light: "#F1F1F1";
+                    readonly dark: "#383C39";
+                };
+            };
+            readonly "surface-container-high": {
+                readonly fill: {
+                    readonly light: "#D4D4D4";
+                    readonly dark: "#4F5350";
+                };
+            };
+            readonly "surface-overlay": {
+                readonly fill: {
+                    readonly light: "#FFFFFF";
+                    readonly dark: "#383C39";
+                };
+            };
+            readonly "inverse-surface": {
+                readonly "on-fill": {
+                    readonly light: "#F1F1F1";
+                    readonly dark: "#232724";
+                };
+            };
+            readonly "on-surface-variant": {
+                readonly light: "#6A6A6A";
+                readonly dark: "#B9B9B9";
+            };
+            readonly "outline-variant": {
+                readonly light: "#D4D4D4";
+                readonly dark: "#383C39";
+            };
+            readonly "table-stripe": {
+                readonly light: "#F9F9F9";
+                readonly dark: "#2D312E";
+            };
+            readonly "inverse-primary": {
+                readonly light: "#B9DFAC";
+                readonly dark: "#3A5A2F";
+            };
+            readonly "link-visited": {
+                readonly light: "#234318";
+                readonly dark: "#B9DFAC";
+            };
+            readonly "focus-ring": {
+                readonly light: "#3A5A2F";
+                readonly dark: "#9FC390";
+            };
+        };
+        readonly component: {
+            readonly "control-s": "28px";
+            readonly "control-m": "32px";
+            readonly "control-item": "32px";
+        };
+        readonly elevation: {
+            readonly level1: {
+                readonly light: "0 2px 8px rgb(0 0 0 / 0.09)";
+                readonly dark: "0 2px 8px rgb(0 0 0 / 0.288)";
+            };
+            readonly level2: {
+                readonly light: "0 8px 32px rgb(0 0 0 / 0.12)";
+                readonly dark: "0 8px 32px rgb(0 0 0 / 0.384)";
+            };
+        };
+        readonly grid: {
+            readonly columns: {
+                readonly sp: 1;
+                readonly tablet: 2;
+                readonly pc: 3;
+                readonly wide: 6;
+            };
+            readonly gutter: {
+                readonly sp: "8px";
+                readonly tablet: "12px";
+                readonly pc: "12px";
+                readonly wide: "12px";
+            };
+            readonly margin: {
+                readonly sp: "12px";
+                readonly tablet: "16px";
+                readonly pc: "24px";
+                readonly wide: "24px";
+            };
+            readonly "max-width": "1600px";
+        };
+        readonly light: {
+            readonly intensity: {
+                readonly light: 0.25;
+                readonly dark: 0.8;
+            };
+        };
+        readonly motion: {
+            readonly shimmer: {
+                readonly duration: "100ms";
+            };
+            readonly surface: {
+                readonly duration: "150ms";
+                readonly distance: "2px";
+                readonly to: {
+                    readonly light: "0 2px 8px rgb(0 0 0 / 0.09)";
+                    readonly dark: "0 2px 8px rgb(0 0 0 / 0.288)";
+                };
+            };
+            readonly swell: {
+                readonly duration: "200ms";
+                readonly distance: "8px";
+                readonly to: {
+                    readonly light: "0 8px 32px rgb(0 0 0 / 0.12)";
+                    readonly dark: "0 8px 32px rgb(0 0 0 / 0.384)";
+                };
+            };
+            readonly settle: {
+                readonly duration: "100ms";
+                readonly distance: "2px";
+                readonly from: {
+                    readonly light: "0 2px 8px rgb(0 0 0 / 0.09)";
+                    readonly dark: "0 2px 8px rgb(0 0 0 / 0.288)";
+                };
+            };
+            readonly current: {
+                readonly duration: "150ms";
+            };
+        };
+        readonly shape: {
+            readonly "corner-s": "4px";
+            readonly "corner-m": "6px";
+            readonly "corner-l": "8px";
+            readonly card: "8px";
+            readonly control: "6px";
+            readonly button: "6px";
+        };
+        readonly spacing: {
+            readonly "4xs": "2px";
+            readonly "3xs": "4px";
+            readonly "2xs": "8px";
+            readonly xs: "12px";
+            readonly s: "16px";
+            readonly m: "24px";
+            readonly l: "32px";
+            readonly xl: "40px";
+            readonly "2xl": "52px";
+            readonly "3xl": "64px";
+            readonly "4xl": "84px";
+            readonly component: {
+                readonly s: "6px";
+                readonly m: "8px";
+                readonly l: "12px";
+                readonly xl: "16px";
+            };
+        };
+        readonly typescale: {
+            readonly "display-lg": {
+                readonly size: "32px";
+            };
+            readonly "display-md": {
+                readonly size: "24px";
+                readonly "line-height": 1.3;
+            };
+            readonly "display-sm": {
+                readonly size: "24px";
+                readonly "line-height": 1.3;
+            };
+            readonly headline: {
+                readonly size: "24px";
+                readonly "line-height": 1.3;
+                readonly weight: 600;
+            };
+            readonly "title-lg": {
+                readonly size: "16px";
+                readonly "line-height": 1.4;
+            };
+            readonly "title-md": {
+                readonly size: "16px";
+                readonly "line-height": 1.4;
+                readonly weight: 600;
+            };
+            readonly "body-lg": {
+                readonly size: "16px";
+                readonly "line-height": 1.6;
+            };
+            readonly "body-md": {
+                readonly size: "14px";
+                readonly "line-height": 1.6;
+            };
+            readonly "body-sm": {
+                readonly size: "12px";
+                readonly "line-height": 1.5;
+            };
+            readonly "label-lg": {
+                readonly size: "14px";
+            };
+            readonly "label-md": {
+                readonly size: "13px";
+            };
+            readonly "label-sm": {
+                readonly "line-height": 1.3;
+            };
+        };
+    };
+    readonly ocean: {
+        readonly color: {
+            readonly primary: {
+                readonly fill: "#B3DAEC";
+                readonly "on-fill": "#022A36";
+            };
+            readonly "primary-container": {
+                readonly fill: "#19404E";
+                readonly "on-fill": "#DEF4FF";
+            };
+            readonly secondary: {
+                readonly fill: "#9CBDD4";
+                readonly "on-fill": "#01293C";
+            };
+            readonly "secondary-container": {
+                readonly fill: "#365769";
+                readonly "on-fill": "#F4FAFF";
+            };
+            readonly tertiary: {
+                readonly fill: "#B1DDD9";
+                readonly "on-fill": "#022B28";
+            };
+            readonly "tertiary-container": {
+                readonly fill: "#1A4140";
+                readonly "on-fill": "#CDF9F5";
+            };
+            readonly data: {
+                readonly fill: "#7EA3B4";
+                readonly "on-fill": "#011319";
+            };
+            readonly surface: {
+                readonly fill: "#011321";
+                readonly "on-fill": "#E3F4FE";
+            };
+            readonly "surface-container-low": {
+                readonly fill: "#01293C";
+                readonly "on-fill": "#E3F4FE";
+            };
+            readonly "surface-container": {
+                readonly fill: "#1C3F53";
+                readonly "on-fill": "#E3F4FE";
+            };
+            readonly "surface-container-high": {
+                readonly fill: "#365769";
+                readonly "on-fill": "#F4FAFF";
+            };
+            readonly "surface-overlay": {
+                readonly fill: "#1C3F53";
+                readonly "on-fill": "#E3F4FE";
+            };
+            readonly "inverse-surface": {
+                readonly fill: "#E3F4FE";
+                readonly "on-fill": "#01293C";
+            };
+            readonly "on-surface-variant": "#9CBDD4";
+            readonly outline: "#81A2B9";
+            readonly "outline-variant": "#365769";
+            readonly "table-stripe": "#01293C";
+            readonly "inverse-primary": "#345765";
+            readonly "effect-blossom": "#FEC2F6";
+            readonly "effect-sunlight": "#FFEDDF";
+            readonly "focus-ring": "#B3DAEC";
+        };
+        readonly elevation: {
+            readonly level1: "0 1px 24px rgb(0 0 0 / 0.28)";
+            readonly level2: "0 3px 60px rgb(0 0 0 / 0.364)";
+        };
+        readonly grid: {
+            readonly gutter: {
+                readonly sp: "16px";
+                readonly tablet: "32px";
+                readonly pc: "40px";
+                readonly wide: "40px";
+            };
+            readonly margin: {
+                readonly sp: "24px";
+                readonly tablet: "52px";
+                readonly pc: "84px";
+                readonly wide: "84px";
+            };
+            readonly "max-width": "1440px";
+        };
+        readonly light: {
+            readonly angle: "8deg";
+            readonly intensity: 0.7;
+            readonly softness: 1.5;
+        };
+        readonly motion: {
+            readonly shimmer: {
+                readonly duration: "200ms";
+            };
+            readonly surface: {
+                readonly duration: "400ms";
+                readonly easing: "cubic-bezier(0.3, 1.6, 0.5, 1)";
+                readonly distance: "8px";
+                readonly to: "0 1px 24px rgb(0 0 0 / 0.28)";
+            };
+            readonly swell: {
+                readonly duration: "600ms";
+                readonly easing: "cubic-bezier(0.05, 0.7, 0.1, 1)";
+                readonly distance: "24px";
+                readonly to: "0 3px 60px rgb(0 0 0 / 0.364)";
+            };
+            readonly settle: {
+                readonly duration: "300ms";
+                readonly easing: "cubic-bezier(0.45, 0, 0.25, 1)";
+                readonly distance: "8px";
+                readonly from: "0 1px 24px rgb(0 0 0 / 0.28)";
+            };
+            readonly current: {
+                readonly duration: "400ms";
+                readonly easing: "cubic-bezier(0.45, 0, 0.25, 1)";
+            };
+        };
+    };
+};
+/** Semantic CSS custom properties — use these in styles. */
+export declare const vars: {
+    readonly color: {
+        readonly primary: {
+            readonly fill: "var(--nf-color-primary-fill)";
+            readonly "on-fill": "var(--nf-color-primary-on-fill)";
+        };
+        readonly "primary-container": {
+            readonly fill: "var(--nf-color-primary-container-fill)";
+            readonly "on-fill": "var(--nf-color-primary-container-on-fill)";
+        };
+        readonly secondary: {
+            readonly fill: "var(--nf-color-secondary-fill)";
+            readonly "on-fill": "var(--nf-color-secondary-on-fill)";
+        };
+        readonly "secondary-container": {
+            readonly fill: "var(--nf-color-secondary-container-fill)";
+            readonly "on-fill": "var(--nf-color-secondary-container-on-fill)";
+        };
+        readonly tertiary: {
+            readonly fill: "var(--nf-color-tertiary-fill)";
+            readonly "on-fill": "var(--nf-color-tertiary-on-fill)";
+        };
+        readonly "tertiary-container": {
+            readonly fill: "var(--nf-color-tertiary-container-fill)";
+            readonly "on-fill": "var(--nf-color-tertiary-container-on-fill)";
+        };
+        readonly error: {
+            readonly fill: "var(--nf-color-error-fill)";
+            readonly "on-fill": "var(--nf-color-error-on-fill)";
+        };
+        readonly "error-container": {
+            readonly fill: "var(--nf-color-error-container-fill)";
+            readonly "on-fill": "var(--nf-color-error-container-on-fill)";
+        };
+        readonly success: {
+            readonly fill: "var(--nf-color-success-fill)";
+            readonly "on-fill": "var(--nf-color-success-on-fill)";
+        };
+        readonly "success-container": {
+            readonly fill: "var(--nf-color-success-container-fill)";
+            readonly "on-fill": "var(--nf-color-success-container-on-fill)";
+        };
+        readonly warning: {
+            readonly fill: "var(--nf-color-warning-fill)";
+            readonly "on-fill": "var(--nf-color-warning-on-fill)";
+        };
+        readonly "warning-container": {
+            readonly fill: "var(--nf-color-warning-container-fill)";
+            readonly "on-fill": "var(--nf-color-warning-container-on-fill)";
+        };
+        readonly data: {
+            readonly fill: "var(--nf-color-data-fill)";
+            readonly "on-fill": "var(--nf-color-data-on-fill)";
+        };
+        readonly surface: {
+            readonly fill: "var(--nf-color-surface-fill)";
+            readonly "on-fill": "var(--nf-color-surface-on-fill)";
+        };
+        readonly "surface-container-low": {
+            readonly fill: "var(--nf-color-surface-container-low-fill)";
+            readonly "on-fill": "var(--nf-color-surface-container-low-on-fill)";
+        };
+        readonly "surface-container": {
+            readonly fill: "var(--nf-color-surface-container-fill)";
+            readonly "on-fill": "var(--nf-color-surface-container-on-fill)";
+        };
+        readonly "surface-container-high": {
+            readonly fill: "var(--nf-color-surface-container-high-fill)";
+            readonly "on-fill": "var(--nf-color-surface-container-high-on-fill)";
+        };
+        readonly "surface-overlay": {
+            readonly fill: "var(--nf-color-surface-overlay-fill)";
+            readonly "on-fill": "var(--nf-color-surface-overlay-on-fill)";
+        };
+        readonly "inverse-surface": {
+            readonly fill: "var(--nf-color-inverse-surface-fill)";
+            readonly "on-fill": "var(--nf-color-inverse-surface-on-fill)";
+        };
+        readonly "on-surface-variant": "var(--nf-color-on-surface-variant)";
+        readonly outline: "var(--nf-color-outline)";
+        readonly "outline-variant": "var(--nf-color-outline-variant)";
+        readonly "table-stripe": "var(--nf-color-table-stripe)";
+        readonly "inverse-primary": "var(--nf-color-inverse-primary)";
+        readonly "link-visited": "var(--nf-color-link-visited)";
+        readonly scrim: "var(--nf-color-scrim)";
+        readonly "effect-blossom": "var(--nf-color-effect-blossom)";
+        readonly "effect-ember": "var(--nf-color-effect-ember)";
+        readonly "effect-sunlight": "var(--nf-color-effect-sunlight)";
+        readonly "focus-ring": "var(--nf-color-focus-ring)";
+    };
+    readonly component: {
+        readonly indicator: "var(--nf-component-indicator)";
+        readonly "control-s": "var(--nf-component-control-s)";
+        readonly "control-m": "var(--nf-component-control-m)";
+        readonly "control-item": "var(--nf-component-control-item)";
+        readonly "drawer-width": "var(--nf-component-drawer-width)";
+        readonly "hero-height": "var(--nf-component-hero-height)";
+        readonly "hero-max-height": "var(--nf-component-hero-max-height)";
+        readonly "header-blur": "var(--nf-component-header-blur)";
+        readonly "footer-column-min": "var(--nf-component-footer-column-min)";
+        readonly "effect-glow": "var(--nf-component-effect-glow)";
+        readonly "effect-afterglow": "var(--nf-component-effect-afterglow)";
+        readonly "effect-reveal": "var(--nf-component-effect-reveal)";
+        readonly "effect-reveal-trail": "var(--nf-component-effect-reveal-trail)";
+    };
+    readonly elevation: {
+        readonly level0: "var(--nf-elevation-level0)";
+        readonly level1: "var(--nf-elevation-level1)";
+        readonly level2: "var(--nf-elevation-level2)";
+    };
+    readonly "font-family": {
+        readonly base: "var(--nf-font-family-base)";
+    };
+    readonly "font-weight": {
+        readonly regular: "var(--nf-font-weight-regular)";
+        readonly medium: "var(--nf-font-weight-medium)";
+        readonly semibold: "var(--nf-font-weight-semibold)";
+        readonly bold: "var(--nf-font-weight-bold)";
+    };
+    readonly grid: {
+        readonly columns: "var(--nf-grid-columns)";
+        readonly gutter: "var(--nf-grid-gutter)";
+        readonly margin: "var(--nf-grid-margin)";
+        readonly "max-width": "var(--nf-grid-max-width)";
+    };
+    readonly "letter-spacing": {
+        readonly tight: "var(--nf-letter-spacing-tight)";
+        readonly normal: "var(--nf-letter-spacing-normal)";
+        readonly wide: "var(--nf-letter-spacing-wide)";
+        readonly wider: "var(--nf-letter-spacing-wider)";
+        readonly widest: "var(--nf-letter-spacing-widest)";
+    };
+    readonly light: {
+        readonly angle: "var(--nf-light-angle)";
+        readonly intensity: "var(--nf-light-intensity)";
+        readonly softness: "var(--nf-light-softness)";
+    };
+    readonly motion: {
+        readonly shimmer: {
+            readonly duration: "var(--nf-motion-shimmer-duration)";
+            readonly easing: "var(--nf-motion-shimmer-easing)";
+            readonly distance: "var(--nf-motion-shimmer-distance)";
+            readonly from: "var(--nf-motion-shimmer-from)";
+            readonly to: "var(--nf-motion-shimmer-to)";
+        };
+        readonly surface: {
+            readonly duration: "var(--nf-motion-surface-duration)";
+            readonly easing: "var(--nf-motion-surface-easing)";
+            readonly distance: "var(--nf-motion-surface-distance)";
+            readonly from: "var(--nf-motion-surface-from)";
+            readonly to: "var(--nf-motion-surface-to)";
+        };
+        readonly swell: {
+            readonly duration: "var(--nf-motion-swell-duration)";
+            readonly easing: "var(--nf-motion-swell-easing)";
+            readonly distance: "var(--nf-motion-swell-distance)";
+            readonly from: "var(--nf-motion-swell-from)";
+            readonly to: "var(--nf-motion-swell-to)";
+        };
+        readonly settle: {
+            readonly duration: "var(--nf-motion-settle-duration)";
+            readonly easing: "var(--nf-motion-settle-easing)";
+            readonly distance: "var(--nf-motion-settle-distance)";
+            readonly from: "var(--nf-motion-settle-from)";
+            readonly to: "var(--nf-motion-settle-to)";
+        };
+        readonly current: {
+            readonly duration: "var(--nf-motion-current-duration)";
+            readonly easing: "var(--nf-motion-current-easing)";
+            readonly distance: "var(--nf-motion-current-distance)";
+            readonly from: "var(--nf-motion-current-from)";
+            readonly to: "var(--nf-motion-current-to)";
+        };
+    };
+    readonly opacity: {
+        readonly scrim: "var(--nf-opacity-scrim)";
+    };
+    readonly shape: {
+        readonly "corner-none": "var(--nf-shape-corner-none)";
+        readonly "corner-xs": "var(--nf-shape-corner-xs)";
+        readonly "corner-s": "var(--nf-shape-corner-s)";
+        readonly "corner-m": "var(--nf-shape-corner-m)";
+        readonly "corner-l": "var(--nf-shape-corner-l)";
+        readonly "corner-full": "var(--nf-shape-corner-full)";
+        readonly card: "var(--nf-shape-card)";
+        readonly control: "var(--nf-shape-control)";
+        readonly button: "var(--nf-shape-button)";
+        readonly inner: "var(--nf-shape-inner)";
+    };
+    readonly spacing: {
+        readonly "4xs": "var(--nf-spacing-4xs)";
+        readonly "3xs": "var(--nf-spacing-3xs)";
+        readonly "2xs": "var(--nf-spacing-2xs)";
+        readonly xs: "var(--nf-spacing-xs)";
+        readonly s: "var(--nf-spacing-s)";
+        readonly m: "var(--nf-spacing-m)";
+        readonly l: "var(--nf-spacing-l)";
+        readonly xl: "var(--nf-spacing-xl)";
+        readonly "2xl": "var(--nf-spacing-2xl)";
+        readonly "3xl": "var(--nf-spacing-3xl)";
+        readonly "4xl": "var(--nf-spacing-4xl)";
+        readonly component: {
+            readonly xs: "var(--nf-spacing-component-xs)";
+            readonly s: "var(--nf-spacing-component-s)";
+            readonly m: "var(--nf-spacing-component-m)";
+            readonly l: "var(--nf-spacing-component-l)";
+            readonly xl: "var(--nf-spacing-component-xl)";
+        };
+    };
+    readonly typescale: {
+        readonly "display-lg": {
+            readonly size: "var(--nf-typescale-display-lg-size)";
+            readonly "line-height": "var(--nf-typescale-display-lg-line-height)";
+            readonly weight: "var(--nf-typescale-display-lg-weight)";
+        };
+        readonly "display-md": {
+            readonly size: "var(--nf-typescale-display-md-size)";
+            readonly "line-height": "var(--nf-typescale-display-md-line-height)";
+            readonly weight: "var(--nf-typescale-display-md-weight)";
+        };
+        readonly "display-sm": {
+            readonly size: "var(--nf-typescale-display-sm-size)";
+            readonly "line-height": "var(--nf-typescale-display-sm-line-height)";
+            readonly weight: "var(--nf-typescale-display-sm-weight)";
+        };
+        readonly headline: {
+            readonly size: "var(--nf-typescale-headline-size)";
+            readonly "line-height": "var(--nf-typescale-headline-line-height)";
+            readonly weight: "var(--nf-typescale-headline-weight)";
+        };
+        readonly "title-lg": {
+            readonly size: "var(--nf-typescale-title-lg-size)";
+            readonly "line-height": "var(--nf-typescale-title-lg-line-height)";
+            readonly weight: "var(--nf-typescale-title-lg-weight)";
+        };
+        readonly "title-md": {
+            readonly size: "var(--nf-typescale-title-md-size)";
+            readonly "line-height": "var(--nf-typescale-title-md-line-height)";
+            readonly weight: "var(--nf-typescale-title-md-weight)";
+        };
+        readonly "body-lg": {
+            readonly size: "var(--nf-typescale-body-lg-size)";
+            readonly "line-height": "var(--nf-typescale-body-lg-line-height)";
+            readonly weight: "var(--nf-typescale-body-lg-weight)";
+        };
+        readonly "body-md": {
+            readonly size: "var(--nf-typescale-body-md-size)";
+            readonly "line-height": "var(--nf-typescale-body-md-line-height)";
+            readonly weight: "var(--nf-typescale-body-md-weight)";
+        };
+        readonly "body-sm": {
+            readonly size: "var(--nf-typescale-body-sm-size)";
+            readonly "line-height": "var(--nf-typescale-body-sm-line-height)";
+            readonly weight: "var(--nf-typescale-body-sm-weight)";
+        };
+        readonly "label-lg": {
+            readonly size: "var(--nf-typescale-label-lg-size)";
+            readonly "line-height": "var(--nf-typescale-label-lg-line-height)";
+            readonly weight: "var(--nf-typescale-label-lg-weight)";
+        };
+        readonly "label-md": {
+            readonly size: "var(--nf-typescale-label-md-size)";
+            readonly "line-height": "var(--nf-typescale-label-md-line-height)";
+            readonly weight: "var(--nf-typescale-label-md-weight)";
+        };
+        readonly "label-sm": {
+            readonly size: "var(--nf-typescale-label-sm-size)";
+            readonly "line-height": "var(--nf-typescale-label-sm-line-height)";
+            readonly weight: "var(--nf-typescale-label-sm-weight)";
+        };
+    };
+};
+/** Tailwind v4 theme variables in dist/tailwind.css: name, source token, raw value per theme. */
+export declare const tailwindTokens: readonly [{
+    readonly name: "--color-nf-primary";
+    readonly source: "--nf-color-primary-fill";
+    readonly token: "color.primary.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#211E55";
+            readonly dark: "#DBCEFF";
+        };
+        readonly moss: {
+            readonly light: "#3A5A2F";
+            readonly dark: "#9FC390";
+        };
+        readonly ocean: "#B3DAEC";
+    };
+}, {
+    readonly name: "--color-nf-on-primary";
+    readonly source: "--nf-color-primary-on-fill";
+    readonly token: "color.primary.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#F9F8FF";
+            readonly dark: "#211E55";
+        };
+        readonly moss: {
+            readonly light: "#EBFFE1";
+            readonly dark: "#0E2C00";
+        };
+        readonly ocean: "#022A36";
+    };
+}, {
+    readonly name: "--color-nf-primary-container";
+    readonly source: "--nf-color-primary-container-fill";
+    readonly token: "color.primary-container.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#F3EDFF";
+            readonly dark: "#3A326E";
+        };
+        readonly moss: {
+            readonly light: "#D5FBC8";
+            readonly dark: "#234318";
+        };
+        readonly ocean: "#19404E";
+    };
+}, {
+    readonly name: "--color-nf-on-primary-container";
+    readonly source: "--nf-color-primary-container-on-fill";
+    readonly token: "color.primary-container.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#211E55";
+            readonly dark: "#F3EDFF";
+        };
+        readonly moss: {
+            readonly light: "#0E2C00";
+            readonly dark: "#D5FBC8";
+        };
+        readonly ocean: "#DEF4FF";
+    };
+}, {
+    readonly name: "--color-nf-secondary";
+    readonly source: "--nf-color-secondary-fill";
+    readonly token: "color.secondary.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#3A5477";
+            readonly dark: "#BCD6FD";
+        };
+        readonly moss: {
+            readonly light: "#525152";
+            readonly dark: "#B9B9B9";
+        };
+        readonly ocean: "#9CBDD4";
+    };
+}, {
+    readonly name: "--color-nf-on-secondary";
+    readonly source: "--nf-color-secondary-on-fill";
+    readonly token: "color.secondary.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#F8F9FF";
+            readonly dark: "#002645";
+        };
+        readonly moss: {
+            readonly light: "#F9F9F9";
+            readonly dark: "#262626";
+        };
+        readonly ocean: "#01293C";
+    };
+}, {
+    readonly name: "--color-nf-secondary-container";
+    readonly source: "--nf-color-secondary-container-fill";
+    readonly token: "color.secondary-container.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#E8F1FF";
+            readonly dark: "#1E3D5E";
+        };
+        readonly moss: {
+            readonly light: "#F1F1F1";
+            readonly dark: "#383C39";
+        };
+        readonly ocean: "#365769";
+    };
+}, {
+    readonly name: "--color-nf-on-secondary-container";
+    readonly source: "--nf-color-secondary-container-on-fill";
+    readonly token: "color.secondary-container.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#002645";
+            readonly dark: "#E8F1FF";
+        };
+        readonly moss: {
+            readonly light: "#262626";
+            readonly dark: "#F1F1F1";
+        };
+        readonly ocean: "#F4FAFF";
+    };
+}, {
+    readonly name: "--color-nf-tertiary";
+    readonly source: "--nf-color-tertiary-fill";
+    readonly token: "color.tertiary.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#3A5A2F";
+            readonly dark: "#B9DFAC";
+        };
+        readonly moss: {
+            readonly light: "#3B3B3B";
+            readonly dark: "#D4D4D4";
+        };
+        readonly ocean: "#B1DDD9";
+    };
+}, {
+    readonly name: "--color-nf-on-tertiary";
+    readonly source: "--nf-color-tertiary-on-fill";
+    readonly token: "color.tertiary.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#EBFFE1";
+            readonly dark: "#0E2C00";
+        };
+        readonly moss: {
+            readonly light: "#F9F9F9";
+            readonly dark: "#262626";
+        };
+        readonly ocean: "#022B28";
+    };
+}, {
+    readonly name: "--color-nf-tertiary-container";
+    readonly source: "--nf-color-tertiary-container-fill";
+    readonly token: "color.tertiary-container.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#D5FBC8";
+            readonly dark: "#234318";
+        };
+        readonly moss: {
+            readonly light: "#D4D4D4";
+            readonly dark: "#4F5350";
+        };
+        readonly ocean: "#1A4140";
+    };
+}, {
+    readonly name: "--color-nf-on-tertiary-container";
+    readonly source: "--nf-color-tertiary-container-on-fill";
+    readonly token: "color.tertiary-container.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#0E2C00";
+            readonly dark: "#D5FBC8";
+        };
+        readonly moss: {
+            readonly light: "#262626";
+            readonly dark: "#F9F9F9";
+        };
+        readonly ocean: "#CDF9F5";
+    };
+}, {
+    readonly name: "--color-nf-error";
+    readonly source: "--nf-color-error-fill";
+    readonly token: "color.error.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#893749";
+            readonly dark: "#FFC7CE";
+        };
+        readonly moss: {
+            readonly light: "#893749";
+            readonly dark: "#FFC7CE";
+        };
+        readonly ocean: "#FFC7CE";
+    };
+}, {
+    readonly name: "--color-nf-on-error";
+    readonly source: "--nf-color-error-on-fill";
+    readonly token: "color.error.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#FEF7F7";
+            readonly dark: "#52001E";
+        };
+        readonly moss: {
+            readonly light: "#FEF7F7";
+            readonly dark: "#52001E";
+        };
+        readonly ocean: "#52001E";
+    };
+}, {
+    readonly name: "--color-nf-error-container";
+    readonly source: "--nf-color-error-container-fill";
+    readonly token: "color.error-container.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#FFECEE";
+            readonly dark: "#6E1D34";
+        };
+        readonly moss: {
+            readonly light: "#FFECEE";
+            readonly dark: "#6E1D34";
+        };
+        readonly ocean: "#6E1D34";
+    };
+}, {
+    readonly name: "--color-nf-on-error-container";
+    readonly source: "--nf-color-error-container-on-fill";
+    readonly token: "color.error-container.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#52001E";
+            readonly dark: "#FFECEE";
+        };
+        readonly moss: {
+            readonly light: "#52001E";
+            readonly dark: "#FFECEE";
+        };
+        readonly ocean: "#FFECEE";
+    };
+}, {
+    readonly name: "--color-nf-success";
+    readonly source: "--nf-color-success-fill";
+    readonly token: "color.success.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#315B46";
+            readonly dark: "#B0DFC6";
+        };
+        readonly moss: {
+            readonly light: "#3A5A2F";
+            readonly dark: "#9FC390";
+        };
+        readonly ocean: "#B0DFC6";
+    };
+}, {
+    readonly name: "--color-nf-on-success";
+    readonly source: "--nf-color-success-on-fill";
+    readonly token: "color.success.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#E6FFF0";
+            readonly dark: "#002C1B";
+        };
+        readonly moss: {
+            readonly light: "#EBFFE1";
+            readonly dark: "#0E2C00";
+        };
+        readonly ocean: "#002C1B";
+    };
+}, {
+    readonly name: "--color-nf-success-container";
+    readonly source: "--nf-color-success-container-fill";
+    readonly token: "color.success-container.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#CCFBE2";
+            readonly dark: "#184430";
+        };
+        readonly moss: {
+            readonly light: "#D5FBC8";
+            readonly dark: "#234318";
+        };
+        readonly ocean: "#184430";
+    };
+}, {
+    readonly name: "--color-nf-on-success-container";
+    readonly source: "--nf-color-success-container-on-fill";
+    readonly token: "color.success-container.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#002C1B";
+            readonly dark: "#CCFBE2";
+        };
+        readonly moss: {
+            readonly light: "#0E2C00";
+            readonly dark: "#D5FBC8";
+        };
+        readonly ocean: "#CCFBE2";
+    };
+}, {
+    readonly name: "--color-nf-warning";
+    readonly source: "--nf-color-warning-fill";
+    readonly token: "color.warning.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#6B4B2F";
+            readonly dark: "#F7CCAB";
+        };
+        readonly moss: {
+            readonly light: "#57542E";
+            readonly dark: "#DCD5AC";
+        };
+        readonly ocean: "#F7CCAB";
+    };
+}, {
+    readonly name: "--color-nf-on-warning";
+    readonly source: "--nf-color-warning-on-fill";
+    readonly token: "color.warning.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#FFF9F4";
+            readonly dark: "#3A2000";
+        };
+        readonly moss: {
+            readonly light: "#FFFADA";
+            readonly dark: "#292601";
+        };
+        readonly ocean: "#3A2000";
+    };
+}, {
+    readonly name: "--color-nf-warning-container";
+    readonly source: "--nf-color-warning-container-fill";
+    readonly token: "color.warning-container.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#FFEDDF";
+            readonly dark: "#53351B";
+        };
+        readonly moss: {
+            readonly light: "#F8F2C6";
+            readonly dark: "#3E3D19";
+        };
+        readonly ocean: "#53351B";
+    };
+}, {
+    readonly name: "--color-nf-on-warning-container";
+    readonly source: "--nf-color-warning-container-on-fill";
+    readonly token: "color.warning-container.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#3A2000";
+            readonly dark: "#FFEDDF";
+        };
+        readonly moss: {
+            readonly light: "#292601";
+            readonly dark: "#F8F2C6";
+        };
+        readonly ocean: "#FFEDDF";
+    };
+}, {
+    readonly name: "--color-nf-data";
+    readonly source: "--nf-color-data-fill";
+    readonly token: "color.data.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#524A88";
+            readonly dark: "#A297DA";
+        };
+        readonly moss: {
+            readonly light: "#537346";
+            readonly dark: "#84A777";
+        };
+        readonly ocean: "#7EA3B4";
+    };
+}, {
+    readonly name: "--color-nf-on-data";
+    readonly source: "--nf-color-data-on-fill";
+    readonly token: "color.data.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#F9F8FF";
+            readonly dark: "#06093E";
+        };
+        readonly moss: {
+            readonly light: "#EBFFE1";
+            readonly dark: "#021501";
+        };
+        readonly ocean: "#011319";
+    };
+}, {
+    readonly name: "--color-nf-surface";
+    readonly source: "--nf-color-surface-fill";
+    readonly token: "color.surface.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#FFFFFF";
+            readonly dark: "#151011";
+        };
+        readonly moss: {
+            readonly light: "#FFFFFF";
+            readonly dark: "#232724";
+        };
+        readonly ocean: "#011321";
+    };
+}, {
+    readonly name: "--color-nf-on-surface";
+    readonly source: "--nf-color-surface-on-fill";
+    readonly token: "color.surface.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#262626";
+            readonly dark: "#F1F1F1";
+        };
+        readonly moss: {
+            readonly light: "#262626";
+            readonly dark: "#F1F1F1";
+        };
+        readonly ocean: "#E3F4FE";
+    };
+}, {
+    readonly name: "--color-nf-surface-container-low";
+    readonly source: "--nf-color-surface-container-low-fill";
+    readonly token: "color.surface-container-low.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#F9F9F9";
+            readonly dark: "#262626";
+        };
+        readonly moss: {
+            readonly light: "#F9F9F9";
+            readonly dark: "#141614";
+        };
+        readonly ocean: "#01293C";
+    };
+}, {
+    readonly name: "--color-nf-on-surface-container-low";
+    readonly source: "--nf-color-surface-container-low-on-fill";
+    readonly token: "color.surface-container-low.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#262626";
+            readonly dark: "#F1F1F1";
+        };
+        readonly moss: {
+            readonly light: "#262626";
+            readonly dark: "#F1F1F1";
+        };
+        readonly ocean: "#E3F4FE";
+    };
+}, {
+    readonly name: "--color-nf-surface-container";
+    readonly source: "--nf-color-surface-container-fill";
+    readonly token: "color.surface-container.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#F1F1F1";
+            readonly dark: "#3B3B3B";
+        };
+        readonly moss: {
+            readonly light: "#F1F1F1";
+            readonly dark: "#383C39";
+        };
+        readonly ocean: "#1C3F53";
+    };
+}, {
+    readonly name: "--color-nf-on-surface-container";
+    readonly source: "--nf-color-surface-container-on-fill";
+    readonly token: "color.surface-container.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#262626";
+            readonly dark: "#F1F1F1";
+        };
+        readonly moss: {
+            readonly light: "#262626";
+            readonly dark: "#F1F1F1";
+        };
+        readonly ocean: "#E3F4FE";
+    };
+}, {
+    readonly name: "--color-nf-surface-container-high";
+    readonly source: "--nf-color-surface-container-high-fill";
+    readonly token: "color.surface-container-high.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#D4D4D4";
+            readonly dark: "#525152";
+        };
+        readonly moss: {
+            readonly light: "#D4D4D4";
+            readonly dark: "#4F5350";
+        };
+        readonly ocean: "#365769";
+    };
+}, {
+    readonly name: "--color-nf-on-surface-container-high";
+    readonly source: "--nf-color-surface-container-high-on-fill";
+    readonly token: "color.surface-container-high.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#262626";
+            readonly dark: "#F9F9F9";
+        };
+        readonly moss: {
+            readonly light: "#262626";
+            readonly dark: "#F9F9F9";
+        };
+        readonly ocean: "#F4FAFF";
+    };
+}, {
+    readonly name: "--color-nf-surface-overlay";
+    readonly source: "--nf-color-surface-overlay-fill";
+    readonly token: "color.surface-overlay.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#FFFFFF";
+            readonly dark: "#3B3B3B";
+        };
+        readonly moss: {
+            readonly light: "#FFFFFF";
+            readonly dark: "#383C39";
+        };
+        readonly ocean: "#1C3F53";
+    };
+}, {
+    readonly name: "--color-nf-on-surface-overlay";
+    readonly source: "--nf-color-surface-overlay-on-fill";
+    readonly token: "color.surface-overlay.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#262626";
+            readonly dark: "#F1F1F1";
+        };
+        readonly moss: {
+            readonly light: "#262626";
+            readonly dark: "#F1F1F1";
+        };
+        readonly ocean: "#E3F4FE";
+    };
+}, {
+    readonly name: "--color-nf-inverse-surface";
+    readonly source: "--nf-color-inverse-surface-fill";
+    readonly token: "color.inverse-surface.fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#262626";
+            readonly dark: "#F1F1F1";
+        };
+        readonly moss: {
+            readonly light: "#262626";
+            readonly dark: "#F1F1F1";
+        };
+        readonly ocean: "#E3F4FE";
+    };
+}, {
+    readonly name: "--color-nf-on-inverse-surface";
+    readonly source: "--nf-color-inverse-surface-on-fill";
+    readonly token: "color.inverse-surface.on-fill";
+    readonly values: {
+        readonly base: {
+            readonly light: "#F1F1F1";
+            readonly dark: "#262626";
+        };
+        readonly moss: {
+            readonly light: "#F1F1F1";
+            readonly dark: "#232724";
+        };
+        readonly ocean: "#01293C";
+    };
+}, {
+    readonly name: "--color-nf-on-surface-variant";
+    readonly source: "--nf-color-on-surface-variant";
+    readonly token: "color.on-surface-variant";
+    readonly values: {
+        readonly base: {
+            readonly light: "#525152";
+            readonly dark: "#B9B9B9";
+        };
+        readonly moss: {
+            readonly light: "#6A6A6A";
+            readonly dark: "#B9B9B9";
+        };
+        readonly ocean: "#9CBDD4";
+    };
+}, {
+    readonly name: "--color-nf-outline";
+    readonly source: "--nf-color-outline";
+    readonly token: "color.outline";
+    readonly values: {
+        readonly base: {
+            readonly light: "#848484";
+            readonly dark: "#9E9E9E";
+        };
+        readonly moss: {
+            readonly light: "#848484";
+            readonly dark: "#9E9E9E";
+        };
+        readonly ocean: "#81A2B9";
+    };
+}, {
+    readonly name: "--color-nf-outline-variant";
+    readonly source: "--nf-color-outline-variant";
+    readonly token: "color.outline-variant";
+    readonly values: {
+        readonly base: {
+            readonly light: "#D4D4D4";
+            readonly dark: "#525152";
+        };
+        readonly moss: {
+            readonly light: "#D4D4D4";
+            readonly dark: "#383C39";
+        };
+        readonly ocean: "#365769";
+    };
+}, {
+    readonly name: "--color-nf-table-stripe";
+    readonly source: "--nf-color-table-stripe";
+    readonly token: "color.table-stripe";
+    readonly values: {
+        readonly base: {
+            readonly light: "#F9F9F9";
+            readonly dark: "#262626";
+        };
+        readonly moss: {
+            readonly light: "#F9F9F9";
+            readonly dark: "#2D312E";
+        };
+        readonly ocean: "#01293C";
+    };
+}, {
+    readonly name: "--color-nf-inverse-primary";
+    readonly source: "--nf-color-inverse-primary";
+    readonly token: "color.inverse-primary";
+    readonly values: {
+        readonly base: {
+            readonly light: "#DBCEFF";
+            readonly dark: "#211E55";
+        };
+        readonly moss: {
+            readonly light: "#B9DFAC";
+            readonly dark: "#3A5A2F";
+        };
+        readonly ocean: "#345765";
+    };
+}, {
+    readonly name: "--color-nf-link-visited";
+    readonly source: "--nf-color-link-visited";
+    readonly token: "color.link-visited";
+    readonly values: {
+        readonly base: {
+            readonly light: "#3A5477";
+            readonly dark: "#A0BAE3";
+        };
+        readonly moss: {
+            readonly light: "#234318";
+            readonly dark: "#B9DFAC";
+        };
+        readonly ocean: "#A0BAE3";
+    };
+}, {
+    readonly name: "--color-nf-scrim";
+    readonly source: "--nf-color-scrim";
+    readonly token: "color.scrim";
+    readonly values: {
+        readonly base: "#000000";
+        readonly moss: "#000000";
+        readonly ocean: "#000000";
+    };
+}, {
+    readonly name: "--color-nf-focus-ring";
+    readonly source: "--nf-color-focus-ring";
+    readonly token: "color.focus-ring";
+    readonly values: {
+        readonly base: {
+            readonly light: "#211E55";
+            readonly dark: "#DBCEFF";
+        };
+        readonly moss: {
+            readonly light: "#3A5A2F";
+            readonly dark: "#9FC390";
+        };
+        readonly ocean: "#B3DAEC";
+    };
+}, {
+    readonly name: "--text-nf-display-lg";
+    readonly source: "--nf-typescale-display-lg-size";
+    readonly token: "typescale.display-lg.size";
+    readonly values: {
+        readonly base: {
+            readonly sp: "64px";
+            readonly tablet: "96px";
+            readonly pc: "192px";
+            readonly wide: "192px";
+        };
+        readonly moss: "32px";
+        readonly ocean: {
+            readonly sp: "64px";
+            readonly tablet: "96px";
+            readonly pc: "192px";
+            readonly wide: "192px";
+        };
+    };
+}, {
+    readonly name: "--text-nf-display-lg--line-height";
+    readonly source: "--nf-typescale-display-lg-line-height";
+    readonly token: "typescale.display-lg.line-height";
+    readonly values: {
+        readonly base: 1.2;
+        readonly moss: 1.2;
+        readonly ocean: 1.2;
+    };
+}, {
+    readonly name: "--text-nf-display-lg--font-weight";
+    readonly source: "--nf-typescale-display-lg-weight";
+    readonly token: "typescale.display-lg.weight";
+    readonly values: {
+        readonly base: 700;
+        readonly moss: 700;
+        readonly ocean: 700;
+    };
+}, {
+    readonly name: "--text-nf-display-md";
+    readonly source: "--nf-typescale-display-md-size";
+    readonly token: "typescale.display-md.size";
+    readonly values: {
+        readonly base: {
+            readonly sp: "32px";
+            readonly tablet: "64px";
+            readonly pc: "96px";
+            readonly wide: "96px";
+        };
+        readonly moss: "24px";
+        readonly ocean: {
+            readonly sp: "32px";
+            readonly tablet: "64px";
+            readonly pc: "96px";
+            readonly wide: "96px";
+        };
+    };
+}, {
+    readonly name: "--text-nf-display-md--line-height";
+    readonly source: "--nf-typescale-display-md-line-height";
+    readonly token: "typescale.display-md.line-height";
+    readonly values: {
+        readonly base: 1.2;
+        readonly moss: 1.3;
+        readonly ocean: 1.2;
+    };
+}, {
+    readonly name: "--text-nf-display-md--font-weight";
+    readonly source: "--nf-typescale-display-md-weight";
+    readonly token: "typescale.display-md.weight";
+    readonly values: {
+        readonly base: 700;
+        readonly moss: 700;
+        readonly ocean: 700;
+    };
+}, {
+    readonly name: "--text-nf-display-sm";
+    readonly source: "--nf-typescale-display-sm-size";
+    readonly token: "typescale.display-sm.size";
+    readonly values: {
+        readonly base: {
+            readonly sp: "32px";
+            readonly tablet: "32px";
+            readonly pc: "64px";
+            readonly wide: "64px";
+        };
+        readonly moss: "24px";
+        readonly ocean: {
+            readonly sp: "32px";
+            readonly tablet: "32px";
+            readonly pc: "64px";
+            readonly wide: "64px";
+        };
+    };
+}, {
+    readonly name: "--text-nf-display-sm--line-height";
+    readonly source: "--nf-typescale-display-sm-line-height";
+    readonly token: "typescale.display-sm.line-height";
+    readonly values: {
+        readonly base: 1.2;
+        readonly moss: 1.3;
+        readonly ocean: 1.2;
+    };
+}, {
+    readonly name: "--text-nf-display-sm--font-weight";
+    readonly source: "--nf-typescale-display-sm-weight";
+    readonly token: "typescale.display-sm.weight";
+    readonly values: {
+        readonly base: 700;
+        readonly moss: 700;
+        readonly ocean: 700;
+    };
+}, {
+    readonly name: "--text-nf-headline";
+    readonly source: "--nf-typescale-headline-size";
+    readonly token: "typescale.headline.size";
+    readonly values: {
+        readonly base: {
+            readonly sp: "24px";
+            readonly tablet: "32px";
+            readonly pc: "32px";
+            readonly wide: "32px";
+        };
+        readonly moss: "24px";
+        readonly ocean: {
+            readonly sp: "24px";
+            readonly tablet: "32px";
+            readonly pc: "32px";
+            readonly wide: "32px";
+        };
+    };
+}, {
+    readonly name: "--text-nf-headline--line-height";
+    readonly source: "--nf-typescale-headline-line-height";
+    readonly token: "typescale.headline.line-height";
+    readonly values: {
+        readonly base: 1.4;
+        readonly moss: 1.3;
+        readonly ocean: 1.4;
+    };
+}, {
+    readonly name: "--text-nf-headline--font-weight";
+    readonly source: "--nf-typescale-headline-weight";
+    readonly token: "typescale.headline.weight";
+    readonly values: {
+        readonly base: 700;
+        readonly moss: 600;
+        readonly ocean: 700;
+    };
+}, {
+    readonly name: "--text-nf-title-lg";
+    readonly source: "--nf-typescale-title-lg-size";
+    readonly token: "typescale.title-lg.size";
+    readonly values: {
+        readonly base: {
+            readonly sp: "21px";
+            readonly tablet: "24px";
+            readonly pc: "24px";
+            readonly wide: "24px";
+        };
+        readonly moss: "16px";
+        readonly ocean: {
+            readonly sp: "21px";
+            readonly tablet: "24px";
+            readonly pc: "24px";
+            readonly wide: "24px";
+        };
+    };
+}, {
+    readonly name: "--text-nf-title-lg--line-height";
+    readonly source: "--nf-typescale-title-lg-line-height";
+    readonly token: "typescale.title-lg.line-height";
+    readonly values: {
+        readonly base: 1.5;
+        readonly moss: 1.4;
+        readonly ocean: 1.5;
+    };
+}, {
+    readonly name: "--text-nf-title-lg--font-weight";
+    readonly source: "--nf-typescale-title-lg-weight";
+    readonly token: "typescale.title-lg.weight";
+    readonly values: {
+        readonly base: 700;
+        readonly moss: 700;
+        readonly ocean: 700;
+    };
+}, {
+    readonly name: "--text-nf-title-md";
+    readonly source: "--nf-typescale-title-md-size";
+    readonly token: "typescale.title-md.size";
+    readonly values: {
+        readonly base: "21px";
+        readonly moss: "16px";
+        readonly ocean: "21px";
+    };
+}, {
+    readonly name: "--text-nf-title-md--line-height";
+    readonly source: "--nf-typescale-title-md-line-height";
+    readonly token: "typescale.title-md.line-height";
+    readonly values: {
+        readonly base: 1.5;
+        readonly moss: 1.4;
+        readonly ocean: 1.5;
+    };
+}, {
+    readonly name: "--text-nf-title-md--font-weight";
+    readonly source: "--nf-typescale-title-md-weight";
+    readonly token: "typescale.title-md.weight";
+    readonly values: {
+        readonly base: 700;
+        readonly moss: 600;
+        readonly ocean: 700;
+    };
+}, {
+    readonly name: "--text-nf-body-lg";
+    readonly source: "--nf-typescale-body-lg-size";
+    readonly token: "typescale.body-lg.size";
+    readonly values: {
+        readonly base: "21px";
+        readonly moss: "16px";
+        readonly ocean: "21px";
+    };
+}, {
+    readonly name: "--text-nf-body-lg--line-height";
+    readonly source: "--nf-typescale-body-lg-line-height";
+    readonly token: "typescale.body-lg.line-height";
+    readonly values: {
+        readonly base: 1.7;
+        readonly moss: 1.6;
+        readonly ocean: 1.7;
+    };
+}, {
+    readonly name: "--text-nf-body-lg--font-weight";
+    readonly source: "--nf-typescale-body-lg-weight";
+    readonly token: "typescale.body-lg.weight";
+    readonly values: {
+        readonly base: 400;
+        readonly moss: 400;
+        readonly ocean: 400;
+    };
+}, {
+    readonly name: "--text-nf-body-md";
+    readonly source: "--nf-typescale-body-md-size";
+    readonly token: "typescale.body-md.size";
+    readonly values: {
+        readonly base: "16px";
+        readonly moss: "14px";
+        readonly ocean: "16px";
+    };
+}, {
+    readonly name: "--text-nf-body-md--line-height";
+    readonly source: "--nf-typescale-body-md-line-height";
+    readonly token: "typescale.body-md.line-height";
+    readonly values: {
+        readonly base: 1.7;
+        readonly moss: 1.6;
+        readonly ocean: 1.7;
+    };
+}, {
+    readonly name: "--text-nf-body-md--font-weight";
+    readonly source: "--nf-typescale-body-md-weight";
+    readonly token: "typescale.body-md.weight";
+    readonly values: {
+        readonly base: 400;
+        readonly moss: 400;
+        readonly ocean: 400;
+    };
+}, {
+    readonly name: "--text-nf-body-sm";
+    readonly source: "--nf-typescale-body-sm-size";
+    readonly token: "typescale.body-sm.size";
+    readonly values: {
+        readonly base: "14px";
+        readonly moss: "12px";
+        readonly ocean: "14px";
+    };
+}, {
+    readonly name: "--text-nf-body-sm--line-height";
+    readonly source: "--nf-typescale-body-sm-line-height";
+    readonly token: "typescale.body-sm.line-height";
+    readonly values: {
+        readonly base: 1.7;
+        readonly moss: 1.5;
+        readonly ocean: 1.7;
+    };
+}, {
+    readonly name: "--text-nf-body-sm--font-weight";
+    readonly source: "--nf-typescale-body-sm-weight";
+    readonly token: "typescale.body-sm.weight";
+    readonly values: {
+        readonly base: 400;
+        readonly moss: 400;
+        readonly ocean: 400;
+    };
+}, {
+    readonly name: "--text-nf-label-lg";
+    readonly source: "--nf-typescale-label-lg-size";
+    readonly token: "typescale.label-lg.size";
+    readonly values: {
+        readonly base: "16px";
+        readonly moss: "14px";
+        readonly ocean: "16px";
+    };
+}, {
+    readonly name: "--text-nf-label-lg--line-height";
+    readonly source: "--nf-typescale-label-lg-line-height";
+    readonly token: "typescale.label-lg.line-height";
+    readonly values: {
+        readonly base: 1.4;
+        readonly moss: 1.4;
+        readonly ocean: 1.4;
+    };
+}, {
+    readonly name: "--text-nf-label-lg--font-weight";
+    readonly source: "--nf-typescale-label-lg-weight";
+    readonly token: "typescale.label-lg.weight";
+    readonly values: {
+        readonly base: 500;
+        readonly moss: 500;
+        readonly ocean: 500;
+    };
+}, {
+    readonly name: "--text-nf-label-md";
+    readonly source: "--nf-typescale-label-md-size";
+    readonly token: "typescale.label-md.size";
+    readonly values: {
+        readonly base: "14px";
+        readonly moss: "13px";
+        readonly ocean: "14px";
+    };
+}, {
+    readonly name: "--text-nf-label-md--line-height";
+    readonly source: "--nf-typescale-label-md-line-height";
+    readonly token: "typescale.label-md.line-height";
+    readonly values: {
+        readonly base: 1.4;
+        readonly moss: 1.4;
+        readonly ocean: 1.4;
+    };
+}, {
+    readonly name: "--text-nf-label-md--font-weight";
+    readonly source: "--nf-typescale-label-md-weight";
+    readonly token: "typescale.label-md.weight";
+    readonly values: {
+        readonly base: 500;
+        readonly moss: 500;
+        readonly ocean: 500;
+    };
+}, {
+    readonly name: "--text-nf-label-sm";
+    readonly source: "--nf-typescale-label-sm-size";
+    readonly token: "typescale.label-sm.size";
+    readonly values: {
+        readonly base: "12px";
+        readonly moss: "12px";
+        readonly ocean: "12px";
+    };
+}, {
+    readonly name: "--text-nf-label-sm--line-height";
+    readonly source: "--nf-typescale-label-sm-line-height";
+    readonly token: "typescale.label-sm.line-height";
+    readonly values: {
+        readonly base: 1.4;
+        readonly moss: 1.3;
+        readonly ocean: 1.4;
+    };
+}, {
+    readonly name: "--text-nf-label-sm--font-weight";
+    readonly source: "--nf-typescale-label-sm-weight";
+    readonly token: "typescale.label-sm.weight";
+    readonly values: {
+        readonly base: 500;
+        readonly moss: 500;
+        readonly ocean: 500;
+    };
+}, {
+    readonly name: "--font-weight-nf-regular";
+    readonly source: "--nf-font-weight-regular";
+    readonly token: "font-weight.regular";
+    readonly values: {
+        readonly base: 400;
+        readonly moss: 400;
+        readonly ocean: 400;
+    };
+}, {
+    readonly name: "--font-weight-nf-medium";
+    readonly source: "--nf-font-weight-medium";
+    readonly token: "font-weight.medium";
+    readonly values: {
+        readonly base: 500;
+        readonly moss: 500;
+        readonly ocean: 500;
+    };
+}, {
+    readonly name: "--font-weight-nf-semibold";
+    readonly source: "--nf-font-weight-semibold";
+    readonly token: "font-weight.semibold";
+    readonly values: {
+        readonly base: 600;
+        readonly moss: 600;
+        readonly ocean: 600;
+    };
+}, {
+    readonly name: "--font-weight-nf-bold";
+    readonly source: "--nf-font-weight-bold";
+    readonly token: "font-weight.bold";
+    readonly values: {
+        readonly base: 700;
+        readonly moss: 700;
+        readonly ocean: 700;
+    };
+}, {
+    readonly name: "--tracking-nf-tight";
+    readonly source: "--nf-letter-spacing-tight";
+    readonly token: "letter-spacing.tight";
+    readonly values: {
+        readonly base: "-0.02em";
+        readonly moss: "-0.02em";
+        readonly ocean: "-0.02em";
+    };
+}, {
+    readonly name: "--tracking-nf-normal";
+    readonly source: "--nf-letter-spacing-normal";
+    readonly token: "letter-spacing.normal";
+    readonly values: {
+        readonly base: "0em";
+        readonly moss: "0em";
+        readonly ocean: "0em";
+    };
+}, {
+    readonly name: "--tracking-nf-wide";
+    readonly source: "--nf-letter-spacing-wide";
+    readonly token: "letter-spacing.wide";
+    readonly values: {
+        readonly base: "0.04em";
+        readonly moss: "0.04em";
+        readonly ocean: "0.04em";
+    };
+}, {
+    readonly name: "--tracking-nf-wider";
+    readonly source: "--nf-letter-spacing-wider";
+    readonly token: "letter-spacing.wider";
+    readonly values: {
+        readonly base: "0.12em";
+        readonly moss: "0.12em";
+        readonly ocean: "0.12em";
+    };
+}, {
+    readonly name: "--tracking-nf-widest";
+    readonly source: "--nf-letter-spacing-widest";
+    readonly token: "letter-spacing.widest";
+    readonly values: {
+        readonly base: "0.2em";
+        readonly moss: "0.2em";
+        readonly ocean: "0.2em";
+    };
+}, {
+    readonly name: "--spacing-nf-control-s";
+    readonly source: "--nf-component-control-s";
+    readonly token: "component.control-s";
+    readonly values: {
+        readonly base: "36px";
+        readonly moss: "28px";
+        readonly ocean: "36px";
+    };
+}, {
+    readonly name: "--spacing-nf-control-m";
+    readonly source: "--nf-component-control-m";
+    readonly token: "component.control-m";
+    readonly values: {
+        readonly base: "48px";
+        readonly moss: "32px";
+        readonly ocean: "48px";
+    };
+}, {
+    readonly name: "--spacing-nf-control-item";
+    readonly source: "--nf-component-control-item";
+    readonly token: "component.control-item";
+    readonly values: {
+        readonly base: "44px";
+        readonly moss: "32px";
+        readonly ocean: "44px";
+    };
+}, {
+    readonly name: "--spacing-nf-4xs";
+    readonly source: "--nf-spacing-4xs";
+    readonly token: "spacing.4xs";
+    readonly values: {
+        readonly base: "4px";
+        readonly moss: "2px";
+        readonly ocean: "4px";
+    };
+}, {
+    readonly name: "--spacing-nf-3xs";
+    readonly source: "--nf-spacing-3xs";
+    readonly token: "spacing.3xs";
+    readonly values: {
+        readonly base: "8px";
+        readonly moss: "4px";
+        readonly ocean: "8px";
+    };
+}, {
+    readonly name: "--spacing-nf-2xs";
+    readonly source: "--nf-spacing-2xs";
+    readonly token: "spacing.2xs";
+    readonly values: {
+        readonly base: {
+            readonly sp: "12px";
+            readonly tablet: "16px";
+            readonly pc: "16px";
+            readonly wide: "16px";
+        };
+        readonly moss: "8px";
+        readonly ocean: {
+            readonly sp: "12px";
+            readonly tablet: "16px";
+            readonly pc: "16px";
+            readonly wide: "16px";
+        };
+    };
+}, {
+    readonly name: "--spacing-nf-xs";
+    readonly source: "--nf-spacing-xs";
+    readonly token: "spacing.xs";
+    readonly values: {
+        readonly base: {
+            readonly sp: "20px";
+            readonly tablet: "24px";
+            readonly pc: "24px";
+            readonly wide: "24px";
+        };
+        readonly moss: "12px";
+        readonly ocean: {
+            readonly sp: "20px";
+            readonly tablet: "24px";
+            readonly pc: "24px";
+            readonly wide: "24px";
+        };
+    };
+}, {
+    readonly name: "--spacing-nf-s";
+    readonly source: "--nf-spacing-s";
+    readonly token: "spacing.s";
+    readonly values: {
+        readonly base: {
+            readonly sp: "32px";
+            readonly tablet: "32px";
+            readonly pc: "40px";
+            readonly wide: "40px";
+        };
+        readonly moss: "16px";
+        readonly ocean: {
+            readonly sp: "32px";
+            readonly tablet: "32px";
+            readonly pc: "40px";
+            readonly wide: "40px";
+        };
+    };
+}, {
+    readonly name: "--spacing-nf-m";
+    readonly source: "--nf-spacing-m";
+    readonly token: "spacing.m";
+    readonly values: {
+        readonly base: {
+            readonly sp: "52px";
+            readonly tablet: "52px";
+            readonly pc: "64px";
+            readonly wide: "64px";
+        };
+        readonly moss: "24px";
+        readonly ocean: {
+            readonly sp: "52px";
+            readonly tablet: "52px";
+            readonly pc: "64px";
+            readonly wide: "64px";
+        };
+    };
+}, {
+    readonly name: "--spacing-nf-l";
+    readonly source: "--nf-spacing-l";
+    readonly token: "spacing.l";
+    readonly values: {
+        readonly base: {
+            readonly sp: "64px";
+            readonly tablet: "84px";
+            readonly pc: "84px";
+            readonly wide: "84px";
+        };
+        readonly moss: "32px";
+        readonly ocean: {
+            readonly sp: "64px";
+            readonly tablet: "84px";
+            readonly pc: "84px";
+            readonly wide: "84px";
+        };
+    };
+}, {
+    readonly name: "--spacing-nf-xl";
+    readonly source: "--nf-spacing-xl";
+    readonly token: "spacing.xl";
+    readonly values: {
+        readonly base: {
+            readonly sp: "84px";
+            readonly tablet: "104px";
+            readonly pc: "104px";
+            readonly wide: "104px";
+        };
+        readonly moss: "40px";
+        readonly ocean: {
+            readonly sp: "84px";
+            readonly tablet: "104px";
+            readonly pc: "104px";
+            readonly wide: "104px";
+        };
+    };
+}, {
+    readonly name: "--spacing-nf-2xl";
+    readonly source: "--nf-spacing-2xl";
+    readonly token: "spacing.2xl";
+    readonly values: {
+        readonly base: {
+            readonly sp: "104px";
+            readonly tablet: "136px";
+            readonly pc: "136px";
+            readonly wide: "136px";
+        };
+        readonly moss: "52px";
+        readonly ocean: {
+            readonly sp: "104px";
+            readonly tablet: "136px";
+            readonly pc: "136px";
+            readonly wide: "136px";
+        };
+    };
+}, {
+    readonly name: "--spacing-nf-3xl";
+    readonly source: "--nf-spacing-3xl";
+    readonly token: "spacing.3xl";
+    readonly values: {
+        readonly base: {
+            readonly sp: "136px";
+            readonly tablet: "168px";
+            readonly pc: "168px";
+            readonly wide: "168px";
+        };
+        readonly moss: "64px";
+        readonly ocean: {
+            readonly sp: "136px";
+            readonly tablet: "168px";
+            readonly pc: "168px";
+            readonly wide: "168px";
+        };
+    };
+}, {
+    readonly name: "--spacing-nf-4xl";
+    readonly source: "--nf-spacing-4xl";
+    readonly token: "spacing.4xl";
+    readonly values: {
+        readonly base: {
+            readonly sp: "212px";
+            readonly tablet: "212px";
+            readonly pc: "220px";
+            readonly wide: "220px";
+        };
+        readonly moss: "84px";
+        readonly ocean: {
+            readonly sp: "212px";
+            readonly tablet: "212px";
+            readonly pc: "220px";
+            readonly wide: "220px";
+        };
+    };
+}, {
+    readonly name: "--spacing-nf-component-xs";
+    readonly source: "--nf-spacing-component-xs";
+    readonly token: "spacing.component.xs";
+    readonly values: {
+        readonly base: "4px";
+        readonly moss: "4px";
+        readonly ocean: "4px";
+    };
+}, {
+    readonly name: "--spacing-nf-component-s";
+    readonly source: "--nf-spacing-component-s";
+    readonly token: "spacing.component.s";
+    readonly values: {
+        readonly base: "8px";
+        readonly moss: "6px";
+        readonly ocean: "8px";
+    };
+}, {
+    readonly name: "--spacing-nf-component-m";
+    readonly source: "--nf-spacing-component-m";
+    readonly token: "spacing.component.m";
+    readonly values: {
+        readonly base: "12px";
+        readonly moss: "8px";
+        readonly ocean: "12px";
+    };
+}, {
+    readonly name: "--spacing-nf-component-l";
+    readonly source: "--nf-spacing-component-l";
+    readonly token: "spacing.component.l";
+    readonly values: {
+        readonly base: "16px";
+        readonly moss: "12px";
+        readonly ocean: "16px";
+    };
+}, {
+    readonly name: "--spacing-nf-component-xl";
+    readonly source: "--nf-spacing-component-xl";
+    readonly token: "spacing.component.xl";
+    readonly values: {
+        readonly base: "24px";
+        readonly moss: "16px";
+        readonly ocean: "24px";
+    };
+}, {
+    readonly name: "--radius-nf-none";
+    readonly source: "--nf-shape-corner-none";
+    readonly token: "shape.corner-none";
+    readonly values: {
+        readonly base: "0px";
+        readonly moss: "0px";
+        readonly ocean: "0px";
+    };
+}, {
+    readonly name: "--radius-nf-xs";
+    readonly source: "--nf-shape-corner-xs";
+    readonly token: "shape.corner-xs";
+    readonly values: {
+        readonly base: "4px";
+        readonly moss: "4px";
+        readonly ocean: "4px";
+    };
+}, {
+    readonly name: "--radius-nf-s";
+    readonly source: "--nf-shape-corner-s";
+    readonly token: "shape.corner-s";
+    readonly values: {
+        readonly base: "8px";
+        readonly moss: "4px";
+        readonly ocean: "8px";
+    };
+}, {
+    readonly name: "--radius-nf-m";
+    readonly source: "--nf-shape-corner-m";
+    readonly token: "shape.corner-m";
+    readonly values: {
+        readonly base: "12px";
+        readonly moss: "6px";
+        readonly ocean: "12px";
+    };
+}, {
+    readonly name: "--radius-nf-l";
+    readonly source: "--nf-shape-corner-l";
+    readonly token: "shape.corner-l";
+    readonly values: {
+        readonly base: "16px";
+        readonly moss: "8px";
+        readonly ocean: "16px";
+    };
+}, {
+    readonly name: "--radius-nf-full";
+    readonly source: "--nf-shape-corner-full";
+    readonly token: "shape.corner-full";
+    readonly values: {
+        readonly base: "9999px";
+        readonly moss: "9999px";
+        readonly ocean: "9999px";
+    };
+}, {
+    readonly name: "--radius-nf-card";
+    readonly source: "--nf-shape-card";
+    readonly token: "shape.card";
+    readonly values: {
+        readonly base: "12px";
+        readonly moss: "8px";
+        readonly ocean: "12px";
+    };
+}, {
+    readonly name: "--radius-nf-control";
+    readonly source: "--nf-shape-control";
+    readonly token: "shape.control";
+    readonly values: {
+        readonly base: "8px";
+        readonly moss: "6px";
+        readonly ocean: "8px";
+    };
+}, {
+    readonly name: "--radius-nf-button";
+    readonly source: "--nf-shape-button";
+    readonly token: "shape.button";
+    readonly values: {
+        readonly base: "9999px";
+        readonly moss: "6px";
+        readonly ocean: "9999px";
+    };
+}, {
+    readonly name: "--radius-nf-inner";
+    readonly source: "--nf-shape-inner";
+    readonly token: "shape.inner";
+    readonly values: {
+        readonly base: "4px";
+        readonly moss: "4px";
+        readonly ocean: "4px";
+    };
+}, {
+    readonly name: "--shadow-nf-level0";
+    readonly source: "--nf-elevation-level0";
+    readonly token: "elevation.level0";
+    readonly values: {
+        readonly base: "0 0px 0px rgb(0 0 0 / 0)";
+        readonly moss: "0 0px 0px rgb(0 0 0 / 0)";
+        readonly ocean: "0 0px 0px rgb(0 0 0 / 0)";
+    };
+}, {
+    readonly name: "--shadow-nf-level1";
+    readonly source: "--nf-elevation-level1";
+    readonly token: "elevation.level1";
+    readonly values: {
+        readonly base: {
+            readonly light: "0 4px 16px rgb(0 0 0 / 0.14)";
+            readonly dark: "0 4px 16px rgb(0 0 0 / 0.4)";
+        };
+        readonly moss: {
+            readonly light: "0 2px 8px rgb(0 0 0 / 0.09)";
+            readonly dark: "0 2px 8px rgb(0 0 0 / 0.288)";
+        };
+        readonly ocean: "0 1px 24px rgb(0 0 0 / 0.28)";
+    };
+}, {
+    readonly name: "--shadow-nf-level2";
+    readonly source: "--nf-elevation-level2";
+    readonly token: "elevation.level2";
+    readonly values: {
+        readonly base: {
+            readonly light: "0 10px 40px rgb(0 0 0 / 0.182)";
+            readonly dark: "0 10px 40px rgb(0 0 0 / 0.52)";
+        };
+        readonly moss: {
+            readonly light: "0 8px 32px rgb(0 0 0 / 0.12)";
+            readonly dark: "0 8px 32px rgb(0 0 0 / 0.384)";
+        };
+        readonly ocean: "0 3px 60px rgb(0 0 0 / 0.364)";
+    };
+}, {
+    readonly name: "--ease-nf-shimmer";
+    readonly source: "--nf-motion-shimmer-easing";
+    readonly token: "motion.shimmer.easing";
+    readonly values: {
+        readonly base: "cubic-bezier(0.2, 0, 0, 1)";
+        readonly moss: "cubic-bezier(0.2, 0, 0, 1)";
+        readonly ocean: "cubic-bezier(0.2, 0, 0, 1)";
+    };
+}, {
+    readonly name: "--ease-nf-surface";
+    readonly source: "--nf-motion-surface-easing";
+    readonly token: "motion.surface.easing";
+    readonly values: {
+        readonly base: "cubic-bezier(0.2, 0, 0, 1)";
+        readonly moss: "cubic-bezier(0.2, 0, 0, 1)";
+        readonly ocean: "cubic-bezier(0.3, 1.6, 0.5, 1)";
+    };
+}, {
+    readonly name: "--ease-nf-swell";
+    readonly source: "--nf-motion-swell-easing";
+    readonly token: "motion.swell.easing";
+    readonly values: {
+        readonly base: "cubic-bezier(0.2, 0, 0, 1)";
+        readonly moss: "cubic-bezier(0.2, 0, 0, 1)";
+        readonly ocean: "cubic-bezier(0.05, 0.7, 0.1, 1)";
+    };
+}, {
+    readonly name: "--ease-nf-settle";
+    readonly source: "--nf-motion-settle-easing";
+    readonly token: "motion.settle.easing";
+    readonly values: {
+        readonly base: "cubic-bezier(0.4, 0, 1, 1)";
+        readonly moss: "cubic-bezier(0.4, 0, 1, 1)";
+        readonly ocean: "cubic-bezier(0.45, 0, 0.25, 1)";
+    };
+}, {
+    readonly name: "--ease-nf-current";
+    readonly source: "--nf-motion-current-easing";
+    readonly token: "motion.current.easing";
+    readonly values: {
+        readonly base: "cubic-bezier(0.4, 0, 0.2, 1)";
+        readonly moss: "cubic-bezier(0.4, 0, 0.2, 1)";
+        readonly ocean: "cubic-bezier(0.45, 0, 0.25, 1)";
+    };
+}, {
+    readonly name: "--container-nf-grid";
+    readonly source: "--nf-grid-max-width";
+    readonly token: "grid.max-width";
+    readonly values: {
+        readonly base: "1200px";
+        readonly moss: "1600px";
+        readonly ocean: "1440px";
+    };
+}];
+export type Mode = (typeof modes)[number];
+export type ThemeName = (typeof themeNames)[number];
+export type ColorPalette = (typeof colorPalettes)[number]['name'];
+export type ColorTone = (typeof colorTones)[number];
+export type ColorRole = keyof typeof tokens.color;
+export type TypescaleRole = keyof typeof tokens.typescale;
+export type ElevationLevel = keyof typeof tokens.elevation;
+export type MotionName = keyof typeof tokens.motion;

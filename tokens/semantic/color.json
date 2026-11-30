@@ -1,0 +1,343 @@
+{
+  "$description": "Semantic colors (M3-style). Each role is a fill / on-fill pair (on-fill = text/icon color on fill), or a single color. Values are { light, dark } per mode (tokens/mode.json).",
+  "color": {
+    "primary": {
+      "fill": {
+        "$value": {
+          "light": "{color.300.15}",
+          "dark": "{color.300.85}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.300.98}",
+          "dark": "{color.300.15}"
+        }
+      }
+    },
+    "primary-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.300.95}",
+          "dark": "{color.300.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.300.15}",
+          "dark": "{color.300.95}"
+        }
+      }
+    },
+    "secondary": {
+      "fill": {
+        "$value": {
+          "light": "{color.270.35}",
+          "dark": "{color.270.85}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.270.98}",
+          "dark": "{color.270.15}"
+        }
+      }
+    },
+    "secondary-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.270.95}",
+          "dark": "{color.270.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.270.15}",
+          "dark": "{color.270.95}"
+        }
+      }
+    },
+    "tertiary": {
+      "fill": {
+        "$value": {
+          "light": "{color.130.35}",
+          "dark": "{color.130.85}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.130.98}",
+          "dark": "{color.130.15}"
+        }
+      }
+    },
+    "tertiary-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.130.95}",
+          "dark": "{color.130.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.130.15}",
+          "dark": "{color.130.95}"
+        }
+      }
+    },
+    "error": {
+      "fill": {
+        "$value": {
+          "light": "{color.10.35}",
+          "dark": "{color.10.85}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.10.98}",
+          "dark": "{color.10.15}"
+        }
+      }
+    },
+    "error-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.10.95}",
+          "dark": "{color.10.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.10.15}",
+          "dark": "{color.10.95}"
+        }
+      }
+    },
+    "success": {
+      "fill": {
+        "$value": {
+          "light": "{color.160.35}",
+          "dark": "{color.160.85}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.160.98}",
+          "dark": "{color.160.15}"
+        }
+      }
+    },
+    "success-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.160.95}",
+          "dark": "{color.160.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.160.15}",
+          "dark": "{color.160.95}"
+        }
+      }
+    },
+    "warning": {
+      "fill": {
+        "$value": {
+          "light": "{color.70.35}",
+          "dark": "{color.70.85}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.70.98}",
+          "dark": "{color.70.15}"
+        }
+      }
+    },
+    "warning-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.70.95}",
+          "dark": "{color.70.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.70.15}",
+          "dark": "{color.70.95}"
+        }
+      }
+    },
+    "data": {
+      "fill": {
+        "$value": {
+          "light": "{color.300.35}",
+          "dark": "{color.300.65}"
+        },
+        "$description": "Data marks: bars, filled days, meters."
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.300.98}",
+          "dark": "{color.300.5}"
+        }
+      }
+    },
+    "surface": {
+      "fill": {
+        "$value": {
+          "light": "{color.white}",
+          "dark": "{color.gray.5}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      }
+    },
+    "surface-container-low": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.98}",
+          "dark": "{color.gray.15}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      }
+    },
+    "surface-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.95}",
+          "dark": "{color.gray.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      }
+    },
+    "surface-container-high": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.85}",
+          "dark": "{color.gray.35}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.98}"
+        }
+      }
+    },
+    "surface-overlay": {
+      "fill": {
+        "$value": {
+          "light": "{color.white}",
+          "dark": "{color.gray.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      }
+    },
+    "inverse-surface": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.95}",
+          "dark": "{color.gray.15}"
+        }
+      }
+    },
+    "on-surface-variant": {
+      "$value": {
+        "light": "{color.gray.35}",
+        "dark": "{color.gray.75}"
+      }
+    },
+    "outline": {
+      "$value": {
+        "light": "{color.gray.55}",
+        "dark": "{color.gray.65}"
+      }
+    },
+    "outline-variant": {
+      "$value": {
+        "light": "{color.gray.85}",
+        "dark": "{color.gray.35}"
+      }
+    },
+    "table-stripe": {
+      "$description": "Even rows of a zebra table: one step above surface.",
+      "$value": {
+        "light": "{color.gray.98}",
+        "dark": "{color.gray.15}"
+      }
+    },
+    "inverse-primary": {
+      "$value": {
+        "light": "{color.300.85}",
+        "dark": "{color.300.15}"
+      }
+    },
+    "link-visited": {
+      "$value": {
+        "light": "{color.270.35}",
+        "dark": "{color.270.75}"
+      }
+    },
+    "scrim": {
+      "$value": {
+        "light": "{color.black}",
+        "dark": "{color.black}"
+      }
+    },
+    "effect-blossom": {
+      "$description": "Effect: sakura petals (Hanafubuki).",
+      "$value": {
+        "light": "{color.350.65}",
+        "dark": "{color.350.85}"
+      }
+    },
+    "effect-ember": {
+      "$description": "Effect: the glow of a kiln / embers (Komorebi dark).",
+      "$value": {
+        "light": "{color.40.65}",
+        "dark": "{color.40.75}"
+      }
+    },
+    "effect-sunlight": {
+      "$description": "Effect: warm sunlight (Komorebi light).",
+      "$value": {
+        "light": "{color.70.85}",
+        "dark": "{color.70.85}"
+      }
+    },
+    "focus-ring": {
+      "$description": "Outline of :focus-visible.",
+      "$value": {
+        "light": "{color.300.15}",
+        "dark": "{color.300.85}"
+      }
+    }
+  }
+}

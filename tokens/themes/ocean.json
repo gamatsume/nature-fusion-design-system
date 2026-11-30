@@ -1,0 +1,217 @@
+{
+  "$description": "Theme: ocean — a vast, cold sea where whales swim. Dark only. Overrides of semantic tokens (same paths as tokens/semantic). Metadata: src/themes/ocean.ts.",
+  "$modes": [
+    "dark"
+  ],
+  "color": {
+    "primary": {
+      "fill": {
+        "$value": "{color.235.85}"
+      },
+      "on-fill": {
+        "$value": "{color.235.15}"
+      }
+    },
+    "primary-container": {
+      "fill": {
+        "$value": "{color.235.25}"
+      },
+      "on-fill": {
+        "$value": "{color.235.95}"
+      }
+    },
+    "secondary": {
+      "fill": {
+        "$value": "{color.250.75}"
+      },
+      "on-fill": {
+        "$value": "{color.250.15}"
+      }
+    },
+    "secondary-container": {
+      "fill": {
+        "$value": "{color.250.35}"
+      },
+      "on-fill": {
+        "$value": "{color.250.98}"
+      }
+    },
+    "tertiary": {
+      "fill": {
+        "$value": "{color.190.85}"
+      },
+      "on-fill": {
+        "$value": "{color.190.15}"
+      }
+    },
+    "tertiary-container": {
+      "fill": {
+        "$value": "{color.190.25}"
+      },
+      "on-fill": {
+        "$value": "{color.190.95}"
+      }
+    },
+    "surface": {
+      "fill": {
+        "$value": "{color.250.5}"
+      },
+      "on-fill": {
+        "$value": "{color.250.95}"
+      }
+    },
+    "surface-container-low": {
+      "fill": {
+        "$value": "{color.250.15}"
+      },
+      "on-fill": {
+        "$value": "{color.250.95}"
+      }
+    },
+    "surface-container": {
+      "fill": {
+        "$value": "{color.250.25}"
+      },
+      "on-fill": {
+        "$value": "{color.250.95}"
+      }
+    },
+    "surface-container-high": {
+      "fill": {
+        "$value": "{color.250.35}"
+      },
+      "on-fill": {
+        "$value": "{color.250.98}"
+      }
+    },
+    "surface-overlay": {
+      "fill": {
+        "$value": "{color.250.25}"
+      },
+      "on-fill": {
+        "$value": "{color.250.95}"
+      }
+    },
+    "inverse-surface": {
+      "fill": {
+        "$value": "{color.250.95}"
+      },
+      "on-fill": {
+        "$value": "{color.250.15}"
+      }
+    },
+    "on-surface-variant": {
+      "$value": "{color.250.75}"
+    },
+    "outline": {
+      "$value": "{color.250.65}"
+    },
+    "outline-variant": {
+      "$value": "{color.250.35}"
+    },
+    "inverse-primary": {
+      "$value": "{color.235.35}"
+    },
+    "effect-blossom": {
+      "$value": "{color.330.85}"
+    },
+    "effect-ember": {
+      "$value": "{color.40.75}"
+    },
+    "effect-sunlight": {
+      "$value": "{color.70.95}"
+    },
+    "focus-ring": {
+      "$value": "{color.235.85}"
+    },
+    "data": {
+      "fill": {
+        "$value": "{color.235.65}"
+      },
+      "on-fill": {
+        "$value": "{color.235.5}"
+      }
+    },
+    "table-stripe": {
+      "$value": "{color.250.15}"
+    }
+  },
+  "light": {
+    "angle": {
+      "$value": "8deg"
+    },
+    "intensity": {
+      "$value": 0.7
+    },
+    "softness": {
+      "$value": 1.5
+    }
+  },
+  "motion": {
+    "shimmer": {
+      "duration": {
+        "$value": "{duration.200}"
+      }
+    },
+    "surface": {
+      "duration": {
+        "$value": "{duration.400}"
+      },
+      "easing": {
+        "$value": "{easing.out-buoyant}"
+      },
+      "distance": {
+        "$value": "{spacing.8}"
+      }
+    },
+    "swell": {
+      "duration": {
+        "$value": "{duration.600}"
+      },
+      "easing": {
+        "$value": "{easing.out-gentle}"
+      },
+      "distance": {
+        "$value": "{spacing.24}"
+      }
+    },
+    "settle": {
+      "duration": {
+        "$value": "{duration.300}"
+      },
+      "easing": {
+        "$value": "{easing.in-out-gentle}"
+      },
+      "distance": {
+        "$value": "{spacing.8}"
+      }
+    },
+    "current": {
+      "duration": {
+        "$value": "{duration.400}"
+      },
+      "easing": {
+        "$value": "{easing.in-out-gentle}"
+      }
+    }
+  },
+  "grid": {
+    "gutter": {
+      "$value": {
+        "sp": "{spacing.16}",
+        "tablet": "{spacing.32}",
+        "pc": "{spacing.40}"
+      }
+    },
+    "margin": {
+      "$value": {
+        "sp": "{spacing.24}",
+        "tablet": "{spacing.52}",
+        "pc": "{spacing.84}"
+      }
+    },
+    "max-width": {
+      "$value": "{size.1440}"
+    }
+  }
+}
