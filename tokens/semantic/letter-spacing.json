@@ -6,6 +6,7 @@
     "normal": { "$value": "{letter-spacing.0}" },
     "wide": { "$value": "{letter-spacing.4}" },
     "wider": { "$value": "{letter-spacing.12}" },
-    "widest": { "$value": "{letter-spacing.20}" }
+    "widest": { "$value": "{letter-spacing.20}" },
+    "heading": { "$value": "{letter-spacing.0}", "$description": "Titles of components (Hero, Section Heading, Card, Dialog, Sheet, Header drawer / menu). Theme-specific." }
   }
 }

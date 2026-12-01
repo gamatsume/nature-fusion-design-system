@@ -1,0 +1,9 @@
+{
+  "$description": "Semantic OpenType features (font-feature-settings). Theme-specific setting of Japanese with Latin.",
+  "font-feature": {
+    "heading": {
+      "$value": "normal",
+      "$description": "Titles of components (Hero, Section Heading, Card, Dialog, Sheet, Header drawer / menu). normal = full-width kana (solid setting); \"palt\" = proportional kana."
+    }
+  }
+}

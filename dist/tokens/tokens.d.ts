@@ -380,6 +380,7 @@ export declare const ref: {
         readonly "8": "8px";
         readonly "12": "12px";
         readonly "16": "16px";
+        readonly "24": "24px";
         readonly "9999": "9999px";
     };
     /** @deprecated V1 alias of `ref.dimension`. Removed in V2. */
@@ -687,6 +688,9 @@ export declare const tokens: {
     readonly "font-family": {
         readonly base: readonly ["Montserrat", "Noto Sans JP", "sans-serif"];
     };
+    readonly "font-feature": {
+        readonly heading: "normal";
+    };
     readonly "font-weight": {
         readonly regular: 400;
         readonly medium: 500;
@@ -727,6 +731,7 @@ export declare const tokens: {
         readonly wide: "0.04em";
         readonly wider: "0.12em";
         readonly widest: "0.2em";
+        readonly heading: "0em";
     };
     readonly light: {
         readonly angle: "27deg";
@@ -821,6 +826,7 @@ export declare const tokens: {
         readonly control: "8px";
         readonly button: "9999px";
         readonly inner: "4px";
+        readonly drawer: "16px";
     };
     readonly size: {
         readonly indicator: "3px";
@@ -1478,6 +1484,7 @@ export declare const themeTokens: {
             readonly card: "8px";
             readonly control: "6px";
             readonly button: "6px";
+            readonly drawer: "8px";
         };
         readonly size: {
             readonly "control-xs": "24px";
@@ -1689,6 +1696,9 @@ export declare const themeTokens: {
             readonly level1: "1px 4px 24px rgb(0 0 0 / 0.28)";
             readonly level2: "1px 10px 60px rgb(0 0 0 / 0.364)";
         };
+        readonly "font-feature": {
+            readonly heading: "\"palt\"";
+        };
         readonly grid: {
             readonly gutter: {
                 readonly sp: "16px";
@@ -1703,6 +1713,9 @@ export declare const themeTokens: {
                 readonly wide: "84px";
             };
             readonly "max-width": "1440px";
+        };
+        readonly "letter-spacing": {
+            readonly heading: "0.04em";
         };
         readonly light: {
             readonly angle: "8deg";
@@ -1742,6 +1755,12 @@ export declare const themeTokens: {
                 readonly duration: "400ms";
                 readonly easing: "cubic-bezier(0.45, 0, 0.25, 1)";
             };
+        };
+        readonly shape: {
+            readonly "corner-m": "16px";
+            readonly "corner-l": "24px";
+            readonly card: "24px";
+            readonly drawer: "24px";
         };
         /** @deprecated V1 alias of `themeTokens.ocean.material.blur`. Removed in V2. */
         readonly component: {
@@ -1855,6 +1874,9 @@ export declare const vars: {
     readonly "font-family": {
         readonly base: "var(--nf-font-family-base)";
     };
+    readonly "font-feature": {
+        readonly heading: "var(--nf-font-feature-heading)";
+    };
     readonly "font-weight": {
         readonly regular: "var(--nf-font-weight-regular)";
         readonly medium: "var(--nf-font-weight-medium)";
@@ -1880,6 +1902,7 @@ export declare const vars: {
         readonly wide: "var(--nf-letter-spacing-wide)";
         readonly wider: "var(--nf-letter-spacing-wider)";
         readonly widest: "var(--nf-letter-spacing-widest)";
+        readonly heading: "var(--nf-letter-spacing-heading)";
     };
     readonly light: {
         readonly angle: "var(--nf-light-angle)";
@@ -1950,6 +1973,7 @@ export declare const vars: {
         readonly control: "var(--nf-shape-control)";
         readonly button: "var(--nf-shape-button)";
         readonly inner: "var(--nf-shape-inner)";
+        readonly drawer: "var(--nf-shape-drawer)";
     };
     readonly size: {
         readonly indicator: "var(--nf-size-indicator)";
@@ -3511,6 +3535,15 @@ export declare const tailwindTokens: readonly [{
         readonly ocean: "0.2em";
     };
 }, {
+    readonly name: "--tracking-nf-heading";
+    readonly source: "--nf-letter-spacing-heading";
+    readonly token: "letter-spacing.heading";
+    readonly values: {
+        readonly base: "0em";
+        readonly moss: "0em";
+        readonly ocean: "0.04em";
+    };
+}, {
     readonly name: "--spacing-nf-control-xs";
     readonly source: "--nf-size-control-xs";
     readonly token: "size.control-xs";
@@ -3859,7 +3892,7 @@ export declare const tailwindTokens: readonly [{
     readonly values: {
         readonly base: "12px";
         readonly moss: "6px";
-        readonly ocean: "12px";
+        readonly ocean: "16px";
     };
 }, {
     readonly name: "--radius-nf-l";
@@ -3868,7 +3901,7 @@ export declare const tailwindTokens: readonly [{
     readonly values: {
         readonly base: "16px";
         readonly moss: "8px";
-        readonly ocean: "16px";
+        readonly ocean: "24px";
     };
 }, {
     readonly name: "--radius-nf-full";
@@ -3886,7 +3919,7 @@ export declare const tailwindTokens: readonly [{
     readonly values: {
         readonly base: "12px";
         readonly moss: "8px";
-        readonly ocean: "12px";
+        readonly ocean: "24px";
     };
 }, {
     readonly name: "--radius-nf-control";
@@ -3914,6 +3947,15 @@ export declare const tailwindTokens: readonly [{
         readonly base: "4px";
         readonly moss: "4px";
         readonly ocean: "4px";
+    };
+}, {
+    readonly name: "--radius-nf-drawer";
+    readonly source: "--nf-shape-drawer";
+    readonly token: "shape.drawer";
+    readonly values: {
+        readonly base: "16px";
+        readonly moss: "8px";
+        readonly ocean: "24px";
     };
 }, {
     readonly name: "--shadow-nf-level0";

@@ -467,10 +467,11 @@ export declare const effectCatalog: readonly [EffectDefinition<{
 }>];
 /** Catalog entry by name, with a loose schema type (for generic UIs). */
 export declare function getEffectDefinition(name: string): EffectDefinition<ParamSchema> | undefined;
-/** Default effect of the current theme (from defineTheme({ effect })), or undefined. */
+/** Default effect of the current theme (from defineTheme({ effect, effectProps, effectModes })), or undefined (none, or not in this mode). */
 export declare function useThemeEffect(): {
     name: ThemeEffectName;
     Component: ComponentType;
+    props: object;
 } | undefined;
-/** Renders the current theme's default effect (nothing when the theme has none). */
+/** Renders the current theme's default effect (nothing when the theme has none, or not in this mode). */
 export declare function ThemeEffect(): import('react').JSX.Element | null;
