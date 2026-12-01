@@ -21,6 +21,29 @@ export const effectColorRoles = {
 } as const;
 export type EffectColorRole = keyof typeof effectColorRoles;
 
+/** The theme's light, read from the Light tokens at the element. */
+export interface EffectLight {
+  /** Direction (rad): rotation from the top of the screen toward the left (azimuth), negative = toward the right. */
+  angle: number;
+  /** 0–1. */
+  intensity: number;
+}
+const DEFAULT_LIGHT: EffectLight = { angle: 0, intensity: 1 };
+
+/** --nf-light-angle / --nf-light-intensity at `element` (follows theme and mode). */
+export function readLight(element: Element): EffectLight {
+  if (typeof getComputedStyle === 'undefined') return DEFAULT_LIGHT;
+  const css = getComputedStyle(element);
+  const a = css.getPropertyValue('--nf-light-angle').trim();
+  const deg = parseFloat(a);
+  const angle = Number.isFinite(deg) ? (a.endsWith('rad') ? deg : (deg * Math.PI) / 180) : DEFAULT_LIGHT.angle;
+  const i = parseFloat(css.getPropertyValue('--nf-light-intensity'));
+  return { angle, intensity: Number.isFinite(i) ? Math.min(1, Math.max(0, i)) : DEFAULT_LIGHT.intensity };
+}
+
+/** Brightness of an effect's light by the theme's light intensity: 0.7 (intensity 0) – 1 (intensity 1). Same as --nf-effect-light in effects.css. */
+export const lightGain = (light: EffectLight) => 0.7 + 0.3 * light.intensity;
+
 export const motionNames = ['shimmer', 'surface', 'swell', 'settle', 'current'] as const satisfies readonly MotionName[];
 
 export interface RangeParam {
@@ -69,7 +92,7 @@ export interface EffectBaseProps {
   className?: string;
   /** Runs on touch devices too; a drag counts as the pointer. Default false (playground only). */
   allowTouch?: boolean;
-  /** Runs under prefers-reduced-motion. Default false (playground: only after an explicit opt-in). */
+  /** Runs under prefers-reduced-motion. Default false (playground: only after an explicit opt-in). The page's motion pause still stops it. */
   allowReducedMotion?: boolean;
   /** A virtual pointer drifts over it; the real pointer is ignored (previews). Default false. */
   demo?: boolean;

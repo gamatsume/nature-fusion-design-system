@@ -1,0 +1,78 @@
+---
+principles: [2]
+from: [/principles/overview]
+---
+import { PageHeader, SpacingTable, ComponentSpacingTable, ComponentSizeTable, LayerTable, PrimitiveTable, PrimitiveNote } from '../../docs';
+
+<PageHeader title="Dimension" status="beta" lead="余白と寸法の段階。" />
+
+## 原則
+
+- 生の値は1本の段（`--nf-ref-dimension-*`）にまとめる。使うのは意味の名前（`space`・`size`）で、生の値は直接使わない。
+- 余白は段の名前で指定する（`4xs`〜`4xl`）。値は画面幅で広がり、名前は変わらない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
+- ページの余白（`space-*`）と部品の中の余白（`space-component-*`）を混ぜない。部品の中は画面幅で変えない。
+- 部品どうしで共有する寸法と、Theme が上書きする寸法は `size-*` にする。生の値は下の例外の表に限る。
+
+### 問い
+
+- この値は、余白か、寸法か。
+- この余白は、ページの余白か、部品の中の余白か。
+- この寸法は、ほかの部品と共有するか。Theme が上書きするか。
+
+## Primitive
+
+<PrimitiveNote>
+
+<PrimitiveTable group="dimension" />
+
+</PrimitiveNote>
+
+## Layout space
+
+<SpacingTable />
+
+## Component space
+
+<ComponentSpacingTable />
+
+## Size
+
+<ComponentSizeTable />
+
+見本 = 実寸の 1/4。切れ目 = 上限（120px）で省略。
+
+| 例外（トークンにしない） | 値 |
+|---|---|
+| 線 | 1px / 2px |
+| `outline-offset` | 2px |
+| アイコン | 16 / 20 / 24 |
+| 操作部品の高さ | Accordion 56 / Header 64（s / m / 項目は `--nf-size-control-*`） |
+| ドロワーの画面端の残り | 48px（高さ m と同値） |
+| Dialog の画面端の残り | 32px（幅・高さ） |
+| `@media` の幅 | Breakpoints と同値 |
+| Effect の模様の内部値 | 点の半径・タイルの寸法・位相 |
+| Effect の強さ・倍率・揺らぎ | 不透明度・半径の倍率・揺らぎの振れ幅 |
+| Hero のマスクの位置 | 本文の列の右端（実測） |
+| Date Grid の点線の輪 | 1.5px（アイコンの線 regular と同値） |
+| Table の行見出しの最小幅 | 6em |
+| デモ・装飾 | vw のレイアウト・keyframes の移動量・装飾 SVG の寸法と不透明度・マスクの `#000`・装飾マークの寸法・`color-mix()` の混合率・行長（em）・em による列幅・字下げ・下線のオフセット・`vh`・スクロール連動アニメーションの `linear`・0s の切り替え |
+
+## Layer
+
+重なりの順（z-index）。部品の中の順（1・2・-1）は部品の CSS に書く。
+
+<LayerTable />
+
+## 使い方
+
+```css
+.section {
+  padding-block: var(--nf-space-l);
+}
+.button {
+  padding: 0 var(--nf-space-component-xl);
+}
+.drawer {
+  width: min(var(--nf-size-drawer-width), calc(100vw - 48px));
+}
+```

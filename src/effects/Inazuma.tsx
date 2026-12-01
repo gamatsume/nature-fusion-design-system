@@ -50,9 +50,15 @@ const DEMO_MEAN_MS = 2600;
 /** demo: strength of the last bolt's trace (static, no flash). */
 const DEMO_TRACE = 0.18;
 
-function makeStrike(w: number, h: number, pointer: { x: number; y: number } | undefined, branches: number, t0 = performance.now()): Strike {
-  const cx = pointer ? pointer.x + (Math.random() - 0.5) * w * 0.2 : w * (0.1 + Math.random() * 0.8);
+/** Sideways run per unit of fall along the light (--nf-light-angle; capped at 45°). */
+const lean = (angle: number) => Math.tan(Math.max(-Math.PI / 4, Math.min(Math.PI / 4, angle)));
+
+/** A strike; the bolt runs along the theme's light (`angle`, rad: + = from the upper left, down to the lower right). */
+function makeStrike(w: number, h: number, pointer: { x: number; y: number } | undefined, branches: number, angle: number, t0 = performance.now()): Strike {
+  const k = lean(angle);
   const cy = h * (0.06 + Math.random() * 0.18);
+  // near: the cloud sits up the light from the pointer, so the bolt comes down along it
+  const cx = pointer ? pointer.x - k * (pointer.y - cy) + (Math.random() - 0.5) * w * 0.1 : w * (0.1 + Math.random() * 0.8);
   const lumps = Array.from({ length: 5 }, () => [(Math.random() - 0.5) * w * 0.35, (Math.random() - 0.3) * h * 0.2, 60 + Math.random() * 140] as [number, number, number]);
   const pulses = Math.random() < 0.6 ? [0, 110 + Math.random() * 90] : [0];
   let bolt: Strike['bolt'];
@@ -61,7 +67,8 @@ function makeStrike(w: number, h: number, pointer: { x: number; y: number } | un
     bolt = makeBolt({ x: cx, y: cy }, to, branches, true);
   } else if (Math.random() < 0.4) {
     // far away: a small bolt inside / under the clouds
-    bolt = makeBolt({ x: cx, y: cy }, { x: cx + (Math.random() - 0.5) * w * 0.15, y: h * (0.35 + Math.random() * 0.3) }, branches, false);
+    const y = h * (0.35 + Math.random() * 0.3);
+    bolt = makeBolt({ x: cx, y: cy }, { x: cx + k * (y - cy) + (Math.random() - 0.5) * w * 0.08, y }, branches, false);
   }
   return { t0, cx, cy, lumps, pulses, bolt };
 }
@@ -102,7 +109,7 @@ function makeBolt(from: { x: number; y: number }, to: { x: number; y: number }, 
 }
 
 /**
- * 稲妻 (Inazuma): far in the clouds the sky lights now and then; near the pointer, a bolt runs down.
+ * 稲妻 (Inazuma): far in the clouds the sky lights now and then; near the pointer, a bolt runs down along --nf-light-angle.
  * Flashes are short and rare (≤ 2 per second, small change of brightness). Pressing calls one.
  * particleField (no particles) + ambientTimer + pointerFollow + pointerRipple. Decorative.
  */
@@ -127,10 +134,10 @@ export function Inazuma({ className, allowTouch, allowReducedMotion, demo, still
     draw: () => {},
     after: (ctx, f) => {
       state.current = f;
-      // still: one bolt, drawn at a fixed moment (its peak); made again only when the size or branches change
-      const key = `${Math.round(f.width)}x${Math.round(f.height)}|${v.branches}`;
+      // still: one bolt, drawn at a fixed moment (its peak); made again only when the size, branches or light change
+      const key = `${Math.round(f.width)}x${Math.round(f.height)}|${v.branches}|${f.light.angle}`;
       if (f.still && stillStrike.current?.key !== key) {
-        const s = makeStrike(f.width, f.height, { x: f.width * 0.7, y: f.height * 0.6 }, v.branches, 0);
+        const s = makeStrike(f.width, f.height, { x: f.width * 0.7, y: f.height * 0.6 }, v.branches, f.light.angle, 0);
         s.pulses = [0];
         stillStrike.current = { ...s, key };
       }
@@ -200,7 +207,7 @@ export function Inazuma({ className, allowTouch, allowReducedMotion, demo, still
       flashGate.last = now;
       const { width: w, height: h } = el.getBoundingClientRect();
       const f = state.current;
-      strikes.current.push(makeStrike(w, h, at ?? (interaction && f?.pointer.active ? f.pointer : undefined), branches));
+      strikes.current.push(makeStrike(w, h, at ?? (interaction && f?.pointer.active ? f.pointer : undefined), branches, f?.light.angle ?? 0));
       field.current?.wake();
     };
     let pressed: { x: number; y: number } | undefined;

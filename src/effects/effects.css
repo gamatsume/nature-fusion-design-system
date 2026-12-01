@@ -4,17 +4,31 @@
   pointer-events: none;
 }
 .nf-effect:not([data-enabled]) { visibility: hidden; }
+/* The theme's light (Light tokens), read where the effect is drawn.
+   --nf-effect-light: brightness by --nf-light-intensity, 0.7–1 (same as lightGain in params.ts).
+   --nf-effect-light-x / -y: the way the light travels (+x = right, +y = down) from --nf-light-angle. */
+.nf-effect {
+  --nf-effect-light: calc(0.7 + 0.3 * var(--nf-light-intensity, 1));
+  --nf-effect-light-x: 0;
+  --nf-effect-light-y: 1;
+}
+@supports (width: calc(1px * sin(1deg))) {
+  .nf-effect {
+    --nf-effect-light-x: sin(var(--nf-light-angle, 0deg));
+    --nf-effect-light-y: cos(var(--nf-light-angle, 0deg));
+  }
+}
 
 /* Noctiluca: afterglow (trail) + glow + plankton revealed around the pointer */
 .nf-noctiluca > * {
   position: absolute; inset: 0;
-  /* strength: the `strength` param (1 = as designed) */
-  opacity: calc(var(--nf-pointer-active, 0) * var(--nf-effect-strength, 1));
+  /* strength: the `strength` param (1 = as designed) × the theme's light intensity */
+  opacity: calc(var(--nf-pointer-active, 0) * var(--nf-effect-strength, 1) * var(--nf-effect-light));
   transition: opacity var(--nf-motion-swell-duration) var(--nf-motion-swell-easing);
 }
 .nf-noctiluca__glow {
   background: radial-gradient(
-    circle calc(var(--nf-component-effect-glow) * var(--nf-effect-size, 1)) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%),
+    circle calc(var(--nf-size-effect-glow) * var(--nf-effect-size, 1)) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%),
     color-mix(in srgb, var(--nf-color-primary-fill) 30%, transparent),
     color-mix(in srgb, var(--nf-color-primary-fill) 16%, transparent) 30%,
     transparent 70%
@@ -24,7 +38,7 @@
 .nf-noctiluca__afterglow {
   background:
     radial-gradient(
-      circle calc(var(--nf-component-effect-afterglow) * var(--nf-effect-size, 1)) at var(--nf-pointer-trail-x, 50%) var(--nf-pointer-trail-y, 50%),
+      circle calc(var(--nf-size-effect-afterglow) * var(--nf-effect-size, 1)) at var(--nf-pointer-trail-x, 50%) var(--nf-pointer-trail-y, 50%),
       color-mix(in srgb, var(--nf-color-tertiary-fill) 18%, transparent),
       transparent 70%
     );
@@ -32,7 +46,7 @@
 /* first view: a brighter, wider light while it sweeps once */
 .nf-noctiluca[data-intro] .nf-noctiluca__glow {
   background: radial-gradient(
-    circle calc(calc(var(--nf-component-effect-glow) * var(--nf-effect-size, 1)) * 1.5) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%),
+    circle calc(calc(var(--nf-size-effect-glow) * var(--nf-effect-size, 1)) * 1.5) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%),
     color-mix(in srgb, var(--nf-color-primary-fill) 50%, transparent),
     color-mix(in srgb, var(--nf-color-primary-fill) 24%, transparent) 35%,
     transparent 70%
@@ -41,7 +55,7 @@
 .nf-noctiluca[data-intro] .nf-noctiluca__plankton::before {
   mask-image:
     var(--nf-noctiluca-dots-a),
-    radial-gradient(circle calc(calc(var(--nf-component-effect-reveal) * var(--nf-effect-size, 1)) * 1.6) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%), #000, transparent 75%);
+    radial-gradient(circle calc(calc(var(--nf-size-effect-reveal) * var(--nf-effect-size, 1)) * 1.6) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%), #000, transparent 75%);
 }
 /* plankton: two irregular point clouds (seeded SVG masks, tiles that never line up),
    each drifting slightly against the pointer; shown around the pointer and the afterglow */
@@ -59,7 +73,7 @@
   background: var(--nf-color-tertiary-fill);
   mask-image:
     var(--nf-noctiluca-dots-a),
-    radial-gradient(circle calc(var(--nf-component-effect-reveal) * var(--nf-effect-size, 1)) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%), #000, transparent 75%);
+    radial-gradient(circle calc(var(--nf-size-effect-reveal) * var(--nf-effect-size, 1)) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%), #000, transparent 75%);
   mask-size: 293px 293px, 100% 100%;
   mask-position: calc(var(--nf-px) * -0.04) calc(var(--nf-py) * -0.04), 0 0;
 }
@@ -67,7 +81,7 @@
   background: var(--nf-color-primary-fill);
   mask-image:
     var(--nf-noctiluca-dots-b),
-    radial-gradient(circle calc(var(--nf-component-effect-reveal-trail) * var(--nf-effect-size, 1)) at var(--nf-pointer-trail-x, 50%) var(--nf-pointer-trail-y, 50%), rgb(0 0 0 / 0.7), transparent 75%);
+    radial-gradient(circle calc(var(--nf-size-effect-reveal-trail) * var(--nf-effect-size, 1)) at var(--nf-pointer-trail-x, 50%) var(--nf-pointer-trail-y, 50%), rgb(0 0 0 / 0.7), transparent 75%);
   mask-size: 409px 409px, 100% 100%;
   mask-position: calc(var(--nf-px) * -0.08) calc(var(--nf-py) * -0.08), 0 0;
 }
@@ -81,7 +95,7 @@
 /* warm light around the (slow) pointer */
 .nf-komorebi__light {
   background: radial-gradient(
-    circle calc(var(--nf-component-effect-glow) * var(--nf-effect-size, 1)) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%),
+    circle calc(var(--nf-size-effect-glow) * var(--nf-effect-size, 1)) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%),
     color-mix(in srgb, color-mix(in srgb, var(--nf-color-effect-sunlight), var(--nf-color-effect-ember) 12%) 60%, transparent),
     color-mix(in srgb, var(--nf-color-effect-sunlight) 35%, transparent) 45%,
     transparent 75%
@@ -90,19 +104,25 @@
 /* first view: a wider light while it sweeps once */
 .nf-komorebi[data-intro] .nf-komorebi__light {
   background: radial-gradient(
-    circle calc(calc(var(--nf-component-effect-glow) * var(--nf-effect-size, 1)) * 1.4) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%),
+    circle calc(calc(var(--nf-size-effect-glow) * var(--nf-effect-size, 1)) * 1.4) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%),
     color-mix(in srgb, color-mix(in srgb, var(--nf-color-effect-sunlight), var(--nf-color-effect-ember) 18%) 70%, transparent),
     color-mix(in srgb, var(--nf-color-effect-sunlight) 40%, transparent) 45%,
     transparent 75%
   );
 }
-/* leaf shadows inside the light, swaying */
+/* leaf shadows inside the light, swaying; cast away from the light (--nf-light-angle), as dark as the light is strong */
 .nf-komorebi__leaves {
+  --nf-komorebi-cast: 32px;
   /* darker than the ground: the shade of leaves */
-  background: color-mix(in srgb, var(--nf-color-tertiary-fill) 30%, transparent);
+  background: color-mix(in srgb, var(--nf-color-tertiary-fill) calc(30% * var(--nf-effect-light)), transparent);
   mask-image:
     var(--nf-komorebi-leaves),
-    radial-gradient(circle calc(var(--nf-component-effect-glow) * var(--nf-effect-size, 1)) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%), #000, transparent 75%);
+    radial-gradient(
+      circle calc(var(--nf-size-effect-glow) * var(--nf-effect-size, 1))
+        at calc(var(--nf-pointer-x, 50%) + var(--nf-komorebi-cast) * var(--nf-effect-light-x))
+        calc(var(--nf-pointer-y, 50%) + var(--nf-komorebi-cast) * var(--nf-effect-light-y)),
+      #000, transparent 75%
+    );
   mask-size: 467px 467px, 100% 100%;
   mask-repeat: repeat, no-repeat;
   mask-composite: intersect;
@@ -113,22 +133,23 @@
   background: color-mix(in srgb, var(--nf-color-effect-sunlight), var(--nf-color-effect-ember) 30%);
   mask-image:
     var(--nf-komorebi-flecks),
-    radial-gradient(circle calc(var(--nf-component-effect-reveal) * var(--nf-effect-size, 1)) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%), #000, transparent 80%);
+    radial-gradient(circle calc(var(--nf-size-effect-reveal) * var(--nf-effect-size, 1)) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%), #000, transparent 80%);
   mask-size: 331px 331px, 100% 100%;
   mask-repeat: repeat, no-repeat;
   mask-position: calc(var(--nf-pointer-x, 0px) * -0.04) calc(var(--nf-pointer-y, 0px) * -0.04), 0 0;
   mask-composite: intersect;
 }
+/* the leaves' shadows slide along the light */
 @keyframes nf-komorebi-sway {
   from { mask-position: 0 0, 0 0; }
-  to { mask-position: 23px 11px, 0 0; }
+  to { mask-position: calc(26px * var(--nf-effect-light-x)) calc(26px * var(--nf-effect-light-y)), 0 0; }
 }
 
 /* dark: a small warm flicker, like the glow of a kiln */
 .nf-komorebi__light::before {
   content: ''; position: absolute; inset: 0; opacity: 0;
   background: radial-gradient(
-    circle calc(var(--nf-component-effect-reveal) * var(--nf-effect-size, 1)) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%),
+    circle calc(var(--nf-size-effect-reveal) * var(--nf-effect-size, 1)) at var(--nf-pointer-x, 50%) var(--nf-pointer-y, 50%),
     color-mix(in srgb, var(--nf-color-effect-ember) 44%, transparent),
     color-mix(in srgb, var(--nf-color-effect-ember) 20%, transparent) 50%,
     transparent 80%
@@ -156,3 +177,6 @@
 @media (prefers-reduced-motion: reduce) {
   .nf-komorebi__leaves, .nf-komorebi__light::before { animation: none; }
 }
+/* the page's motion pause (MotionPauseToggle): as under reduced motion */
+:root[data-motion='paused'] .nf-komorebi__leaves,
+:root[data-motion='paused'] .nf-komorebi__light::before { animation: none; }

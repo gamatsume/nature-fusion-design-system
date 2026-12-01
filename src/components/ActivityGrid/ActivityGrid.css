@@ -14,7 +14,7 @@
 .nf-activity-grid__scroll[tabindex]:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-activity-grid__table { border-collapse: separate; border-spacing: var(--nf-activity-grid-gap); margin-block: calc(var(--nf-activity-grid-gap) * -1); }
 .nf-activity-grid__caption {
-  caption-side: top; text-align: left; padding: 0 var(--nf-activity-grid-gap) var(--nf-spacing-component-s);
+  caption-side: top; text-align: left; padding: 0 var(--nf-activity-grid-gap) var(--nf-space-component-s);
   color: var(--nf-color-on-surface-variant);
   font-size: var(--nf-typescale-body-sm-size);
   line-height: var(--nf-typescale-body-sm-line-height);
@@ -32,7 +32,7 @@
 .nf-activity-grid td.nf-activity-grid__corner { width: 0; }
 .nf-activity-grid td.nf-activity-grid__corner[data-shown] { width: auto; }
 .nf-activity-grid__weekday {
-  padding: 0 var(--nf-spacing-component-xs) 0 0; text-align: right;
+  padding: 0 var(--nf-space-component-xs) 0 0; text-align: right;
   color: var(--nf-color-on-surface-variant); font-weight: var(--nf-font-weight-regular);
   line-height: var(--nf-activity-grid-cell);
 }
@@ -67,13 +67,13 @@
 
 .nf-activity-grid__legend {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-activity-grid-gap);
-  margin-top: var(--nf-spacing-component-s);
+  margin-top: var(--nf-space-component-s);
   color: var(--nf-color-on-surface-variant);
 }
 .nf-activity-grid__legend > span:not(.nf-activity-grid__cell) { line-height: var(--nf-typescale-label-sm-line-height); }
-.nf-activity-grid__legend > :first-child { margin-inline-end: var(--nf-spacing-4xs); }
-.nf-activity-grid__legend > .nf-activity-grid__cell + span { margin-inline-start: var(--nf-spacing-4xs); }
-.nf-activity-grid__legend-none { margin-inline-start: var(--nf-spacing-component-m); }
+.nf-activity-grid__legend > :first-child { margin-inline-end: var(--nf-space-4xs); }
+.nf-activity-grid__legend > .nf-activity-grid__cell + span { margin-inline-start: var(--nf-space-4xs); }
+.nf-activity-grid__legend-none { margin-inline-start: var(--nf-space-component-m); }
 /* legend squares stay small when the pickable cells grow */
 .nf-activity-grid__legend > .nf-activity-grid__cell { width: min(var(--nf-activity-grid-cell), 16px); height: min(var(--nf-activity-grid-cell), 16px); }
 /* pickable: room for the selected ring and the focus outline inside the scroll area (the area clips) */

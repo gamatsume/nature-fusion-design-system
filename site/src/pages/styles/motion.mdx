@@ -2,7 +2,8 @@
 principles: [1, 2]
 from: [/principles/overview, /styles/light]
 ---
-import { PageHeader, MotionTable, PrimitiveTable, PrimitiveNote } from '../../docs';
+import { PageHeader, MotionTable, MotionThemeTable, PrimitiveTable, PrimitiveNote, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTransitionSample, StaggerSample } from '../../docs/motion';
 
 <PageHeader title="Motion" status="beta" lead="光 → 影 → 動き。" />
 
@@ -11,10 +12,32 @@ import { PageHeader, MotionTable, PrimitiveTable, PrimitiveNote } from '../../do
 - 動きの名前は、水と空気の振る舞いから付ける（`shimmer` きらめき・`surface` 浮上・`swell` うねり・`settle` 着地・`current` 潮流）（[原則 1](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)）。
 - 動きは名前で指定する。時間・緩急・移動距離・始点と終点の影を個別に書かない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
 - 始点と終点は Elevation の影。`prefers-reduced-motion` では移動距離 0。
+- 目的は3つ：知らせる・つなぐ・表す（[名前と目的](#名前と目的)）。目的のない動きは足さない。
+- 時間：短い操作 = 5つの名前（Base 150〜250ms）、長い表現 = `swell` の倍数（× 3〜× 64）。Carbon の productive／expressive に当たる。
+- 振り付け：順番 = 読む順（上 → 下）、消えるものが先。時差は全体で `swell` の時間まで（Uber の Choreography）。
+- 表現的な動き（Effect の intro・Hero の入り・デモの見せ場）は1ページに1回。置く場所 = 最初の表示か、主要な操作の直後。
+- 同じものは消えて現れず、つながって動く（Uber の Continuity）。変わらない部分は動かさない。
 
 ### 問い
 
 - この動きは、5つの名前のどれか。名前で言えない動きを足していないか。
+- この動きの目的は、知らせる・つなぐ・表すのどれか。表現的な動きが、このページにほかにないか。
+
+## 名前と目的
+
+| 目的 | 定義 |
+|---|---|
+| 知らせる | 状態が変わった |
+| つなぐ | 前と後が同じものだと分かる |
+| 表す | 情景と Theme の性格を見せる |
+
+| 名前 | 目的 | 場面 |
+|---|---|---|
+| `shimmer` きらめき | 知らせる | hover・press の色、選択の印、アンカーの着地の強調、アイコンの塗り（[Icons](/assets/icons#動き)） |
+| `surface` 浮上 | つなぐ | ポップアップ・メニュー・Toast の入り、ページ遷移の入り、Reveal |
+| `swell` うねり | つなぐ（大きな面）。倍数で表す | Dialog・Sheet・ドロワーの入り、カード → 詳細。Effect の intro（× 4）、デモの情景（× 3〜× 64） |
+| `settle` 着地 | つなぐ（消える・戻る） | すべての出、ページ遷移の出 |
+| `current` 潮流 | つなぐ（位置・大きさ） | タブのインジケーター・アコーディオン・矢印の向き（[Icons](/assets/icons#動き)） |
 
 ## Motion
 
@@ -22,12 +45,178 @@ import { PageHeader, MotionTable, PrimitiveTable, PrimitiveNote } from '../../do
 
 <MotionTable />
 
-## prefers-reduced-motion
+## Theme ごとの動き
+
+名前は共通、値を Theme で上書き。太字 = Base と違う値。
+
+| Theme | 動き方 | スキーム |
+|---|---|---|
+| Base | 基準。短く、行き過ぎない | standard |
+| Moss | 小さく速い：時間 × 0.67〜0.8、距離 × 0.5 | standard |
+| Ocean | 重くゆっくり、浮力：時間 × 1.33〜2.4、距離 × 1.5〜2。`surface` = スプリング | expressive |
+
+<MotionThemeTable />
+
+<MotionCompare />
+
+### スプリングの近似
 
 | 項目 | 値 |
 |---|---|
-| 移動距離 | 0 |
-| duration | 100ms（`current` は 0ms） |
+| トークン | `--nf-ref-easing-spring-buoyant`（Ocean の `surface`） |
+| モデル | 減衰振動：減衰比 0.5、固有角振動数 10（duration を 1 として） |
+| 形 | 上がる → 16% 行き過ぎる → 2.6% 沈む → 止まる |
+| CSS | `linear()`（25点） |
+| `linear()` のないブラウザ | `out-buoyant` = `cubic-bezier(0.3, 1.6, 0.5, 1)` |
+
+## 由来
+
+### shimmer きらめき
+
+<ObservationNote>
+  <NoteObservation>
+    日の当たる水面で、さざ波の向きが変わるたびに光の点が一瞬だけ明るくなる。点の場所は動かない。
+  </NoteObservation>
+  <NoteWords>
+    動かない・一瞬・明るさだけ。移動を持たず、色の変化だけに使う。
+  </NoteWords>
+  <NoteValues>
+    - [`shimmer`](#motion)：移動距離 0px、影 level0 → level0、easing `out`
+    - duration = 150ms（Moss 100ms・Ocean 200ms）
+  </NoteValues>
+</ObservationNote>
+
+### surface 浮上
+
+<ObservationNote>
+  <NoteObservation>
+    池の底から上がる泡や、手を離した浮き木。水面で少し行き過ぎ、沈み戻って浮かぶ。
+  </NoteObservation>
+  <NoteWords>
+    下から・少しだけ・行き過ぎて戻る。短い距離を上へ動いて影が1段上がり、浮力の強い Ocean だけ行き過ぎを残す。
+  </NoteWords>
+  <NoteValues>
+    - [`surface`](#motion)：移動距離 4px（Moss 2px・Ocean 8px）、影 level0 → level1
+    - duration = 200ms（Moss 150ms・Ocean 400ms）、easing `out`（Ocean = [`spring-buoyant`](#スプリングの近似)）
+  </NoteValues>
+</ObservationNote>
+
+### swell うねり
+
+<ObservationNote>
+  <NoteObservation>
+    沖のうねりは、遠くで大きな水の塊がゆっくり持ち上がって寄せてくる。さざ波より遅く、高い。
+  </NoteObservation>
+  <NoteWords>
+    大きく・遠くから・高く。5つの中で距離と影が最大で、倍数にすると情景の長い動きになる。
+  </NoteWords>
+  <NoteValues>
+    - [`swell`](#motion)：移動距離 16px（Moss 8px・Ocean 24px）、影 level0 → level2
+    - duration = 250ms（Moss 200ms・Ocean 600ms）、easing `out`（Ocean `out-gentle`）。長い表現 = duration × 3〜64
+  </NoteValues>
+</ObservationNote>
+
+### settle 着地
+
+<ObservationNote>
+  <NoteObservation>
+    舞い落ちた葉や、水に沈む砂粒。最後に少しだけ下がって止まり、影が地面に重なって消える。
+  </NoteObservation>
+  <NoteWords>
+    少し下へ・速くなりながら・影が消える。消える動きと、元の高さに戻る動きに使う。
+  </NoteWords>
+  <NoteValues>
+    - [`settle`](#motion)：移動距離 4px（Moss 2px・Ocean 8px）、影 level1 → level0
+    - duration = 150ms（Moss 100ms・Ocean 300ms）、easing `in`（Ocean `in-out-gentle`）
+  </NoteValues>
+</ObservationNote>
+
+### current 潮流
+
+<ObservationNote>
+  <NoteObservation>
+    潮の流れは、水面の高さを変えずに浮かんだものを横へ運ぶ。動き出しも止まりも緩やか。
+  </NoteObservation>
+  <NoteWords>
+    高さを変えない・運ぶ・始めと終わりが緩やか。影を変えず、位置と大きさだけを動かす。
+  </NoteWords>
+  <NoteValues>
+    - [`current`](#motion)：移動距離 0px（位置の差だけ動く）、影 level0 → level0
+    - duration = 200ms（Moss 150ms・Ocean 400ms）、easing `in-out`（Ocean `in-out-gentle`）
+  </NoteValues>
+</ObservationNote>
+
+## 遷移のパターン
+
+| パターン | Motion | Motion の値と違う点 | 振り付け |
+|---|---|---|---|
+| [ページ遷移](#ページ遷移) | 出 `settle`（フェード）→ 入 `surface`（フェード・上へ） | 入は出の半分から始まる | ヘッダー・ナビは動かない。内容だけ |
+| [カード → 詳細](#カード-詳細) | `swell`（位置と大きさ） | — | 共有する要素（画像・題）が移り、ほかは同じ時間でクロスフェード |
+| [アンカーの移動](#アンカーの移動) | スクロール（`scroll-behavior: smooth`）→ 着地の強調 `shimmer` | 強調 = `shimmer` × 8（入り `shimmer`・保持・消え） | スクロールが止まってから強調 |
+| [出入り](#出入り)：Dialog・Sheet・ドロワー | 入 `swell`、出 `settle` | — | 背景の幕と面は同時 |
+| [出入り](#出入り)：Toast・ポップアップ・メニュー | 入 `surface`、出 `settle` | — | — |
+| [振り付け](#振り付け)：一覧の入り | `surface` を時差で | 1段 = `shimmer` ÷ 3（50ms）、最大5段 | 読む順。出は時差なし |
+
+### ページ遷移
+
+<PageTransitionSample />
+
+サイト内の移動：View Transitions API（[`startViewTransition`](#仕組み)）。API のないブラウザ = すぐに切り替え。
+
+### カード → 詳細
+
+<CardDetailSample />
+
+前と後の同じ要素に同じ `view-transition-name`。
+
+### アンカーの移動
+
+<AnchorSample links={[['#原則', '原則'], ['#名前と目的', '名前と目的'], ['#出入り', '出入り'], ['#仕組み', '仕組み']]} />
+
+対象：ページ内リンク（見出しの「#」・目次）。着地の強調 = 見出し（`h1`〜`h6`）と `[data-nf-landing-target]`。
+
+### 出入り
+
+<EnterExitSample />
+
+### 振り付け
+
+<StaggerSample />
+
+### 仕組み
+
+| 名前 | 定義 |
+|---|---|
+| `useAnchorLanding(options?)` | ページ内リンクの移動（`<html data-nf-anchor-scroll>` → `scroll-behavior: smooth`）と着地の強調（`data-nf-landing`）。マウント中だけ |
+| `startAnchorLanding(options?)` | 同上（React なし）。戻り値 = 解除 |
+| `landOnAnchor(target, selector?)` | 要素（または `"#id"`）を、スクロールが止まった後に強調する。ルーターの移動のあとに呼ぶ |
+| `startViewTransition(update)` | `update` を View Transition で行う。`<html data-nf-view-transition>` の間、ページ = `settle` → `surface`、名前つきの要素 = `swell` |
+| `VIEW_TRANSITION_ATTRIBUTE` | `data-nf-view-transition`。ルーターが自分で View Transition を始めるとき（React Router の `viewTransition`）は `<html>` に常に付ける |
+| `motionAllowed()` | `prefers-reduced-motion` でなく、一時停止でもない |
+
+| `options` | 型 | 既定 | 定義 |
+|---|---|---|---|
+| `smooth` | `boolean` | `true` | スクロールを動かす |
+| `highlight` | `boolean` | `true` | 着地の強調 |
+| `selector` | `string \| null` | 見出しと `[data-nf-landing-target]` | 強調する要素。`null` = すべて |
+
+```tsx
+import { flushSync } from 'react-dom';
+import { startViewTransition, useAnchorLanding } from '@nature-fusion/design-system';
+
+useAnchorLanding();
+
+const open = (id: string) => startViewTransition(() => flushSync(() => setOpenId(id)));
+```
+
+## prefers-reduced-motion と一時停止
+
+| 動き | `prefers-reduced-motion` | 一時停止（[Motion Pause Toggle](/components/motion-pause-toggle)） |
+|---|---|---|
+| 短い操作（5つの名前・出入り） | 移動距離 0、100ms（`current` は 0ms） | そのまま |
+| 遷移のパターン（ページ遷移・カード → 詳細・アンカーのスクロール・着地の強調） | なし（すぐに切り替え・すぐに移動） | なし |
+| 振り付けの時差 | 0 | そのまま |
+| 表現的な動き・自動で続く動き（Effect・intro・Reveal） | 止まる | 止まる |
 
 ## 使い方
 

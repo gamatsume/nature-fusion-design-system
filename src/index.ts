@@ -2,6 +2,8 @@ import './tokens/tokens.css';
 
 export * from './tokens';
 export * from './themes';
+export * from './icons';
+export * from './motion';
 export * from './components/Button';
 export * from './components/Link';
 export * from './components/TextField';
@@ -23,6 +25,7 @@ export * from './components/Card';
 export * from './components/Carousel';
 export * from './components/AppHeader';
 export * from './components/ModeToggle';
+export * from './components/MotionPreference';
 export * from './components/Panel';
 export * from './components/DashboardGrid';
 export * from './components/Pager';

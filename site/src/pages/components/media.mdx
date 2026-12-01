@@ -1,6 +1,6 @@
 ---
 principles: [2]
-from: [/styles/shape, /styles/spacing]
+from: [/styles/shape, /styles/dimension]
 aliases: [メディア, 画像, Figure]
 revision: 1
 updated: 2026-12-01
@@ -52,7 +52,7 @@ export const code = `
 |---|---|
 | 枠（`.nf-media__frame`） | `aspect-ratio` = `ratio`（CSS 変数 `--nf-media-ratio`）。中身は `object-fit`（`fit`）で枠を埋める。地 = `--nf-color-surface-container-fill` |
 | 中身 | `src` → `<img>`。`children` → その要素（picture・video・svg）。どちらもなし → `placeholder`（既定は地の色だけ、比率 4 / 3） |
-| キャプション | `below`：枠の下（body-sm、on-surface-variant）。`overlay`：枠の角の小さな札（`captionPosition`。角からの距離 = `--nf-media-caption-inset-block` / `-inline`、既定 `--nf-spacing-component-s`） |
+| キャプション | `below`：枠の下（body-sm、on-surface-variant）。`overlay`：枠の角の小さな札（`captionPosition`。角からの距離 = `--nf-media-caption-inset-block` / `-inline`、既定 `--nf-space-component-s`） |
 | 比率あり | grid・flex の行で引き伸ばされない（`align-self: start`） |
 | `fill` | 親いっぱい（幅・高さ 100%）。枠はキャプションの上の残り全部。比率は使わない。`ratio="auto"` も同じ |
 | 外側の要素 | キャプションあり = `<figure>`、なし = `<div>` |

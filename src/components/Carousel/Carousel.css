@@ -11,8 +11,8 @@
 }
 .nf-carousel__slide { flex: 0 0 100%; min-width: 0; }
 .nf-carousel__controls {
-  order: 1; display: flex; align-items: center; justify-content: center; gap: var(--nf-spacing-component-l);
-  margin-top: var(--nf-spacing-component-l);
+  order: 1; display: flex; align-items: center; justify-content: center; gap: var(--nf-space-component-l);
+  margin-top: var(--nf-space-component-l);
 }
 .nf-carousel__position {
   margin: 0; min-width: 4em; text-align: center;

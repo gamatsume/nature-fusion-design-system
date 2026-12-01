@@ -412,7 +412,7 @@ export default function WhaleSong() {
     el.scrollLeft = progress * el.scrollWidth - el.clientWidth / 2;
   }, [progress, reduced]);
   return (
-    <DemoShell theme="ocean" title="Whale Song 鯨の歌財団">
+    <DemoShell theme="ocean" motion title="Whale Song 鯨の歌財団">
       <div ref={ref} className="ws" id="top">
         <Header
           logo={

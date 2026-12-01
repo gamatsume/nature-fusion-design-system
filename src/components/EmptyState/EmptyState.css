@@ -5,8 +5,8 @@
   line-height: var(--nf-typescale-body-md-line-height);
 }
 .nf-empty-state[data-size='block'] {
-  display: flex; flex-direction: column; align-items: center; gap: var(--nf-spacing-component-s);
-  padding: var(--nf-spacing-component-xl);
+  display: flex; flex-direction: column; align-items: center; gap: var(--nf-space-component-s);
+  padding: var(--nf-space-component-xl);
   border: 1px dashed var(--nf-color-outline-variant); border-radius: var(--nf-shape-control);
   text-align: center;
 }
@@ -18,4 +18,4 @@
   font-size: var(--nf-typescale-body-sm-size);
   line-height: var(--nf-typescale-body-sm-line-height);
 }
-.nf-empty-state__action { margin-top: var(--nf-spacing-component-xs); }
+.nf-empty-state__action { margin-top: var(--nf-space-component-xs); }

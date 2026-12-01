@@ -4,6 +4,8 @@ import { Link as RouterLink } from 'react-router';
 import { NatureTheme } from '@nf/themes';
 import { Button } from '@nf/components/Button';
 import { TextField } from '@nf/components/TextField';
+import { MotionPauseToggle } from '@nf/components/MotionPreference';
+import { ChevronLeftIcon } from '@nf/icons';
 import type { Mode, ThemeName } from '@nf/tokens';
 import { SwitchWithoutTransition } from '../Appearance';
 import './demos.css';
@@ -15,7 +17,7 @@ const DevTools = import.meta.env.DEV ? lazy(() => import('../devtools')) : null;
  * Full-screen demo: applies its theme (and mode) to <html> while mounted.
  * On leave, NatureTheme restores the previous attributes and the docs Layout re-applies the site settings.
  */
-export function DemoShell({ theme, mode, title, name, children }: { theme: ThemeName; mode?: Mode; title: string; /** Set as <html data-demo> while mounted: demo CSS that also reaches portals. */ name?: string; children: ReactNode }) {
+export function DemoShell({ theme, mode, title, name, motion, children }: { theme: ThemeName; mode?: Mode; title: string; /** Set as <html data-demo> while mounted: demo CSS that also reaches portals. */ name?: string; /** The page moves on its own (Effect, looped animation): the motion pause next to the back link (WCAG 2.2.2). Same key as the docs site. */ motion?: boolean; children: ReactNode }) {
   // Thumbnails on /demos load the page with ?thumb: no back link there
   const thumb = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('thumb');
   // Page title while mounted; the previous title comes back on unmount
@@ -88,10 +90,9 @@ export function DemoShell({ theme, mode, title, name, children }: { theme: Theme
         <div className="demo" data-demo={theme} data-thumb={thumb || undefined}>
           {children}
           {!thumb && <div className="demo-back" data-hidden={away || undefined} inert={away} {...(import.meta.env.DEV && { 'data-nf-devtools-ignore': '' })}>
+            {motion && <MotionPauseToggle size="s" />}
             <Button size="s" variant="secondary" nativeButton={false} render={<RouterLink to="/demos" />}>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M10 4 6 8l4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <ChevronLeftIcon />
               <span className="demo-back__label">デモ一覧へ</span>
             </Button>
           </div>}

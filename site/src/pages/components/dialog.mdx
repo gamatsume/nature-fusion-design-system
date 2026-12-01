@@ -1,6 +1,6 @@
 ---
 principles: [2]
-from: [/styles/motion, /styles/spacing, /assets/icons]
+from: [/styles/motion, /styles/dimension, /assets/icons]
 aliases: [ダイアログ, モーダル, Modal]
 revision: 1
 updated: 2026-12-01
@@ -83,6 +83,7 @@ export const exampleCode = `
 | 高さ | 最大で画面の高さ − 32px |
 | 画面より高いとき | タイトル・説明・フッターは固定。本文だけがスクロール |
 | 閉じるアニメーション中 | 背景と本体はタップを受けない |
+| 幕 | `scrim` × `--nf-opacity-scrim`、背後のぼかし `--nf-material-scrim-blur`（[Material](/styles/material)） |
 
 ### Props
 
@@ -111,7 +112,7 @@ export const exampleCode = `
 | フォーカス | 表示中はダイアログ内に閉じ込める。閉じるとトリガーへ戻る | 2.4.3 |
 | 閉じる | Esc・閉じるボタン（`aria-label="閉じる"`）・背景クリック | 2.1.1 |
 | フォーカスの表示 | 閉じるボタンに 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
-| 大きさ | 閉じるボタン = `--nf-component-control-m`（32〜48px） | 2.5.8 |
+| 大きさ | 閉じるボタン = `--nf-size-control-m`（32〜48px） | 2.5.8 |
 | 文字と面 | 文字 = `surface-overlay-on-fill` × `surface-overlay-fill`。説明 = `on-surface-variant` 4.5:1 以上 | 1.4.3 |
 
 | 使う側 | 定義 |

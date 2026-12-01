@@ -3,7 +3,7 @@ import { useEffect, type ReactNode } from 'react';
 import { Button, type ButtonProps } from '../Button';
 import { cx } from '../_shared/cx';
 import { storage } from '../_shared/storage';
-import { MoonIcon, SunIcon } from '../_shared/icons-extra';
+import { MoonIcon, SunIcon } from '../../icons';
 import './ModeToggle.css';
 
 type Mode = 'light' | 'dark';

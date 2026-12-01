@@ -8,9 +8,9 @@
 }
 .nf-prose > :first-child { margin-top: 0; }
 .nf-prose > :last-child { margin-bottom: 0; }
-.nf-prose :is(p, ul, ol, blockquote, pre, table) { margin: 0 0 var(--nf-spacing-component-m); }
+.nf-prose :is(p, ul, ol, blockquote, pre, table) { margin: 0 0 var(--nf-space-component-m); }
 .nf-prose :is(h1, h2, h3, h4, h5, h6) {
-  margin: var(--nf-spacing-component-xl) 0 var(--nf-spacing-component-s);
+  margin: var(--nf-space-component-xl) 0 var(--nf-space-component-s);
   font-size: var(--nf-typescale-label-lg-size);
   line-height: var(--nf-typescale-label-lg-line-height);
   font-weight: var(--nf-font-weight-semibold);
@@ -22,8 +22,8 @@
 .nf-prose :is(ul, ol) { padding-left: 1.4em; }
 .nf-prose ul { list-style: disc; }
 .nf-prose ol { list-style: decimal; }
-.nf-prose li + li { margin-top: var(--nf-spacing-4xs); }
-.nf-prose li > :is(ul, ol) { margin: var(--nf-spacing-4xs) 0 0; }
+.nf-prose li + li { margin-top: var(--nf-space-4xs); }
+.nf-prose li > :is(ul, ol) { margin: var(--nf-space-4xs) 0 0; }
 .nf-prose a {
   color: var(--nf-color-primary-fill);
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
@@ -34,7 +34,7 @@
 .nf-prose a:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-prose strong { font-weight: var(--nf-font-weight-semibold); }
 .nf-prose blockquote {
-  padding-left: var(--nf-spacing-component-l);
+  padding-left: var(--nf-space-component-l);
   border-left: 2px solid var(--nf-color-outline-variant);
   color: var(--nf-color-on-surface-variant);
 }
@@ -44,13 +44,13 @@
   font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.9em;
 }
 .nf-prose pre {
-  overflow-x: auto; padding: var(--nf-spacing-component-m);
+  overflow-x: auto; padding: var(--nf-space-component-m);
   border-radius: var(--nf-shape-control); background: var(--nf-color-surface-container-low-fill);
   font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height);
 }
 .nf-prose pre code { padding: 0; background: none; font-size: inherit; }
-.nf-prose hr { margin: var(--nf-spacing-component-xl) 0; border: 0; border-top: 1px solid var(--nf-color-outline-variant); }
+.nf-prose hr { margin: var(--nf-space-component-xl) 0; border: 0; border-top: 1px solid var(--nf-color-outline-variant); }
 .nf-prose table { border-collapse: collapse; font-size: var(--nf-typescale-body-sm-size); }
-.nf-prose :is(th, td) { padding: var(--nf-spacing-component-xs) var(--nf-spacing-component-m); border-bottom: 1px solid var(--nf-color-outline-variant); text-align: left; }
+.nf-prose :is(th, td) { padding: var(--nf-space-component-xs) var(--nf-space-component-m); border-bottom: 1px solid var(--nf-color-outline-variant); text-align: left; }
 .nf-prose th { color: var(--nf-color-on-surface-variant); font-weight: var(--nf-typescale-label-sm-weight); }
 .nf-prose img { max-width: 100%; height: auto; border-radius: var(--nf-shape-control); }

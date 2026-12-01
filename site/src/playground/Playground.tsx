@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router';
 import { effectColorRoles, motionNames, type EffectColorRole, type ParamSpec } from '@nf/effects';
 import { NatureTheme } from '@nf/themes';
 import { Button } from '@nf/components/Button';
+import { useMotionPaused } from '@nf/components/MotionPreference';
+import { DiceIcon, LinkIcon, ResetIcon, ShuffleIcon } from '@nf/icons';
 import { tokens, type Mode, type ThemeName } from '@nf/tokens';
 import { PageHeader } from '../docs';
 import { routeMeta } from '../nav';
@@ -90,18 +92,10 @@ const pickOther = (name: string) => {
 };
 
 /** Small line icons (decorative; buttons carry aria-label). */
-function Icon({ name }: { name: 'reset' | 'dice' | 'shuffle' | 'link' }) {
-  const paths = {
-    reset: 'M4 10a6 6 0 1 0 2-4.5M4 4v3.5h3.5',
-    dice: 'M4 4h12v12H4zM8 8h.01M12 12h.01M12 8h.01M8 12h.01',
-    shuffle: 'M3 6h3l8 8h3M3 14h3l2-2M12 8l2-2h3M15 4l2 2-2 2M15 12l2 2-2 2',
-    link: 'M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-.8.8M11.5 8.5a3 3 0 0 0-4.2 0l-2.6 2.6a3 3 0 0 0 4.2 4.2l.8-.8',
-  } as const;
-  return (
-    <svg className="pg-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
-      <path d={paths[name]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+const icons = { reset: ResetIcon, dice: DiceIcon, shuffle: ShuffleIcon, link: LinkIcon };
+function Icon({ name }: { name: keyof typeof icons }) {
+  const Glyph = icons[name];
+  return <Glyph className="pg-icon" />;
 }
 
 /** Gallery: a grid on pc; below pc one row that scrolls, with a position line always shown. */
@@ -492,7 +486,9 @@ export function Playground() {
   const [allowRM, setAllowRM] = useState(false);
   const [visible, setVisible] = useState<string[]>([]);
   const reduced = useMedia('(prefers-reduced-motion: reduce)');
-  const playable = !reduced || allowRM;
+  // the page's motion pause (header): still frames, as under reduced motion; the opt-in below does not lift it
+  const paused = useMotionPaused();
+  const playable = !paused && (!reduced || allowRM);
   const stageRef = useRef<HTMLElement>(null);
   const [scope, setScope] = useState<'cell' | 'all'>('cell');
   const codeId = useId();
@@ -500,7 +496,7 @@ export function Playground() {
   // opened with settings in the query: go to the stage (after the layout's scroll to top)
   useEffect(() => {
     if (!search.has('e0')) return;
-    const t = setTimeout(() => stageRef.current?.scrollIntoView({ block: 'start' }), 0);
+    const t = setTimeout(() => stageRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' }), 0);
     return () => clearTimeout(t);
     // once, on open
   }, []);
@@ -598,7 +594,7 @@ export function Playground() {
     <div className="pg">
       <PageHeader title="Playground" status="beta" lead="Effect の調整と比較。" meta={routeMeta['/playground']} />
 
-      {reduced && (
+      {reduced && !paused && (
         <div className="pg-motion-note">
           <p>{allowRM ? '動きを減らす設定：再生中。' : '動きを減らす設定：静止画で表示中。'}</p>
           <Button size="s" variant="secondary" aria-pressed={allowRM} onClick={() => setAllowRM((on) => !on)}>

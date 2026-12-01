@@ -29,11 +29,12 @@ import { PageHeader } from '../../docs';
 | フォーカスが隠れない | 固定のヘッダー（[App Header](/dashboard/app-header) の `sticky`）= ルートに `scroll-padding-top`（ヘッダーの高さ + 余白） | 2.4.11 |
 | 文字の大きさ | `rem` | 1.4.4 |
 | 状態の表し方 | 色だけに頼らない（形・塗り・文字を併用） | 1.4.1 |
-| 動き | `prefers-reduced-motion: reduce` で移動距離 0・100ms（[Motion](/styles/motion#prefers-reduced-motion)） | 2.3.3（AAA） |
+| 動き | `prefers-reduced-motion: reduce` で移動距離 0・100ms（[Motion](/styles/motion#prefers-reduced-motion-と一時停止)） | 2.3.3（AAA） |
 | Effect | 本文のコントラスト 4.5:1 以上、点滅は1秒に3回まで、`aria-hidden="true"`（[共通ルール](/effects/overview#共通ルール)） | 1.4.3・2.3.1 |
+| 一時停止 | 5秒より長く自動で動く Effect・Reveal を、ページ上のボタン（[Motion Pause Toggle](/components/motion-pause-toggle)）で止める。止め方 = reduced-motion と同じ。選択を保存 | 2.2.2 |
 | Theme × Mode | 入れ子（dark の中の light など）でも上の値を保つ | 1.4.3 |
 
-注：2.2.2（一時停止・停止・非表示、レベル A）は適合の範囲に含めない。Effect は5秒より長く自動で動き、現在は OS の動きを減らす設定で止める。
+注：2.2.2 の条件 = Effect を置くページに Motion Pause Toggle（[使う側の責任](#使う側の責任)）。
 
 ## 使う側の責任
 
@@ -46,6 +47,7 @@ import { PageHeader } from '../../docs';
 | ページの構造 | `lang`、ランドマーク、見出しの階層、フォーカスの順序 |
 | 組み合わせ | `fill` と `on-fill` は同じロールどうし。このデザインシステムの外の色・独自の CSS で上書きした部分 |
 | Effect の調整 | 既定値・プリセットより強さ・量を上げた場合の本文のコントラスト |
+| 一時停止の置き場所 | Effect・ループのアニメーションを置くページに Motion Pause Toggle。独自のアニメーションは `[data-motion="paused"]` で止める |
 
 ## 自動テスト
 
@@ -66,6 +68,7 @@ import { PageHeader } from '../../docs';
 | 読み上げ | VoiceOver（macOS・iOS）で、名前・役割・状態・値が読まれる。装飾（Effect・飾りの記号）は読まれない | 4.1.2・1.1.1 |
 | 拡大 | 200% の文字拡大と幅 320px で、内容と操作が欠けない。横スクロールなし（表・コードを除く） | 1.4.4・1.4.10 |
 | reduced-motion | 動きを減らす設定で、移動がなく、Effect が止まる | 2.3.3 |
+| 一時停止 | 止める → 再読込でも止まったまま → 動かす。止めている間、Effect が出ず、Reveal が最初から見える | 2.2.2 |
 
 ## SP の当たり判定
 

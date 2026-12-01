@@ -1,0 +1,56 @@
+/* Material page: samples (stage sizes are layout values of the sample) */
+.doc-material-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--nf-space-component-m);
+  margin-block: var(--nf-space-s);
+}
+.doc-material { display: flex; flex-direction: column; gap: var(--nf-space-component-xs); margin: 0; }
+.doc-material__stage {
+  position: relative; display: block; height: 220px; overflow: hidden;
+  border-radius: var(--nf-shape-corner-s); background: var(--nf-color-surface-fill);
+  color: var(--nf-color-surface-on-fill);
+}
+/* the stage's frame above the layers (not seen through the bar) */
+.doc-material__stage::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  border-radius: inherit; box-shadow: inset 0 0 0 1px var(--nf-color-outline-variant);
+}
+/* content under the layers: scrolled, the first block crosses the bar's lower edge */
+.doc-material__content {
+  position: absolute; inset: var(--nf-space-component-s) var(--nf-space-component-xl) auto;
+  display: flex; flex-direction: column; gap: var(--nf-space-component-s);
+}
+.doc-material__block { display: block; height: 40px; border-radius: var(--nf-shape-corner-xs); background: var(--nf-color-primary-fill); }
+.doc-material__block[data-tone='tertiary'] { background: var(--nf-color-tertiary-fill); }
+.doc-material__line { display: block; height: 8px; border-radius: var(--nf-shape-corner-full); background: var(--nf-color-surface-on-fill); }
+.doc-material__line[data-short] { width: 60%; }
+/* the bar: material */
+.doc-material__bar {
+  position: absolute; inset: 0 0 auto; height: 48px;
+  display: flex; align-items: center; justify-content: space-between; padding-inline: var(--nf-space-component-xl);
+  background: color-mix(in srgb, var(--nf-color-surface-fill) var(--nf-material-opacity), transparent);
+  backdrop-filter: blur(var(--nf-material-blur));
+  box-shadow: var(--nf-material-edge);
+  border-bottom: 1px solid var(--nf-color-outline-variant);
+  font-size: var(--nf-typescale-label-lg-size); line-height: var(--nf-typescale-label-lg-line-height);
+}
+.doc-material__title { font-weight: var(--nf-font-weight-semibold); }
+.doc-material__link { color: var(--nf-color-on-surface-variant); }
+/* the lower half: a modal's scrim (scrim color + opacity, blurred) and a dialog */
+.doc-material__scrim {
+  position: absolute; inset: 55% 0 0;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--nf-color-scrim) var(--nf-opacity-scrim), transparent);
+  backdrop-filter: blur(var(--nf-material-scrim-blur));
+}
+.doc-material__dialog {
+  display: block; width: 60%; height: 48px; border-radius: var(--nf-shape-corner-m);
+  background: var(--nf-color-surface-overlay-fill); box-shadow: var(--nf-elevation-level2);
+}
+.doc-material__label { font-size: var(--nf-typescale-label-md-size); line-height: var(--nf-typescale-label-md-line-height); }
+.doc-material__modes { display: flex; flex-direction: column; }
+/* scene swatches: the color over the theme's surface (translucent colors show over it) */
+.doc-scene-swatch {
+  display: block; width: 40px; height: 24px; border-radius: var(--nf-shape-corner-xs);
+  background: var(--nf-color-surface-fill); box-shadow: inset 0 0 0 1px var(--nf-color-outline-variant); overflow: hidden;
+}
+.doc-scene-swatch > span { display: block; width: 100%; height: 100%; }

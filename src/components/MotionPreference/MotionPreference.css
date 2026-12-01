@@ -1,0 +1,4 @@
+/* The label is chosen by <html data-motion>: no change of HTML after hydration. */
+.nf-motion-toggle__play { display: none; }
+[data-motion='paused'] .nf-motion-toggle__play { display: inline; }
+[data-motion='paused'] .nf-motion-toggle__pause { display: none; }

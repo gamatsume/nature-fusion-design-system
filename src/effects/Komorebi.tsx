@@ -21,7 +21,8 @@ declare module '../themes/defineTheme' {
 
 /**
  * 木漏れ日 (Komorebi): light through leaves. Light mode: sun flecks under swaying leaf shadows,
- * slowly following the pointer. Dark mode: a small, warm flicker like the glow of a kiln. Decorative.
+ * slowly following the pointer. Dark mode: a small, warm flicker like the glow of a kiln.
+ * The leaf shadows are cast and sway along --nf-light-angle; their depth follows --nf-light-intensity (effects.css). Decorative.
  */
 export function Komorebi({ follow = 'swell', strength = 1, size = 1, density = 1, className, allowTouch, allowReducedMotion, demo, still }: KomorebiProps) {
   const ref = useRef<HTMLDivElement>(null);

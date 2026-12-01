@@ -1,0 +1,81 @@
+{
+  "$description": "Dimensions shared by components. control-* = control heights, icon-* = icon sizes (themes can make them compact; control-xs / control-l / icon-xs are theme-only steps that fall back to the next step). Header / Accordion heights stay in component CSS. Old names (--nf-component-*): tokens/aliases.json.",
+  "size": {
+    "$type": "dimension",
+    "indicator": {
+      "$value": "3px",
+      "$description": "Current page / active tab line (Navigation, Tabs)."
+    },
+    "control-xs": {
+      "$value": "{size.control-s}",
+      "$description": "Height of the smallest controls (icon buttons in dense rows). Theme-only step (Moss); other themes: = control-s."
+    },
+    "control-s": {
+      "$value": "{dimension.36}",
+      "$description": "Height of small controls (Button s, Pager)."
+    },
+    "control-m": {
+      "$value": "{dimension.48}",
+      "$description": "Height of controls (Button m, text field, select, tab, dialog close)."
+    },
+    "control-l": {
+      "$value": "{size.control-m}",
+      "$description": "Height of large controls (search field, primary action). Theme-only step (Moss); other themes: = control-m."
+    },
+    "control-item": {
+      "$value": "{dimension.44}",
+      "$description": "Height of list items (Select options)."
+    },
+    "icon-xs": {
+      "$value": "{size.icon-s}",
+      "$description": "Icon size: beside label-xs / body-xs. Theme-only step (Moss); other themes: = icon-s."
+    },
+    "icon-s": {
+      "$value": "{dimension.16}",
+      "$description": "Icon size: beside body / label text (Icon size 16)."
+    },
+    "icon-m": {
+      "$value": "{dimension.20}",
+      "$description": "Icon size: in controls (Icon size 20)."
+    },
+    "icon-l": {
+      "$value": "{dimension.24}",
+      "$description": "Icon size: standalone (Icon size 24)."
+    },
+    "drawer-width": {
+      "$value": "{dimension.360}",
+      "$description": "Header drawer. Capped by the viewport minus 48px."
+    },
+    "dialog-width": {
+      "$value": "{dimension.560}",
+      "$description": "Dialog. Capped by the viewport minus 32px."
+    },
+    "hero-height": {
+      "$value": "88vh",
+      "$description": "Full-bleed Hero (ocean) min height, capped by hero-max-height."
+    },
+    "hero-max-height": {
+      "$value": "{dimension.960}"
+    },
+    "footer-column-min": {
+      "$value": "{dimension.140}",
+      "$description": "Min width of a Footer link column (SP)."
+    },
+    "effect-glow": {
+      "$value": "280px",
+      "$description": "Radius of the light around the pointer (Noctiluca)."
+    },
+    "effect-afterglow": {
+      "$value": "200px",
+      "$description": "Radius of the trailing light (Noctiluca)."
+    },
+    "effect-reveal": {
+      "$value": "170px",
+      "$description": "Radius of the area where the pattern shows around the pointer (Noctiluca)."
+    },
+    "effect-reveal-trail": {
+      "$value": "120px",
+      "$description": "Radius of the pattern area around the trail (Noctiluca)."
+    }
+  }
+}

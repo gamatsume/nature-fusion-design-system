@@ -1,6 +1,6 @@
 ---
 principles: [1, 2]
-from: [/principles/overview, /styles/spacing, /styles/breakpoints]
+from: [/principles/overview, /styles/dimension, /styles/breakpoints]
 ---
 import { PageHeader, GridTable, GridDemo, PrimitiveTable, PrimitiveNote } from '../../docs';
 
@@ -49,6 +49,6 @@ import { PageHeader, GridTable, GridDemo, PrimitiveTable, PrimitiveNote } from '
 
 <PrimitiveNote>
 
-<PrimitiveTable group="size" />
+<PrimitiveTable group="dimension" only={['1200', '1440', '1600']} />
 
 </PrimitiveNote>

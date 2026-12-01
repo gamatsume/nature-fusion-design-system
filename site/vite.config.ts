@@ -8,6 +8,7 @@ import remarkHeadingIds from './remarkHeadingIds';
 import mdxFrontmatter from './mdxFrontmatter';
 import { fileURLToPath } from 'node:url';
 import { buildModeScript } from '../src/themes/modeScriptCore.ts';
+import { buildMotionScript } from '../src/components/MotionPreference/motionScriptCore.ts';
 import { themeModes } from '../src/tokens/tokens.ts';
 
 /**
@@ -63,11 +64,11 @@ export default defineConfig({
     { enforce: 'pre', ...mdx({ remarkPlugins: [remarkGfm, remarkHeadingIds] }) },
     thirdPartyLicenses(),
     react({ include: /\.(mdx|tsx?)$/ }),
-    // Saved theme / mode before first paint (see src/Appearance.tsx). Fixed-mode themes come from themeModes.
+    // Saved theme / mode / motion pause before first paint (see src/Appearance.tsx). Fixed-mode themes come from themeModes.
     {
       name: 'nf-mode-script',
       transformIndexHtml: (html) =>
-        html.replace('<!-- nf-mode-script', `<script>${buildModeScript(themeModes, { themeStorageKey: 'nf-theme', resolveSystem: false })}</script>\n    <!-- nf-mode-script`),
+        html.replace('<!-- nf-mode-script', `<script>${buildModeScript(themeModes, { themeStorageKey: 'nf-theme', resolveSystem: false })};${buildMotionScript()}</script>\n    <!-- nf-mode-script`),
     },
   ],
   resolve: {

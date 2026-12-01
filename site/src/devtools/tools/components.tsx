@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Dialog } from '@base-ui/react/dialog';
 import { Tabs } from '@base-ui/react/tabs';
+import { ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, CloseIcon } from '@nf/icons';
 import { toneOf } from '../components';
 import { getPanels, type ComponentInfo, type PanelDef, type ToolContext, type ToolDef } from '../registry';
 import { scan } from '../scan';
@@ -286,9 +287,7 @@ function ComponentNumbers({ scope, container, dock }: ToolContext) {
           <div className="nf-devtools-legend__head">
             <h2>コンポーネント {items.length}</h2>
             <button type="button" className="nf-devtools-icon-button" aria-expanded={legendOpen} aria-label="一覧" onClick={() => setLegendOpen(!legendOpen)}>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" data-open={legendOpen || undefined}>
-                <path d="m4 10 4-4 4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <ChevronUpIcon data-open={legendOpen || undefined} />
             </button>
           </div>
           {legendOpen && <p className="nf-devtools-legend__note nf-devtools-muted">点線 = 画面外・非表示</p>}
@@ -346,23 +345,17 @@ function ComponentNumbers({ scope, container, dock }: ToolContext) {
                   </Dialog.Title>
                   <div className="nf-devtools-modal__nav">
                     <button type="button" className="nf-devtools-icon-button" aria-label="前の番号" onClick={() => step(-1)}>
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="M10 4 6 8l4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
+                      <ChevronLeftIcon />
                     </button>
                     <span className="nf-devtools-muted">
                       {items.indexOf(shown) + 1} / {items.length}
                     </span>
                     <button type="button" className="nf-devtools-icon-button" aria-label="次の番号" onClick={() => step(1)}>
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="m6 4 4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
+                      <ChevronRightIcon />
                     </button>
                   </div>
                   <Dialog.Close className="nf-devtools-icon-button nf-devtools-modal__close" aria-label="閉じる">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-                    </svg>
+                    <CloseIcon />
                   </Dialog.Close>
                 </div>
                 <Tabs.Root className="nf-devtools-tabs" value={activeTab} onValueChange={(v) => setTab(String(v))}>

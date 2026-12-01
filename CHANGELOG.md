@@ -11,6 +11,189 @@
 | 値を変える | 変えた値の一覧をこの履歴に書く |
 | `dist` を固定 | git 依存で `dist` を固定して使う利用者は、差分をこの履歴で確かめてから指す先を上げる |
 
+## Unreleased
+
+### 追加
+
+- アイコンの仕組み `src/icons`：1アイコン = 1ファイル（24 グリッドの形）。
+  - 共通の枠 `<Icon>`：`size` 16 / 20 / 24・`weight` regular / semibold・`filled`・`label`
+  - export：`Icon`・`iconList` と13個（名前は今までと同じ。新しく `SortIcon`）
+- Icons のページ（Beta）：グリッド・線の太さ・角・配置4種・状態・モチーフとの分離・一覧
+- アイコン18個
+  - 場所・人：home・calendar・bell・user・settings
+  - もの：clock・lock・eye・search・monitor
+  - 状態：info・success・warning・error
+  - 操作：dice・shuffle・reset・link
+  - 塗りの中の線は塗りのとき抜く（`cut`）。情報・成功・警告・エラーは外形でも分ける（円・円・三角・八角形）
+- アイコン13個（単純な形）
+  - 矢印：arrow-up・arrow-down・arrow-left・arrow-right
+  - 足す・取り込む：plus・download・copy・edit
+  - 整理・表示：trash・filter・expand・collapse・refresh
+  - trash は塗りのとき縦線を抜く（`cut`）。collapse は expand と同じ四隅で内向き、refresh は reset の左右反転（向きで区別）
+- Icons のページの一覧：格子の表示と、選んだアイコンの詳細。検索（名前・意味・別名）
+- 線の多い形（`dense`）は 16 の semibold でも regular（1.5）で描く
+- `npm run check:icons`：仕組みの外のインラインの `<svg>`（許可リスト以外）と、線の太さの種類を検査
+- 動きの一時停止（WCAG 2.2.2）：`MotionPreference`（保存キー `storageKey`、既定 `nf-motion`）・`MotionPauseToggle`（「動きを止める」/「動かす」）・`useMotionPaused`・`useMotionPreference`・`setMotionPaused`・`isMotionPaused`・`subscribeMotionPaused`。状態 = `<html data-motion="paused">`
+- `/server`：`motionScript()`・`buildMotionScript()`（保存した一時停止を描画前に反映）
+- `/effects`：`motionOffQueries`・`isMotionPaused`・`subscribeMotionPaused`
+- Motion Pause Toggle のページ（Beta）。サイトのヘッダー（表示のポップオーバー・SP のメニュー）とデモ（Kikyo・Whale Song）に置いた
+- 重なりのトークン `--nf-layer-*`（z-index）。値は今までと同じ
+  - `sticky` 40（Header）・`header` 50（AppHeader）
+  - `overlay` 100（モーダルの幕）・`dialog` 101（Dialog・Header のドロワー）
+  - `popover` 110（Select）
+  - Tailwind：`z-nf-sticky`・`z-nf-header`・`z-nf-overlay`・`z-nf-dialog`・`z-nf-popover`
+- `--nf-size-dialog-width`：Dialog の幅 560px（`--nf-ref-dimension-560`。値は今までと同じ）
+- Moss の文字とサイズの段。既存の段の値は変えない（この変更だけを比べたとき、koon-dashboard の見た目は変わらない。0.3.0 全体の差は下の「アイコンの見た目」・「変えた値」と `/dev` の一覧の行の増加：文字 12→18段、余白 19→25段）
+  - primitive：`font-size` 11・15・18・20・40・48、`line-height` 145（1.45）、`dimension` 14
+  - Theme にしかない段：ほかの Theme では下の表の「ほかの Theme」の段と同じ値
+
+| トークン | Moss（大きさ / 行間 / 太さ） | ほかの Theme |
+|---|---|---|
+| `typescale-display-xl` | 48（SP・tablet）/ 64（pc）/ 1.2 / 700 | = `display-lg` |
+| `typescale-headline-sm` | 20 / 1.3 / 600 | = `headline` |
+| `typescale-title-xl` | 18 / 1.3 / 700 | = `title-lg` |
+| `typescale-title-sm` | 15 / 1.45 / 600 | = `title-md` |
+| `typescale-body-xs` | 11 / 1.45 / 400 | = `body-sm` |
+| `typescale-label-xs` | 11 / 1.3 / 500 | = `label-sm` |
+| `size-control-xs` | 24 | = `control-s`（36） |
+| `size-control-l` | 40 | = `control-m`（48） |
+| `size-icon-xs` | 12 | = `icon-s`（16） |
+
+- アイコンの大きさ `--nf-size-icon-s / -m / -l`：Base・Ocean 16 / 20 / 24、Moss 14 / 16 / 20
+- Tailwind：`text-nf-display-xl`・`text-nf-headline-sm`・`text-nf-title-xl`・`text-nf-title-sm`・`text-nf-body-xs`・`text-nf-label-xs`、`h-nf-control-xs`・`h-nf-control-l`、`size-nf-icon-xs / -s / -m / -l`
+- 動きの遷移の仕組み `src/motion`
+  - `useAnchorLanding`・`startAnchorLanding`・`landOnAnchor`：ページ内リンクのスクロールの動きと、着地した見出しの強調
+  - `startViewTransition`・`VIEW_TRANSITION_ATTRIBUTE`：View Transitions（ページ = `settle` → `surface`、名前つきの要素 = `swell`）。API のないブラウザ・reduced-motion・一時停止 = すぐに切り替え
+  - `motionAllowed`
+- Motion のページ
+  - 原則：目的・時間・振り付け・表現は1ページに1回
+  - 名前と目的・Theme ごとの動き・遷移のパターンと見本・由来（観察ノート5件）
+- イージング `--nf-ref-easing-spring-buoyant`：`linear()` によるスプリングの近似。`linear()` のないブラウザでは `out-buoyant`
+- サイト：ページ内の目次（1280px 以上）、アンカーの移動の動き、ページ遷移（View Transitions）
+- 素材のトークン `--nf-material-*`（`tokens/semantic/material.json`）。使ってよいのは操作の層（Header・AppHeader・Dialog・Sheet・Toast・Popover）だけ
+
+| トークン | Base | Moss | Ocean |
+|---|---|---|---|
+| `material-blur` | 12px | 8px | 20px |
+| `material-opacity` | L 86% / D 80% | 92% | 78% |
+| `material-edge-color` | L white / D `surface-on-fill` 22% | L white / D `surface-on-fill` 14% | `tertiary-fill` 36% |
+| `material-edge` | 光の来る側の内側 1px（`--nf-light-angle` 27deg） | 同（27deg） | 同（8deg） |
+| `material-scrim-blur` | 2px | 4px | 6px |
+
+- 情景の色 `--nf-color-scene-*`（Theme × Mode ごと）
+  - 名前：light・sky・beam・dust・leaf・earth・glint
+  - 値 = サイトのトップの絵の色。Tailwind には出さない
+- Header：`material`（`standard` のバーを素材に）。AppHeader：`material`（`sticky` のときだけ。既定 `false` = 今までどおり不透明）
+- Material のページ（Style。Beta）：原則・使ってよい場所・見本・由来（観察ノート3件）。Color のページに「情景」の表
+- `npm run check:contrast`：情景の上の文字（トークンにする前の値以上）と、素材の帯の上の文字（背後が最も濃いとき。本文 7:1・補足とリンク 4.5:1）
+- トークンの値の中の参照：`color-mix(in oklab, {color.surface.fill} 72%, transparent)` のように、CSS の値の中に `{参照}` を書ける
+
+### 変更
+
+- サイトのトップ（Moss）の題の大きさ：`clamp(48px, 5vw, 64px)` → `--nf-typescale-display-xl-size`（48 / 64px）。1024〜1279px で 51〜63px → 64px。サイトだけの変更
+- AppHeader・Hero のメディアクエリを SP の値から決める書き方（`min-width`）に直した。値と見た目は変わらない
+- Dimension：例外の表から Dialog の最大幅と重なり（z-index）を外した（トークンにした）。Layer の表を追加
+- Effect のプリミティブ（`pointerFollow`・`particleField`・`displacementField`・`pointerRipple`・`ambientTimer`）：`<html data-motion="paused">` の間は無効。`allowReducedMotion` でも解除しない
+- Reveal：`<html data-motion="paused">` の間は最初から表示
+- Accessibility：「保証する範囲」に 2.2.2（一時停止）を追加。「2.2.2 は適合の範囲に含めない」の注を変更
+- Light：光の向きを1つにした。`--nf-light-angle` = 真上からの傾き、正 = 左上から（右下へ進む）。影・Effect・情景の光の帯が同じ向きに従う
+- Elevation：影のずれ = 高さ × 0.5、光と逆の向き。x = sin(angle)、y = cos(angle)
+- Elevation の前の式：y = 高さ × tan(angle)、x = 0
+- Effect の向き：Komorebi・Inazuma・Kagerou が `--nf-light-angle` を読む
+- Effect の強さ：Noctiluca・Hotaru・Komorebi・Kagerou が `--nf-light-intensity` を読む
+- Effect の明るさ = 設計値 × (0.7 + 0.3 × intensity)。最大は今までと同じ
+- Hero（ocean）の光の帯：傾きの向きを Theme の情景にそろえた（左上から）
+- Dimension：Spacing と Size を1つにまとめた（サイト：Style → Dimension）。生の値は `--nf-ref-dimension-*` の1本の段。意味は `space`（余白）と `size`（寸法）に分けた
+  - CSS 変数の名前が変わる。値は1つも変わらない
+  - 旧い名前は別名として残す。削除する版は変更履歴の「削除」に書く
+  - Tailwind のクラス名は変わらない。手書きで旧い名前を使っている箇所は任意で置き換え
+  - `/styles/spacing`・`/styles/size` は `/styles/dimension` へ転送する。旧い見出しのリンクも転送する
+  - `npm run check:deprecated-names`：手書きのファイルに旧い名前が残っていないことを検査（使用0が条件）
+  - 手書きのファイル（コンポーネントの CSS・サイト・README・スキル）の旧い名前をすべて新しい名前に置き換えた
+- `--nf-component-header-blur` → `--nf-material-blur`（別名として残す）
+  - 旧い名前の値（前は 12px）：Base 12px・Moss 8px・Ocean 20px
+- Header（ocean）：面 85% → `material-opacity`（78%）、ぼかし 12 → 20px、光の縁を追加
+- Dialog・Header のドロワーの幕：背後をぼかす（`material-scrim-blur`）。色と不透明度は今までと同じ
+- サイトのヘッダー：全ページで素材（今まではトップだけ半透明 72%）。SP のメニューの幕もぼかす
+- サイトのトップ・Theme のページの情景：色を `--nf-color-scene-*` に置き換えた。見た目は変わらない（計算値が一致）。絵の寸法は例外のまま（`site/src/themeScene.css` の冒頭）
+- koon-dashboard（Moss）：AppHeader の既定は不透明のまま
+  - この変更だけを比べたとき、koon の12枚（トップ・/views・/dev）が一致
+  - 0.3.0 全体ではアイコンの描き直しで全画面に差が出る
+
+#### 名前の移行
+
+| 旧い名前 | 新しい名前 |
+|---|---|
+| `--nf-spacing-4xs` | `--nf-space-4xs` |
+| `--nf-spacing-3xs` | `--nf-space-3xs` |
+| `--nf-spacing-2xs` | `--nf-space-2xs` |
+| `--nf-spacing-xs` | `--nf-space-xs` |
+| `--nf-spacing-s` | `--nf-space-s` |
+| `--nf-spacing-m` | `--nf-space-m` |
+| `--nf-spacing-l` | `--nf-space-l` |
+| `--nf-spacing-xl` | `--nf-space-xl` |
+| `--nf-spacing-2xl` | `--nf-space-2xl` |
+| `--nf-spacing-3xl` | `--nf-space-3xl` |
+| `--nf-spacing-4xl` | `--nf-space-4xl` |
+| `--nf-spacing-component-xs` | `--nf-space-component-xs` |
+| `--nf-spacing-component-s` | `--nf-space-component-s` |
+| `--nf-spacing-component-m` | `--nf-space-component-m` |
+| `--nf-spacing-component-l` | `--nf-space-component-l` |
+| `--nf-spacing-component-xl` | `--nf-space-component-xl` |
+| `--nf-component-control-s` | `--nf-size-control-s` |
+| `--nf-component-control-m` | `--nf-size-control-m` |
+| `--nf-component-control-item` | `--nf-size-control-item` |
+| `--nf-component-indicator` | `--nf-size-indicator` |
+| `--nf-component-drawer-width` | `--nf-size-drawer-width` |
+| `--nf-component-hero-height` | `--nf-size-hero-height` |
+| `--nf-component-hero-max-height` | `--nf-size-hero-max-height` |
+| `--nf-component-footer-column-min` | `--nf-size-footer-column-min` |
+| `--nf-component-effect-glow` | `--nf-size-effect-glow` |
+| `--nf-component-effect-afterglow` | `--nf-size-effect-afterglow` |
+| `--nf-component-effect-reveal` | `--nf-size-effect-reveal` |
+| `--nf-component-effect-reveal-trail` | `--nf-size-effect-reveal-trail` |
+
+| 旧い名前 | 新しい名前 |
+|---|---|
+| `--nf-ref-spacing-<n>`・`--nf-ref-size-<n>` | `--nf-ref-dimension-<n>`（生の値は1本の段。14・28・36・44・48・560 を足した。値は変わらない） |
+| `tokens.spacing`・`vars.spacing`・`themeTokens.<theme>.spacing` | `tokens.space`・`vars.space`・`themeTokens.<theme>.space` |
+| `tokens.component.control-*` ほか（`header-blur` 以外） | `tokens.size.*`（`vars.size.*`・`themeTokens.<theme>.size`） |
+| `--nf-component-header-blur`・`tokens.component.header-blur` | `--nf-material-blur`・`tokens.material.blur` |
+| `ref.spacing`・`ref.size` | `ref.dimension` |
+
+#### 変えた値
+
+| トークン | Theme・Mode | 前 | 後 |
+|---|---|---|---|
+| `--nf-elevation-level1` | Base | `0 4px 16px` | `2px 4px 16px` |
+| `--nf-elevation-level2` | Base | `0 10px 40px` | `5px 9px 40px` |
+| `--nf-elevation-level1` | Moss | `0 2px 8px` | `1px 2px 8px` |
+| `--nf-elevation-level2` | Moss | `0 8px 32px` | `4px 7px 32px` |
+| `--nf-elevation-level1` | Ocean | `0 1px 24px` | `1px 4px 24px` |
+| `--nf-elevation-level2` | Ocean | `0 3px 60px` | `1px 10px 60px` |
+| `--nf-elevation-level0` | 全 | `0 0px 0px` | `0px 0px 0px`（見た目は同じ） |
+| `--nf-motion-*-from` / `-to` | 全 | 上の Elevation と同じ変化 | |
+| `--nf-component-header-blur`（旧い名前。`--nf-material-blur` の別名） | Moss | 12px | 8px |
+| `--nf-component-header-blur`（旧い名前。`--nf-material-blur` の別名） | Ocean | 12px | 20px |
+| `--nf-motion-surface-easing` | Ocean | `out-buoyant` | `spring-buoyant`（`linear()` のないブラウザは `out-buoyant`） |
+
+- 色（濃さ）・ぼかし・`--nf-light-*` の値は変えていない
+- 動き：Base・Moss の時間・距離・緩急は変えていない。Ocean は `surface` の緩急だけ
+- koon-dashboard（Moss）：トップ・/views・/dev は変化なし（影 = level0）。ノートのモーダル（level2）は影が右へ 4px・上へ 1px ずれる
+
+#### アイコンの見た目
+
+全アイコンを 24 グリッドで描き直した。線は画面の px で固定（縮めても細らない）。
+
+| 部品 | 前 | 後 |
+|---|---|---|
+| Pager・DashboardGrid・Accordion・Select・Dialog・Carousel・Header の矢印と閉じる・メニュー | 線 1.75（16）/ 約 2.2（20） | 1.5 |
+| Link の外部リンク | 0.9em（線 1.5 × 0.9em ≒ 1.35）、すき間 0.2em | 16（文字 21px 以上で 20）、線 1.5、すき間 `--nf-space-component-xs`（4px） |
+| ModeToggle の太陽・月 | 線 1.5。太陽の円 半径 4.5 相当 | 線 1.5。太陽の円 半径 4・光の線を外へ |
+| ModeToggle の月の形 | 細い三日月 | 口の広い三日月 |
+| Checkbox・Checklist の check・minus | 線 2 | 線 2（semibold）。形は同じ位置 |
+| DashboardGrid のつまみ（点） | 直径 2.5 | 直径 2.5（同じ） |
+
 ## 0.2.0 - 2026-12-01
 
 改修の第1段階（原則から各層へ）の公開。

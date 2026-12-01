@@ -1,6 +1,6 @@
 ---
 principles: [2]
-from: [/styles/color, /styles/spacing, /styles/typography]
+from: [/styles/color, /styles/dimension, /styles/typography]
 ---
 import { PageHeader } from '../../docs';
 import { TailwindTokenTable } from '../../docs/tailwind';
@@ -144,14 +144,76 @@ light / dark の組 → 役割 → 1つのトークン。値 = Moss（light / da
 
 置き換えた箇所の `dark:` は不要（トークンが Mode に追従）。
 
+## 名前の移行（Dimension）
+
+Spacing と Size を [Dimension](/styles/dimension) にまとめた。CSS 変数の名前が変わる。
+
+- 値は変わらない。名前だけが変わる。
+- Tailwind のクラス名は変わらない（`p-nf-m`・`p-nf-component-s`・`h-nf-control-m` のまま。参照先の変数だけが新しくなる）。
+- 旧い CSS 変数は別名として残す（新しい名前と同じ値を、同じブロックに出す）。削除する版は[変更履歴](/principles/changelog)の「削除」に書く。
+- 置き換えは任意。自分のコードに旧い名前があれば、下の表で置き換える。
+
+| 旧い名前 | 新しい名前 |
+|---|---|
+| `--nf-spacing-4xs` | `--nf-space-4xs` |
+| `--nf-spacing-3xs` | `--nf-space-3xs` |
+| `--nf-spacing-2xs` | `--nf-space-2xs` |
+| `--nf-spacing-xs` | `--nf-space-xs` |
+| `--nf-spacing-s` | `--nf-space-s` |
+| `--nf-spacing-m` | `--nf-space-m` |
+| `--nf-spacing-l` | `--nf-space-l` |
+| `--nf-spacing-xl` | `--nf-space-xl` |
+| `--nf-spacing-2xl` | `--nf-space-2xl` |
+| `--nf-spacing-3xl` | `--nf-space-3xl` |
+| `--nf-spacing-4xl` | `--nf-space-4xl` |
+| `--nf-spacing-component-xs` | `--nf-space-component-xs` |
+| `--nf-spacing-component-s` | `--nf-space-component-s` |
+| `--nf-spacing-component-m` | `--nf-space-component-m` |
+| `--nf-spacing-component-l` | `--nf-space-component-l` |
+| `--nf-spacing-component-xl` | `--nf-space-component-xl` |
+| `--nf-component-control-s` | `--nf-size-control-s` |
+| `--nf-component-control-m` | `--nf-size-control-m` |
+| `--nf-component-control-item` | `--nf-size-control-item` |
+| `--nf-component-indicator` | `--nf-size-indicator` |
+| `--nf-component-drawer-width` | `--nf-size-drawer-width` |
+| `--nf-component-hero-height` | `--nf-size-hero-height` |
+| `--nf-component-hero-max-height` | `--nf-size-hero-max-height` |
+| `--nf-component-footer-column-min` | `--nf-size-footer-column-min` |
+| `--nf-component-effect-glow` | `--nf-size-effect-glow` |
+| `--nf-component-effect-afterglow` | `--nf-size-effect-afterglow` |
+| `--nf-component-effect-reveal` | `--nf-size-effect-reveal` |
+| `--nf-component-effect-reveal-trail` | `--nf-size-effect-reveal-trail` |
+
+| 旧い名前 | 新しい名前 |
+|---|---|
+| `--nf-ref-spacing-<n>`・`--nf-ref-size-<n>` | `--nf-ref-dimension-<n>`（生の値は1本の段。14・28・36・44・48・560 を足した。値は変わらない） |
+| `tokens.spacing`・`vars.spacing`・`themeTokens.<theme>.spacing` | `tokens.space`・`vars.space`・`themeTokens.<theme>.space` |
+| `tokens.component.control-*` ほか（`header-blur` 以外） | `tokens.size.*`（`vars.size.*`・`themeTokens.<theme>.size`） |
+| `tokens.component.header-blur` | `tokens.material.blur`（`vars.material.blur`・`themeTokens.<theme>.material.blur`） |
+| `ref.spacing`・`ref.size` | `ref.dimension` |
+
+## 名前の移行（Material）
+
+半透明の帯のぼかしを [Material](/styles/material) に移した。旧い名前は別名として残す。
+
+| 旧い名前 | 新しい名前 |
+|---|---|
+| `--nf-component-header-blur` | `--nf-material-blur` |
+
+| Theme | 値（前 → 後） |
+|---|---|
+| Base | 12px（変わらない） |
+| Moss | 12px → 8px |
+| Ocean | 12px → 20px |
+
 ## 注意
 
 | 項目 | 定義 |
 |---|---|
 | `@theme inline` | `dist/tailwind.css` の `@theme inline` は1ブロック。名前の一覧・検証はこの1ブロックを読む（仕様） |
-| 負の値 | 生成される（Tailwind 4.3.3 で確認）。`-mx-nf-component-s` → `margin-inline: calc(var(--nf-spacing-component-s) * -1)` |
-| 負の余白で左右に広げる | `div`・`li` は負の余白だけで広がる。`<button>` は `display:flex` でも中身の幅に縮むので幅も指定する（例 `w-[calc(100%+var(--nf-spacing-component-s)*2)]`） |
-| 負の値が出ないとき | クラス名を文字列の組み立てで作っていて Tailwind が検出できていない。クラス名をそのまま書く。または `style` で `calc(var(--nf-spacing-component-s) * -1)` |
+| 負の値 | 生成される（Tailwind 4.3.3 で確認）。`-mx-nf-component-s` → `margin-inline: calc(var(--nf-space-component-s) * -1)` |
+| 負の余白で左右に広げる | `div`・`li` は負の余白だけで広がる。`<button>` は `display:flex` でも中身の幅に縮むので幅も指定する（例 `w-[calc(100%+var(--nf-space-component-s)*2)]`） |
+| 負の値が出ないとき | クラス名を文字列の組み立てで作っていて Tailwind が検出できていない。クラス名をそのまま書く。または `style` で `calc(var(--nf-space-component-s) * -1)` |
 | 存在しない名前 | エラーにならず、何も出ない（例：`py-nf-component-4xs`）。使っている `nf-` のクラスを `tailwindTokens` と突き合わせて検出する |
 
 突き合わせの例（`@nature-fusion/design-system/server` の `tailwindTokens` を使う）：
@@ -182,7 +244,7 @@ process.exit(unknown.size ? 1 : 0);
 
 | 規則 | 例 |
 |---|---|
-| `--nf-<group>-<name>` → `<utility>-nf-<name>` | `--nf-spacing-xs` → `gap-nf-xs` |
+| `--nf-<group>-<name>` → `<utility>-nf-<name>` | `--nf-space-xs` → `gap-nf-xs` |
 | 色の組（`fill` / `on-fill`）→ `nf-<role>` / `nf-on-<role>` | `bg-nf-surface` / `text-nf-on-surface` |
 | 角丸は `corner-` を省く | `--nf-shape-corner-s` → `rounded-nf-s` |
 

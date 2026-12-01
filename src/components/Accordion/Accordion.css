@@ -11,8 +11,8 @@
 .nf-accordion__header { margin: 0; }
 .nf-accordion__trigger {
   box-sizing: border-box; width: 100%; min-height: 56px;
-  display: flex; align-items: center; justify-content: space-between; gap: var(--nf-spacing-component-l);
-  padding: var(--nf-spacing-component-l) var(--nf-spacing-component-s);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--nf-space-component-l);
+  padding: var(--nf-space-component-l) var(--nf-space-component-s);
   border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
   font: inherit;
   font-size: var(--nf-typescale-label-lg-size);
@@ -32,7 +32,7 @@
 .nf-accordion__panel[data-starting-style],
 .nf-accordion__panel[data-ending-style] { height: 0; }
 .nf-accordion__content {
-  padding: 0 var(--nf-spacing-component-s) var(--nf-spacing-component-l);
+  padding: 0 var(--nf-space-component-s) var(--nf-space-component-l);
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
 }

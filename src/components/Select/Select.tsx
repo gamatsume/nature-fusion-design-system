@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Field } from '@base-ui/react/field';
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { cx } from '../_shared/cx';
-import { CheckIcon, ChevronDownIcon } from '../_shared/icons';
+import { CheckIcon, ChevronDownIcon } from '../../icons';
 import '../_shared/shared.css';
 import './Select.css';
 

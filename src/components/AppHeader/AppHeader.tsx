@@ -18,6 +18,8 @@ export interface AppHeaderProps {
   tools?: ReactNode;
   /** Stays at the top while scrolling. */
   sticky?: boolean;
+  /** With sticky: the bar in the material (translucent, blurred, lit edge). Default: false (opaque). */
+  material?: boolean;
   className?: string;
 }
 
@@ -29,7 +31,7 @@ const stickyHeaders: { el: HTMLElement; write: () => void }[] = [];
 const HEIGHT_VAR = '--nf-app-header-height';
 
 /** Thin header for dashboards: title, navigation, tools. Width follows the grid (max-width + margin). */
-export function AppHeader({ title, subtitle, headingLevel = 1, nav, navLabel = 'メイン', tools, sticky, className }: AppHeaderProps) {
+export function AppHeader({ title, subtitle, headingLevel = 1, nav, navLabel = 'メイン', tools, sticky, material, className }: AppHeaderProps) {
   const Heading = `h${headingLevel}` as const;
   // sticky: its height (it wraps on narrow screens) goes to --nf-app-header-height, used as scroll-padding-top
   const ref = useRef<HTMLElement>(null);
@@ -53,7 +55,7 @@ export function AppHeader({ title, subtitle, headingLevel = 1, nav, navLabel = '
     };
   }, [sticky]);
   return (
-    <header ref={ref} className={cx('nf-app-header', className)} data-sticky={sticky || undefined}>
+    <header ref={ref} className={cx('nf-app-header', className)} data-sticky={sticky || undefined} data-material={(sticky && material) || undefined}>
       <div className="nf-app-header__inner">
         <div className="nf-app-header__titles">
           <Heading className="nf-app-header__title">{title}</Heading>

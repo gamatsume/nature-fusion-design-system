@@ -1,6 +1,6 @@
 ---
 principles: [2]
-from: [/styles/color, /styles/size, /styles/motion]
+from: [/styles/color, /styles/dimension, /styles/motion]
 aliases: [ボタン, CTA]
 revision: 1
 updated: 2026-12-01
@@ -56,7 +56,7 @@ export const example3Code = `
 ### 根拠
 
 - 振る舞い（キーボード・無効・フォームの送信）は Base UI の Button に任せる。`<button>` の既定の動きを作り直さない。
-- 高さは Size のトークン（`--nf-component-control-m` / `-s`）から取る。Theme が密度を変えても、同じ Size の部品と高さがそろう。
+- 高さは Size のトークン（`--nf-size-control-m` / `-s`）から取る。Theme が密度を変えても、同じ Size の部品と高さがそろう。
 - hover・pressed は state layer で示す。primary は面に `on-fill` を 10%・16%、secondary は `primary-fill` を 8%・12% 重ねる。
 
 参考：[Base UI Button](https://base-ui.com/react/components/button)・[M3 State layers](https://m3.material.io/foundations/interaction/states/state-layers)（割合は独自）
@@ -99,7 +99,7 @@ export const example3Code = `
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `variant` | `'primary' \| 'secondary'` | `'primary'` | 見た目の強さ |
-| `size` | `'s' \| 'm'` | Theme の既定（Moss = `'s'`、他 = `'m'`） | 大きさ。高さ = `--nf-component-control-s` / `-m` |
+| `size` | `'s' \| 'm'` | Theme の既定（Moss = `'s'`、他 = `'m'`） | 大きさ。高さ = `--nf-size-control-s` / `-m` |
 | `disabled` | `boolean` | `false` | 無効 |
 
 その他の props：[Base UI Button](https://base-ui.com/react/components/button)

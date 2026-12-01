@@ -3,7 +3,9 @@ import { Popover } from '@base-ui/react/popover';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { anchorRedirects, DEMOS_AFTER, sectionHome, sectionOf, sections, type Section } from './nav';
 import { NatureTheme } from '@nf/themes';
-import { AppearancePopover, ModeSwitch, SwitchWithoutTransition, ThemeSwitch, useAppearance } from './Appearance';
+import { useAnchorLanding, VIEW_TRANSITION_ATTRIBUTE } from '@nf/motion';
+import { PageToc } from './PageToc';
+import { AppearancePopover, ModeSwitch, MotionSwitch, SwitchWithoutTransition, ThemeSwitch, useAppearance } from './Appearance';
 
 /** Top-level links of the bar, in the order of the hierarchy (nav.ts). Playground sits apart, on the right. */
 const barLinks: { key: string; to: string; label: ReactNode }[] = sections.flatMap((s) => [
@@ -82,7 +84,7 @@ function PageList({ section, className }: { section: Section; className?: string
           <ul aria-labelledby={g.label ? `${uid}-group-${i}` : undefined}>
             {g.pages.map((p) => (
               <li key={p.path}>
-                <NavLink to={p.path} end>
+                <NavLink to={p.path} end viewTransition>
                   {p.title}
                 </NavLink>
               </li>
@@ -106,6 +108,15 @@ export function Layout() {
   const measureRef = useRef<HTMLDivElement>(null);
   const sidebarRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+
+  // in-page links: smooth scroll + emphasis of the landed heading; moves between pages: view transitions (router links)
+  useAnchorLanding();
+  useEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute(VIEW_TRANSITION_ATTRIBUTE, '');
+    return () => root.removeAttribute(VIEW_TRANSITION_ATTRIBUTE);
+  }, []);
 
   // SP / tablet menu: Esc closes it and returns focus to the menu button
   useEffect(() => {
@@ -138,7 +149,7 @@ export function Layout() {
     setMenuOpen(false);
     setMoreOpen(false);
     // #section: the page's heading scrolls itself into view once loaded (docs/index.tsx DocHeading)
-    if (!window.location.hash) window.scrollTo(0, 0);
+    if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
     // long sidebar (Components): bring the current page into the list's view, without moving the page
     const sidebar = sidebarRef.current;
     const active = sidebar?.querySelector<HTMLElement>('a.active');
@@ -188,7 +199,7 @@ export function Layout() {
               {barLinks
                 .filter((l) => !hidden.includes(l.key))
                 .map((l) => (
-                  <Link key={l.key} to={l.to} className={barClass(l.key === activeKey)} aria-current={l.key === activeKey ? 'true' : undefined}>
+                  <Link key={l.key} to={l.to} viewTransition className={barClass(l.key === activeKey)} aria-current={l.key === activeKey ? 'true' : undefined}>
                     {l.label}
                   </Link>
                 ))}
@@ -206,7 +217,7 @@ export function Layout() {
                           .filter((l) => hidden.includes(l.key))
                           .map((l) => (
                             <li key={l.key}>
-                              <Link to={l.to} className={barClass(l.key === activeKey)} aria-current={l.key === activeKey ? 'true' : undefined} onClick={() => setMoreOpen(false)}>
+                              <Link to={l.to} viewTransition className={barClass(l.key === activeKey)} aria-current={l.key === activeKey ? 'true' : undefined} onClick={() => setMoreOpen(false)}>
                                 {l.label}
                               </Link>
                             </li>
@@ -222,8 +233,18 @@ export function Layout() {
               </NavLink>
               {/* SP / tablet: switches inside the menu, above the (long) page list */}
               <div className="site-sections__theme">
-                <ThemeSwitch theme={theme} onChange={setTheme} />
-                <ModeSwitch mode={mode} theme={theme} onChange={setMode} />
+                <div className="site-sections__row">
+                  <span className="site-appearance__label" aria-hidden="true">テーマ</span>
+                  <ThemeSwitch theme={theme} onChange={setTheme} />
+                </div>
+                <div className="site-sections__row">
+                  <span className="site-appearance__label" aria-hidden="true">モード</span>
+                  <ModeSwitch mode={mode} theme={theme} onChange={setMode} />
+                </div>
+                <div className="site-sections__row">
+                  <span className="site-appearance__label" aria-hidden="true">動き</span>
+                  <MotionSwitch />
+                </div>
               </div>
               {/* SP: the page list of the current section, opened on demand */}
               {current && (
@@ -252,9 +273,10 @@ export function Layout() {
                 <PageList section={current} />
               </nav>
             )}
-            <main id="main" className="site-main" tabIndex={-1}>
+            <main ref={mainRef} id="main" className="site-main" tabIndex={-1}>
               <Outlet />
             </main>
+            {current && <PageToc key={pathname} main={mainRef} />}
           </div>
 
           <footer className="site-footer">

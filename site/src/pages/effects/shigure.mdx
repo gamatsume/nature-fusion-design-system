@@ -91,6 +91,7 @@ Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effec
 | 読み上げ | `aria-hidden="true"`（装飾） | 1.1.1 |
 | 操作 | `pointer-events: none` | — |
 | 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| 一時停止 | `<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)）で無効。`allowReducedMotion` でも解除しない | 2.2.2 |
 | タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
 | 文字（Hero 内） | 本文の列で Effect を 15% に弱める。見出し = `surface-on-fill`・本文 = `on-surface-variant` 4.5:1 以上（既定値・全プリセット。`check:effects`） | 1.4.3 |
 

@@ -1,12 +1,12 @@
 .nf-checklist {
-  display: flex; flex-direction: column; gap: var(--nf-spacing-component-s);
+  display: flex; flex-direction: column; gap: var(--nf-space-component-s);
   margin: 0; padding: 0; list-style: none;
   font-family: var(--nf-font-family-base);
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
   color: var(--nf-color-surface-on-fill);
 }
-.nf-checklist__item { display: flex; align-items: flex-start; gap: var(--nf-spacing-component-m); }
+.nf-checklist__item { display: flex; align-items: flex-start; gap: var(--nf-space-component-m); }
 .nf-checklist__mark {
   flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
   width: 16px; height: 1lh;

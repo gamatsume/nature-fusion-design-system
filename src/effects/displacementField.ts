@@ -45,7 +45,7 @@ export const shimmer = (y: number, t: number, wavelength: number) => {
  * row slice by row slice, each shifted sideways by a moving wave, then column by column, each shifted up or down
  * by another wave — heat haze.
  * Lifecycle from particleField: canvas sized to the element (devicePixelRatio ≤ 2), frames only while enabled,
- * on screen and the tab is visible; off under reduced motion and on touch devices unless allowed.
+ * on screen and the tab is visible; off under reduced motion and on touch devices unless allowed, and while motion is paused.
  */
 export function displacementField(element: HTMLElement, initial: DisplacementFieldOptions): DisplacementField {
   let opts = initial;

@@ -1,8 +1,8 @@
 ---
 principles: [1, 2]
-from: [/styles/motion, /styles/color, /effects/pointer-follow]
+from: [/styles/motion, /styles/color, /styles/light, /effects/pointer-follow]
 aliases: [夜光虫]
-revision: 1
+revision: 2
 updated: 2026-12-01
 ---
 import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
@@ -32,6 +32,7 @@ import { Noctiluca } from '@nf/effects';
 | 濃さ・大きさ・量 | `strength` × 不透明度、`size` × 半径、`density` × 点の数 |
 | 向いている Mode | dark |
 | 初回表示 | 光が一度だけ右側（本文の列の外）を横切る（`swell` の duration × 4）。その間は光の半径 1.5 倍・中心 50% |
+| 光 | 明るさ × (0.7 + 0.3 × [`--nf-light-intensity`](/styles/light#light)) |
 
 ### 由来
 
@@ -47,6 +48,7 @@ import { Noctiluca } from '@nf/effects';
     - 光 = [`--nf-color-primary-fill`](/themes/ocean#color) 30%・半径 280px、残光 = [`--nf-color-tertiary-fill`](/themes/ocean#color) 18%・半径 200px
     - 夜光虫 = 点の半径 0.7〜2.4px、2層 × [`density`](#props)
     - 既定の Theme = [Ocean](/themes/ocean)
+    - 明るさ × (0.7 + 0.3 × [`--nf-light-intensity`](/styles/light#light))（Ocean 0.7 → 0.91）
   </NoteValues>
 </ObservationNote>
 
@@ -91,6 +93,7 @@ Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effec
 | 読み上げ | `aria-hidden="true"`（装飾） | 1.1.1 |
 | 操作 | `pointer-events: none` | — |
 | 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| 一時停止 | `<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)）で無効。`allowReducedMotion` でも解除しない | 2.2.2 |
 | タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
 | 文字（Hero 内） | 本文の列で Effect を 15% に弱める。見出し = `surface-on-fill`・本文 = `on-surface-variant` 4.5:1 以上（既定値・全プリセット。`check:effects`） | 1.4.3 |
 

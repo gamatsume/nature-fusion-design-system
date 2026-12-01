@@ -32,3 +32,17 @@ export const Default: Story = {};
 export const TitleOnly: Story = { args: { nav: undefined, tools: undefined } };
 export const Sticky: Story = { args: { sticky: true } };
 export const Dark: Story = { globals: { theme: 'moss', mode: 'dark' } };
+/** sticky + material: scroll the content under the bar. */
+export const StickyMaterial: Story = {
+  args: { sticky: true, material: true },
+  render: (args) => (
+    <div>
+      <AppHeader {...args} />
+      {Array.from({ length: 12 }, (_, i) => (
+        <p key={i} style={{ margin: 0, padding: '24px 16px', background: i % 3 ? undefined : 'var(--nf-color-primary-fill)', color: i % 3 ? undefined : 'var(--nf-color-primary-on-fill)' }}>
+          {i + 1}. 苔の上の霧
+        </p>
+      ))}
+    </div>
+  ),
+};

@@ -37,4 +37,5 @@ useEffect(() => pointerRipple(ref.current!, { onRipple: ({ x, y }) => addRipple(
 | 項目 | 定義 | 達成基準 |
 |---|---|---|
 | 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| 一時停止 | `<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)）で無効。`allowReducedMotion` でも解除しない | 2.2.2 |
 | タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |

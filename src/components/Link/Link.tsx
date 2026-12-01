@@ -1,7 +1,7 @@
 import { useRender } from '@base-ui/react/use-render';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { cx } from '../_shared/cx';
-import { ExternalIcon } from '../_shared/icons';
+import { ExternalIcon } from '../../icons';
 import '../_shared/shared.css';
 import './Link.css';
 

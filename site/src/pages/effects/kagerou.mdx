@@ -1,8 +1,8 @@
 ---
 principles: [1, 2]
-from: [/styles/color, /effects/displacement-field]
+from: [/styles/color, /styles/light, /effects/displacement-field]
 aliases: [陽炎, かげろう]
-revision: 1
+revision: 2
 updated: 2026-12-01
 ---
 import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
@@ -28,6 +28,7 @@ import { Kagerou } from '@nf/effects';
 | 既定の Theme | なし |
 | 向く Mode | light |
 | 描画 | Canvas。解像度 = devicePixelRatio（上限 2）。ゆがむのは Effect の帯だけ（本文はゆがまない） |
+| 光 | 屈折のにじみ（明るい帯）= [`--nf-light-angle`](/styles/light#向き) の光の来る側で最も明るく、反対側で 60% × \|sin angle\| 弱まる（向きに従うのはこの帯だけ）。逃げ水は明るさだけが Light に従う。帯・逃げ水の明るさ × (0.7 + 0.3 × [`--nf-light-intensity`](/styles/light#light)) |
 
 ### 由来
 
@@ -43,6 +44,7 @@ import { Kagerou } from '@nf/effects';
     - [`amplitude`](#props) = 5px（地平で最大、帯の幅で 0）、縦 × 0.6。波の長さ = 横 44 × [`scale`](#props) px、縦 180 × scale px
     - 空気の色 = [`color`](#props)（[`effect-ember`](/styles/color#effect)）、[`opacity`](#props) = 0.25
     - 逃げ水 = [`mirage`](#props)。プリセット「夏の逃げ水」= horizon 0.9・amplitude 8・[`effect-sunlight`](/styles/color#effect)
+    - 光の帯の明るい側 = [`--nf-light-angle`](/styles/light#向き)（Base 27deg = 左）。明るさ × (0.7 + 0.3 × [`--nf-light-intensity`](/styles/light#light))（Base light 0.35 → 0.805）
   </NoteValues>
 </ObservationNote>
 
@@ -89,6 +91,7 @@ Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effec
 | 読み上げ | `aria-hidden="true"`（装飾） | 1.1.1 |
 | 操作 | `pointer-events: none` | — |
 | 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| 一時停止 | `<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)）で無効。`allowReducedMotion` でも解除しない | 2.2.2 |
 | タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
 | 文字（Hero 内） | 本文の列で Effect を 15% に弱める。見出し = `surface-on-fill`・本文 = `on-surface-variant` 4.5:1 以上（既定値・全プリセット。`check:effects`） | 1.4.3 |
 

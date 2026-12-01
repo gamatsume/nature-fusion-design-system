@@ -2,7 +2,7 @@
 //
 // Exception areas (WRITING_RULES.md「例外の場所」):
 //   narrative  frontmatter `voice: narrative` (only NARRATIVE_PAGES) → R2 / R5 / R6 not flagged
-//   rationale  on Theme・Effect・Motion pages: inside <ObservationNote>…</ObservationNote> or the section under a「由来」heading;
+//   rationale  on Theme・Effect・Motion・Material pages: inside <ObservationNote>…</ObservationNote> or the section under a「由来」heading;
 //              the section under a「原則」heading on a Style page or a field overview;
 //              the section under a「根拠」heading on a component page → R2 not flagged
 // Outside them every rule applies. The cases in lint-docs-cases.mjs run first (inside / outside each area).
@@ -25,8 +25,8 @@ const STYLE_PAGES = [
 ];
 /** Component pages: the「根拠」section is a rationale area. */
 const COMPONENT_PAGES = [/(^|\/)(components|dashboard)\/(?!overview\.mdx$)[^/]+\.mdx$/];
-/** Pages where an observation note /「由来」section is a rationale area (Theme・Effect・Motion). Elsewhere it is not. */
-const ORIGIN_PAGES = [/(^|\/)themes\/[^/]+\.mdx$/, /(^|\/)effects\/[^/]+\.mdx$/, /(^|\/)styles\/motion\.mdx$/];
+/** Pages where an observation note /「由来」section is a rationale area (Theme・Effect・Motion・Material). Elsewhere it is not. */
+const ORIGIN_PAGES = [/(^|\/)themes\/[^/]+\.mdx$/, /(^|\/)effects\/[^/]+\.mdx$/, /(^|\/)styles\/(motion|material)\.mdx$/];
 
 const BANNED = [
   [/クリックすると|タップすると/, 'R1', '操作方法の案内'],

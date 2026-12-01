@@ -3,7 +3,7 @@ import { Dialog } from '@base-ui/react/dialog';
 import { breakpoints } from '../../tokens';
 import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
-import { CloseIcon, MenuIcon } from '../_shared/icons';
+import { CloseIcon, MenuIcon } from '../../icons';
 import { NavigationPlacementContext, type NavigationProps } from '../Navigation';
 import '../_shared/shared.css';
 import './Header.css';
@@ -20,6 +20,8 @@ declare module '../../themes/defineTheme' {
 export interface HeaderProps {
   /** Default: the theme's default (standard). */
   variant?: HeaderVariant;
+  /** standard: the bar in the material (translucent, blurred, lit edge). ocean: always. Default: false. */
+  material?: boolean;
   /** Site logo / name, usually a link to the top page. */
   logo: ReactNode;
   /** `<Navigation items={…} />`. pc: in the bar. SP / tablet: in the drawer. */
@@ -40,6 +42,7 @@ const PC_QUERY = `(min-width: ${breakpoints.pc})`;
 /** Site header: logo + navigation. Below pc the navigation moves into a drawer (Dialog). */
 export function Header({
   variant,
+  material,
   logo,
   navigation,
   actions,
@@ -63,7 +66,7 @@ export function Header({
   }, [open]);
 
   return (
-    <header className={cx('nf-header', className)} data-variant={resolved}>
+    <header className={cx('nf-header', className)} data-variant={resolved} data-material={material || undefined}>
       {skipTo && (
         <a className="nf-header__skip" href={skipTo}>
           {skipLabel}
@@ -80,7 +83,7 @@ export function Header({
         {navigation && (
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger className="nf-header__menu-button">
-              <MenuIcon width={20} height={20} />
+              <MenuIcon size={20} />
               <span>{menuLabel}</span>
             </Dialog.Trigger>
             <Dialog.Portal>
@@ -89,7 +92,7 @@ export function Header({
                 <div className="nf-header__drawer-head">
                   <Dialog.Title className="nf-header__drawer-title">{menuLabel}</Dialog.Title>
                   <Dialog.Close className="nf-header__close" aria-label="閉じる">
-                    <CloseIcon width={20} height={20} />
+                    <CloseIcon size={20} />
                   </Dialog.Close>
                 </div>
                 <NavigationPlacementContext.Provider value={{ placement: 'drawer', onNavigate: () => setOpen(false) }}>

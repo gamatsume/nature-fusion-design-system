@@ -1,7 +1,7 @@
 .nf-button {
   box-sizing: border-box;
   display: inline-flex; align-items: center; justify-content: center;
-  gap: var(--nf-spacing-component-s);
+  gap: var(--nf-space-component-s);
   border: 1px solid transparent; border-radius: var(--nf-shape-button);
   font-family: var(--nf-font-family-base);
   line-height: var(--nf-typescale-label-lg-line-height);
@@ -12,13 +12,13 @@
     border-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
 .nf-button[data-size='m'] {
-  min-height: var(--nf-component-control-m);
-  padding: 0 var(--nf-spacing-component-xl);
+  min-height: var(--nf-size-control-m);
+  padding: 0 var(--nf-space-component-xl);
   font-size: var(--nf-typescale-label-lg-size);
 }
 .nf-button[data-size='s'] {
-  min-height: var(--nf-component-control-s);
-  padding: 0 var(--nf-spacing-component-l);
+  min-height: var(--nf-size-control-s);
+  padding: 0 var(--nf-space-component-l);
   font-size: var(--nf-typescale-label-md-size);
 }
 

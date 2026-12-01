@@ -8,4 +8,8 @@
 .nf-link:hover { text-decoration-thickness: 2px; }
 .nf-link:visited { color: var(--nf-color-link-visited); }
 .nf-link:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
-.nf-link__external { display: inline-block; width: 0.9em; height: 0.9em; margin-left: 0.2em; vertical-align: -0.05em; }
+/* 16 / 20 by the text size: 20 from 21px text (Icons: size ↔ text) */
+.nf-link__external {
+  display: inline-block; width: 16px; height: 16px; margin-left: var(--nf-space-component-xs); vertical-align: -0.15em;
+  width: clamp(16px, round(down, 1em - 1px, 4px), 20px); height: clamp(16px, round(down, 1em - 1px, 4px), 20px);
+}

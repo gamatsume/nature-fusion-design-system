@@ -9,11 +9,16 @@
 //   CSS (src, site/src): text in an outline color (color: var(--nf-color-outline…)) — outline is ≥ 3:1 only, text needs
 //   4.5:1. A line marked "decorative" (aria-hidden marks) is allowed.
 //   text on table-stripe                                       ≥ 4.5:1
+//   scene (home, Theme pages; color.scene-*): the thesis on the top (scene-sky) and the bottom (the page ground with
+//     4% of scene-light) of the backdrop ≥ SCENE_FLOOR (the values measured before the tokens; never lower)
+//   material (translucent bars: material.opacity of surface over the worst content behind it = surface-on-fill,
+//     inverse-surface, primary): surface-on-fill ≥ 7, on-surface-variant / primary-fill ≥ 4.5
 //
 // Exits 1 when any check fails.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { evalColor, over, toHex } from './color-mix.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(join(root, 'tokens', p), 'utf8'));
@@ -128,6 +133,62 @@ for (const theme of themeFiles) {
         const token = fg === 'primary' ? colors.primary.fill : colors[fg];
         report(context, `${fg} / ${bg}`, valueIn(token, mode), back, 4.5);
       }
+    }
+  }
+}
+
+// ---------- scene and material: values with color-mix (scripts/color-mix.mjs) ----------
+const material = readJson('semantic/material.json').material;
+/** Contrast of the home's thesis on the scene, measured in the browser before the scene colors became tokens. [text, muted, link] on [sky, ground]. */
+const SCENE_FLOOR = {
+  'base/light': { sky: [9.68, 5.05, 9.72], ground: [14.17, 7.4, 14.23] },
+  'base/dark': { sky: [13.19, 7.59, 10.14], ground: [15.69, 9.03, 12.05] },
+  'moss/light': { sky: [13.7, 4.9, 7.08], ground: [14.33, 5.12, 7.41] },
+  'moss/dark': { sky: [12.47, 7.18, 7.16], ground: [13.28, 7.64, 7.63] },
+  'ocean/dark': { sky: [12.01, 6.86, 9.12], ground: [15.76, 9.0, 11.97] },
+};
+const rgbContrast = (a, b) => contrast(toHex(a), toHex(b));
+const reportRgb = (context, label, a, b, min) => {
+  const ratio = rgbContrast(a, b);
+  const ok = Number(ratio.toFixed(2)) >= min; // the floors are written to 2 decimals
+  if (!ok) failures++;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${context.padEnd(11)} ${label.padEnd(44)} ${toHex(a)} / ${toHex(b)}  ${ratio.toFixed(2)}:1 (min ${min})`);
+};
+for (const theme of themeFiles) {
+  const src = readJson(`themes/${theme}.json`);
+  for (const mode of src.$modes ?? modes) {
+    const context = `${theme}/${mode}`;
+    const pickMode = (v) => (typeof v === 'string' ? v : v[mode]);
+    // {color.…}: the theme's override, the semantic token, then the primitive
+    const ref = (name) => {
+      const [group, ...path] = name.split('.');
+      if (group !== 'color') throw new Error(`Not a color: ${name}`);
+      const tok = path.reduce((o, k) => o?.[k], src.color) ?? path.reduce((o, k) => o?.[k], semantic);
+      if (tok?.$value !== undefined) return pickMode(tok.$value);
+      const p = path.reduce((o, k) => o?.[k], primitive);
+      if (!p?.$value) throw new Error(`Unknown reference {${name}}`);
+      return p.$value;
+    };
+    const c = (v) => evalColor(v, ref);
+    const text = c('{color.surface.on-fill}');
+    const muted = c('{color.on-surface-variant}');
+    const link = c('{color.primary.fill}');
+    // the site's page ground: surface-container-low (light) / surface (dark) — site/src/site.css --site-bg
+    const siteBg = mode === 'light' ? '{color.surface-container-low.fill}' : '{color.surface.fill}';
+    const backs = { sky: c('{color.scene-sky}'), ground: c(`color-mix(in oklab, ${siteBg}, {color.scene-light} 4%)`) };
+    for (const [bg, color] of Object.entries(backs)) {
+      const floor = SCENE_FLOOR[context][bg];
+      reportRgb(context, `scene: text / ${bg}`, text, color, floor[0]);
+      reportRgb(context, `scene: on-surface-variant / ${bg}`, muted, color, floor[1]);
+      reportRgb(context, `scene: primary-fill / ${bg}`, link, color, floor[2]);
+    }
+    const opacity = parseFloat(pickMode(src.material?.opacity?.$value ?? material.opacity.$value)) / 100;
+    const surface = c('{color.surface.fill}');
+    for (const [under, behind] of [['surface-on-fill', text], ['inverse-surface', c('{color.inverse-surface.fill}')], ['primary', link]]) {
+      const bar = over([...surface.slice(0, 3), opacity], behind);
+      reportRgb(context, `material ${opacity * 100}% over ${under}: text`, text, bar, 7);
+      reportRgb(context, `material ${opacity * 100}% over ${under}: variant`, muted, bar, 4.5);
+      reportRgb(context, `material ${opacity * 100}% over ${under}: primary`, link, bar, 4.5);
     }
   }
 }

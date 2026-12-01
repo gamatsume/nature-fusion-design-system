@@ -3,8 +3,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { Button } from '../Button';
 import { cx } from '../_shared/cx';
 import { storage } from '../_shared/storage';
-import { GripIcon } from '../_shared/icons-extra';
-import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from '../_shared/icons';
+import { GripIcon } from '../../icons';
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from '../../icons';
 import '../_shared/shared.css';
 import './DashboardGrid.css';
 

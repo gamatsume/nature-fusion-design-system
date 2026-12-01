@@ -33,7 +33,7 @@
         "$value": "{easing.out}"
       },
       "distance": {
-        "$value": "{spacing.4}"
+        "$value": "{dimension.4}"
       },
       "from": {
         "$value": "{elevation.level0}"
@@ -54,7 +54,7 @@
         "$value": "{easing.out}"
       },
       "distance": {
-        "$value": "{spacing.16}"
+        "$value": "{dimension.16}"
       },
       "from": {
         "$value": "{elevation.level0}"
@@ -75,7 +75,7 @@
         "$value": "{easing.in}"
       },
       "distance": {
-        "$value": "{spacing.4}"
+        "$value": "{dimension.4}"
       },
       "from": {
         "$value": "{elevation.level1}"

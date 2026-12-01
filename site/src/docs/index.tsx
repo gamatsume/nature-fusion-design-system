@@ -1,21 +1,23 @@
-import { useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react';
+import { Children, cloneElement, isValidElement, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import { Link as RouterLink, useLocation } from 'react-router';
 import { breakpoints, colorPalettes, colorTones, ref, modes, themeModes, themeNames, themeTokens, tokens, type Mode, type ThemeName } from '@nf/tokens';
 import { NatureTheme, themeDefinitions } from '@nf/themes';
 import { Button } from '@nf/components/Button';
+import { CheckIcon } from '@nf/icons';
 import { getEffectDefinition, type ParamSpec } from '@nf/effects';
+import { landOnAnchor } from '@nf/motion';
 import { Lineage, PageFacts } from './lineage';
 import type { PageMeta } from '../nav';
 import { effectTextContrast, fmt, layersOf, modesOf } from './effectContrast';
 // Token sources: used only to show which primitive each semantic token refers to.
 import colorSrc from '../../../tokens/semantic/color.json';
 import typescaleSrc from '../../../tokens/semantic/typescale.json';
-import spacingSrc from '../../../tokens/semantic/spacing.json';
+import spaceSrc from '../../../tokens/semantic/space.json';
 import shapeSrc from '../../../tokens/semantic/shape.json';
 import elevationSrc from '../../../tokens/semantic/elevation.json';
 import motionSrc from '../../../tokens/semantic/motion.json';
-import componentSrc from '../../../tokens/semantic/component.json';
+import sizeSrc from '../../../tokens/semantic/size.json';
 import letterSpacingSrc from '../../../tokens/semantic/letter-spacing.json';
 
 /** tokens/themes/*.json by theme name. */
@@ -136,7 +138,7 @@ export function Usage({ use, avoid }: { use: ReactNode[]; avoid: ReactNode[] }) 
     <div className="doc-usage">
       <div data-kind="use">
         <strong>使う</strong>
-        <ul>{use.map((u, i) => <li key={i}><span className="doc-usage__mark" aria-hidden="true">✓</span>{u}</li>)}</ul>
+        <ul>{use.map((u, i) => <li key={i}><span className="doc-usage__mark" aria-hidden="true"><CheckIcon /></span>{u}</li>)}</ul>
       </div>
       <div data-kind="avoid">
         <strong>使わない</strong>
@@ -215,7 +217,8 @@ function ScrollPre(props: ComponentPropsWithoutRef<'pre'>) {
 const breakable = (name: string) =>
   name.split(/(?<=-)(?=[^-])/).flatMap((part, i) => (i ? [<span key={i} className="doc-brk" />, part] : [part]));
 
-function Table({
+/** Docs table (also used by docs/material.tsx). */
+export function DocTable({
   head,
   rows,
   className,
@@ -262,7 +265,7 @@ type Responsive = Record<(typeof bps)[number], string | number>;
 const isResponsive = (v: unknown): v is Responsive => !!v && typeof v === 'object' && 'sp' in v;
 const px = (v: string | number) => String(v).replace('px', '');
 
-/** "{spacing.16}" → "spacing-16" (color: "{color.300.15}" → "300-15"). */
+/** "{dimension.16}" → "dimension-16" (color: "{color.300.15}" → "300-15"). */
 const refName = (v: string) => {
   const path = v.replace(/[{}]/g, '').split('.');
   return path[0] === 'color' ? path.slice(1).join('-') : path.join('-');
@@ -288,13 +291,13 @@ const joinRefs = (names: string[]) => {
 
 /* ---------- primitives ---------- */
 
-type PrimitiveGroup = 'font-size' | 'spacing' | 'radius' | 'line-height' | 'font-weight' | 'font-family' | 'duration' | 'easing' | 'size' | 'letter-spacing';
+type PrimitiveGroup = 'font-size' | 'dimension' | 'radius' | 'line-height' | 'font-weight' | 'font-family' | 'duration' | 'easing' | 'letter-spacing';
 
-/** Table of one primitive group (--nf-ref-*). */
-export function PrimitiveTable({ group }: { group: PrimitiveGroup }) {
-  const entries = Object.entries(ref[group]) as [string, unknown][];
+/** Table of one primitive group (--nf-ref-*); `only` limits it to some keys (Grid: the max widths). */
+export function PrimitiveTable({ group, only }: { group: PrimitiveGroup; only?: string[] }) {
+  const entries = (Object.entries(ref[group]) as [string, unknown][]).filter(([k]) => !only || only.includes(k));
   return (
-    <Table
+    <DocTable
       stack
       head={['トークン', '値']}
       rows={entries.map(([k, v]) => [
@@ -520,7 +523,10 @@ export function ColorTokenTable({ group }: { group: ColorGroup }) {
                       <span className="doc-values">
                         {p.values.map((v) => (
                           <span key={v.mode} className="doc-value">
-                            {modeLabel[v.mode][0]} {v.ref} {v.hex}
+                            <span className="doc-nowrap">
+                              {modeLabel[v.mode][0]} {v.ref}
+                            </span>{' '}
+                            <span className="doc-nowrap">{v.hex}</span>
                           </span>
                         ))}
                       </span>
@@ -547,18 +553,24 @@ const roles = Object.keys(tokens.typescale) as Role[];
 const typeSrc = typescaleSrc.typescale as unknown as Record<Role, Record<'size' | 'line-height' | 'weight', Src>>;
 
 const typeUse: Record<Role, string> = {
+  'display-xl': 'トップの題（Moss）',
   'display-lg': '特大の数値（SP）',
   'display-md': 'Hero（ocean）の見出し・大きな数値',
   'display-sm': 'Hero（standard）の見出し・強調する見出し・数値',
   headline: 'ページ見出し（h1）',
+  'headline-sm': '小さいページ見出し（Moss）',
+  'title-xl': '大きいセクション見出し・大きな数値（Moss）',
   'title-lg': 'セクション見出し（h2）・ダイアログのタイトル',
   'title-md': '小見出し（h3）・カード見出し',
+  'title-sm': 'Panel の見出し・表の強調（Moss）',
   'body-lg': 'リード文（Hero・セクションの導入）',
   'body-md': '本文・入力値・選択肢',
   'body-sm': 'フォームの補足・エラーメッセージ・注記',
+  'body-xs': 'グラフの目盛り・表の注記（Moss）',
   'label-lg': 'ボタン（m）・フォームラベル・タブ・アコーディオン',
   'label-md': 'ボタン（s）',
   'label-sm': 'タグ・画像のキャプション・補足のラベル',
+  'label-xs': '件数のバッジ・グラフの凡例（Moss）',
 };
 
 /** Type roles at the current breakpoint. */
@@ -578,9 +590,35 @@ export function TypescaleSamples() {
   );
 }
 
+/** Every step of a theme, set in the theme (its own size, line height and weight). */
+export function ThemeTypescaleSamples({ theme }: { theme: ThemeName }) {
+  const step = themeTypescale(theme);
+  return (
+    <div className="doc-type-scale doc-type-scale--theme" data-theme={theme}>
+      {roles.map((r) => {
+        const t = step(r);
+        const size = isResponsive(t.size) ? spSizes(bps.map((m) => px((t.size as Responsive)[m]))) : px(t.size as string);
+        const overlap = typescaleOverlap(theme, r);
+        return (
+          <div key={r} className="doc-type-scale__row">
+            <span className="doc-type-scale__meta">
+              <code>{r}</code>
+              <span className="doc-type-scale__use">
+                {size} / {String(t['line-height'])} / {String(t.weight)}
+              </span>
+              {overlap !== '—' && <span className="doc-type-scale__use">{overlap}</span>}
+            </span>
+            <span className={`nf-typescale-${r} doc-type-scale__sample`}>{r.startsWith('display') ? 'Nature 自然' : 'Nature Fusion 自然'}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export function TypescaleTable() {
   return (
-    <Table
+    <DocTable
       stack
       only={{ 1: 'pc', 2: 'pc', 3: 'pc', 4: 'sp' }}
       head={['トークン', 'サイズ SP', 'サイズ tablet', 'サイズ pc', 'サイズ', '行間', '太さ', '参照元']}
@@ -607,6 +645,65 @@ export function TypescaleTable() {
   );
 }
 
+/** Theme-only step: refers to another role ("{typescale.<role>.size}"). */
+const fallbackRole = (r: Role) => {
+  const v = typeSrc[r].size.$value;
+  return typeof v === 'string' && v.startsWith('{typescale.') ? v.split('.')[1] : undefined;
+};
+
+/** Every step of a theme (theme value; Base value or the step it falls back to). */
+/** A theme's typescale: Base merged with the theme's own steps. */
+const themeTypescale = (theme: ThemeName) => {
+  const own = ((themeTokens[theme] as { typescale?: object }).typescale ?? {}) as Partial<Record<Role, Partial<(typeof tokens.typescale)[Role]>>>;
+  return (r: Role) => ({ ...tokens.typescale[r], ...own[r] });
+};
+
+/** Step with the same size above it in the list: "= 値（別名）" or "同じ大きさ（太さ・行間で区別）". */
+function typescaleOverlap(theme: ThemeName, r: Role): ReactNode {
+  const step = themeTypescale(theme);
+  const t = step(r);
+  const same = roles.slice(0, roles.indexOf(r)).find((o) => JSON.stringify(step(o).size) === JSON.stringify(t.size));
+  if (!same) return '—';
+  const o = step(same);
+  const by = [o.weight !== t.weight && '太さ', o['line-height'] !== t['line-height'] && '行間'].filter(Boolean).join('・');
+  return (
+    <span>
+      <code>{same}</code> と同じ{by ? `大きさ（${by}で区別）` : '値（別名）'}
+    </span>
+  );
+}
+
+export function ThemeTypescaleTable({ theme }: { theme: ThemeName }) {
+  const label = themeDefinitions[theme].label;
+  const step = themeTypescale(theme);
+  const size = (v: unknown) => (isResponsive(v) ? spSizes(bps.map((m) => px(v[m]))) : px(v as string));
+  return (
+    <DocTable
+      stack
+      head={['トークン', `${label} サイズ`, '行間', '太さ', '重なり', 'Base']}
+      rows={roles.map((r) => {
+        const t = step(r);
+        const b = tokens.typescale[r];
+        const back = fallbackRole(r);
+        return [
+          <code className="doc-name">{r}</code>,
+          size(t.size),
+          String(t['line-height']),
+          String(t.weight),
+          typescaleOverlap(theme, r),
+          back ? (
+            <span>
+              = <code>{back}</code>
+            </span>
+          ) : (
+            `${size(b.size)} / ${b['line-height']} / ${b.weight}`
+          ),
+        ];
+      })}
+    />
+  );
+}
+
 const letterSpacingUse: Record<string, string> = {
   tight: '大きな数値（display）',
   normal: '本文・既定',
@@ -619,7 +716,7 @@ const letterSpacingSrcEntries = letterSpacingSrc['letter-spacing'] as unknown as
 /** Letter spacing: sample, token, use, value, primitive. */
 export function LetterSpacingTable() {
   return (
-    <Table
+    <DocTable
       stack
       head={['見本', 'トークン', '用途', '値', '参照元']}
       rows={Object.entries(tokens['letter-spacing']).map(([name, v]) => [
@@ -633,9 +730,9 @@ export function LetterSpacingTable() {
   );
 }
 
-/* ---------- semantic: spacing / shape ---------- */
+/* ---------- semantic: space / size / shape ---------- */
 
-const spacingSrcEntries = spacingSrc.spacing as unknown as Record<string, Src> & { component: Record<string, Src> };
+const spacingSrcEntries = spaceSrc.space as unknown as Record<string, Src> & { component: Record<string, Src> };
 
 const spacingUse: Record<string, string> = {
   '4xs': 'アイコンと文字など密着した要素の間',
@@ -657,16 +754,16 @@ const SpacingBar = ({ value }: { value: string }) => (
 );
 
 export function SpacingTable() {
-  const entries = Object.entries(tokens.spacing).filter(([, v]) => isResponsive(v)) as [string, Responsive][];
+  const entries = Object.entries(tokens.space).filter(([, v]) => isResponsive(v)) as [string, Responsive][];
   return (
-    <Table
+    <DocTable
       stack
       className="doc-spacing-table"
       only={{ 3: 'pc', 4: 'pc', 5: 'pc', 6: 'sp' }}
       head={['見本', 'トークン', '用途', '値 SP', '値 tablet', '値 pc', '値', '参照元']}
       rows={entries.map(([name, v]) => [
-        <SpacingBar value={`var(--nf-spacing-${name})`} />,
-        <code className="doc-name">{breakable(`--nf-spacing-${name}`)}</code>,
+        <SpacingBar value={`var(--nf-space-${name})`} />,
+        <code className="doc-name">{breakable(`--nf-space-${name}`)}</code>,
         <Use>{spacingUse[name]}</Use>,
         ...bps.map((m) => px(v[m])),
         spSizes(bps.map((m) => px(v[m]))),
@@ -686,13 +783,13 @@ const componentSpacingUse: Record<string, string> = {
 
 export function ComponentSpacingTable() {
   return (
-    <Table
+    <DocTable
       stack
       className="doc-spacing-table"
       head={['見本', 'トークン', '用途', '値', '参照元']}
-      rows={Object.entries(tokens.spacing.component).map(([name, v]) => [
+      rows={Object.entries(tokens.space.component).map(([name, v]) => [
         <SpacingBar value={v} />,
-        <code className="doc-name">{breakable(`--nf-spacing-component-${name}`)}</code>,
+        <code className="doc-name">{breakable(`--nf-space-component-${name}`)}</code>,
         <Use>{componentSpacingUse[name]}</Use>,
         px(v),
         <Ref>{srcValue(spacingSrcEntries.component[name])}</Ref>,
@@ -705,11 +802,17 @@ const componentSizeUse: Record<string, string> = {
   indicator: '現在ページ・選択中タブの線（Navigation・Tabs）、Panel（primary）の線',
   'control-s': '小さい操作部品の高さ（Button s・Pager・AppHeader のリンク）',
   'control-m': '操作部品の高さ（Button m・入力欄・セレクト・タブ・Dialog の閉じる）',
+  'control-xs': '最小の操作部品の高さ（密な行のアイコンボタン。Moss。ほかの Theme = `control-s`）',
+  'control-l': '大きい操作部品の高さ（検索欄・主な操作。Moss。ほかの Theme = `control-m`）',
   'control-item': 'リストの項目の高さ（Select の選択肢）',
+  'icon-xs': 'アイコン：`label-xs`・`body-xs` の横（Moss。ほかの Theme = `icon-s`）',
+  'icon-s': 'アイコン：本文・ラベルの横（Icon の size 16）',
+  'icon-m': 'アイコン：操作部品の中（Icon の size 20）',
+  'icon-l': 'アイコン：単独（Icon の size 24）',
   'drawer-width': 'Header のドロワーの幅',
+  'dialog-width': 'Dialog の幅（上限 = 画面幅 − 32px）',
   'hero-height': '全幅 Hero（ocean）の最小の高さ',
   'hero-max-height': '`hero-height` の上限',
-  'header-blur': '半透明 Header（ocean）の背景のぼかし',
   'footer-column-min': 'Footer のリンク列の最小幅（SP）',
   'effect-glow': 'Effect：ポインター周りの光の半径',
   'effect-afterglow': 'Effect：残光の半径',
@@ -717,7 +820,7 @@ const componentSizeUse: Record<string, string> = {
   'effect-reveal-trail': 'Effect：残光の周りで模様が見える範囲',
 };
 
-const componentSizeSrc = componentSrc.component as unknown as Record<string, Src>;
+const componentSizeSrc = sizeSrc.size as unknown as Record<string, Src>;
 
 /** One scale for every size bar (1/4); longer than the cap = cut, with a break mark. */
 const SIZE_SCALE = 0.25;
@@ -734,24 +837,48 @@ const SizeBar = ({ px: v }: { px: number }) => {
   );
 };
 
-/** Shared component dimensions (--nf-component-*): sample, token, use, value, primitive. */
+/** Shared component dimensions (--nf-size-*): sample, token, use, value, primitive. */
 export function ComponentSizeTable() {
   return (
-    <Table
+    <DocTable
       stack
       className="doc-spacing-table"
       head={['見本', 'トークン', '用途', '値', '参照元']}
-      rows={Object.entries(tokens.component).map(([name, v]) => {
+      rows={Object.entries(tokens.size).map(([name, v]) => {
         const value = String(v);
         const src = componentSizeSrc[name].$value as string;
         return [
           value.endsWith('px') ? <SizeBar px={parseFloat(value)} /> : <span className="doc-muted">—</span>,
-          <code className="doc-name">{breakable(`--nf-component-${name}`)}</code>,
+          <code className="doc-name">{breakable(`--nf-size-${name}`)}</code>,
           <Use>{withCode(componentSizeUse[name])}</Use>,
           px(value),
           src.startsWith('{') ? <Ref>{refName(src)}</Ref> : <span className="doc-muted">—</span>,
         ];
       })}
+    />
+  );
+}
+
+const layerUse: Record<string, string> = {
+  sticky: '画面の上に留まる帯（Header）',
+  header: 'アプリのヘッダー（AppHeader の sticky）',
+  overlay: 'モーダルの背後の幕（Dialog・Header のドロワー）',
+  dialog: 'モーダル（Dialog・Header のドロワー）',
+  popover: '操作部品から開くポップアップ（Select）',
+};
+
+/** Stacking order (z-index), from the bottom. */
+export function LayerTable() {
+  return (
+    <DocTable
+      head={['トークン', '用途', '値']}
+      rows={Object.entries(tokens.layer)
+        .sort(([, a], [, b]) => Number(a) - Number(b))
+        .map(([name, v]) => [
+          <code className="doc-name">{`--nf-layer-${name}`}</code>,
+          <Use>{layerUse[name]}</Use>,
+          String(v),
+        ])}
     />
   );
 }
@@ -772,7 +899,7 @@ const shapeUse: Record<string, string> = {
 
 export function ShapeTable() {
   return (
-    <Table
+    <DocTable
       stack
       head={['見本', 'トークン', '用途', '値', '参照元']}
       rows={Object.entries(tokens.shape)
@@ -791,7 +918,7 @@ export function ShapeTable() {
 /* ---------- semantic: light / elevation / motion ---------- */
 
 const lightDef: Record<keyof typeof tokens.light, string> = {
-  angle: '光の傾き。0deg = 画面の正面。光は画面の上から',
+  angle: '光の向き = 画面の上方向から左への回転（方位）。負 = 右へ。光の高さは全 Theme 共通',
   intensity: '光の強さ（0〜1）= 影の濃さ',
   softness: '光の柔らかさ = 影のぼかし',
 };
@@ -804,7 +931,7 @@ const byModeText = (v: unknown) =>
 
 export function LightTable() {
   return (
-    <Table
+    <DocTable
       stack
       head={['トークン', '定義', '値（L ライト / D ダーク）']}
       labels={['トークン', '定義', '値（L / D）']}
@@ -814,6 +941,26 @@ export function LightTable() {
         byModeText(tokens.light[name]),
       ])}
     />
+  );
+}
+
+/** One light per theme: rays along --nf-light-angle and a card with its Elevation shadow (level2), side by side. */
+export function LightDirectionSample() {
+  const angleOf = (t: ThemeName) => ((themeTokens[t] as { light?: { angle?: string } }).light?.angle ?? tokens.light.angle) as string;
+  return (
+    <div className="doc-light-row">
+      {themeNames.map((t) => (
+        <div key={t} className="doc-light">
+          <NatureTheme theme={t} scope="element" className="doc-light__stage">
+            <span className="doc-light__rays" aria-hidden="true" />
+            <span className="doc-light__card" aria-hidden="true" />
+          </NatureTheme>
+          <span className="doc-light__label">
+            {themeDefinitions[t].label} <code>{angleOf(t)}</code>
+          </span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -827,7 +974,7 @@ const elevationHeights = elevationSrc.elevation as unknown as Record<string, { $
 export function ElevationTable() {
   const entries = Object.entries(tokens.elevation) as [string, string | ByMode][];
   return (
-    <Table
+    <DocTable
       stack
       head={['見本', 'トークン', '用途', '高さ', ...modes.map((t) => `値 ${modeLabel[t]}`)]}
       rows={entries.map(([name, v]) => [
@@ -903,7 +1050,7 @@ function MotionSample({ name, theme }: { name: MotionName; theme: ThemeName }) {
 export function MotionTable({ theme = 'base' }: { theme?: ThemeName }) {
   const over = ((themeSrc[theme]?.motion ?? {}) as Partial<MotionSrc>);
   return (
-    <Table
+    <DocTable
       stack
       className="doc-motion-table"
       head={['見本', '名前', '用途', 'duration', 'easing', '移動距離', '高さ']}
@@ -926,6 +1073,34 @@ export function MotionTable({ theme = 'base' }: { theme?: ThemeName }) {
   );
 }
 
+/** One motion field across the themes: Base, then each theme's value (bold when it overrides). */
+export function MotionThemeTable() {
+  const fields: [MotionField, string][] = [
+    ['duration', 'duration'],
+    ['easing', 'easing'],
+    ['distance', '移動距離'],
+  ];
+  const fmtField = (k: MotionField, v: string) => (k === 'duration' && !v.endsWith('ms') ? `${v}ms` : k === 'distance' && !v.endsWith('px') ? `${v}px` : v);
+  return (
+    <DocTable
+      stack
+      head={['名前', '項目', ...themeNames.map((t) => themeDefinitions[t].label)]}
+      rows={motionNames.flatMap((name) =>
+        fields.map(([k, label], i) => [
+          i === 0 ? <code className="doc-name">{name}</code> : '',
+          label,
+          ...themeNames.map((t) => {
+            const over = ((themeSrc[t]?.motion ?? {}) as Partial<MotionSrc>)[name]?.[k];
+            const v = fmtField(k, motionRef(over, motionSrcEntries[name][k]));
+            const node = k === 'easing' ? <code>{v}</code> : v;
+            return over ? <strong>{node}</strong> : node;
+          }),
+        ]),
+      )}
+    />
+  );
+}
+
 /* ---------- semantic: grid ---------- */
 
 const gridDef: Record<keyof typeof tokens.grid, string> = {
@@ -940,7 +1115,7 @@ const bpText = (v: unknown) => (isResponsive(v) ? bps.map((b) => px(v[b])) : bps
 export function GridTable({ theme = 'base' }: { theme?: ThemeName }) {
   const values = { ...tokens.grid, ...((themeTokens[theme] as { grid?: object }).grid ?? {}) } as Record<string, unknown>;
   return (
-    <Table
+    <DocTable
       stack
       only={{ 2: 'pc', 3: 'pc', 4: 'pc', 5: 'pc', 6: 'sp' }}
       head={['トークン', '定義', '値 SP', '値 tablet', '値 pc', '値 wide', '値']}
@@ -992,7 +1167,7 @@ const themeScene: Record<ThemeName, string> = {
 
 export function ThemeTable() {
   return (
-    <Table
+    <DocTable
       stack
       head={['Theme', '情景', '対応 Mode', '指定']}
       rows={themeNames.map((name) => [
@@ -1034,7 +1209,7 @@ export function ThemeTokenTable({
   group,
 }: {
   theme: ThemeName;
-  group: 'color' | 'light' | 'elevation' | 'motion' | 'grid' | 'typescale' | 'spacing' | 'shape' | 'component';
+  group: 'color' | 'light' | 'elevation' | 'motion' | 'grid' | 'typescale' | 'space' | 'shape' | 'size';
 }) {
   const themeModeList = themeModes[theme] as readonly Mode[];
   const mode = themeModeList[0];
@@ -1051,7 +1226,7 @@ export function ThemeTokenTable({
       </span>
     );
     return (
-      <Table
+      <DocTable
         stack
         head={['トークン', ...themeModeList.map((m) => `${label}（${modeLabel[m]}）`)]}
         rows={rows.map(({ path, value }) => {
@@ -1071,7 +1246,7 @@ export function ThemeTokenTable({
     </span>
   );
   return (
-    <Table
+    <DocTable
       stack
       head={['トークン', `Base（${modeLabel[mode]}）`, label]}
       rows={rows.map(({ path, value }) => {
@@ -1091,7 +1266,7 @@ export function ThemeTokenTable({
 export function BreakpointTable() {
   const entries = Object.entries(breakpoints);
   return (
-    <Table
+    <DocTable
       stack
       head={['ブレイクポイント', '範囲']}
       rows={entries.map(([mode, min], i) => {
@@ -1121,7 +1296,7 @@ export function EffectParamsTable({ name }: { name: string }) {
   const def = effectDef(name);
   const rows: ReactNode[][] = Object.entries(def.params).map(([key, p]) => [
     <code>{key}</code>,
-    <code className="doc-wrap">{paramType(p)}</code>,
+    <code className={paramType(p).includes(' ') ? 'doc-wrap' : undefined}>{paramType(p)}</code>,
     <code>{typeof p.default === 'string' ? `'${p.default}'` : String(p.default)}</code>,
     paramRange(p),
     p.label,
@@ -1133,7 +1308,7 @@ export function EffectParamsTable({ name }: { name: string }) {
     [<code>still</code>, <code>boolean</code>, <code>false</code>, '—', '静止した1フレーム（見本用。動きを減らす設定でも表示）'],
     [<code>className</code>, <code>string</code>, '—', '—', ''],
   );
-  return <Table head={['Prop', 'Type', 'Default', '範囲', 'Description']} rows={rows} stack />;
+  return <DocTable head={['Prop', 'Type', 'Default', '範囲', 'Description']} rows={rows} stack />;
 }
 
 /** Presets of a named effect. */
@@ -1152,7 +1327,7 @@ export function EffectPresetsTable({ name }: { name: string }) {
       '既定値'
     ),
   ]);
-  return <Table head={['プリセット', 'id', '値']} rows={rows} stack />;
+  return <DocTable head={['プリセット', 'id', '値']} rows={rows} stack />;
 }
 
 /** Link to the playground with this effect on the stage. */
@@ -1174,7 +1349,7 @@ export function EffectContrastTable({ name }: { name: string }) {
       rows.push([`${themeDefinitions[theme].label} ${mode}`, fmt(r.base), fmt(r.column), fmt(r.visibility)]);
     }
   }
-  return <Table head={['Theme・Mode', 'Effect なし', '本文の列（15%）', 'Effect の見え方（基準の対象外）']} rows={rows} stack />;
+  return <DocTable head={['Theme・Mode', 'Effect なし', '本文の列（15%）', 'Effect の見え方（基準の対象外）']} rows={rows} stack />;
 }
 
 function MdxTable(props: ComponentPropsWithoutRef<'table'>) {
@@ -1224,17 +1399,27 @@ function DocHeading({ as: Tag, id, children, ...props }: ComponentPropsWithoutRe
   // scroll to #id once this heading exists (the page loads after the route), and again when the hash changes
   // to it later (a redirect of an old #anchor lands on a page that is already shown)
   const { hash } = useLocation();
+  const shown = useRef(false);
   useLayoutEffect(() => {
     let target = hash.slice(1);
     try {
       target = decodeURIComponent(target);
     } catch {}
+    const first = !shown.current;
+    shown.current = true;
     if (!id || target !== id) return;
-    // now (the heading exists), and once more after the rest of the page has laid out
-    const scroll = () => document.getElementById(id)?.scrollIntoView();
-    scroll();
-    const timer = setTimeout(scroll, 100);
-    return () => clearTimeout(timer);
+    const el = document.getElementById(id);
+    // the page has just loaded: jump now, and once more after the rest of the page has laid out
+    if (first) {
+      const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+      scroll();
+      landOnAnchor(el);
+      const timer = setTimeout(scroll, 100);
+      return () => clearTimeout(timer);
+    }
+    // the hash changed on a shown page: move with the anchor motion (scroll-behavior of <html>)
+    el?.scrollIntoView();
+    landOnAnchor(el);
   }, [id, hash]);
   // the "#" link sits after the heading (not inside it): the heading's name stays its text
   return (
@@ -1251,14 +1436,28 @@ function DocHeading({ as: Tag, id, children, ...props }: ComponentPropsWithoutRe
   );
 }
 
+/** Inline code in a table cell: a phrase (spaces or Japanese) wraps; a single name stays on one line. */
+function wrapLongCode(child: ReactNode) {
+  if (!isValidElement<{ children?: unknown; className?: string }>(child) || child.type !== 'code') return child;
+  const text = child.props.children;
+  return typeof text === 'string' && /[\s\u3000-\u9fff]/.test(text) ? cloneElement(child, { className: 'doc-wrap' }) : child;
+}
+
+/** Links of a page: site pages through the router (view transition), others (files, #heading, other sites) as written. */
+function MdxLink({ href = '', ...props }: ComponentPropsWithoutRef<'a'>) {
+  const internal = href.startsWith('/') && !href.startsWith('//') && !/\.[a-z0-9]+($|#|\?)/i.test(href.split('/').pop() ?? '');
+  return internal ? <RouterLink to={href} viewTransition {...props} /> : <a href={href} {...props} />;
+}
+
 export const mdxComponents: MDXComponents = {
+  a: MdxLink,
   h2: (props) => <DocHeading as="h2" {...props} />,
   h3: (props) => <DocHeading as="h3" {...props} />,
   table: MdxTable,
   pre: (props) => <ScrollPre {...props} />,
   td: ({ children, ...props }) => (
     <td {...props}>
-      <span className="doc-cell">{children}</span>
+      <span className="doc-cell">{Children.map(children, wrapLongCode)}</span>
     </td>
   ),
 };

@@ -2,7 +2,7 @@ import { Children, useEffect, useId, useRef, useState, type CSSProperties, type 
 import { Button as BaseButton } from '@base-ui/react/button';
 import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
-import { ChevronLeftIcon, ChevronRightIcon } from '../_shared/icons';
+import { ChevronLeftIcon, ChevronRightIcon } from '../../icons';
 import './Carousel.css';
 
 export type CarouselVariant = 'standard';
@@ -81,13 +81,13 @@ export function Carousel({
       {count > 1 && (
         <div className="nf-carousel__controls">
           <BaseButton className="nf-carousel__button" aria-label={prevLabel} aria-controls={trackId} onClick={() => go(current - 1)}>
-            <ChevronLeftIcon width={20} height={20} />
+            <ChevronLeftIcon size={20} />
           </BaseButton>
           <p className="nf-carousel__position" aria-live="polite" aria-atomic="true">
             {shown + 1} / {count}
           </p>
           <BaseButton className="nf-carousel__button" aria-label={nextLabel} aria-controls={trackId} onClick={() => go(current + 1)}>
-            <ChevronRightIcon width={20} height={20} />
+            <ChevronRightIcon size={20} />
           </BaseButton>
         </div>
       )}

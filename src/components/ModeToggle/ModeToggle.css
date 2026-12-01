@@ -1,5 +1,5 @@
 .nf-mode-toggle__to-dark,
-.nf-mode-toggle__to-light { display: inline-flex; align-items: center; gap: var(--nf-spacing-component-s); }
+.nf-mode-toggle__to-light { display: inline-flex; align-items: center; gap: var(--nf-space-component-s); }
 .nf-mode-toggle__to-light { display: none; }
 [data-mode='dark'] .nf-mode-toggle__to-light { display: inline-flex; }
 [data-mode='dark'] .nf-mode-toggle__to-dark { display: none; }

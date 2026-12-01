@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useDisplacementField } from './displacementField';
-import { defineEffect, defineParams, withDefaults, type EffectColorRole, type EffectProps } from './params';
+import { defineEffect, defineParams, lightGain, withDefaults, type EffectColorRole, type EffectProps } from './params';
 import type { FieldState } from './particleField';
 import './effects.css';
 
@@ -38,6 +38,9 @@ const STREAKS: [number, number][] = [
 const BRIGHT = 0.7;
 /** Haze strength by mode: a grey haze reads faint on a light ground, so it is stronger there. */
 const HAZE = { light: 1.2, dark: 1 } as const;
+/** Streaks across the width: pieces, and how much they fade on the side away from the light (× |sin angle|). */
+const LIGHT_STEPS = 24;
+const LIGHT_FALL = 0.6;
 /** Lines are drawn at opacity × this. */
 const LINE = 0.9;
 /** Mirage strip at opacity × this (capped at 1). */
@@ -58,7 +61,8 @@ const withAlpha = (c: string, a: number) =>
 
 /**
  * 陽炎 (Kagerou): heat haze. A band of warm air over the horizon whose lines waver; with `mirage`, a bright strip
- * on the ground (逃げ水). displacementField warps only this band (never the text). Decorative.
+ * on the ground (逃げ水). The bright streaks follow the Light tokens (side and intensity).
+ * displacementField warps only this band (never the text). Decorative.
  */
 export function Kagerou({ className, allowTouch, allowReducedMotion, demo, still, ...props }: KagerouProps) {
   const v = withDefaults(kagerouParams, props);
@@ -91,8 +95,12 @@ export function Kagerou({ className, allowTouch, allowReducedMotion, demo, still
         air.addColorStop(at, withAlpha(c, a * k));
       ctx.fillStyle = air;
       ctx.fillRect(0, y0 - hh, f.width, 2 * hh);
-      // refraction: soft bright streaks inside the haze (their edges waver)
+      // refraction: soft bright streaks inside the haze (their edges waver). Light (Light tokens): brightest on the side
+      // the light comes from (--nf-light-angle), fading toward the other side; strength × the light intensity
       const bright = role(brightRole(f.mode), f);
+      const gain = lightGain(f.light);
+      const side = Math.sin(f.light.angle);
+      const step = f.width / LIGHT_STEPS;
       for (const [o, t] of STREAKS) {
         const y = y0 + o * hh;
         const half = Math.max(2, t * hh);
@@ -101,7 +109,13 @@ export function Kagerou({ className, allowTouch, allowReducedMotion, demo, still
         g.addColorStop(0.5, withAlpha(bright, Math.min(1, v.opacity * BRIGHT)));
         g.addColorStop(1, withAlpha(bright, 0));
         ctx.fillStyle = g;
-        ctx.fillRect(0, y - half, f.width, 2 * half);
+        for (let i = 0; i < LIGHT_STEPS; i++) {
+          // share of the way from the lit side (0) to the far side (1)
+          const u = (i + 0.5) / LIGHT_STEPS;
+          ctx.globalAlpha = gain * (1 - LIGHT_FALL * Math.abs(side) * (side >= 0 ? u : 1 - u));
+          ctx.fillRect(i * step, y - half, step + 0.5, 2 * half);
+        }
+        ctx.globalAlpha = 1;
       }
       // horizon lines: what the haze bends
       ctx.fillStyle = role(v.lines, f);
@@ -113,7 +127,7 @@ export function Kagerou({ className, allowTouch, allowReducedMotion, demo, still
       }
       // mirage: a bright, broken strip on the road (gaps every few hundred px)
       if (v.mirage) {
-        ctx.globalAlpha = Math.min(1, v.opacity * MIRAGE);
+        ctx.globalAlpha = Math.min(1, v.opacity * MIRAGE) * gain;
         ctx.fillStyle = role('effect-sunlight', f);
         const y = y0 + hh * 0.18;
         const h = Math.max(2, hh * 0.1);

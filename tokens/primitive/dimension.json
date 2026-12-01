@@ -1,6 +1,6 @@
 {
-  "$description": "Primitive spacing (px). Use via semantic spacing.",
-  "spacing": {
+  "$description": "Primitive dimensions (px): one scale for spacing and sizes. Use via semantic space / size / grid / motion.",
+  "dimension": {
     "2": {
       "$value": "2px"
     },
@@ -16,6 +16,9 @@
     "12": {
       "$value": "12px"
     },
+    "14": {
+      "$value": "14px"
+    },
     "16": {
       "$value": "16px"
     },
@@ -25,11 +28,23 @@
     "24": {
       "$value": "24px"
     },
+    "28": {
+      "$value": "28px"
+    },
     "32": {
       "$value": "32px"
     },
+    "36": {
+      "$value": "36px"
+    },
     "40": {
       "$value": "40px"
+    },
+    "44": {
+      "$value": "44px"
+    },
+    "48": {
+      "$value": "48px"
     },
     "52": {
       "$value": "52px"
@@ -46,6 +61,9 @@
     "136": {
       "$value": "136px"
     },
+    "140": {
+      "$value": "140px"
+    },
     "168": {
       "$value": "168px"
     },
@@ -54,6 +72,24 @@
     },
     "220": {
       "$value": "220px"
+    },
+    "360": {
+      "$value": "360px"
+    },
+    "560": {
+      "$value": "560px"
+    },
+    "960": {
+      "$value": "960px"
+    },
+    "1200": {
+      "$value": "1200px"
+    },
+    "1440": {
+      "$value": "1440px"
+    },
+    "1600": {
+      "$value": "1600px"
     },
     "$type": "dimension"
   }

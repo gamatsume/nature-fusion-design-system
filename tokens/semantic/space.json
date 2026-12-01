@@ -1,0 +1,100 @@
+{
+  "$description": "Semantic space. Top level = layout space (responsive by breakpoint). component.* = fixed space inside components. Old names (--nf-spacing-*): tokens/aliases.json.",
+  "space": {
+    "$type": "dimension",
+    "4xs": {
+      "$value": {
+        "sp": "{dimension.4}",
+        "tablet": "{dimension.4}",
+        "pc": "{dimension.4}"
+      }
+    },
+    "3xs": {
+      "$value": {
+        "sp": "{dimension.8}",
+        "tablet": "{dimension.8}",
+        "pc": "{dimension.8}"
+      }
+    },
+    "2xs": {
+      "$value": {
+        "sp": "{dimension.12}",
+        "tablet": "{dimension.16}",
+        "pc": "{dimension.16}"
+      }
+    },
+    "xs": {
+      "$value": {
+        "sp": "{dimension.20}",
+        "tablet": "{dimension.24}",
+        "pc": "{dimension.24}"
+      }
+    },
+    "s": {
+      "$value": {
+        "sp": "{dimension.32}",
+        "tablet": "{dimension.32}",
+        "pc": "{dimension.40}"
+      }
+    },
+    "m": {
+      "$value": {
+        "sp": "{dimension.52}",
+        "tablet": "{dimension.52}",
+        "pc": "{dimension.64}"
+      }
+    },
+    "l": {
+      "$value": {
+        "sp": "{dimension.64}",
+        "tablet": "{dimension.84}",
+        "pc": "{dimension.84}"
+      }
+    },
+    "xl": {
+      "$value": {
+        "sp": "{dimension.84}",
+        "tablet": "{dimension.104}",
+        "pc": "{dimension.104}"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "sp": "{dimension.104}",
+        "tablet": "{dimension.136}",
+        "pc": "{dimension.136}"
+      }
+    },
+    "3xl": {
+      "$value": {
+        "sp": "{dimension.136}",
+        "tablet": "{dimension.168}",
+        "pc": "{dimension.168}"
+      }
+    },
+    "4xl": {
+      "$value": {
+        "sp": "{dimension.212}",
+        "tablet": "{dimension.212}",
+        "pc": "{dimension.220}"
+      }
+    },
+    "component": {
+      "xs": {
+        "$value": "{dimension.4}"
+      },
+      "s": {
+        "$value": "{dimension.8}"
+      },
+      "m": {
+        "$value": "{dimension.12}"
+      },
+      "l": {
+        "$value": "{dimension.16}"
+      },
+      "xl": {
+        "$value": "{dimension.24}"
+      }
+    }
+  }
+}

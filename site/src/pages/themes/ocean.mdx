@@ -28,9 +28,9 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
   </NoteWords>
   <NoteValues>
     - [`--nf-color-primary-fill`](#color) = 235-85、[`--nf-color-surface-fill`](#color) = 250-5（冷たい青の色相）。Mode = dark のみ
-    - [`--nf-light-angle`](#light) = 8deg（Base 27deg）、[`--nf-light-softness`](#light) = 1.5（Base 1）
+    - [`--nf-light-angle`](#light) = 8deg（ほぼ真上から。Base 27deg）、[`--nf-light-softness`](#light) = 1.5（Base 1）
     - [`swell`](#motion) = 600ms・`out-gentle`・24px（Base 250ms・`out`・16px）
-    - [`surface`](#motion) = 400ms・`out-buoyant` = cubic-bezier(0.3, 1.6, 0.5, 1)（行き過ぎて戻る）
+    - [`surface`](#motion) = 400ms・`spring-buoyant`（スプリングの近似：16% 行き過ぎて、沈んで戻る。[Motion](/styles/motion#スプリングの近似)）
     - [`--nf-grid-max-width`](#grid) = 1440px（Base 1200px）
     - 夜の海の光 → [Noctiluca](/effects/noctiluca)
   </NoteValues>

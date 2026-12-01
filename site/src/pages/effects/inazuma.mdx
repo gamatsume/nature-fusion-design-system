@@ -1,8 +1,8 @@
 ---
 principles: [1, 2]
-from: [/styles/motion, /styles/color, /effects/ambient-timer]
+from: [/styles/motion, /styles/color, /styles/light, /effects/ambient-timer]
 aliases: [稲妻, 雷]
-revision: 1
+revision: 2
 updated: 2026-12-01
 ---
 import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
@@ -30,6 +30,7 @@ import { Inazuma } from '@nf/effects';
 | 描画 | Canvas。解像度 = devicePixelRatio（上限 2）。光っていないときは描画しない |
 | 間隔 | 平均 9s − 6.8s × `frequency`（`demo` では 2.6s）。最短 1.4s |
 | ポインタ | ポインタが上にあるとき、その近くへ落ちる。押すとその場所へ落ちる（最短の間隔は同じ）。切替 = `interaction` |
+| 光 | 稲光 = [`--nf-light-angle`](/styles/light#向き) の向きに走る（傾きは最大 45°） |
 
 ### 由来
 
@@ -45,6 +46,7 @@ import { Inazuma } from '@nf/effects';
     - 立ち上がり 30ms、減衰 = [`motion`](#props)（`swell`）の duration × 0.9、稲光の残像 = その 1.8 倍
     - [`branches`](#props) = 0.5、[`intensity`](#props) = 0.6（雲間の光は最大 10% × intensity）
     - 1回の落雷で点滅は最大 2 回（[光の安全](#光の安全)）
+    - 稲光の向き = [`--nf-light-angle`](/styles/light#向き)（Ocean 8deg = ほぼ真上から）
   </NoteValues>
 </ObservationNote>
 
@@ -97,6 +99,7 @@ Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effec
 | 読み上げ | `aria-hidden="true"`（装飾） | 1.1.1 |
 | 操作 | `pointer-events: none` | — |
 | 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| 一時停止 | `<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)）で無効。`allowReducedMotion` でも解除しない | 2.2.2 |
 | タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
 | 文字（Hero 内） | 本文の列で Effect を 15% に弱める。見出し = `surface-on-fill`・本文 = `on-surface-variant` 4.5:1 以上（既定値・全プリセット。`check:effects`） | 1.4.3 |
 | 点滅 | 1回の落雷で最大 2 回。落雷どうしは 1.4s 以上空ける（ページ内の全 Inazuma で共有）→ 1秒に 2 回まで | 2.3.1 |

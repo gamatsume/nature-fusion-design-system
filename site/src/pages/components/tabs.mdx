@@ -1,6 +1,6 @@
 ---
 principles: [2]
-from: [/styles/color, /styles/motion, /styles/size]
+from: [/styles/color, /styles/motion, /styles/dimension]
 aliases: [タブ]
 revision: 1
 updated: 2026-12-01
@@ -66,7 +66,7 @@ export const example2Code = `
 ### 根拠
 
 - タブの役割・左右キー・パネルとの結び付けは Base UI の Tabs に任せる。
-- 選択中は文字の色に加えて下の線（`--nf-component-indicator`）で示す。色だけに頼らない（WCAG 1.4.1）。
+- 選択中は文字の色に加えて下の線（`--nf-size-indicator`）で示す。色だけに頼らない（WCAG 1.4.1）。
 - ボタン・入力欄と同じ高さのトークンを使う。同じ行に並べたとき、高さがそろう。
 
 参考：[Base UI Tabs](https://base-ui.com/react/components/tabs)
@@ -103,7 +103,7 @@ export const example2Code = `
 | フォーカスの表示 | タブ・パネルに 2px の outline（`--nf-color-focus-ring`） | 2.4.7 |
 | 選択中 | `primary-fill` の文字＋下の 3px の線（色だけに頼らない） | 1.4.1 |
 | 文字 | 選択中でないタブ = `on-surface-variant` 4.5:1 以上 | 1.4.3 |
-| 大きさ | タブの高さ = `--nf-component-control-m`（32〜48px） | 2.5.8 |
+| 大きさ | タブの高さ = `--nf-size-control-m`（32〜48px） | 2.5.8 |
 
 | 使う側 | 定義 |
 |---|---|

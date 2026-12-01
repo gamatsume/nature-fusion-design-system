@@ -16,17 +16,13 @@ import { Prose } from '@nf/components/Prose';
 import { Stat, StatGroup } from '@nf/components/Stat';
 import { Table } from '@nf/components/Table';
 import { Tabs } from '@nf/components/Tabs';
+import { SortIcon } from '@nf/icons';
 import type { Mode } from '@nf/tokens';
 import { DemoShell, useSectionSpy } from './DemoShell';
 import { DEMO_MODE_KEYS, demoStartMode } from './DemoLoading';
 import './kokeniwa.css';
 
 /** 並び替え: up and down arrows. */
-const SortIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-    <path d="M5 13V3M2.5 5.5 5 3l2.5 2.5M11 3v10M8.5 10.5 11 13l2.5-2.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
 
 /* Kokeniwa (苔庭の手帳): a fictional personal dashboard. Theme: moss. All data is made up. */
 

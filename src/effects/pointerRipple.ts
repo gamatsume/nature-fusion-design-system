@@ -1,4 +1,4 @@
-import { POINTER_FOLLOW_OFF } from './pointerFollow';
+import { motionOffQueries } from './pointerFollow';
 
 export interface PointerRippleOptions {
   /** Called with the press position (px, relative to the element). */
@@ -11,12 +11,12 @@ export interface PointerRippleOptions {
 
 /**
  * Reports presses (pointerdown) that land on `element`, even though effects take no pointer events
- * (listens on window and hit-tests the element's box). Off under reduced motion and on touch devices.
+ * (listens on window and hit-tests the element's box). Off under reduced motion, on touch devices and while motion is paused.
  * Returns a cleanup function.
  */
 export function pointerRipple(element: HTMLElement, { onRipple, allowTouch = false, allowReducedMotion = false }: PointerRippleOptions): () => void {
   if (typeof window === 'undefined' || !window.matchMedia) return () => {};
-  const offQueries = POINTER_FOLLOW_OFF.filter((q) => (q.includes('reduced') ? !allowReducedMotion : !allowTouch)).map((q) => window.matchMedia(q));
+  const offQueries = motionOffQueries({ allowReducedMotion, allowTouch });
   const onDown = (e: PointerEvent) => {
     if (e.pointerType === 'touch' && !allowTouch) return;
     if (offQueries.some((q) => q.matches)) return;

@@ -1,6 +1,6 @@
 ---
 principles: [1, 2]
-from: [/styles/motion, /styles/color]
+from: [/styles/motion, /styles/color, /styles/light]
 ---
 import { PageHeader } from '../../docs';
 
@@ -10,8 +10,9 @@ import { PageHeader } from '../../docs';
 
 - Effect は2層。機能のプリミティブ（`pointerFollow` など）と、自然の名前を付けた表現（`Noctiluca` など）を分ける（[原則 1](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)）。
 - Effect は装飾。状態の意味を持たせず、本文と操作を妨げない（[共通ルール](#共通ルール)）。
-- 動きを減らす設定とタッチ端末では出さない（無効）。
+- 動きを減らす設定・タッチ端末・一時停止では出さない（無効）。
 - 色と Motion は名前で受け取る（色のロール・Motion の名前）（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
+- 光を描く Effect は、向きと強さを [Light](/styles/light#向き) から受け取る。
 
 ### 問い
 
@@ -69,7 +70,8 @@ import { ThemeEffect } from '@nature-fusion/design-system/effects';
 
 | 項目 | ルール |
 |---|---|
-| 無効 | `prefers-reduced-motion: reduce`・`pointer: coarse`（タッチ端末） |
+| 無効 | `prefers-reduced-motion: reduce`・`pointer: coarse`（タッチ端末）・`<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)）。止め方はどれも同じ |
+| 一時停止（WCAG 2.2.2） | Effect を置くページに Motion Pause Toggle を置く |
 | 読み上げ | `aria-hidden="true"` |
 | 操作 | `pointer-events: none` |
 | 重なり | 本文の後ろ（Hero の `effect` の層） |
@@ -80,7 +82,7 @@ import { ThemeEffect } from '@nature-fusion/design-system/effects';
 | 光 | 点滅は1秒に3回まで（WCAG 2.3.1） |
 | 見本 | `demo` = 仮のポインタが動く。`still` = 静止した1フレーム（動きを減らす設定でも表示） |
 | コントラストの計算 | 各層の最大の不透明度を重ねた色で計算。半径 3px 未満の点は数えない |
-| 例外 | `allowTouch`・`allowReducedMotion` で無効を解除（[Playground](/playground) 用） |
+| 例外 | `allowTouch`・`allowReducedMotion` で無効を解除（[Playground](/playground) 用）。一時停止は解除しない |
 
 ## パラメータ
 

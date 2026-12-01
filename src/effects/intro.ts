@@ -1,15 +1,24 @@
 import { useEffect, type RefObject } from 'react';
+import { isMotionPaused } from '../components/MotionPreference/motionPause';
 import { POINTER_FOLLOW_OFF } from './pointerFollow';
 
-/** A seeded point cloud as an SVG mask tile (irregular, unlike a CSS grid of dots). */
+/**
+ * A seeded point cloud as an SVG mask tile (irregular, unlike a CSS grid of dots).
+ * A dot crossing the tile's edge is drawn again on the opposite side, so the tiles join without a cut.
+ */
 export function pointCloud(size: number, count: number, seed: number, radius: [number, number]): string {
   let s = seed;
   const rand = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+  const shifts = (v: number, r: number) => [0, ...(v - r < 0 ? [size] : []), ...(v + r > size ? [-size] : [])];
   let dots = '';
   for (let i = 0; i < count; i++) {
     const r = radius[0] + rand() * (radius[1] - radius[0]);
     const a = (0.35 + rand() * 0.65).toFixed(2);
-    dots += `<circle cx='${(rand() * size).toFixed(1)}' cy='${(rand() * size).toFixed(1)}' r='${r.toFixed(2)}' fill-opacity='${a}'/>`;
+    const x = rand() * size;
+    const y = rand() * size;
+    for (const dx of shifts(x, r))
+      for (const dy of shifts(y, r))
+        dots += `<circle cx='${(x + dx).toFixed(1)}' cy='${(y + dy).toFixed(1)}' r='${r.toFixed(2)}' fill-opacity='${a}'/>`;
   }
   return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}'>${dots}</svg>`)}")`;
 }
@@ -17,13 +26,13 @@ export function pointCloud(size: number, count: number, seed: number, radius: [n
 /**
  * Once, when the element first comes into view: the light sweeps across its right part, clear of the
  * text (Hero sets --nf-hero-text-end; no room or below pc = no sweep), then fades — shows that it reacts to the pointer. While it runs the element
- * has `data-intro` (CSS may light it brighter / wider). Skipped under reduced motion and on touch devices;
+ * has `data-intro` (CSS may light it brighter / wider). Skipped under reduced motion, on touch devices and while motion is paused;
  * stops as soon as the pointer moves. Length = `--nf-motion-{motion}-duration` × `factor`.
  */
 export function useIntroSweep(ref: RefObject<HTMLElement | null>, enabled: boolean, motion = 'swell', factor = 4) {
   useEffect(() => {
     const el = ref.current;
-    if (!el || !enabled || POINTER_FOLLOW_OFF.some((q) => window.matchMedia(q).matches)) return;
+    if (!el || !enabled || isMotionPaused() || POINTER_FOLLOW_OFF.some((q) => window.matchMedia(q).matches)) return;
     let frame = 0;
     let stopped = false;
     const stop = () => {

@@ -1,6 +1,7 @@
 .nf-dialog__backdrop {
-  position: fixed; inset: 0; z-index: 100;
+  position: fixed; inset: 0; z-index: var(--nf-layer-overlay);
   background: color-mix(in srgb, var(--nf-color-scrim) var(--nf-opacity-scrim), transparent);
+  backdrop-filter: blur(var(--nf-material-scrim-blur));
   transition: opacity var(--nf-motion-swell-duration) var(--nf-motion-swell-easing);
 }
 .nf-dialog__backdrop[data-starting-style] { opacity: 0; }
@@ -10,12 +11,12 @@
   transition-timing-function: var(--nf-motion-settle-easing);
 }
 .nf-dialog__popup {
-  box-sizing: border-box; position: fixed; z-index: 101; top: 50%; left: 50%;
-  width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
+  box-sizing: border-box; position: fixed; z-index: var(--nf-layer-dialog); top: 50%; left: 50%;
+  width: min(var(--nf-size-dialog-width), calc(100vw - 32px)); max-height: calc(100dvh - 32px);
   /* taller than the screen: title and footer stay, only the body scrolls */
   display: flex; flex-direction: column; overflow: clip;
   translate: -50% -50%;
-  padding: var(--nf-spacing-component-xl);
+  padding: var(--nf-space-component-xl);
   background: var(--nf-color-surface-overlay-fill); color: var(--nf-color-surface-overlay-on-fill);
   border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-l);
   box-shadow: var(--nf-motion-swell-to);
@@ -35,7 +36,7 @@
 }
 .nf-dialog__title {
   /* clear the close button: control-m + its inset (m) − popup padding (xl) + gap (s) */
-  margin: 0 calc(var(--nf-component-control-m) + var(--nf-spacing-component-m) - var(--nf-spacing-component-xl) + var(--nf-spacing-component-s)) 0 0;
+  margin: 0 calc(var(--nf-size-control-m) + var(--nf-space-component-m) - var(--nf-space-component-xl) + var(--nf-space-component-s)) 0 0;
   font-size: var(--nf-typescale-title-lg-size);
   line-height: var(--nf-typescale-title-lg-line-height);
   font-weight: var(--nf-typescale-title-lg-weight);
@@ -44,26 +45,26 @@
 .nf-dialog__body {
   flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
   /* full popup width so the scrollbar sits at the edge; room for focus rings */
-  margin-inline: calc(-1 * var(--nf-spacing-component-xl));
-  padding: var(--nf-spacing-component-xs) var(--nf-spacing-component-xl);
+  margin-inline: calc(-1 * var(--nf-space-component-xl));
+  padding: var(--nf-space-component-xs) var(--nf-space-component-xl);
 }
 .nf-dialog__description,
 .nf-dialog__body {
-  margin-top: var(--nf-spacing-component-m);
+  margin-top: var(--nf-space-component-m);
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
 }
 .nf-dialog__description { margin-bottom: 0; color: var(--nf-color-on-surface-variant); }
 .nf-dialog__footer {
-  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--nf-spacing-component-s);
-  margin-top: var(--nf-spacing-component-xl);
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--nf-space-component-s);
+  margin-top: var(--nf-space-component-xl);
 }
 .nf-dialog__close {
   /* vertically centred on the first line of the title */
-  position: absolute; right: var(--nf-spacing-component-m);
-  top: calc(var(--nf-spacing-component-xl) + var(--nf-typescale-title-lg-size) * var(--nf-typescale-title-lg-line-height) / 2 - var(--nf-component-control-m) / 2);
+  position: absolute; right: var(--nf-space-component-m);
+  top: calc(var(--nf-space-component-xl) + var(--nf-typescale-title-lg-size) * var(--nf-typescale-title-lg-line-height) / 2 - var(--nf-size-control-m) / 2);
   display: flex; align-items: center; justify-content: center;
-  width: var(--nf-component-control-m); height: var(--nf-component-control-m); padding: 0;
+  width: var(--nf-size-control-m); height: var(--nf-size-control-m); padding: 0;
   border: 0; border-radius: var(--nf-shape-corner-full); background: none;
   color: var(--nf-color-on-surface-variant); cursor: pointer;
 }

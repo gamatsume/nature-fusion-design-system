@@ -59,8 +59,8 @@ export type RevealProps<E extends ElementType = 'div'> = {
 } & Omit<ComponentPropsWithoutRef<E>, 'as' | 'className'>;
 
 /**
- * Rises into view (motion: surface) the first time it scrolls into view. prefers-reduced-motion, no JavaScript,
- * or no IntersectionObserver: shown at once.
+ * Rises into view (motion: surface) the first time it scrolls into view. prefers-reduced-motion, the page's motion pause
+ * (<html data-motion="paused">), no JavaScript, or no IntersectionObserver: shown at once.
  */
 export function Reveal<E extends ElementType = 'div'>({ as, className, ...props }: RevealProps<E>) {
   const ref = useReveal<HTMLElement>();

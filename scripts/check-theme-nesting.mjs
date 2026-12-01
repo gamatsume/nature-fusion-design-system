@@ -8,6 +8,10 @@
 //             are compared with a reference <div data-theme data-mode> of the expected theme × mode.
 //   Fallback: the same with the @scope blocks removed (browsers without @scope) must pass every case except
 //             two modes above the probe, and a data-mode inside a one-mode theme (both need @scope).
+//   Widths:   every case at each breakpoint (sp = 375px).
+//   Aliases:  old names (tokenAliases). Static: in tokens.css, every block with a new name has its old name with
+//             the same value string. Computed: in every case the probe's old and new values are equal (primitives:
+//             on :root). An alias mismatch fails in the fallback too.
 //
 // Chrome: CHROME_PATH, else the usual install paths. Exits 1 on a failure or when Chrome is missing.
 // Run: npm run check:theme-nesting (after npm run tokens)
@@ -20,7 +24,31 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const css = readFileSync(join(root, 'src/tokens/tokens.css'), 'utf8');
 const modesByTheme = JSON.parse(readFileSync(join(root, 'src/tokens/tokens.ts'), 'utf8').match(/export const themeModes = (\{.*?\}) as const/)[1]);
+const tokenAliases = JSON.parse(readFileSync(join(root, 'src/tokens/tokens.ts'), 'utf8').match(/export const tokenAliases = (\[[\s\S]*?\]) as const/)[1]);
+const breakpoints = JSON.parse(readFileSync(join(root, 'tokens/breakpoint.json'), 'utf8')).breakpoint;
+const WIDTHS = Object.values(breakpoints).map((w) => parseFloat(w) || 375);
 const withoutScope = css.replace(/\n\/\* Theme: [^*]*\*\/\n@scope [^{]*\{\n[\s\S]*?\n\}\n/g, '\n');
+
+// ---------- aliases: static (each block of tokens.css) ----------
+const staticFailures = [];
+let blockCount = 0;
+for (const [, body] of css.matchAll(/\{([^{}]*)\}/g)) {
+  const decls = new Map([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+  const where = body.trim().split('\n')[0].trim();
+  for (const a of tokenAliases) {
+    const [o, n] = [decls.get(a.old), decls.get(a.new)];
+    if (o === undefined && n === undefined) continue;
+    if (o === undefined) staticFailures.push(`block at "${where}": ${a.new} without ${a.old}`);
+    else if (n === undefined) staticFailures.push(`block at "${where}": ${a.old} without ${a.new}`);
+    else if (o !== n) staticFailures.push(`block at "${where}": ${a.old} (${o}) ≠ ${a.new} (${n})`);
+  }
+  if (tokenAliases.some((a) => decls.has(a.old) || decls.has(a.new))) blockCount++;
+}
+if (staticFailures.length) {
+  for (const f of staticFailures) console.error(`FAIL alias (static) ${f}`);
+  console.error(`\ncheck:theme-nesting: ${staticFailures.length} alias mismatch(es) in tokens.css`);
+  process.exit(1);
+}
 
 const chrome = [
   process.env.CHROME_PATH,
@@ -103,7 +131,20 @@ const nestings = [
   { outer: true, wrap: ['dark'] },
 ];
 
-const PROPS = ['--nf-color-surface-fill', '--nf-color-surface-on-fill', '--nf-color-primary-fill', '--nf-color-on-surface-variant', '--nf-color-outline', '--nf-color-data-fill', '--nf-elevation-level2'];
+const PROPS = [
+  '--nf-color-surface-fill',
+  '--nf-color-surface-on-fill',
+  '--nf-color-primary-fill',
+  '--nf-color-on-surface-variant',
+  '--nf-color-outline',
+  '--nf-color-data-fill',
+  '--nf-elevation-level2',
+  '--nf-space-m',
+  '--nf-space-component-m',
+  '--nf-size-control-m',
+];
+const SEMANTIC_ALIASES = tokenAliases.filter((a) => !a.old.startsWith('--nf-ref-'));
+const PRIMITIVE_ALIASES = tokenAliases.filter((a) => a.old.startsWith('--nf-ref-'));
 
 const pageScript = (theme, nesting) => `(() => {
   const themeModes = ${JSON.stringify(modesByTheme)};
@@ -144,12 +185,15 @@ const pageScript = (theme, nesting) => `(() => {
   const props = ['color-scheme', ...${JSON.stringify(PROPS)}];
   const a = getComputedStyle(probe), b = getComputedStyle(ref);
   const diff = props.filter((p) => a.getPropertyValue(p).trim() !== b.getPropertyValue(p).trim());
+  // old name = new name on the probe (semantic) and on :root (primitive)
+  const pairs = (list, s) => list.map((x) => [x.old, s.getPropertyValue(x.old).trim(), x.new, s.getPropertyValue(x.new).trim()]).filter((x) => x[1] !== x[3]);
+  const alias = [...pairs(${JSON.stringify(SEMANTIC_ALIASES)}, a), ...pairs(${JSON.stringify(PRIMITIVE_ALIASES)}, getComputedStyle(document.documentElement))];
   // modes among the ancestors (the fallback may differ from the nearest only when there are two)
   const ancestors = new Set();
   for (let e = probe.parentElement; e; e = e.parentElement) if (e.dataset.mode) ancestors.add(e.dataset.mode);
   box.textContent = '';
   // cases that need @scope: two modes above the probe, or a data-mode inside a one-mode theme
-  return { mode, diff, scopeOnly: (ancestors.size > 1 && !probe.dataset.mode) || (!!n.child && themeModes[theme].length === 1) };
+  return { mode, diff, alias, scopeOnly: (ancestors.size > 1 && !probe.dataset.mode) || (!!n.child && themeModes[theme].length === 1) };
 })()`;
 
 const html = (styles) => `<!doctype html><html><head><style>${styles}</style></head><body>
@@ -164,20 +208,23 @@ try {
   const run = async (label, styles, accept) => {
     const { frameTree } = await send('Page.getFrameTree', {}, sessionId);
     await send('Page.setDocumentContent', { frameId: frameTree.frame.id, html: html(styles) }, sessionId);
-    for (const system of MODES) {
-      await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: system }] }, sessionId);
-      for (const rootMode of [null, ...MODES]) {
-        await send('Runtime.evaluate', { expression: rootMode ? `document.documentElement.dataset.mode = '${rootMode}'` : 'delete document.documentElement.dataset.mode' }, sessionId);
-        for (const theme of themes)
-          for (const nesting of nestings) {
-            total++;
-            const { result } = await send('Runtime.evaluate', { expression: pageScript(theme, nesting), returnByValue: true }, sessionId);
-            const r = result.value;
-            if (r.diff.length && !accept(r)) {
-              const tree = [`html${rootMode ? `[${rootMode}]` : ''}`, ...(nesting.outer ? ['other-theme[light]'] : []), ...nesting.wrap.map((w) => (w === '-' ? 'div' : w)), `${theme}${nesting.self ? `[${nesting.self}]` : ''}`, ...(nesting.child ? [nesting.child] : [])].join(' > ');
-              failures.push(`${label} system:${system}  ${tree}  expected ${theme}/${r.mode}; differs: ${r.diff.join(', ')}`);
+    for (const width of WIDTHS) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
+      for (const system of MODES) {
+        await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: system }] }, sessionId);
+        for (const rootMode of [null, ...MODES]) {
+          await send('Runtime.evaluate', { expression: rootMode ? `document.documentElement.dataset.mode = '${rootMode}'` : 'delete document.documentElement.dataset.mode' }, sessionId);
+          for (const theme of themes)
+            for (const nesting of nestings) {
+              total++;
+              const { result } = await send('Runtime.evaluate', { expression: pageScript(theme, nesting), returnByValue: true }, sessionId);
+              const r = result.value;
+              const tree = () => [`html${rootMode ? `[${rootMode}]` : ''}`, ...(nesting.outer ? ['other-theme[light]'] : []), ...nesting.wrap.map((w) => (w === '-' ? 'div' : w)), `${theme}${nesting.self ? `[${nesting.self}]` : ''}`, ...(nesting.child ? [nesting.child] : [])].join(' > ');
+              if (r.diff.length && !accept(r)) failures.push(`${label} system:${system}  width:${width}  ${tree()}  expected ${theme}/${r.mode}; differs: ${r.diff.join(', ')}`);
+              // aliases: no exemption (old and new are in the same blocks)
+              for (const [o, ov, n, nv] of r.alias) failures.push(`alias ${label} system:${system}  width:${width}  ${tree()}  ${o} (${ov}) ≠ ${n} (${nv})`);
             }
-          }
+        }
       }
     }
   };
@@ -195,4 +242,7 @@ if (failures.length) {
   console.error(`\ncheck:theme-nesting: ${failures.length} of ${total} case(s) failed`);
   process.exit(1);
 }
-console.log(`check:theme-nesting: ${total} cases passed (${themes.join(' / ')}; with @scope and the fallback without it)`);
+console.log(
+  `check:theme-nesting: ${total} cases passed (${themes.join(' / ')}; widths ${WIDTHS.join(' / ')}px; with @scope and the fallback without it); ` +
+    `aliases: ${tokenAliases.length} pairs equal in ${blockCount} blocks and in every case`,
+);

@@ -1,5 +1,7 @@
 // Entry: @nature-fusion/design-system/effects (Beta)
-export { pointerFollow, usePointerFollow, POINTER_FOLLOW_OFF } from './pointerFollow';
+export { pointerFollow, usePointerFollow, POINTER_FOLLOW_OFF, motionOffQueries } from './pointerFollow';
+export { isMotionPaused, subscribeMotionPaused } from '../components/MotionPreference/motionPause';
+export type { MotionOffQuery } from '../components/MotionPreference/motionPause';
 export type { PointerFollowOptions, PointerState } from './pointerFollow';
 export { particleField, useParticleField, glowSprite } from './particleField';
 export type { FieldState, ParticleField, ParticleFieldOptions } from './particleField';

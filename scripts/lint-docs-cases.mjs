@@ -20,6 +20,12 @@ export const cases = [
     expect: [],
   },
   {
+    name: '観察ノートの内：理由（Material）',
+    file: 'site/src/pages/styles/material.mdx',
+    src: '<ObservationNote>\n  <NoteWords>\n    霧は光を散らすので、縁だけが明るく見える。\n  </NoteWords>\n</ObservationNote>\n',
+    expect: [],
+  },
+  {
     name: '観察ノートの外：理由',
     file: 'site/src/pages/themes/ocean.mdx',
     src: '<ObservationNote>\n  <NoteWords>深い海</NoteWords>\n</ObservationNote>\n\n影の向きを区別しやすくなる。\n',

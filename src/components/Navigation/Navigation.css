@@ -1,12 +1,12 @@
 .nf-navigation { font-family: var(--nf-font-family-base); }
 .nf-navigation__list {
-  display: flex; gap: var(--nf-spacing-component-xs);
+  display: flex; gap: var(--nf-space-component-xs);
   margin: 0; padding: 0; list-style: none;
 }
 .nf-navigation[data-placement='drawer'] .nf-navigation__list { flex-direction: column; }
 .nf-navigation__link {
   position: relative; box-sizing: border-box; display: flex; align-items: center; min-height: 48px;
-  padding: 0 var(--nf-spacing-component-l);
+  padding: 0 var(--nf-space-component-l);
   border-radius: var(--nf-shape-corner-s);
   color: inherit; text-decoration: none;
   font-size: var(--nf-typescale-label-lg-size);
@@ -26,8 +26,8 @@
   background: var(--nf-color-primary-fill);
 }
 .nf-navigation[data-placement='bar'] .nf-navigation__link:is([aria-current='page'], [aria-current='location'])::after {
-  left: var(--nf-spacing-component-l); right: var(--nf-spacing-component-l); bottom: var(--nf-spacing-component-xs); height: var(--nf-component-indicator);
+  left: var(--nf-space-component-l); right: var(--nf-space-component-l); bottom: var(--nf-space-component-xs); height: var(--nf-size-indicator);
 }
 .nf-navigation[data-placement='drawer'] .nf-navigation__link:is([aria-current='page'], [aria-current='location'])::after {
-  left: 0; top: var(--nf-spacing-component-m); bottom: var(--nf-spacing-component-m); width: var(--nf-component-indicator);
+  left: 0; top: var(--nf-space-component-m); bottom: var(--nf-space-component-m); width: var(--nf-size-indicator);
 }

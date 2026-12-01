@@ -27,6 +27,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Standard: Story = { args: { variant: 'standard' } };
 export const Ocean: Story = { args: { variant: 'ocean' }, globals: { theme: 'ocean' } };
+export const StandardMaterial: Story = { args: { variant: 'standard', material: true } };
 export const ThemeDefault: Story = {};
 export const SP: Story = { globals: { viewport: { value: 'sp' } } };
 export const DrawerActions: Story = {

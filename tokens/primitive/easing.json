@@ -1,5 +1,5 @@
 {
-  "$description": "Primitive easing curves (cubic-bezier). Use via semantic motion.",
+  "$description": "Primitive easing curves (cubic-bezier; spring-* = linear() approximation of a damped spring, cubic-bezier fallback where linear() is not supported). Use via semantic motion.",
   "easing": {
     "$type": "cubicBezier",
     "linear": { "$value": "cubic-bezier(0, 0, 1, 1)" },
@@ -8,6 +8,11 @@
     "in-out": { "$value": "cubic-bezier(0.4, 0, 0.2, 1)" },
     "out-gentle": { "$value": "cubic-bezier(0.05, 0.7, 0.1, 1)" },
     "out-buoyant": { "$value": "cubic-bezier(0.3, 1.6, 0.5, 1)" },
-    "in-out-gentle": { "$value": "cubic-bezier(0.45, 0, 0.25, 1)" }
+    "in-out-gentle": { "$value": "cubic-bezier(0.45, 0, 0.25, 1)" },
+    "spring-buoyant": {
+      "$description": "Damped spring: damping ratio 0.5, natural frequency 10 rad per duration. Rises, overshoots 16%, sinks 2.6% below, settles. 25 samples.",
+      "$value": "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)",
+      "$extensions": { "nature-fusion": { "fallback": "{easing.out-buoyant}" } }
+    }
   }
 }

@@ -11,7 +11,7 @@
 
 /* Form field: label / description / error */
 .nf-field {
-  display: flex; flex-direction: column; gap: var(--nf-spacing-component-xs);
+  display: flex; flex-direction: column; gap: var(--nf-space-component-xs);
   font-family: var(--nf-font-family-base);
 }
 .nf-field__label {
@@ -32,8 +32,8 @@
 
 /* Box used by text field and select trigger */
 .nf-control {
-  box-sizing: border-box; width: 100%; min-height: var(--nf-component-control-m);
-  padding: 0 var(--nf-spacing-component-l);
+  box-sizing: border-box; width: 100%; min-height: var(--nf-size-control-m);
+  padding: 0 var(--nf-space-component-l);
   background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
   border: 1px solid var(--nf-color-outline); border-radius: var(--nf-shape-control);
   font: inherit;

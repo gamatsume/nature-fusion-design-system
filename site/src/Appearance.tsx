@@ -2,6 +2,8 @@ import { useEffect, useId, useLayoutEffect, useState, type ReactNode } from 'rea
 import { Popover } from '@base-ui/react/popover';
 import { themeDefinitions } from '@nf/themes';
 import { breakpoints, themeNames, type Mode, type ThemeName } from '@nf/tokens';
+import { useMotionPreference } from '@nf/components/MotionPreference';
+import { MonitorIcon, MoonIcon, SunIcon } from '@nf/icons';
 
 export type ModeChoice = Mode | 'system';
 const MODE_KEY = 'nf-mode';
@@ -51,20 +53,10 @@ export function SwitchWithoutTransition({ mode, theme }: { mode: ModeChoice; the
   return null;
 }
 
-const icon = (d: string) => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d={d} />
-  </svg>
-);
-
-const modeChoices: { value: ModeChoice; label: string; icon: ReactNode }[] = [
-  {
-    value: 'light',
-    label: 'ライト',
-    icon: icon('M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'),
-  },
-  { value: 'dark', label: 'ダーク', icon: icon('M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z') },
-  { value: 'system', label: 'システム', icon: icon('M3 5h18v11H3zM8 20h8M12 16v4') },
+const modeChoices: { value: ModeChoice; label: string; Icon: typeof SunIcon }[] = [
+  { value: 'light', label: 'ライト', Icon: SunIcon },
+  { value: 'dark', label: 'ダーク', Icon: MoonIcon },
+  { value: 'system', label: 'システム', Icon: MonitorIcon },
 ];
 
 /** Light / dark / system. Disabled while the theme is fixed to one mode. */
@@ -86,7 +78,7 @@ export function ModeSwitch({ mode, theme, onChange }: { mode: ModeChoice; theme:
             disabled={!!fixed}
             onClick={() => onChange(c.value)}
           >
-            {c.icon}
+            <c.Icon size={20} filled={current === c.value} />
           </button>
         ))}
       </div>
@@ -109,6 +101,38 @@ export function ThemeSwitch({ theme, onChange }: { theme: ThemeName; onChange: (
           {themeDefinitions[name].label}
         </button>
       ))}
+    </div>
+  );
+}
+
+/** Motion: runs / paused (the page-wide pause, saved like MotionPauseToggle). Same look as the theme switch. */
+/** True when the OS asks for reduced motion. False on the server and before mount. */
+function useOsReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+  return reduced;
+}
+
+export function MotionSwitch() {
+  const { paused, setPaused } = useMotionPreference();
+  const osReduced = useOsReducedMotion();
+  return (
+    <div className="site-motion">
+      <div className="site-theme" data-text role="group" aria-label="動き">
+        <button type="button" aria-pressed={!paused} onClick={() => setPaused(false)}>
+          動く
+        </button>
+        <button type="button" aria-pressed={paused} onClick={() => setPaused(true)}>
+          止める
+        </button>
+      </div>
+      {osReduced && <p className="site-motion__note">OS の設定で、動きは減らされています</p>}
     </div>
   );
 }
@@ -143,7 +167,7 @@ export function AppearancePopover({
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger className="site-appearance__trigger" aria-label={`表示：${definition.label}・${modeLabel[shown]}`}>
         <span aria-hidden="true">{definition.label}</span>
-        {choice.icon}
+        <choice.Icon size={20} />
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner side="bottom" align="end" sideOffset={8} className="site-appearance__positioner">
@@ -156,6 +180,10 @@ export function AppearancePopover({
             <div className="site-appearance__row">
               <span className="site-appearance__label" aria-hidden="true">モード</span>
               <ModeSwitch mode={mode} theme={theme} onChange={onModeChange} />
+            </div>
+            <div className="site-appearance__row">
+              <span className="site-appearance__label" aria-hidden="true">動き</span>
+              <MotionSwitch />
             </div>
           </Popover.Popup>
         </Popover.Positioner>

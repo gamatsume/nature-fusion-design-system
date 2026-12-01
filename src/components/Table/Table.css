@@ -11,13 +11,13 @@
 .nf-table__table[data-full] { width: 100%; }
 .nf-table__caption {
   caption-side: top; text-align: left;
-  padding-bottom: var(--nf-spacing-component-s);
+  padding-bottom: var(--nf-space-component-s);
   color: var(--nf-color-on-surface-variant);
   font-size: var(--nf-typescale-body-sm-size);
   line-height: var(--nf-typescale-body-sm-line-height);
 }
 .nf-table :is(th, td) {
-  padding: var(--nf-spacing-component-s) var(--nf-spacing-component-m);
+  padding: var(--nf-space-component-s) var(--nf-space-component-m);
   text-align: left; vertical-align: baseline;
   border-bottom: 1px solid var(--nf-color-outline-variant);
 }
@@ -44,5 +44,5 @@
 .nf-table [data-width='fit'] { width: 1%; white-space: nowrap; }
 .nf-table[data-sticky] thead th { position: sticky; top: 0; z-index: 1; }
 .nf-table[data-zebra] tbody tr:nth-child(even) > * { background: var(--nf-color-table-stripe); }
-.nf-table[data-zebra] :is(th, td):first-child { padding-left: var(--nf-spacing-component-s); }
-.nf-table[data-zebra] :is(th, td):last-child { padding-right: var(--nf-spacing-component-s); }
+.nf-table[data-zebra] :is(th, td):first-child { padding-left: var(--nf-space-component-s); }
+.nf-table[data-zebra] :is(th, td):last-child { padding-right: var(--nf-space-component-s); }

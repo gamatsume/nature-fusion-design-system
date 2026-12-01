@@ -48,6 +48,7 @@ const ref = useReveal<HTMLDivElement>();
 | 動き | Motion `surface`：不透明度 0 → 1、`--nf-motion-surface-distance` 下から |
 | ページ内リンクの移動後 | 画面内のものはすぐ表示 |
 | `prefers-reduced-motion: reduce` | 動きなしで表示 |
+| `<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)） | 最初から表示 |
 | JavaScript なし・IntersectionObserver なし | 最初から表示 |
 | サーバーでの描画 | 隠した状態で出力（`data-shown` なし）。表示はブラウザで |
 
@@ -65,4 +66,5 @@ const ref = useReveal<HTMLDivElement>();
 |---|---|---|
 | 隠れている間 | 不透明度だけを変える。読み上げ・フォーカスの対象のまま | 1.3.2 |
 | 動き | Motion `surface` だけ。`prefers-reduced-motion: reduce` では動きなしで表示 | 2.3.3（AAA） |
+| 一時停止 | `<html data-motion="paused">` で最初から表示 | 2.2.2 |
 | JavaScript なし | 最初から表示（`scripting: enabled` のときだけ隠す） | — |

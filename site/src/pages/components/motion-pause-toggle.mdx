@@ -1,0 +1,131 @@
+---
+principles: [2]
+from: [/components/button, /effects/overview]
+aliases: [動きを止める, 一時停止, アニメーションの停止, モーションの停止]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, Usage } from '../../docs';
+import { MotionPauseToggle } from '@nf/components/MotionPreference';
+
+export const code = `
+<MotionPreference storageKey="nf-motion">
+  <MotionPauseToggle />
+</MotionPreference>
+`;
+
+<PageHeader title="Motion Pause Toggle" status="beta" lead="ページの動きの一時停止と保存。" />
+
+<Preview code={code}>
+  <MotionPauseToggle />
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage use={['Effect・ループのアニメーションを置くページのヘッダー・表示の設定']} avoid={['動画・音声の再生（それぞれの再生ボタン）', 'Mode・Theme の切り替え']} />
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Button](/components/button) | 土台 |
+| [Mode Toggle](/dashboard/mode-toggle) | 同じ方式（`<html>` の属性・保存・CSS のラベル）で light / dark |
+| [Effects](/effects/overview#共通ルール) | 止める対象 |
+| [Reveal](/components/reveal) | 止めると最初から表示 |
+
+### 根拠
+
+- WCAG 2.2.2 は、5秒より長く自動で動くものに、ページ上で止める手段を求める。OS の動きを減らす設定だけでは足りない。
+- 止め方は reduced-motion と同じにする。止めた状態の見え方を1つにして、確かめる範囲を増やさない。
+
+参考：[WCAG Understanding 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
+
+## 使い方
+
+### 動き
+
+| 項目 | 定義 |
+|---|---|
+| 状態 | `<html data-motion="paused">`（動いているときは属性なし） |
+| 保存 | `localStorage[storageKey]` = `"paused"`。動かすと削除 |
+| ラベル | CSS で出し分け（`[data-motion="paused"]` のとき「動かす」、それ以外は「動きを止める」）。サーバーとクライアントで同じ HTML |
+| 現在の状態 | クリックの時だけ `<html data-motion>` を読む |
+
+### 止まり方
+
+Effect・Reveal・ループする動きは reduced-motion と同じ。Motion のトークン（操作の動き）は変えない。
+
+| 対象 | 止めたとき |
+|---|---|
+| Effect（8種） | 出さない（`data-enabled` なし）。`still` の Effect は静止の1枚のまま |
+| プリミティブ | `pointerFollow`・`particleField`・`displacementField`・`pointerRipple` = 無効。`ambientTimer` = 出来事を出さない |
+| `allowReducedMotion` | 解除しない（止める操作が優先） |
+| [Reveal](/components/reveal) | 最初から表示 |
+| Komorebi の CSS アニメーション | なし |
+| Motion トークン（UI の遷移） | 変えない |
+
+### MotionPreference
+
+保存キーを決めるコンテキスト。
+
+| 項目 | 定義 |
+|---|---|
+| マウント時 | 保存した値を `<html data-motion>` へ（描画前スクリプトがないとき） |
+| 別のタブ | `storage` イベントで同じ状態に |
+| なし | `MotionPauseToggle` は `nf-motion` を使う |
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `storageKey` | `string` | `'nf-motion'` | 保存キー |
+| `children` | `ReactNode` | — | 中身 |
+
+### 描画前スクリプト
+
+`motionScript()` = 保存した選択を描画前に `<html data-motion>` へ。入口 = `@nature-fusion/design-system/server`（[Mode Toggle](/dashboard/mode-toggle#描画前スクリプト) と同じ）。
+
+```tsx
+import { modeScript, motionScript } from '@nature-fusion/design-system/server';
+
+// <head> の中
+<script dangerouslySetInnerHTML={{ __html: modeScript() + ';' + motionScript() }} />
+```
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `storageKey` | `string` | `'nf-motion'` | 保存キー |
+
+### フック・関数
+
+| 名前 | 定義 |
+|---|---|
+| `useMotionPaused()` | 止まっているか。サーバーと hydration の間は `false` |
+| `useMotionPreference(storageKey?)` | `{ paused, setPaused, toggle }` |
+| `setMotionPaused(paused, storageKey?)` | 属性を付け外しして保存。`storageKey = null` で保存しない |
+| `isMotionPaused()` / `subscribeMotionPaused(fn)` | 今の状態 / 変化の通知（React なし。`/effects` からも） |
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `storageKey` | `string` | MotionPreference のキー、なければ `'nf-motion'` | 保存キー |
+| `pauseLabel` | `ReactNode` | `'動きを止める'` | 動いているときのラベル |
+| `playLabel` | `ReactNode` | `'動かす'` | 止まっているときのラベル |
+| `onPausedChange` | `(paused) => void` | — | 切り替えの後 |
+
+その他の props：[Button](/components/button)（`variant` 既定 `secondary`、`size` 既定 Theme の既定）
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 止める手段 | ページ上のボタン1つで、5秒より長く自動で動く Effect・アニメーションを止める。再読込の後も止まったまま | 2.2.2 |
+| 名前・役割 | `<button>`（[Button](/components/button)）。名前 = 押したときの動作（「動きを止める」/「動かす」）。表示していない方のラベルは `display: none` で名前に入らない。`aria-pressed` は付けない（名前が変わるため） | 4.1.2・2.5.3 |
+| キーボード・フォーカス・大きさ | Button と同じ | 2.1.1・2.4.7・2.5.8 |
+
+| 使う側 | 定義 |
+|---|---|
+| 置く場所 | Effect・ループのアニメーションを置くページ。ヘッダーか表示の設定の中 |
+| 描画前スクリプト | 保存した選択を最初の描画から反映するときは `motionScript()` |
+| 独自のアニメーション | `[data-motion="paused"]` で止める（Effect と Reveal は対応済み） |

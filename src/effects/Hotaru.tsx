@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { defineEffect, defineParams, withDefaults, type EffectProps } from './params';
+import { defineEffect, defineParams, lightGain, withDefaults, type EffectProps } from './params';
 import { glowSprite, useParticleField, type FieldState } from './particleField';
 import './effects.css';
 
@@ -56,7 +56,7 @@ const flash = (phase: number) => {
 };
 
 /**
- * 蛍 (Hotaru): lights drift and slowly blink; they come to the pointer and circle it.
+ * 蛍 (Hotaru): lights drift and slowly blink; they come to the pointer and circle it. Brightness follows --nf-light-intensity.
  * Blinks pull each other into step (sync), like Genji fireflies. particleField + pointerFollow. Decorative.
  */
 export function Hotaru({ className, allowTouch, allowReducedMotion, demo, still, ...props }: HotaruProps) {
@@ -147,7 +147,8 @@ export function Hotaru({ className, allowTouch, allowReducedMotion, demo, still,
     },
     draw: (ctx, p, f) => {
       if (!halo || !core) return;
-      const b = p.glow;
+      // the theme's light intensity (Light): ≤ 1, so the contrast below stays the strongest case
+      const b = p.glow * lightGain(f.light);
       const hr = 22 * v.size * (0.6 + 0.4 * b);
       ctx.globalAlpha = Math.min(1, HALO * b * v.opacity * gain(f.mode));
       ctx.drawImage(halo, p.x - hr, p.y - hr, hr * 2, hr * 2);

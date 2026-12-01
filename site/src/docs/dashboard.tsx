@@ -87,7 +87,7 @@ export function DateGridPickSample() {
   return (
     <div style={{ width: '100%', maxWidth: 280 }}>
       <DateGrid year={2026} month={11} values={month} caption="11月の朝の散歩" today={30} onPickDay={setDay} selectedDay={day ?? undefined} />
-      <p role="status" style={{ margin: 'var(--nf-spacing-component-s) 0 0', fontSize: 'var(--nf-typescale-body-sm-size)', color: 'var(--nf-color-on-surface-variant)' }}>
+      <p role="status" style={{ margin: 'var(--nf-space-component-s) 0 0', fontSize: 'var(--nf-typescale-body-sm-size)', color: 'var(--nf-color-on-surface-variant)' }}>
         {level ? `選んだ日：11月${day}日（${levelText[level]}）` : '印のある日を選ぶ'}
       </p>
     </div>
@@ -114,7 +114,7 @@ export function ActivityGridPickSample() {
   return (
     <div style={{ width: '100%', minWidth: 0 }}>
       <ActivityGrid end="2026-11-30" today="2026-11-30" weekStart={1} values={activityValues} max={1} caption="直近17週間の記録" formatValue={pct} onPick={(d) => setDay(d)} selected={day} />
-      <p role="status" style={{ margin: 'var(--nf-spacing-component-s) 0 0', fontSize: 'var(--nf-typescale-body-sm-size)', color: 'var(--nf-color-on-surface-variant)' }}>
+      <p role="status" style={{ margin: 'var(--nf-space-component-s) 0 0', fontSize: 'var(--nf-typescale-body-sm-size)', color: 'var(--nf-color-on-surface-variant)' }}>
         {day ? `選んだ日：${Number(day.slice(5, 7))}月${Number(day.slice(8))}日（${pct(activityValues[day] ?? null)}）` : '記録のある日を選ぶ'}
       </p>
     </div>
@@ -133,9 +133,9 @@ export function DateGridStatesSample() {
     { label: '選択＋今日＋フォーカス', selected: true, today: true, focus: true },
   ];
   return (
-    <ul className="nf-date-grid" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--nf-spacing-s)', margin: 0, padding: 0, listStyle: 'none' }}>
+    <ul className="nf-date-grid" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--nf-space-s)', margin: 0, padding: 0, listStyle: 'none' }}>
       {states.map((st) => (
-        <li key={st.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--nf-spacing-component-s)', minWidth: 48 }}>
+        <li key={st.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--nf-space-component-s)', minWidth: 48 }}>
           <span
             className="nf-date-grid__mark nf-date-grid__pick"
             data-level="full"

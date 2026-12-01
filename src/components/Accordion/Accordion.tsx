@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
 import { cx } from '../_shared/cx';
-import { ChevronDownIcon } from '../_shared/icons';
+import { ChevronDownIcon } from '../../icons';
 import './Accordion.css';
 
 export interface AccordionProps extends Omit<ComponentPropsWithoutRef<typeof BaseAccordion.Root>, 'className'> {

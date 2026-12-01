@@ -1,18 +1,19 @@
 import { useEffect, useState, type RefObject } from 'react';
 import type { MotionName } from '../tokens';
+import { motionPausedQuery, type MotionOffQuery } from '../components/MotionPreference/motionPause';
 
 export interface PointerFollowOptions {
   /** Motion set whose duration sets the lag. Default: current. */
   follow?: MotionName;
   /** Motion set for a second, slower point (afterglow): --nf-pointer-trail-x / -y. Omit = none. */
   trail?: MotionName;
-  /** Called when the effect turns on / off (reduced motion, touch, unsupported). */
+  /** Called when the effect turns on / off (reduced motion, touch, the page's motion pause, unsupported). */
   onEnabledChange?: (enabled: boolean) => void;
   /** Called with the smoothed position (px, relative to the element) whenever it changes. */
   onPointer?: (state: PointerState) => void;
   /** Also runs on touch devices; a touch drag counts as the pointer. Default false. */
   allowTouch?: boolean;
-  /** Also runs under prefers-reduced-motion. Default false. */
+  /** Also runs under prefers-reduced-motion. Default false. The page's motion pause still stops it. */
   allowReducedMotion?: boolean;
   /** A virtual pointer drifts over the element along a slow path; the real pointer is ignored (previews). */
   demo?: boolean;
@@ -30,6 +31,17 @@ export interface PointerState {
 /** Media queries that turn pointer effects off. */
 export const POINTER_FOLLOW_OFF = ['(prefers-reduced-motion: reduce)', '(pointer: coarse)'] as const;
 
+/**
+ * What turns a primitive off: the media queries of POINTER_FOLLOW_OFF (unless allowed) and the page's
+ * motion pause (<html data-motion="paused">, MotionPauseToggle), which no option lifts.
+ */
+export function motionOffQueries({ allowReducedMotion = false, allowTouch = false }: { allowReducedMotion?: boolean; allowTouch?: boolean } = {}): MotionOffQuery[] {
+  return [
+    ...POINTER_FOLLOW_OFF.filter((q) => (q.includes('reduced') ? !allowReducedMotion : !allowTouch)).map((q) => window.matchMedia(q)),
+    motionPausedQuery(),
+  ];
+}
+
 const SETTLE_PX = 0.5;
 const FALLBACK_MS = 200;
 
@@ -38,7 +50,7 @@ const FALLBACK_MS = 200;
  *   --nf-pointer-x / --nf-pointer-y  position in px, relative to the element
  *   --nf-pointer-active              1 while the pointer is over the element, else 0
  *   --nf-pointer-trail-x / -y        (with `trail`) a slower point following the first one
- * The lag = duration of `--nf-motion-{follow}-duration`. Off under reduced motion and on touch devices.
+ * The lag = duration of `--nf-motion-{follow}-duration`. Off under reduced motion, on touch devices and while motion is paused.
  * Returns a cleanup function.
  */
 export function pointerFollow(
@@ -46,7 +58,7 @@ export function pointerFollow(
   { follow = 'current', trail, onEnabledChange, onPointer, allowTouch = false, allowReducedMotion = false, demo = false, still = false }: PointerFollowOptions = {},
 ): () => void {
   if (typeof window === 'undefined' || !window.matchMedia) return () => {};
-  const offQueries = still ? [] : POINTER_FOLLOW_OFF.filter((q) => (q.includes('reduced') ? !allowReducedMotion : !allowTouch)).map((q) => window.matchMedia(q));
+  const offQueries = still ? [] : motionOffQueries({ allowReducedMotion, allowTouch });
   let active = false;
   const style = element.style;
 

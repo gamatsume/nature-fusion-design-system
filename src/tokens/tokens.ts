@@ -230,6 +230,38 @@ export const ref = {
       "35": "#4F5350"
     }
   },
+  "dimension": {
+    "2": "2px",
+    "4": "4px",
+    "6": "6px",
+    "8": "8px",
+    "12": "12px",
+    "14": "14px",
+    "16": "16px",
+    "20": "20px",
+    "24": "24px",
+    "28": "28px",
+    "32": "32px",
+    "36": "36px",
+    "40": "40px",
+    "44": "44px",
+    "48": "48px",
+    "52": "52px",
+    "64": "64px",
+    "84": "84px",
+    "104": "104px",
+    "136": "136px",
+    "140": "140px",
+    "168": "168px",
+    "212": "212px",
+    "220": "220px",
+    "360": "360px",
+    "560": "560px",
+    "960": "960px",
+    "1200": "1200px",
+    "1440": "1440px",
+    "1600": "1600px"
+  },
   "duration": {
     "0": "0ms",
     "100": "100ms",
@@ -249,7 +281,8 @@ export const ref = {
     "in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
     "out-gentle": "cubic-bezier(0.05, 0.7, 0.1, 1)",
     "out-buoyant": "cubic-bezier(0.3, 1.6, 0.5, 1)",
-    "in-out-gentle": "cubic-bezier(0.45, 0, 0.25, 1)"
+    "in-out-gentle": "cubic-bezier(0.45, 0, 0.25, 1)",
+    "spring-buoyant": "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)"
   },
   "font-family": {
     "latin": [
@@ -260,13 +293,19 @@ export const ref = {
     ]
   },
   "font-size": {
+    "11": "11px",
     "12": "12px",
     "13": "13px",
     "14": "14px",
+    "15": "15px",
     "16": "16px",
+    "18": "18px",
+    "20": "20px",
     "21": "21px",
     "24": "24px",
     "32": "32px",
+    "40": "40px",
+    "48": "48px",
     "64": "64px",
     "96": "96px",
     "192": "192px"
@@ -288,6 +327,7 @@ export const ref = {
     "120": 1.2,
     "130": 1.3,
     "140": 1.4,
+    "145": 1.45,
     "150": 1.5,
     "160": 1.6,
     "170": 1.7
@@ -301,14 +341,7 @@ export const ref = {
     "16": "16px",
     "9999": "9999px"
   },
-  "size": {
-    "140": "140px",
-    "360": "360px",
-    "960": "960px",
-    "1200": "1200px",
-    "1440": "1440px",
-    "1600": "1600px"
-  },
+  /** @deprecated V1 alias of `ref.dimension`. Removed in V2. */
   "spacing": {
     "2": "2px",
     "4": "4px",
@@ -328,6 +361,15 @@ export const ref = {
     "168": "168px",
     "212": "212px",
     "220": "220px"
+  },
+  /** @deprecated V1 alias of `ref.dimension`. Removed in V2. */
+  "size": {
+    "140": "140px",
+    "360": "360px",
+    "960": "960px",
+    "1200": "1200px",
+    "1440": "1440px",
+    "1600": "1600px"
   }
 } as const;
 
@@ -561,32 +603,45 @@ export const tokens = {
     "focus-ring": {
       "light": "#211E55",
       "dark": "#DBCEFF"
+    },
+    "scene-light": {
+      "light": "#F7CCAB",
+      "dark": "color-mix(in oklab, #F1F1F1, #F7CCAB 12%)"
+    },
+    "scene-sky": {
+      "light": "color-mix(in oklab, color-mix(in oklab, #3A5A2F, #F7CCAB 65%) 52%, #FFFFFF)",
+      "dark": "color-mix(in oklab, #3A326E 55%, #151011)"
+    },
+    "scene-beam": {
+      "light": "color-mix(in oklab, #F7CCAB 22%, #FFFFFF)",
+      "dark": "color-mix(in oklab, color-mix(in oklab, #F1F1F1, #F7CCAB 12%) 20%, transparent)"
+    },
+    "scene-dust": {
+      "light": "#FFFFFF",
+      "dark": "color-mix(in oklab, color-mix(in oklab, #F1F1F1, #F7CCAB 12%) 75%, transparent)"
+    },
+    "scene-leaf": {
+      "light": "color-mix(in oklab, #3A5A2F 30%, transparent)",
+      "dark": "color-mix(in oklab, #151011 70%, transparent)"
+    },
+    "scene-earth": {
+      "light": "color-mix(in oklab, #3A5A2F 12%, #D4D4D4)",
+      "dark": "color-mix(in oklab, #B9DFAC 12%, #525152)"
+    },
+    "scene-glint": {
+      "light": "#FFFFFF",
+      "dark": "#F1F1F1"
     }
   },
-  "component": {
-    "indicator": "3px",
-    "control-s": "36px",
-    "control-m": "48px",
-    "control-item": "44px",
-    "drawer-width": "360px",
-    "hero-height": "88vh",
-    "hero-max-height": "960px",
-    "header-blur": "12px",
-    "footer-column-min": "140px",
-    "effect-glow": "280px",
-    "effect-afterglow": "200px",
-    "effect-reveal": "170px",
-    "effect-reveal-trail": "120px"
-  },
   "elevation": {
-    "level0": "0 0px 0px rgb(0 0 0 / 0)",
+    "level0": "0px 0px 0px rgb(0 0 0 / 0)",
     "level1": {
-      "light": "0 4px 16px rgb(0 0 0 / 0.14)",
-      "dark": "0 4px 16px rgb(0 0 0 / 0.4)"
+      "light": "2px 4px 16px rgb(0 0 0 / 0.14)",
+      "dark": "2px 4px 16px rgb(0 0 0 / 0.4)"
     },
     "level2": {
-      "light": "0 10px 40px rgb(0 0 0 / 0.182)",
-      "dark": "0 10px 40px rgb(0 0 0 / 0.52)"
+      "light": "5px 9px 40px rgb(0 0 0 / 0.182)",
+      "dark": "5px 9px 40px rgb(0 0 0 / 0.52)"
     }
   },
   "font-family": {
@@ -623,6 +678,13 @@ export const tokens = {
     },
     "max-width": "1200px"
   },
+  "layer": {
+    "sticky": 40,
+    "header": 50,
+    "overlay": 100,
+    "dialog": 101,
+    "popover": 110
+  },
   "letter-spacing": {
     "tight": "-0.02em",
     "normal": "0em",
@@ -638,32 +700,48 @@ export const tokens = {
     },
     "softness": 1
   },
+  "material": {
+    "blur": "12px",
+    "opacity": {
+      "light": "86%",
+      "dark": "80%"
+    },
+    "edge-color": {
+      "light": "#FFFFFF",
+      "dark": "color-mix(in oklab, #F1F1F1 22%, transparent)"
+    },
+    "edge": {
+      "light": "inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 #FFFFFF",
+      "dark": "inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, #F1F1F1 22%, transparent)"
+    },
+    "scrim-blur": "2px"
+  },
   "motion": {
     "shimmer": {
       "duration": "150ms",
       "easing": "cubic-bezier(0.2, 0, 0, 1)",
       "distance": "0px",
-      "from": "0 0px 0px rgb(0 0 0 / 0)",
-      "to": "0 0px 0px rgb(0 0 0 / 0)"
+      "from": "0px 0px 0px rgb(0 0 0 / 0)",
+      "to": "0px 0px 0px rgb(0 0 0 / 0)"
     },
     "surface": {
       "duration": "200ms",
       "easing": "cubic-bezier(0.2, 0, 0, 1)",
       "distance": "4px",
-      "from": "0 0px 0px rgb(0 0 0 / 0)",
+      "from": "0px 0px 0px rgb(0 0 0 / 0)",
       "to": {
-        "light": "0 4px 16px rgb(0 0 0 / 0.14)",
-        "dark": "0 4px 16px rgb(0 0 0 / 0.4)"
+        "light": "2px 4px 16px rgb(0 0 0 / 0.14)",
+        "dark": "2px 4px 16px rgb(0 0 0 / 0.4)"
       }
     },
     "swell": {
       "duration": "250ms",
       "easing": "cubic-bezier(0.2, 0, 0, 1)",
       "distance": "16px",
-      "from": "0 0px 0px rgb(0 0 0 / 0)",
+      "from": "0px 0px 0px rgb(0 0 0 / 0)",
       "to": {
-        "light": "0 10px 40px rgb(0 0 0 / 0.182)",
-        "dark": "0 10px 40px rgb(0 0 0 / 0.52)"
+        "light": "5px 9px 40px rgb(0 0 0 / 0.182)",
+        "dark": "5px 9px 40px rgb(0 0 0 / 0.52)"
       }
     },
     "settle": {
@@ -671,17 +749,17 @@ export const tokens = {
       "easing": "cubic-bezier(0.4, 0, 1, 1)",
       "distance": "4px",
       "from": {
-        "light": "0 4px 16px rgb(0 0 0 / 0.14)",
-        "dark": "0 4px 16px rgb(0 0 0 / 0.4)"
+        "light": "2px 4px 16px rgb(0 0 0 / 0.14)",
+        "dark": "2px 4px 16px rgb(0 0 0 / 0.4)"
       },
-      "to": "0 0px 0px rgb(0 0 0 / 0)"
+      "to": "0px 0px 0px rgb(0 0 0 / 0)"
     },
     "current": {
       "duration": "200ms",
       "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
       "distance": "0px",
-      "from": "0 0px 0px rgb(0 0 0 / 0)",
-      "to": "0 0px 0px rgb(0 0 0 / 0)"
+      "from": "0px 0px 0px rgb(0 0 0 / 0)",
+      "to": "0px 0px 0px rgb(0 0 0 / 0)"
     }
   },
   "opacity": {
@@ -702,7 +780,28 @@ export const tokens = {
     "button": "9999px",
     "inner": "4px"
   },
-  "spacing": {
+  "size": {
+    "indicator": "3px",
+    "control-xs": "36px",
+    "control-s": "36px",
+    "control-m": "48px",
+    "control-l": "48px",
+    "control-item": "44px",
+    "icon-xs": "16px",
+    "icon-s": "16px",
+    "icon-m": "20px",
+    "icon-l": "24px",
+    "drawer-width": "360px",
+    "dialog-width": "560px",
+    "hero-height": "88vh",
+    "hero-max-height": "960px",
+    "footer-column-min": "140px",
+    "effect-glow": "280px",
+    "effect-afterglow": "200px",
+    "effect-reveal": "170px",
+    "effect-reveal-trail": "120px"
+  },
+  "space": {
     "4xs": "4px",
     "3xs": "8px",
     "2xs": {
@@ -768,6 +867,16 @@ export const tokens = {
     }
   },
   "typescale": {
+    "display-xl": {
+      "size": {
+        "sp": "64px",
+        "tablet": "96px",
+        "pc": "192px",
+        "wide": "192px"
+      },
+      "line-height": 1.2,
+      "weight": 700
+    },
     "display-lg": {
       "size": {
         "sp": "64px",
@@ -808,6 +917,26 @@ export const tokens = {
       "line-height": 1.4,
       "weight": 700
     },
+    "headline-sm": {
+      "size": {
+        "sp": "24px",
+        "tablet": "32px",
+        "pc": "32px",
+        "wide": "32px"
+      },
+      "line-height": 1.4,
+      "weight": 700
+    },
+    "title-xl": {
+      "size": {
+        "sp": "21px",
+        "tablet": "24px",
+        "pc": "24px",
+        "wide": "24px"
+      },
+      "line-height": 1.5,
+      "weight": 700
+    },
     "title-lg": {
       "size": {
         "sp": "21px",
@@ -819,6 +948,11 @@ export const tokens = {
       "weight": 700
     },
     "title-md": {
+      "size": "21px",
+      "line-height": 1.5,
+      "weight": 700
+    },
+    "title-sm": {
       "size": "21px",
       "line-height": 1.5,
       "weight": 700
@@ -838,6 +972,11 @@ export const tokens = {
       "line-height": 1.7,
       "weight": 400
     },
+    "body-xs": {
+      "size": "14px",
+      "line-height": 1.7,
+      "weight": 400
+    },
     "label-lg": {
       "size": "16px",
       "line-height": 1.4,
@@ -852,7 +991,94 @@ export const tokens = {
       "size": "12px",
       "line-height": 1.4,
       "weight": 500
+    },
+    "label-xs": {
+      "size": "12px",
+      "line-height": 1.4,
+      "weight": 500
     }
+  },
+  /** @deprecated V1 alias of `tokens.space`. Removed in V2. */
+  "spacing": {
+    "4xs": "4px",
+    "3xs": "8px",
+    "2xs": {
+      "sp": "12px",
+      "tablet": "16px",
+      "pc": "16px",
+      "wide": "16px"
+    },
+    "xs": {
+      "sp": "20px",
+      "tablet": "24px",
+      "pc": "24px",
+      "wide": "24px"
+    },
+    "s": {
+      "sp": "32px",
+      "tablet": "32px",
+      "pc": "40px",
+      "wide": "40px"
+    },
+    "m": {
+      "sp": "52px",
+      "tablet": "52px",
+      "pc": "64px",
+      "wide": "64px"
+    },
+    "l": {
+      "sp": "64px",
+      "tablet": "84px",
+      "pc": "84px",
+      "wide": "84px"
+    },
+    "xl": {
+      "sp": "84px",
+      "tablet": "104px",
+      "pc": "104px",
+      "wide": "104px"
+    },
+    "2xl": {
+      "sp": "104px",
+      "tablet": "136px",
+      "pc": "136px",
+      "wide": "136px"
+    },
+    "3xl": {
+      "sp": "136px",
+      "tablet": "168px",
+      "pc": "168px",
+      "wide": "168px"
+    },
+    "4xl": {
+      "sp": "212px",
+      "tablet": "212px",
+      "pc": "220px",
+      "wide": "220px"
+    },
+    "component": {
+      "xs": "4px",
+      "s": "8px",
+      "m": "12px",
+      "l": "16px",
+      "xl": "24px"
+    }
+  },
+  /** @deprecated V1 alias of `tokens.size`. Removed in V2. */
+  "component": {
+    "control-s": "36px",
+    "control-m": "48px",
+    "control-item": "44px",
+    "indicator": "3px",
+    "drawer-width": "360px",
+    "hero-height": "88vh",
+    "hero-max-height": "960px",
+    "footer-column-min": "140px",
+    "effect-glow": "280px",
+    "effect-afterglow": "200px",
+    "effect-reveal": "170px",
+    "effect-reveal-trail": "120px",
+    "header-blur": "12px"
   }
 } as const;
 
@@ -1030,21 +1256,40 @@ export const themeTokens = {
       "focus-ring": {
         "light": "#3A5A2F",
         "dark": "#9FC390"
+      },
+      "scene-light": {
+        "light": "#D5FBC8",
+        "dark": "#234318"
+      },
+      "scene-sky": {
+        "light": "color-mix(in oklab, #D5FBC8 60%, #F9F9F9)",
+        "dark": "color-mix(in oklab, #234318 60%, #141614)"
+      },
+      "scene-beam": {
+        "light": "color-mix(in oklab, #F7CCAB 22%, #FFFFFF)",
+        "dark": "color-mix(in oklab, #234318 20%, transparent)"
+      },
+      "scene-dust": {
+        "light": "#FFFFFF",
+        "dark": "color-mix(in oklab, #234318 75%, transparent)"
+      },
+      "scene-leaf": {
+        "light": "color-mix(in oklab, #3A5A2F 38%, transparent)",
+        "dark": "color-mix(in oklab, #9FC390 38%, transparent)"
+      },
+      "scene-earth": {
+        "light": "color-mix(in oklab, #3A5A2F 6%, #F1F1F1)",
+        "dark": "color-mix(in oklab, #9FC390 6%, #383C39)"
       }
-    },
-    "component": {
-      "control-s": "28px",
-      "control-m": "32px",
-      "control-item": "32px"
     },
     "elevation": {
       "level1": {
-        "light": "0 2px 8px rgb(0 0 0 / 0.09)",
-        "dark": "0 2px 8px rgb(0 0 0 / 0.288)"
+        "light": "1px 2px 8px rgb(0 0 0 / 0.09)",
+        "dark": "1px 2px 8px rgb(0 0 0 / 0.288)"
       },
       "level2": {
-        "light": "0 8px 32px rgb(0 0 0 / 0.12)",
-        "dark": "0 8px 32px rgb(0 0 0 / 0.384)"
+        "light": "4px 7px 32px rgb(0 0 0 / 0.12)",
+        "dark": "4px 7px 32px rgb(0 0 0 / 0.384)"
       }
     },
     "grid": {
@@ -1074,6 +1319,19 @@ export const themeTokens = {
         "dark": 0.8
       }
     },
+    "material": {
+      "blur": "8px",
+      "opacity": "92%",
+      "edge-color": {
+        "light": "#FFFFFF",
+        "dark": "color-mix(in oklab, #F1F1F1 14%, transparent)"
+      },
+      "edge": {
+        "light": "inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 #FFFFFF",
+        "dark": "inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, #F1F1F1 14%, transparent)"
+      },
+      "scrim-blur": "4px"
+    },
     "motion": {
       "shimmer": {
         "duration": "100ms"
@@ -1082,24 +1340,24 @@ export const themeTokens = {
         "duration": "150ms",
         "distance": "2px",
         "to": {
-          "light": "0 2px 8px rgb(0 0 0 / 0.09)",
-          "dark": "0 2px 8px rgb(0 0 0 / 0.288)"
+          "light": "1px 2px 8px rgb(0 0 0 / 0.09)",
+          "dark": "1px 2px 8px rgb(0 0 0 / 0.288)"
         }
       },
       "swell": {
         "duration": "200ms",
         "distance": "8px",
         "to": {
-          "light": "0 8px 32px rgb(0 0 0 / 0.12)",
-          "dark": "0 8px 32px rgb(0 0 0 / 0.384)"
+          "light": "4px 7px 32px rgb(0 0 0 / 0.12)",
+          "dark": "4px 7px 32px rgb(0 0 0 / 0.384)"
         }
       },
       "settle": {
         "duration": "100ms",
         "distance": "2px",
         "from": {
-          "light": "0 2px 8px rgb(0 0 0 / 0.09)",
-          "dark": "0 2px 8px rgb(0 0 0 / 0.288)"
+          "light": "1px 2px 8px rgb(0 0 0 / 0.09)",
+          "dark": "1px 2px 8px rgb(0 0 0 / 0.288)"
         }
       },
       "current": {
@@ -1114,7 +1372,18 @@ export const themeTokens = {
       "control": "6px",
       "button": "6px"
     },
-    "spacing": {
+    "size": {
+      "control-xs": "24px",
+      "control-s": "28px",
+      "control-m": "32px",
+      "control-l": "40px",
+      "control-item": "32px",
+      "icon-xs": "12px",
+      "icon-s": "14px",
+      "icon-m": "16px",
+      "icon-l": "20px"
+    },
+    "space": {
       "4xs": "2px",
       "3xs": "4px",
       "2xs": "8px",
@@ -1134,6 +1403,14 @@ export const themeTokens = {
       }
     },
     "typescale": {
+      "display-xl": {
+        "size": {
+          "sp": "48px",
+          "tablet": "48px",
+          "pc": "64px",
+          "wide": "64px"
+        }
+      },
       "display-lg": {
         "size": "32px"
       },
@@ -1150,6 +1427,15 @@ export const themeTokens = {
         "line-height": 1.3,
         "weight": 600
       },
+      "headline-sm": {
+        "size": "20px",
+        "line-height": 1.3,
+        "weight": 600
+      },
+      "title-xl": {
+        "size": "18px",
+        "line-height": 1.3
+      },
       "title-lg": {
         "size": "16px",
         "line-height": 1.4
@@ -1157,6 +1443,11 @@ export const themeTokens = {
       "title-md": {
         "size": "16px",
         "line-height": 1.4,
+        "weight": 600
+      },
+      "title-sm": {
+        "size": "15px",
+        "line-height": 1.45,
         "weight": 600
       },
       "body-lg": {
@@ -1171,6 +1462,10 @@ export const themeTokens = {
         "size": "12px",
         "line-height": 1.5
       },
+      "body-xs": {
+        "size": "11px",
+        "line-height": 1.45
+      },
       "label-lg": {
         "size": "14px"
       },
@@ -1179,7 +1474,38 @@ export const themeTokens = {
       },
       "label-sm": {
         "line-height": 1.3
+      },
+      "label-xs": {
+        "size": "11px",
+        "line-height": 1.3
       }
+    },
+    /** @deprecated V1 alias of `themeTokens.moss.space`. Removed in V2. */
+    "spacing": {
+      "4xs": "2px",
+      "3xs": "4px",
+      "2xs": "8px",
+      "xs": "12px",
+      "s": "16px",
+      "m": "24px",
+      "l": "32px",
+      "xl": "40px",
+      "2xl": "52px",
+      "3xl": "64px",
+      "4xl": "84px",
+      "component": {
+        "s": "6px",
+        "m": "8px",
+        "l": "12px",
+        "xl": "16px"
+      }
+    },
+    /** @deprecated V1 alias of `themeTokens.moss.size`. Removed in V2. */
+    "component": {
+      "control-s": "28px",
+      "control-m": "32px",
+      "control-item": "32px",
+      "header-blur": "8px"
     }
   },
   "ocean": {
@@ -1243,11 +1569,18 @@ export const themeTokens = {
       "inverse-primary": "#345765",
       "effect-blossom": "#FEC2F6",
       "effect-sunlight": "#FFEDDF",
-      "focus-ring": "#B3DAEC"
+      "focus-ring": "#B3DAEC",
+      "scene-light": "#B1DDD9",
+      "scene-sky": "color-mix(in oklab, #19404E 70%, #011321)",
+      "scene-beam": "color-mix(in oklab, #B1DDD9 7%, transparent)",
+      "scene-dust": "color-mix(in oklab, #B1DDD9 75%, transparent)",
+      "scene-leaf": "color-mix(in oklab, #011321 70%, transparent)",
+      "scene-earth": "#011321",
+      "scene-glint": "#E3F4FE"
     },
     "elevation": {
-      "level1": "0 1px 24px rgb(0 0 0 / 0.28)",
-      "level2": "0 3px 60px rgb(0 0 0 / 0.364)"
+      "level1": "1px 4px 24px rgb(0 0 0 / 0.28)",
+      "level2": "1px 10px 60px rgb(0 0 0 / 0.364)"
     },
     "grid": {
       "gutter": {
@@ -1269,32 +1602,43 @@ export const themeTokens = {
       "intensity": 0.7,
       "softness": 1.5
     },
+    "material": {
+      "blur": "20px",
+      "opacity": "78%",
+      "edge-color": "color-mix(in oklab, #B1DDD9 36%, transparent)",
+      "edge": "inset calc(sin(8deg) * 1px) calc(cos(8deg) * 1px) 0 color-mix(in oklab, #B1DDD9 36%, transparent)",
+      "scrim-blur": "6px"
+    },
     "motion": {
       "shimmer": {
         "duration": "200ms"
       },
       "surface": {
         "duration": "400ms",
-        "easing": "cubic-bezier(0.3, 1.6, 0.5, 1)",
+        "easing": "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)",
         "distance": "8px",
-        "to": "0 1px 24px rgb(0 0 0 / 0.28)"
+        "to": "1px 4px 24px rgb(0 0 0 / 0.28)"
       },
       "swell": {
         "duration": "600ms",
         "easing": "cubic-bezier(0.05, 0.7, 0.1, 1)",
         "distance": "24px",
-        "to": "0 3px 60px rgb(0 0 0 / 0.364)"
+        "to": "1px 10px 60px rgb(0 0 0 / 0.364)"
       },
       "settle": {
         "duration": "300ms",
         "easing": "cubic-bezier(0.45, 0, 0.25, 1)",
         "distance": "8px",
-        "from": "0 1px 24px rgb(0 0 0 / 0.28)"
+        "from": "1px 4px 24px rgb(0 0 0 / 0.28)"
       },
       "current": {
         "duration": "400ms",
         "easing": "cubic-bezier(0.45, 0, 0.25, 1)"
       }
+    },
+    /** @deprecated V1 alias of `themeTokens.ocean.material.blur`. Removed in V2. */
+    "component": {
+      "header-blur": "20px"
     }
   }
 } as const;
@@ -1388,22 +1732,14 @@ export const vars = {
     "effect-blossom": "var(--nf-color-effect-blossom)",
     "effect-ember": "var(--nf-color-effect-ember)",
     "effect-sunlight": "var(--nf-color-effect-sunlight)",
-    "focus-ring": "var(--nf-color-focus-ring)"
-  },
-  "component": {
-    "indicator": "var(--nf-component-indicator)",
-    "control-s": "var(--nf-component-control-s)",
-    "control-m": "var(--nf-component-control-m)",
-    "control-item": "var(--nf-component-control-item)",
-    "drawer-width": "var(--nf-component-drawer-width)",
-    "hero-height": "var(--nf-component-hero-height)",
-    "hero-max-height": "var(--nf-component-hero-max-height)",
-    "header-blur": "var(--nf-component-header-blur)",
-    "footer-column-min": "var(--nf-component-footer-column-min)",
-    "effect-glow": "var(--nf-component-effect-glow)",
-    "effect-afterglow": "var(--nf-component-effect-afterglow)",
-    "effect-reveal": "var(--nf-component-effect-reveal)",
-    "effect-reveal-trail": "var(--nf-component-effect-reveal-trail)"
+    "focus-ring": "var(--nf-color-focus-ring)",
+    "scene-light": "var(--nf-color-scene-light)",
+    "scene-sky": "var(--nf-color-scene-sky)",
+    "scene-beam": "var(--nf-color-scene-beam)",
+    "scene-dust": "var(--nf-color-scene-dust)",
+    "scene-leaf": "var(--nf-color-scene-leaf)",
+    "scene-earth": "var(--nf-color-scene-earth)",
+    "scene-glint": "var(--nf-color-scene-glint)"
   },
   "elevation": {
     "level0": "var(--nf-elevation-level0)",
@@ -1425,6 +1761,13 @@ export const vars = {
     "margin": "var(--nf-grid-margin)",
     "max-width": "var(--nf-grid-max-width)"
   },
+  "layer": {
+    "sticky": "var(--nf-layer-sticky)",
+    "header": "var(--nf-layer-header)",
+    "overlay": "var(--nf-layer-overlay)",
+    "dialog": "var(--nf-layer-dialog)",
+    "popover": "var(--nf-layer-popover)"
+  },
   "letter-spacing": {
     "tight": "var(--nf-letter-spacing-tight)",
     "normal": "var(--nf-letter-spacing-normal)",
@@ -1436,6 +1779,13 @@ export const vars = {
     "angle": "var(--nf-light-angle)",
     "intensity": "var(--nf-light-intensity)",
     "softness": "var(--nf-light-softness)"
+  },
+  "material": {
+    "blur": "var(--nf-material-blur)",
+    "opacity": "var(--nf-material-opacity)",
+    "edge-color": "var(--nf-material-edge-color)",
+    "edge": "var(--nf-material-edge)",
+    "scrim-blur": "var(--nf-material-scrim-blur)"
   },
   "motion": {
     "shimmer": {
@@ -1489,27 +1839,53 @@ export const vars = {
     "button": "var(--nf-shape-button)",
     "inner": "var(--nf-shape-inner)"
   },
-  "spacing": {
-    "4xs": "var(--nf-spacing-4xs)",
-    "3xs": "var(--nf-spacing-3xs)",
-    "2xs": "var(--nf-spacing-2xs)",
-    "xs": "var(--nf-spacing-xs)",
-    "s": "var(--nf-spacing-s)",
-    "m": "var(--nf-spacing-m)",
-    "l": "var(--nf-spacing-l)",
-    "xl": "var(--nf-spacing-xl)",
-    "2xl": "var(--nf-spacing-2xl)",
-    "3xl": "var(--nf-spacing-3xl)",
-    "4xl": "var(--nf-spacing-4xl)",
+  "size": {
+    "indicator": "var(--nf-size-indicator)",
+    "control-xs": "var(--nf-size-control-xs)",
+    "control-s": "var(--nf-size-control-s)",
+    "control-m": "var(--nf-size-control-m)",
+    "control-l": "var(--nf-size-control-l)",
+    "control-item": "var(--nf-size-control-item)",
+    "icon-xs": "var(--nf-size-icon-xs)",
+    "icon-s": "var(--nf-size-icon-s)",
+    "icon-m": "var(--nf-size-icon-m)",
+    "icon-l": "var(--nf-size-icon-l)",
+    "drawer-width": "var(--nf-size-drawer-width)",
+    "dialog-width": "var(--nf-size-dialog-width)",
+    "hero-height": "var(--nf-size-hero-height)",
+    "hero-max-height": "var(--nf-size-hero-max-height)",
+    "footer-column-min": "var(--nf-size-footer-column-min)",
+    "effect-glow": "var(--nf-size-effect-glow)",
+    "effect-afterglow": "var(--nf-size-effect-afterglow)",
+    "effect-reveal": "var(--nf-size-effect-reveal)",
+    "effect-reveal-trail": "var(--nf-size-effect-reveal-trail)"
+  },
+  "space": {
+    "4xs": "var(--nf-space-4xs)",
+    "3xs": "var(--nf-space-3xs)",
+    "2xs": "var(--nf-space-2xs)",
+    "xs": "var(--nf-space-xs)",
+    "s": "var(--nf-space-s)",
+    "m": "var(--nf-space-m)",
+    "l": "var(--nf-space-l)",
+    "xl": "var(--nf-space-xl)",
+    "2xl": "var(--nf-space-2xl)",
+    "3xl": "var(--nf-space-3xl)",
+    "4xl": "var(--nf-space-4xl)",
     "component": {
-      "xs": "var(--nf-spacing-component-xs)",
-      "s": "var(--nf-spacing-component-s)",
-      "m": "var(--nf-spacing-component-m)",
-      "l": "var(--nf-spacing-component-l)",
-      "xl": "var(--nf-spacing-component-xl)"
+      "xs": "var(--nf-space-component-xs)",
+      "s": "var(--nf-space-component-s)",
+      "m": "var(--nf-space-component-m)",
+      "l": "var(--nf-space-component-l)",
+      "xl": "var(--nf-space-component-xl)"
     }
   },
   "typescale": {
+    "display-xl": {
+      "size": "var(--nf-typescale-display-xl-size)",
+      "line-height": "var(--nf-typescale-display-xl-line-height)",
+      "weight": "var(--nf-typescale-display-xl-weight)"
+    },
     "display-lg": {
       "size": "var(--nf-typescale-display-lg-size)",
       "line-height": "var(--nf-typescale-display-lg-line-height)",
@@ -1530,6 +1906,16 @@ export const vars = {
       "line-height": "var(--nf-typescale-headline-line-height)",
       "weight": "var(--nf-typescale-headline-weight)"
     },
+    "headline-sm": {
+      "size": "var(--nf-typescale-headline-sm-size)",
+      "line-height": "var(--nf-typescale-headline-sm-line-height)",
+      "weight": "var(--nf-typescale-headline-sm-weight)"
+    },
+    "title-xl": {
+      "size": "var(--nf-typescale-title-xl-size)",
+      "line-height": "var(--nf-typescale-title-xl-line-height)",
+      "weight": "var(--nf-typescale-title-xl-weight)"
+    },
     "title-lg": {
       "size": "var(--nf-typescale-title-lg-size)",
       "line-height": "var(--nf-typescale-title-lg-line-height)",
@@ -1539,6 +1925,11 @@ export const vars = {
       "size": "var(--nf-typescale-title-md-size)",
       "line-height": "var(--nf-typescale-title-md-line-height)",
       "weight": "var(--nf-typescale-title-md-weight)"
+    },
+    "title-sm": {
+      "size": "var(--nf-typescale-title-sm-size)",
+      "line-height": "var(--nf-typescale-title-sm-line-height)",
+      "weight": "var(--nf-typescale-title-sm-weight)"
     },
     "body-lg": {
       "size": "var(--nf-typescale-body-lg-size)",
@@ -1555,6 +1946,11 @@ export const vars = {
       "line-height": "var(--nf-typescale-body-sm-line-height)",
       "weight": "var(--nf-typescale-body-sm-weight)"
     },
+    "body-xs": {
+      "size": "var(--nf-typescale-body-xs-size)",
+      "line-height": "var(--nf-typescale-body-xs-line-height)",
+      "weight": "var(--nf-typescale-body-xs-weight)"
+    },
     "label-lg": {
       "size": "var(--nf-typescale-label-lg-size)",
       "line-height": "var(--nf-typescale-label-lg-line-height)",
@@ -1569,7 +1965,49 @@ export const vars = {
       "size": "var(--nf-typescale-label-sm-size)",
       "line-height": "var(--nf-typescale-label-sm-line-height)",
       "weight": "var(--nf-typescale-label-sm-weight)"
+    },
+    "label-xs": {
+      "size": "var(--nf-typescale-label-xs-size)",
+      "line-height": "var(--nf-typescale-label-xs-line-height)",
+      "weight": "var(--nf-typescale-label-xs-weight)"
     }
+  },
+  /** @deprecated V1 alias of `vars.space`. Removed in V2. */
+  "spacing": {
+    "4xs": "var(--nf-spacing-4xs)",
+    "3xs": "var(--nf-spacing-3xs)",
+    "2xs": "var(--nf-spacing-2xs)",
+    "xs": "var(--nf-spacing-xs)",
+    "s": "var(--nf-spacing-s)",
+    "m": "var(--nf-spacing-m)",
+    "l": "var(--nf-spacing-l)",
+    "xl": "var(--nf-spacing-xl)",
+    "2xl": "var(--nf-spacing-2xl)",
+    "3xl": "var(--nf-spacing-3xl)",
+    "4xl": "var(--nf-spacing-4xl)",
+    "component": {
+      "xs": "var(--nf-spacing-component-xs)",
+      "s": "var(--nf-spacing-component-s)",
+      "m": "var(--nf-spacing-component-m)",
+      "l": "var(--nf-spacing-component-l)",
+      "xl": "var(--nf-spacing-component-xl)"
+    }
+  },
+  /** @deprecated V1 alias of `vars.size`. Removed in V2. */
+  "component": {
+    "control-s": "var(--nf-component-control-s)",
+    "control-m": "var(--nf-component-control-m)",
+    "control-item": "var(--nf-component-control-item)",
+    "indicator": "var(--nf-component-indicator)",
+    "drawer-width": "var(--nf-component-drawer-width)",
+    "hero-height": "var(--nf-component-hero-height)",
+    "hero-max-height": "var(--nf-component-hero-max-height)",
+    "footer-column-min": "var(--nf-component-footer-column-min)",
+    "effect-glow": "var(--nf-component-effect-glow)",
+    "effect-afterglow": "var(--nf-component-effect-afterglow)",
+    "effect-reveal": "var(--nf-component-effect-reveal)",
+    "effect-reveal-trail": "var(--nf-component-effect-reveal-trail)",
+    "header-blur": "var(--nf-component-header-blur)"
   }
 } as const;
 
@@ -2306,6 +2744,51 @@ export const tailwindTokens = [
     }
   },
   {
+    "name": "--text-nf-display-xl",
+    "source": "--nf-typescale-display-xl-size",
+    "token": "typescale.display-xl.size",
+    "values": {
+      "base": {
+        "sp": "64px",
+        "tablet": "96px",
+        "pc": "192px",
+        "wide": "192px"
+      },
+      "moss": {
+        "sp": "48px",
+        "tablet": "48px",
+        "pc": "64px",
+        "wide": "64px"
+      },
+      "ocean": {
+        "sp": "64px",
+        "tablet": "96px",
+        "pc": "192px",
+        "wide": "192px"
+      }
+    }
+  },
+  {
+    "name": "--text-nf-display-xl--line-height",
+    "source": "--nf-typescale-display-xl-line-height",
+    "token": "typescale.display-xl.line-height",
+    "values": {
+      "base": 1.2,
+      "moss": 1.2,
+      "ocean": 1.2
+    }
+  },
+  {
+    "name": "--text-nf-display-xl--font-weight",
+    "source": "--nf-typescale-display-xl-weight",
+    "token": "typescale.display-xl.weight",
+    "values": {
+      "base": 700,
+      "moss": 700,
+      "ocean": 700
+    }
+  },
+  {
     "name": "--text-nf-display-lg",
     "source": "--nf-typescale-display-lg-size",
     "token": "typescale.display-lg.size",
@@ -2466,6 +2949,86 @@ export const tailwindTokens = [
     }
   },
   {
+    "name": "--text-nf-headline-sm",
+    "source": "--nf-typescale-headline-sm-size",
+    "token": "typescale.headline-sm.size",
+    "values": {
+      "base": {
+        "sp": "24px",
+        "tablet": "32px",
+        "pc": "32px",
+        "wide": "32px"
+      },
+      "moss": "20px",
+      "ocean": {
+        "sp": "24px",
+        "tablet": "32px",
+        "pc": "32px",
+        "wide": "32px"
+      }
+    }
+  },
+  {
+    "name": "--text-nf-headline-sm--line-height",
+    "source": "--nf-typescale-headline-sm-line-height",
+    "token": "typescale.headline-sm.line-height",
+    "values": {
+      "base": 1.4,
+      "moss": 1.3,
+      "ocean": 1.4
+    }
+  },
+  {
+    "name": "--text-nf-headline-sm--font-weight",
+    "source": "--nf-typescale-headline-sm-weight",
+    "token": "typescale.headline-sm.weight",
+    "values": {
+      "base": 700,
+      "moss": 600,
+      "ocean": 700
+    }
+  },
+  {
+    "name": "--text-nf-title-xl",
+    "source": "--nf-typescale-title-xl-size",
+    "token": "typescale.title-xl.size",
+    "values": {
+      "base": {
+        "sp": "21px",
+        "tablet": "24px",
+        "pc": "24px",
+        "wide": "24px"
+      },
+      "moss": "18px",
+      "ocean": {
+        "sp": "21px",
+        "tablet": "24px",
+        "pc": "24px",
+        "wide": "24px"
+      }
+    }
+  },
+  {
+    "name": "--text-nf-title-xl--line-height",
+    "source": "--nf-typescale-title-xl-line-height",
+    "token": "typescale.title-xl.line-height",
+    "values": {
+      "base": 1.5,
+      "moss": 1.3,
+      "ocean": 1.5
+    }
+  },
+  {
+    "name": "--text-nf-title-xl--font-weight",
+    "source": "--nf-typescale-title-xl-weight",
+    "token": "typescale.title-xl.weight",
+    "values": {
+      "base": 700,
+      "moss": 700,
+      "ocean": 700
+    }
+  },
+  {
     "name": "--text-nf-title-lg",
     "source": "--nf-typescale-title-lg-size",
     "token": "typescale.title-lg.size",
@@ -2529,6 +3092,36 @@ export const tailwindTokens = [
     "name": "--text-nf-title-md--font-weight",
     "source": "--nf-typescale-title-md-weight",
     "token": "typescale.title-md.weight",
+    "values": {
+      "base": 700,
+      "moss": 600,
+      "ocean": 700
+    }
+  },
+  {
+    "name": "--text-nf-title-sm",
+    "source": "--nf-typescale-title-sm-size",
+    "token": "typescale.title-sm.size",
+    "values": {
+      "base": "21px",
+      "moss": "15px",
+      "ocean": "21px"
+    }
+  },
+  {
+    "name": "--text-nf-title-sm--line-height",
+    "source": "--nf-typescale-title-sm-line-height",
+    "token": "typescale.title-sm.line-height",
+    "values": {
+      "base": 1.5,
+      "moss": 1.45,
+      "ocean": 1.5
+    }
+  },
+  {
+    "name": "--text-nf-title-sm--font-weight",
+    "source": "--nf-typescale-title-sm-weight",
+    "token": "typescale.title-sm.weight",
     "values": {
       "base": 700,
       "moss": 600,
@@ -2626,6 +3219,36 @@ export const tailwindTokens = [
     }
   },
   {
+    "name": "--text-nf-body-xs",
+    "source": "--nf-typescale-body-xs-size",
+    "token": "typescale.body-xs.size",
+    "values": {
+      "base": "14px",
+      "moss": "11px",
+      "ocean": "14px"
+    }
+  },
+  {
+    "name": "--text-nf-body-xs--line-height",
+    "source": "--nf-typescale-body-xs-line-height",
+    "token": "typescale.body-xs.line-height",
+    "values": {
+      "base": 1.7,
+      "moss": 1.45,
+      "ocean": 1.7
+    }
+  },
+  {
+    "name": "--text-nf-body-xs--font-weight",
+    "source": "--nf-typescale-body-xs-weight",
+    "token": "typescale.body-xs.weight",
+    "values": {
+      "base": 400,
+      "moss": 400,
+      "ocean": 400
+    }
+  },
+  {
     "name": "--text-nf-label-lg",
     "source": "--nf-typescale-label-lg-size",
     "token": "typescale.label-lg.size",
@@ -2709,6 +3332,36 @@ export const tailwindTokens = [
     "name": "--text-nf-label-sm--font-weight",
     "source": "--nf-typescale-label-sm-weight",
     "token": "typescale.label-sm.weight",
+    "values": {
+      "base": 500,
+      "moss": 500,
+      "ocean": 500
+    }
+  },
+  {
+    "name": "--text-nf-label-xs",
+    "source": "--nf-typescale-label-xs-size",
+    "token": "typescale.label-xs.size",
+    "values": {
+      "base": "12px",
+      "moss": "11px",
+      "ocean": "12px"
+    }
+  },
+  {
+    "name": "--text-nf-label-xs--line-height",
+    "source": "--nf-typescale-label-xs-line-height",
+    "token": "typescale.label-xs.line-height",
+    "values": {
+      "base": 1.4,
+      "moss": 1.3,
+      "ocean": 1.4
+    }
+  },
+  {
+    "name": "--text-nf-label-xs--font-weight",
+    "source": "--nf-typescale-label-xs-weight",
+    "token": "typescale.label-xs.weight",
     "values": {
       "base": 500,
       "moss": 500,
@@ -2806,9 +3459,19 @@ export const tailwindTokens = [
     }
   },
   {
+    "name": "--spacing-nf-control-xs",
+    "source": "--nf-size-control-xs",
+    "token": "size.control-xs",
+    "values": {
+      "base": "36px",
+      "moss": "24px",
+      "ocean": "36px"
+    }
+  },
+  {
     "name": "--spacing-nf-control-s",
-    "source": "--nf-component-control-s",
-    "token": "component.control-s",
+    "source": "--nf-size-control-s",
+    "token": "size.control-s",
     "values": {
       "base": "36px",
       "moss": "28px",
@@ -2817,8 +3480,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-control-m",
-    "source": "--nf-component-control-m",
-    "token": "component.control-m",
+    "source": "--nf-size-control-m",
+    "token": "size.control-m",
     "values": {
       "base": "48px",
       "moss": "32px",
@@ -2826,9 +3489,19 @@ export const tailwindTokens = [
     }
   },
   {
+    "name": "--spacing-nf-control-l",
+    "source": "--nf-size-control-l",
+    "token": "size.control-l",
+    "values": {
+      "base": "48px",
+      "moss": "40px",
+      "ocean": "48px"
+    }
+  },
+  {
     "name": "--spacing-nf-control-item",
-    "source": "--nf-component-control-item",
-    "token": "component.control-item",
+    "source": "--nf-size-control-item",
+    "token": "size.control-item",
     "values": {
       "base": "44px",
       "moss": "32px",
@@ -2836,9 +3509,49 @@ export const tailwindTokens = [
     }
   },
   {
+    "name": "--spacing-nf-icon-xs",
+    "source": "--nf-size-icon-xs",
+    "token": "size.icon-xs",
+    "values": {
+      "base": "16px",
+      "moss": "12px",
+      "ocean": "16px"
+    }
+  },
+  {
+    "name": "--spacing-nf-icon-s",
+    "source": "--nf-size-icon-s",
+    "token": "size.icon-s",
+    "values": {
+      "base": "16px",
+      "moss": "14px",
+      "ocean": "16px"
+    }
+  },
+  {
+    "name": "--spacing-nf-icon-m",
+    "source": "--nf-size-icon-m",
+    "token": "size.icon-m",
+    "values": {
+      "base": "20px",
+      "moss": "16px",
+      "ocean": "20px"
+    }
+  },
+  {
+    "name": "--spacing-nf-icon-l",
+    "source": "--nf-size-icon-l",
+    "token": "size.icon-l",
+    "values": {
+      "base": "24px",
+      "moss": "20px",
+      "ocean": "24px"
+    }
+  },
+  {
     "name": "--spacing-nf-4xs",
-    "source": "--nf-spacing-4xs",
-    "token": "spacing.4xs",
+    "source": "--nf-space-4xs",
+    "token": "space.4xs",
     "values": {
       "base": "4px",
       "moss": "2px",
@@ -2847,8 +3560,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-3xs",
-    "source": "--nf-spacing-3xs",
-    "token": "spacing.3xs",
+    "source": "--nf-space-3xs",
+    "token": "space.3xs",
     "values": {
       "base": "8px",
       "moss": "4px",
@@ -2857,8 +3570,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-2xs",
-    "source": "--nf-spacing-2xs",
-    "token": "spacing.2xs",
+    "source": "--nf-space-2xs",
+    "token": "space.2xs",
     "values": {
       "base": {
         "sp": "12px",
@@ -2877,8 +3590,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-xs",
-    "source": "--nf-spacing-xs",
-    "token": "spacing.xs",
+    "source": "--nf-space-xs",
+    "token": "space.xs",
     "values": {
       "base": {
         "sp": "20px",
@@ -2897,8 +3610,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-s",
-    "source": "--nf-spacing-s",
-    "token": "spacing.s",
+    "source": "--nf-space-s",
+    "token": "space.s",
     "values": {
       "base": {
         "sp": "32px",
@@ -2917,8 +3630,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-m",
-    "source": "--nf-spacing-m",
-    "token": "spacing.m",
+    "source": "--nf-space-m",
+    "token": "space.m",
     "values": {
       "base": {
         "sp": "52px",
@@ -2937,8 +3650,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-l",
-    "source": "--nf-spacing-l",
-    "token": "spacing.l",
+    "source": "--nf-space-l",
+    "token": "space.l",
     "values": {
       "base": {
         "sp": "64px",
@@ -2957,8 +3670,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-xl",
-    "source": "--nf-spacing-xl",
-    "token": "spacing.xl",
+    "source": "--nf-space-xl",
+    "token": "space.xl",
     "values": {
       "base": {
         "sp": "84px",
@@ -2977,8 +3690,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-2xl",
-    "source": "--nf-spacing-2xl",
-    "token": "spacing.2xl",
+    "source": "--nf-space-2xl",
+    "token": "space.2xl",
     "values": {
       "base": {
         "sp": "104px",
@@ -2997,8 +3710,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-3xl",
-    "source": "--nf-spacing-3xl",
-    "token": "spacing.3xl",
+    "source": "--nf-space-3xl",
+    "token": "space.3xl",
     "values": {
       "base": {
         "sp": "136px",
@@ -3017,8 +3730,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-4xl",
-    "source": "--nf-spacing-4xl",
-    "token": "spacing.4xl",
+    "source": "--nf-space-4xl",
+    "token": "space.4xl",
     "values": {
       "base": {
         "sp": "212px",
@@ -3037,8 +3750,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-component-xs",
-    "source": "--nf-spacing-component-xs",
-    "token": "spacing.component.xs",
+    "source": "--nf-space-component-xs",
+    "token": "space.component.xs",
     "values": {
       "base": "4px",
       "moss": "4px",
@@ -3047,8 +3760,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-component-s",
-    "source": "--nf-spacing-component-s",
-    "token": "spacing.component.s",
+    "source": "--nf-space-component-s",
+    "token": "space.component.s",
     "values": {
       "base": "8px",
       "moss": "6px",
@@ -3057,8 +3770,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-component-m",
-    "source": "--nf-spacing-component-m",
-    "token": "spacing.component.m",
+    "source": "--nf-space-component-m",
+    "token": "space.component.m",
     "values": {
       "base": "12px",
       "moss": "8px",
@@ -3067,8 +3780,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-component-l",
-    "source": "--nf-spacing-component-l",
-    "token": "spacing.component.l",
+    "source": "--nf-space-component-l",
+    "token": "space.component.l",
     "values": {
       "base": "16px",
       "moss": "12px",
@@ -3077,8 +3790,8 @@ export const tailwindTokens = [
   },
   {
     "name": "--spacing-nf-component-xl",
-    "source": "--nf-spacing-component-xl",
-    "token": "spacing.component.xl",
+    "source": "--nf-space-component-xl",
+    "token": "space.component.xl",
     "values": {
       "base": "24px",
       "moss": "16px",
@@ -3190,9 +3903,9 @@ export const tailwindTokens = [
     "source": "--nf-elevation-level0",
     "token": "elevation.level0",
     "values": {
-      "base": "0 0px 0px rgb(0 0 0 / 0)",
-      "moss": "0 0px 0px rgb(0 0 0 / 0)",
-      "ocean": "0 0px 0px rgb(0 0 0 / 0)"
+      "base": "0px 0px 0px rgb(0 0 0 / 0)",
+      "moss": "0px 0px 0px rgb(0 0 0 / 0)",
+      "ocean": "0px 0px 0px rgb(0 0 0 / 0)"
     }
   },
   {
@@ -3201,14 +3914,14 @@ export const tailwindTokens = [
     "token": "elevation.level1",
     "values": {
       "base": {
-        "light": "0 4px 16px rgb(0 0 0 / 0.14)",
-        "dark": "0 4px 16px rgb(0 0 0 / 0.4)"
+        "light": "2px 4px 16px rgb(0 0 0 / 0.14)",
+        "dark": "2px 4px 16px rgb(0 0 0 / 0.4)"
       },
       "moss": {
-        "light": "0 2px 8px rgb(0 0 0 / 0.09)",
-        "dark": "0 2px 8px rgb(0 0 0 / 0.288)"
+        "light": "1px 2px 8px rgb(0 0 0 / 0.09)",
+        "dark": "1px 2px 8px rgb(0 0 0 / 0.288)"
       },
-      "ocean": "0 1px 24px rgb(0 0 0 / 0.28)"
+      "ocean": "1px 4px 24px rgb(0 0 0 / 0.28)"
     }
   },
   {
@@ -3217,14 +3930,14 @@ export const tailwindTokens = [
     "token": "elevation.level2",
     "values": {
       "base": {
-        "light": "0 10px 40px rgb(0 0 0 / 0.182)",
-        "dark": "0 10px 40px rgb(0 0 0 / 0.52)"
+        "light": "5px 9px 40px rgb(0 0 0 / 0.182)",
+        "dark": "5px 9px 40px rgb(0 0 0 / 0.52)"
       },
       "moss": {
-        "light": "0 8px 32px rgb(0 0 0 / 0.12)",
-        "dark": "0 8px 32px rgb(0 0 0 / 0.384)"
+        "light": "4px 7px 32px rgb(0 0 0 / 0.12)",
+        "dark": "4px 7px 32px rgb(0 0 0 / 0.384)"
       },
-      "ocean": "0 3px 60px rgb(0 0 0 / 0.364)"
+      "ocean": "1px 10px 60px rgb(0 0 0 / 0.364)"
     }
   },
   {
@@ -3244,7 +3957,7 @@ export const tailwindTokens = [
     "values": {
       "base": "cubic-bezier(0.2, 0, 0, 1)",
       "moss": "cubic-bezier(0.2, 0, 0, 1)",
-      "ocean": "cubic-bezier(0.3, 1.6, 0.5, 1)"
+      "ocean": "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)"
     }
   },
   {
@@ -3286,6 +3999,272 @@ export const tailwindTokens = [
       "moss": "1600px",
       "ocean": "1440px"
     }
+  },
+  {
+    "name": "--z-index-nf-sticky",
+    "source": "--nf-layer-sticky",
+    "token": "layer.sticky",
+    "values": {
+      "base": 40,
+      "moss": 40,
+      "ocean": 40
+    }
+  },
+  {
+    "name": "--z-index-nf-header",
+    "source": "--nf-layer-header",
+    "token": "layer.header",
+    "values": {
+      "base": 50,
+      "moss": 50,
+      "ocean": 50
+    }
+  },
+  {
+    "name": "--z-index-nf-overlay",
+    "source": "--nf-layer-overlay",
+    "token": "layer.overlay",
+    "values": {
+      "base": 100,
+      "moss": 100,
+      "ocean": 100
+    }
+  },
+  {
+    "name": "--z-index-nf-dialog",
+    "source": "--nf-layer-dialog",
+    "token": "layer.dialog",
+    "values": {
+      "base": 101,
+      "moss": 101,
+      "ocean": 101
+    }
+  },
+  {
+    "name": "--z-index-nf-popover",
+    "source": "--nf-layer-popover",
+    "token": "layer.popover",
+    "values": {
+      "base": 110,
+      "moss": 110,
+      "ocean": 110
+    }
+  }
+] as const;
+
+/** Old names (V1 aliases, removed in V2) → new names. tokens.css writes both with the same value in every block. */
+export const tokenAliases = [
+  {
+    "old": "--nf-spacing-4xs",
+    "new": "--nf-space-4xs"
+  },
+  {
+    "old": "--nf-spacing-3xs",
+    "new": "--nf-space-3xs"
+  },
+  {
+    "old": "--nf-spacing-2xs",
+    "new": "--nf-space-2xs"
+  },
+  {
+    "old": "--nf-spacing-xs",
+    "new": "--nf-space-xs"
+  },
+  {
+    "old": "--nf-spacing-s",
+    "new": "--nf-space-s"
+  },
+  {
+    "old": "--nf-spacing-m",
+    "new": "--nf-space-m"
+  },
+  {
+    "old": "--nf-spacing-l",
+    "new": "--nf-space-l"
+  },
+  {
+    "old": "--nf-spacing-xl",
+    "new": "--nf-space-xl"
+  },
+  {
+    "old": "--nf-spacing-2xl",
+    "new": "--nf-space-2xl"
+  },
+  {
+    "old": "--nf-spacing-3xl",
+    "new": "--nf-space-3xl"
+  },
+  {
+    "old": "--nf-spacing-4xl",
+    "new": "--nf-space-4xl"
+  },
+  {
+    "old": "--nf-spacing-component-xs",
+    "new": "--nf-space-component-xs"
+  },
+  {
+    "old": "--nf-spacing-component-s",
+    "new": "--nf-space-component-s"
+  },
+  {
+    "old": "--nf-spacing-component-m",
+    "new": "--nf-space-component-m"
+  },
+  {
+    "old": "--nf-spacing-component-l",
+    "new": "--nf-space-component-l"
+  },
+  {
+    "old": "--nf-spacing-component-xl",
+    "new": "--nf-space-component-xl"
+  },
+  {
+    "old": "--nf-component-control-s",
+    "new": "--nf-size-control-s"
+  },
+  {
+    "old": "--nf-component-control-m",
+    "new": "--nf-size-control-m"
+  },
+  {
+    "old": "--nf-component-control-item",
+    "new": "--nf-size-control-item"
+  },
+  {
+    "old": "--nf-component-indicator",
+    "new": "--nf-size-indicator"
+  },
+  {
+    "old": "--nf-component-drawer-width",
+    "new": "--nf-size-drawer-width"
+  },
+  {
+    "old": "--nf-component-hero-height",
+    "new": "--nf-size-hero-height"
+  },
+  {
+    "old": "--nf-component-hero-max-height",
+    "new": "--nf-size-hero-max-height"
+  },
+  {
+    "old": "--nf-component-footer-column-min",
+    "new": "--nf-size-footer-column-min"
+  },
+  {
+    "old": "--nf-component-effect-glow",
+    "new": "--nf-size-effect-glow"
+  },
+  {
+    "old": "--nf-component-effect-afterglow",
+    "new": "--nf-size-effect-afterglow"
+  },
+  {
+    "old": "--nf-component-effect-reveal",
+    "new": "--nf-size-effect-reveal"
+  },
+  {
+    "old": "--nf-component-effect-reveal-trail",
+    "new": "--nf-size-effect-reveal-trail"
+  },
+  {
+    "old": "--nf-component-header-blur",
+    "new": "--nf-material-blur"
+  },
+  {
+    "old": "--nf-ref-spacing-2",
+    "new": "--nf-ref-dimension-2"
+  },
+  {
+    "old": "--nf-ref-spacing-4",
+    "new": "--nf-ref-dimension-4"
+  },
+  {
+    "old": "--nf-ref-spacing-6",
+    "new": "--nf-ref-dimension-6"
+  },
+  {
+    "old": "--nf-ref-spacing-8",
+    "new": "--nf-ref-dimension-8"
+  },
+  {
+    "old": "--nf-ref-spacing-12",
+    "new": "--nf-ref-dimension-12"
+  },
+  {
+    "old": "--nf-ref-spacing-16",
+    "new": "--nf-ref-dimension-16"
+  },
+  {
+    "old": "--nf-ref-spacing-20",
+    "new": "--nf-ref-dimension-20"
+  },
+  {
+    "old": "--nf-ref-spacing-24",
+    "new": "--nf-ref-dimension-24"
+  },
+  {
+    "old": "--nf-ref-spacing-32",
+    "new": "--nf-ref-dimension-32"
+  },
+  {
+    "old": "--nf-ref-spacing-40",
+    "new": "--nf-ref-dimension-40"
+  },
+  {
+    "old": "--nf-ref-spacing-52",
+    "new": "--nf-ref-dimension-52"
+  },
+  {
+    "old": "--nf-ref-spacing-64",
+    "new": "--nf-ref-dimension-64"
+  },
+  {
+    "old": "--nf-ref-spacing-84",
+    "new": "--nf-ref-dimension-84"
+  },
+  {
+    "old": "--nf-ref-spacing-104",
+    "new": "--nf-ref-dimension-104"
+  },
+  {
+    "old": "--nf-ref-spacing-136",
+    "new": "--nf-ref-dimension-136"
+  },
+  {
+    "old": "--nf-ref-spacing-168",
+    "new": "--nf-ref-dimension-168"
+  },
+  {
+    "old": "--nf-ref-spacing-212",
+    "new": "--nf-ref-dimension-212"
+  },
+  {
+    "old": "--nf-ref-spacing-220",
+    "new": "--nf-ref-dimension-220"
+  },
+  {
+    "old": "--nf-ref-size-140",
+    "new": "--nf-ref-dimension-140"
+  },
+  {
+    "old": "--nf-ref-size-360",
+    "new": "--nf-ref-dimension-360"
+  },
+  {
+    "old": "--nf-ref-size-960",
+    "new": "--nf-ref-dimension-960"
+  },
+  {
+    "old": "--nf-ref-size-1200",
+    "new": "--nf-ref-dimension-1200"
+  },
+  {
+    "old": "--nf-ref-size-1440",
+    "new": "--nf-ref-dimension-1440"
+  },
+  {
+    "old": "--nf-ref-size-1600",
+    "new": "--nf-ref-dimension-1600"
   }
 ] as const;
 

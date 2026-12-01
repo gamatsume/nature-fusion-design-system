@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from 'react';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { Button } from '../Button';
-import { CloseIcon } from '../_shared/icons';
+import { CloseIcon } from '../../icons';
 import './Dialog.css';
 
 export interface DialogProps {

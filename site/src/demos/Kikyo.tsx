@@ -18,6 +18,7 @@ import { Radio, RadioGroup } from '@nf/components/Radio';
 import { Select } from '@nf/components/Select';
 import { Tabs } from '@nf/components/Tabs';
 import { TextField } from '@nf/components/TextField';
+import { MoonIcon, SunIcon } from '@nf/icons';
 import { DemoShell, LetterForm, useSectionSpy, withLocation, Summary, formValues, upcomingDates, useHashAccordion, useInitialMode, useMediaQuery } from './DemoShell';
 import { ThemeEffect } from '@nf/effects';
 import { Bellflower, DemoImage, type DemoScene } from './DemoImage';
@@ -40,16 +41,6 @@ function Mark({ className }: { className?: string }) {
   );
 }
 
-const sunIcon = (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-    <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" />
-  </svg>
-);
-const moonIcon = (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
-  </svg>
-);
 
 /** Section heading: small Japanese label + title. */
 function Heading({ id, label, children, more }: { id: string; label: string; children: ReactNode; more?: ReactNode }) {
@@ -288,7 +279,7 @@ export default function Kikyo() {
   }, []);
   const dark = mode === 'dark';
   return (
-    <DemoShell theme="base" mode={mode} name="kikyo" title="桔梗 KIKYO — 暮らしの道具">
+    <DemoShell theme="base" mode={mode} name="kikyo" motion title="桔梗 KIKYO — 暮らしの道具">
       <div ref={ref} className="kikyo" id="top">
         <Header
           logo={
@@ -310,7 +301,7 @@ export default function Kikyo() {
               onClick={() => setMode(dark ? 'light' : 'dark')}
               className="kikyo-mode"
             >
-              {dark ? sunIcon : moonIcon}
+              {dark ? <SunIcon size={20} /> : <MoonIcon size={20} />}
               {/* the label names what the button does: a pressed state would contradict a changing label */}
               <span className="kikyo-mode__text">{dark ? '昼の表示' : '夜の表示'}</span>
             </Button>

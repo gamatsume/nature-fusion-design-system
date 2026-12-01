@@ -1,5 +1,5 @@
 .nf-checkbox {
-  display: inline-flex; align-items: flex-start; gap: var(--nf-spacing-component-m);
+  display: inline-flex; align-items: flex-start; gap: var(--nf-space-component-m);
   color: var(--nf-color-surface-on-fill);
   font-family: var(--nf-font-family-base);
   font-size: var(--nf-typescale-body-md-size);

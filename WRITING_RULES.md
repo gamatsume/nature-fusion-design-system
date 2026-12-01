@@ -32,7 +32,7 @@ R2 の補足：用途（いつ・どこで使うか）は理由ではなく定�
 | 場所 | 判定（lint と doc-checker で共通） | 外す規則 | 残る規則 |
 |---|---|---|---|
 | About・原則のページ | MDX の frontmatter `voice: narrative`。置けるページ = `principles/about.mdx`・`principles/overview.mdx`（`scripts/lint-docs.mjs` の `NARRATIVE_PAGES`）。ほかのページに置くと lint のエラー | R2・R9（根拠・出典を書いてよい）、R5（です・ます可）、R6 | R1・R3・R4・R7・R8 |
-| 観察ノート（由来） | Theme・Effect・Motion のページ（`themes/*.mdx`・`effects/*.mdx`・`styles/motion.mdx`）の `<ObservationNote>` の中、または見出し「由来」の節（次の同じ階層以上の見出しまで） | R2・R9（由来・根拠・出典を書いてよい） | R5（常体）・R6 ほか |
+| 観察ノート（由来） | Theme・Effect・Motion・Material のページ（`themes/*.mdx`・`effects/*.mdx`・`styles/motion.mdx`・`styles/material.mdx`）の `<ObservationNote>` の中、または見出し「由来」の節（次の同じ階層以上の見出しまで） | R2・R9（由来・根拠・出典を書いてよい） | R5（常体）・R6 ほか |
 | 分野の原則 | Style・アイコンのページ（`styles/*.mdx`・`icons.mdx`）と、Effects・Components・Dashboard・Themes の overview、Assets（`assets/logo.mdx`）、Guidelines（`guides/*.mdx`）の見出し「原則」の節（中の「問い」を含む）。Demos の原則は `site/src/demos/DemosIndex.tsx`（lint の対象外） | R2・R9 | R5・R6 ほか |
 | 部品ページの根拠 | 部品ページ（`components/*.mdx`・`dashboard/*.mdx`。overview を除く）の見出し「根拠」の節 | R2・R9（根拠・参考にした DS の URL を書いてよい） | R5・R6 ほか |
 
@@ -70,7 +70,7 @@ voice: narrative
 | 言葉 | 観察から取り出した言葉（例：ゆらぎ・まだら・遅れ）。値につながる理由はここに書いてよい |
 | 値 | トークン名・params 名（定義のある節へのリンク）と、実際の値。推測で書かない |
 
-置く場所：Theme・Effect・Motion のページ。見出し「由来」の下。
+置く場所：Theme・Effect・Motion・Material のページ。見出し「由来」の下。
 
 ## ページの型
 

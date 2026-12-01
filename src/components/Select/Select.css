@@ -1,5 +1,5 @@
 .nf-select__trigger {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--nf-spacing-component-s);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--nf-space-component-s);
   text-align: left; cursor: pointer;
 }
 .nf-select__value[data-placeholder] { color: var(--nf-color-on-surface-variant); }
@@ -8,10 +8,10 @@
 .nf-select__trigger[data-disabled] .nf-select__icon { color: inherit; }
 .nf-select__trigger[data-popup-open] .nf-select__icon { transform: rotate(180deg); }
 /* above Dialog / drawer (backdrop 100, popup 101): a Select inside them stays visible */
-.nf-select__positioner { z-index: 110; outline: none; }
+.nf-select__positioner { z-index: var(--nf-layer-popover); outline: none; }
 .nf-select__popup {
   box-sizing: border-box; min-width: var(--anchor-width);
-  padding: var(--nf-spacing-component-xs) 0;
+  padding: var(--nf-space-component-xs) 0;
   background: var(--nf-color-surface-overlay-fill); color: var(--nf-color-surface-overlay-on-fill);
   border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-control);
   box-shadow: var(--nf-motion-surface-to);
@@ -33,8 +33,8 @@
 }
 .nf-select__list { max-height: min(320px, var(--available-height)); overflow-y: auto; outline: none; }
 .nf-select__item {
-  display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: var(--nf-spacing-component-s);
-  min-height: var(--nf-component-control-item); padding: 0 var(--nf-spacing-component-l);
+  display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: var(--nf-space-component-s);
+  min-height: var(--nf-size-control-item); padding: 0 var(--nf-space-component-l);
   font-size: var(--nf-typescale-body-md-size);
   cursor: pointer; outline: none; user-select: none;
 }

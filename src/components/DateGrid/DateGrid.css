@@ -7,16 +7,16 @@
 }
 .nf-date-grid__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .nf-date-grid__caption {
-  caption-side: top; text-align: left; padding-bottom: var(--nf-spacing-component-s);
+  caption-side: top; text-align: left; padding-bottom: var(--nf-space-component-s);
   color: var(--nf-color-on-surface-variant);
   font-size: var(--nf-typescale-body-sm-size);
   line-height: var(--nf-typescale-body-sm-line-height);
 }
 .nf-date-grid th {
-  padding-bottom: var(--nf-spacing-component-xs);
+  padding-bottom: var(--nf-space-component-xs);
   color: var(--nf-color-on-surface-variant); font-weight: var(--nf-font-weight-regular);
 }
-.nf-date-grid td { padding: var(--nf-spacing-4xs) 0; text-align: center; }
+.nf-date-grid td { padding: var(--nf-space-4xs) 0; text-align: center; }
 .nf-date-grid__mark,
 .nf-date-grid__swatch {
   box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
@@ -49,11 +49,11 @@
   box-shadow: 0 0 0 2px var(--nf-color-surface-fill), 0 0 0 3px var(--nf-color-surface-on-fill);
 }
 .nf-date-grid__legend {
-  display: flex; flex-wrap: wrap; gap: var(--nf-spacing-component-xs) var(--nf-spacing-component-m);
-  margin: var(--nf-spacing-component-s) 0 0; padding: 0; list-style: none;
+  display: flex; flex-wrap: wrap; gap: var(--nf-space-component-xs) var(--nf-space-component-m);
+  margin: var(--nf-space-component-s) 0 0; padding: 0; list-style: none;
   color: var(--nf-color-on-surface-variant);
 }
-.nf-date-grid__legend li { display: inline-flex; align-items: center; gap: var(--nf-spacing-component-xs); }
+.nf-date-grid__legend li { display: inline-flex; align-items: center; gap: var(--nf-space-component-xs); }
 
 /* pickable day: a button that looks like the mark */
 .nf-date-grid__pick {

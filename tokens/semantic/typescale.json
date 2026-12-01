@@ -1,6 +1,18 @@
 {
-  "$description": "Semantic type roles (M3-style). size may vary by breakpoint (sp / tablet / pc).",
+  "$description": "Semantic type roles (M3-style). size may vary by breakpoint (sp / tablet / pc). Theme-only steps (display-xl, headline-sm, title-xl, title-sm, body-xs, label-xs) refer to an existing role; a theme overrides them.",
   "typescale": {
+    "display-xl": {
+      "$description": "Theme-only step (Moss). Other themes: = display-lg.",
+      "size": {
+        "$value": "{typescale.display-lg.size}"
+      },
+      "line-height": {
+        "$value": "{typescale.display-lg.line-height}"
+      },
+      "weight": {
+        "$value": "{typescale.display-lg.weight}"
+      }
+    },
     "display-lg": {
       "size": {
         "$value": {
@@ -61,6 +73,30 @@
         "$value": "{font-weight.700}"
       }
     },
+    "headline-sm": {
+      "$description": "Theme-only step (Moss). Other themes: = headline.",
+      "size": {
+        "$value": "{typescale.headline.size}"
+      },
+      "line-height": {
+        "$value": "{typescale.headline.line-height}"
+      },
+      "weight": {
+        "$value": "{typescale.headline.weight}"
+      }
+    },
+    "title-xl": {
+      "$description": "Theme-only step (Moss). Other themes: = title-lg.",
+      "size": {
+        "$value": "{typescale.title-lg.size}"
+      },
+      "line-height": {
+        "$value": "{typescale.title-lg.line-height}"
+      },
+      "weight": {
+        "$value": "{typescale.title-lg.weight}"
+      }
+    },
     "title-lg": {
       "size": {
         "$value": {
@@ -85,6 +121,18 @@
       },
       "weight": {
         "$value": "{font-weight.700}"
+      }
+    },
+    "title-sm": {
+      "$description": "Theme-only step (Moss). Other themes: = title-md.",
+      "size": {
+        "$value": "{typescale.title-md.size}"
+      },
+      "line-height": {
+        "$value": "{typescale.title-md.line-height}"
+      },
+      "weight": {
+        "$value": "{typescale.title-md.weight}"
       }
     },
     "body-lg": {
@@ -120,6 +168,18 @@
         "$value": "{font-weight.400}"
       }
     },
+    "body-xs": {
+      "$description": "Theme-only step (Moss). Other themes: = body-sm.",
+      "size": {
+        "$value": "{typescale.body-sm.size}"
+      },
+      "line-height": {
+        "$value": "{typescale.body-sm.line-height}"
+      },
+      "weight": {
+        "$value": "{typescale.body-sm.weight}"
+      }
+    },
     "label-lg": {
       "size": {
         "$value": "{font-size.16}"
@@ -151,6 +211,18 @@
       },
       "weight": {
         "$value": "{font-weight.500}"
+      }
+    },
+    "label-xs": {
+      "$description": "Theme-only step (Moss). Other themes: = label-sm.",
+      "size": {
+        "$value": "{typescale.label-sm.size}"
+      },
+      "line-height": {
+        "$value": "{typescale.label-sm.line-height}"
+      },
+      "weight": {
+        "$value": "{typescale.label-sm.weight}"
       }
     }
   }

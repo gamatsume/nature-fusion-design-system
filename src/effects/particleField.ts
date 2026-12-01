@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import type { MotionName } from '../tokens';
-import { effectColorRoles, type EffectColorRole } from './params';
-import { POINTER_FOLLOW_OFF, pointerFollow } from './pointerFollow';
+import { effectColorRoles, readLight, type EffectColorRole, type EffectLight } from './params';
+import { motionOffQueries, pointerFollow } from './pointerFollow';
 
 export interface FieldState {
   /** CSS px. */
@@ -19,6 +19,8 @@ export interface FieldState {
   duration: (name: MotionName) => number;
   /** Light or dark, from the luminance of the surface color. */
   mode: 'light' | 'dark';
+  /** The theme's light (--nf-light-angle / --nf-light-intensity): angle in rad (0 = from straight above, + = from the upper left), intensity 0–1. */
+  light: EffectLight;
   /** One still frame (no motion). */
   still: boolean;
 }
@@ -63,7 +65,7 @@ const FALLBACK_MS = 200;
  * Canvas particle field on `element` (a <canvas> is added inside): creates, moves and draws particles,
  * resized to the element with devicePixelRatio capped by `maxDpr`.
  * Draws only while enabled, on screen and the tab is visible; with no particles and nothing moving, no frames.
- * Off under reduced motion and on touch devices (unless allowed). Returns a controller.
+ * Off under reduced motion and on touch devices (unless allowed), and while motion is paused. Returns a controller.
  */
 export function particleField<P>(element: HTMLElement, initial: ParticleFieldOptions<P>): ParticleField<P> {
   let opts = initial;
@@ -78,7 +80,7 @@ export function particleField<P>(element: HTMLElement, initial: ParticleFieldOpt
     return noop;
   }
 
-  const offQueries = opts.still ? [] : POINTER_FOLLOW_OFF.filter((q) => (q.includes('reduced') ? !opts.allowReducedMotion : !opts.allowTouch)).map((q) => window.matchMedia(q));
+  const offQueries = opts.still ? [] : motionOffQueries(opts);
   const colors = new Map<string, string>();
   const durations = new Map<string, number>();
   let colorsAt = -Infinity;
@@ -98,6 +100,7 @@ export function particleField<P>(element: HTMLElement, initial: ParticleFieldOpt
       return c;
     },
     mode: 'light',
+    light: readLight(element),
     still: !!opts.still,
     duration: (name) => {
       let d = durations.get(name);
@@ -147,6 +150,7 @@ export function particleField<P>(element: HTMLElement, initial: ParticleFieldOpt
       durations.clear();
       colorsAt = field.time;
       field.mode = luminance(css().getPropertyValue('--nf-color-surface-fill')) < 0.4 ? 'dark' : 'light';
+      field.light = readLight(element);
     }
     // pointer velocity from the smoothed position
     const p = field.pointer;

@@ -1,0 +1,113 @@
+// No React: the core of useAnchorLanding.
+import { motionAllowed } from './motionAllowed';
+import './motion.css';
+
+/** Attribute on <html> while anchor scrolling is smooth (motion.css). */
+export const ANCHOR_SCROLL_ATTRIBUTE = 'data-nf-anchor-scroll';
+/** Attribute on the landed element while it is emphasized (motion.css). */
+export const LANDING_ATTRIBUTE = 'data-nf-landing';
+/** Elements that are emphasized by default: headings, and anything marked data-nf-landing-target. */
+export const LANDING_TARGETS = 'h1, h2, h3, h4, h5, h6, [data-nf-landing-target]';
+
+/** Wait after the last scroll event before the scroll counts as settled (ms). */
+const SCROLL_IDLE = 120;
+/** Give up waiting for the scroll to settle (ms). */
+const SCROLL_LIMIT = 1500;
+
+const pending = new WeakMap<Element, () => void>();
+
+/** The element a "#id" (or "id") points to, or null. */
+export function anchorTarget(hash: string): HTMLElement | null {
+  if (typeof document === 'undefined') return null;
+  let id = hash.replace(/^#/, '');
+  if (!id) return null;
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    /* keep it as written */
+  }
+  return document.getElementById(id);
+}
+
+/**
+ * Emphasizes `target` (element, or "#id") once the page's scroll has settled: sets data-nf-landing for one run of the
+ * landing animation (motion.css). Nothing under prefers-reduced-motion or while motion is paused.
+ * `selector`: only elements that match it (default LANDING_TARGETS; null = any element).
+ */
+export function landOnAnchor(target: Element | string | null, selector: string | null = LANDING_TARGETS) {
+  if (typeof window === 'undefined' || !target) return;
+  const el = typeof target === 'string' ? anchorTarget(target) : target;
+  if (!el || (selector && !el.matches(selector)) || !motionAllowed()) return;
+  pending.get(el)?.();
+
+  let idle = 0;
+  let limit = 0;
+  const done = () => {
+    window.removeEventListener('scroll', onScroll, true);
+    clearTimeout(idle);
+    clearTimeout(limit);
+    pending.delete(el);
+  };
+  const land = () => {
+    done();
+    el.removeAttribute(LANDING_ATTRIBUTE);
+    void (el as HTMLElement).offsetWidth; // restart the animation
+    el.setAttribute(LANDING_ATTRIBUTE, '');
+    const clear = (e: Event) => {
+      if (e.target !== el) return;
+      el.removeAttribute(LANDING_ATTRIBUTE);
+      el.removeEventListener('animationend', clear);
+      el.removeEventListener('animationcancel', clear);
+    };
+    el.addEventListener('animationend', clear);
+    el.addEventListener('animationcancel', clear);
+  };
+  const onScroll = () => {
+    clearTimeout(idle);
+    idle = window.setTimeout(land, SCROLL_IDLE);
+  };
+  window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+  idle = window.setTimeout(land, SCROLL_IDLE);
+  limit = window.setTimeout(land, SCROLL_LIMIT);
+  pending.set(el, done);
+}
+
+export interface AnchorLandingOptions {
+  /** Smooth scrolling to in-page links (scroll-behavior on <html>). Default: true. */
+  smooth?: boolean;
+  /** Emphasize the landed element. Default: true. */
+  highlight?: boolean;
+  /** Elements that are emphasized. Default: headings and [data-nf-landing-target]. null = any element. */
+  selector?: string | null;
+}
+
+/**
+ * In-page links of the document: smooth scroll (CSS scroll-behavior, only while motion may run) and a short emphasis
+ * of the landed heading. Follows clicks on same-page "#id" links and hashchange (back / forward).
+ * Returns the cleanup.
+ */
+export function startAnchorLanding({ smooth = true, highlight = true, selector = LANDING_TARGETS }: AnchorLandingOptions = {}) {
+  if (typeof document === 'undefined') return () => {};
+  const root = document.documentElement;
+  if (smooth) root.setAttribute(ANCHOR_SCROLL_ATTRIBUTE, '');
+  if (!highlight) return () => smooth && root.removeAttribute(ANCHOR_SCROLL_ATTRIBUTE);
+
+  const onClick = (e: MouseEvent) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+    if (!a || (a.target && a.target !== '_self')) return;
+    const url = new URL(a.href, window.location.href);
+    const here = window.location;
+    if (!url.hash || url.origin !== here.origin || url.pathname !== here.pathname || url.search !== here.search) return;
+    // after the browser (or a router) has moved
+    setTimeout(() => landOnAnchor(url.hash, selector), 0);
+  };
+  const onHash = () => landOnAnchor(window.location.hash, selector);
+  document.addEventListener('click', onClick);
+  window.addEventListener('hashchange', onHash);
+  return () => {
+    document.removeEventListener('click', onClick);
+    window.removeEventListener('hashchange', onHash);
+    if (smooth) root.removeAttribute(ANCHOR_SCROLL_ATTRIBUTE);
+  };
+}

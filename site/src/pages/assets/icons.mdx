@@ -1,18 +1,176 @@
 ---
 principles: [2]
-from: [/styles/typography, /styles/shape]
+from: [/styles/typography, /styles/shape, /styles/dimension]
 ---
-import { PageHeader, ComingSoon } from '../../docs';
+import { PageHeader, Preview } from '../../docs';
+import { IconKeylines, IconStrokeTable, IconStates, IconGallery } from '../../docs/icons';
+import { Button } from '@nf/components/Button';
+import { Link } from '@nf/components/Link';
+import { ChecklistItem, Checklist } from '@nf/components/Checklist';
+import { ChevronRightIcon, CloseIcon, SortIcon } from '@nf/icons';
 
-<PageHeader title="Icons" status="planned" />
+<PageHeader title="Icons" status="beta" lead="操作と状態を示す線のアイコン。" />
 
 ## 原則
 
-- アイコンは、意味を1つの形にする（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
-- 枠は 16 × 16、塗りなし。線の色は `currentColor`、線の端と角は丸。
+- アイコンは、操作か状態の意味を1つの形にする（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。自然のモチーフ（葉・波・雫）は装飾の層に分ける（Uber の Icons と Illicons）。
+- 線の太さは横の文字の太さから決める。文字と同じ重さで読めるように、M3 の weight 軸と同じ考えで、太さを文字に合わせる。
+- 選択・現在地は、線から塗りへの変化で表す（M3 の fill 軸）。色だけに頼らず、形の量で状態が分かる。
+- 角と線の端は丸。Shape の角丸と同じく、外側の形ほど角を大きく、内側の小さい形ほど小さくする。
+- アイコンは形を変えず、向きと塗りだけを動かす（[Motion](/styles/motion#motion)）。
 
 ### 問い
 
-- このアイコンは、1つの意味を持つか。装飾のモチーフと混ざっていないか。
+- このアイコンは、操作か状態の1つの意味を持つか。装飾のモチーフと混ざっていないか。
+- 線の太さは、横の文字の太さと合っているか。
+- このアイコンの動きは、向きか塗りか。形を変えていないか。
 
-<ComingSoon />
+## グリッド
+
+<IconKeylines />
+
+| 項目 | 値 |
+|---|---|
+| 枠 | 24 × 24（`viewBox="0 0 24 24"`） |
+| 大きさ | 16 / 20 / 24。枠のまま縮める |
+| 安全域 | 外周 2。描く範囲 = 20 × 20 |
+| 中心 | (12, 12)。左右対称の形は中心の縦線に合わせる |
+
+| キーライン | 外寸 | 横（x） | 縦（y） | 例 |
+|---|---|---|---|---|
+| 円 | 直径 18 | 3〜21 | 3〜21 | info・clock・settings |
+| 正方形 | 18 × 18 | 3〜21 | 3〜21 | dice・calendar・expand |
+| 縦長 | 16 × 20 | 4〜20 | 2〜22 | lock・trash・bell |
+| 横長 | 20 × 16 | 2〜22 | 4〜20 | warning・eye |
+| 線だけの形 | 12〜16 | 4〜20 | 4〜20 | plus・minus・chevron・arrow |
+
+## 線の太さ
+
+太さ = 横の文字の太さ。regular = 文字 400–500、semibold = 文字 600–700。
+
+<IconStrokeTable />
+
+| 規則 | 値 |
+|---|---|
+| 単位 | 画面の px。アイコンを縮めても線は細らない（`vector-effect: non-scaling-stroke`） |
+| 種類 | 1.5 / 2 / 2.5 の3種だけ。表の外の値は `npm run check:icons` のエラー |
+| 単独のアイコン | regular |
+| 状態の印 | semibold（Checkbox・Checklist の check・minus） |
+| 16 の semibold | 線の少ない形だけ（check・minus・chevron・close・arrow など） |
+| 線の多い形（`dense`） | 16 では semibold でも regular（1.5）。dice・trash・menu・sort・settings・grip・link など |
+| 点 | 半径 0.75 の塗りの円 ＋ 線。点の大きさも太さに従う |
+
+## 角と線の端
+
+| 項目 | 値 |
+|---|---|
+| 線の端 | 丸（`stroke-linecap: round`） |
+| 線の角 | 丸（`stroke-linejoin: round`） |
+| 外形の角 | 半径 2（24 グリッド）＝ [Shape](/styles/shape) の inner |
+| 内側の小さい形の角 | 半径 1 以下 |
+| 矢じり | 2本の腕は直角、角は丸。円弧の矢印（reset・refresh）も同じ |
+
+## 配置
+
+| 配置 | 大きさ | 文字とのすき間 | 例 |
+|---|---|---|---|
+| 文字の前 | 文字の段（[表](#線の太さ)） | `--nf-space-component-m` | 一覧の印 |
+| 文字の後 | 16（文字 21px 以上で 20） | `--nf-space-component-xs` | 外部リンク |
+| 単独 | 16 / 20 | — | 閉じる・前へ |
+| ボタンの中 | 16 | `--nf-space-component-s` | 並び替え |
+
+単独の操作の枠 = `--nf-size-control-s` 以上。
+
+縦の位置 = 1行目の中央。
+
+<Preview>
+  <Checklist>
+    <ChecklistItem done>文字の前</ChecklistItem>
+  </Checklist>
+  <Link href="https://design.digital.go.jp/dads/foundations/icon/" external>文字の後</Link>
+  <Button variant="secondary" aria-label="閉じる"><CloseIcon size={20} /></Button>
+  <Button variant="secondary"><SortIcon />並び替え</Button>
+  <Button>次へ<ChevronRightIcon /></Button>
+</Preview>
+
+## 状態
+
+| 状態 | 表し方 |
+|---|---|
+| 通常 | 線 |
+| 選択・現在地 | 塗り（`filled`）。塗りの形を持つアイコンだけ |
+| hover・pressed | 部品の state layer。アイコンの形は変えない |
+| disabled | 部品の文字の色（`currentColor`） |
+| 塗りの中の線 | 塗りのときは塗りから抜く（カレンダーの区切り・情報の i など） |
+
+<IconStates />
+
+塗りの形を持たないアイコンの選択は、部品が表す（Checkbox の面・Tabs の線）。
+
+| 重さ | アイコン | 外形 |
+|---|---|---|
+| 情報 | `InfoIcon` | 円 ＋ i |
+| 成功 | `SuccessIcon` | 円 ＋ check |
+| 警告 | `WarningIcon` | 三角 ＋ ! |
+| エラー | `ErrorIcon` | 八角形 ＋ ! |
+
+重さは色だけでなく外形でも分ける。
+
+## 動き
+
+| 動き | 部品・アイコン | Motion | 値 |
+|---|---|---|---|
+| 向き | Accordion・Select の `ChevronDownIcon` | [`current`](/styles/motion#current-潮流) | `transform: rotate(180deg)` |
+| 塗り | `filled` を持つアイコン | [`shimmer`](/styles/motion#shimmer-きらめき) | 塗りの `fill-opacity` 0 ⇄ 1、抜く線の `opacity` 1 ⇄ 0 |
+| 現れる | DashboardGrid のつまみ（`GripIcon`） | [`shimmer`](/styles/motion#shimmer-きらめき) | 枠の `opacity` |
+| 出入り | Dialog・Header のドロワーの `CloseIcon`、Select の `CheckIcon` | 部品の出入り | アイコンだけでは動かない |
+| 形 | 全アイコン | — | 外形・線の太さは動かさない |
+
+| 動き | `prefers-reduced-motion` | 一時停止（[Motion Pause Toggle](/components/motion-pause-toggle)） |
+|---|---|---|
+| 向き（`current`） | 0ms。向きだけ変わる | そのまま |
+| 塗り・現れる（`shimmer`） | 100ms | そのまま |
+| 出入り | 部品に従う（移動距離 0、100ms） | そのまま |
+
+## 機能アイコンと自然のモチーフ
+
+| 種類 | 定義 | 置き場所 | このページの規則 |
+|---|---|---|---|
+| 機能アイコン | 操作と状態の意味だけを持つ形 | `src/icons`（1アイコン = 1ファイル） | 従う |
+| 自然のモチーフ | 葉・波・雫など、情景を示す装飾 | Effect・Footer の波・デモの絵・ロゴ | 従わない。`aria-hidden` |
+
+- 機能アイコンに自然の形を足さない（葉の形のチェックなど）。
+- 自然のモチーフに操作の意味を持たせない。
+
+## 使い方
+
+```tsx
+import { CheckIcon, CloseIcon, SunIcon } from '@nature-fusion/design-system';
+
+<Button><CheckIcon />保存</Button>
+<CheckIcon size={20} weight="semibold" />
+<SunIcon filled />                        {/* 選択・現在地 */}
+<CloseIcon size={20} label="閉じる" />    {/* 単独で意味を持つとき */}
+```
+
+| Prop | 型 | 既定 | 定義 |
+|---|---|---|---|
+| `size` | `16 \| 20 \| 24` | `16` | 大きさ（px） |
+| `weight` | `'regular' \| 'semibold'` | `'regular'` | 線の太さ。横の文字の太さ |
+| `filled` | `boolean` | `false` | 選択・現在地の塗り |
+| `label` | `string` | — | アクセシブルネーム。あると `role="img"`、ないと `aria-hidden` |
+
+新しいアイコン = `src/icons/glyphs/<name>.ts` に形だけを書き、`src/icons/index.ts` から export。線の指定は書かない。
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 装飾 | 文字と一緒のアイコンは `aria-hidden`（既定） | 1.1.1 |
+| 単独 | ボタンの `aria-label`、またはアイコンの `label` | 1.1.1・4.1.2 |
+| 色 | `currentColor`。線は背景と 3:1 以上の文字の色 | 1.4.11 |
+| 状態 | 塗りの変化 ＋ 部品の `aria-pressed`・`aria-current`・`aria-selected` | 1.4.1・4.1.2 |
+
+## 一覧
+
+<IconGallery />

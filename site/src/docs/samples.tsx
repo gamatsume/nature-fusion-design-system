@@ -188,7 +188,7 @@ export function EffectStage({ children }: { children: ReactNode }) {
 
 export function MediaSamples() {
   return (
-    <div style={{ display: 'grid', gap: 'var(--nf-spacing-xs)', gridTemplateColumns: 'repeat(auto-fit, minmax(12rem, 1fr))', width: '100%' }}>
+    <div style={{ display: 'grid', gap: 'var(--nf-space-xs)', gridTemplateColumns: 'repeat(auto-fit, minmax(12rem, 1fr))', width: '100%' }}>
       <Media ratio="4 / 3" caption="丘と日の出（below）" label="丘と日の出の絵">
         <SampleScene />
       </Media>
@@ -215,9 +215,9 @@ export function SectionHeadingSample({ lead }: { lead?: boolean }) {
 
 export function RevealSample() {
   return (
-    <div style={{ display: 'grid', gap: 'var(--nf-spacing-xs)', width: '100%' }}>
+    <div style={{ display: 'grid', gap: 'var(--nf-space-xs)', width: '100%' }}>
       {['ひとつめ', 'ふたつめ', 'みっつめ'].map((t) => (
-        <Reveal key={t} style={{ padding: 'var(--nf-spacing-xs)', borderRadius: 'var(--nf-shape-corner-m)', background: 'var(--nf-color-surface-container-fill)' }}>
+        <Reveal key={t} style={{ padding: 'var(--nf-space-xs)', borderRadius: 'var(--nf-shape-corner-m)', background: 'var(--nf-color-surface-container-fill)' }}>
           {t}
         </Reveal>
       ))}

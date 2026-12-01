@@ -1,0 +1,52 @@
+/*
+ * Transition patterns (Motion page「遷移のパターン」). Only while motion may run:
+ * prefers-reduced-motion or <html data-motion="paused"> = no smooth scroll, no landing, view transitions switch at once.
+ */
+
+/* Anchor: smooth scroll to in-page links (startAnchorLanding sets the attribute) */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-nf-anchor-scroll]:not([data-motion='paused']) { scroll-behavior: smooth; }
+}
+
+/* Anchor: the landed heading tints once (shimmer): in = 1 shimmer, held, out. Length = shimmer × 8 */
+@keyframes nf-landing {
+  0% { background-color: transparent; box-shadow: 0 0 0 var(--nf-space-component-xs) transparent; }
+  12.5%, 50% {
+    background-color: var(--nf-color-primary-container-fill);
+    box-shadow: 0 0 0 var(--nf-space-component-xs) var(--nf-color-primary-container-fill);
+  }
+  100% { background-color: transparent; box-shadow: 0 0 0 var(--nf-space-component-xs) transparent; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='paused']) [data-nf-landing] {
+    border-radius: var(--nf-shape-corner-xs);
+    animation: nf-landing calc(var(--nf-motion-shimmer-duration) * 8) var(--nf-motion-shimmer-easing);
+  }
+}
+
+/* View transitions (startViewTransition, or kept on <html> by a router that starts them itself). :where = easy to override per name */
+@keyframes nf-page-out { to { opacity: 0; } }
+@keyframes nf-page-in { from { opacity: 0; translate: 0 var(--nf-motion-surface-distance); } }
+@media (prefers-reduced-motion: no-preference) {
+  /* page: out (settle) → in (surface), the in starts halfway through the out */
+  :where(:root[data-nf-view-transition]:not([data-motion='paused']))::view-transition-old(root) {
+    animation: nf-page-out var(--nf-motion-settle-duration) var(--nf-motion-settle-easing) both;
+  }
+  :where(:root[data-nf-view-transition]:not([data-motion='paused']))::view-transition-new(root) {
+    animation: nf-page-in var(--nf-motion-surface-duration) var(--nf-motion-surface-easing) calc(var(--nf-motion-settle-duration) / 2) both;
+  }
+  /* named elements (card → detail): one element that moves and resizes (swell) */
+  :where(:root[data-nf-view-transition]:not([data-motion='paused']))::view-transition-group(*) {
+    animation-duration: var(--nf-motion-swell-duration);
+    animation-timing-function: var(--nf-motion-swell-easing);
+  }
+  :where(:root[data-nf-view-transition]:not([data-motion='paused']))::view-transition-group(root) { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-nf-view-transition]::view-transition-group(*),
+  :root[data-nf-view-transition]::view-transition-old(*),
+  :root[data-nf-view-transition]::view-transition-new(*) { animation: none; }
+}
+:root[data-nf-view-transition][data-motion='paused']::view-transition-group(*),
+:root[data-nf-view-transition][data-motion='paused']::view-transition-old(*),
+:root[data-nf-view-transition][data-motion='paused']::view-transition-new(*) { animation: none; }

@@ -1,7 +1,7 @@
 'use client';
 import { useId, useRef, type ReactNode } from 'react';
 import { cx } from '../_shared/cx';
-import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from '../_shared/icons';
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from '../../icons';
 import './Pager.css';
 
 export type PagerOrder = 'timeline' | 'list';

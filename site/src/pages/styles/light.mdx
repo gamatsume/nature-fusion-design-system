@@ -2,25 +2,45 @@
 principles: [1, 2]
 from: [/principles/overview]
 ---
-import { PageHeader, LightTable, ElevationTable } from '../../docs';
+import { PageHeader, LightTable, LightDirectionSample, ElevationTable } from '../../docs';
 
 <PageHeader title="Light" status="beta" lead="光 → 影。" />
 
 ## 原則
 
 - Light は 光 → 影 → 動き の起点。向き・強さ・柔らかさは Theme の情景から決める（[原則 1](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)）。
-- Base は 27deg・softness 1、Ocean は 8deg・softness 1.5。
+- 光の向きは Theme ごとに1つ。影・Effect・情景の絵（サイト）は、同じ向きの光を受ける。
 - 影は描かず、高さ × 光から計算する。部品は Elevation の段だけを指定し、影の色や向きを個別に書かない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
 
 ### 問い
 
 - この影は、Elevation の段と光から計算したものか。色や向きを個別に書いていないか。
+- 光を描くもの（Effect・情景の絵）は、`--nf-light-angle` と同じ向きか。
 
 ## Light
 
 影を落とす光。
 
 <LightTable />
+
+## 向き
+
+`--nf-light-angle` = 画面の上方向から左への回転（方位、負 = 右へ）。光の高さは全 Theme 共通。
+
+<LightDirectionSample />
+
+| 対象 | 向き | 強さ（`--nf-light-intensity`） |
+|---|---|---|
+| 影（[Elevation](#elevation)） | 光と逆へずれる（正の角度で右下） | 影の濃さ |
+| [Komorebi](/effects/komorebi) | 葉の影がずれ、揺れる向き | 葉の影の濃さ |
+| [Inazuma](/effects/inazuma) | 稲光の走る向き | — |
+| [Kagerou](/effects/kagerou) | 屈折のにじみ（明るい帯）の明るい側（光の来る側）。逃げ水は向きに従わない | 屈折のにじみ・逃げ水の明るさ |
+| [Hotaru](/effects/hotaru) | — | 光の明るさ |
+| [Noctiluca](/effects/noctiluca) | — | 光の明るさ |
+| 情景の光の帯（[Hero](/components/hero)・Theme） | 帯の傾き | — |
+| 情景の絵（サイト） | `--nf-light-angle` に従う | — |
+
+Effect の明るさ = 設計値 × (0.7 + 0.3 × intensity)。intensity 1 で設計値どおり。
 
 ## Elevation
 

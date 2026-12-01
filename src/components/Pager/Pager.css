@@ -1,6 +1,6 @@
 .nf-pager {
   /* one row: the select shrinks, the arrows stay beside it */
-  display: flex; flex-wrap: nowrap; align-items: center; gap: var(--nf-spacing-component-xs); min-width: 0;
+  display: flex; flex-wrap: nowrap; align-items: center; gap: var(--nf-space-component-xs); min-width: 0;
   font-family: var(--nf-font-family-base);
   font-size: var(--nf-typescale-label-md-size);
   line-height: var(--nf-typescale-label-md-line-height);
@@ -11,8 +11,8 @@
 .nf-pager__reset {
   flex-shrink: 0; white-space: nowrap;
   box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
-  min-width: var(--nf-component-control-s); min-height: var(--nf-component-control-s);
-  padding: 0 var(--nf-spacing-component-s);
+  min-width: var(--nf-size-control-s); min-height: var(--nf-size-control-s);
+  padding: 0 var(--nf-space-component-s);
   border: 0; border-radius: var(--nf-shape-control);
   background: none; color: var(--nf-color-on-surface-variant);
 }
@@ -26,14 +26,14 @@
 .nf-pager__select { position: relative; display: inline-flex; align-items: center; flex: 0 1 auto; min-width: 0; }
 .nf-pager__select select {
   box-sizing: border-box; appearance: none; max-width: 100%; min-width: 4em; text-overflow: ellipsis;
-  min-height: var(--nf-component-control-s);
+  min-height: var(--nf-size-control-s);
   /* right: room for the chevron icon (16px) */
-  padding: 0 calc(var(--nf-spacing-component-s) + 16px + var(--nf-spacing-component-xs)) 0 var(--nf-spacing-component-s);
+  padding: 0 calc(var(--nf-space-component-s) + 16px + var(--nf-space-component-xs)) 0 var(--nf-space-component-s);
   border: 1px solid var(--nf-color-outline); border-radius: var(--nf-shape-control);
   background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
   font: inherit; font-variant-numeric: tabular-nums; cursor: pointer;
 }
-.nf-pager__select svg { position: absolute; right: var(--nf-spacing-component-s); pointer-events: none; color: var(--nf-color-on-surface-variant); }
+.nf-pager__select svg { position: absolute; right: var(--nf-space-component-s); pointer-events: none; color: var(--nf-color-on-surface-variant); }
 .nf-pager__select select:hover { border-color: var(--nf-color-surface-on-fill); }
 .nf-pager :is(button, select):focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-pager__extra { margin-left: auto; color: var(--nf-color-on-surface-variant); font-variant-numeric: tabular-nums; }

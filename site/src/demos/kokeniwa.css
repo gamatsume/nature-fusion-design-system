@@ -11,10 +11,10 @@
   box-sizing: border-box; width: 100%;
   max-width: calc(var(--nf-grid-max-width) + var(--nf-grid-margin) * 2);
   margin-inline: auto;
-  padding: var(--nf-spacing-s) var(--nf-grid-margin) var(--nf-spacing-2xl);
+  padding: var(--nf-space-s) var(--nf-grid-margin) var(--nf-space-2xl);
 }
 .kokeniwa__note {
-  margin-top: var(--nf-spacing-s);
+  margin-top: var(--nf-space-s);
   color: var(--nf-color-on-surface-variant);
   font-size: var(--nf-typescale-body-sm-size);
   line-height: var(--nf-typescale-body-sm-line-height);
@@ -22,8 +22,8 @@
 
 /* rows: date / main / badge, divided by hairlines */
 .kk-rows > li {
-  display: flex; align-items: center; gap: var(--nf-spacing-component-m);
-  padding-block: var(--nf-spacing-component-s);
+  display: flex; align-items: center; gap: var(--nf-space-component-m);
+  padding-block: var(--nf-space-component-s);
   border-bottom: 1px solid var(--nf-color-outline-variant);
 }
 .kk-rows > li:first-child { padding-top: 0; }
@@ -32,7 +32,7 @@
 .kk-rows__main { flex: 1 1 auto; min-width: 0; }
 
 .kk-quote { margin: 0; }
-.kk-quote blockquote { margin: 0 0 var(--nf-spacing-component-s); }
+.kk-quote blockquote { margin: 0 0 var(--nf-space-component-s); }
 .kk-quote blockquote p {
   font-size: var(--nf-typescale-body-lg-size);
   line-height: var(--nf-typescale-body-lg-line-height);
@@ -40,17 +40,17 @@
 }
 
 /* feed: title link, summary in body text (not small grey), meta last */
-.kk-feed { display: flex; flex-direction: column; gap: var(--nf-spacing-component-l); }
-.kk-feed > li { display: flex; flex-direction: column; gap: var(--nf-spacing-4xs); }
+.kk-feed { display: flex; flex-direction: column; gap: var(--nf-space-component-l); }
+.kk-feed > li { display: flex; flex-direction: column; gap: var(--nf-space-4xs); }
 .kk-feed > li > p { margin: 0; }
 .kk-feed__title { font-weight: var(--nf-font-weight-medium); }
 .kk-feed__summary { max-width: 40em; text-wrap: pretty; }
 
-.kk-habit { display: flex; flex-direction: column; gap: var(--nf-spacing-component-xl); }
+.kk-habit { display: flex; flex-direction: column; gap: var(--nf-space-component-xl); }
 
-.kk-memo { display: flex; flex-direction: column; gap: var(--nf-spacing-component-m); }
-.kk-memo > li { display: flex; flex-direction: column; gap: var(--nf-spacing-4xs); }
-.kk-memo__tags { display: flex; flex-wrap: wrap; gap: var(--nf-spacing-component-xs); }
+.kk-memo { display: flex; flex-direction: column; gap: var(--nf-space-component-m); }
+.kk-memo > li { display: flex; flex-direction: column; gap: var(--nf-space-4xs); }
+.kk-memo__tags { display: flex; flex-wrap: wrap; gap: var(--nf-space-component-xs); }
 
 /* narrow panels: the date goes above the title */
 .kk-rows { container-type: inline-size; }
@@ -70,16 +70,16 @@
 /* yearly plan: the monthly share under the price, quieter */
 .kk-sub-per { display: block; color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }
 
-.kk-habit__month { display: flex; flex-direction: column; gap: var(--nf-spacing-component-s); }
+.kk-habit__month { display: flex; flex-direction: column; gap: var(--nf-space-component-s); }
 .kk-habit__picked { color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }
 
 /* 続き具合: the grid (koon's cell size) and the summary beside it; narrow panels put the summary below */
-.kk-streak { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--nf-spacing-component-m) var(--nf-spacing-component-l); }
+.kk-streak { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--nf-space-component-m) var(--nf-space-component-l); }
 .kk-streak > .nf-activity-grid { flex: 0 0 auto; }
-.kk-streak__stats.nf-stat-group { flex: 1 1 5.5em; flex-direction: column; gap: var(--nf-spacing-component-m); }
+.kk-streak__stats.nf-stat-group { flex: 1 1 5.5em; flex-direction: column; gap: var(--nf-space-component-m); }
 /* narrow: the summary goes under the grid, the three side by side */
 .kk-streak-wrap { container-type: inline-size; }
 @container (max-width: 360px) {
   .kk-streak { justify-content: center; }
-  .kk-streak__stats.nf-stat-group { flex: 1 1 100%; flex-direction: row; gap: var(--nf-spacing-component-s) var(--nf-spacing-component-xl); }
+  .kk-streak__stats.nf-stat-group { flex: 1 1 100%; flex-direction: row; gap: var(--nf-space-component-s) var(--nf-space-component-xl); }
 }

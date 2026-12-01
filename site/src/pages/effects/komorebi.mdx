@@ -1,8 +1,8 @@
 ---
 principles: [1, 2]
-from: [/styles/motion, /styles/color, /effects/pointer-follow]
+from: [/styles/motion, /styles/color, /styles/light, /effects/pointer-follow]
 aliases: [木漏れ日]
-revision: 1
+revision: 2
 updated: 2026-12-01
 ---
 import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
@@ -31,6 +31,7 @@ import { Komorebi } from '@nf/effects';
 | 濃さ・大きさ・量 | `strength` × 不透明度、`size` × 半径、`density` × 木漏れ日の数 |
 | 向いている Mode | dark |
 | 初回表示 | 光が一度だけ右側（本文の列の外）を横切る（`swell` の duration × 5）。その間は光の半径 1.4 倍 |
+| 光 | 葉の影 = [`--nf-light-angle`](/styles/light#向き) の向きへ 32px ずれ、同じ向きに揺れる。濃さ × (0.7 + 0.3 × [`--nf-light-intensity`](/styles/light#light)) |
 
 ### 由来
 
@@ -49,6 +50,7 @@ import { Komorebi } from '@nf/effects';
     - 木漏れ日 = 点 46 × [`density`](#props)（半径 3〜11px）、[`--nf-color-effect-sunlight`](/styles/color#effect)（70-85）に `effect-ember` 30%
     - 窯の灯り（dark）= [`--nf-color-effect-ember`](/styles/color#effect)（40-75）44% → 20%、半径 170px。揺らぎ = [`shimmer`](/styles/motion#motion) の duration × 9
     - 既定の Theme = [Base](/themes/base)
+    - 葉の影の向き = [`--nf-light-angle`](/styles/light#向き)（Base 27deg = 左上から）。ずれ 32px・揺れ 26px、濃さ = 30% × (0.7 + 0.3 × [`--nf-light-intensity`](/styles/light#light))
   </NoteValues>
 </ObservationNote>
 
@@ -94,6 +96,7 @@ Hero 内：本文の列（文字の右端まで。pc 未満は全体）で Effec
 | 読み上げ | `aria-hidden="true"`（装飾） | 1.1.1 |
 | 操作 | `pointer-events: none` | — |
 | 動き | `prefers-reduced-motion: reduce` で無効（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| 一時停止 | `<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)）で無効。`allowReducedMotion` でも解除しない | 2.2.2 |
 | タッチ端末 | `pointer: coarse` で無効（`allowTouch` で解除） | — |
 | 文字（Hero 内） | 本文の列で Effect を 15% に弱める。見出し = `surface-on-fill`・本文 = `on-surface-variant` 4.5:1 以上（既定値・全プリセット。`check:effects`） | 1.4.3 |
 

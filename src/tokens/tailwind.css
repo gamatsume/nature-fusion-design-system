@@ -55,6 +55,9 @@
   --color-nf-focus-ring: var(--nf-color-focus-ring);
 
   /* text */
+  --text-nf-display-xl: var(--nf-typescale-display-xl-size);
+  --text-nf-display-xl--line-height: var(--nf-typescale-display-xl-line-height);
+  --text-nf-display-xl--font-weight: var(--nf-typescale-display-xl-weight);
   --text-nf-display-lg: var(--nf-typescale-display-lg-size);
   --text-nf-display-lg--line-height: var(--nf-typescale-display-lg-line-height);
   --text-nf-display-lg--font-weight: var(--nf-typescale-display-lg-weight);
@@ -67,12 +70,21 @@
   --text-nf-headline: var(--nf-typescale-headline-size);
   --text-nf-headline--line-height: var(--nf-typescale-headline-line-height);
   --text-nf-headline--font-weight: var(--nf-typescale-headline-weight);
+  --text-nf-headline-sm: var(--nf-typescale-headline-sm-size);
+  --text-nf-headline-sm--line-height: var(--nf-typescale-headline-sm-line-height);
+  --text-nf-headline-sm--font-weight: var(--nf-typescale-headline-sm-weight);
+  --text-nf-title-xl: var(--nf-typescale-title-xl-size);
+  --text-nf-title-xl--line-height: var(--nf-typescale-title-xl-line-height);
+  --text-nf-title-xl--font-weight: var(--nf-typescale-title-xl-weight);
   --text-nf-title-lg: var(--nf-typescale-title-lg-size);
   --text-nf-title-lg--line-height: var(--nf-typescale-title-lg-line-height);
   --text-nf-title-lg--font-weight: var(--nf-typescale-title-lg-weight);
   --text-nf-title-md: var(--nf-typescale-title-md-size);
   --text-nf-title-md--line-height: var(--nf-typescale-title-md-line-height);
   --text-nf-title-md--font-weight: var(--nf-typescale-title-md-weight);
+  --text-nf-title-sm: var(--nf-typescale-title-sm-size);
+  --text-nf-title-sm--line-height: var(--nf-typescale-title-sm-line-height);
+  --text-nf-title-sm--font-weight: var(--nf-typescale-title-sm-weight);
   --text-nf-body-lg: var(--nf-typescale-body-lg-size);
   --text-nf-body-lg--line-height: var(--nf-typescale-body-lg-line-height);
   --text-nf-body-lg--font-weight: var(--nf-typescale-body-lg-weight);
@@ -82,6 +94,9 @@
   --text-nf-body-sm: var(--nf-typescale-body-sm-size);
   --text-nf-body-sm--line-height: var(--nf-typescale-body-sm-line-height);
   --text-nf-body-sm--font-weight: var(--nf-typescale-body-sm-weight);
+  --text-nf-body-xs: var(--nf-typescale-body-xs-size);
+  --text-nf-body-xs--line-height: var(--nf-typescale-body-xs-line-height);
+  --text-nf-body-xs--font-weight: var(--nf-typescale-body-xs-weight);
   --text-nf-label-lg: var(--nf-typescale-label-lg-size);
   --text-nf-label-lg--line-height: var(--nf-typescale-label-lg-line-height);
   --text-nf-label-lg--font-weight: var(--nf-typescale-label-lg-weight);
@@ -91,6 +106,9 @@
   --text-nf-label-sm: var(--nf-typescale-label-sm-size);
   --text-nf-label-sm--line-height: var(--nf-typescale-label-sm-line-height);
   --text-nf-label-sm--font-weight: var(--nf-typescale-label-sm-weight);
+  --text-nf-label-xs: var(--nf-typescale-label-xs-size);
+  --text-nf-label-xs--line-height: var(--nf-typescale-label-xs-line-height);
+  --text-nf-label-xs--font-weight: var(--nf-typescale-label-xs-weight);
 
   /* font-weight */
   --font-weight-nf-regular: var(--nf-font-weight-regular);
@@ -106,25 +124,31 @@
   --tracking-nf-widest: var(--nf-letter-spacing-widest);
 
   /* spacing */
-  --spacing-nf-control-s: var(--nf-component-control-s);
-  --spacing-nf-control-m: var(--nf-component-control-m);
-  --spacing-nf-control-item: var(--nf-component-control-item);
-  --spacing-nf-4xs: var(--nf-spacing-4xs);
-  --spacing-nf-3xs: var(--nf-spacing-3xs);
-  --spacing-nf-2xs: var(--nf-spacing-2xs);
-  --spacing-nf-xs: var(--nf-spacing-xs);
-  --spacing-nf-s: var(--nf-spacing-s);
-  --spacing-nf-m: var(--nf-spacing-m);
-  --spacing-nf-l: var(--nf-spacing-l);
-  --spacing-nf-xl: var(--nf-spacing-xl);
-  --spacing-nf-2xl: var(--nf-spacing-2xl);
-  --spacing-nf-3xl: var(--nf-spacing-3xl);
-  --spacing-nf-4xl: var(--nf-spacing-4xl);
-  --spacing-nf-component-xs: var(--nf-spacing-component-xs);
-  --spacing-nf-component-s: var(--nf-spacing-component-s);
-  --spacing-nf-component-m: var(--nf-spacing-component-m);
-  --spacing-nf-component-l: var(--nf-spacing-component-l);
-  --spacing-nf-component-xl: var(--nf-spacing-component-xl);
+  --spacing-nf-control-xs: var(--nf-size-control-xs);
+  --spacing-nf-control-s: var(--nf-size-control-s);
+  --spacing-nf-control-m: var(--nf-size-control-m);
+  --spacing-nf-control-l: var(--nf-size-control-l);
+  --spacing-nf-control-item: var(--nf-size-control-item);
+  --spacing-nf-icon-xs: var(--nf-size-icon-xs);
+  --spacing-nf-icon-s: var(--nf-size-icon-s);
+  --spacing-nf-icon-m: var(--nf-size-icon-m);
+  --spacing-nf-icon-l: var(--nf-size-icon-l);
+  --spacing-nf-4xs: var(--nf-space-4xs);
+  --spacing-nf-3xs: var(--nf-space-3xs);
+  --spacing-nf-2xs: var(--nf-space-2xs);
+  --spacing-nf-xs: var(--nf-space-xs);
+  --spacing-nf-s: var(--nf-space-s);
+  --spacing-nf-m: var(--nf-space-m);
+  --spacing-nf-l: var(--nf-space-l);
+  --spacing-nf-xl: var(--nf-space-xl);
+  --spacing-nf-2xl: var(--nf-space-2xl);
+  --spacing-nf-3xl: var(--nf-space-3xl);
+  --spacing-nf-4xl: var(--nf-space-4xl);
+  --spacing-nf-component-xs: var(--nf-space-component-xs);
+  --spacing-nf-component-s: var(--nf-space-component-s);
+  --spacing-nf-component-m: var(--nf-space-component-m);
+  --spacing-nf-component-l: var(--nf-space-component-l);
+  --spacing-nf-component-xl: var(--nf-space-component-xl);
 
   /* radius */
   --radius-nf-none: var(--nf-shape-corner-none);
@@ -152,6 +176,13 @@
 
   /* container */
   --container-nf-grid: var(--nf-grid-max-width);
+
+  /* z-index */
+  --z-index-nf-sticky: var(--nf-layer-sticky);
+  --z-index-nf-header: var(--nf-layer-header);
+  --z-index-nf-overlay: var(--nf-layer-overlay);
+  --z-index-nf-dialog: var(--nf-layer-dialog);
+  --z-index-nf-popover: var(--nf-layer-popover);
 
   /* font */
   --font-nf-base: var(--nf-font-family-base);

@@ -48,16 +48,16 @@ export const sections: Section[] = [
   {
     id: 'styles',
     label: 'Style',
-    description: '色・文字・余白・形・光・動き・Grid',
+    description: '色・文字・寸法・形・光・素材・動き・Grid',
     groups: [
       {
         pages: [
           { path: '/styles/color', title: 'Color', load: () => import('./pages/styles/color.mdx') },
           { path: '/styles/typography', title: 'Typography', load: () => import('./pages/styles/typography.mdx') },
-          { path: '/styles/spacing', title: 'Spacing', load: () => import('./pages/styles/spacing.mdx') },
-          { path: '/styles/size', title: 'Size', load: () => import('./pages/styles/size.mdx') },
+          { path: '/styles/dimension', title: 'Dimension', load: () => import('./pages/styles/dimension.mdx') },
           { path: '/styles/shape', title: 'Shape', load: () => import('./pages/styles/shape.mdx') },
           { path: '/styles/light', title: 'Light', load: () => import('./pages/styles/light.mdx') },
+          { path: '/styles/material', title: 'Material', load: () => import('./pages/styles/material.mdx') },
           { path: '/styles/motion', title: 'Motion', load: () => import('./pages/styles/motion.mdx') },
           { path: '/styles/grid', title: 'Grid', load: () => import('./pages/styles/grid.mdx') },
           { path: '/styles/breakpoints', title: 'Breakpoints', load: () => import('./pages/styles/breakpoints.mdx') },
@@ -68,7 +68,7 @@ export const sections: Section[] = [
   {
     id: 'icons',
     label: 'Icons',
-    description: '準備中',
+    description: '操作と状態を示す線のアイコン',
     groups: [{ pages: [{ path: '/assets/icons', title: 'Icons', load: () => import('./pages/assets/icons.mdx') }] }],
   },
   {
@@ -133,6 +133,7 @@ export const sections: Section[] = [
           { path: '/components/card', title: 'Card', load: () => import('./pages/components/card.mdx') },
           { path: '/components/carousel', title: 'Carousel', load: () => import('./pages/components/carousel.mdx') },
           { path: '/components/reveal', title: 'Reveal', load: () => import('./pages/components/reveal.mdx') },
+          { path: '/components/motion-pause-toggle', title: 'Motion Pause Toggle', load: () => import('./pages/components/motion-pause-toggle.mdx') },
         ],
       },
       {
@@ -208,12 +209,27 @@ export const redirects: Record<string, string> = {
   // section indexes of URL prefixes that are no longer section ids
   '/dashboard': '/dashboard/overview',
   '/guides': '/guides/tailwind',
+  // Spacing and Size became Dimension (V2-01)
+  '/styles/spacing': '/styles/dimension',
+  '/styles/size': '/styles/dimension',
 };
 
 /** Headings that moved or were renamed: `old path#id` → `new path#id` (or a page). Search is kept. */
 export const anchorRedirects: Record<string, string> = {
   '/styles/motion#light': '/styles/light#light',
   '/styles/motion#elevation': '/styles/light#elevation',
+  '/styles/motion#prefers-reduced-motion': '/styles/motion#prefers-reduced-motion-と一時停止',
+  // headings of Spacing and Size, now on Dimension (V2-01). A redirect keeps the hash, so the new path has the keys too.
+  // #使い方 exists on Dimension and needs no key.
+  '/styles/spacing#layout-spacing': '/styles/dimension#layout-space',
+  '/styles/spacing#component-spacing': '/styles/dimension#component-space',
+  '/styles/spacing#primitive-参照元': '/styles/dimension#primitive',
+  '/styles/size#component-size': '/styles/dimension#size',
+  '/styles/size#primitive-参照元': '/styles/dimension#primitive',
+  '/styles/dimension#layout-spacing': '/styles/dimension#layout-space',
+  '/styles/dimension#component-spacing': '/styles/dimension#component-space',
+  '/styles/dimension#component-size': '/styles/dimension#size',
+  '/styles/dimension#primitive-参照元': '/styles/dimension#primitive',
   // component page template (概要 / 使い方 / アクセシビリティ)
   '/components/button#accessibility': '/components/button#アクセシビリティ',
   '/components/accordion#accessibility': '/components/accordion#アクセシビリティ',
@@ -228,6 +244,7 @@ export const anchorRedirects: Record<string, string> = {
   '/components/media#accessibility': '/components/media#アクセシビリティ',
   '/components/radio-group#accessibility': '/components/radio-group#アクセシビリティ',
   '/components/reveal#accessibility': '/components/reveal#アクセシビリティ',
+  '/components/motion-pause-toggle#accessibility': '/components/motion-pause-toggle#アクセシビリティ',
   '/components/section-heading#accessibility': '/components/section-heading#アクセシビリティ',
   '/components/select#accessibility': '/components/select#アクセシビリティ',
   '/components/tabs#accessibility': '/components/tabs#アクセシビリティ',

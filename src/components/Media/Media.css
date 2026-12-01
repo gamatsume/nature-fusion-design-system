@@ -24,19 +24,19 @@
 .nf-media__placeholder > svg { display: block; width: 100%; height: 100%; }
 
 .nf-media__caption {
-  margin-top: var(--nf-spacing-component-s);
+  margin-top: var(--nf-space-component-s);
   color: var(--nf-color-on-surface-variant);
   font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height);
 }
 /* overlay: a small pill in a corner of the frame */
 .nf-media[data-caption='overlay'] .nf-media__caption {
-  position: absolute; margin: 0; padding: 0 var(--nf-spacing-component-s);
+  position: absolute; margin: 0; padding: 0 var(--nf-space-component-s);
   border-radius: var(--nf-shape-corner-full);
   background: color-mix(in srgb, var(--nf-color-surface-fill) 80%, transparent);
   font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height);
   font-weight: var(--nf-typescale-label-sm-weight);
 }
-.nf-media[data-caption-position^='top'] .nf-media__caption { top: var(--nf-media-caption-inset-block, var(--nf-spacing-component-s)); }
-.nf-media[data-caption-position^='bottom'] .nf-media__caption { bottom: var(--nf-media-caption-inset-block, var(--nf-spacing-component-s)); }
-.nf-media[data-caption-position$='start'] .nf-media__caption { inset-inline-start: var(--nf-media-caption-inset-inline, var(--nf-spacing-component-s)); }
-.nf-media[data-caption-position$='end'] .nf-media__caption { inset-inline-end: var(--nf-media-caption-inset-inline, var(--nf-spacing-component-s)); }
+.nf-media[data-caption-position^='top'] .nf-media__caption { top: var(--nf-media-caption-inset-block, var(--nf-space-component-s)); }
+.nf-media[data-caption-position^='bottom'] .nf-media__caption { bottom: var(--nf-media-caption-inset-block, var(--nf-space-component-s)); }
+.nf-media[data-caption-position$='start'] .nf-media__caption { inset-inline-start: var(--nf-media-caption-inset-inline, var(--nf-space-component-s)); }
+.nf-media[data-caption-position$='end'] .nf-media__caption { inset-inline-end: var(--nf-media-caption-inset-inline, var(--nf-space-component-s)); }

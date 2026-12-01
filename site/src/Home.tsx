@@ -4,7 +4,7 @@ import { NatureTheme, useNatureTheme } from '@nf/themes';
 import { themeNames } from '@nf/tokens';
 import { Button } from '@nf/components/Button';
 import { Badge } from '@nf/components/Badge';
-import { CheckIcon, ChevronRightIcon, ExternalIcon } from '@nf/components/_shared/icons';
+import { CheckIcon, ChevronRightIcon, ExternalIcon } from '@nf/icons';
 import { Link as NfLink } from '@nf/components/Link';
 import { sectionHome, sections } from './nav';
 import { ThemeScene } from './ThemeScene';
@@ -77,7 +77,7 @@ function LayerLink({ id }: { id: string }) {
   const { to, label, description, beta } = entry(id);
   const sample = samples[id];
   return (
-    <Link to={to} className="home-layer__link" data-soon={id === 'icons' || undefined}>
+    <Link to={to} className="home-layer__link">
       <span className="home-layer__label">
         {label}
         {beta && <span className="site-sections__beta">Beta</span>}

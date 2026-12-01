@@ -3,9 +3,12 @@
 //   tokens/primitive/*.json  → --nf-ref-*   (raw values; not for direct use)
 //   tokens/semantic/*.json   → --nf-*       (values are {references} to primitives or other semantics;
 //                                            a value can be { sp, tablet, pc } per breakpoint
-//                                            or { light, dark } per mode)
+//                                            or { light, dark } per mode; a CSS value may hold {references}
+//                                            inside it, e.g. color-mix(in oklab, {color.surface.fill} 72%, transparent))
 //   tokens/mode.json         → modes (:root / [data-mode] / prefers-color-scheme)
 //   tokens/themes/*.json     → themes ([data-theme]); semantic overrides + "$modes" (supported modes, first = default)
+//   tokens/aliases.json      → old names (V1): written with the same value right after the new name in every block
+//                              (primitive: :root only); tokenAliases + @deprecated keys in tokens.ts
 //
 // Derived tokens: elevation.* ($type "elevation") holds a height; the box-shadow is computed
 // from light.* of the same theme × mode. motion.*.$reduced → prefers-reduced-motion values.
@@ -50,12 +53,16 @@ const toCss = (path, value) => {
   return String(value);
 };
 
-const primitives = new Map(); // 'a.b.c' → { name, raw, css }
+const primitives = new Map(); // 'a.b.c' → { name, raw, css, supports? }
 for (const { path, token } of leaves(primitiveTree)) {
+  // $extensions.nature-fusion.fallback: written first; the value itself under @supports (e.g. linear() easing)
+  const fallback = token.$extensions?.['nature-fusion']?.fallback;
   primitives.set(path.join('.'), {
     name: `--${PREFIX}-ref-${path.join('-')}`,
     raw: token.$value,
-    css: toCss(path, token.$value),
+    // a {reference} fallback = the other primitive's variable
+    css: typeof fallback === 'string' && /^\{.+\}$/.test(fallback) ? `var(--${PREFIX}-ref-${fallback.slice(1, -1).split('.').join('-')})` : toCss(path, fallback ?? token.$value),
+    ...(fallback ? { supports: toCss(path, token.$value) } : {}),
   });
 }
 
@@ -66,6 +73,24 @@ for (const { path, token } of leaves(semanticTree)) {
   semantics.set(path.join('.'), { path, name: `--${PREFIX}-${path.join('-')}`, type: token.$type, value: token.$value });
 }
 const keys = [...semantics.keys()];
+
+// ---------- aliases (old key → new key) ----------
+const aliasSrc = readJson('aliases.json');
+const cssName = (layer, key) => `--${PREFIX}-${layer === 'primitive' ? 'ref-' : ''}${key.split('.').join('-')}`;
+const aliases = []; // { layer, oldKey, newKey, old, new }
+for (const layer of ['semantic', 'primitive']) {
+  const map = stripMeta(aliasSrc[layer] ?? {});
+  const known = layer === 'primitive' ? primitives : semantics;
+  const names = new Set([...known.values()].map((t) => t.name));
+  for (const [oldKey, newKey] of Object.entries(map)) {
+    const where = `aliases.json ${layer} ${oldKey}`;
+    if (!known.has(newKey)) throw new Error(`${where}: unknown new key ${newKey}`);
+    if (known.has(oldKey) || names.has(cssName(layer, oldKey))) throw new Error(`${where}: the old key is a token`);
+    if (newKey in map) throw new Error(`${where}: alias of an alias (${newKey})`);
+    aliases.push({ layer, oldKey, newKey, old: cssName(layer, oldKey), new: known.get(newKey).name });
+  }
+}
+const aliasNames = (k) => aliases.filter((a) => a.layer === 'semantic' && a.newKey === k).map((a) => a.old);
 
 /** "$reduced" on a group: { field: value } applied under prefers-reduced-motion. */
 const reduced = [];
@@ -120,6 +145,9 @@ const round = (n, d = 1) => Math.round(n * 10 ** d) / 10 ** d;
 const hexToRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(' ');
 const black = primitives.get('color.black');
 
+/** Shadow offset distance per unit of height (the light's fixed altitude). */
+const SHADOW_DISTANCE = 0.5;
+
 /** box-shadow from a height and the context's light. */
 const shadow = (height, ctx) => {
   const num = (k) => Number(valueOf(k, ctx).raw);
@@ -127,12 +155,16 @@ const shadow = (height, ctx) => {
   const intensity = num('light.intensity');
   const softness = num('light.softness');
   const h = Number(height);
-  const y = Math.round(h * Math.tan((angle * Math.PI) / 180));
+  // the shadow falls away from the light: angle = rotation from the top of the screen toward the left (azimuth)
+  const rad = (angle * Math.PI) / 180;
+  const d = h * SHADOW_DISTANCE;
+  const x = Math.round(d * Math.sin(rad)) || 0;
+  const y = Math.round(d * Math.cos(rad)) || 0;
   const blur = Math.round(h * 2 * softness);
   const alpha = h === 0 ? 0 : round(Math.min(1, intensity * (0.32 + 0.01 * h)), 3);
   return {
-    css: `0 ${y}px ${blur}px color-mix(in srgb, var(${black.name}) ${round(alpha * 100)}%, transparent)`,
-    raw: `0 ${y}px ${blur}px rgb(${hexToRgb(black.raw)} / ${alpha})`,
+    css: `${x}px ${y}px ${blur}px color-mix(in srgb, var(${black.name}) ${round(alpha * 100)}%, transparent)`,
+    raw: `${x}px ${y}px ${blur}px rgb(${hexToRgb(black.raw)} / ${alpha})`,
   };
 };
 
@@ -144,7 +176,19 @@ function resolveRef(v, ctx, label) {
     const parts = v.map((x) => resolveRef(x, ctx, label));
     return { css: parts.map((p) => p.css).join(', '), raw: parts.map((p) => p.raw).flat() };
   }
-  const m = typeof v === 'string' && v.match(/^\{(.+)\}$/);
+  const m = typeof v === 'string' && v.match(/^\{([^{}]+)\}$/);
+  // references inside a CSS value, e.g. "color-mix(in oklab, {color.tertiary.fill} 30%, transparent)"
+  if (!m && typeof v === 'string' && /\{[^{}]+\}/.test(v)) {
+    const parts = [];
+    const css = v.replace(/\{([^{}]+)\}/g, (ref) => {
+      const p = resolveRef(ref, ctx, label);
+      parts.push(p);
+      return p.css;
+    });
+    let i = 0;
+    const raw = v.replace(/\{([^{}]+)\}/g, () => String(parts[i++].raw));
+    return { css, raw };
+  }
   if (!m) return { css: String(v), raw: v };
   const p = primitives.get(m[1]);
   if (p) return { css: `var(${p.name})`, raw: p.raw };
@@ -176,14 +220,26 @@ for (const k of keys)
   if (modeDep.has(k) && bpDep.has(k)) throw new Error(`${semantics.get(k).name}: varying by both mode and breakpoint is not supported`);
 
 // ---------- CSS ----------
-const decl = (pad, k, value) => `${pad}${semantics.get(k).name}: ${value};\n`;
+// the new name, then its old names (aliases) with the same value
+const decl = (pad, k, value) => [semantics.get(k).name, ...aliasNames(k)].map((n) => `${pad}${n}: ${value};\n`).join('');
 const block = (selector, body, pad = '') => (body ? `${pad}${selector} {\n${body}${pad}}\n` : '');
 const [sp, ...largerBps] = bps;
 
 let out = '/* Generated by scripts/build-tokens.mjs — do not edit by hand. */\n';
 out += '\n/* Primitives (ref) — use semantic tokens instead */\n:root {\n';
 for (const p of primitives.values()) out += `  ${p.name}: ${p.css};\n`;
-out += '}\n\n/* Semantic */\n';
+const primitiveAliases = aliases.filter((a) => a.layer === 'primitive');
+if (aliases.length) out += '  /* Deprecated aliases (V1): see tokens/aliases.json. Removed in V2. */\n';
+for (const a of primitiveAliases) out += `  ${a.old}: ${primitives.get(a.newKey).css};\n`;
+out += '}\n';
+// values with a fallback above: only where the browser understands them (easing: linear())
+const supported = [...primitives.values()].filter((p) => p.supports);
+if (supported.length) {
+  out += '@supports (transition-timing-function: linear(0, 1)) {\n  :root {\n';
+  for (const p of supported) out += `    ${p.name}: ${p.supports};\n`;
+  out += '  }\n}\n';
+}
+out += '\n/* Semantic */\n';
 out += block(':root', keys.filter((k) => !modeDep.has(k)).map((k) => decl('  ', k, css(k, BASE_THEME, defaultMode, sp))).join(''));
 
 // Modes: first mode is the default; others apply via [data-mode] or prefers-color-scheme.
@@ -335,18 +391,19 @@ for (const k of keys) {
   const [group, ...rest] = semantics.get(k).path;
   const tail = rest.join('-');
   if (group === 'color') {
-    if (rest[0].startsWith('effect-')) continue;
+    if (/^(effect|scene)-/.test(rest[0])) continue;
     if (rest.at(-1) === 'fill') twAdd('color', rest.slice(0, -1).join('-'), k);
     else if (rest.at(-1) === 'on-fill') twAdd('color', `on-${rest.slice(0, -1).join('-')}`, k);
     else twAdd('color', tail, k);
-  } else if (group === 'spacing') twAdd('spacing', tail, k);
-  else if (group === 'component' && rest[0].startsWith('control-')) twAdd('spacing', tail, k);
+  } else if (group === 'space') twAdd('spacing', tail, k);
+  else if (group === 'size' && /^(control|icon)-/.test(rest[0])) twAdd('spacing', tail, k);
   else if (group === 'shape') twAdd('radius', tail.replace(/^corner-/, ''), k);
   else if (group === 'elevation') twAdd('shadow', tail, k);
   else if (group === 'font-weight') twAdd('font-weight', tail, k);
   else if (group === 'letter-spacing') twAdd('tracking', tail, k);
   else if (group === 'grid' && rest[0] === 'max-width') twAdd('container', 'grid', k);
   else if (group === 'motion' && rest[1] === 'easing') twAdd('ease', rest[0], k);
+  else if (group === 'layer') twAdd('z-index', tail, k);
 }
 for (const r of roles) {
   const n = `--text-${PREFIX}-${r}`;
@@ -354,7 +411,13 @@ for (const r of roles) {
   tw.push({ ns: 'text', name: `${n}--line-height`, source: `--${PREFIX}-typescale-${r}-line-height`, key: `typescale.${r}.line-height` });
   tw.push({ ns: 'text', name: `${n}--font-weight`, source: `--${PREFIX}-typescale-${r}-weight`, key: `typescale.${r}.weight` });
 }
-const nsOrder = ['color', 'text', 'font-weight', 'tracking', 'spacing', 'radius', 'shadow', 'ease', 'container'];
+// space and size share --spacing-nf-*: one name must not come from two tokens
+const twSeen = new Map();
+for (const t of tw) {
+  if (twSeen.has(t.name)) throw new Error(`Tailwind: ${t.name} from both ${twSeen.get(t.name)} and ${t.key}`);
+  twSeen.set(t.name, t.key);
+}
+const nsOrder = ['color', 'text', 'font-weight', 'tracking', 'spacing', 'radius', 'shadow', 'ease', 'container', 'z-index'];
 tw.sort((a, b) => nsOrder.indexOf(a.ns) - nsOrder.indexOf(b.ns));
 const fontBase = valueOf('font-family.base', { theme: BASE_THEME, mode: defaultMode, bp: sp }).raw;
 const fontFallback = toCss(['font-family'], fontBase);
@@ -414,6 +477,53 @@ for (const name of themeNames) {
 }
 const themeModes = Object.fromEntries(themeNames.map((n) => [n, themes[n].modes]));
 
+// Old keys (aliases) in the TS trees: same value, @deprecated.
+const getIn = (obj, path) => path.reduce((o, k) => (o == null ? undefined : o[k]), obj);
+/** tree → deprecated leaf paths ('a.b' → new path) */
+const deprecated = new Map([[ref, new Map()], [tokens, new Map()], [vars, new Map()], [themeTokens, new Map()]]);
+const addOld = (tree, oldPath, newPath, value) => {
+  if (value === undefined) return;
+  setIn(tree, oldPath, value);
+  deprecated.get(tree).set(oldPath.join('.'), newPath);
+};
+for (const a of aliases) {
+  const o = a.oldKey.split('.');
+  const n = a.newKey.split('.');
+  if (a.layer === 'primitive') {
+    addOld(ref, o, n, getIn(ref, n));
+    continue;
+  }
+  addOld(tokens, o, n, getIn(tokens, n));
+  addOld(vars, o, n, `var(${a.old})`);
+  for (const name of themeNames) addOld(themeTokens, [name, ...o], [name, ...n], getIn(themeTokens, [name, ...n]));
+}
+/** JSON (as j) with a JSDoc @deprecated line on the highest key whose leaves are all old names. */
+const jDeprecated = (tree, label) => {
+  const dep = deprecated.get(tree);
+  const allOld = (node, p) => dep.has(p) || (isObj(node) && Object.keys(node).length > 0 && Object.entries(node).every(([k, v]) => allOld(v, `${p}.${k}`)));
+  const newOf = (p) => {
+    // the new path of a group: a leaf's new path without the leaf's part under the group
+    const [leaf, n] = [...dep].find(([l]) => l === p || l.startsWith(`${p}.`));
+    const rest = leaf.split('.').slice(p.split('.').length);
+    const tail = n.slice(n.length - rest.length);
+    return rest.join('.') === tail.join('.') ? n.slice(0, n.length - rest.length) : n;
+  };
+  const walk = (node, path, indent, inOld) => {
+    if (!isObj(node)) return JSON.stringify(node, null, 2).replace(/\n/g, `\n${indent}`);
+    const entries = Object.entries(node);
+    if (!entries.length) return '{}';
+    const inner = `${indent}  `;
+    const lines = entries.map(([k, v]) => {
+      const p = [...path, k].join('.');
+      const old = !inOld && allOld(v, p);
+      const note = old ? `${inner}/** @deprecated V1 alias of \`${label}.${newOf(p).join('.')}\`. Removed in V2. */\n` : '';
+      return `${note}${inner}${JSON.stringify(k)}: ${walk(v, [...path, k], inner, inOld || old)}`;
+    });
+    return `{\n${lines.join(',\n')}\n${indent}}`;
+  };
+  return walk(tree, [], '', false);
+};
+
 const j = (o) => JSON.stringify(o, null, 2);
 let ts = '// Generated by scripts/build-tokens.mjs — do not edit by hand.\n\n';
 ts += `export const breakpoints = ${j(breakpoints)} as const;\n\n`;
@@ -427,12 +537,14 @@ ts += `/** Primitive palettes in display order (hue = CIELCh D65 hue, null for g
 ts += `export const colorPalettes = ${JSON.stringify(colorMeta.palettes)} as const;\n\n`;
 ts += `/** Primitive color tones (= CIE L*), light to dark. */\n`;
 ts += `export const colorTones = ${JSON.stringify(colorMeta.tones)} as const;\n\n`;
-ts += `/** Primitive raw values. Use semantic tokens in product code. */\nexport const ref = ${j(ref)} as const;\n\n`;
-ts += `/** Semantic raw values (resolved, base theme). Responsive tokens hold one value per breakpoint; mode tokens one per mode. */\nexport const tokens = ${j(tokens)} as const;\n\n`;
-ts += `/** Semantic raw values that differ from base, per theme (in the theme's own modes). */\nexport const themeTokens = ${j(themeTokens)} as const;\n\n`;
-ts += `/** Semantic CSS custom properties — use these in styles. */\nexport const vars = ${j(vars)} as const;\n\n`;
+ts += `/** Primitive raw values. Use semantic tokens in product code. */\nexport const ref = ${jDeprecated(ref, 'ref')} as const;\n\n`;
+ts += `/** Semantic raw values (resolved, base theme). Responsive tokens hold one value per breakpoint; mode tokens one per mode. */\nexport const tokens = ${jDeprecated(tokens, 'tokens')} as const;\n\n`;
+ts += `/** Semantic raw values that differ from base, per theme (in the theme's own modes). */\nexport const themeTokens = ${jDeprecated(themeTokens, 'themeTokens')} as const;\n\n`;
+ts += `/** Semantic CSS custom properties — use these in styles. */\nexport const vars = ${jDeprecated(vars, 'vars')} as const;\n\n`;
 const twList = tw.map((t) => ({ name: t.name, source: t.source, token: t.key, values: Object.fromEntries(themeNames.map((n) => [n, rawIn(t.key, n, themes[n].modes)])) }));
 ts += `/** Tailwind v4 theme variables in dist/tailwind.css: name, source token, raw value per theme. */\nexport const tailwindTokens = ${j(twList)} as const;\n\n`;
+ts += `/** Old names (V1 aliases, removed in V2) → new names. tokens.css writes both with the same value in every block. */\n`;
+ts += `export const tokenAliases = ${j(aliases.map((a) => ({ old: a.old, new: a.new })))} as const;\n\n`;
 ts += `export type Mode = (typeof modes)[number];\n`;
 ts += `export type ThemeName = (typeof themeNames)[number];\n`;
 ts += `export type ColorPalette = (typeof colorPalettes)[number]['name'];\n`;
@@ -444,5 +556,5 @@ ts += `export type MotionName = keyof typeof tokens.motion;\n`;
 writeFileSync(join(root, 'src/tokens/tokens.ts'), ts);
 
 console.log(
-  `tokens: ${primitives.size} primitives, ${keys.length} semantic tokens (${bpDep.size} responsive, ${modeDep.size} by mode: ${modes.join(' / ')}); themes: ${themeNames.join(' / ')}`,
+  `tokens: ${primitives.size} primitives, ${keys.length} semantic tokens, ${aliases.length} aliases (${bpDep.size} responsive, ${modeDep.size} by mode: ${modes.join(' / ')}); themes: ${themeNames.join(' / ')}`,
 );

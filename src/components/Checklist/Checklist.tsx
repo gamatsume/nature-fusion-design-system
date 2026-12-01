@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { cx } from '../_shared/cx';
-import { CheckIcon } from '../_shared/icons';
+import { CheckIcon } from '../../icons';
 import '../_shared/shared.css';
 import './Checklist.css';
 
@@ -30,7 +30,7 @@ export function ChecklistItem({ done, children, meta, doneLabel = '完了', todo
   return (
     <li className={cx('nf-checklist__item', className)} data-done={done || undefined}>
       {/* a mark, not a control: check (done) / dot (to do) */}
-      <span className="nf-checklist__mark" aria-hidden="true">{done ? <CheckIcon /> : <span className="nf-checklist__dot" />}</span>
+      <span className="nf-checklist__mark" aria-hidden="true">{done ? <CheckIcon weight="semibold" /> : <span className="nf-checklist__dot" />}</span>
       <span className="nf-visually-hidden">{done ? doneLabel : todoLabel}：</span>
       <span className="nf-checklist__text">{children}</span>
       {meta && <span className="nf-checklist__meta">{meta}</span>}

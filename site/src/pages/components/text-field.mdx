@@ -1,6 +1,6 @@
 ---
 principles: [2]
-from: [/styles/color, /styles/typography, /styles/size]
+from: [/styles/color, /styles/typography, /styles/dimension]
 aliases: [テキストフィールド, 入力欄, Input]
 revision: 1
 updated: 2026-12-01
@@ -20,7 +20,7 @@ export const example2Code = `
 
 <PageHeader title="Text Field" status="beta" lead="1行のテキスト入力。" />
 
-<Preview column gap="var(--nf-spacing-component-xl)" code={exampleCode}>
+<Preview column gap="var(--nf-space-component-xl)" code={exampleCode}>
   <TextField label="氏名" placeholder="山田 太郎" />
 </Preview>
 
@@ -62,7 +62,7 @@ export const example2Code = `
 | エラー | `error` |
 | 無効 | `disabled` |
 
-<Preview column gap="var(--nf-spacing-component-xl)" code={example2Code}>
+<Preview column gap="var(--nf-space-component-xl)" code={example2Code}>
   <TextField label="メールアドレス" type="email" description="確認メールを送信する" required />
   <TextField label="電話番号" error="半角数字で入力してください" defaultValue="03-xxxx" />
   <TextField label="会員番号" disabled defaultValue="NF-0001" />
@@ -94,7 +94,7 @@ export const example2Code = `
 | フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`） | 2.4.7 |
 | 枠線 | 枠（`outline`）× 地 = 3:1 以上 | 1.4.11 |
 | 文字 | placeholder = `on-surface-variant` 4.5:1 以上 | 1.4.3 |
-| 大きさ | 高さ = `--nf-component-control-m`（32〜48px） | 2.5.8 |
+| 大きさ | 高さ = `--nf-size-control-m`（32〜48px） | 2.5.8 |
 
 | 使う側 | 定義 |
 |---|---|

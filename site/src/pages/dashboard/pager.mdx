@@ -1,6 +1,6 @@
 ---
 principles: [2]
-from: [/styles/color, /styles/size, /assets/icons]
+from: [/styles/color, /styles/dimension, /assets/icons]
 aliases: [ページャー, ページネーション]
 revision: 1
 updated: 2026-12-01
@@ -80,7 +80,7 @@ const [index, setIndex] = useState(0);
 | 端 | 前 / 次は `aria-disabled`（フォーカスは残る。押しても動かない） | 4.1.2 |
 | 最新へ | `index = resetTo` の間は `inert`・`aria-hidden`。操作後、フォーカスは `<select>` へ | 2.4.3 |
 | フォーカスの表示 | ボタン・`<select>` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
-| 大きさ | 高さ・ボタンの幅 = `--nf-component-control-s`（28〜36px） | 2.5.8 |
+| 大きさ | 高さ・ボタンの幅 = `--nf-size-control-s`（28〜36px） | 2.5.8 |
 
 | 使う側 | 定義 |
 |---|---|

@@ -1,8 +1,8 @@
 .nf-stat-group {
-  display: flex; flex-wrap: wrap; gap: var(--nf-spacing-component-m) var(--nf-spacing-component-xl);
+  display: flex; flex-wrap: wrap; gap: var(--nf-space-component-m) var(--nf-space-component-xl);
   margin: 0; font-family: var(--nf-font-family-base); color: var(--nf-color-surface-on-fill);
 }
-.nf-stat { display: flex; flex-direction: column; gap: var(--nf-spacing-4xs); min-width: 0; }
+.nf-stat { display: flex; flex-direction: column; gap: var(--nf-space-4xs); min-width: 0; }
 .nf-stat dd { margin: 0; }
 .nf-stat__label {
   color: var(--nf-color-on-surface-variant);
@@ -28,11 +28,11 @@
   line-height: var(--nf-typescale-body-sm-line-height);
 }
 .nf-stat__meter {
-  height: var(--nf-spacing-3xs); overflow: hidden;
+  height: var(--nf-space-3xs); overflow: hidden;
   border-radius: var(--nf-shape-corner-full); background: var(--nf-color-surface-container-fill);
 }
 .nf-stat__meter > span { display: block; height: 100%; border-radius: inherit; background: var(--nf-color-data-fill); }
-.nf-stat[data-size='s'] { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 var(--nf-spacing-component-s); }
+.nf-stat[data-size='s'] { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 var(--nf-space-component-s); }
 .nf-stat[data-size='s'] .nf-stat__value {
   font-size: var(--nf-typescale-label-lg-size);
   line-height: var(--nf-typescale-label-lg-line-height);

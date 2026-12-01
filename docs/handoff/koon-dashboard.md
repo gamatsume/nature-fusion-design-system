@@ -120,9 +120,9 @@ koon の components/ の使い方から、light / dark の組を役割ごとに1
 ### Tailwind で使うときの注意
 
 - `dist/tailwind.css` の `@theme inline` は1ブロックに保つ（DS の仕様）。名前の検証はこの1ブロック、または `/server` の `tailwindTokens` を読む。
-- **負の値のユーティリティは生成される**。Tailwind 4.3.3 でコンパイルして確かめた（`-mx-nf-component-s` → `margin-inline: calc(var(--nf-spacing-component-s) * -1)`）。koon のビルド済みの CSS にも `.-mx-nf-4xs` が出ている。
+- **負の値のユーティリティは生成される**。Tailwind 4.3.3 でコンパイルして確かめた（`-mx-nf-component-s` → `margin-inline: calc(var(--nf-space-component-s) * -1)`）。koon のビルド済みの CSS にも `.-mx-nf-4xs` が出ている。
   - 出ないように見えるときは、クラス名を文字列の組み立てで作っていて、Tailwind が見つけられていないことが多い。クラス名をそのまま書く。
-  - `style={{ marginInline: 'calc(var(--nf-spacing-component-s) * -1)' }}` も可。
+  - `style={{ marginInline: 'calc(var(--nf-space-component-s) * -1)' }}` も可。
 - **存在しない `nf-` のクラス**（例 `py-nf-component-4xs`）は、エラーにならずに何も出ない。
   - 使っている `nf-` のクラスを集めて、`tailwindTokens` と突き合わせて検出する。スクリプトの例はサイトの Guides → Tailwind で使う「注意」にある（`node scripts/check-nf-classes.mjs app components`。見つからない名前があると終了コード 1）。
 
@@ -157,3 +157,83 @@ koon に残すもの：ViewCard の出し分け、HabitCard 全体の組み立�
 | R-023 | テーマ切り替えを全ページに | AppHeader の `tools` に ModeToggle（共通ヘッダー） |
 
 デモ「苔庭の手帳」で R-001〜003・007〜009 の答えを並べて確認できる。
+
+## 7. トークン名の移行（Dimension）
+
+Spacing と Size を Dimension にまとめ、CSS 変数の名前を変えた（サイト：Style → Dimension、Guides → Tailwind で使う「名前の移行」）。
+
+- 値は変わらない。名前だけが変わる。
+- Tailwind のクラス名は変わらない（`p-nf-m`・`p-nf-component-s`・`h-nf-control-m` のまま。参照先の変数だけが新しくなる）。
+- 旧い CSS 変数は別名として残す（新しい名前と同じ値を、同じブロックに出す）。削除する版は[変更履歴](/principles/changelog)の「削除」に書く。
+- 半透明の帯のぼかしは §10（Material）。
+- koon の Tailwind のクラス（`p-nf-component-xl`・`gap-nf-xs`・`h-nf-control-m` など）は、そのまま使える。
+
+koon で旧い CSS 変数を直接書いている変数は2つ。別名が効くので、直さなくても動く。直すなら：
+
+| 旧い名前 | 新しい名前 |
+|---|---|
+| `--nf-spacing-component-s` | `--nf-space-component-s` |
+| `--nf-spacing-component-m` | `--nf-space-component-m` |
+
+全表はサイトの Guides → Tailwind で使う「名前の移行（Dimension）」。
+
+## 8. Moss の文字とサイズの段
+
+- 既存の段（`body-md`・`body-sm`・`title-lg` など）の値は変えていない。この変更だけを比べたとき、koon の見た目は変わらない（トップ・/views・/dev × light / dark × 1440 / 375px の12枚が変更前と完全に一致）。
+- 0.3.0 全体では差がある：アイコンの描き直し（§11）で全画面、`/dev` の一覧の行が増える（文字 12→18段、余白 19→25段）、Elevation の影（§9）。
+- 段を足しただけ。使うかは任意。
+- Moss にしかない段は、ほかの Theme では隣の段と同じ値（Tailwind の名前が未定義にならない）。
+
+| 足した段 | Moss（大きさ / 行間 / 太さ） | ほかの Theme | 用途の例 |
+|---|---|---|---|
+| `text-nf-display-xl` | 48（SP・tablet）/ 64（pc）/ 1.2 / 700 | = `display-lg` | 特大の題 |
+| `text-nf-headline-sm` | 20 / 1.3 / 600 | = `headline` | 小さいページ見出し |
+| `text-nf-title-xl` | 18 / 1.3 / 700 | = `title-lg` | 大きいセクション見出し・大きな数値 |
+| `text-nf-title-sm` | 15 / 1.45 / 600 | = `title-md` | Panel の見出し |
+| `text-nf-body-xs` | 11 / 1.45 / 400 | = `body-sm` | グラフの目盛り・表の注記 |
+| `text-nf-label-xs` | 11 / 1.3 / 500 | = `label-sm` | 件数のバッジ・凡例 |
+| `h-nf-control-xs` | 24px | = `control-s` | 密な行のアイコンボタン |
+| `h-nf-control-l` | 40px | = `control-m` | 検索欄・主な操作 |
+| `size-nf-icon-xs` / `-s` / `-m` / `-l` | 12 / 14 / 16 / 20px | 16 / 16 / 20 / 24px | アイコンの大きさ |
+
+## 9. 動きの値
+
+- Moss の動きの値のうち、時間・距離・緩急は変えていない。影は変えた：`--nf-elevation-level1`・`-level2` と `--nf-motion-*-from` / `-to`（影）。
+- koon（Moss）：トップ・/views・/dev は変化なし（影 = level0）。ノートのモーダル（level2）は影が右へ 4px・上へ 1px ずれる。
+
+| トークン | Theme | 前 | 後 |
+|---|---|---|---|
+| `--nf-elevation-level1` | Moss | `0 2px 8px` | `1px 2px 8px` |
+| `--nf-elevation-level2` | Moss | `0 8px 32px` | `4px 7px 32px` |
+| `--nf-motion-*-from` / `-to`（影） | Moss | 上の Elevation と同じ変化 | |
+| `--nf-motion-surface-easing` | Ocean | `out-buoyant`（`cubic-bezier(0.3, 1.6, 0.5, 1)`） | `spring-buoyant`（`linear()` のスプリングの近似。`linear()` のないブラウザは `out-buoyant`） |
+
+- 足したもの（使うかは任意）：`--nf-ref-easing-spring-buoyant`、`src/motion` の `useAnchorLanding`・`startViewTransition` など（サイト：Styles → Motion → 遷移のパターン）。
+- Moss の動きの値（参考）：`shimmer` 100ms、`surface` 150ms・2px、`swell` 200ms・8px、`settle` 100ms・2px、`current` 150ms。緩急は Base と同じ（`out`・`in`・`in-out`）。
+
+## 10. 素材（Material）と情景の色
+
+- 素材のトークン `--nf-material-*`（サイト：Style → Material）。使ってよいのは操作の層（ヘッダー・ダイアログ・シート・Toast・ポップオーバー）だけ。カード・Panel・表・ページの地には使わない。
+- AppHeader の既定は変えていない（`sticky` でも不透明の `surface-container-low`）。この変更だけを比べたとき、koon の見た目は変わらない（トップ・/views・/dev × light / dark × 1440 / 375px の12枚が変更前と完全に一致）。
+- 素材にするかは任意。`<AppHeader sticky material …>` で、帯が半透明（Moss：面 92%）＋背後のぼかし 8px＋光の来る側の 1px の明るい縁になる。
+- koon の自前のモーダル（`components/Modal.tsx` の `::backdrop`）に DS の幕と同じぼかしを入れるなら：`backdrop:backdrop-blur-[var(--nf-material-scrim-blur)]`（Moss 4px）。`--nf-material-*` の Tailwind の名前は出していない。
+
+| トークン | Moss（light / dark） | 用途 |
+|---|---|---|
+| `--nf-material-blur` | 8px | 帯の背後のぼかし |
+| `--nf-material-opacity` | 92% | 帯の面（`surface`）の割合 |
+| `--nf-material-edge` | 内側 1px（27deg）。白 / `surface-on-fill` 14% | 光の縁（`box-shadow`） |
+| `--nf-material-scrim-blur` | 4px | モーダルの幕の背後のぼかし |
+
+- 名前の移行：`--nf-component-header-blur` → `--nf-material-blur`（別名として残す）。koon は旧い名前を使っていない。Moss の値は 12px → 8px。
+- 情景の色 `--nf-color-scene-*` はサイトのトップと Theme のページの絵の専用。koon では使わない。
+
+## 11. アイコンの見た目
+
+全アイコンを 24 グリッドで描き直した。線は画面の px で固定（縮めても細らない）。0.3.0 の比較では、koon の全画面に差が出る（ModeToggle ほか）。koon が使うものだけ：
+
+| 部品 | 前 | 後 |
+|---|---|---|
+| ModeToggle の太陽・月 | 線 1.5。太陽の円 半径 4.5 相当。月は細い三日月 | 線 1.5。太陽の円 半径 4・光の線を外へ。月は口の広い三日月 |
+| Checklist の check | 線 2 | 線 2（semibold）。形は同じ位置 |
+| Pager の矢印 | 線 1.75（16）/ 約 2.2（20） | 1.5 |

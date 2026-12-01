@@ -13,6 +13,7 @@ const prefix: Record<string, string> = {
   shadow: 'shadow-',
   ease: 'ease-',
   container: 'max-w-',
+  'z-index': 'z-',
   font: 'font-',
 };
 
@@ -47,6 +48,7 @@ const useOf = (ns: string, key: string): string => {
   if (ns === 'shadow') return { level0: '平ら', level1: '少し浮く', level2: 'モーダル' }[key] ?? '';
   if (ns === 'container') return 'Grid の最大幅';
   if (ns === 'ease') return `motion ${key} の緩急`;
+  if (ns === 'z-index') return `layer ${key} の重なり`;
   return '';
 };
 
@@ -67,8 +69,7 @@ export function TailwindTokenTable({ theme = 'moss' }: { theme?: ThemeName }) {
       <table className="doc-table">
         <thead>
           <tr>
-            <th>ユーティリティ</th>
-            <th>変数</th>
+            <th>ユーティリティ / 変数</th>
             <th>用途</th>
             <th>値（{theme} light）</th>
             <th>値（{theme} dark）</th>
@@ -82,8 +83,20 @@ export function TailwindTokenTable({ theme = 'moss' }: { theme?: ThemeName }) {
             const dark = show(v, 'dark');
             return (
               <tr key={t.name}>
-                <td><code className="doc-name">{`${prefix[ns] ?? ''}nf-${key}`}</code></td>
-                <td><code className="doc-name">{t.name}</code></td>
+                <td>
+                  <span className="doc-lines">
+                    {/* breaks only between the utilities (after " / "), never inside a name */}
+                    <code className="doc-wrap">
+                      {`${prefix[ns] ?? ''}nf-${key}`.split(' / ').map((u, i, all) => (
+                        <span key={i}>
+                          <span className="doc-nowrap">{u}</span>
+                          {i < all.length - 1 ? ' / ' : ''}
+                        </span>
+                      ))}
+                    </code>
+                    <code className="doc-name">{t.name}</code>
+                  </span>
+                </td>
                 <td>{useOf(ns, key)}</td>
                 <td><code className="doc-wrap">{light}</code></td>
                 <td><code className="doc-wrap">{dark === light ? '〃' : dark}</code></td>
@@ -91,14 +104,22 @@ export function TailwindTokenTable({ theme = 'moss' }: { theme?: ThemeName }) {
             );
           })}
           <tr>
-            <td><code className="doc-name">font-nf-base</code></td>
-            <td><code className="doc-name">--font-nf-base</code></td>
+            <td>
+              <span className="doc-lines">
+                <code className="doc-name">font-nf-base</code>
+                <code className="doc-name">--font-nf-base</code>
+              </span>
+            </td>
             <td>本文の書体（= アプリの --font-sans）</td>
             <td colSpan={2}><code>var(--nf-font-family-base)</code></td>
           </tr>
           <tr>
-            <td><code className="doc-name">font-nf-mono</code></td>
-            <td><code className="doc-name">--font-nf-mono</code></td>
+            <td>
+              <span className="doc-lines">
+                <code className="doc-name">font-nf-mono</code>
+                <code className="doc-name">--font-nf-mono</code>
+              </span>
+            </td>
             <td>等幅（= --font-mono）</td>
             <td colSpan={2}><code>var(--font-mono)</code></td>
           </tr>
