@@ -328,7 +328,12 @@ export const routeMeta: Record<string, PageMeta> = {
   '/demos': { principles: [1, 2], from: ['/themes/overview'] },
   '/demos/kikyo': { principles: [1], from: ['/themes/base'] },
   '/demos/whale-song': { principles: [1], from: ['/themes/ocean', '/effects/noctiluca'] },
+  '/demos/whale-song/research': { principles: [1], from: ['/themes/ocean', '/components/card'] },
+  '/demos/whale-song/whales': { principles: [1], from: ['/themes/ocean', '/components/tabs', '/components/sheet'] },
+  '/demos/whale-song/tours': { principles: [1], from: ['/themes/ocean', '/guides/forms', '/components/toast'] },
+  '/demos/whale-song/about': { principles: [1], from: ['/themes/ocean', '/components/dialog'] },
   '/demos/kokeniwa': { principles: [1], from: ['/themes/moss', '/dashboard/overview'] },
+  '/demos/hidamari': { principles: [1, 2], from: ['/principles/overview', '/themes/base'] },
   '/playground': { principles: [1], from: ['/effects/overview', '/themes/overview'] },
 };
 
@@ -336,7 +341,12 @@ const standaloneLabels: Record<string, string> = {
   '/demos': 'Demos',
   '/demos/kikyo': 'Kikyo',
   '/demos/whale-song': 'Whale Song',
+  '/demos/whale-song/research': 'Whale Song 研究',
+  '/demos/whale-song/whales': 'Whale Song 尾びれの図鑑',
+  '/demos/whale-song/tours': 'Whale Song ウォッチング',
+  '/demos/whale-song/about': 'Whale Song 財団について',
   '/demos/kokeniwa': 'Kokeniwa',
+  '/demos/hidamari': 'Hidamari',
   '/playground': 'Playground',
 };
 

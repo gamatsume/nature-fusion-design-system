@@ -1,11 +1,12 @@
 'use client';
-import { useEffect, useMemo, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Toast as BaseToast, type ToastManager, type ToastObject } from '@base-ui/react/toast';
 import { CloseIcon } from '../../icons';
 import { ToneIcon, type AlertTone } from '../Alert/tone';
 import { cx } from '../_shared/cx';
 import { usePortalScope } from '../_shared/usePortalScope';
 import '../_shared/tone.css';
+import { followToastInsets } from './toastAvoid';
 import './Toast.css';
 
 /**
@@ -24,7 +25,7 @@ export interface ToastAction {
 }
 
 export interface ToastOptions {
-  /** Same id = update that toast in place (and restart its time). */
+  /** Same id = replace that toast (options not passed go back to their defaults) and restart its time. */
   id?: string;
   /** Default: info. Same tones and icons as Alert. */
   tone?: AlertTone;
@@ -111,8 +112,8 @@ function toBase(id: string, options: Partial<ToastOptions>, close: (id: string) 
   const out: Record<string, unknown> = { type: tone };
   if ('title' in options) out.title = options.title;
   if ('description' in options) out.description = options.description;
-  if (options.live) out.priority = options.live === 'alert' ? 'high' : 'low';
-  if (options.onClose) out.onClose = options.onClose;
+  if ('live' in options) out.priority = options.live === 'alert' ? 'high' : 'low';
+  if ('onClose' in options) out.onClose = options.onClose;
   const { action } = options;
   if ('action' in options) {
     out.actionProps = action
@@ -163,7 +164,9 @@ function bind(manager: () => AnyManager): Toaster {
     seq += 1;
     const id = options.id ?? `nf-toast-${seq}`;
     sent.delete(id);
-    manager().add({ id, ...remember(id, toBase(id, options, close)) } as never);
+    // same id = replace: every option not passed goes back to its default (nothing kept from the toast before)
+    const full: ToastOptions = { tone: 'info', description: undefined, action: undefined, live: 'status', toneLabel: undefined, onClose: undefined, ...options };
+    manager().add({ id, ...remember(id, toBase(id, full, close)) } as never);
     return id;
   }) as Toaster;
   show.close = close;
@@ -231,11 +234,15 @@ function ToastViewport({ label, closeLabel, className }: { label: string; closeL
       if (t.limited && !t.data?.sticky && t.transitionStatus !== 'ending') close(t.id);
     }
   }, [toasts, close]);
+  // stay off the action band of an open Sheet / Dialog (toastAvoid.ts)
+  const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
+  const shown = toasts.length > 0;
+  useEffect(() => (viewport && shown ? followToastInsets(viewport) : undefined), [viewport, shown]);
   return (
     <>
       {anchor}
       <BaseToast.Portal {...portalProps}>
-        <BaseToast.Viewport className={cx('nf-toast-viewport', className)} aria-label={label}>
+        <BaseToast.Viewport ref={setViewport} className={cx('nf-toast-viewport', className)} aria-label={label}>
           {toasts.map((t) => (
             <ToastItem key={t.id} toast={t} closeLabel={closeLabel} />
           ))}

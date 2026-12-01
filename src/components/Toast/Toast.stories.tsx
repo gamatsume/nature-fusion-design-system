@@ -41,6 +41,16 @@ function Inner({ open }: { open: ToastOptions[] }) {
       >
         取り消しつき
       </Button>
+      <Button
+        variant="secondary"
+        size="s"
+        onClick={() => {
+          toast({ id: 'replace', tone: 'success', title: '記録した', action: { label: '取り消す', onClick: () => {} } });
+          setTimeout(() => toast({ id: 'replace', title: '記録を取り消した' }), 800);
+        }}
+      >
+        同じ id で置き換え
+      </Button>
     </div>
   );
 }

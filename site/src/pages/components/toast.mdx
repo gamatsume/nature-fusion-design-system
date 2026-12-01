@@ -133,7 +133,7 @@ toast({ tone: 'info', title: '新しいコメント 2件' });
 | 上限を超えたとき | いちばん古いものが `settle` で出る。消えないもの（`toastStays()`）は隠れて待ち、空きができると戻る |
 | 重なり（たたむ） | 手前の1件だけ文字を見せる。後ろは1件ごとに `--nf-toast-peek`（8px）上にずれ、4% ずつ縮む |
 | 開く | ホバー・フォーカスで縦に並ぶ。間 = `space-component-s` |
-| 同じ `id` | 置き換え。時間は数え直す |
+| 同じ `id` | 置き換え。渡さない項目（`action`・`live` など）は既定に戻る。時間は数え直す |
 
 ### 位置
 
@@ -142,6 +142,8 @@ toast({ tone: 'info', title: '新しいコメント 2件' });
 | 768px 以上 | 右下。端から `space-component-xl` | `--nf-toast-width`（360px） |
 | 768px 未満 | 下の中央。端から `space-component-l`、下は safe area 以上 | 画面幅 − 両端 |
 | 重なりの層 | `--nf-layer-popover` | — |
+| Sheet・Dialog が開いている間 | 操作の帯（フッター）を覆わない。帯と重なる位置なら、帯の上端から `space-component-l` / `-xl` 上へ。右の Sheet の横に `--nf-toast-beside-min-width`（280px）以上残るときは、Sheet の外（右 = Sheet の幅 ＋ 端） | 横の Sheet の外：画面幅 − Sheet − 両端（上限 360px） |
+| モーダルとの関係 | Toast はモーダルの外の領域。押せる（押してもモーダルは閉じない）。キーボードは F6 で移り、Shift+Tab でモーダルの中へ戻る | — |
 
 ### 動き
 
@@ -191,7 +193,7 @@ toast({ id: 'sync', title: '同期した' });               // 同じ id = 置�
 | 戻り値・関数 | 定義 |
 |---|---|
 | `toast(options)` | id を返す |
-| `toast.update(id, options)` | 中身を変える |
+| `toast.update(id, options)` | 渡した項目だけを変える |
 | `toast.close(id?)` | 閉じる。引数なし = すべて |
 | `useToast()` | いちばん近い `ToastProvider` の `toast` |
 | `createToaster()` | 別のキューの `toast` |

@@ -84,7 +84,7 @@ export const mossCode = `
 |---|---|
 | `rows` | 見える行数（既定 3）。`autoResize` のときは最小 |
 | `autoResize` | 文に合わせて伸びる。`maxRows` を超えるとスクロール。手で大きさを変える取っ手はなし |
-| `showCount` | 文字数。`maxLength` があれば `12 / 140`、なければ `12文字`。説明の右 |
+| `showCount` | 文字数。`maxLength` があれば `12 / 140`、なければ `12文字`。常に右端。説明・エラーの1行目と同じ行 |
 
 <Preview column gap="var(--nf-space-component-xl)" code={sizeCode}>
   <Textarea label="ひとこと" rows={2} description="プロフィールの上に出る" showCount maxLength={140} />

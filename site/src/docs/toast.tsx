@@ -62,7 +62,7 @@ function MossBoard() {
   // one toast per bed (id): a new record or an undo replaces it
   const undo = (name: string) => {
     set(name, (b) => (b.prev === undefined ? b : { ...b, last: b.prev, prev: undefined }));
-    toast({ id: `water-${name}`, tone: 'info', title: `${name}の記録を取り消した`, action: undefined });
+    toast({ id: `water-${name}`, tone: 'info', title: `${name}の記録を取り消した` });
   };
   const water = (name: string) => {
     // a second record on the same day keeps the record before today

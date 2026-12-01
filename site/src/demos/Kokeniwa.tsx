@@ -1,7 +1,9 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { Alert, ToneAction } from '@nf/components/Alert';
 import { AppHeader, AppHeaderLink } from '@nf/components/AppHeader';
 import { Badge, Tag } from '@nf/components/Badge';
 import { Button } from '@nf/components/Button';
+import { Calendar, calendarDateKey, type CalendarEvent } from '@nf/components/Calendar';
 import { Sparkline } from '@nf/components/Chart';
 import { Checklist, ChecklistItem } from '@nf/components/Checklist';
 import { DashboardGrid, type DashboardGridItem } from '@nf/components/DashboardGrid';
@@ -15,13 +17,15 @@ import { Panel } from '@nf/components/Panel';
 import { Prose } from '@nf/components/Prose';
 import { Stat, StatGroup } from '@nf/components/Stat';
 import { Table } from '@nf/components/Table';
-import { Tabs } from '@nf/components/Tabs';
+import { Tabs, TabsList } from '@nf/components/Tabs';
 import { ToastProvider, createToaster } from '@nf/components/Toast';
+import { Tooltip } from '@nf/components/Tooltip';
 import { storage } from '@nf/components/_shared/storage';
 import { SortIcon } from '@nf/icons';
 import type { Mode } from '@nf/tokens';
-import { DemoShell, useSectionSpy } from './DemoShell';
+import { DemoShell, useMediaQuery, useSectionSpy } from './DemoShell';
 import { DEMO_MODE_KEYS, demoStartMode } from './DemoLoading';
+import { BedsPanel, MemoPanel, initialBeds, initialMemos, type Bed, type Memo } from './kokeniwaGarden';
 import './kokeniwa.css';
 
 /** 並び替え: up and down arrows. */
@@ -45,11 +49,13 @@ const rand = (seed: number) => {
 
 /* ---------- panels ---------- */
 
-function MustPanel({ onMail }: { onMail: () => void }) {
+function MustPanel({ onMail, beds }: { onMail: () => void; beds: Bed[] }) {
   const tasks = [
-    { text: '苔玉の水やり（朝のうちに）', key: 'water', done: true },
+    { text: '苔玉の水やり（朝のうちに）', key: 'water', done: true, meta: undefined },
     { text: <>庭師さんへ見積もりの返事（<Link href="#feed" className="kk-nowrap" onClick={onMail}>メール</Link>）</>, key: 'reply', done: false, meta: <Badge tone="error">今日まで</Badge> },
-    { text: '杉苔の区画の落ち葉拾い', key: 'leaves', done: false },
+    { text: 'スギゴケの区画の落ち葉拾い', key: 'leaves', done: false, meta: undefined },
+    // beds put in by the Switch of 苔の区画: done once today's watering is recorded
+    ...beds.filter((b) => b.must).map((b) => ({ text: `${b.name}（${b.place}）の水やり`, key: `bed-${b.id}`, done: b.last === 0, meta: undefined })),
   ];
   const done = tasks.filter((t) => t.done).length;
   return (
@@ -87,33 +93,123 @@ function WeekPanel() {
   );
 }
 
-function SchedulePanel({ today }: { today: Date }) {
-  const items = [
-    { in: 2, title: '苔むす寺の特別公開', where: '北山' },
-    { in: 5, title: '盆栽教室（第3回）', where: '公民館' },
-    { in: 12, title: '庭の剪定', where: '自宅' },
-  ];
+/** Plans: shown on the calendar and in the list; their tasks fill 予定タスク for the picked day. */
+const plans: { in: number; title: string; where: string; tone?: CalendarEvent['tone']; tasks: { text: string; done?: boolean }[] }[] = [
+  { in: -4, title: '苔の観察会', where: '植物園', tone: 'neutral', tasks: [{ text: 'ルーペを持っていく', done: true }, { text: '観察ノートに3種を書く', done: true }] },
+  { in: 0, title: '見積もりの返事の期限', where: '山野庭園', tone: 'error', tasks: [{ text: '剪定の2案のどちらにするか決める' }, { text: '山野庭園へ返信する' }] },
+  { in: 2, title: '苔むす寺の特別公開', where: '北山', tasks: [{ text: '拝観券を印刷する' }, { text: '雨具を用意する' }] },
+  { in: 5, title: '盆栽教室（第3回）', where: '公民館', tasks: [{ text: '剪定ばさみを研ぐ' }] },
+  { in: 12, title: '庭の剪定', where: '自宅', tasks: [{ text: '飛び石のまわりに目印の紐を張る' }, { text: '道具小屋を片づける' }] },
+];
+const plansOn = (today: Date, d: Date) => plans.filter((p) => calendarDateKey(addDays(today, p.in)) === calendarDateKey(d));
+const sameDay = (a: Date, b: Date) => calendarDateKey(a) === calendarDateKey(b);
+const dayLabel = (today: Date, d: Date) => (sameDay(today, d) ? '今日' : `${md(d)}（${WEEKDAYS[d.getDay()]}）`);
+
+/** 予定: the month (Calendar) or the next two weeks (list), switched by a TabsList. A picked day drives 予定タスク. */
+function SchedulePanel({ today, day, onDay }: { today: Date; day: Date; onDay: (d: Date) => void }) {
+  const [view, setView] = useState('month');
+  const events = useMemo(() => {
+    const out: Record<string, CalendarEvent[]> = {};
+    for (const p of plans) (out[calendarDateKey(addDays(today, p.in))] ??= []).push({ label: p.title, tone: p.tone });
+    return out;
+  }, [today]);
+  const upcoming = plans.filter((p) => p.in >= 0 && p.in <= 14);
+  const picked = plansOn(today, day);
+  const pickedTasks = picked.reduce((n, p) => n + p.tasks.length, 0);
   return (
-    <Panel title="予定" meta="今後2週間" id="schedule">
-      <ul className="kk-rows">
-        {items.map((it) => {
-          const d = addDays(today, it.in);
-          return (
-            <li key={it.title}>
-              <span className="kk-rows__date">
-                {md(d)}（{WEEKDAYS[d.getDay()]}）
-              </span>
-              <span className="kk-rows__main">
-                {it.title}
-                <MetaLine>{it.where}</MetaLine>
-              </span>
-              <Badge variant={it.in <= 2 ? 'soft' : 'outline'} tone={it.in <= 2 ? 'warning' : 'neutral'}>
-                あと{it.in}日
-              </Badge>
-            </li>
-          );
-        })}
-      </ul>
+    <Panel
+      title="予定"
+      id="schedule"
+      meta={view === 'list' ? '今後2週間' : undefined}
+      actions={
+        <TabsList
+          aria-label="予定の表示"
+          controls="kk-schedule-view"
+          value={view}
+          onValueChange={setView}
+          items={[
+            { value: 'month', label: '月' },
+            { value: 'list', label: '一覧' },
+          ]}
+        />
+      }
+    >
+      {/* both views in one cell: the card keeps the taller height, so switching does not move the other cards */}
+      <div id="kk-schedule-view" className="kk-schedule-views">
+        <div className="kk-schedule-view" data-hidden={view !== 'month' || undefined} inert={view !== 'month'}>
+          <Calendar aria-label="予定のカレンダー" today={today} weekStart={1} events={events} value={day} onValueChange={onDay} className="kk-calendar" />
+        </div>
+        <div className="kk-schedule-view" data-hidden={view !== 'list' || undefined} inert={view !== 'list'}>
+          <ul className="kk-rows kk-plans">
+            {upcoming.map((it) => {
+              const d = addDays(today, it.in);
+              return (
+                <li key={it.title} data-selected={sameDay(d, day) || undefined}>
+                  <span className="kk-rows__date">{md(d)}（{WEEKDAYS[d.getDay()]}）</span>
+                  <span className="kk-rows__main">
+                    <Link render={<button type="button" />} className="kk-open" aria-pressed={sameDay(d, day)} onClick={() => onDay(d)}>
+                      {it.title}
+                    </Link>
+                    <MetaLine>{it.where}</MetaLine>
+                  </span>
+                  <Badge variant={it.in <= 2 ? 'soft' : 'outline'} tone={it.tone === 'error' ? 'error' : it.in <= 2 ? 'warning' : 'neutral'}>
+                    {it.in === 0 ? '今日' : `あと${it.in}日`}
+                  </Badge>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+      {/* the picked day, in the card too (予定タスク may be in another column) */}
+      <p className="kk-schedule__picked">
+        <span role="status">
+          {dayLabel(today, day)}：{picked.length ? `予定${picked.length}件・タスク${pickedTasks}件` : '予定なし'}
+        </span>
+        {picked.length > 0 && (
+          <>
+            {' '}
+            <Link href="#tasks">予定タスクへ</Link>
+          </>
+        )}
+      </p>
+    </Panel>
+  );
+}
+
+/** 予定タスク: the tasks of the day picked in 予定. */
+function TasksPanel({ today, day, onToday }: { today: Date; day: Date; onToday: () => void }) {
+  const list = plansOn(today, day);
+  const count = list.reduce((n, p) => n + p.tasks.length, 0);
+  const label = dayLabel(today, day);
+  return (
+    <Panel
+      title={`${label}の予定タスク`}
+      meta={count ? `${count}件` : undefined}
+      empty="予定なし"
+      emptyLayout="block"
+      actions={!sameDay(today, day) && <Button variant="secondary" size="s" onClick={onToday}>今日</Button>}
+      id="tasks"
+    >
+      {list.length > 0 && (
+        <div className="kk-tasks">
+          {list.map((p) => (
+            <div key={p.title} className="kk-tasks__plan">
+              <div className="kk-tasks__title">
+                <span>{p.title}</span>
+                <MetaLine>{p.where}</MetaLine>
+              </div>
+              <Checklist>
+                {p.tasks.map((t) => (
+                  <ChecklistItem key={t.text} done={t.done}>
+                    {t.text}
+                  </ChecklistItem>
+                ))}
+              </Checklist>
+            </div>
+          ))}
+        </div>
+      )}
     </Panel>
   );
 }
@@ -146,12 +242,23 @@ const feeds = {
     { title: '見積もりのご確認（庭の剪定）', source: '山野庭園', time: '昨日', summary: '剪定と苔の張り替えで2案。今日中にご返信いただければ12月第2週に伺える。' },
   ],
 };
+/** New items that arrive when the sync succeeds. */
+const fresh = {
+  sns: [{ title: '霜の朝のハイゴケは赤みが差す', source: '@moss_walker_demo', time: '今', summary: '冷えた朝だけ葉先が赤茶に染まる。昼には緑に戻るので、見るなら朝のうち。' }],
+  news: [{ title: '今週末は冷え込み、霜に注意', source: '庭と暮らし', time: '今', summary: '土曜の朝は氷点下の予報。鉢の苔は軒下へ、地面の苔は落ち葉を薄くかぶせて。' }],
+  mail: [] as (typeof feeds)['sns'],
+};
+type FeedKey = keyof typeof feeds;
+
 function FeedList({ items }: { items: (typeof feeds)['sns'] }) {
   return (
     <ul className="kk-feed">
       {items.map((f) => (
         <li key={f.title}>
-          <p className="kk-feed__title">{f.title}</p>
+          <p className="kk-feed__title">
+            {f.title}
+            {f.time === '今' && <Badge variant="soft" className="kk-feed__new">新着</Badge>}
+          </p>
           <p className="kk-feed__summary">{f.summary}</p>
           <MetaLine>
             {f.source}
@@ -162,19 +269,79 @@ function FeedList({ items }: { items: (typeof feeds)['sns'] }) {
     </ul>
   );
 }
+
+/** Time an update takes in the demo (ms). */
+const SYNC_TIME = 1200;
+
+/**
+ * フィード: 更新 fetches new items. The first try fails (the line dropped): a warning Alert with 再試行 stays
+ * until a try succeeds; yesterday's items stay readable meanwhile.
+ */
 function FeedPanel({ tab, onTab }: { tab: string; onTab: (tab: string) => void }) {
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [updated, setUpdated] = useState(false);
+  const [status, setStatus] = useState('');
+  const tries = useRef(0);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const body = useRef<HTMLDivElement>(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => {
+    // the 再試行 button is gone: focus goes to the updated feed
+    if (updated && document.activeElement === document.body) body.current?.focus();
+  }, [updated]);
+  const update = () => {
+    setLoading(true);
+    setStatus('更新中');
+    timer.current = setTimeout(() => {
+      const ok = tries.current++ > 0;
+      setLoading(false);
+      setFailed(!ok);
+      if (!ok) return setStatus('フィードを更新できなかった');
+      setStatus(updated ? 'フィードを更新した。新着なし' : `フィードを更新した。新着${fresh.sns.length + fresh.news.length + fresh.mail.length}件`);
+      setUpdated(true);
+    }, SYNC_TIME);
+  };
+  const list = (k: FeedKey) => (updated ? [...fresh[k], ...feeds[k]] : feeds[k]);
   return (
-    <Panel title="フィード" meta="要約" id="feed">
-      <Tabs
-        value={tab}
-        onValueChange={onTab}
-        aria-label="フィードの種類"
-        items={[
-          { value: 'sns', label: 'SNS', content: <FeedList items={feeds.sns} /> },
-          { value: 'news', label: 'ニュース', content: <FeedList items={feeds.news} /> },
-          { value: 'mail', label: 'メール', content: <FeedList items={feeds.mail} /> },
-        ]}
-      />
+    <Panel
+      title="フィード"
+      meta={updated ? '要約・今' : '要約・昨日 21:40'}
+      id="feed"
+      actions={
+        <Button variant="secondary" size="s" onClick={update} disabled={loading || failed} focusableWhenDisabled>
+          {loading ? '更新中…' : '更新'}
+        </Button>
+      }
+    >
+      <div className="kk-feed-body" ref={body} tabIndex={-1}>
+        {failed && (
+          <Alert
+            tone="warning"
+            title="フィードを更新できなかった"
+            action={
+              <ToneAction onClick={update} disabled={loading} focusableWhenDisabled>
+                {loading ? '更新中…' : '再試行'}
+              </ToneAction>
+            }
+          >
+            通信が切れた。表示は昨日 21:40 の時点。
+          </Alert>
+        )}
+        <p className="nf-visually-hidden" role="status">
+          {status}
+        </p>
+        <Tabs
+          value={tab}
+          onValueChange={onTab}
+          aria-label="フィードの種類"
+          items={[
+            { value: 'sns', label: 'SNS', content: <FeedList items={list('sns')} /> },
+            { value: 'news', label: 'ニュース', content: <FeedList items={list('news')} /> },
+            { value: 'mail', label: 'メール', content: <FeedList items={list('mail')} /> },
+          ]}
+        />
+      </div>
     </Panel>
   );
 }
@@ -244,6 +411,7 @@ function HabitPanel({ today, habit, onHabit }: { today: Date; habit: number; onH
         </StatGroup>
         <div className="kk-habit__month">
           <DateGrid
+            weekStart={1}
             year={year}
             month={month}
             values={values}
@@ -370,36 +538,12 @@ function SubsPanel() {
         </tbody>
         <tfoot>
           <tr>
-            <th scope="row">合計（月あたり）</th>
+            <th scope="row">月の合計</th>
             <td data-numeric>{yen(monthly)}</td>
             <td />
           </tr>
         </tfoot>
       </Table>
-    </Panel>
-  );
-}
-
-function MemoPanel() {
-  const memos = [
-    { text: 'ハイゴケは半日陰がよい', tags: ['苔'] },
-    { text: '石灯籠の脇に羊歯を足す案', tags: ['庭', '案'] },
-    { text: '飛び石のまわりの苔は踏まない', tags: ['庭'] },
-  ];
-  return (
-    <Panel title="気になるメモ" id="memo">
-      <ul className="kk-memo">
-        {memos.map((m) => (
-          <li key={m.text}>
-            <span>{m.text}</span>
-            <span className="kk-memo__tags">
-              {m.tags.map((t) => (
-                <Tag key={t}>{t}</Tag>
-              ))}
-            </span>
-          </li>
-        ))}
-      </ul>
     </Panel>
   );
 }
@@ -442,22 +586,64 @@ export default function Kokeniwa() {
   // fixed base date of the demo (late in the month: the calendar and the streak have records)
   const today = TODAY;
   const [habit, setHabit] = useState(0);
+  // the day picked in 予定 (its tasks are in 予定タスク)
+  const [day, setDay] = useState<Date>(TODAY);
+  const [beds, setBeds] = useState<Bed[]>(initialBeds);
+  const [memos, setMemos] = useState<Memo[]>(initialMemos);
 
+  // one column (SP): 予定タスク right after 予定 (the tasks of the day picked there), on screen only.
+  // The saved order is applied here (not by the grid), so it is never rewritten for SP; a move on SP saves what is shown.
+  const oneColumn = useMediaQuery('(max-width: 767px)');
+  const savedOrder = useSyncExternalStore(storage.subscribe, () => storage.get(ORDER_KEY), () => null);
+  // SP: the grid keeps a moved order in memory; an order set from outside (取り消す) starts it again
+  const written = useRef<string | null>(null);
+  const [gridKey, setGridKey] = useState(0);
+  useEffect(() => {
+    if (oneColumn && savedOrder !== written.current) setGridKey((k) => k + 1);
+  }, [oneColumn, savedOrder]);
   // span 2 everywhere: three lanes that pack like masonry (dense fills the shortest lane). Primary first.
-  const items = useMemo<DashboardGridItem[]>(() => [
-    { id: 'must', label: '今日のマスト', span: 2, node: <MustPanel onMail={() => setFeedTab('mail')} /> },
-    { id: 'schedule', label: '予定', span: 2, node: <SchedulePanel today={today} /> },
-    { id: 'week', label: '今週', span: 2, node: <WeekPanel /> },
-    { id: 'tasks', label: '予定タスク', span: 2, node: <Panel title="予定タスク" empty="今日の予定タスクなし" actions={<Link href="#schedule">予定を見る</Link>}>{[]}</Panel> },
-    { id: 'feed', label: 'フィード', span: 2, node: <FeedPanel tab={feedTab} onTab={setFeedTab} /> },
-    { id: 'habit', label: '習慣', span: 2, node: <HabitPanel today={today} habit={habit} onHabit={setHabit} /> },
-    { id: 'streak', label: '続き具合', span: 2, node: <StreakPanel today={today} habit={habit} /> },
-    { id: 'subs', label: 'サブスク', span: 2, node: <SubsPanel /> },
-    { id: 'memo', label: '気になるメモ', span: 2, node: <MemoPanel /> },
-    { id: 'body', label: 'からだ', span: 2, node: <BodyPanel /> },
-    // closing line: quiet, full width, under three lanes that end together
-    { id: 'quote', label: '今日の格言', span: 6, node: <QuotePanel /> },
-  ], [today, feedTab, habit]);
+  const items = useMemo<DashboardGridItem[]>(() => {
+    const list: DashboardGridItem[] = [
+      // order: the three lanes end within about 80px at 1280 / 1024 / 768 (no panel is stretched), and 習慣 is never under 予定
+      { id: 'must', label: '今日のマスト', span: 2, node: <MustPanel onMail={() => setFeedTab('mail')} beds={beds} /> },
+      { id: 'schedule', label: '予定', span: 2, node: <SchedulePanel today={today} day={day} onDay={setDay} /> },
+      { id: 'beds', label: '苔の区画', span: 2, node: <BedsPanel beds={beds} onChange={setBeds} toaster={kkToaster} /> },
+      { id: 'tasks', label: '予定タスク', span: 2, node: <TasksPanel today={today} day={day} onToday={() => setDay(today)} /> },
+      // 習慣 and 続き具合 move as one (the Pager of 習慣 switches both): one column at every width
+      {
+        id: 'habit',
+        label: '習慣と続き具合',
+        span: 2,
+        node: (
+          <div className="kk-stack">
+            <HabitPanel today={today} habit={habit} onHabit={setHabit} />
+            <StreakPanel today={today} habit={habit} />
+          </div>
+        ),
+      },
+      { id: 'feed', label: 'フィード', span: 2, node: <FeedPanel tab={feedTab} onTab={setFeedTab} /> },
+      { id: 'week', label: '今週', span: 2, node: <WeekPanel /> },
+      { id: 'memo', label: '気になるメモ', span: 2, node: <MemoPanel memos={memos} onChange={setMemos} toaster={kkToaster} /> },
+      { id: 'subs', label: 'サブスク', span: 2, node: <SubsPanel /> },
+      { id: 'body', label: 'からだ', span: 2, node: <BodyPanel /> },
+      // closing line: quiet, full width, under the three lanes
+      { id: 'quote', label: '今日の格言', span: 6, node: <QuotePanel /> },
+    ];
+    if (!oneColumn) return list;
+    let saved: string[] = [];
+    try {
+      const v: unknown = JSON.parse(savedOrder ?? 'null');
+      if (Array.isArray(v)) saved = v.filter((x): x is string => typeof x === 'string');
+    } catch {
+      /* no saved order */
+    }
+    const rank = (id: string) => (saved.includes(id) ? saved.indexOf(id) : saved.length + list.findIndex((i) => i.id === id));
+    const sorted = [...list].sort((a, b) => rank(a.id) - rank(b.id));
+    const tasks = sorted.find((i) => i.id === 'tasks')!;
+    const rest = sorted.filter((i) => i !== tasks);
+    rest.splice(rest.findIndex((i) => i.id === 'schedule') + 1, 0, tasks);
+    return rest;
+  }, [today, feedTab, habit, day, beds, memos, oneColumn, savedOrder]);
 
   return (
     <DemoShell theme="moss" mode={mode} title="苔庭の手帳 — Moss のダッシュボード">
@@ -479,17 +665,34 @@ export default function Kokeniwa() {
           tools={
             <>
               {/* the label says what a press does (並び替え ⇄ 完了); no aria-pressed */}
-              <Button variant="secondary" className="kk-sort" data-on={editing || undefined} onClick={toggleEditing}>
-                <SortIcon />
-                <span className="nf-tool-label">{editing ? '完了' : '並び替え'}</span>
-              </Button>
+              <Tooltip content={editing ? '並び順を保存して終える' : 'パネルの並び順を変える'} side="bottom">
+                <Button variant="secondary" className="kk-sort" data-on={editing || undefined} onClick={toggleEditing}>
+                  <SortIcon />
+                  {/* shown at every width (no Tooltip on touch) */}
+                  <span className="kk-sort__label">{editing ? '完了' : '並び替え'}</span>
+                </Button>
+              </Tooltip>
               <ModeToggle storageKey={MODE_KEY} onModeChange={setMode} />
             </>
           }
         />
         <main className="kokeniwa__main" id="top">
-          <DashboardGrid items={items} storageKey={ORDER_KEY} editing={editing} fillColumns />
-          <p className="kokeniwa__note">表示しているのは架空のデータで、団体・人物の名前はすべて架空です。並び順はこのブラウザに保存。Nature Fusion Design System のデモ。</p>
+          <DashboardGrid
+            key={oneColumn ? gridKey : 'wide'}
+            items={items}
+            // SP: the order comes in through items; a move is saved by onOrderChange
+            storageKey={oneColumn ? undefined : ORDER_KEY}
+            onOrderChange={
+              oneColumn
+                ? (ids) => {
+                    written.current = JSON.stringify(ids);
+                    storage.set(ORDER_KEY, written.current);
+                  }
+                : undefined
+            }
+            editing={editing}
+          />
+          <p className="kokeniwa__note">表示しているのは架空のデータで、団体・人物の名前はすべて架空です。週は月曜始まり（手帳の週の区切り）。並び順はこのブラウザに保存。Nature Fusion Design System のデモ。</p>
         </main>
       </div>
       </ToastProvider>

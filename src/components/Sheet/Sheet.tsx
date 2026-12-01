@@ -4,6 +4,7 @@ import { Drawer } from '@base-ui/react/drawer';
 import { CloseIcon, CollapseIcon, ExpandIcon } from '../../icons';
 import { breakpoints } from '../../tokens';
 import { usePortalScope } from '../_shared/usePortalScope';
+import { TOAST_AVOID_ATTRIBUTE } from '../Toast/toastAvoid';
 import './Sheet.css';
 
 /** auto: bottom below 768px (sp), right from 768px (tablet / pc). */
@@ -145,6 +146,7 @@ export function Sheet({
             data-side={resolved}
             data-detent={bottom ? detent : undefined}
             data-entered={entered || undefined}
+            {...{ [TOAST_AVOID_ATTRIBUTE]: bottom ? undefined : 'side' }}
           >
             {bottom && (
               <div className="nf-sheet__grabber" aria-hidden="true">
@@ -179,7 +181,11 @@ export function Sheet({
               {description && <Drawer.Description className="nf-sheet__description">{description}</Drawer.Description>}
               {children && <div className="nf-sheet__body">{children}</div>}
             </Drawer.Content>
-            {footer && <div className="nf-sheet__footer">{footer}</div>}
+            {footer && (
+              <div className="nf-sheet__footer" {...{ [TOAST_AVOID_ATTRIBUTE]: 'band' }}>
+                {footer}
+              </div>
+            )}
           </Drawer.Popup>
         </Drawer.Viewport>
       </Drawer.Portal>

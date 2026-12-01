@@ -29,15 +29,30 @@ export function anchorTarget(hash: string): HTMLElement | null {
   return document.getElementById(id);
 }
 
+/** Sections that land on their heading: the one named by aria-labelledby, else the first that matches. */
+const SECTIONS = 'section, article, aside';
+
+/** The element to emphasize for `el`: itself when it matches `selector`, a section's heading, or null. */
+function landingElement(el: Element, selector: string | null): Element | null {
+  if (!selector || el.matches(selector)) return el;
+  if (!el.matches(SECTIONS)) return null;
+  const label = el.getAttribute('aria-labelledby')?.trim().split(/\s+/)[0];
+  const named = label ? document.getElementById(label) : null;
+  if (named && el.contains(named) && named.matches(selector)) return named;
+  return el.querySelector(selector);
+}
+
 /**
  * Emphasizes `target` (element, or "#id") once the page's scroll has settled: sets data-nf-landing for one run of the
  * landing animation (motion.css). Nothing under prefers-reduced-motion or while motion is paused.
- * `selector`: only elements that match it (default LANDING_TARGETS; null = any element).
+ * `selector`: only elements that match it (default LANDING_TARGETS; null = any element). A section (section / article /
+ * aside) that does not match lands on its heading.
  */
 export function landOnAnchor(target: Element | string | null, selector: string | null = LANDING_TARGETS) {
   if (typeof window === 'undefined' || !target) return;
-  const el = typeof target === 'string' ? anchorTarget(target) : target;
-  if (!el || (selector && !el.matches(selector)) || !motionAllowed()) return;
+  const found = typeof target === 'string' ? anchorTarget(target) : target;
+  const el = found && landingElement(found, selector);
+  if (!el || !motionAllowed()) return;
   pending.get(el)?.();
 
   let idle = 0;

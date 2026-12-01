@@ -87,3 +87,66 @@
   .kk-streak { justify-content: center; }
   .kk-streak__stats.nf-stat-group { flex: 1 1 100%; flex-direction: row; gap: var(--nf-space-component-s) var(--nf-space-component-xl); }
 }
+
+/* a name that opens its detail (Link as a button): the look of a text link */
+.kk-open {
+  position: relative; padding: 0; border: 0; background: none;
+  font: inherit; text-align: start; cursor: pointer;
+}
+.kk-open[aria-pressed='true'] { font-weight: var(--nf-font-weight-medium); }
+@media (pointer: coarse) {
+  /* 44px around the name; rows and memos are 44px apart so the areas do not overlap */
+  .kk-open::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100%, 44px); height: max(100%, 44px);
+  }
+  .kk-open-row > * { height: 44px; }
+  /* memos: the 44px areas reach 11px past a one-line name; 24px between memos keeps them apart */
+  .kk-memo { gap: calc(var(--nf-space-component-xl) + var(--nf-space-component-m)); }
+}
+
+/* sheet body: stats, text, switch 12px apart */
+.kk-detail { display: flex; flex-direction: column; gap: var(--nf-space-component-l); }
+.kk-detail p { margin: 0; }
+/* 削除 at the start of the footer, away from 保存 */
+.kk-sheet-delete { margin-inline-end: auto; }
+
+/* 予定タスク: one plan = its title, then its tasks */
+.kk-tasks { display: flex; flex-direction: column; gap: var(--nf-space-component-xl); }
+.kk-tasks__plan { display: flex; flex-direction: column; gap: var(--nf-space-component-s); }
+.kk-tasks__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--nf-space-component-xs) var(--nf-space-component-m); font-weight: var(--nf-font-weight-medium); }
+.kk-tasks__title .nf-meta-line { font-weight: var(--nf-font-weight-regular); }
+
+/* フィード: the sync Alert above the tabs */
+.kk-feed-body { display: flex; flex-direction: column; gap: var(--nf-space-component-l); }
+.kk-feed-body:focus { outline: none; }
+.kk-feed-body:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+.kk-feed__new { margin-inline-start: var(--nf-space-component-m); vertical-align: 0.1em; }
+
+/* 予定の一覧: the picked day's row on a tint (the rows keep their text lined up) */
+.kk-plans > li {
+  /* the tint reaches past the text; the text keeps the panel's edge */
+  margin-inline: calc(var(--nf-space-component-s) * -1); padding-inline: var(--nf-space-component-s);
+  border-radius: var(--nf-shape-corner-xs);
+}
+.kk-plans .kk-open { word-break: auto-phrase; }
+.kk-plans > li:first-child { padding-top: var(--nf-space-component-s); }
+.kk-plans > li:last-child { padding-bottom: var(--nf-space-component-s); }
+.kk-plans > li[data-selected] { background: color-mix(in srgb, var(--nf-color-primary-fill) 12%, transparent); }
+/* on the tint, the quiet texts take the body color (4.5:1) */
+.kk-plans > li[data-selected] :is(.kk-rows__date, .nf-meta-line) { color: var(--nf-color-on-surface); }
+
+/* 習慣 + 続き具合: one grid item, two panels a gutter apart (as between items); the last one fills the column */
+.kk-stack { display: flex; flex-direction: column; gap: var(--nf-grid-gutter); }
+.kk-stack > :last-child { flex: 1 1 auto; }
+
+/* 予定: the month and the list in one cell (the card is as tall as the taller one); the hidden one is inert */
+.kk-schedule-views { display: grid; }
+.kk-schedule-view { grid-area: 1 / 1; min-width: 0; }
+.kk-schedule-view[data-hidden] { visibility: hidden; }
+.kk-schedule__picked {
+  margin-top: var(--nf-space-component-m);
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}

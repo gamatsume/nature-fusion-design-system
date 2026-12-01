@@ -52,6 +52,7 @@
     "check:theme-nesting": "npm run tokens && node scripts/check-theme-nesting.mjs",
     "check:tap-targets": "node scripts/check-tap-targets.mjs",
     "check:deprecated-names": "node scripts/check-deprecated-names.mjs",
+    "check:demo-motion": "node scripts/check-demo-motion.mjs",
     "release:dist": "node scripts/release-dist.mjs"
   },
   "peerDependencies": {

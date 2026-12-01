@@ -13,7 +13,7 @@ description: Nature Fusion Design System の制作役の手順。指揮官の指
   - 例外：1px / 2px の線、outline-offset、アイコンサイズ、触れる大きさ（Navigation の項目 48・Carousel の前後ボタン 48 × 48・Footer のリンク 36・AppHeader の道具の当たり 44。Moss でも縮めない）。操作部品の高さは `--nf-size-control-s / -m / -item`
   - 例外：`@media` の幅（breakpoint と同値。CSS 変数を使えない）、Effect の模様の内部値（点の半径・タイルの寸法・位相）、Effect の強さ・倍率・揺らぎ、Hero のマスクの位置
   - 例外（Playground：`site/src/playground`）：レイアウト寸法（カード・パネルの幅、プレビュー・ペインの高さ、文字の列の幅、sticky のステージの高さ）。`playground.css` 冒頭の `--pg-*` にまとめる
-- 例外（デモ・装飾：`site/src/demos`）：vw によるレイアウト、keyframes の移動量、装飾 SVG の寸法・不透明度、マスクの `#000`、装飾マークの寸法、`color-mix()` の混合率、行長（`max-width` の em）、em による列幅・字下げ、下線のオフセット（`text-underline-offset`）、`vh`、スクロール連動アニメーションの `linear`、0s の切り替え。アニメーションの時間と緩急は motion トークンから計算する（例：`calc(var(--nf-motion-swell-duration) * 48)`）
+- 例外（デモ・装飾：`site/src/demos`）：vw によるレイアウト、keyframes の移動量、装飾 SVG の寸法・不透明度、マスクの `#000`、装飾マークの寸法、`color-mix()` の混合率、行長（`max-width` の em）、em による列幅・字下げ、下線のオフセット（`text-underline-offset`）、`vh`、Effect の見本の面の高さ（`clamp()` の px）。アニメーションの時間と緩急は motion トークンから計算する（例：`calc(var(--nf-motion-swell-duration) * 48)`）
 - 字間は `--nf-letter-spacing-*`（tight / normal / wide / wider / widest）
 - 1つの部品だけの寸法は component の層：`tokens/component/<name>.json` → `--nf-<name>-<prop>`。新しい部品も同じ
   - 例：`"accordion": { "height": { "$value": "{dimension.56}" } }` → `--nf-accordion-height`。その部品の CSS だけで使う

@@ -16,6 +16,7 @@ const Kikyo = lazy(() => import('./demos/Kikyo'));
 const Playground = lazy(() => import('./playground/Playground'));
 const WhaleSong = lazy(() => import('./demos/WhaleSong'));
 const Kokeniwa = lazy(() => import('./demos/Kokeniwa'));
+const Hidamari = lazy(() => import('./demos/Hidamari'));
 const demoPage = (Page: typeof Kikyo, theme: ThemeName, layout: DemoLayout) => (
   <Suspense fallback={<DemoLoading theme={theme} layout={layout} />}>
     <Page />
@@ -82,7 +83,12 @@ const router = createBrowserRouter(
     // Demos: full screen, outside the docs layout
     { path: 'demos/kikyo', element: demoPage(Kikyo, 'base', 'kikyo') },
     { path: 'demos/whale-song', element: demoPage(WhaleSong, 'ocean', 'whale-song') },
+    { path: 'demos/whale-song/research', element: demoPage(WhaleSong, 'ocean', 'whale-song') },
+    { path: 'demos/whale-song/whales', element: demoPage(WhaleSong, 'ocean', 'whale-song') },
+    { path: 'demos/whale-song/tours', element: demoPage(WhaleSong, 'ocean', 'whale-song') },
+    { path: 'demos/whale-song/about', element: demoPage(WhaleSong, 'ocean', 'whale-song') },
     { path: 'demos/kokeniwa', element: demoPage(Kokeniwa, 'moss', 'kokeniwa') },
+    { path: 'demos/hidamari', element: demoPage(Hidamari, 'base', 'hidamari') },
   ],
   { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
 );

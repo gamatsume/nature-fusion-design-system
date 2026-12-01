@@ -16,8 +16,8 @@
 //               Not reachable at rest (a skip link): measured while focused.
 //   Open:       popups (Dialog, Sheet, Header menu, Select list, Tooltip, Toast, the site menu; OPEN below), one at a
 //               time on a freshly loaded page: the controls shown are marked, the trigger is waited for (5s) and pressed,
-//               the run waits until something appears (3s) and every animation has finished, then only the controls
-//               that appeared are measured. A sample that cannot be opened is a failure ("could not open").
+//               the run waits until something appears (3s) and every animation has finished, then only the new layer
+//               is measured: controls in a popup outside #root, or hidden before and shown now (the site menu). A sample that cannot be opened is a failure ("could not open").
 //   Verdict:    not on the exception list: width or height < 44 fails. On the list: < 24 fails (WCAG 2.5.8).
 //               An inline exception holds only for a link with other text in its parent (a lone link is not in a sentence).
 //               The list is scripts/tap-target-exceptions.json (inline / spacing / alternative; page, selector, reason).
@@ -51,7 +51,7 @@ for (const e of exceptions) {
 
 // ---------- pages: same list as check-pages.mjs ----------
 const navSrc = readFileSync(join(root, 'site/src/nav.ts'), 'utf8');
-const STANDALONE = ['/', '/demos', '/playground', '/demos/kikyo', '/demos/whale-song', '/demos/kokeniwa'];
+const STANDALONE = ['/', '/demos', '/playground', '/demos/kikyo', '/demos/whale-song', '/demos/whale-song/research', '/demos/whale-song/whales', '/demos/whale-song/tours', '/demos/whale-song/about', '/demos/kokeniwa', '/demos/hidamari'];
 const paths = [...new Set([...STANDALONE, ...[...navSrc.matchAll(/\{ path: '(\/[^']*)', title:/g)].map((m) => m[1])])];
 // open states (measured after the page itself): the trigger is the first visible match of `trigger` whose name
 // contains `text`; `focus` = focus it instead of a click (Tooltip)
@@ -67,6 +67,11 @@ const OPEN = [
   { page: '/components/tooltip', name: 'Tooltip', trigger: '.site-main .nf-button', text: 'コピー', focus: true },
   { page: '/components/toast', name: 'Toast', trigger: '.doc-toast-buttons .nf-button', text: 'info' },
   { page: '/components/toast', name: 'Toast with an action', trigger: '.site-main .nf-button', text: 'スナゴケの水やりを記録' },
+  { page: '/demos/kokeniwa', name: 'Kokeniwa bed Sheet', trigger: '.kk-open', text: 'タマゴケ' },
+  { page: '/demos/kokeniwa', name: 'Kokeniwa memo Sheet', trigger: '.kk-open', text: 'ハイゴケは半日陰がよい' },
+  { page: '/demos/whale-song', name: 'Whale Song menu', trigger: '.nf-header__menu-button', text: 'メニュー' },
+  { page: '/demos/whale-song/whales', name: 'Whale Song fluke sheet', trigger: '.ws-fluke .nf-card__link', text: 'ルリ' },
+  { page: '/demos/whale-song/about', name: 'Whale Song support dialog', trigger: '.ws-support__actions .nf-button', text: 'マンスリー' },
 ];
 
 // while fixing: PAGES=/a,/b and THEMES=moss limit the run (the full run is the check)
@@ -144,11 +149,13 @@ const send = (method, params = {}, sessionId) =>
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- measurement (runs in the page) ----------
+// interactive elements
+const SEL_SRC = 'a[href], button, [role=button], [role=tab], [role=checkbox], [role=radio], [role=switch], [role=link], [role=menuitem], [role=option], [role=gridcell], input:not([type=hidden]), select, textarea, summary';
 const measureScript = (pageExceptions, newOnly = false, markOnly = false, countOnly = false) => `(() => {
   const EXC = ${JSON.stringify(pageExceptions)};
   const NEW_ONLY = ${newOnly};
   const MIN = ${MIN}, MIN_EXC = ${MIN_EXCEPTION}, REACH = 30;
-  const SEL = 'a[href], button, [role=button], [role=tab], [role=checkbox], [role=radio], [role=switch], [role=link], [role=menuitem], [role=option], [role=gridcell], input:not([type=hidden]), select, textarea, summary';
+  const SEL = ${JSON.stringify(SEL_SRC)};
   const out = [];
   let skipped = 0;
   const name = (el) => {
@@ -177,10 +184,15 @@ const measureScript = (pageExceptions, newOnly = false, markOnly = false, countO
     if (getComputedStyle(el).pointerEvents === 'none') return false;
     return true;
   };
-  const list = [...document.querySelectorAll(SEL)].filter((el) => !(NEW_ONLY && el.__nfTapSeen));
+  // open state: only the new layer — a control in a popup outside the page root (Base UI portals: Dialog, Sheet, Select,
+  // Tooltip, Toast), or one in the page that was hidden before and is shown now (the site menu). A control the page
+  // itself rendered late is not part of the popup.
+  const pageRoot = document.getElementById('root');
+  const inLayer = (el) => !el.__nfTapSeen && (el.__nfTapHidden || !pageRoot?.contains(el));
+  const list = [...document.querySelectorAll(SEL)].filter((el) => !NEW_ONLY || inLayer(el));
   // mark: the controls shown now are the page under a popup (not measured again); count: new shown controls
   const shown = (el) => live(el) && (() => { const q = el.getBoundingClientRect(); return q.width > 2 || q.height > 2; })();
-  if (${markOnly}) { for (const el of list) if (shown(el)) el.__nfTapSeen = true; return 0; }
+  if (${markOnly}) { for (const el of list) { if (shown(el)) el.__nfTapSeen = true; else el.__nfTapHidden = true; } return 0; }
   if (${countOnly}) return list.filter(shown).length;
   for (const el of list) {
     if (!live(el)) continue;
@@ -293,6 +305,17 @@ try {
       // wait for the motion to end, measure only the controls that appeared (the new layer), then reload
       for (const o of OPEN.filter((x) => x.page === path)) {
         if ((await load(path, theme)) !== 'ok') { notOpened.push(`could not open ${o.name} on ${path} (${theme}): the page did not load`); continue; }
+        // the page is still: the number of controls has not changed for 0.6s (5s at most) and the motion has ended
+        await send('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: `(async () => {
+          let last = -1, still = 0;
+          for (let i = 0; i < 25 && still < 3; i++) {
+            const n = document.querySelectorAll(${JSON.stringify(SEL_SRC)}).length;
+            still = n === last ? still + 1 : 0; last = n;
+            await new Promise((r) => setTimeout(r, 200));
+          }
+          return true;
+        })()` }, sessionId);
+        await send('Runtime.evaluate', { expression: settle, awaitPromise: true }, sessionId);
         await send('Runtime.evaluate', { expression: measureScript([], false, true), returnByValue: true }, sessionId);
         const { result: pressed } = await send('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: `(async () => {
           for (let i = 0; i < 50; i++) {

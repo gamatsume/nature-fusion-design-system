@@ -173,7 +173,9 @@ import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTra
 
 <AnchorSample links={[['#原則', '原則'], ['#名前と目的', '名前と目的'], ['#出入り', '出入り'], ['#仕組み', '仕組み']]} />
 
-対象：ページ内リンク（見出しの「#」・目次）。着地の強調 = 見出し（`h1`〜`h6`）と `[data-nf-landing-target]`。
+対象：ページ内リンク（見出しの「#」・目次）。着地の強調 = 見出し（`h1`〜`h6`）・`[data-nf-landing-target]`・区切り（`section`・`article`・`aside`）の見出し（`aria-labelledby`、なければ最初の見出し）。
+
+開く・切り替わるもの（タブ・アコーディオン）への移動 = 開く・切り替わる動きが着地。強調なし。
 
 ### 出入り
 
@@ -183,13 +185,29 @@ import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTra
 
 <StaggerSample />
 
+### デモの動き
+
+| デモ（Theme） | アンカーの移動 | 詳細の出入り | ページ遷移 | セクションの入り | 表現の動き（1ページ1回） |
+|---|---|---|---|---|---|
+| [Kikyo](/demos/kikyo)（Base） | ナビ・Hero のボタン → 区切りの見出しに着地 | 道具のカード → Dialog | — | Reveal。工程 = 時差（横に並ぶ幅だけ） | Hero（Effect、紋が Hero を通る間だけ回る） |
+| [Hidamari](/demos/hidamari)（Base） | 目次（AnchorNav）→ 着地 | 部品の見本 → Dialog | — | Reveal。観察の4枚 = 時差（横に並ぶ幅だけ） | Hero の Komorebi |
+| [Whale Song](/demos/whale-song)（Ocean） | ナビ → 着地。別ページの `#` = 遷移のあとで着地 | 図鑑のカード → Sheet | [ページ遷移](#ページ遷移)のとおり | Reveal | Hero（Effect、鯨 = `swell` × 48） |
+| [Kokeniwa](/demos/kokeniwa)（Moss） | AppHeader のリンク → パネルの見出しに着地 | 名前 → Sheet、削除 → ConfirmDialog | — | なし | なし |
+
+| 条件 | 止まる | 動く |
+|---|---|---|
+| `prefers-reduced-motion` | アンカーの移動・ページ遷移・Reveal・表現の動き | 詳細の出入り（移動距離 0、100ms） |
+| 一時停止 | 同上 | 詳細の出入り（そのまま） |
+
+Theme ごとの差 = トークンの値だけ（[Theme ごとの動き](#theme-ごとの動き)）。
+
 ### 仕組み
 
 | 名前 | 定義 |
 |---|---|
 | `useAnchorLanding(options?)` | ページ内リンクの移動（`<html data-nf-anchor-scroll>` → `scroll-behavior: smooth`）と着地の強調（`data-nf-landing`）。マウント中だけ |
 | `startAnchorLanding(options?)` | 同上（React なし）。戻り値 = 解除 |
-| `landOnAnchor(target, selector?)` | 要素（または `"#id"`）を、スクロールが止まった後に強調する。ルーターの移動のあとに呼ぶ |
+| `landOnAnchor(target, selector?)` | 要素（または `"#id"`）を、スクロールが止まった後に強調する。区切りはその見出し。ルーターの移動のあとに呼ぶ |
 | `startViewTransition(update)` | `update` を View Transition で行う。`<html data-nf-view-transition>` の間、ページ = `settle` → `surface`、名前つきの要素 = `swell` |
 | `VIEW_TRANSITION_ATTRIBUTE` | `data-nf-view-transition`。ルーターが自分で View Transition を始めるとき（React Router の `viewTransition`）は `<html>` に常に付ける |
 | `motionAllowed()` | `prefers-reduced-motion` でなく、一時停止でもない |

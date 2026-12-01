@@ -5,6 +5,7 @@ import { NatureTheme } from '@nf/themes';
 import { Button } from '@nf/components/Button';
 import { TextField } from '@nf/components/TextField';
 import { MotionPauseToggle } from '@nf/components/MotionPreference';
+import { anchorTarget, useAnchorLanding } from '@nf/motion';
 import { ChevronLeftIcon } from '@nf/icons';
 import type { Mode, ThemeName } from '@nf/tokens';
 import { SwitchWithoutTransition } from '../Appearance';
@@ -24,11 +25,24 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
   useLayoutEffect(() => {
     const prev = document.title;
     document.title = title;
-    window.scrollTo(0, 0);
+    // a #section in the URL: the effect below goes there. instant: no smooth scroll (scroll-behavior) left running
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     return () => {
       document.title = prev;
     };
   }, [title]);
+  // in-page links: smooth scroll, then the landed heading tints once (a section lands on its heading). None under reduced motion / pause
+  useAnchorLanding();
+  // opened with a #section: go there once the page is drawn (again after the first frame and after the fonts load)
+  useEffect(() => {
+    const target = anchorTarget(window.location.hash);
+    if (!target) return;
+    const go = () => target.isConnected && target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    go();
+    const frame = requestAnimationFrame(go);
+    void document.fonts?.ready.then(go);
+    return () => cancelAnimationFrame(frame);
+  }, []);
   useLayoutEffect(() => {
     if (!name) return;
     const root = document.documentElement;
@@ -60,6 +74,7 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
     let last = window.scrollY;
     // controls near the bottom-right corner: the link steps aside while one is under it
     const AVOID = '.ws-listen__player, .nf-carousel__controls, .kikyo-process__pos, .nf-section-heading__actions, .nf-panel__actions, .nf-pager, .ws-support__actions, .kikyo-letter__form, .ws-letter__form, .ws-tour__body .nf-button';
+    const CONTROLS = '.demo :is(a[href], button, input, select, textarea, label, [role="combobox"], [role="tab"], [role="checkbox"], [role="radio"], .nf-field):not(.demo-back *, .nf-header *)';
     const overlapsControl = () => {
       // resting place of the link (offset* ignores the slide-away transform)
       const el = document.querySelector<HTMLElement>('.demo-back');
@@ -67,9 +82,16 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
       // look ahead: a band above the link (controls scroll up into it), so it is gone before they meet
       const ahead = window.innerHeight * 0.25;
       const back = { left: el.offsetLeft, top: el.offsetTop - ahead, right: el.offsetLeft + el.offsetWidth, bottom: el.offsetTop + el.offsetHeight };
-      return [...document.querySelectorAll(AVOID)].some((c) => {
+      const near = [...document.querySelectorAll(AVOID)].some((c) => {
         const r = c.getBoundingClientRect();
         return r.right > back.left && r.left < back.right && r.bottom > back.top && r.top < back.bottom;
+      });
+      if (near) return true;
+      // any other control of the page under the link now (a form field, a CTA on the first screen)
+      const rest = { left: el.offsetLeft, top: el.offsetTop, right: el.offsetLeft + el.offsetWidth, bottom: el.offsetTop + el.offsetHeight };
+      return [...document.querySelectorAll(CONTROLS)].some((c) => {
+        const r = c.getBoundingClientRect();
+        return r.width > 0 && r.right > rest.left && r.left < rest.right && r.bottom > rest.top && r.top < rest.bottom;
       });
     };
     const update = () => {
@@ -80,8 +102,16 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
       else if (Math.abs(y - last) > 4) setHidden(y > last);
       last = y;
     };
+    // also before any scroll (the first screen) and when the layout changes
+    const frame = requestAnimationFrame(update);
+    void document.fonts?.ready.then(update);
     window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
+    window.addEventListener('resize', update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
   return (
     <>

@@ -169,14 +169,18 @@ export function PrimitiveNote({ children, open }: { children?: ReactNode; open?:
 /** Name of the nearest preceding heading (for the scroll region label). */
 const nearestHeading = (el: HTMLElement) => {
   for (let n: Element | null = el; n && !n.classList.contains('site-main'); n = n.parentElement) {
-    for (let s = n.previousElementSibling; s; s = s.previousElementSibling)
+    for (let s = n.previousElementSibling; s; s = s.previousElementSibling) {
       if (/^H[1-6]$/.test(s.tagName)) return s.textContent ?? '';
+      // a heading wrapped in its row (.doc-heading-row)
+      if (s.classList.contains('doc-heading-row')) return s.querySelector('h1, h2, h3, h4, h5, h6')?.textContent ?? '';
+    }
   }
   return '';
 };
 
-/** Makes `ref` a focusable, named region only while it actually scrolls horizontally. */
-function useScrollRegion(ref: RefObject<HTMLElement | null>, label?: string) {
+/** Makes `ref` a focusable, named region only while it actually scrolls horizontally.
+ * Name = `kind：` + label (default: the nearest heading); a name already used on the page gets a number (landmark-unique). */
+function useScrollRegion(ref: RefObject<HTMLElement | null>, label?: string, kind?: string) {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -184,19 +188,27 @@ function useScrollRegion(ref: RefObject<HTMLElement | null>, label?: string) {
       if (el.scrollWidth > el.clientWidth + 1) {
         el.tabIndex = 0;
         el.setAttribute('role', 'region');
-        el.setAttribute('aria-label', `${label ?? nearestHeading(el)}（横スクロール）`.trim());
+        const base = `${kind ? `${kind}：` : ''}${label ?? nearestHeading(el)}`.trim();
+        const same = [...document.querySelectorAll<HTMLElement>('[data-region-base]')].filter((r) => r.dataset.regionBase === base);
+        el.dataset.regionBase = base;
+        const n = same.includes(el) ? same.indexOf(el) : same.length;
+        el.setAttribute('aria-label', `${base}${n ? `（${n + 1}）` : ''}（横スクロール）`);
       } else {
         el.removeAttribute('tabindex');
         el.removeAttribute('role');
         el.removeAttribute('aria-label');
+        delete el.dataset.regionBase;
       }
     };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
     if (el.firstElementChild) ro.observe(el.firstElementChild);
-    return () => ro.disconnect();
-  }, [ref, label]);
+    return () => {
+      ro.disconnect();
+      delete el.dataset.regionBase;
+    };
+  }, [ref, label, kind]);
 }
 
 /** Horizontal scroll container (tables, palette). */
@@ -209,7 +221,7 @@ export function ScrollRegion({ className, label, children }: { className: string
 /** Code block: focusable region only while it scrolls. */
 function ScrollPre(props: ComponentPropsWithoutRef<'pre'>) {
   const ref = useRef<HTMLPreElement>(null);
-  useScrollRegion(ref, 'コード');
+  useScrollRegion(ref, undefined, 'コード');
   return <pre ref={ref} {...props} />;
 }
 
@@ -903,6 +915,7 @@ const componentTokenUse: Record<string, string> = {
   'sheet-grabber-area': 'Sheet のつまみの帯の高さ（ドラッグの起点）',
   'toast-width': 'Toast の幅（768px 以上。未満は画面幅 − 両端）',
   'toast-peek': 'Toast の重なりで、後ろの1件が手前の上にのぞく量',
+  'toast-beside-min-width': 'Toast を右の Sheet の横に出すときの最小幅。足りなければ Sheet のフッターの上へ',
   'sheet-sink-easing': 'Sheet の段の切り替え（半分へ）の緩急。Ocean だけ。ほかの Theme は `surface`',
   'sheet-rise-easing': 'Sheet の段の切り替え（全体へ）の緩急。Ocean だけ。ほかの Theme は `surface`',
   'anchor-nav-width': 'Anchor Nav の縦の目次の幅（pc）',

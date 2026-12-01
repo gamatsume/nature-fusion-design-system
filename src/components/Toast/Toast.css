@@ -1,18 +1,28 @@
-/* Viewport: bottom right (pc); bottom centre above the safe area below 768px (sp). */
+/*
+ * Viewport: bottom right (pc); bottom centre above the safe area below 768px (sp).
+ * --nf-toast-inset-bottom / -right (set by Toast.tsx while a Sheet / Dialog is open): the action band below,
+ * the side sheet on the right. The toasts sit an edge away from them.
+ */
 .nf-toast-viewport {
   --_edge: var(--nf-space-component-xl);
+  --_inset-bottom: var(--nf-toast-inset-bottom, 0px);
+  --_inset-right: var(--nf-toast-inset-right, 0px);
   position: fixed; z-index: var(--nf-layer-popover);
-  right: max(var(--_edge), env(safe-area-inset-right));
-  bottom: max(var(--_edge), env(safe-area-inset-bottom));
-  width: min(var(--nf-toast-width), calc(100vw - var(--_edge) * 2));
+  right: calc(max(var(--_edge), env(safe-area-inset-right)) + var(--_inset-right));
+  bottom: max(var(--_edge), env(safe-area-inset-bottom), calc(var(--_inset-bottom) + var(--_edge)));
+  width: min(var(--nf-toast-width), calc(100vw - var(--_edge) * 2 - var(--_inset-right)));
   outline: none;
+  transition-property: bottom, right;
+  transition-duration: var(--nf-motion-current-duration);
+  transition-timing-function: var(--nf-motion-current-easing);
 }
 .nf-toast-viewport:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 4px; border-radius: var(--nf-shape-control); }
 @media (max-width: 767.98px) {
   .nf-toast-viewport {
     --_edge: var(--nf-space-component-l);
+    --_centred: 1;
     left: 0; right: 0; margin-inline: auto;
-    bottom: max(var(--_edge), env(safe-area-inset-bottom));
+    width: calc(100vw - var(--_edge) * 2);
   }
 }
 

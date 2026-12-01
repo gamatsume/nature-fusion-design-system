@@ -4,6 +4,7 @@ import { AlertDialog } from '@base-ui/react/alert-dialog';
 import { Button } from '../Button';
 import { usePortalScope } from '../_shared/usePortalScope';
 import type { DialogSize } from './Dialog';
+import { TOAST_AVOID_ATTRIBUTE } from '../Toast/toastAvoid';
 import './Dialog.css';
 
 export interface ConfirmDialogProps {
@@ -69,7 +70,7 @@ export function ConfirmDialog({
           <AlertDialog.Title className="nf-dialog__title">{title}</AlertDialog.Title>
           {description && <AlertDialog.Description className="nf-dialog__description">{description}</AlertDialog.Description>}
           {children && <div className="nf-dialog__body">{children}</div>}
-          <div className="nf-dialog__footer">
+          <div className="nf-dialog__footer" {...{ [TOAST_AVOID_ATTRIBUTE]: 'band' }}>
             <AlertDialog.Close ref={cancelRef} render={<Button variant="secondary" />}>
               {cancelLabel}
             </AlertDialog.Close>

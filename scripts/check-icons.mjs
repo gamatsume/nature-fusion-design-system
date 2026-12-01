@@ -24,9 +24,11 @@ const ALLOW = {
   'site/src/docs/icons.tsx': { kind: '図（グリッド・キーライン）', svg: 1, stroke: true },
   'site/src/pages/components/media.mdx': { kind: 'デモの絵（コード例）', svg: 2 },
   'site/src/demos/DemoImage.tsx': { kind: 'デモの絵', svg: 1, stroke: true },
-  'site/src/demos/WhaleSong.tsx': { kind: 'デモの絵', svg: 5 },
+  'site/src/demos/whale-song/TopPage.tsx': { kind: 'デモの絵', svg: 4 },
+  'site/src/demos/whale-song/AboutPage.tsx': { kind: 'デモの絵', svg: 1 },
   'site/src/demos/demos.css': { kind: 'デモの絵', stroke: true },
   'site/src/demos/Kikyo.tsx': { kind: 'ロゴ（デモの印）', svg: 1 },
+  'site/src/demos/Hidamari.tsx': { kind: 'ロゴ（デモの印）', svg: 1 },
 };
 
 /** Number of kinds of icon stroke width (Icons page: 1.5 / 2 / 2.5). */

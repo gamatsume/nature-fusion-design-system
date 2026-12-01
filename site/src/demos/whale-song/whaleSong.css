@@ -1,0 +1,143 @@
+/*
+ * Whale Song — the pages added to the one-page site (research / catalog / watching / about) and the page transition.
+ * The shared Whale Song styles (.ws-hero, .ws-listen, .ws-depth …) stay in demos.css.
+ */
+
+/* ---------- page transition (startViewTransition): the pattern of motion.css (out settle, in surface; Ocean's surface = the buoyant spring) ---------- */
+@keyframes ws-layer-out { to { opacity: 0; } }
+.ws-header { view-transition-name: ws-header; }
+.ws-depth { view-transition-name: ws-depth; }
+:root[data-demo='whale-song'] .demo-back { view-transition-name: ws-back; }
+@media (prefers-reduced-motion: no-preference) {
+  /* a menu / Sheet still closing: out of the old page's picture, fades out on its own (settle / 2) */
+  :root[data-demo='whale-song'][data-nf-view-transition]:not([data-motion='paused'])::view-transition-old(ws-closing) {
+    animation: ws-layer-out calc(var(--nf-motion-settle-duration) / 2) var(--nf-motion-settle-easing) both;
+  }
+  :root[data-demo='whale-song'][data-nf-view-transition]::view-transition-group(ws-closing) { animation: none; }
+  /* the bar, the gauge and the back link stay where they are */
+  :root[data-demo='whale-song'][data-nf-view-transition]::view-transition-group(ws-header),
+  :root[data-demo='whale-song'][data-nf-view-transition]::view-transition-group(ws-depth),
+  :root[data-demo='whale-song'][data-nf-view-transition]::view-transition-group(ws-back) { animation: none; }
+  /* the gauge: the new one only (no double image) */
+  :root[data-demo='whale-song'][data-nf-view-transition]::view-transition-old(ws-depth) { display: none; }
+  :root[data-demo='whale-song'][data-nf-view-transition]::view-transition-new(ws-depth) { animation: none; }
+}
+
+/* ---------- shared parts of the pages ---------- */
+/* a lone link under a text block */
+.ws .ws-more { margin-top: var(--nf-space-2xs); }
+/* target of a #link that has no element of its own (top of the section) */
+.ws-anchor { position: absolute; top: 0; }
+
+/* facts: label above value, in a row that wraps */
+.ws-facts { display: flex; flex-wrap: wrap; gap: var(--nf-space-2xs) var(--nf-space-s); margin: var(--nf-space-xs) 0; }
+.ws-facts dt { color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height); font-weight: var(--nf-typescale-label-sm-weight); }
+.ws-facts dd { margin: 0; font-weight: var(--nf-font-weight-semibold); font-variant-numeric: tabular-nums; }
+
+/* intro of a sub-page: the top page's deep sea (Hero ocean), shorter; the Effect fainter */
+.ws-intro.nf-hero[data-variant] { min-height: 0; padding-block: calc(var(--nf-header-height) + var(--nf-space-l)) var(--nf-space-2xl); }
+.ws-intro .nf-hero__effect { opacity: 0.5; mask-image: linear-gradient(to bottom, #000 50%, transparent); }
+.ws-intro.nf-hero[data-variant] .nf-hero__eyebrow { letter-spacing: var(--nf-letter-spacing-widest); text-transform: uppercase; color: var(--nf-color-tertiary-fill); }
+.ws-intro.nf-hero[data-variant] .nf-hero__title {
+  font-size: var(--nf-typescale-display-sm-size); line-height: var(--nf-typescale-display-sm-line-height);
+  font-weight: var(--nf-typescale-display-sm-weight); word-break: auto-phrase;
+}
+.ws-intro.nf-hero[data-variant] .nf-hero__lead { max-width: 32em; word-break: auto-phrase; text-wrap: pretty; }
+/* the image under it: no plate behind the faded edges; the label on the container's right edge */
+.ws-intro__image.demo-image {
+  --nf-media-ratio: 4 / 3;
+  --nf-media-caption-inset-inline: max(var(--nf-grid-margin), calc((100% - var(--nf-grid-max-width)) / 2));
+}
+.ws-intro__image .nf-media__frame { background: transparent; }
+/* one sea: the image fades in over the Hero's lower band (where the Effect fades out) */
+.ws-intro__image.demo-image { margin-top: calc(-1 * var(--nf-space-2xl)); }
+.ws-intro__image .nf-media__frame > svg { mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 55%, transparent); }
+@media (min-width: 768px) {
+  .ws-intro__image.demo-image { --nf-media-ratio: 21 / 9; }
+}
+
+/* a quiet band: one line and one button */
+.ws-band { border-top: 1px solid var(--nf-color-outline-variant); }
+.ws-band__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--nf-space-xs); }
+.ws-band__title { margin: 0; font-size: var(--nf-typescale-title-lg-size); line-height: var(--nf-typescale-title-lg-line-height); }
+
+/* ---------- top: the three seas ---------- */
+.ws-seas__list { display: grid; }
+.ws-seas__item { border-top: 1px solid var(--nf-color-outline-variant); }
+.ws-seas__item:last-child { border-bottom: 1px solid var(--nf-color-outline-variant); }
+.ws-seas__link {
+  display: grid; gap: var(--nf-space-component-xs) var(--nf-space-s); padding-block: var(--nf-space-xs);
+  color: inherit; text-decoration: none;
+}
+.ws-seas__season { color: var(--nf-color-tertiary-fill); font-size: var(--nf-typescale-label-md-size); line-height: var(--nf-typescale-label-md-line-height); font-weight: var(--nf-typescale-label-md-weight); font-variant-numeric: tabular-nums; }
+.ws-seas__name { font-size: var(--nf-typescale-title-lg-size); line-height: var(--nf-typescale-title-lg-line-height); font-weight: var(--nf-typescale-title-lg-weight); }
+.ws-seas__text { color: var(--nf-color-on-surface-variant); }
+@media (hover: hover) {
+  .ws-seas__link:hover .ws-seas__name { text-decoration: underline; text-underline-offset: 0.2em; }
+}
+.ws-seas__link:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+@media (min-width: 1024px) {
+  .ws-seas__link { grid-template-columns: 8em 14em minmax(0, 1fr); align-items: baseline; }
+}
+
+/* ---------- research ---------- */
+.ws-study__grid { row-gap: var(--nf-space-xs); align-items: center; }
+.ws-study + .ws-study { border-top: 1px solid var(--nf-color-outline-variant); }
+.ws-study__meta { color: var(--nf-color-tertiary-fill); font-size: var(--nf-typescale-label-md-size); line-height: var(--nf-typescale-label-md-line-height); font-weight: var(--nf-typescale-label-md-weight); }
+.ws-study__title {
+  margin: var(--nf-space-component-xs) 0 var(--nf-space-xs);
+  font-size: var(--nf-typescale-headline-size); line-height: var(--nf-typescale-headline-line-height); font-weight: var(--nf-typescale-headline-weight);
+  word-break: auto-phrase;
+}
+.ws-study__body > p:not(.ws-study__meta, .ws-more) { max-width: 36em; }
+@media (min-width: 1024px) {
+  /* every other study: the image on the right */
+  .ws-study[data-side='end'] .ws-study__media { order: 2; }
+}
+.ws-papers__title { font-size: var(--nf-typescale-body-md-size); line-height: var(--nf-typescale-body-md-line-height); }
+
+/* ---------- catalog ---------- */
+.ws-catalog__list { row-gap: var(--nf-space-s); }
+.ws-fluke.nf-card { height: 100%; }
+/* the number: same as the top page's carousel (.ws-whale__id) */
+.ws-fluke .nf-card__meta { color: var(--nf-color-tertiary-fill); font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height); font-weight: var(--nf-typescale-label-sm-weight); letter-spacing: var(--nf-letter-spacing-wider); font-variant-numeric: tabular-nums; }
+.ws-fluke .nf-card__link { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.ws-fluke .nf-card__text { color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-label-md-size); line-height: var(--nf-typescale-label-md-line-height); }
+.ws-fluke-detail { display: grid; gap: var(--nf-space-component-xl); }
+.ws-fluke-detail .ws-facts { margin: 0; }
+.ws-fluke-detail__mark { color: var(--nf-color-on-surface-variant); }
+
+/* ---------- watching ---------- */
+.ws-reserve { border-top: 1px solid var(--nf-color-outline-variant); }
+.ws-reserve .nf-error-summary { word-break: auto-phrase; }
+/* after sending: the booking in the form's place */
+.ws-booked { display: grid; gap: var(--nf-space-component-xl); }
+.ws-booked__title { margin: 0; font-size: var(--nf-typescale-title-lg-size); line-height: var(--nf-typescale-title-lg-line-height); }
+.ws-booked__title:focus { outline: none; }
+.ws-booked__title:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+.ws-booked__note { color: var(--nf-color-on-surface-variant); word-break: auto-phrase; }
+
+/* ---------- about ---------- */
+.ws-mission__body { display: grid; gap: var(--nf-space-2xs); max-width: 40em; }
+:where(.ws) .ws-mission__body p + p { margin-top: 0; }
+.ws-history__list { margin: 0; padding: 0; list-style: none; }
+.ws-history__list li {
+  display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: var(--nf-space-component-l);
+  padding-block: var(--nf-space-2xs); border-top: 1px solid var(--nf-color-outline-variant);
+}
+.ws-history__list li:last-child { border-bottom: 1px solid var(--nf-color-outline-variant); }
+.ws-history__year { color: var(--nf-color-tertiary-fill); font-weight: var(--nf-font-weight-semibold); font-variant-numeric: tabular-nums; }
+
+/* SP: no bar actions (booking is in the menu) */
+@media (max-width: 767px) {
+  .ws-header .nf-header__actions { display: none; }
+  /* the filter tabs fit the width: no counts */
+  .ws-catalog .ws-count { display: none; }
+}
+/* the booking button: as tall as the menu button (Header.css) */
+.ws-header .nf-header__actions .nf-button { min-height: 48px; }
+
+/* touch (pointer: coarse): 44px targets */
+@media (pointer: coarse) {
+  .ws-more > .nf-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+}

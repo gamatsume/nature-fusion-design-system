@@ -766,6 +766,12 @@ export const tokens = {
       "to": "0px 0px 0px rgb(0 0 0 / 0)"
     }
   },
+  "motion-instant": {
+    "duration": "0ms"
+  },
+  "motion-linear": {
+    "easing": "cubic-bezier(0, 0, 1, 1)"
+  },
   "opacity": {
     "scrim": {
       "light": "40%",
@@ -1047,7 +1053,8 @@ export const tokens = {
   },
   "toast": {
     "width": "360px",
-    "peek": "8px"
+    "peek": "8px",
+    "beside-min-width": "280px"
   },
   "tooltip": {
     "max-width": "220px"
@@ -1893,6 +1900,12 @@ export const vars = {
       "to": "var(--nf-motion-current-to)"
     }
   },
+  "motion-instant": {
+    "duration": "var(--nf-motion-instant-duration)"
+  },
+  "motion-linear": {
+    "easing": "var(--nf-motion-linear-easing)"
+  },
   "opacity": {
     "scrim": "var(--nf-opacity-scrim)"
   },
@@ -2086,7 +2099,8 @@ export const vars = {
   },
   "toast": {
     "width": "var(--nf-toast-width)",
-    "peek": "var(--nf-toast-peek)"
+    "peek": "var(--nf-toast-peek)",
+    "beside-min-width": "var(--nf-toast-beside-min-width)"
   },
   "tooltip": {
     "max-width": "var(--nf-tooltip-max-width)"

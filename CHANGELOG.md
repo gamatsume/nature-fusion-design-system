@@ -14,13 +14,24 @@
 ## Unreleased
 
 ### 追加
+- デモの動き（V4-04）：4つのデモにアンカーの移動（`DemoShell` で `useAnchorLanding`）。`landOnAnchor` は区切り（`section`・`article`・`aside`）をその見出しに着地させる。Motion のページに「デモの動き」の表
+  - デモの Dialog の入り = `swell`（`surface` の上書きをやめた）。Reveal の時差 = `shimmer` ÷ 3・5段まで・横に並ぶ幅だけ
+  - Whale Song：ページ遷移 = 型どおり（出 `settle`・入 `surface`）、別ページの `#` = 遷移のあとで着地、財団についての深海の鯨 = 止まった絵
+  - Kikyo の紋 = Hero を通る間だけ回る。Section Heading の題 = 文字の幅（`width: fit-content`）
+  - 検査 `npm run check:demo-motion`：デモの transition・animation の時間と緩急の直書き0
+  - Kokeniwa の SP（767px 以下）：予定タスクを予定の直後に（保存した並び順も）
+- デモ Kokeniwa（V4-03）：予定（`TabsList` で月 ⇄ 一覧、`Calendar` で選んだ日 → 予定タスク）、苔の区画とメモの詳細（`Sheet`・`Switch`・`Textarea`）、メモの削除（`ConfirmDialog`）、フィードの同期の失敗（`Alert` と再試行）、記録・保存の `Toast`（取り消す）、並び替えの `Tooltip`
+- デモ Whale Song の複数ページ（V4-02）：トップ・研究・尾びれの図鑑・ウォッチング・財団について（`/demos/whale-song/*`）。`Header menu="always"`、ページの間 = `startViewTransition`（沈んで浮かぶ）、図鑑の `Tabs`・`Sheet`、予約のフォーム（`ErrorSummary`・`Checkbox`・`Toast`）
+  - ハッシュつきの URL で直接開くと、その節へ。旧い1ページの `#support` などは移った先のページへ
+- デモ Hidamari（陽だまり、V4-01）：Base の1ページのギャラリー `/demos/hidamari`。観察 → 言葉（Style）→ Effect → 部品 → Theme → デモ
 - SP の当たり判定（V3-09）：`pointer: coarse` で全操作要素 44 × 44px（見えない範囲。見た目は変えない）
   - 2.5.8 の例外（24px 以上）：文中のリンク・Date Grid・Activity Grid・Calendar の日
   - 検査 `npm run check:tap-targets`（例外 `scripts/tap-target-exceptions.json`）
 - Alert・Banner（Beta）。ガイド「フォームのエラー」
   - 4つの重さ（`info`・`success`・`warning`・`error`。色＋塗りのアイコンの形）・`live`（`alert` / `status` / `off`）
   - Banner：閉じるボタン。`ErrorSummary`：送信時のエラーのまとめ（欄へのリンク・フォーカス）
-- Toast（Beta）：`ToastProvider`・`useToast()`・`toast()`・`createToaster()`。キュー（上限3）・tone と文字数で決まる時間（操作つきは消えない）・F6 で領域へ
+- Toast（Beta）：`ToastProvider`・`useToast()`・`toast()`・`createToaster()`。キュー（上限3）・tone と文字数で決まる時間・F6 で領域へ。開いている Sheet・Dialog のフッターを覆わない
+  - 同じ id は置き換え（渡さない項目は既定に戻る）。`toast.update` は渡した項目だけを変える
 - Empty State：`tone="error"`・`onRetry`・`retryLabel`・`live`。Select：`description`・`id`。Checkbox：`description`・`error`（`required` で `*`）
 - Sheet（Beta。Base UI Drawer の上）：`side`（`auto` = SP 下・768px 以上 右）、下の段 `detent`（`half` / `full`。ドラッグと段のボタン）、`SheetClose`
   - 入り `swell`・段の切り替え `surface`（Ocean はスプリング）・出 `settle`。トークン `--nf-sheet-*`（幅・つまみ）
@@ -29,6 +40,7 @@
 - Header：`menu="always"`（全幅でメニューボタン → 全画面のメニュー。項目は `surface` の時差）・`closeLabel`。既定 `responsive` は今までどおり
 - Header：ルートに `scroll-padding-top`（`--nf-header-height` + `--nf-space-component-m`。2.4.11）。ドロワー・メニューは囲む `NatureTheme scope="element"` の Theme を引き継ぐ
 - Tooltip・Switch・Textarea（Base UI の上）。`Tooltip`（`content`・`side`・`delay`）・`TooltipGroup`（隣はすぐ開く）・`TOOLTIP_DELAY`、`Switch`（`description`・`placement`）、`Textarea`（`rows`・`autoResize`・`maxRows`・`showCount`）。トークン `--nf-switch-travel`・`--nf-switch-thumb-gap`・`--nf-tooltip-max-width`
+  - Textarea：文字数 = 入力欄の下の1行目の右、説明・エラー = 左。DOM = `.nf-textarea__footer` > `.nf-textarea__messages`（説明・エラー）＋ `.nf-textarea__count`
 
 - Anchor Nav（Beta）：ページ内の目次。現在地（`aria-current="location"`）・縦・横・`auto`・`landOnAnchor` の着地、判定のフック `useAnchorSpy`、トークン `--nf-anchor-nav-width`
 - Section（Beta）：1ページの節の枠。番号と線・Section Heading・余白の段（`spacing` = `l` / `xl`）
@@ -234,6 +246,9 @@
 | ModeToggle の月の形 | 細い三日月 | 口の広い三日月 |
 | Checkbox・Checklist の check・minus | 線 2 | 線 2（semibold）。形は同じ位置 |
 | DashboardGrid のつまみ（点） | 直径 2.5 | 直径 2.5（同じ） |
+
+### 修正
+- `effects.css`：Komorebi が dark（`data-mode` なし）のとき、reduced-motion でも止まらなかった
 
 ## 0.2.0 - 2026-12-01
 

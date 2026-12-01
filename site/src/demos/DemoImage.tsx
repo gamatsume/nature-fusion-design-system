@@ -11,7 +11,10 @@ const c = (role: string) => `var(--nf-color-${role})`;
 const indigo = 'var(--demo-indigo)';
 const indigoSoft = 'var(--demo-indigo-soft)';
 
-type SceneFn = (id: string, seed: number) => ReactNode;
+type SceneFn = (id: string, seed: number, pattern?: FlukePattern) => ReactNode;
+
+/** Marks on the underside of a fluke (one per whale; Whale Song). */
+export type FlukePattern = 'spots' | 'rim' | 'scars' | 'dot' | 'half' | 'notched' | 'speckled' | 'crescents';
 
 /** Bellflower (kikyo): five pointed petals around (50, 50) in a 100 × 100 box. */
 export function Bellflower() {
@@ -275,6 +278,72 @@ const scenes = {
     </>
   ),
 
+  /* ---------- Hidamari: what was observed (light from the upper left, shadows to the lower right) ---------- */
+  petal: () => (
+    <>
+      <rect width="400" height="300" fill={c('surface-container-low-fill')} />
+      <ellipse cx="222" cy="168" rx="104" ry="104" fill={c('outline')} opacity="0.12" />
+      <g transform="translate(110 46) scale(2.1)" fill={indigo}>
+        <Bellflower />
+      </g>
+      <circle cx="215" cy="151" r="10" fill={indigoSoft} />
+    </>
+  ),
+  wall: (id) => (
+    <>
+      {sky(id, 'surface-container-low-fill', 'surface-container-fill')}
+      <rect width="400" height="300" fill={`url(#${id})`} />
+      {/* one soft shaft from the upper left */}
+      <path d="M40 0h120l200 300H200z" fill={c('surface-fill')} opacity="0.7" />
+      <rect y="220" width="400" height="80" fill={c('surface-container-high-fill')} />
+      {/* the shadow falls to the lower right */}
+      <ellipse cx="238" cy="226" rx="70" ry="10" fill={c('outline')} opacity="0.25" />
+      {bowl(150, 180, 90)}
+    </>
+  ),
+  /** Workshop shelf, wide: the band of light enters the top edge right of centre; the bowl and the flower sit in the right third. */
+  shelf: (id) => (
+    <>
+      {sky(id, 'surface-container-low-fill', 'surface-container-high-fill')}
+      <rect width="400" height="300" fill={`url(#${id})`} />
+      <path d="M212 0h56l120 300H300z" fill={c('surface-fill')} opacity="0.85" />
+      <rect y="214" width="400" height="10" fill={c('outline')} opacity="0.35" />
+      <ellipse cx="300" cy="216" rx="46" ry="6" fill={c('outline')} opacity="0.25" />
+      {bowl(240, 176, 70)}
+      <rect x="326" y="150" width="14" height="64" rx="6" fill={c('surface-container-high-fill')} stroke={c('outline')} strokeOpacity="0.4" />
+      <path d="M333 150c0-30 4-52 10-70" stroke={c('outline')} strokeWidth="2" fill="none" />
+      <g transform="translate(326 56) scale(0.34)" fill={indigo}>
+        <Bellflower />
+      </g>
+    </>
+  ),
+  ripple: (id) => (
+    <>
+      {sky(id, 'surface-container-low-fill', 'surface-container-high-fill')}
+      <rect width="400" height="300" fill={`url(#${id})`} />
+      <ellipse cx="200" cy="160" rx="180" ry="110" fill={indigo} />
+      {[36, 70, 104, 138].map((r, i) => (
+        <ellipse key={r} cx="200" cy="160" rx={r} ry={r * 0.6} fill="none" stroke={indigoSoft} strokeOpacity={0.7 - i * 0.15} strokeWidth="2" />
+      ))}
+      <circle cx="200" cy="160" r="5" fill={indigoSoft} />
+    </>
+  ),
+  dapple: () => (
+    <>
+      <rect width="400" height="300" fill={c('surface-container-high-fill')} />
+      {[
+        [80, 60, 26], [150, 110, 18], [250, 70, 30], [320, 150, 22], [120, 200, 34], [230, 230, 20], [300, 250, 14], [50, 150, 14],
+      ].map(([x, y, r]) => (
+        <ellipse key={`${x}-${y}`} cx={x} cy={y} rx={r} ry={r * 0.7} fill={c('effect-sunlight')} opacity="0.55" transform={`rotate(-27 ${x} ${y})`} />
+      ))}
+      {[
+        [190, 160, 40], [70, 110, 30], [330, 60, 34],
+      ].map(([x, y, r]) => (
+        <ellipse key={`l${x}`} cx={x} cy={y} rx={r} ry={r * 0.4} fill={c('outline')} opacity="0.18" transform={`rotate(-27 ${x} ${y})`} />
+      ))}
+    </>
+  ),
+
   /* ---------- Whale Song: the sea ---------- */
   song: () => (
     <>
@@ -296,33 +365,86 @@ const scenes = {
       <path d="M0 175q50-10 100 0t100 0 100 0 100 0v125H0z" fill={c('surface-fill')} opacity="0.8" />
     </>
   ),
-  /** Fluke; seed changes the white marks (each whale has its own). */
-  fluke: (id, seed) => (
-    <>
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={c('surface-container-high-fill')} />
-          <stop offset="0.66" stopColor={c('surface-container-fill')} />
-          <stop offset="0.66" stopColor={c('primary-container-fill')} />
-          <stop offset="1" stopColor={c('surface-fill')} />
-        </linearGradient>
-      </defs>
-      <rect width="400" height="300" fill={`url(#${id})`} />
-      <path d={flukePath} fill={c('surface-fill')} />
-      {[0, 1, 2, 3].map((i) => (
-        <ellipse
-          key={i}
-          cx={(seed * 47 + i * 61) % 2 ? 110 + ((seed * 31 + i * 23) % 80) : 230 + ((seed * 29 + i * 37) % 80)}
-          cy={112 + ((seed * 13 + i * 11) % 24)}
-          rx={6 + ((seed + i) % 4) * 3}
-          ry="4"
-          fill={c('surface-on-fill')}
-          opacity="0.6"
-        />
-      ))}
-      <path d="M150 200q50 10 100 0M120 210q80 14 160 0" stroke={c('primary-fill')} strokeOpacity="0.4" strokeWidth="2" fill="none" />
-    </>
-  ),
+  /** Fluke; `pattern` = the whale's marks (white / black on the underside); without it, seed moves white marks. */
+  fluke: (id, seed, pattern) => {
+    const white = c('surface-on-fill');
+    const black = c('surface-fill');
+    const clip = `${id}-clip`;
+    // drawn inside the fluke's outline
+    const marks: Record<FlukePattern, ReactNode> = {
+      spots: (
+        <>
+          <rect width="400" height="300" fill={white} opacity="0.85" />
+          {[[128, 118, 11], [252, 116, 9], [292, 108, 7]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill={black} />)}
+        </>
+      ),
+      rim: <path d={flukePath} fill="none" stroke={white} strokeWidth="8" opacity="0.85" />,
+      scars: (
+        <>
+          <rect width="400" height="300" fill={white} opacity="0.85" />
+          {[0, 1, 2, 3].map((i) => <path key={i} d={`M${86 + i * 12} ${96 + i * 4}l70 34`} stroke={black} strokeWidth="3" strokeLinecap="round" />)}
+        </>
+      ),
+      dot: <circle cx="250" cy="116" r="7" fill={white} opacity="0.9" />,
+      half: <rect width="200" height="300" fill={white} opacity="0.85" />,
+      notched: (
+        <>
+          <rect x="196" y="96" width="8" height="56" fill={white} opacity="0.85" />
+          {[[96, 90], [142, 100], [258, 100], [304, 92]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="7" fill={`url(#${id})`} />)}
+        </>
+      ),
+      speckled: (
+        <>
+          <rect width="400" height="300" fill={white} opacity="0.85" />
+          {Array.from({ length: 24 }, (_, i) => (
+            <circle key={i} cx={84 + ((i * 53) % 236)} cy={98 + ((i * 17) % 46)} r={1.5 + (i % 3)} fill={black} />
+          ))}
+        </>
+      ),
+      crescents: (
+        <>
+          <path d="M66 92q34 2 56 28q-30-14-56-28z" fill={white} opacity="0.9" />
+          <path d="M334 92q-34 2-56 28q30-14 56-28z" fill={white} opacity="0.9" />
+        </>
+      ),
+    };
+    return (
+      <>
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={c('surface-container-high-fill')} />
+            <stop offset="0.66" stopColor={c('surface-container-fill')} />
+            <stop offset="0.66" stopColor={c('primary-container-fill')} />
+            <stop offset="1" stopColor={c('surface-fill')} />
+          </linearGradient>
+          <clipPath id={clip}>
+            <path d={flukePath} />
+          </clipPath>
+        </defs>
+        <rect width="400" height="300" fill={`url(#${id})`} />
+        {/* dot: a calf, a smaller fluke */}
+        <g transform={pattern === 'dot' ? 'translate(70 70) scale(0.65)' : undefined}>
+          <path d={flukePath} fill={black} />
+          {pattern ? (
+            <g clipPath={`url(#${clip})`}>{marks[pattern]}</g>
+          ) : (
+            [0, 1, 2, 3].map((i) => (
+              <ellipse
+                key={i}
+                cx={(seed * 47 + i * 61) % 2 ? 110 + ((seed * 31 + i * 23) % 80) : 230 + ((seed * 29 + i * 37) % 80)}
+                cy={112 + ((seed * 13 + i * 11) % 24)}
+                rx={6 + ((seed + i) % 4) * 3}
+                ry="4"
+                fill={white}
+                opacity="0.6"
+              />
+            ))
+          )}
+        </g>
+        <path d="M150 200q50 10 100 0M120 210q80 14 160 0" stroke={c('primary-fill')} strokeOpacity="0.4" strokeWidth="2" fill="none" />
+      </>
+    );
+  },
   /** Photo-ID sheet: one fluke, a grid and reference marks. */
   catalog: () => (
     <>
@@ -376,6 +498,8 @@ export interface DemoImageProps {
   scene: DemoScene;
   /** Variation of the scene (fluke marks). */
   seed?: number;
+  /** fluke: the whale's marks. */
+  pattern?: FlukePattern;
   /** Focus when cropped (SVG preserveAspectRatio alignment), e.g. "xMidYMax". Default: centre. */
   focus?: string;
   /** CSS aspect-ratio, e.g. "16 / 9". Default: 4 / 3 (or the class's own). */
@@ -393,7 +517,7 @@ export interface DemoImageProps {
 }
 
 /** Placeholder image (Media): one scene, fixed ratio, a small caption naming the photo to come. */
-export function DemoImage({ scene, seed = 1, focus = 'xMidYMid', ratio, caption, meaningful, fill, captionPosition, className, style }: DemoImageProps) {
+export function DemoImage({ scene, seed = 1, pattern, focus = 'xMidYMid', ratio, caption, meaningful, fill, captionPosition, className, style }: DemoImageProps) {
   const id = useId();
   return (
     <Media
@@ -408,7 +532,7 @@ export function DemoImage({ scene, seed = 1, focus = 'xMidYMid', ratio, caption,
       rounded={meaningful}
     >
       <svg viewBox="0 0 400 300" preserveAspectRatio={`${focus} slice`} focusable="false" aria-hidden="true">
-        {scenes[scene](id, seed)}
+        {scenes[scene](id, seed, pattern)}
       </svg>
     </Media>
   );

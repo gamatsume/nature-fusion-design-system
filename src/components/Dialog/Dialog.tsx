@@ -4,6 +4,7 @@ import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { Button } from '../Button';
 import { CloseIcon } from '../../icons';
 import { usePortalScope } from '../_shared/usePortalScope';
+import { TOAST_AVOID_ATTRIBUTE } from '../Toast/toastAvoid';
 import './Dialog.css';
 
 /** s 400px · m 560px (default) · l 800px, each capped by the viewport. full: the whole viewport. */
@@ -49,7 +50,7 @@ export function Dialog({ trigger, title, description, children, footer, size = '
           <BaseDialog.Title className="nf-dialog__title">{title}</BaseDialog.Title>
           {description && <BaseDialog.Description className="nf-dialog__description">{description}</BaseDialog.Description>}
           {children && <div className="nf-dialog__body">{children}</div>}
-          <div className="nf-dialog__footer">
+          <div className="nf-dialog__footer" {...{ [TOAST_AVOID_ATTRIBUTE]: 'band' }}>
             {footer ?? <BaseDialog.Close render={<Button variant="secondary" />}>閉じる</BaseDialog.Close>}
           </div>
           <BaseDialog.Close className="nf-dialog__close" aria-label="閉じる">

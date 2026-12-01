@@ -9,6 +9,10 @@
     "peek": {
       "$value": "{dimension.8}",
       "$description": "How much of each toast behind the front one shows above it in the folded stack."
+    },
+    "beside-min-width": {
+      "$value": "280px",
+      "$description": "Narrowest toast placed beside an open side sheet; with less room the toasts move up above its footer instead."
     }
   }
 }

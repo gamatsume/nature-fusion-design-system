@@ -351,6 +351,8 @@
   --nf-motion-current-distance: 0px;
   --nf-motion-current-from: 0px 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
   --nf-motion-current-to: 0px 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
+  --nf-motion-instant-duration: var(--nf-ref-duration-0);
+  --nf-motion-linear-easing: var(--nf-ref-easing-linear);
   --nf-shape-corner-none: var(--nf-ref-radius-0);
   --nf-shape-corner-xs: var(--nf-ref-radius-4);
   --nf-shape-corner-s: var(--nf-ref-radius-8);
@@ -505,6 +507,7 @@
   --nf-table-row-header-min-width: 6em;
   --nf-toast-width: var(--nf-ref-dimension-360);
   --nf-toast-peek: var(--nf-ref-dimension-8);
+  --nf-toast-beside-min-width: 280px;
   --nf-tooltip-max-width: var(--nf-ref-dimension-220);
 }
 

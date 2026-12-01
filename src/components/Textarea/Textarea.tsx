@@ -97,19 +97,18 @@ export function Textarea({
           />
         }
       />
-      {(description || count) && (
-        <div className="nf-textarea__footer">
+      {/* messages on the left (description, error), the count always on the right of the first line */}
+      <div className="nf-textarea__footer">
+        <div className="nf-textarea__messages">
           {description && <Field.Description className="nf-field__description">{description}</Field.Description>}
-          {count && (
-            <Field.Description className="nf-field__description nf-textarea__count">{count}</Field.Description>
+          {error ? (
+            <Field.Error className="nf-field__error" match>{error}</Field.Error>
+          ) : (
+            required && <Field.Error className="nf-field__error" match="valueMissing">入力してください</Field.Error>
           )}
         </div>
-      )}
-      {error ? (
-        <Field.Error className="nf-field__error" match>{error}</Field.Error>
-      ) : (
-        required && <Field.Error className="nf-field__error" match="valueMissing">入力してください</Field.Error>
-      )}
+        {count && <Field.Description className="nf-field__description nf-textarea__count">{count}</Field.Description>}
+      </div>
     </Field.Root>
   );
 }

@@ -10,9 +10,9 @@
 .nf-control.nf-textarea__control[data-auto-resize] { resize: none; overflow-y: hidden; }
 .nf-control.nf-textarea__control[data-disabled] { resize: none; }
 .nf-textarea__footer {
-  display: flex; align-items: baseline; gap: var(--nf-space-component-m);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start;
+  column-gap: var(--nf-space-component-m); width: 100%;
 }
-.nf-textarea__count {
-  margin-left: auto; flex-shrink: 0;
-  font-variant-numeric: tabular-nums;
-}
+.nf-textarea__footer:not(:has(> *:not(:empty))) { display: none; }
+.nf-textarea__messages { display: flex; flex-direction: column; gap: var(--nf-space-component-xs); min-width: 0; }
+.nf-textarea__count { grid-column: 2; font-variant-numeric: tabular-nums; }

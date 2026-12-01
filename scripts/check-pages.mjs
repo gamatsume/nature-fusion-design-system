@@ -1,7 +1,7 @@
 // Renders every docs route to a string and fails on any runtime error (e.g. an MDX expression
 // like {min} in prose, or a component touching `window` during render).
 //
-//   Pages: every page in site/src/nav.ts, /, /demos, /playground, /demos/kikyo, /demos/whale-song, /demos/kokeniwa
+//   Pages: every page in site/src/nav.ts, /, /demos, /playground, /demos/kikyo, /demos/whale-song, /demos/kokeniwa, /demos/hidamari
 //   How:   Vite ssrLoadModule (the site's own config: MDX, aliases) + react-dom/server renderToString
 //   Docs pages: every h2 / h3 of the page text (outside live examples) has an id, no id repeats
 //   Links: every nav link (bar, sidebar, section indexes, redirects) reaches a page, and every internal link
@@ -44,12 +44,13 @@ try {
   const { default: Kikyo } = await load('site/src/demos/Kikyo.tsx');
   const { default: WhaleSong } = await load('site/src/demos/WhaleSong.tsx');
   const { default: Kokeniwa } = await load('site/src/demos/Kokeniwa.tsx');
+  const { default: Hidamari } = await load('site/src/demos/Hidamari.tsx');
   const { default: Playground } = await load('site/src/playground/Playground.tsx');
   const h = React.createElement;
 
   // ---- links ----
   /** Routes of main.tsx that are not docs pages. Keep in sync: every literal `path: '…'` there must be here. */
-  const STANDALONE = ['/', '/demos', '/playground', '/demos/kikyo', '/demos/whale-song', '/demos/kokeniwa'];
+  const STANDALONE = ['/', '/demos', '/playground', '/demos/kikyo', '/demos/whale-song', '/demos/whale-song/research', '/demos/whale-song/whales', '/demos/whale-song/tours', '/demos/whale-song/about', '/demos/kokeniwa', '/demos/hidamari'];
   /** Files served next to the site (written by the build). */
   const STATIC = ['/licenses.txt'];
   const mainSrc = readFileSync(join(root, 'site/src/main.tsx'), 'utf8');
@@ -235,7 +236,9 @@ try {
   }
   render('/demos/kikyo', h(Kikyo), true);
   render('/demos/whale-song', h(WhaleSong), true);
+  for (const page of ['research', 'whales', 'tours', 'about']) render(`/demos/whale-song/${page}`, h(WhaleSong), true);
   render('/demos/kokeniwa', h(Kokeniwa), true);
+  render('/demos/hidamari', h(Hidamari), true);
   for (const page of pages) {
     const path = page.path;
     try {

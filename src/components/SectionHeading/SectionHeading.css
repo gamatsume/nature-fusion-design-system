@@ -12,7 +12,8 @@
   font-weight: var(--nf-font-weight-bold); letter-spacing: var(--nf-letter-spacing-wider); text-transform: uppercase;
 }
 .nf-section-heading__title {
-  margin: 0;
+  /* as wide as its text */
+  width: fit-content; margin: 0;
   font-size: var(--nf-typescale-headline-size); line-height: var(--nf-typescale-headline-line-height);
   font-weight: var(--nf-typescale-headline-weight);
   word-break: auto-phrase; text-wrap: pretty;
