@@ -56,7 +56,7 @@
   width: min(100%, var(--nf-sheet-bottom-max-width));
   height: calc(100dvh - var(--nf-sheet-edge) / 2 - env(safe-area-inset-top));
   border-bottom: 0;
-  border-radius: var(--nf-shape-corner-l) var(--nf-shape-corner-l) 0 0;
+  border-radius: var(--nf-shape-drawer) var(--nf-shape-drawer) 0 0;
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   /* the part below the screen at the half detent: the content ends at the visible edge */
   padding-bottom: max(0px, calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px)));
@@ -75,7 +75,7 @@
   width: min(var(--nf-sheet-width), calc(100vw - var(--nf-sheet-edge)));
   height: 100dvh;
   border-right: 0;
-  border-radius: var(--nf-shape-corner-l) 0 0 var(--nf-shape-corner-l);
+  border-radius: var(--nf-shape-drawer) 0 0 var(--nf-shape-drawer);
   padding-right: env(safe-area-inset-right);
   transform: translateX(var(--drawer-swipe-movement-x, 0px));
 }
@@ -108,6 +108,7 @@
   font-size: var(--nf-typescale-title-lg-size);
   line-height: var(--nf-typescale-title-lg-line-height);
   font-weight: var(--nf-typescale-title-lg-weight);
+  letter-spacing: var(--nf-letter-spacing-heading); font-feature-settings: var(--nf-font-feature-heading);
 }
 /* tools centred on the title's first line; what they overhang goes into the content's top space (header height = title) */
 .nf-sheet__tools {

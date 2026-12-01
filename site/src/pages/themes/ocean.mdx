@@ -22,9 +22,13 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
     クジラが泳ぐ、大きく冷たい海。深い水の中では光が真上から届き、輪郭がにじむ。
 
     浮かぶものはゆっくり上がり、少し行き過ぎて戻る。
+
+    水平線は横にどこまでも続く。クジラの背や波に洗われた岩は、大きな曲線で角がない。
   </NoteObservation>
   <NoteWords>
     深い・冷たい・大きい・浮力。光 = ほぼ真上から柔らかく、動き = 長く、浮力で少し行き過ぎる。
+
+    文字 = 字面をそろえてから、水平線のように一様に広げる。形 = 大きな丸み。
   </NoteWords>
   <NoteValues>
     - [`--nf-color-primary-fill`](#color) = 235-85、[`--nf-color-surface-fill`](#color) = 250-5（冷たい青の色相）。Mode = dark のみ
@@ -32,6 +36,8 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
     - [`swell`](#motion) = 600ms・`out-gentle`・24px（Base 250ms・`out`・16px）
     - [`surface`](#motion) = 400ms・`spring-buoyant`（スプリングの近似：16% 行き過ぎて、沈んで戻る。[Motion](/styles/motion#スプリングの近似)）
     - [`--nf-grid-max-width`](#grid) = 1440px（Base 1200px）
+    - [`--nf-letter-spacing-heading`](#typography) = 0.04em・[`--nf-font-feature-heading`](#typography) = `"palt"`（Base 0・`normal`）
+    - [`--nf-shape-card`](#shape) = 24px・[`--nf-shape-corner-l`](#shape) = 24px（ドロワー・Sheet の角も。Base 12px・16px）
     - 夜の海の光 → [Noctiluca](/effects/noctiluca)
   </NoteValues>
 </ObservationNote>
@@ -47,6 +53,18 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
 | `--nf-color-effect-blossom` | 330-85 #FEC2F6 |
 | `--nf-color-effect-ember` | 40-75 #F7A392 |
 | `--nf-color-effect-sunlight` | 70-95 #FFEDDF |
+
+## Typography
+
+対象 = [Typography の和欧の組み](/styles/typography#和欧の組み)の部品の題。
+
+<ThemeTokenTable theme="ocean" group="letter-spacing" />
+
+<ThemeTokenTable theme="ocean" group="font-feature" />
+
+## Shape
+
+<ThemeTokenTable theme="ocean" group="shape" />
 
 ## Light
 

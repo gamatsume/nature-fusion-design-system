@@ -35,7 +35,7 @@ import { PageHeader } from '../../docs';
 | `Inazuma` | `particleField`・`ambientTimer`・`pointerFollow`・`pointerRipple` | — |
 | `Yuki` | `particleField`・`pointerFollow` | — |
 | `Shigure` | `particleField`・`pointerRipple`・`ambientTimer` | — |
-| `Hotaru` | `particleField`・`pointerFollow` | — |
+| `Hotaru` | `particleField`・`pointerFollow` | moss（dark） |
 | `Hanafubuki` | `particleField`・`pointerFollow` | — |
 | `Kagerou` | `displacementField` | — |
 
@@ -54,8 +54,8 @@ import { ThemeEffect } from '@nature-fusion/design-system/effects';
 
 | API | 定義 |
 |---|---|
-| `<ThemeEffect />` | 現在の Theme の既定 Effect。なければ何も出さない |
-| `useThemeEffect()` | `{ name, Component }` または `undefined` |
+| `<ThemeEffect />` | 現在の Theme の既定 Effect（値 = `effectProps`）。なし・`effectModes` 外の Mode では何も出さない |
+| `useThemeEffect()` | `{ name, Component, props }` または `undefined` |
 | `effects` | 名前 → コンポーネント |
 | `effectCatalog` | 全 Effect の定義（`defineEffect`）。表示順 |
 | `getEffectDefinition(name)` | 定義 1 件、または `undefined` |

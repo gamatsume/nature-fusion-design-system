@@ -150,3 +150,52 @@
   font-size: var(--nf-typescale-body-sm-size);
   line-height: var(--nf-typescale-body-sm-line-height);
 }
+
+/* 今朝の庭 / 夕暮れの庭: a strip above the panels. Words on the ground at the start, the garden fading in from the end.
+   sp: a thin garden on top (its caption under it), the words under that (one line at 375) */
+.kk-scene {
+  --kk-scene-garden: calc(var(--nf-size-control-m) * 1.75);
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  margin-bottom: var(--nf-grid-gutter);
+  background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
+  border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-card);
+}
+.kk-scene__words {
+  position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--nf-space-component-xs) var(--nf-space-component-m);
+  margin: 0; padding: var(--nf-space-component-l) var(--nf-space-component-xl);
+  font-size: var(--nf-typescale-body-lg-size); line-height: var(--nf-typescale-body-lg-line-height);
+  word-break: auto-phrase; text-wrap: balance;
+}
+.kk-scene__label {
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-md-size); line-height: var(--nf-typescale-label-md-line-height); letter-spacing: var(--nf-letter-spacing-wider);
+}
+@media (max-width: 767px) {
+  .kk-scene__words {
+    padding-block: var(--nf-space-component-l) var(--nf-space-component-m);
+    font-size: var(--nf-typescale-body-md-size); line-height: var(--nf-typescale-body-md-line-height);
+  }
+  .kk-scene .kk-scene__image { order: -1; height: auto; }
+  .kk-scene .kk-scene__image > .nf-media__frame { flex: none; height: var(--kk-scene-garden); }
+  .kk-scene .kk-scene__image .nf-media__caption {
+    margin-top: var(--nf-space-component-xs); padding-inline: var(--nf-space-component-xl); text-align: end;
+    font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height);
+  }
+}
+@media (min-width: 768px) {
+  .kk-scene { flex-direction: row; align-items: center; min-height: calc(var(--nf-size-control-m) * 3); }
+  .kk-scene__words { flex: 0 1 auto; max-width: 38%; }
+  .kk-scene .kk-scene__image {
+    position: absolute; inset: 0 0 0 auto; width: 64%; height: auto;
+    mask-image: linear-gradient(to right, transparent, #000 32%);
+  }
+}
+
+/* sheet: the close-up of the bed at the head */
+.kk-detail .kk-detail__image { width: 100%; }
+.kk-detail__image .nf-media__frame { border-radius: var(--nf-shape-corner-s); }
+/* the Effect stays over the garden, not under the words */
+.kk-scene .nf-effect { inset: 0 0 auto; height: var(--kk-scene-garden); }
+@media (min-width: 768px) {
+  .kk-scene .nf-effect { inset: 0 0 0 auto; width: 64%; height: auto; mask-image: linear-gradient(to right, transparent, #000 32%); }
+}

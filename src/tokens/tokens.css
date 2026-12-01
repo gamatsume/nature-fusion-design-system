@@ -266,6 +266,7 @@
   --nf-ref-radius-8: 8px;
   --nf-ref-radius-12: 12px;
   --nf-ref-radius-16: 16px;
+  --nf-ref-radius-24: 24px;
   --nf-ref-radius-9999: 9999px;
   /* Deprecated aliases (V1): see tokens/aliases.json. Removed in V2. */
   --nf-ref-spacing-2: 2px;
@@ -306,6 +307,7 @@
   --nf-color-effect-sunlight: var(--nf-ref-color-70-85);
   --nf-elevation-level0: 0px 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
   --nf-font-family-base: var(--nf-ref-font-family-latin), var(--nf-ref-font-family-ja), sans-serif;
+  --nf-font-feature-heading: normal;
   --nf-font-weight-regular: var(--nf-ref-font-weight-400);
   --nf-font-weight-medium: var(--nf-ref-font-weight-500);
   --nf-font-weight-semibold: var(--nf-ref-font-weight-600);
@@ -324,6 +326,7 @@
   --nf-letter-spacing-wide: var(--nf-ref-letter-spacing-4);
   --nf-letter-spacing-wider: var(--nf-ref-letter-spacing-12);
   --nf-letter-spacing-widest: var(--nf-ref-letter-spacing-20);
+  --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-0);
   --nf-light-angle: 27deg;
   --nf-light-softness: 1;
   --nf-material-blur: 12px;
@@ -363,6 +366,7 @@
   --nf-shape-control: var(--nf-ref-radius-8);
   --nf-shape-button: var(--nf-ref-radius-9999);
   --nf-shape-inner: var(--nf-ref-radius-4);
+  --nf-shape-drawer: var(--nf-ref-radius-16);
   --nf-size-indicator: 3px;
   --nf-component-indicator: 3px;
   --nf-size-control-xs: var(--nf-ref-dimension-36);
@@ -828,10 +832,12 @@
   --nf-color-scene-glint: var(--nf-ref-color-white);
   --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
   --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
+  --nf-font-feature-heading: normal;
   --nf-grid-columns: 4;
   --nf-grid-gutter: var(--nf-ref-dimension-16);
   --nf-grid-margin: var(--nf-ref-dimension-20);
   --nf-grid-max-width: var(--nf-ref-dimension-1200);
+  --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-0);
   --nf-light-angle: 27deg;
   --nf-light-intensity: 0.35;
   --nf-light-softness: 1;
@@ -863,6 +869,7 @@
   --nf-shape-card: var(--nf-ref-radius-12);
   --nf-shape-control: var(--nf-ref-radius-8);
   --nf-shape-button: var(--nf-ref-radius-9999);
+  --nf-shape-drawer: var(--nf-ref-radius-16);
   --nf-size-control-xs: var(--nf-ref-dimension-36);
   --nf-size-control-s: var(--nf-ref-dimension-36);
   --nf-component-control-s: var(--nf-ref-dimension-36);
@@ -1433,6 +1440,7 @@
   --nf-shape-card: var(--nf-ref-radius-8);
   --nf-shape-control: var(--nf-ref-radius-6);
   --nf-shape-button: var(--nf-ref-radius-6);
+  --nf-shape-drawer: var(--nf-ref-radius-8);
   --nf-size-control-xs: var(--nf-ref-dimension-24);
   --nf-size-control-s: var(--nf-ref-dimension-28);
   --nf-component-control-s: var(--nf-ref-dimension-28);
@@ -1954,8 +1962,10 @@
   --nf-color-scene-glint: var(--nf-ref-color-250-95);
   --nf-elevation-level1: 1px 4px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
   --nf-elevation-level2: 1px 10px 60px color-mix(in srgb, var(--nf-ref-color-black) 36.4%, transparent);
+  --nf-font-feature-heading: "palt";
   --nf-grid-margin: var(--nf-ref-dimension-24);
   --nf-grid-max-width: var(--nf-ref-dimension-1440);
+  --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-4);
   --nf-light-angle: 8deg;
   --nf-light-intensity: 0.7;
   --nf-light-softness: 1.5;
@@ -1981,6 +1991,10 @@
   --nf-motion-current-duration: var(--nf-ref-duration-400);
   --nf-motion-current-easing: var(--nf-ref-easing-in-out-gentle);
   --nf-opacity-scrim: 64%;
+  --nf-shape-corner-m: var(--nf-ref-radius-16);
+  --nf-shape-corner-l: var(--nf-ref-radius-24);
+  --nf-shape-card: var(--nf-ref-radius-24);
+  --nf-shape-drawer: var(--nf-ref-radius-24);
 }
 @media (min-width: 768px) {
   :root[data-theme="ocean"],

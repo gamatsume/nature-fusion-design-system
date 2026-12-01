@@ -239,5 +239,26 @@
     "scrim-blur": {
       "$value": "6px"
     }
+  },
+  "letter-spacing": {
+    "heading": {
+      "$value": "{letter-spacing.4}"
+    }
+  },
+  "font-feature": {
+    "heading": {
+      "$value": "\"palt\""
+    }
+  },
+  "shape": {
+    "corner-m": {
+      "$value": "{radius.16}"
+    },
+    "corner-l": {
+      "$value": "{radius.24}"
+    },
+    "card": {
+      "$value": "{radius.24}"
+    }
   }
 }

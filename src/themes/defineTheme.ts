@@ -18,13 +18,17 @@ export type ThemeEffectName = keyof ThemeEffects;
 /** Default variant per component. Components not listed use their own default. */
 export type ThemeComponents = { [K in ThemeComponentName]?: ThemeComponentVariants[K] };
 
-export interface ThemeInput<N extends ThemeName = ThemeName> {
+export interface ThemeInput<N extends ThemeName = ThemeName, E extends ThemeEffectName = ThemeEffectName> {
   name: N;
   label: string;
   /** Default component variants. */
   components?: ThemeComponents;
   /** Default effect. */
-  effect?: ThemeEffectName;
+  effect?: E;
+  /** Values of the default effect (its defaults when omitted). */
+  effectProps?: ThemeEffects[E];
+  /** Modes the default effect is drawn in (all modes of the theme when omitted). */
+  effectModes?: readonly Mode[];
 }
 
 export interface ThemeDefinition<N extends ThemeName = ThemeName> {
@@ -34,16 +38,22 @@ export interface ThemeDefinition<N extends ThemeName = ThemeName> {
   modes: readonly Mode[];
   components: ThemeComponents;
   effect?: ThemeEffectName;
+  /** Values of the default effect. */
+  effectProps?: ThemeEffects[ThemeEffectName];
+  /** Modes the default effect is drawn in. */
+  effectModes: readonly Mode[];
 }
 
 /** Theme metadata. Styles live in tokens/themes/<name>.json; this adds what CSS cannot hold. */
-export function defineTheme<N extends ThemeName>(input: ThemeInput<N>): ThemeDefinition<N> {
+export function defineTheme<N extends ThemeName, E extends ThemeEffectName = ThemeEffectName>(input: ThemeInput<N, E>): ThemeDefinition<N> {
   return {
     name: input.name,
     label: input.label,
     modes: themeModes[input.name],
     components: input.components ?? {},
     effect: input.effect,
+    effectProps: input.effectProps,
+    effectModes: input.effectModes ?? themeModes[input.name],
   };
 }
 

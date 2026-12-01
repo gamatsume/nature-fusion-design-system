@@ -21,10 +21,12 @@ import { Tabs, TabsList } from '@nf/components/Tabs';
 import { ToastProvider, createToaster } from '@nf/components/Toast';
 import { Tooltip } from '@nf/components/Tooltip';
 import { storage } from '@nf/components/_shared/storage';
+import { ThemeEffect } from '@nf/effects';
 import { SortIcon } from '@nf/icons';
 import type { Mode } from '@nf/tokens';
 import { DemoShell, useMediaQuery, useSectionSpy } from './DemoShell';
 import { DEMO_MODE_KEYS, demoStartMode } from './DemoLoading';
+import { DemoImage } from './DemoImage';
 import { BedsPanel, MemoPanel, initialBeds, initialMemos, type Bed, type Memo } from './kokeniwaGarden';
 import './kokeniwa.css';
 
@@ -646,7 +648,7 @@ export default function Kokeniwa() {
   }, [today, feedTab, habit, day, beds, memos, oneColumn, savedOrder]);
 
   return (
-    <DemoShell theme="moss" mode={mode} title="苔庭の手帳 — Moss のダッシュボード">
+    <DemoShell theme="moss" mode={mode} motion={mode === 'dark'} title="苔庭の手帳 — Moss のダッシュボード">
       <ToastProvider toaster={kkToaster} label="苔庭の手帳の通知">
       <div className="kokeniwa">
         <AppHeader
@@ -677,6 +679,23 @@ export default function Kokeniwa() {
           }
         />
         <main className="kokeniwa__main" id="top">
+          {/* the garden at this hour (light = morning, dark = dusk): a strip above the panels; the Theme's Effect over the garden */}
+          <div className="kk-scene">
+            <p className="kk-scene__words">
+              <span className="kk-scene__label">{mode === 'dark' ? '夕暮れの庭' : '今朝の庭'}</span>
+              {mode === 'dark' ? '日が落ち、蛍が低く苔を渡る。' : '雨上がり。葉が開き、先に露が残る。'}
+            </p>
+            <DemoImage
+              scene="mossGarden"
+              fill
+              caption={mode === 'dark' ? '仮の図：日没後の苔庭。苔の葉先で露だけが光る' : '仮の図：雨上がりの苔庭。飛び石のあいだの苔に露が残る'}
+              captionPlacement={oneColumn ? 'below' : 'overlay'}
+              captionPosition="bottom-end"
+              className="kk-scene__image"
+            />
+            {/* the Theme's default Effect (values from the Theme), only over the garden */}
+            <ThemeEffect />
+          </div>
           <DashboardGrid
             key={oneColumn ? gridKey : 'wide'}
             items={items}

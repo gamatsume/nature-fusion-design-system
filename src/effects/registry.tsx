@@ -1,6 +1,7 @@
-import type { ComponentType } from 'react';
+import { useSyncExternalStore, type ComponentType } from 'react';
 import { useNatureTheme } from '../themes/NatureTheme';
 import type { ThemeEffectName, ThemeEffects } from '../themes/defineTheme';
+import type { Mode } from '../tokens';
 import type { EffectDefinition, ParamSchema } from './params';
 import { Hanafubuki, hanafubuki } from './Hanafubuki';
 import { Hotaru, hotaru } from './Hotaru';
@@ -32,15 +33,37 @@ export function getEffectDefinition(name: string): EffectDefinition<ParamSchema>
   return (effectCatalog as readonly unknown[] as EffectDefinition<ParamSchema>[]).find((d) => d.name === name);
 }
 
-/** Default effect of the current theme (from defineTheme({ effect })), or undefined. */
-export function useThemeEffect(): { name: ThemeEffectName; Component: ComponentType } | undefined {
-  const { theme } = useNatureTheme();
+const darkQuery = '(prefers-color-scheme: dark)';
+const subscribeMode = (onChange: () => void) => {
+  const mq = window.matchMedia(darkQuery);
+  mq.addEventListener('change', onChange);
+  const mo = new MutationObserver(onChange);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
+  return () => {
+    mq.removeEventListener('change', onChange);
+    mo.disconnect();
+  };
+};
+/** Mode of the page when the theme leaves it open: <html data-mode>, else prefers-color-scheme. Server: undefined. */
+const pageMode = (): Mode => {
+  const m = document.documentElement.dataset.mode;
+  if (m === 'light' || m === 'dark') return m;
+  return window.matchMedia(darkQuery).matches ? 'dark' : 'light';
+};
+
+/** Default effect of the current theme (from defineTheme({ effect, effectProps, effectModes })), or undefined (none, or not in this mode). */
+export function useThemeEffect(): { name: ThemeEffectName; Component: ComponentType; props: object } | undefined {
+  const { theme, resolvedMode } = useNatureTheme();
+  const page = useSyncExternalStore(subscribeMode, pageMode, () => undefined);
+  const mode = resolvedMode ?? page;
   if (!theme.effect) return undefined;
-  return { name: theme.effect, Component: effects[theme.effect] as ComponentType };
+  // drawn in some modes only: needs the mode (none on the server)
+  if (theme.effectModes.length < theme.modes.length && !(mode && theme.effectModes.includes(mode))) return undefined;
+  return { name: theme.effect, Component: effects[theme.effect] as ComponentType, props: theme.effectProps ?? {} };
 }
 
-/** Renders the current theme's default effect (nothing when the theme has none). */
+/** Renders the current theme's default effect (nothing when the theme has none, or not in this mode). */
 export function ThemeEffect() {
   const effect = useThemeEffect();
-  return effect ? <effect.Component /> : null;
+  return effect ? <effect.Component {...effect.props} /> : null;
 }

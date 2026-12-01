@@ -34,6 +34,10 @@
     "inner": {
       "$value": "{radius.4}",
       "$description": "Small pieces inside a container (chips, cells, bars)."
+    },
+    "drawer": {
+      "$value": "{shape.corner-l}",
+      "$description": "Corners of a surface coming in from a screen edge, on the page side (Header drawer, Sheet). = corner-l."
     }
   }
 }

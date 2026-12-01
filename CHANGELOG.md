@@ -14,6 +14,14 @@
 ## Unreleased
 
 ### 追加
+- Theme の差を6分野に（V4-05）：Themes の概要に「6分野の比較」（文字・形・動き・素材・既定の部品・Effect）
+  - トークン `--nf-letter-spacing-heading`・`--nf-font-feature-heading`（部品の題）。Ocean = 0.04em・`"palt"`
+    - 対象：Hero・Section Heading・Card・Dialog
+    - 対象：Sheet・Header のドロワーとメニュー
+  - トークン `--nf-shape-drawer` = corner-l（Header のドロワー・Sheet の、ページ側の角）
+    - 値の変更：Header のドロワーの角 0 → corner-l（Base 16・Moss 8・Ocean 24）
+  - Ocean の形：card 24・corner-m 16・corner-l 24（Primitive `--nf-ref-radius-24`）
+  - Moss の既定の Effect = Hotaru（`defineTheme` の `effectProps`：`primary`・0.4・0.8・12匹・0.4）、dark のみ（`effectModes`）。`check:effects` に各 Theme の既定の Effect × 描く Mode
 - デモの動き（V4-04）：4つのデモにアンカーの移動（`DemoShell` で `useAnchorLanding`）。`landOnAnchor` は区切り（`section`・`article`・`aside`）をその見出しに着地させる。Motion のページに「デモの動き」の表
   - デモの Dialog の入り = `swell`（`surface` の上書きをやめた）。Reveal の時差 = `shimmer` ÷ 3・5段まで・横に並ぶ幅だけ
   - Whale Song：ページ遷移 = 型どおり（出 `settle`・入 `surface`）、別ページの `#` = 遷移のあとで着地、財団についての深海の鯨 = 止まった絵

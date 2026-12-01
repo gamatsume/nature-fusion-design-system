@@ -95,6 +95,8 @@
   padding: var(--nf-space-component-m) var(--nf-space-component-l) var(--nf-space-component-xl);
   background: var(--nf-color-surface-overlay-fill); color: var(--nf-color-surface-overlay-on-fill);
   border-left: 1px solid var(--nf-color-outline-variant);
+  /* leading corners (the edge facing the page) */
+  border-radius: var(--nf-shape-drawer) 0 0 var(--nf-shape-drawer);
   box-shadow: var(--nf-motion-swell-to);
   font-family: var(--nf-font-family-base);
   outline: none;
@@ -124,6 +126,7 @@
   font-size: var(--nf-typescale-title-md-size);
   line-height: var(--nf-typescale-title-md-line-height);
   font-weight: var(--nf-typescale-title-md-weight);
+  letter-spacing: var(--nf-letter-spacing-heading); font-feature-settings: var(--nf-font-feature-heading);
 }
 .nf-header__drawer-actions {
   display: flex; flex-direction: column; gap: var(--nf-space-component-s);
@@ -172,6 +175,7 @@
   font-size: var(--nf-typescale-title-md-size);
   line-height: var(--nf-typescale-title-md-line-height);
   font-weight: var(--nf-typescale-title-md-weight);
+  letter-spacing: var(--nf-letter-spacing-heading); font-feature-settings: var(--nf-font-feature-heading);
 }
 .nf-header__menu-body {
   /* links as wide as the longest one */

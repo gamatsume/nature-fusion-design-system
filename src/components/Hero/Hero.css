@@ -33,6 +33,7 @@
   font-size: var(--nf-typescale-display-sm-size);
   line-height: var(--nf-typescale-display-sm-line-height);
   font-weight: var(--nf-typescale-display-sm-weight);
+  letter-spacing: var(--nf-letter-spacing-heading); font-feature-settings: var(--nf-font-feature-heading);
 }
 .nf-hero__lead {
   margin: var(--nf-space-2xs) 0 0; max-width: 40em;

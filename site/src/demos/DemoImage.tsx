@@ -52,6 +52,9 @@ const bowl = (x: number, y: number, w: number, body = indigo, rim = indigoSoft) 
   </g>
 );
 
+/** Kokeniwa: the stepping stones of mossGarden (x, y, radius). */
+const mossStones = [[84, 163, 30], [214, 166, 24], [330, 162, 28]];
+
 const scenes = {
   /* ---------- Kikyo: crafts and daily tools ---------- */
   wheel: (id) => (
@@ -490,6 +493,85 @@ const scenes = {
       <path d="M170 168v-40l30 40z" fill={c('on-surface-variant')} opacity="0.7" />
     </>
   ),
+
+  /* ---------- Kokeniwa: the moss garden ---------- */
+  /** The garden after rain, wide: low mounds of moss between stepping stones, a drop on each tip.
+   *  Everything sits in the band y 126–174, so a short strip (any width) still shows it. */
+  mossGarden: (id) => (
+    <>
+      {sky(id, 'scene-sky', 'surface-container-low-fill')}
+      <rect width="400" height="300" fill={`url(#${id})`} />
+      <rect y="160" width="400" height="132" fill={c('scene-earth')} />
+      {/* moss first, the stones over it; no mound within (stone radius + its own rx) of a stone.
+          Small cushions fill the ground between the stones, the larger mounds stand among them */}
+      {Array.from({ length: 48 }, (_, i) => {
+        const x = 2 + i * 8.4 + ((i * 5) % 3) * 1.5;
+        const w = 7 + ((i * 7) % 4) * 2;
+        if (mossStones.some(([s, , r]) => Math.abs(x - s) < r + w * 0.6)) return null;
+        return <ellipse key={`c${i}`} cx={x} cy={161} rx={w} ry={w * 0.55} fill={c('primary-fill')} opacity={0.38 + ((i * 3) % 4) * 0.08} />;
+      })}
+      {Array.from({ length: 18 }, (_, i) => {
+        const x = 8 + i * 22.4 + ((i * 7) % 5) * 2;
+        const w = 14 + ((i * 5) % 4) * 4;
+        const h = 8 + ((i * 3) % 5) * 3;
+        if (mossStones.some(([s, , r]) => Math.abs(x - s) < r + w)) return null;
+        return (
+          <g key={`m${i}`}>
+            <ellipse cx={x} cy={160} rx={w} ry={h} fill={c('primary-fill')} opacity={0.5 + ((i * 2) % 4) * 0.12} />
+            {i % 2 === 0 && <circle cx={x + 3} cy={160 - h + 2} r="1.8" fill={c('scene-glint')} stroke={c('primary-fill')} strokeOpacity="0.5" strokeWidth="0.6" />}
+          </g>
+        );
+      })}
+      {mossStones.map(([x, y, r]) => (
+        <ellipse key={`s${x}`} cx={x} cy={y} rx={r} ry={r * 0.22} fill={c('surface-container-high-fill')} stroke={c('outline')} strokeOpacity="0.3" />
+      ))}
+      {/* a low row in front, below the stones' lower edge */}
+      {Array.from({ length: 30 }, (_, i) => {
+        const x = 4 + i * 13.6 + ((i * 3) % 4) * 2;
+        const w = 8 + ((i * 5) % 3) * 3;
+        return <ellipse key={`f${i}`} cx={x} cy={178} rx={w} ry={w * 0.45} fill={c('primary-fill')} opacity={0.55 + ((i * 2) % 3) * 0.12} />;
+      })}
+    </>
+  ),
+  /** One bed, close up (seed = the moss: 1 スナゴケ star rosettes, 2 ハイゴケ creeping fronds, 3 タマゴケ round capsules, 4 スギゴケ upright tufts). */
+  mossBed: (id, seed) => {
+    const xs = Array.from({ length: 11 }, (_, i) => 18 + i * 36 + ((i * 13) % 7) * 2);
+    const leaf = c('primary-fill');
+    const plants = {
+      1: xs.map((x, i) => (
+        <g key={x} transform={`translate(${x} ${178 - (i % 3) * 14})`} fill={leaf} opacity={0.6 + (i % 3) * 0.15}>
+          {[0, 60, 120, 180, 240, 300].map((r) => <path key={r} d="M0 0 3-14 0-18-3-14z" transform={`rotate(${r})`} />)}
+        </g>
+      )),
+      2: [130, 160, 190, 220].map((y, i) => (
+        <g key={y} stroke={leaf} strokeWidth="2" fill="none" strokeLinecap="round" opacity={0.55 + i * 0.12}>
+          <path d={`M-10 ${y}q100-24 210 0t210 0`} />
+          {xs.map((x) => <path key={x} d={`M${x} ${y - 4}l8-10M${x + 10} ${y - 4}l8-9`} />)}
+        </g>
+      )),
+      3: xs.map((x, i) => (
+        <g key={x} opacity={0.65 + (i % 3) * 0.12}>
+          <path d={`M${x} 176q-2-30 4-${44 + (i % 4) * 8}`} stroke={c('on-surface-variant')} strokeWidth="1.5" fill="none" />
+          <circle cx={x + 4} cy={132 - (i % 4) * 8} r="6" fill={leaf} />
+        </g>
+      )),
+      4: xs.map((x, i) => (
+        <g key={x} stroke={leaf} strokeWidth="2" strokeLinecap="round" opacity={0.6 + (i % 3) * 0.14}>
+          <path d={`M${x} 190V${120 - (i % 3) * 12}`} />
+          {[0, 1, 2, 3].map((k) => <path key={k} d={`M${x} ${128 - (i % 3) * 12 + k * 14}l-9-8M${x} ${128 - (i % 3) * 12 + k * 14}l9-8`} />)}
+        </g>
+      )),
+    }[seed as 1 | 2 | 3 | 4] ?? null;
+    return (
+      <>
+        {sky(id, 'scene-sky', 'surface-container-low-fill')}
+        <rect width="400" height="300" fill={`url(#${id})`} />
+        <path d="M0 196q100-36 200-26t200 6V300H0z" fill={c('scene-leaf')} />
+        <rect y="200" width="400" height="100" fill={c('scene-earth')} />
+        {plants}
+      </>
+    );
+  },
 } satisfies Record<string, SceneFn>;
 
 export type DemoScene = keyof typeof scenes;
@@ -508,6 +590,8 @@ export interface DemoImageProps {
   caption: string;
   /** Fills its parent (card media slot, backdrop). */
   fill?: boolean;
+  /** Caption over the image (default) or under it. */
+  captionPlacement?: 'below' | 'overlay';
   /** Corner of the caption. Default: bottom-end. */
   captionPosition?: 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end';
   /** Standalone image: a figure read with its caption. Default: decorative. */
@@ -517,7 +601,7 @@ export interface DemoImageProps {
 }
 
 /** Placeholder image (Media): one scene, fixed ratio, a small caption naming the photo to come. */
-export function DemoImage({ scene, seed = 1, pattern, focus = 'xMidYMid', ratio, caption, meaningful, fill, captionPosition, className, style }: DemoImageProps) {
+export function DemoImage({ scene, seed = 1, pattern, focus = 'xMidYMid', ratio, caption, meaningful, fill, captionPlacement = 'overlay', captionPosition, className, style }: DemoImageProps) {
   const id = useId();
   return (
     <Media
@@ -525,7 +609,7 @@ export function DemoImage({ scene, seed = 1, pattern, focus = 'xMidYMid', ratio,
       style={style}
       ratio={ratio}
       caption={caption}
-      captionPlacement="overlay"
+      captionPlacement={captionPlacement}
       captionPosition={captionPosition}
       fill={fill}
       decorative={!meaningful}

@@ -22,12 +22,13 @@ export const navItems = [
   { label: '会社概要', href: '#sample-about' },
 ];
 
-export function SampleHeader({ variant }: { variant?: HeaderVariant }) {
+/** navLabel: name of the sample's navigation landmark (unique when a page shows several samples). */
+export function SampleHeader({ variant, navLabel }: { variant?: HeaderVariant; navLabel?: string }) {
   return (
     <Header
       variant={variant}
       logo={<a href="#sample-home">Nature Fusion</a>}
-      navigation={<Navigation items={navItems} />}
+      navigation={<Navigation items={navItems} aria-label={navLabel} />}
       skipTo="#sample-main"
     />
   );

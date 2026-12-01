@@ -728,6 +728,7 @@ const letterSpacingUse: Record<string, string> = {
   wide: '和文の見出し・ロゴ',
   wider: '小さなラベル（列見出し・番号）',
   widest: '英字の小見出し（大文字）',
+  heading: '部品の題（Hero・Section Heading・Card・Dialog・Sheet・Header のドロワーとメニュー）。Theme ごとの値（Ocean 0.04em）',
 };
 const letterSpacingSrcEntries = letterSpacingSrc['letter-spacing'] as unknown as Record<string, Src>;
 
@@ -980,6 +981,7 @@ const shapeUse: Record<string, string> = {
   control: '入力欄・セレクト・Pager・AppHeader のリンク',
   button: 'Button',
   inner: '枠の中の小片（Tag・チェックボックス・表・棒）',
+  drawer: '画面の端から出る面（Header のドロワー・Sheet）の、ページ側の角。= corner-l',
 };
 
 export function ShapeTable() {
@@ -1294,7 +1296,7 @@ export function ThemeTokenTable({
   group,
 }: {
   theme: ThemeName;
-  group: 'color' | 'light' | 'elevation' | 'motion' | 'grid' | 'typescale' | 'space' | 'shape' | 'size';
+  group: 'color' | 'light' | 'elevation' | 'motion' | 'grid' | 'typescale' | 'space' | 'shape' | 'size' | 'letter-spacing' | 'font-feature';
 }) {
   const themeModeList = themeModes[theme] as readonly Mode[];
   const mode = themeModeList[0];

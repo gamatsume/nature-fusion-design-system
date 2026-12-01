@@ -67,7 +67,7 @@ export const alwaysCode = `
 <PageHeader title="Header" status="beta" lead="サイト名とナビゲーション。" />
 
 <Preview flush code={exampleCode}>
-  <SampleHeader />
+  <SampleHeader navLabel="メイン（見本）" />
   <div id="sample-main" tabIndex={-1} className="doc-sample-main">本文</div>
 </Preview>
 
@@ -108,7 +108,7 @@ export const alwaysCode = `
 `variant` 未指定 = Theme の既定。`standard` に `material` = Material のバー（Hero には重ならない）。
 
 <Preview flush code={oceanCode} theme="ocean">
-  <SampleHeader variant="ocean" />
+  <SampleHeader variant="ocean" navLabel="メイン（Ocean の見本）" />
   <SampleHero variant="ocean" />
 </Preview>
 

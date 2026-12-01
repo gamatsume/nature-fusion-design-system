@@ -22,14 +22,19 @@ import { ThemeSceneCard } from '../../ThemeScene';
     桔梗の花の、深く沈んだ青紫。日なたでは、光が斜め上から差し、影は短く柔らかい。
 
     夜の暗がりでは、ものの下の影がいっそう濃く沈んで、形の重なりを見せる。
+
+    工芸の銘は升目にそろえて刻み、器の縁は手に当たらない程度に丸める。
   </NoteObservation>
   <NoteWords>
     紺桔梗 = 基準の色、光 = 斜め上から。暗い面では影が見えにくいので、dark の影は濃くする。
+
+    文字 = 升目（ベタ組み）、形 = 手に当たらない丸み。
   </NoteWords>
   <NoteValues>
     - [`--nf-color-primary-fill`](/styles/color#アクション) = light 300-15 #211E55（紺桔梗）/ dark 300-85
     - [`--nf-light-angle`](/styles/light#向き) = 27deg（左上から。影は右下へ）、[`--nf-light-softness`](/styles/light#light) = 1
     - [`--nf-light-intensity`](/styles/light#light) = light 0.35 / dark 1
+    - [`--nf-letter-spacing-heading`](/styles/typography#letter-spacing) = 0・[`--nf-font-feature-heading`](/styles/typography#和欧の組み) = `normal`（ベタ組み）、[`--nf-shape-card`](/styles/shape#corner) = 12px・`button` = 全丸
     - 日なたの光 → [Komorebi](/effects/komorebi)
   </NoteValues>
 </ObservationNote>

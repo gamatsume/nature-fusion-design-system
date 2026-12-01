@@ -18,6 +18,22 @@ import { PageHeader, ThemeTable } from '../../docs';
 
 <ThemeTable />
 
+## 6分野の比較
+
+| 分野 | [Base](/themes/base) | [Ocean](/themes/ocean) | [Moss](/themes/moss) |
+|---|---|---|---|
+| 文字：本文 | 16px | 16px | 14px |
+| 文字：見出し（headline・pc） | 32px | 32px | 24px |
+| 文字：display-lg（pc） | 192px | 192px | 32px |
+| 文字：見出しの字間・組み | 0・`normal`（ベタ組み） | 0.04em・`"palt"` | 0・`normal`（ベタ組み） |
+| 形：card・corner-l・control・button・ドロワー | 12・16・8・全丸・16 | 24・24・8・全丸・24 | 8・8・6・6・8 |
+| 動き：swell | 250ms・`out`・16px | 600ms・`out-gentle`・24px | 200ms・`out`・8px |
+| 動き：surface | 200ms・`out`・4px | 400ms・`spring-buoyant`・8px | 150ms・`out`・2px |
+| 素材：ぼかし・不透明度 | 12px・light 86% / dark 80% | 20px・78% | 8px・92% |
+| 素材：光の向き・強さ | 27deg・light 0.35 / dark 1 | 8deg・0.7 | 27deg・light 0.25 / dark 0.8 |
+| 既定の部品 | すべて `standard` | Header・Footer・Hero = `ocean` | Button = `size="s"`。部品セット = [Dashboard](/dashboard/overview) |
+| Effect | [Komorebi](/effects/komorebi) | [Noctiluca](/effects/noctiluca) | [Hotaru](/effects/hotaru)（dark のみ。light = なし：朝の苔庭に蛍は出ない） |
+
 ## Theme と Mode
 
 | 項目 | 定義 | 指定 | 未指定 |
@@ -33,9 +49,9 @@ Mode が1つの Theme（例：Ocean = dark）は `data-mode` を無視。
 
 | 層 | 内容 |
 |---|---|
-| スタイル | セマンティックトークンの上書き（Color・Light・Elevation・Motion・Grid）。Primitive は共通 |
+| スタイル | セマンティックトークンの上書き（Color・Typography・Shape・Light・Elevation・Motion・Grid・Material）。Primitive は共通 |
 | コンポーネント | `variant` 未指定時のバリアント |
-| Effect | 既定の Effect |
+| Effect | 既定の Effect・値・描く Mode（`defineTheme` の `effect`・`effectProps`・`effectModes`）。[`<ThemeEffect />`](/effects/overview) が描く |
 
 ## React
 

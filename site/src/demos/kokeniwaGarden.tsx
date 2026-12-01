@@ -10,6 +10,7 @@ import { Switch } from '@nf/components/Switch';
 import { Table } from '@nf/components/Table';
 import { Textarea } from '@nf/components/Textarea';
 import type { Toaster } from '@nf/components/Toast';
+import { DemoImage } from './DemoImage';
 
 /* Kokeniwa: the garden beds and the memos. Each opens its detail in a Sheet (bottom on sp, right from tablet). */
 
@@ -31,6 +32,9 @@ export const initialBeds: Bed[] = [
   { id: 'tama', name: 'タマゴケ', place: '蹲踞の脇', last: 3, humidity: 41, streak: 0, must: false },
   { id: 'sugi', name: 'スギゴケ', place: '南の区画', last: 0, humidity: 80, streak: 21, must: false },
 ];
+
+/** The close-up drawn at the head of the detail sheet (DemoImage mossBed seed). */
+const bedScene: Record<string, number> = { suna: 1, hai: 2, tama: 3, sugi: 4 };
 
 /** Dry: 2 days or more without water. */
 export const isDry = (b: Bed) => b.last >= 2;
@@ -112,6 +116,7 @@ export function BedsPanel({ beds, onChange, toaster }: { beds: Bed[]; onChange: 
       >
         {bed && (
           <div className="kk-detail">
+            <DemoImage scene="mossBed" seed={bedScene[bed.id]} ratio="5 / 2" caption={`仮の図：${bed.name}の葉の近景（${bed.place}）`} className="kk-detail__image" />
             <StatGroup>
               <Stat label="湿度" value={bed.humidity} unit="%" meter={bed.humidity / 100} />
               <Stat label="水やりの連続" value={bed.streak} unit="日" />

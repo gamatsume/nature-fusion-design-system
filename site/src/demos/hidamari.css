@@ -33,12 +33,20 @@
     transparent 62%
   );
 }
+.hd-hero__image { position: absolute; inset: 0; }
+/* below pc: the picture stands in the upper part, unwashed; the text sits under it on the ground */
 @media (max-width: 1023px) {
-  .hd-hero .nf-hero__background::after {
-    background: linear-gradient(to top, color-mix(in srgb, var(--nf-color-surface-fill) 94%, transparent) 40%, color-mix(in srgb, var(--nf-color-surface-fill) 30%, transparent) 100%);
+  .hd-hero.nf-hero { --hd-hero-media: 44svh; padding-block-start: calc(var(--hd-hero-media) - var(--nf-space-m)); }
+  .hd-hero .nf-hero__background::after { content: none; }
+  .hd-hero .hd-hero__image {
+    inset: 0 0 auto; height: var(--hd-hero-media);
+    mask-image: linear-gradient(to bottom, #000 82%, transparent);
   }
 }
-.hd-hero__image { position: absolute; inset: 0; }
+@media (min-width: 768px) and (max-width: 1023px) { .hd-hero.nf-hero { --hd-hero-media: 50svh; } }
+/* below pc: closer to the bowl and the flower (the right third of the shelf) */
+@media (max-width: 767px) { .hd-hero .hd-hero__image svg { scale: 1.25; transform-origin: 80% 36%; } }
+@media (min-width: 768px) and (max-width: 1023px) { .hd-hero .hd-hero__image svg { scale: 1.4; transform-origin: 75% 40%; } }
 .hd-hero .nf-hero__eyebrow { letter-spacing: var(--nf-letter-spacing-widest); }
 @media (max-width: 767px) { .hd-hero .nf-hero__eyebrow { letter-spacing: var(--nf-letter-spacing-wider); } }
 /* the largest type of the page, once */

@@ -343,6 +343,7 @@ export const ref = {
     "8": "8px",
     "12": "12px",
     "16": "16px",
+    "24": "24px",
     "9999": "9999px"
   },
   /** @deprecated V1 alias of `ref.dimension`. Removed in V2. */
@@ -655,6 +656,9 @@ export const tokens = {
       "sans-serif"
     ]
   },
+  "font-feature": {
+    "heading": "normal"
+  },
   "font-weight": {
     "regular": 400,
     "medium": 500,
@@ -694,7 +698,8 @@ export const tokens = {
     "normal": "0em",
     "wide": "0.04em",
     "wider": "0.12em",
-    "widest": "0.2em"
+    "widest": "0.2em",
+    "heading": "0em"
   },
   "light": {
     "angle": "27deg",
@@ -788,7 +793,8 @@ export const tokens = {
     "card": "12px",
     "control": "8px",
     "button": "9999px",
-    "inner": "4px"
+    "inner": "4px",
+    "drawer": "16px"
   },
   "size": {
     "indicator": "3px",
@@ -1446,7 +1452,8 @@ export const themeTokens = {
       "corner-l": "8px",
       "card": "8px",
       "control": "6px",
-      "button": "6px"
+      "button": "6px",
+      "drawer": "8px"
     },
     "size": {
       "control-xs": "24px",
@@ -1658,6 +1665,9 @@ export const themeTokens = {
       "level1": "1px 4px 24px rgb(0 0 0 / 0.28)",
       "level2": "1px 10px 60px rgb(0 0 0 / 0.364)"
     },
+    "font-feature": {
+      "heading": "\"palt\""
+    },
     "grid": {
       "gutter": {
         "sp": "16px",
@@ -1672,6 +1682,9 @@ export const themeTokens = {
         "wide": "84px"
       },
       "max-width": "1440px"
+    },
+    "letter-spacing": {
+      "heading": "0.04em"
     },
     "light": {
       "angle": "8deg",
@@ -1711,6 +1724,12 @@ export const themeTokens = {
         "duration": "400ms",
         "easing": "cubic-bezier(0.45, 0, 0.25, 1)"
       }
+    },
+    "shape": {
+      "corner-m": "16px",
+      "corner-l": "24px",
+      "card": "24px",
+      "drawer": "24px"
     },
     /** @deprecated V1 alias of `themeTokens.ocean.material.blur`. Removed in V2. */
     "component": {
@@ -1825,6 +1844,9 @@ export const vars = {
   "font-family": {
     "base": "var(--nf-font-family-base)"
   },
+  "font-feature": {
+    "heading": "var(--nf-font-feature-heading)"
+  },
   "font-weight": {
     "regular": "var(--nf-font-weight-regular)",
     "medium": "var(--nf-font-weight-medium)",
@@ -1849,7 +1871,8 @@ export const vars = {
     "normal": "var(--nf-letter-spacing-normal)",
     "wide": "var(--nf-letter-spacing-wide)",
     "wider": "var(--nf-letter-spacing-wider)",
-    "widest": "var(--nf-letter-spacing-widest)"
+    "widest": "var(--nf-letter-spacing-widest)",
+    "heading": "var(--nf-letter-spacing-heading)"
   },
   "light": {
     "angle": "var(--nf-light-angle)",
@@ -1919,7 +1942,8 @@ export const vars = {
     "card": "var(--nf-shape-card)",
     "control": "var(--nf-shape-control)",
     "button": "var(--nf-shape-button)",
-    "inner": "var(--nf-shape-inner)"
+    "inner": "var(--nf-shape-inner)",
+    "drawer": "var(--nf-shape-drawer)"
   },
   "size": {
     "indicator": "var(--nf-size-indicator)",
@@ -3592,6 +3616,16 @@ export const tailwindTokens = [
     }
   },
   {
+    "name": "--tracking-nf-heading",
+    "source": "--nf-letter-spacing-heading",
+    "token": "letter-spacing.heading",
+    "values": {
+      "base": "0em",
+      "moss": "0em",
+      "ocean": "0.04em"
+    }
+  },
+  {
     "name": "--spacing-nf-control-xs",
     "source": "--nf-size-control-xs",
     "token": "size.control-xs",
@@ -3968,7 +4002,7 @@ export const tailwindTokens = [
     "values": {
       "base": "12px",
       "moss": "6px",
-      "ocean": "12px"
+      "ocean": "16px"
     }
   },
   {
@@ -3978,7 +4012,7 @@ export const tailwindTokens = [
     "values": {
       "base": "16px",
       "moss": "8px",
-      "ocean": "16px"
+      "ocean": "24px"
     }
   },
   {
@@ -3998,7 +4032,7 @@ export const tailwindTokens = [
     "values": {
       "base": "12px",
       "moss": "8px",
-      "ocean": "12px"
+      "ocean": "24px"
     }
   },
   {
@@ -4029,6 +4063,16 @@ export const tailwindTokens = [
       "base": "4px",
       "moss": "4px",
       "ocean": "4px"
+    }
+  },
+  {
+    "name": "--radius-nf-drawer",
+    "source": "--nf-shape-drawer",
+    "token": "shape.drawer",
+    "values": {
+      "base": "16px",
+      "moss": "8px",
+      "ocean": "24px"
     }
   },
   {

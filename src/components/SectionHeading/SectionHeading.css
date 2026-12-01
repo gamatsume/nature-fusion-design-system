@@ -16,6 +16,7 @@
   width: fit-content; margin: 0;
   font-size: var(--nf-typescale-headline-size); line-height: var(--nf-typescale-headline-line-height);
   font-weight: var(--nf-typescale-headline-weight);
+  letter-spacing: var(--nf-letter-spacing-heading); font-feature-settings: var(--nf-font-feature-heading);
   word-break: auto-phrase; text-wrap: pretty;
 }
 .nf-section-heading__lead {

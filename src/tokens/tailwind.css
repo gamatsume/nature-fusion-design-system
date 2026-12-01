@@ -122,6 +122,7 @@
   --tracking-nf-wide: var(--nf-letter-spacing-wide);
   --tracking-nf-wider: var(--nf-letter-spacing-wider);
   --tracking-nf-widest: var(--nf-letter-spacing-widest);
+  --tracking-nf-heading: var(--nf-letter-spacing-heading);
 
   /* spacing */
   --spacing-nf-control-xs: var(--nf-size-control-xs);
@@ -161,6 +162,7 @@
   --radius-nf-control: var(--nf-shape-control);
   --radius-nf-button: var(--nf-shape-button);
   --radius-nf-inner: var(--nf-shape-inner);
+  --radius-nf-drawer: var(--nf-shape-drawer);
 
   /* shadow */
   --shadow-nf-level0: var(--nf-elevation-level0);
