@@ -338,6 +338,52 @@
         "light": "{color.300.15}",
         "dark": "{color.300.85}"
       }
+    },
+    "scene-light": {
+      "$description": "Scene (home, Theme pages): the light of the scene. Base light = sunlight through the canopy, dark = moonlight.",
+      "$value": {
+        "light": "{color.effect-sunlight}",
+        "dark": "color-mix(in oklab, {color.surface.on-fill}, {color.effect-sunlight} 12%)"
+      }
+    },
+    "scene-sky": {
+      "$description": "Scene: the top of the backdrop (it fades into the page below).",
+      "$value": {
+        "light": "color-mix(in oklab, color-mix(in oklab, {color.tertiary.fill}, {color.effect-sunlight} 65%) 52%, {color.surface.fill})",
+        "dark": "color-mix(in oklab, {color.primary-container.fill} 55%, {color.surface.fill})"
+      }
+    },
+    "scene-beam": {
+      "$description": "Scene: the shaft of light (Base) / the rays (Ocean).",
+      "$value": {
+        "light": "color-mix(in oklab, {color.effect-sunlight} 22%, {color.surface.fill})",
+        "dark": "color-mix(in oklab, {color.scene-light} 20%, transparent)"
+      }
+    },
+    "scene-dust": {
+      "$description": "Scene: the dust in the shaft of light (Base).",
+      "$value": {
+        "light": "{color.surface.fill}",
+        "dark": "color-mix(in oklab, {color.scene-light} 75%, transparent)"
+      }
+    },
+    "scene-leaf": {
+      "$description": "Scene: leaves near the eye, out of focus (Base: canopy, Moss: one leaf).",
+      "$value": {
+        "light": "color-mix(in oklab, {color.tertiary.fill} 30%, transparent)",
+        "dark": "color-mix(in oklab, {color.surface.fill} 70%, transparent)"
+      }
+    },
+    "scene-earth": {
+      "$description": "Scene: the ground under the layers of the home (Ocean: deeper water).",
+      "$value": "color-mix(in oklab, {color.tertiary.fill} 12%, {color.surface-container-high.fill})"
+    },
+    "scene-glint": {
+      "$description": "Scene: the point of light in a drop (Moss): the brightest color of the mode.",
+      "$value": {
+        "light": "{color.surface.fill}",
+        "dark": "{color.surface.on-fill}"
+      }
     }
   }
 }

@@ -14,10 +14,12 @@ export interface AppHeaderProps {
     tools?: ReactNode;
     /** Stays at the top while scrolling. */
     sticky?: boolean;
+    /** With sticky: the bar in the material (translucent, blurred, lit edge). Default: false (opaque). */
+    material?: boolean;
     className?: string;
 }
 /** Thin header for dashboards: title, navigation, tools. Width follows the grid (max-width + margin). */
-export declare function AppHeader({ title, subtitle, headingLevel, nav, navLabel, tools, sticky, className }: AppHeaderProps): import('react').JSX.Element;
+export declare function AppHeader({ title, subtitle, headingLevel, nav, navLabel, tools, sticky, material, className }: AppHeaderProps): import('react').JSX.Element;
 export interface AppHeaderLinkProps {
     href?: string;
     /** Router link, e.g. `<NextLink href="/subs" />`. */

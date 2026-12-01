@@ -1,4 +1,4 @@
-import { p as e } from "./registry-Bm7agGAQ.js";
+import { p as e } from "./registry-C7lKl2_1.js";
 // src/themes/modeScriptCore.ts
 function t(e, { storageKey: t = "nf-mode", legacyStorageKey: n, resolveSystem: r = !0, theme: i, themeStorageKey: a } = {}) {
 	let o = Object.keys(e), s = Object.fromEntries(o.filter((t) => e[t].length === 1).map((t) => [t, e[t][0]])), c = (e) => JSON.stringify(e ?? null);
@@ -6,4 +6,10 @@ function t(e, { storageKey: t = "nf-mode", legacyStorageKey: n, resolveSystem: r
 }
 // src/themes/modeScript.ts
 var n = (n = {}) => t(e, n);
-export { t as n, n as t };
+// src/components/MotionPreference/motionScriptCore.ts
+function r({ storageKey: e = "nf-motion" } = {}) {
+	return `(function(){try{if(localStorage.getItem(${JSON.stringify(e)})==="paused")document.documentElement.setAttribute("data-motion","paused")}catch(e){}})()`;
+}
+// src/components/MotionPreference/motionScript.ts
+var i = (e = {}) => r(e);
+export { t as i, r as n, n as r, i as t };

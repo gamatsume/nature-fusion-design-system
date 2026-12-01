@@ -134,6 +134,18 @@
     },
     "table-stripe": {
       "$value": "{color.250.15}"
+    },
+    "scene-light": {
+      "$value": "{color.tertiary.fill}"
+    },
+    "scene-sky": {
+      "$value": "color-mix(in oklab, {color.primary-container.fill} 70%, {color.surface.fill})"
+    },
+    "scene-beam": {
+      "$value": "color-mix(in oklab, {color.tertiary.fill} 7%, transparent)"
+    },
+    "scene-earth": {
+      "$value": "{color.surface.fill}"
     }
   },
   "light": {
@@ -158,10 +170,10 @@
         "$value": "{duration.400}"
       },
       "easing": {
-        "$value": "{easing.out-buoyant}"
+        "$value": "{easing.spring-buoyant}"
       },
       "distance": {
-        "$value": "{spacing.8}"
+        "$value": "{dimension.8}"
       }
     },
     "swell": {
@@ -172,7 +184,7 @@
         "$value": "{easing.out-gentle}"
       },
       "distance": {
-        "$value": "{spacing.24}"
+        "$value": "{dimension.24}"
       }
     },
     "settle": {
@@ -183,7 +195,7 @@
         "$value": "{easing.in-out-gentle}"
       },
       "distance": {
-        "$value": "{spacing.8}"
+        "$value": "{dimension.8}"
       }
     },
     "current": {
@@ -198,20 +210,34 @@
   "grid": {
     "gutter": {
       "$value": {
-        "sp": "{spacing.16}",
-        "tablet": "{spacing.32}",
-        "pc": "{spacing.40}"
+        "sp": "{dimension.16}",
+        "tablet": "{dimension.32}",
+        "pc": "{dimension.40}"
       }
     },
     "margin": {
       "$value": {
-        "sp": "{spacing.24}",
-        "tablet": "{spacing.52}",
-        "pc": "{spacing.84}"
+        "sp": "{dimension.24}",
+        "tablet": "{dimension.52}",
+        "pc": "{dimension.84}"
       }
     },
     "max-width": {
-      "$value": "{size.1440}"
+      "$value": "{dimension.1440}"
+    }
+  },
+  "material": {
+    "blur": {
+      "$value": "20px"
+    },
+    "opacity": {
+      "$value": "78%"
+    },
+    "edge-color": {
+      "$value": "color-mix(in oklab, {color.tertiary.fill} 36%, transparent)"
+    },
+    "scrim-blur": {
+      "$value": "6px"
     }
   }
 }

@@ -1,0 +1,33 @@
+{
+  "$description": "Materials of the operation layer only (Header, AppHeader, Dialog, Sheet, Toast, Popover): a translucent, blurred surface (mist / water) with a lit edge on the side the light comes from (light.angle). Never on content surfaces. Values per theme × mode.",
+  "material": {
+    "blur": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Backdrop blur of a translucent bar (Header, AppHeader sticky, site header)."
+    },
+    "opacity": {
+      "$type": "number",
+      "$value": { "light": "86%", "dark": "80%" },
+      "$description": "Share of surface-fill in a translucent bar (the rest = what is behind it, blurred)."
+    },
+    "edge-color": {
+      "$type": "color",
+      "$value": {
+        "light": "{color.white}",
+        "dark": "color-mix(in oklab, {color.surface.on-fill} 22%, transparent)"
+      },
+      "$description": "Color of the lit edge."
+    },
+    "edge": {
+      "$type": "shadow",
+      "$value": "inset calc(sin({light.angle}) * 1px) calc(cos({light.angle}) * 1px) 0 {material.edge-color}",
+      "$description": "1px highlight on the edges facing the light (light.angle: top, and left when the angle is positive)."
+    },
+    "scrim-blur": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "Backdrop blur behind a modal's scrim (Dialog, Header's drawer)."
+    }
+  }
+}

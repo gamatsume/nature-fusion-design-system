@@ -13,11 +13,11 @@ export interface AmbientTimer {
     stop(): void;
     /** Changes mean / min; applies from the next gap. */
     set(options: Partial<Pick<AmbientTimerOptions, 'mean' | 'min'>>): void;
-    /** Fires now unless the last event was less than `min` ago. Returns whether it fired. */
+    /** Fires now unless the last event was less than `min` ago or motion is paused. Returns whether it fired. */
     fire(): boolean;
 }
 /**
  * Events at irregular intervals (a Poisson process with a floor): gaps = min + exponential(mean − min).
- * Used for things nature does now and then (a flash in the clouds, a drop on a puddle).
+ * Used for things nature does now and then (a flash in the clouds, a drop on a puddle). No events while motion is paused.
  */
 export declare function ambientTimer({ mean, min, onEvent }: AmbientTimerOptions): AmbientTimer;

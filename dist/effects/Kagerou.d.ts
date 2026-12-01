@@ -83,7 +83,8 @@ declare module '../themes/defineTheme' {
 }
 /**
  * 陽炎 (Kagerou): heat haze. A band of warm air over the horizon whose lines waver; with `mirage`, a bright strip
- * on the ground (逃げ水). displacementField warps only this band (never the text). Decorative.
+ * on the ground (逃げ水). The bright streaks follow the Light tokens (side and intensity).
+ * displacementField warps only this band (never the text). Decorative.
  */
 export declare function Kagerou({ className, allowTouch, allowReducedMotion, demo, still, ...props }: KagerouProps): import('react').JSX.Element;
 export declare const kagerou: import('./params').EffectDefinition<{

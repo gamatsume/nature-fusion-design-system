@@ -48,7 +48,7 @@ declare module '../themes/defineTheme' {
     }
 }
 /**
- * 稲妻 (Inazuma): far in the clouds the sky lights now and then; near the pointer, a bolt runs down.
+ * 稲妻 (Inazuma): far in the clouds the sky lights now and then; near the pointer, a bolt runs down along --nf-light-angle.
  * Flashes are short and rare (≤ 2 per second, small change of brightness). Pressing calls one.
  * particleField (no particles) + ambientTimer + pointerFollow + pointerRipple. Decorative.
  */

@@ -1,5 +1,5 @@
 {
-  "$description": "Elevation. Each level holds a height only; scripts/build-tokens.mjs computes the box-shadow from light.* (offset = height × tan(angle), blur = height × 2 × softness, alpha = intensity × (0.32 + 0.01 × height), color = {color.black}).",
+  "$description": "Elevation. Each level holds a height only; scripts/build-tokens.mjs computes the box-shadow from light.* (offset distance d = height × 0.5, x = d × sin(angle), y = d × cos(angle): the shadow falls away from the light; blur = height × 2 × softness, alpha = intensity × (0.32 + 0.01 × height), color = {color.black}).",
   "elevation": {
     "level0": { "$type": "elevation", "$value": { "height": 0 } },
     "level1": { "$type": "elevation", "$value": { "height": 8 } },

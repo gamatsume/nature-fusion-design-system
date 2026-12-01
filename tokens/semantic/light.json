@@ -1,5 +1,5 @@
 {
-  "$description": "Light that casts every elevation shadow. angle = tilt from the screen normal (light comes from the top of the screen), intensity = 0-1, softness = blur factor. Values can be { light, dark } per mode.",
+  "$description": "The one light of a theme. angle = direction of the light on the screen: rotation from the top of the screen toward the left (azimuth; negative = toward the right). The height of the light is the same in every theme. Elevation shadows, Effects and scene drawings all follow it. intensity = 0-1, softness = blur factor. Values can be { light, dark } per mode.",
   "light": {
     "angle": { "$type": "angle", "$value": "27deg" },
     "intensity": {

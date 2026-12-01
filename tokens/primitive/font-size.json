@@ -1,6 +1,9 @@
 {
   "$description": "Primitive font sizes (px). Use via semantic typescale.",
   "font-size": {
+    "11": {
+      "$value": "11px"
+    },
     "12": {
       "$value": "12px"
     },
@@ -10,8 +13,17 @@
     "14": {
       "$value": "14px"
     },
+    "15": {
+      "$value": "15px"
+    },
     "16": {
       "$value": "16px"
+    },
+    "18": {
+      "$value": "18px"
+    },
+    "20": {
+      "$value": "20px"
     },
     "21": {
       "$value": "21px"
@@ -21,6 +33,12 @@
     },
     "32": {
       "$value": "32px"
+    },
+    "40": {
+      "$value": "40px"
+    },
+    "48": {
+      "$value": "48px"
     },
     "64": {
       "$value": "64px"

@@ -10,12 +10,13 @@ React + [Base UI](https://base-ui.com)（a11y：Base UI / 見た目：トーク�
 tokens/                   ← 唯一の正（Single Source of Truth）。W3C Design Tokens 形式の JSON
   primitive/              ← 生の値 → --nf-ref-*（直接使わない）
     color.json            ← 15パレット × 11トーン + white / black
-    font-family.json / font-size.json / font-weight.json / line-height.json / radius.json / spacing.json
-    duration.json / easing.json / size.json
+    font-family.json / font-size.json / font-weight.json / line-height.json / radius.json / dimension.json
+    duration.json / easing.json
   semantic/               ← primitive を {参照} → --nf-*
     color.json            ← カラーロール（fill / on-fill）× light / dark
     typescale.json        ← type role（size / line-height / weight）
-    spacing.json          ← レイアウト用（レスポンシブ）+ component.*（固定）
+    space.json            ← 余白：レイアウト用（レスポンシブ）+ component.*（固定）
+    size.json             ← 部品の寸法（control-* / indicator / drawer-width など）
     font-family.json / shape.json
     opacity.json          ← 不透明度（scrim）× light / dark
     light.json            ← 光（angle / intensity / softness）
@@ -66,7 +67,7 @@ site/                     ← ドキュメントサイト（Principles / Styles 
 |---|---|
 | Color | `--nf-color-primary-fill` / `--nf-color-primary-on-fill` / `--nf-color-outline` |
 | Typescale | `--nf-typescale-body-md-size` / `-line-height` / `-weight`、クラス `.nf-typescale-body-md` |
-| Spacing | `--nf-spacing-m`（レスポンシブ）/ `--nf-spacing-component-m`（固定） |
+| Dimension | 余白 `--nf-space-m`（レスポンシブ）/ `--nf-space-component-m`（固定）、寸法 `--nf-size-control-m` |
 | Font family | `--nf-font-family-base` |
 | Shape | `--nf-shape-corner-s` |
 | Elevation | `--nf-elevation-level1` |
@@ -89,7 +90,7 @@ site/                     ← ドキュメントサイト（Principles / Styles 
 import '@nature-fusion/design-system/styles.css';
 import { Button, TextField, vars } from '@nature-fusion/design-system';
 
-<section style={{ padding: vars.spacing.l, background: vars.color.surface.fill }}>
+<section style={{ padding: vars.space.l, background: vars.color.surface.fill }}>
   <TextField label="氏名" />
   <Button>送信</Button>
 </section>

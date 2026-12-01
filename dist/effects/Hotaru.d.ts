@@ -76,7 +76,7 @@ declare module '../themes/defineTheme' {
     }
 }
 /**
- * 蛍 (Hotaru): lights drift and slowly blink; they come to the pointer and circle it.
+ * 蛍 (Hotaru): lights drift and slowly blink; they come to the pointer and circle it. Brightness follows --nf-light-intensity.
  * Blinks pull each other into step (sync), like Genji fireflies. particleField + pointerFollow. Decorative.
  */
 export declare function Hotaru({ className, allowTouch, allowReducedMotion, demo, still, ...props }: HotaruProps): import('react').JSX.Element;

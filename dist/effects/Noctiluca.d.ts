@@ -45,7 +45,7 @@ declare module '../themes/defineTheme' {
 }
 /**
  * 夜光虫 (Noctiluca): plankton light up where the pointer stirs the water, and the glow trails it.
- * pointerFollow + a soft glow and a dot field masked around the pointer. Decorative.
+ * pointerFollow + a soft glow and a dot field masked around the pointer. Brightness follows --nf-light-intensity. Decorative.
  */
 export declare function Noctiluca({ follow, trail, strength, size, density, className, allowTouch, allowReducedMotion, demo, still, }: NoctilucaProps): import('react').JSX.Element;
 export declare const noctiluca: import('./params').EffectDefinition<{

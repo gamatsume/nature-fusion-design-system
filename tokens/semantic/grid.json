@@ -6,13 +6,13 @@
       "$value": { "sp": 4, "tablet": 8, "pc": 12 }
     },
     "gutter": {
-      "$value": { "sp": "{spacing.16}", "tablet": "{spacing.24}", "pc": "{spacing.24}" }
+      "$value": { "sp": "{dimension.16}", "tablet": "{dimension.24}", "pc": "{dimension.24}" }
     },
     "margin": {
-      "$value": { "sp": "{spacing.20}", "tablet": "{spacing.32}", "pc": "{spacing.40}" }
+      "$value": { "sp": "{dimension.20}", "tablet": "{dimension.32}", "pc": "{dimension.40}" }
     },
     "max-width": {
-      "$value": "{size.1200}"
+      "$value": "{dimension.1200}"
     }
   }
 }

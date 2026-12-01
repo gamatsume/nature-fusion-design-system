@@ -18,6 +18,17 @@ export declare const effectColorRoles: {
     readonly outline: "--nf-color-outline";
 };
 export type EffectColorRole = keyof typeof effectColorRoles;
+/** The theme's light, read from the Light tokens at the element. */
+export interface EffectLight {
+    /** Direction (rad): rotation from the top of the screen toward the left (azimuth), negative = toward the right. */
+    angle: number;
+    /** 0–1. */
+    intensity: number;
+}
+/** --nf-light-angle / --nf-light-intensity at `element` (follows theme and mode). */
+export declare function readLight(element: Element): EffectLight;
+/** Brightness of an effect's light by the theme's light intensity: 0.7 (intensity 0) – 1 (intensity 1). Same as --nf-effect-light in effects.css. */
+export declare const lightGain: (light: EffectLight) => number;
 export declare const motionNames: readonly ["shimmer", "surface", "swell", "settle", "current"];
 export interface RangeParam {
     type: 'range';
@@ -57,7 +68,7 @@ export interface EffectBaseProps {
     className?: string;
     /** Runs on touch devices too; a drag counts as the pointer. Default false (playground only). */
     allowTouch?: boolean;
-    /** Runs under prefers-reduced-motion. Default false (playground: only after an explicit opt-in). */
+    /** Runs under prefers-reduced-motion. Default false (playground: only after an explicit opt-in). The page's motion pause still stops it. */
     allowReducedMotion?: boolean;
     /** A virtual pointer drifts over it; the real pointer is ignored (previews). Default false. */
     demo?: boolean;

@@ -1,6 +1,6 @@
 import { RefObject } from 'react';
 import { MotionName } from '../tokens';
-import { EffectColorRole } from './params';
+import { EffectColorRole, EffectLight } from './params';
 export interface FieldState {
     /** CSS px. */
     width: number;
@@ -23,6 +23,8 @@ export interface FieldState {
     duration: (name: MotionName) => number;
     /** Light or dark, from the luminance of the surface color. */
     mode: 'light' | 'dark';
+    /** The theme's light (--nf-light-angle / --nf-light-intensity): angle in rad (0 = from straight above, + = from the upper left), intensity 0–1. */
+    light: EffectLight;
     /** One still frame (no motion). */
     still: boolean;
 }
@@ -61,7 +63,7 @@ export interface ParticleField<P> {
  * Canvas particle field on `element` (a <canvas> is added inside): creates, moves and draws particles,
  * resized to the element with devicePixelRatio capped by `maxDpr`.
  * Draws only while enabled, on screen and the tab is visible; with no particles and nothing moving, no frames.
- * Off under reduced motion and on touch devices (unless allowed). Returns a controller.
+ * Off under reduced motion and on touch devices (unless allowed), and while motion is paused. Returns a controller.
  */
 export declare function particleField<P>(element: HTMLElement, initial: ParticleFieldOptions<P>): ParticleField<P>;
 /**

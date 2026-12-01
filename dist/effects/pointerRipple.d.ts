@@ -11,7 +11,7 @@ export interface PointerRippleOptions {
 }
 /**
  * Reports presses (pointerdown) that land on `element`, even though effects take no pointer events
- * (listens on window and hit-tests the element's box). Off under reduced motion and on touch devices.
+ * (listens on window and hit-tests the element's box). Off under reduced motion, on touch devices and while motion is paused.
  * Returns a cleanup function.
  */
 export declare function pointerRipple(element: HTMLElement, { onRipple, allowTouch, allowReducedMotion }: PointerRippleOptions): () => void;

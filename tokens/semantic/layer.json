@@ -1,0 +1,26 @@
+{
+  "$description": "Stacking order (z-index) of layers that overlap the page. Order inside one component (1, 2, -1) stays in component CSS.",
+  "layer": {
+    "$type": "number",
+    "sticky": {
+      "$value": 40,
+      "$description": "Bars that stay at the top while the page scrolls (Header)."
+    },
+    "header": {
+      "$value": 50,
+      "$description": "App header (AppHeader, sticky). Above sticky."
+    },
+    "overlay": {
+      "$value": 100,
+      "$description": "Scrim behind modal layers (Dialog, Header drawer)."
+    },
+    "dialog": {
+      "$value": 101,
+      "$description": "Modal layers (Dialog, Header drawer)."
+    },
+    "popover": {
+      "$value": 110,
+      "$description": "Popups anchored to a control (Select). Above dialog."
+    }
+  }
+}
