@@ -1,0 +1,10 @@
+{
+  "$description": "AnchorNav dimensions.",
+  "anchor-nav": {
+    "$type": "dimension",
+    "width": {
+      "$value": "{dimension.212}",
+      "$description": "Width of the vertical list (pc)."
+    }
+  }
+}

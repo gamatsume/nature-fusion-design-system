@@ -8,6 +8,10 @@ export interface SelectProps {
     label: ReactNode;
     items: SelectItem[];
     placeholder?: string;
+    /** Help text under the field. Linked with aria-describedby. */
+    description?: ReactNode;
+    /** id of the trigger (the target of an ErrorSummary link). */
+    id?: string;
     /** Error message. Setting it marks the field invalid. */
     error?: ReactNode;
     value?: string | null;
@@ -19,4 +23,4 @@ export interface SelectProps {
     className?: string;
 }
 /** Dropdown for choosing one value from a list. Required / error messages show under the field. */
-export declare function Select({ label, items, placeholder, error, onValueChange, className, ...rootProps }: SelectProps): import('react').JSX.Element;
+export declare function Select({ label, items, placeholder, description, id, error, onValueChange, className, ...rootProps }: SelectProps): import('react').JSX.Element;

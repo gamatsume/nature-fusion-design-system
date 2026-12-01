@@ -1,0 +1,18 @@
+{
+  "$description": "Dialog dimensions.",
+  "dialog": {
+    "$type": "dimension",
+    "edge": {
+      "$value": "{dimension.32}",
+      "$description": "Viewport width and height left around the dialog (width = min(size, 100vw - edge))."
+    },
+    "width-s": {
+      "$value": "{dimension.400}",
+      "$description": "Width of size s (confirmations, one short question). Size m = size.dialog-width."
+    },
+    "width-l": {
+      "$value": "{dimension.800}",
+      "$description": "Width of size l (forms, tables)."
+    }
+  }
+}

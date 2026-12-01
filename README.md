@@ -56,12 +56,13 @@ site/                     ← ドキュメントサイト（Principles / Styles 
 
 ## トークン
 
-2層構造。値の一覧はドキュメントサイトの Styles。
+3層構造。値の一覧はドキュメントサイトの Styles。
 
-| 層 | CSS 変数 | 用途 |
-|---|---|---|
-| Primitive | `--nf-ref-*` | 生の値。セマンティックからだけ参照 |
-| Semantic | `--nf-*` | コンポーネント・ページで使う |
+| 層 | CSS 変数 | 定義 | 用途 |
+|---|---|---|---|
+| Primitive | `--nf-ref-*` | `tokens/primitive` | 生の値。semantic・component からだけ参照 |
+| Semantic | `--nf-*` | `tokens/semantic` | コンポーネント・ページで使う |
+| Component | `--nf-<部品>-*` | `tokens/component` | 1つの部品だけの寸法と動きの値（例：`--nf-accordion-height`・`--nf-sheet-sink-easing`）。primitive か生の値（em・端数・線と細部の px）を参照し、Theme で変えない。その部品の CSS だけで使う（`--nf-header-height` は sticky の Header の下に来るものも参照してよい） |
 
 | Semantic | 例 |
 |---|---|

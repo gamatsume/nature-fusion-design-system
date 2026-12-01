@@ -14,7 +14,10 @@ export interface DashboardGridProps {
     storageKey?: string;
     /** Move handles (drag, arrow keys). Default: true. */
     reorderable?: boolean;
-    /** Reordering mode: handles always shown. Touch devices (no hover) show handles only while editing. */
+    /**
+     * Reordering mode: handles and move buttons over each item (the layout does not move). Given (true / false): handles
+     * only while editing. Not given: a handle on hover / focus (touch devices: none).
+     */
     editing?: boolean;
     /** Pack heights: each item is as tall as its content; holes are filled by later, smaller items. Default: true. */
     dense?: boolean;
@@ -37,4 +40,4 @@ export interface DashboardGridProps {
     className?: string;
 }
 /** Dashboard layout: spans of 1–6, packed heights, keyboard / drag reordering, saved order. */
-export declare function DashboardGrid({ items, storageKey, reorderable, editing, dense, fillColumns, handleLabel, resetLabel, editingHint, prevLabel, nextLabel, onOrderChange, className, }: DashboardGridProps): import('react').JSX.Element;
+export declare function DashboardGrid({ items, storageKey, reorderable, editing: editingProp, dense, fillColumns, handleLabel, resetLabel, editingHint, prevLabel, nextLabel, onOrderChange, className, }: DashboardGridProps): import('react').JSX.Element;

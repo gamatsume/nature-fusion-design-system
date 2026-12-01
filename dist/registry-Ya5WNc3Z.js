@@ -309,6 +309,7 @@ var e = {
 		44: "44px",
 		48: "48px",
 		52: "52px",
+		56: "56px",
 		64: "64px",
 		84: "84px",
 		104: "104px",
@@ -318,7 +319,9 @@ var e = {
 		212: "212px",
 		220: "220px",
 		360: "360px",
+		400: "400px",
 		560: "560px",
+		800: "800px",
 		960: "960px",
 		1200: "1200px",
 		1440: "1440px",
@@ -344,7 +347,8 @@ var e = {
 		"out-gentle": "cubic-bezier(0.05, 0.7, 0.1, 1)",
 		"out-buoyant": "cubic-bezier(0.3, 1.6, 0.5, 1)",
 		"in-out-gentle": "cubic-bezier(0.45, 0, 0.25, 1)",
-		"spring-buoyant": "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)"
+		"spring-buoyant": "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)",
+		"spring-firm": "linear(0, 0.07, 0.223, 0.401, 0.569, 0.711, 0.822, 0.902, 0.956, 0.99, 1.009, 1.018, 1.02, 1.019, 1.016, 1.012, 1.009, 1.006, 1.004, 1.002, 1.001, 1, 1, 1, 1)"
 	},
 	"font-family": {
 		latin: ["Montserrat"],
@@ -1047,6 +1051,48 @@ var e = {
 			weight: 500
 		}
 	},
+	accordion: { height: "56px" },
+	"anchor-nav": { width: "212px" },
+	calendar: {
+		"target-coarse": "44px",
+		"dot-size": "4px",
+		"count-size": "0.5625rem",
+		"count-gap": "1px"
+	},
+	"date-grid": {
+		"ring-width": "1.5px",
+		"row-coarse": "44px"
+	},
+	dialog: {
+		edge: "32px",
+		"width-s": "400px",
+		"width-l": "800px"
+	},
+	header: {
+		height: "64px",
+		"drawer-edge": "48px",
+		"menu-button-min-width": "8.5em"
+	},
+	sheet: {
+		width: "400px",
+		edge: "48px",
+		"bottom-max-width": "800px",
+		"grabber-width": "36px",
+		"grabber-height": "4px",
+		"grabber-area": "24px",
+		"sink-easing": "linear(0, 0.07, 0.223, 0.401, 0.569, 0.711, 0.822, 0.902, 0.956, 0.99, 1.009, 1.018, 1.02, 1.019, 1.016, 1.012, 1.009, 1.006, 1.004, 1.002, 1.001, 1, 1, 1, 1)",
+		"rise-easing": "cubic-bezier(0.05, 0.7, 0.1, 1)"
+	},
+	switch: {
+		travel: "12px",
+		"thumb-gap": "2px"
+	},
+	table: { "row-header-min-width": "6em" },
+	toast: {
+		width: "360px",
+		peek: "8px"
+	},
+	tooltip: { "max-width": "220px" },
 	spacing: {
 		"4xs": "4px",
 		"3xs": "8px",
@@ -1191,6 +1237,26 @@ var e = {
 					dark: "#F9F9F9"
 				}
 			},
+			error: {
+				fill: {
+					light: "#853E31",
+					dark: "#F7A392"
+				},
+				"on-fill": {
+					light: "#FFF9F6",
+					dark: "#4E0D05"
+				}
+			},
+			"error-container": {
+				fill: {
+					light: "#FFEDEA",
+					dark: "#69241C"
+				},
+				"on-fill": {
+					light: "#4E0D05",
+					dark: "#FFEDEA"
+				}
+			},
 			success: {
 				fill: {
 					light: "#3A5A2F",
@@ -1271,7 +1337,7 @@ var e = {
 			},
 			"outline-variant": {
 				light: "#D4D4D4",
-				dark: "#383C39"
+				dark: "#4F5350"
 			},
 			"table-stripe": {
 				light: "#F9F9F9",
@@ -1331,12 +1397,7 @@ var e = {
 				pc: 3,
 				wide: 6
 			},
-			gutter: {
-				sp: "8px",
-				tablet: "12px",
-				pc: "12px",
-				wide: "12px"
-			},
+			gutter: "12px",
 			margin: {
 				sp: "12px",
 				tablet: "16px",
@@ -1486,7 +1547,7 @@ var e = {
 			},
 			"body-xs": {
 				size: "11px",
-				"line-height": 1.45
+				"line-height": 1.5
 			},
 			"label-lg": { size: "14px" },
 			"label-md": { size: "13px" },
@@ -1974,6 +2035,48 @@ var e = {
 			weight: "var(--nf-typescale-label-xs-weight)"
 		}
 	},
+	accordion: { height: "var(--nf-accordion-height)" },
+	"anchor-nav": { width: "var(--nf-anchor-nav-width)" },
+	calendar: {
+		"target-coarse": "var(--nf-calendar-target-coarse)",
+		"dot-size": "var(--nf-calendar-dot-size)",
+		"count-size": "var(--nf-calendar-count-size)",
+		"count-gap": "var(--nf-calendar-count-gap)"
+	},
+	"date-grid": {
+		"ring-width": "var(--nf-date-grid-ring-width)",
+		"row-coarse": "var(--nf-date-grid-row-coarse)"
+	},
+	dialog: {
+		edge: "var(--nf-dialog-edge)",
+		"width-s": "var(--nf-dialog-width-s)",
+		"width-l": "var(--nf-dialog-width-l)"
+	},
+	header: {
+		height: "var(--nf-header-height)",
+		"drawer-edge": "var(--nf-header-drawer-edge)",
+		"menu-button-min-width": "var(--nf-header-menu-button-min-width)"
+	},
+	sheet: {
+		width: "var(--nf-sheet-width)",
+		edge: "var(--nf-sheet-edge)",
+		"bottom-max-width": "var(--nf-sheet-bottom-max-width)",
+		"grabber-width": "var(--nf-sheet-grabber-width)",
+		"grabber-height": "var(--nf-sheet-grabber-height)",
+		"grabber-area": "var(--nf-sheet-grabber-area)",
+		"sink-easing": "var(--nf-sheet-sink-easing)",
+		"rise-easing": "var(--nf-sheet-rise-easing)"
+	},
+	switch: {
+		travel: "var(--nf-switch-travel)",
+		"thumb-gap": "var(--nf-switch-thumb-gap)"
+	},
+	table: { "row-header-min-width": "var(--nf-table-row-header-min-width)" },
+	toast: {
+		width: "var(--nf-toast-width)",
+		peek: "var(--nf-toast-peek)"
+	},
+	tooltip: { "max-width": "var(--nf-tooltip-max-width)" },
 	spacing: {
 		"4xs": "var(--nf-spacing-4xs)",
 		"3xs": "var(--nf-spacing-3xs)",
@@ -2212,8 +2315,8 @@ var e = {
 				dark: "#FFC7CE"
 			},
 			moss: {
-				light: "#893749",
-				dark: "#FFC7CE"
+				light: "#853E31",
+				dark: "#F7A392"
 			},
 			ocean: "#FFC7CE"
 		}
@@ -2228,8 +2331,8 @@ var e = {
 				dark: "#52001E"
 			},
 			moss: {
-				light: "#FEF7F7",
-				dark: "#52001E"
+				light: "#FFF9F6",
+				dark: "#4E0D05"
 			},
 			ocean: "#52001E"
 		}
@@ -2244,8 +2347,8 @@ var e = {
 				dark: "#6E1D34"
 			},
 			moss: {
-				light: "#FFECEE",
-				dark: "#6E1D34"
+				light: "#FFEDEA",
+				dark: "#69241C"
 			},
 			ocean: "#6E1D34"
 		}
@@ -2260,8 +2363,8 @@ var e = {
 				dark: "#FFECEE"
 			},
 			moss: {
-				light: "#52001E",
-				dark: "#FFECEE"
+				light: "#4E0D05",
+				dark: "#FFEDEA"
 			},
 			ocean: "#FFECEE"
 		}
@@ -2661,7 +2764,7 @@ var e = {
 			},
 			moss: {
 				light: "#D4D4D4",
-				dark: "#383C39"
+				dark: "#4F5350"
 			},
 			ocean: "#365769"
 		}
@@ -3231,7 +3334,7 @@ var e = {
 		token: "typescale.body-xs.line-height",
 		values: {
 			base: 1.7,
-			moss: 1.45,
+			moss: 1.5,
 			ocean: 1.7
 		}
 	},

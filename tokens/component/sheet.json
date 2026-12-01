@@ -1,0 +1,40 @@
+{
+  "$description": "Sheet dimensions.",
+  "sheet": {
+    "$type": "dimension",
+    "width": {
+      "$value": "{dimension.400}",
+      "$description": "Width of the side sheet (right). Capped by the viewport minus edge."
+    },
+    "edge": {
+      "$value": "{dimension.48}",
+      "$description": "Viewport width left beside the side sheet. Room above the bottom sheet at the full detent = edge / 2 + safe area."
+    },
+    "bottom-max-width": {
+      "$value": "{dimension.800}",
+      "$description": "Max width of the bottom sheet on wide screens (centred)."
+    },
+    "grabber-width": {
+      "$value": "{dimension.36}",
+      "$description": "Width of the grabber bar (bottom sheet)."
+    },
+    "grabber-height": {
+      "$value": "{dimension.4}",
+      "$description": "Height of the grabber bar."
+    },
+    "grabber-area": {
+      "$value": "{dimension.24}",
+      "$description": "Height of the strip that holds the grabber (top of the bottom sheet)."
+    },
+    "sink-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.spring-firm}",
+      "$description": "Ocean: detent change down to half (sinks 2% past it, floats back). Other themes: surface."
+    },
+    "rise-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.out-gentle}",
+      "$description": "Ocean: detent change up to full (no overshoot past the top). Other themes: surface."
+    }
+  }
+}

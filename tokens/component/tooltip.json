@@ -1,0 +1,10 @@
+{
+  "$description": "Tooltip dimensions.",
+  "tooltip": {
+    "$type": "dimension",
+    "max-width": {
+      "$value": "{dimension.220}",
+      "$description": "Max width of the popup. Longer text wraps."
+    }
+  }
+}

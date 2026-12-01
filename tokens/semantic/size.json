@@ -1,5 +1,5 @@
 {
-  "$description": "Dimensions shared by components. control-* = control heights, icon-* = icon sizes (themes can make them compact; control-xs / control-l / icon-xs are theme-only steps that fall back to the next step). Header / Accordion heights stay in component CSS. Old names (--nf-component-*): tokens/aliases.json.",
+  "$description": "Dimensions shared by components. control-* = control heights, icon-* = icon sizes (themes can make them compact; control-xs / control-l / icon-xs are theme-only steps that fall back to the next step). Themes may override size.*; a dimension that follows the theme belongs here. Dimensions of one component that never change by theme: tokens/component (--nf-<component>-*). Old names (--nf-component-*): tokens/aliases.json.",
   "size": {
     "$type": "dimension",
     "indicator": {
@@ -44,11 +44,11 @@
     },
     "drawer-width": {
       "$value": "{dimension.360}",
-      "$description": "Header drawer. Capped by the viewport minus 48px."
+      "$description": "Header drawer. Capped by the viewport minus header.drawer-edge (min(drawer-width, 100vw - header.drawer-edge))."
     },
     "dialog-width": {
       "$value": "{dimension.560}",
-      "$description": "Dialog. Capped by the viewport minus 32px."
+      "$description": "Dialog (= Dialog size m). Capped by the viewport minus dialog.edge (min(dialog-width, 100vw - dialog.edge))."
     },
     "hero-height": {
       "$value": "88vh",

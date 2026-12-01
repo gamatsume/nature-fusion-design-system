@@ -16,7 +16,8 @@ export interface NatureThemeProps {
     /**
      * document (default): sets data-theme / data-mode on <html>.
      * element: wraps children in a <div> with the attributes instead (previews). base is set explicitly
-     * (data-theme="base" resets another theme's tokens). Portals stay on <html>'s theme.
+     * (data-theme="base" resets another theme's tokens). Portals of Tooltip / Dialog / ConfirmDialog / Select copy the
+     * nearest data-theme / data-mode of where they are rendered.
      */
     scope?: 'document' | 'element';
     /** Class of the wrapper <div> (scope="element"). */

@@ -1,0 +1,10 @@
+{
+  "$description": "Table dimensions.",
+  "table": {
+    "$type": "dimension",
+    "row-header-min-width": {
+      "$value": "6em",
+      "$description": "Min width of a row header (tbody th)."
+    }
+  }
+}

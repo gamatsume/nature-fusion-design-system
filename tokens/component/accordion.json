@@ -1,0 +1,10 @@
+{
+  "$description": "Accordion dimensions.",
+  "accordion": {
+    "$type": "dimension",
+    "height": {
+      "$value": "{dimension.56}",
+      "$description": "Min height of a trigger (heading row)."
+    }
+  }
+}
