@@ -28,12 +28,12 @@
 @keyframes nf-page-out { to { opacity: 0; } }
 @keyframes nf-page-in { from { opacity: 0; translate: 0 var(--nf-motion-surface-distance); } }
 @media (prefers-reduced-motion: no-preference) {
-  /* page: out (settle) → in (surface), the in starts halfway through the out */
+  /* page: out (settle) → in (surface), the in starts at 3/4 of the out (no double image of the old headings) */
   :where(:root[data-nf-view-transition]:not([data-motion='paused']))::view-transition-old(root) {
     animation: nf-page-out var(--nf-motion-settle-duration) var(--nf-motion-settle-easing) both;
   }
   :where(:root[data-nf-view-transition]:not([data-motion='paused']))::view-transition-new(root) {
-    animation: nf-page-in var(--nf-motion-surface-duration) var(--nf-motion-surface-easing) calc(var(--nf-motion-settle-duration) / 2) both;
+    animation: nf-page-in var(--nf-motion-surface-duration) var(--nf-motion-surface-easing) calc(var(--nf-motion-settle-duration) * 0.75) both;
   }
   /* named elements (card → detail): one element that moves and resizes (swell) */
   :where(:root[data-nf-view-transition]:not([data-motion='paused']))::view-transition-group(*) {

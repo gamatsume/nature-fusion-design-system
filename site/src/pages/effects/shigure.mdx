@@ -5,11 +5,11 @@ aliases: [時雨, 雨]
 revision: 1
 updated: 2026-12-01
 ---
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, LabFacts, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Shigure } from '@nf/effects';
 
-<PageHeader title="Shigure" status="beta" lead="細い雨筋と、押した場所に広がる波紋。" />
+<PageHeader title="Shigure" lab="shigure" lead="細い雨筋と、押した場所に広がる波紋。" />
 
 <Preview flush>
   <EffectStage>
@@ -19,6 +19,8 @@ import { Shigure } from '@nf/effects';
 </Preview>
 
 <PlaygroundLink name="shigure" />
+
+<LabFacts name="shigure" stage={false} />
 
 ## 概要
 

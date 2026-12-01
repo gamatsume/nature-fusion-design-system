@@ -14,6 +14,13 @@
 ## Unreleased
 
 ### 追加
+- 観察の実験室（V5-02）：Effect と作品の段階（試作 → Beta → Theme の既定）・つながり先
+  - データ = `site/src/playground/lab.ts`。表示 = Playground・Effect のページ・作品のページ
+  - 段階の基準 = Playground のページ
+- 昇格の実例（V5-04）：Playground の試作 Terminal（水の中の終端速度）→ Ocean の `settle`
+  - Primitive `--nf-ref-easing-in-terminal` = `cubic-bezier(0.16, 0, 0.42, 0.32)`
+  - 値の変更：Ocean の `--nf-motion-settle-easing` = `in-out-gentle` → `in-terminal`（Base・Moss は変えない）
+  - 値の変更：ページ遷移の入りの遅れ = `settle` × 0.5 → × 0.75（全 Theme。古いページとの二重写りをなくす）
 - Theme の差を6分野に（V4-05）：Themes の概要に「6分野の比較」（文字・形・動き・素材・既定の部品・Effect）
   - トークン `--nf-letter-spacing-heading`・`--nf-font-feature-heading`（部品の題）。Ocean = 0.04em・`"palt"`
     - 対象：Hero・Section Heading・Card・Dialog

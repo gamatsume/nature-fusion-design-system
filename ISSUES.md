@@ -14,4 +14,6 @@ FB ラリーの積み残し（上限打ち切り・未対応の提案）。解�
 | V3-09-a | アクセシビリティ | 審査員（P3） | 手動テスト（VoiceOver・TalkBack・実機の SP）の実施の記録がない。今は手順の公開だけ | 実機と支援技術での確認が要る。オーナーの端末で行う |
 | V4-01-a | Hidamari のロゴの印 | AD（提案） | ロゴの印（桔梗の5弁）が小さい大きさで星に見える | P6 のロゴ（Q-03）で決める |
 | V4-03-a | Toast・Sheet | AD（提案・Kokeniwa） | SP の Sheet の上の Toast を1行の形（題と操作を横に並べる）にして、高さを抑える | Toast の担当で決める |
+| V5-01-a | Playground のパネル（Bubble Net・本体） | AD（提案） | SP の調整のパネルで、上端の見出し（「調整」・Effect 名）が見えず、空きができる | Playground の本体と同じパネルの作り（sticky の見出し・下端の操作）から来る。本体のパネルと一緒に直す |
+| V5-04-a | Playground の作品（Terminal） | 検査役（提案） | 見本で昇格の前後を見せるときは `--nf-ref-*` を直接使ってよい（Terminal の「昇格前」= `--nf-ref-easing-in-out-gentle`） | 例外の決まりとして nf-build の Playground の例外に足すかを決める |
 | V4-04-a | デモ・アンカーの移動 | AD（提案） | 長いアンカー移動（例：Hidamari の目次 → #parts、約1.4秒）はすぐに飛び、着地の強調だけにする | 距離で切り替える規則を Motion で決めてから |

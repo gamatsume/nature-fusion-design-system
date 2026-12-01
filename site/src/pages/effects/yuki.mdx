@@ -5,11 +5,11 @@ aliases: [雪]
 revision: 1
 updated: 2026-12-01
 ---
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, LabFacts, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Yuki } from '@nf/effects';
 
-<PageHeader title="Yuki" status="beta" lead="ポインタの周りで風に流れる雪。" />
+<PageHeader title="Yuki" lab="yuki" lead="ポインタの周りで風に流れる雪。" />
 
 <Preview flush>
   <EffectStage>
@@ -19,6 +19,8 @@ import { Yuki } from '@nf/effects';
 </Preview>
 
 <PlaygroundLink name="yuki" />
+
+<LabFacts name="yuki" stage={false} />
 
 ## 概要
 

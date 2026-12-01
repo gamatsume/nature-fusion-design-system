@@ -5,11 +5,11 @@ aliases: [木漏れ日]
 revision: 2
 updated: 2026-12-01
 ---
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, LabFacts, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Komorebi } from '@nf/effects';
 
-<PageHeader title="Komorebi" status="beta" lead="葉の影ごしの光がポインタを追う木漏れ日。" />
+<PageHeader title="Komorebi" lab="komorebi" lead="葉の影ごしの光がポインタを追う木漏れ日。" />
 
 <Preview flush>
   <EffectStage>
@@ -19,6 +19,8 @@ import { Komorebi } from '@nf/effects';
 </Preview>
 
 <PlaygroundLink name="komorebi" />
+
+<LabFacts name="komorebi" stage={false} />
 
 ## 概要
 

@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type ReactNode } from 'react';
+import { Children, cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { ThemeEffect, usePointerFollow } from '@nf/effects';
 import { Button } from '@nf/components/Button';
 import { Card } from '@nf/components/Card';
@@ -183,8 +183,41 @@ export function PointerFollowDemo() {
 }
 
 /** Ocean surface for an effect preview. */
+type StageRun = 'live' | 'demo' | 'still';
+/**
+ * Effect pages' sample. Touch or a dark ground: a virtual pointer moves it (demo; a real pointer would leave it empty or faint).
+ * Reduced motion: one still frame. Otherwise it follows the pointer.
+ */
 export function EffectStage({ children }: { children: ReactNode }) {
-  return <div className="doc-effect-stage">{children}</div>;
+  const ref = useRef<HTMLDivElement>(null);
+  const [run, setRun] = useState<StageRun>('live');
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const touch = window.matchMedia('(pointer: coarse)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const update = () => {
+      const dark = getComputedStyle(el).colorScheme.includes('dark');
+      setRun(reduced.matches ? 'still' : touch.matches || dark ? 'demo' : 'live');
+    };
+    update();
+    const qs = [touch, reduced, scheme];
+    qs.forEach((q) => q.addEventListener('change', update));
+    // the site's mode switch: <html data-mode>
+    const mo = new MutationObserver(update);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode', 'data-theme'] });
+    return () => {
+      qs.forEach((q) => q.removeEventListener('change', update));
+      mo.disconnect();
+    };
+  }, []);
+  const props = run === 'demo' ? { demo: true, allowTouch: true } : run === 'still' ? { still: true } : {};
+  return (
+    <div ref={ref} className="doc-effect-stage" data-run={run}>
+      {Children.map(children, (c) => (isValidElement(c) && typeof c.type !== 'string' ? cloneElement(c, { key: run, ...props } as object) : c))}
+    </div>
+  );
 }
 
 export function MediaSamples() {

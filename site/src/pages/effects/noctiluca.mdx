@@ -5,11 +5,11 @@ aliases: [夜光虫]
 revision: 2
 updated: 2026-12-01
 ---
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, LabFacts, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Noctiluca } from '@nf/effects';
 
-<PageHeader title="Noctiluca" status="beta" lead="ポインタがかき混ぜた水が光る夜光虫。" />
+<PageHeader title="Noctiluca" lab="noctiluca" lead="ポインタがかき混ぜた水が光る夜光虫。" />
 
 <Preview flush theme="ocean">
   <EffectStage>
@@ -19,6 +19,8 @@ import { Noctiluca } from '@nf/effects';
 </Preview>
 
 <PlaygroundLink name="noctiluca" />
+
+<LabFacts name="noctiluca" stage={false} />
 
 ## 概要
 

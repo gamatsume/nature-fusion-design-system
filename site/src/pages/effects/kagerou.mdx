@@ -5,11 +5,11 @@ aliases: [陽炎, かげろう]
 revision: 2
 updated: 2026-12-01
 ---
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, LabFacts, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Kagerou } from '@nf/effects';
 
-<PageHeader title="Kagerou" status="beta" lead="地平の上の空気が揺らぎ、線がゆがむ。" />
+<PageHeader title="Kagerou" lab="kagerou" lead="地平の上の空気が揺らぎ、線がゆがむ。" />
 
 <Preview flush>
   <EffectStage>
@@ -19,6 +19,8 @@ import { Kagerou } from '@nf/effects';
 </Preview>
 
 <PlaygroundLink name="kagerou" />
+
+<LabFacts name="kagerou" stage={false} />
 
 ## 概要
 

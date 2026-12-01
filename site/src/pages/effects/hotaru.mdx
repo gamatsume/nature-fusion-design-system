@@ -5,11 +5,11 @@ aliases: [蛍]
 revision: 3
 updated: 2026-12-01
 ---
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, LabFacts, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Hotaru } from '@nf/effects';
 
-<PageHeader title="Hotaru" status="beta" lead="明滅しながら漂い、ポインタに寄る蛍。" />
+<PageHeader title="Hotaru" lab="hotaru" lead="明滅しながら漂い、ポインタに寄る蛍。" />
 
 <Preview flush theme="ocean">
   <EffectStage>
@@ -19,6 +19,8 @@ import { Hotaru } from '@nf/effects';
 </Preview>
 
 <PlaygroundLink name="hotaru" />
+
+<LabFacts name="hotaru" stage={false} />
 
 ## 概要
 

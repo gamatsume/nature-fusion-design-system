@@ -32,6 +32,9 @@ const themeSrc = Object.fromEntries(
 
 export { PageMetaContext } from './lineage';
 export { ObservationNote, NoteObservation, NoteWords, NoteValues } from './observation';
+export { LabFacts, LabStageBadge, LabTable } from './lab';
+import { LabStageBadge } from './lab';
+import { labEntry } from '../playground/lab';
 
 export type Status = 'stable' | 'beta' | 'draft' | 'planned';
 const statusLabel: Record<Status, string> = {
@@ -41,8 +44,9 @@ const statusLabel: Record<Status, string> = {
   planned: 'Planned',
 };
 
-export function StatusBadge({ status }: { status: Status }) {
-  return <span className="doc-badge" data-status={status}>{statusLabel[status]}</span>;
+/** `label`: another word for the status (playground works: 試作 for draft). */
+export function StatusBadge({ status, label }: { status: Status; label?: string }) {
+  return <span className="doc-badge" data-status={status}>{label ?? statusLabel[status]}</span>;
 }
 
 /** Page title block. */
@@ -50,12 +54,17 @@ export function PageHeader({
   title,
   lead,
   status,
+  statusLabel: badgeLabel,
+  lab,
   meta,
   eyebrow,
 }: {
   title: string;
   lead?: ReactNode;
   status?: Status;
+  statusLabel?: string;
+  /** Effect / playground work: the lab stage (lab.ts) beside the title, in place of `status`. */
+  lab?: string;
   meta?: Partial<PageMeta>;
   /** Title set small, above content that carries the page (Principles: the thesis). Still the page's h1. */
   eyebrow?: boolean;
@@ -63,7 +72,7 @@ export function PageHeader({
   return (
     <header className="doc-header">
       <h1 data-eyebrow={eyebrow || undefined}>
-        {title} {status && <StatusBadge status={status} />}
+        {title} {lab && labEntry(lab) ? <LabStageBadge stage={labEntry(lab)!.stage} /> : status && <StatusBadge status={status} label={badgeLabel} />}
       </h1>
       {lead && <p className="doc-lead">{lead}</p>}
       <PageFacts />

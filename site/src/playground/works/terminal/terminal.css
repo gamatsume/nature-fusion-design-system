@@ -1,0 +1,55 @@
+/* Terminal (playground work): three dots sink with three easings, in the Ocean stage. */
+.tm {
+  --tm-track: 240px;
+  --tm-dot: 16px;
+  --tm-tick: 6px;
+}
+.tm-section { display: grid; gap: var(--nf-space-2xs); }
+.tm .doc-table { margin: 0; }
+.tm-figure { margin: 0; display: grid; gap: var(--nf-space-2xs); }
+.tm-stage { padding: var(--nf-space-component-l); background: var(--nf-color-surface-fill); }
+.tm-lanes {
+  /* one time for all three lanes (Ocean's settle × 8) */
+  --tm-duration: calc(var(--nf-motion-settle-duration) * 8);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--nf-space-s);
+}
+.tm-lane-theme { background: none; }
+.tm-lane { display: grid; justify-items: center; gap: var(--nf-space-2xs); }
+.tm-track {
+  position: relative; width: var(--tm-dot); height: var(--tm-track);
+  border-inline: 1px solid var(--nf-color-outline-variant);
+}
+.tm-dot {
+  position: absolute; top: 0; left: 50%; width: var(--tm-dot); height: var(--tm-dot); margin-left: calc(var(--tm-dot) / -2);
+  border-radius: 50%; background: var(--nf-color-primary-fill);
+  transition-property: translate;
+  transition-duration: var(--tm-duration);
+  transition-timing-function: var(--nf-motion-settle-easing);
+}
+/* the dot's place at every tenth of the time (from the easing): even gaps = one speed */
+.tm-mark {
+  position: absolute; left: 50%; top: calc(var(--tm-at) * (var(--tm-track) - var(--tm-dot)) + var(--tm-dot) / 2);
+  width: var(--tm-tick); height: var(--tm-tick); margin: calc(var(--tm-tick) / -2) 0 0 calc(var(--tm-tick) / -2); border-radius: 50%;
+  background: var(--nf-color-primary-fill); opacity: 0.4;
+}
+/* before the promotion: Ocean's old settle (a primitive, for the comparison only) */
+.tm-lane[data-lane='before'] .tm-dot { transition-timing-function: var(--nf-ref-easing-in-out-gentle); }
+.tm-lanes[data-on] .tm-dot { translate: 0 calc(var(--tm-track) - var(--tm-dot)); }
+.tm-lanes:is([data-instant], [data-still]) .tm-dot { transition: none; }
+.tm-label {
+  display: grid; justify-items: center; gap: var(--nf-space-4xs); text-align: center;
+  color: var(--nf-color-surface-on-fill); font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-font-weight-semibold);
+}
+.tm-label__sub, .tm-label code { color: var(--nf-color-on-surface-variant); font-weight: var(--nf-font-weight-regular); }
+.tm-caption { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-2xs); }
+.tm-note { color: var(--site-muted); font-size: var(--nf-typescale-label-md-size); }
+@media (max-width: 767px) {
+  .tm { --tm-track: 180px; }
+  .tm-stage { padding: var(--nf-space-component-m); }
+  .tm-lanes { gap: var(--nf-space-3xs); }
+  /* three narrow lanes: smaller labels, the easing name may break */
+  .tm-label { font-size: var(--nf-typescale-label-sm-size); }
+  .tm-label__sub { display: none; }
+  .tm-label code { overflow-wrap: anywhere; font-size: var(--nf-typescale-label-sm-size); }
+}
+.tm-date { white-space: nowrap; }

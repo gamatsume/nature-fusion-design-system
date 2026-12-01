@@ -1,0 +1,53 @@
+/* Bubble Net (playground work). Dark-only stage in the Ocean theme. */
+.bn-stage { background: var(--nf-color-surface-fill); }
+.bn-stage__canvas {
+  position: relative; height: var(--pg-work-stage); overflow: hidden;
+  /* touch: vertical drags scroll the page; taps and horizontal drags reach the scene */
+  touch-action: pan-y; cursor: crosshair;
+}
+.bn-stage__canvas[data-still] { cursor: auto; }
+.bn-field { position: absolute; inset: 0; }
+/* no WebGL2 / lost context: a window of light in theme roles */
+.bn-field:is([data-status='unsupported'], [data-status='lost']) {
+  background: radial-gradient(circle at 50% 42%, var(--nf-color-primary-container-fill), var(--nf-color-surface-fill) 60%);
+}
+.bn-fallback {
+  position: absolute; inset: 0; display: grid; place-content: center; gap: var(--nf-space-3xs);
+  padding: var(--nf-space-component-l); text-align: center;
+  color: var(--nf-color-surface-on-fill);
+}
+.bn-fallback p { margin: 0; }
+.bn-fallback__title { font-size: var(--nf-typescale-title-md-size); font-weight: var(--nf-font-weight-semibold); }
+.bn-fallback__text { font-size: var(--nf-typescale-body-md-size); color: var(--nf-color-on-surface-variant); }
+.bn .doc-table { margin: 0; }
+.bn-source { display: grid; gap: var(--nf-space-2xs); }
+/* below pc: the stage sticks at the top as in the playground (the stage only: the operations table stays out of it,
+   so the sticky band is 35vh: a control scrolled to the middle of a 375 × 812 screen stays clear of it), then operations, then the panel */
+@media (max-width: 1023px) {
+  .bn { --pg-work-stage: 35vh; }
+  .bn .bn-ops { order: 2; }
+}
+.bn-source td > a { display: inline-flex; align-items: center; min-height: 44px; }
+/* the panel's controls in one fieldset (disabled without WebGL2); the panel's grid stays */
+.bn-panel-set { display: contents; }
+.bn-panel-note {
+  margin: 0; padding: var(--nf-space-component-s) var(--nf-space-component-m); border-radius: var(--nf-shape-corner-m);
+  background: var(--nf-color-warning-container-fill); color: var(--nf-color-warning-container-on-fill);
+}
+.bn-group { display: grid; gap: var(--nf-space-2xs); }
+.bn-group + .bn-group { border-top: 1px solid var(--site-border); padding-top: var(--nf-space-2xs); }
+.bn-group__title {
+  margin: 0; font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-font-weight-semibold); color: var(--site-muted);
+}
+:where(.site-main) .bn-group__title { margin: 0; }
+.bn-panel-set:disabled .pg-chip {
+  cursor: not-allowed; background: transparent;
+  color: color-mix(in srgb, var(--site-text) 45%, transparent); border-color: color-mix(in srgb, var(--site-text) 12%, transparent);
+}
+/* one button: the actions band stays in place (a sticky band and its fade covered the 詳細 summary) */
+.bn .pg-actions { position: static; }
+.bn .pg-actions::before { content: none; }
+/* color strength 0: the color choice has no effect yet */
+.bn-panel-set[data-tint-off] .pg-control--role .pg-swatch__chip { opacity: 0.35; }
+.bn-panel-set[data-tint-off] .pg-control--role :is(legend, .pg-swatch__name) { color: var(--site-muted); }
+.bn-tint-note { margin: calc(var(--nf-space-2xs) * -1) 0 0; font-size: var(--nf-typescale-label-md-size); color: var(--site-muted); }

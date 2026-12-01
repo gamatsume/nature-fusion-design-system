@@ -5,11 +5,11 @@ aliases: [花吹雪, 桜]
 revision: 1
 updated: 2026-12-01
 ---
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, LabFacts, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Hanafubuki } from '@nf/effects';
 
-<PageHeader title="Hanafubuki" status="beta" lead="風に舞い、ポインタの風で巻き上がる花びら。" />
+<PageHeader title="Hanafubuki" lab="hanafubuki" lead="風に舞い、ポインタの風で巻き上がる花びら。" />
 
 <Preview flush>
   <EffectStage>
@@ -19,6 +19,8 @@ import { Hanafubuki } from '@nf/effects';
 </Preview>
 
 <PlaygroundLink name="hanafubuki" />
+
+<LabFacts name="hanafubuki" stage={false} />
 
 ## 概要
 

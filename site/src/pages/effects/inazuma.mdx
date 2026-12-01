@@ -5,11 +5,11 @@ aliases: [稲妻, 雷]
 revision: 2
 updated: 2026-12-01
 ---
-import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, Preview, EffectParamsTable, EffectPresetsTable, EffectContrastTable, PlaygroundLink, LabFacts, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
 import { Inazuma } from '@nf/effects';
 
-<PageHeader title="Inazuma" status="beta" lead="雲間の閃光と、ポインタの近くに走る稲光。" />
+<PageHeader title="Inazuma" lab="inazuma" lead="雲間の閃光と、ポインタの近くに走る稲光。" />
 
 <Preview flush theme="ocean">
   <EffectStage>
@@ -19,6 +19,8 @@ import { Inazuma } from '@nf/effects';
 </Preview>
 
 <PlaygroundLink name="inazuma" />
+
+<LabFacts name="inazuma" stage={false} />
 
 ## 概要
 

@@ -256,7 +256,8 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .site-sections__beta {
   margin-inline-start: var(--nf-space-4xs); padding: 0 var(--nf-space-4xs); border-radius: var(--nf-shape-corner-xs);
   font-size: var(--nf-typescale-label-sm-size); font-weight: var(--nf-font-weight-medium);
-  background: var(--nf-color-tertiary-container-fill); color: var(--nf-color-tertiary-container-on-fill);
+  /* line only, like the lab stage Beta (green fill = Theme の既定) */
+  border: 1px solid currentColor;
 }
 .site-footer {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-3xs) var(--nf-space-xs);
@@ -412,6 +413,21 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   font-size: var(--nf-typescale-label-sm-size); font-weight: 600;
 }
 .doc-lineage dd { margin: 0; }
+/* 観察の実験室 (LabFacts) */
+.doc-lab dd { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--nf-space-3xs); }
+/* LabTable: an empty cell = none (a dash on pc; left out on SP) */
+.doc-lab-table .doc-cell:empty::after { content: '—'; color: var(--site-muted); }
+.doc-lab-table .doc-cell > span + span { margin-inline-start: var(--nf-space-3xs); }
+.doc-lab__ja { color: var(--site-muted); font-size: var(--nf-typescale-label-sm-size); white-space: nowrap; }
+@media (max-width: 767px) {
+  .doc-lab-table[data-stack] td:has(> .doc-cell:empty) { display: none; }
+  /* every link a 44px target (cells hold lists of links) */
+  .site-main .doc-lab-table .doc-cell a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0; }
+}
+/* links: 24px tall targets at least (2.5.8); SP 44px (.doc-lineage a) */
+.doc-lab a { display: inline-flex; align-items: center; min-height: 24px; }
+/* SP: every row as tall as a row with a link (44px), なし and the badge too */
+@media (max-width: 767px) { .doc-lab > div { min-height: 44px; } }
 /* SP: one row each; links are 44px tall targets */
 @media (max-width: 767px) {
   .doc-lineage { flex-direction: column; gap: 0; }
@@ -486,6 +502,11 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 }
 .doc-badge[data-status='draft'] { background: var(--nf-color-warning-container-fill); color: var(--nf-color-warning-container-on-fill); }
 .doc-badge[data-status='planned'] { background: var(--nf-color-surface-container-fill); color: var(--nf-color-on-surface-variant); }
+.doc-badge[data-status='stable'] { background: var(--nf-color-success-container-fill); color: var(--nf-color-success-container-on-fill); }
+/* lab stages (LabStageBadge): shape too — 試作 = dashed line + fill, Beta = line only, Theme の既定 = fill */
+.doc-badge[data-lab] { border: 1px solid transparent; }
+.doc-badge[data-lab='trial'] { border-style: dashed; border-color: currentColor; }
+.doc-badge[data-lab='beta'] { background: none; border-color: currentColor; }
 
 .doc-coming-soon {
   border: 1px dashed var(--site-border); border-radius: 12px;

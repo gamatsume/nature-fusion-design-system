@@ -335,6 +335,8 @@ export const routeMeta: Record<string, PageMeta> = {
   '/demos/kokeniwa': { principles: [1], from: ['/themes/moss', '/dashboard/overview'] },
   '/demos/hidamari': { principles: [1, 2], from: ['/principles/overview', '/themes/base'] },
   '/playground': { principles: [1], from: ['/effects/overview', '/themes/overview'] },
+  '/playground/bubble-net': { principles: [1], from: ['/playground', '/themes/ocean'] },
+  '/playground/terminal': { principles: [1], from: ['/playground', '/styles/motion'] },
 };
 
 const standaloneLabels: Record<string, string> = {
@@ -348,6 +350,8 @@ const standaloneLabels: Record<string, string> = {
   '/demos/kokeniwa': 'Kokeniwa',
   '/demos/hidamari': 'Hidamari',
   '/playground': 'Playground',
+  '/playground/bubble-net': 'Bubble Net',
+  '/playground/terminal': 'Terminal',
 };
 
 /** Short name of a page for links: its title; an Overview page goes by its section (and group). */

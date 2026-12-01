@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentType, type CSSProperties, type ReactNode } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { effectColorRoles, motionNames, type EffectColorRole, type ParamSpec } from '@nf/effects';
 import { NatureTheme } from '@nf/themes';
 import { Button } from '@nf/components/Button';
 import { useMotionPaused } from '@nf/components/MotionPreference';
 import { DiceIcon, LinkIcon, ResetIcon, ShuffleIcon } from '@nf/icons';
 import { tokens, type Mode, type ThemeName } from '@nf/tokens';
-import { PageHeader } from '../docs';
+import { LabStageBadge, LabTable, PageHeader } from '../docs';
 import { routeMeta } from '../nav';
 import { colorValue, effectTextContrast, fmt, TEXT_COLUMN_DIM, type ContrastResult } from '../docs/effectContrast';
 import {
@@ -35,7 +35,10 @@ import {
   type Value,
   type Values,
 } from './state';
+import { labEntries, labEntry, type LabStage } from './lab';
 import './playground.css';
+/** A frame of the work, written out from the page (2× the card). */
+import bubbleNetThumb from './works/bubble-net/thumb.webp';
 
 /** Moving previews in the gallery at once (cards in view only); the rest show a still frame. */
 const MAX_LIVE_CARDS = 6;
@@ -278,6 +281,9 @@ function GalleryCard({
           <span className="pg-card__ja">{def.nameJa}</span>
         </button>
         <p className="pg-card__text">{def.description}</p>
+        <p className="pg-card__stage">
+          <LabStageBadge stage={labEntry(def.name)?.stage ?? 'beta'} />
+        </p>
       </div>
     </li>
   );
@@ -285,7 +291,7 @@ function GalleryCard({
 
 /* ---------- controls ---------- */
 
-function Control({ spec, value, swatch, onChange }: { spec: ParamSpec; value: Value; swatch: (r: EffectColorRole) => string; onChange: (v: Value) => void }) {
+export function Control({ spec, value, swatch, onChange }: { spec: ParamSpec; value: Value; swatch: (r: EffectColorRole) => string; onChange: (v: Value) => void }) {
   const id = useId();
   switch (spec.type) {
     case 'range':
@@ -760,8 +766,93 @@ export function Playground() {
             </span>
           </div>
         </aside>
+
+        <section className="pg-works" aria-labelledby="pg-works">
+          <h2 id="pg-works" className="pg-works__title">
+            作品
+          </h2>
+          <ul className="pg-gallery">
+            {works.map((w) => (
+              <li key={w.id} className="pg-card">
+                {workThumbs[w.id]}
+                <div className="pg-card__body">
+                  <Link className="pg-card__button" to={w.page}>
+                    {w.title}
+                    <span className="pg-card__ja">{w.nameJa}</span>
+                  </Link>
+                  <p className="pg-card__text">{workText[w.id]}</p>
+                  <p className="pg-card__stage">
+                    <LabStageBadge stage={w.stage} />
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
+
+      <LabSection />
     </div>
+  );
+}
+
+/* ---------- 観察の実験室：stages and links (data: lab.ts) ---------- */
+
+const works = labEntries.filter((e) => e.kind === 'work');
+const workText: Record<string, string> = { 'bubble-net': '見上げた水面と泡の輪', terminal: '水の中で一定になる速さ' };
+const workThumbs: Record<string, ReactNode> = {
+  'bubble-net': (
+    <div className="pg-card__preview pg-card__preview--image">
+      <img src={bubbleNetThumb} alt="" width={440} height={176} loading="lazy" decoding="async" />
+    </div>
+  ),
+  // still: three dots where the three easings are at the same moment (in, in-out-gentle, in-terminal at t = 0.5)
+  terminal: (
+    <NatureTheme theme="ocean" mode="dark" scope="element" className="pg-card__preview pg-terminal-thumb">
+      <span style={{ '--pg-at': 0.32 } as CSSProperties} />
+      <span style={{ '--pg-at': 0.73 } as CSSProperties} />
+      <span style={{ '--pg-at': 0.42 } as CSSProperties} />
+    </NatureTheme>
+  ),
+};
+
+/** Stage: what it is, in plain words; how it is checked (small). */
+const stageRules: [LabStage, string, string][] = [
+  ['trial', '自然の観察から作った見本。観察と、そこから取り出した言葉がある。まだ配布しない', '配布物（dist）の外'],
+  ['beta', '配布して使える。ページに観察ノート（観察 → 言葉 → 値）がある。重ねても本文が読め、動きを止める設定で止まる', 'check:effects（本文 4.5:1）、reduced-motion・一時停止'],
+  ['default', 'Theme がいつも使う。Theme の既定の Effect か、Theme の動きの値になっている', 'defineTheme の effect か Theme の motion のトークン。check:effects・check:theme-nesting。Moss の値はオーナーの見た目の確認'],
+];
+
+function LabSection() {
+  return (
+    <section className="pg-lab" aria-labelledby="pg-lab">
+      <h2 id="pg-lab" className="pg-heading">
+        観察の実験室
+      </h2>
+      <table className="doc-table">
+        <caption className="pg-visually-hidden">段階の基準</caption>
+        <thead>
+          <tr>
+            <th scope="col">段階</th>
+            <th scope="col">状態</th>
+          </tr>
+        </thead>
+        <tbody>
+          {stageRules.map(([stage, rule, check]) => (
+            <tr key={stage}>
+              <td>
+                <LabStageBadge stage={stage} />
+              </td>
+              <td>
+                {rule}
+                <span className="pg-lab__check">確かめ方：{check}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <LabTable />
+    </section>
   );
 }
 

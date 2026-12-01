@@ -16,6 +16,8 @@
   --pg-text-width: 24em;
   --pg-text-width-compare: 13em;
   --pg-text-width-sp: 55%;
+  --pg-work-stage: clamp(320px, 60vh, 680px);
+  --pg-terminal-dot: 12px;
 }
 .pg { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--nf-space-s); }
 /* the gallery scroller must not widen the page */
@@ -456,4 +458,35 @@
   .pg-swatch { min-height: 44px; }
   /* the copy button's area reaches over the code below it */
   .pg-copy .nf-button { z-index: 1; }
+}
+
+/* ---------- works (playground/works): cards like the gallery's ---------- */
+.pg-works { display: grid; gap: var(--nf-space-3xs); }
+.pg-works__title { margin: 0; font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-font-weight-semibold); color: var(--site-muted); }
+:where(.site-main) .pg-works__title { margin: 0; }
+.pg-card__preview--image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+/* lab stage: its own row under the one-line text (every card) */
+.pg-card__stage { margin: var(--nf-space-4xs) 0 0; line-height: 1; }
+/* Terminal's card: a still of the three dots half way (top = progress at t = 0.5) */
+.pg-terminal-thumb { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--nf-color-surface-fill); }
+.pg-terminal-thumb > span { position: relative; border-inline: 1px solid var(--nf-color-outline-variant); margin-inline: auto; width: var(--pg-terminal-dot); margin-block: var(--nf-space-component-s); }
+.pg-terminal-thumb > span::after {
+  content: ''; position: absolute; left: 50%; top: calc(var(--pg-at) * (100% - var(--pg-terminal-dot))); width: var(--pg-terminal-dot); height: var(--pg-terminal-dot); margin-left: calc(var(--pg-terminal-dot) / -2);
+  border-radius: 50%; background: var(--nf-color-primary-fill);
+}
+
+/* ---------- 観察の実験室 (data: lab.ts) ---------- */
+.pg-lab { display: grid; gap: var(--nf-space-xs); padding-top: var(--nf-space-m); border-top: 1px solid var(--site-border); }
+.pg-lab .doc-table { margin: 0; }
+.pg-lab__check { display: block; margin-top: var(--nf-space-4xs); color: var(--site-muted); font-size: var(--nf-typescale-label-sm-size); }
+:where(.site-main) .pg-lab > .pg-heading { margin: 0; }
+/* works: in the workbench, under the stage. pc: the left column (the gallery's width), the panel beside it */
+@media (min-width: 1024px) {
+  .pg-workbench { grid-template-rows: auto 1fr; }
+  .pg-workbench > .pg-panel { grid-column: 2; grid-row: 1 / span 2; }
+  .pg-workbench > .pg-works { grid-column: 1; grid-row: 2; align-self: start; }
+}
+/* < pc: after the panel; it slides over the sticky stage at the end of the workbench */
+@media (max-width: 1023px) {
+  .pg-workbench > .pg-works { order: 4; position: relative; z-index: 6; padding-top: var(--nf-space-2xs); background: var(--site-bg); }
 }

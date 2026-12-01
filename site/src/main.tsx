@@ -14,6 +14,8 @@ import type { MDXProps } from 'mdx/types';
 
 const Kikyo = lazy(() => import('./demos/Kikyo'));
 const Playground = lazy(() => import('./playground/Playground'));
+const BubbleNet = lazy(() => import('./playground/works/bubble-net/BubbleNet'));
+const Terminal = lazy(() => import('./playground/works/terminal/Terminal'));
 const WhaleSong = lazy(() => import('./demos/WhaleSong'));
 const Kokeniwa = lazy(() => import('./demos/Kokeniwa'));
 const Hidamari = lazy(() => import('./demos/Hidamari'));
@@ -74,6 +76,22 @@ const router = createBrowserRouter(
           element: (
             <Suspense fallback={<PageLoading />}>
               <Playground />
+            </Suspense>
+          ),
+        },
+        {
+          path: 'playground/bubble-net',
+          element: (
+            <Suspense fallback={<PageLoading />}>
+              <BubbleNet />
+            </Suspense>
+          ),
+        },
+        {
+          path: 'playground/terminal',
+          element: (
+            <Suspense fallback={<PageLoading />}>
+              <Terminal />
             </Suspense>
           ),
         },

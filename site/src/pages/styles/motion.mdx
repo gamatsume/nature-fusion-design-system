@@ -53,7 +53,9 @@ import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTra
 |---|---|---|
 | Base | 基準。短く、行き過ぎない | standard |
 | Moss | 小さく速い：時間 × 0.67〜0.8、距離 × 0.5 | standard |
-| Ocean | 重くゆっくり、浮力：時間 × 1.33〜2.4、距離 × 1.5〜2。`surface` = スプリング | expressive |
+| Ocean | 重くゆっくり、浮力：時間 × 1.33〜2.4、距離 × 1.5〜2。`surface` = スプリング、`settle` = 終端速度 | expressive |
+
+Ocean の出（`settle`）は Base と同じく終わりで減速しない形。重さは時間と距離で出す。
 
 <MotionThemeTable />
 
@@ -68,6 +70,16 @@ import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTra
 | 形 | 上がる → 16% 行き過ぎる → 2.6% 沈む → 止まる |
 | CSS | `linear()`（25点） |
 | `linear()` のないブラウザ | `out-buoyant` = `cubic-bezier(0.3, 1.6, 0.5, 1)` |
+
+### 終端速度の近似
+
+| 項目 | 値 |
+|---|---|
+| トークン | `--nf-ref-easing-in-terminal`（Ocean の `settle`） |
+| モデル | 速さ = 1 − e^(−t / 0.15)（duration を 1 として） |
+| 形 | すぐ速くなる → 同じ速さのまま終わる |
+| CSS | `cubic-bezier(0.16, 0, 0.42, 0.32)`（誤差 0.2% 未満） |
+| 試作 | [Terminal](/playground/terminal)（段階 = Theme の既定） |
 
 ## 由来
 
@@ -121,13 +133,17 @@ import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTra
 <ObservationNote>
   <NoteObservation>
     舞い落ちた葉や、水に沈む砂粒。最後に少しだけ下がって止まり、影が地面に重なって消える。
+
+    水の中では、沈む砂粒も浮かぶ泡も、すぐに一定の速さになる（終端速度）。[Bubble Net](/playground/bubble-net) の泡は、大きさで決まる速さで浮かぶ。
   </NoteObservation>
   <NoteWords>
     少し下へ・速くなりながら・影が消える。消える動きと、元の高さに戻る動きに使う。
+
+    水の中 = すぐ一定・速くなり続けない。空気の `in` と分け、Ocean だけ終端速度にする。
   </NoteWords>
   <NoteValues>
     - [`settle`](#motion)：移動距離 4px（Moss 2px・Ocean 8px）、影 level1 → level0
-    - duration = 150ms（Moss 100ms・Ocean 300ms）、easing `in`（Ocean `in-out-gentle`）
+    - duration = 150ms（Moss 100ms・Ocean 300ms）、easing `in`（Ocean = [`in-terminal`](#終端速度の近似)。2026-12-01 に `in-out-gentle` から昇格。試作 = [Terminal](/playground/terminal)）
   </NoteValues>
 </ObservationNote>
 
@@ -150,7 +166,7 @@ import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTra
 
 | パターン | Motion | Motion の値と違う点 | 振り付け |
 |---|---|---|---|
-| [ページ遷移](#ページ遷移) | 出 `settle`（フェード）→ 入 `surface`（フェード・上へ） | 入は出の半分から始まる | ヘッダー・ナビは動かない。内容だけ |
+| [ページ遷移](#ページ遷移) | 出 `settle`（フェード）→ 入 `surface`（フェード・上へ） | 入は出の 3/4 から始まる（`settle` × 0.75） | ヘッダー・ナビは動かない。内容だけ |
 | [カード → 詳細](#カード-詳細) | `swell`（位置と大きさ） | — | 共有する要素（画像・題）が移り、ほかは同じ時間でクロスフェード |
 | [アンカーの移動](#アンカーの移動) | スクロール（`scroll-behavior: smooth`）→ 着地の強調 `shimmer` | 強調 = `shimmer` × 8（入り `shimmer`・保持・消え） | スクロールが止まってから強調 |
 | [出入り](#出入り)：Dialog・Sheet・ドロワー | 入 `swell`、出 `settle` | — | 背景の幕と面は同時 |
@@ -191,7 +207,7 @@ import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTra
 |---|---|---|---|---|---|
 | [Kikyo](/demos/kikyo)（Base） | ナビ・Hero のボタン → 区切りの見出しに着地 | 道具のカード → Dialog | — | Reveal。工程 = 時差（横に並ぶ幅だけ） | Hero（Effect、紋が Hero を通る間だけ回る） |
 | [Hidamari](/demos/hidamari)（Base） | 目次（AnchorNav）→ 着地 | 部品の見本 → Dialog | — | Reveal。観察の4枚 = 時差（横に並ぶ幅だけ） | Hero の Komorebi |
-| [Whale Song](/demos/whale-song)（Ocean） | ナビ → 着地。別ページの `#` = 遷移のあとで着地 | 図鑑のカード → Sheet | [ページ遷移](#ページ遷移)のとおり | Reveal | Hero（Effect、鯨 = `swell` × 48） |
+| [Whale Song](/demos/whale-song)（Ocean） | ナビ → 着地。別ページの `#` = 遷移のあとで着地 | 図鑑のカード → Sheet | [ページ遷移](#ページ遷移)のとおり（入 = 出の 3/4 から） | Reveal | Hero（Effect、鯨 = `swell` × 48） |
 | [Kokeniwa](/demos/kokeniwa)（Moss） | AppHeader のリンク → パネルの見出しに着地 | 名前 → Sheet、削除 → ConfirmDialog | — | なし | Theme の Effect（Hotaru・帯だけ） |
 
 | 条件 | 止まる | 動く |

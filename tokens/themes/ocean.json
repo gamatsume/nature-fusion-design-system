@@ -192,7 +192,7 @@
         "$value": "{duration.300}"
       },
       "easing": {
-        "$value": "{easing.in-out-gentle}"
+        "$value": "{easing.in-terminal}"
       },
       "distance": {
         "$value": "{dimension.8}"

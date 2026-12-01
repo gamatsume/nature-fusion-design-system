@@ -21,13 +21,15 @@ Koon Katakuri（GitHub: gamatsume）の個人プロジェクトです。企業�
 
 ## 作り方
 
-画像と、命題（原則のページ）の文面はオーナー（Koon Katakuri）によるものです。画像は Midjourney で生成し、選んでいます。それ以外はすべて AI（Claude）が制作しています。
+画像と、命題（原則のページ）の文面はオーナー（Koon Katakuri）によるものです。画像は Midjourney で生成し、選んでいます。Playground に取り込んだオーナーの作品の元のコードを除き、それ以外は AI（Claude）が制作しています。
 
 | 何 | 誰が |
 |---|---|
 | 画像（情景のイメージ） | オーナーが Midjourney で生成・選定 |
 | 命題（[原則](/principles/overview)のページ） | オーナー |
 | コード・文章・トークン・SVG の図とロゴ | AI（Claude） |
+| Playground の取り込んだ作品（Bubble Net）の元のコード | オーナー（Koon Katakuri）。取り込みと改変は AI（Claude） |
+| Playground の作品のサムネイル | AI（Claude）が作品の描画（コード）から1コマを書き出したもの |
 
 制作は、役割ごとに別の AI が担当します。作る役とレビューする役を分け、進行と課題の管理は指揮役の AI が受け持ちます。各レビューは、指摘と修正の往復を5回までとしています。
 
@@ -50,11 +52,20 @@ Koon Katakuri（GitHub: gamatsume）の個人プロジェクトです。企業�
 | 採否 | レビューを経た成果を採るか、やり直すか |
 | 公開 | サイトと配布物をいつ公開するか |
 
+## 取り込んだ作品
+
+Playground の作品には、オーナーが別に作った作品を取り込んだものがあります。配布物（`dist`）には含めません。
+
+| Playground の作品 | 元の作品 | 作者 |
+|---|---|---|
+| [Bubble Net](/playground/bubble-net) | [kuzira-bubble-net](https://github.com/gamatsume/kuzira-bubble-net) | [Koon Katakuri](https://github.com/gamatsume)（オーナー） |
+
 ## 使ってよい範囲
 
 | 対象 | 条件 |
 |---|---|
 | このデザインシステム（コード・トークン・文章） | [MIT ライセンス](https://github.com/gamatsume/nature-fusion-design-system/blob/main/LICENSE) |
+| Playground の作品 [Bubble Net](/playground/bubble-net) のコード（作者 Koon Katakuri。[kuzira-bubble-net](https://github.com/gamatsume/kuzira-bubble-net) のコミット 19bdb76 から取り込み、このリポジトリで改変した版） | このリポジトリの [MIT ライセンス](https://github.com/gamatsume/nature-fusion-design-system/blob/main/LICENSE)。配布物（`dist`）には含まない |
 | このサイトに含むサードパーティのパッケージ | 各パッケージのライセンス（[一覧](/licenses.txt)） |
 
 ## 免責

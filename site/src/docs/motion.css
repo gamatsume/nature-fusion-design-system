@@ -18,7 +18,7 @@ html:root[data-nf-view-transition]::view-transition-old(doc-vt-page) {
   animation: nf-page-out var(--nf-motion-settle-duration) var(--nf-motion-settle-easing) both;
 }
 html:root[data-nf-view-transition]::view-transition-new(doc-vt-page) {
-  animation: nf-page-in var(--nf-motion-surface-duration) var(--nf-motion-surface-easing) calc(var(--nf-motion-settle-duration) / 2) both;
+  animation: nf-page-in var(--nf-motion-surface-duration) var(--nf-motion-surface-easing) calc(var(--nf-motion-settle-duration) * 0.75) both;
 }
 
 /* shared parts */
