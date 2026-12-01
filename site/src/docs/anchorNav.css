@@ -1,0 +1,10 @@
+/* Anchor Nav sample. Body: the same left edge as the horizontal bar (grid margin) */
+.doc-anchor-gallery__body { min-width: 0; padding-inline: var(--nf-grid-margin); }
+/* from 1024px (orientation auto): the nav beside the sections; its title level with the first section's rule */
+@media (min-width: 1024px) {
+  .doc-anchor-gallery[data-orientation='auto'] { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--nf-space-m); }
+  .doc-anchor-gallery[data-orientation='auto'] .doc-anchor-gallery__body { padding-inline: 0; }
+  .doc-anchor-gallery[data-orientation='auto'] .nf-anchor-nav { margin-block-start: calc(var(--nf-space-l) - var(--nf-space-component-s)); }
+}
+/* the preview clips without becoming a scroll container (sticky follows the page) */
+.doc-preview:has(.doc-anchor-gallery) { overflow: clip; }

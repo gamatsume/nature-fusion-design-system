@@ -2,7 +2,7 @@
 principles: [2]
 from: [/styles/color, /styles/typography]
 aliases: [カレンダー, 月表示]
-revision: 1
+revision: 2
 updated: 2026-12-01
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
@@ -35,13 +35,23 @@ export const code = `
 
 ### 使いどころ
 
-<Usage use={['習慣・記録の月ごとの達成']} avoid={['日付の入力（代わりに日付入力）', '予定の一覧']} />
+<Usage use={['習慣・記録の月ごとの達成']} avoid={['日・期間を選ぶ（代わりに Calendar）', '予定を見る（代わりに Calendar）']} />
 
 ### 関連
 
 | 部品 | 違い |
 |---|---|
 | [Activity Grid](/dashboard/activity-grid) | 長い期間（数か月）の続き具合 |
+| [Calendar](/components/calendar) | 月の送りあり。選べる日の制限（min・max）、期間の選択、予定の点 |
+
+### 使い分け
+
+| 目的 | 部品 |
+|---|---|
+| 記録の濃さ・達成を見る | Date Grid |
+| 長い期間の記録を見る | [Activity Grid](/dashboard/activity-grid) |
+| 日・期間を選ぶ | [Calendar](/components/calendar) |
+| 予定を見る（日ごとの件数・種類） | [Calendar](/components/calendar)（`events`） |
 
 ### 根拠
 
@@ -59,10 +69,10 @@ export const code = `
 | level | 見た目 | 既定の名前 |
 |---|---|---|
 | `full` | 塗り（`--nf-color-data-fill`） | できた |
-| `part` | 輪＋下の方だけ塗り（data。凡例では半分） | 一部 |
+| `part` | 輪＋下から 18% の塗り（data。数字にかからない。凡例では半分） | 一部 |
 | `zero` | 細い輪 | できなかった |
 | なし | 点線の輪 | 記録なし |
-| これから（`today` より後で記録なし） | 印なし・数字だけ（`--nf-color-on-surface-variant`） | これからの日 |
+| これから（`today` より後で記録なし） | 印なし・数字だけ（`--nf-color-on-surface-variant`）。凡例 =「数字だけ＝これからの日」 | これからの日 |
 | 今日 | 外側の輪・太字（記録なしの日は点線の輪を描かない） | 今日・（段階の名前） |
 
 ### 押せる日（onPickDay）
@@ -123,6 +133,7 @@ export const code = `
 | 段階 | 色だけでなく塗り・輪の太さでも区別 | 1.4.1 |
 | 凡例 | `<ul aria-label="凡例">`。印は装飾（`aria-hidden`） | 1.3.1 |
 | 押せる日（`onPickDay` あり） | 表 = `role="grid"`（APG の Grid パターン）。印のある日 = `<button>`（名前 = `dayLabel`）。キー操作は「使い方」の「キーボード（onPickDay あり）」 | 2.1.1・4.1.2 |
+| 大きさ（SP） | 押せる日の当たり = マス全体（列の幅 × 行の高さ、`pointer: coarse`）。`onPickDay` ありの行の高さ = 44px（`--nf-date-grid-row-coarse`、Calendar と同じ）。印 24px。マスは重ならない（2.5.8 の間隔の例外）。日の選択欄（Pager）を並べて置く（使う側） | 2.5.8 |
 | フォーカスの表示 | 押せる日に 2px の outline（`--nf-color-focus-ring`）。今日・選択の輪の外側 | 2.4.7 |
 
 | 使う側 | 定義 |

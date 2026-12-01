@@ -117,6 +117,35 @@
         }
       }
     },
+    "error": {
+      "fill": {
+        "$value": {
+          "light": "{color.40.35}",
+          "dark": "{color.40.75}"
+        },
+        "$description": "Moss: rust red (hue 40) — apart from the moss green (130) and warning (100); the rose of base (10) stood out on the monotone ground."
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.40.98}",
+          "dark": "{color.40.15}"
+        }
+      }
+    },
+    "error-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.40.95}",
+          "dark": "{color.40.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.40.15}",
+          "dark": "{color.40.95}"
+        }
+      }
+    },
     "surface": {
       "fill": {
         "$value": {
@@ -216,7 +245,7 @@
     "outline-variant": {
       "$value": {
         "light": "{color.gray.85}",
-        "dark": "{color.moss-gray.25}"
+        "dark": "{color.moss-gray.35}"
       }
     },
     "inverse-primary": {
@@ -450,7 +479,7 @@
         "$value": "{font-size.11}"
       },
       "line-height": {
-        "$value": "{line-height.145}"
+        "$value": "{line-height.150}"
       },
       "weight": {
         "$value": "{font-weight.400}"
@@ -672,7 +701,7 @@
     },
     "gutter": {
       "$value": {
-        "sp": "{dimension.8}",
+        "sp": "{dimension.12}",
         "tablet": "{dimension.12}",
         "pc": "{dimension.12}"
       }

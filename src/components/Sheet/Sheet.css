@@ -1,0 +1,179 @@
+/* scrim: colour only, half of Dialog's; no blur, the page behind stays readable */
+.nf-sheet__backdrop {
+  position: fixed; inset: 0; z-index: var(--nf-layer-overlay);
+  background: color-mix(in srgb, var(--nf-color-scrim) calc(var(--nf-opacity-scrim) / 2), transparent);
+  transition: opacity var(--nf-motion-swell-duration) var(--nf-motion-swell-easing);
+}
+.nf-sheet__backdrop[data-starting-style],
+.nf-sheet__backdrop[data-ending-style] { opacity: 0; }
+.nf-sheet__backdrop[data-ending-style] {
+  transition-duration: var(--nf-motion-settle-duration);
+  transition-timing-function: var(--nf-motion-settle-easing);
+}
+
+.nf-sheet__viewport {
+  position: fixed; inset: 0; z-index: var(--nf-layer-dialog);
+  display: flex; touch-action: none;
+}
+.nf-sheet__viewport[data-side='bottom'] { align-items: flex-end; justify-content: center; }
+.nf-sheet__viewport[data-side='right'] { justify-content: flex-end; }
+
+.nf-sheet {
+  --nf-sheet-pad: var(--nf-space-component-xl);
+  box-sizing: border-box; position: relative;
+  display: flex; flex-direction: column; min-height: 0;
+  background: var(--nf-color-surface-overlay-fill); color: var(--nf-color-surface-overlay-on-fill);
+  border: 1px solid var(--nf-color-outline-variant);
+  box-shadow: var(--nf-motion-swell-to);
+  font-family: var(--nf-font-family-base);
+  outline: 0; touch-action: none;
+  /* opening = swell */
+  transition-property: transform, box-shadow, opacity;
+  transition-duration: var(--nf-motion-swell-duration);
+  transition-timing-function: var(--nf-motion-swell-easing);
+}
+/* after the opening: detent changes and drag release = surface */
+.nf-sheet[data-entered] {
+  transition-duration: var(--nf-motion-surface-duration);
+  transition-timing-function: var(--nf-motion-surface-easing);
+}
+/* Ocean (the portal carries the theme): a firm spring instead of surface's 16% overshoot.
+   Down to half: sinks 2% past it and floats back. Up to full: no overshoot past the top. */
+[data-theme='ocean'] > .nf-sheet__viewport > .nf-sheet[data-entered][data-detent='half'] { transition-timing-function: var(--nf-sheet-sink-easing); }
+[data-theme='ocean'] > .nf-sheet__viewport > .nf-sheet[data-entered][data-detent='full'] { transition-timing-function: var(--nf-sheet-rise-easing); }
+.nf-sheet[data-swiping] { transition-duration: 0s; user-select: none; }
+/* closing = settle; a fast swipe shortens it (--drawer-swipe-strength, Base UI) */
+.nf-sheet[data-ending-style] {
+  box-shadow: var(--nf-motion-settle-to);
+  transition-duration: calc(var(--nf-motion-settle-duration) * var(--drawer-swipe-strength, 1));
+  transition-timing-function: var(--nf-motion-settle-easing);
+  pointer-events: none;
+}
+.nf-sheet[data-starting-style] { box-shadow: var(--nf-motion-swell-from); }
+
+/* bottom: full height minus the room above; the half detent moves it down (--drawer-snap-point-offset) */
+.nf-sheet[data-side='bottom'] {
+  width: min(100%, var(--nf-sheet-bottom-max-width));
+  height: calc(100dvh - var(--nf-sheet-edge) / 2 - env(safe-area-inset-top));
+  border-bottom: 0;
+  border-radius: var(--nf-shape-corner-l) var(--nf-shape-corner-l) 0 0;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  /* the part below the screen at the half detent: the content ends at the visible edge */
+  padding-bottom: max(0px, calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px)));
+  transform: translateY(calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px)));
+}
+/* surface below the bottom edge: the overshoot and the drag up never show a gap */
+.nf-sheet[data-side='bottom']::after {
+  content: ''; position: absolute; inset-inline: -1px; top: calc(100% - 1px); height: 50dvh;
+  background: inherit; pointer-events: none;
+}
+.nf-sheet[data-side='bottom'][data-starting-style],
+.nf-sheet[data-side='bottom'][data-ending-style] { transform: translateY(100%); padding-bottom: 0; }
+
+/* right: full height */
+.nf-sheet[data-side='right'] {
+  width: min(var(--nf-sheet-width), calc(100vw - var(--nf-sheet-edge)));
+  height: 100dvh;
+  border-right: 0;
+  border-radius: var(--nf-shape-corner-l) 0 0 var(--nf-shape-corner-l);
+  padding-right: env(safe-area-inset-right);
+  transform: translateX(var(--drawer-swipe-movement-x, 0px));
+}
+.nf-sheet[data-side='right'][data-starting-style],
+.nf-sheet[data-side='right'][data-ending-style] { transform: translateX(100%); }
+
+/* grabber: drag handle of the bottom sheet (the strip above the title) */
+.nf-sheet__grabber {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  height: var(--nf-sheet-grabber-area); cursor: grab;
+}
+.nf-sheet[data-swiping] .nf-sheet__grabber { cursor: grabbing; }
+.nf-sheet__grabber-bar {
+  width: var(--nf-sheet-grabber-width); height: var(--nf-sheet-grabber-height);
+  border-radius: var(--nf-shape-corner-full);
+  background: var(--nf-color-outline);
+}
+
+.nf-sheet__header {
+  flex: none; display: flex; align-items: flex-start; gap: var(--nf-space-component-s);
+  padding: var(--nf-sheet-pad) var(--nf-space-component-m) 0 var(--nf-sheet-pad);
+}
+.nf-sheet[data-side='right'] .nf-sheet__header { padding-top: max(var(--nf-sheet-pad), env(safe-area-inset-top)); }
+/* bottom: what the tools overhang above the title stays below the grabber strip */
+.nf-sheet[data-side='bottom'] .nf-sheet__header {
+  padding-top: max(0px, (var(--nf-size-control-m) - var(--nf-typescale-title-lg-size) * var(--nf-typescale-title-lg-line-height)) / 2);
+}
+.nf-sheet__title {
+  flex: 1 1 auto; min-width: 0; margin: 0;
+  font-size: var(--nf-typescale-title-lg-size);
+  line-height: var(--nf-typescale-title-lg-line-height);
+  font-weight: var(--nf-typescale-title-lg-weight);
+}
+/* tools centred on the title's first line; what they overhang goes into the content's top space (header height = title) */
+.nf-sheet__tools {
+  flex: none; display: flex; gap: var(--nf-space-component-xs);
+  margin-block: calc((var(--nf-typescale-title-lg-size) * var(--nf-typescale-title-lg-line-height) - var(--nf-size-control-m)) / 2);
+}
+.nf-sheet__tool {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  width: var(--nf-size-control-m); height: var(--nf-size-control-m); padding: 0;
+  border: 0; border-radius: var(--nf-shape-corner-full); background: none;
+  color: var(--nf-color-on-surface-variant); cursor: pointer;
+  transition: background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
+}
+.nf-sheet__tool:hover { background: color-mix(in srgb, var(--nf-color-surface-overlay-on-fill) 8%, transparent); }
+.nf-sheet__tool:active { background: color-mix(in srgb, var(--nf-color-surface-overlay-on-fill) 12%, transparent); }
+.nf-sheet__tool:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+
+/* only the content scrolls; header and footer stay */
+.nf-sheet__content {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: auto;
+  /* title → first item = m (Dialog) */
+  padding: var(--nf-space-component-m) var(--nf-sheet-pad) var(--nf-sheet-pad);
+  font-size: var(--nf-typescale-body-md-size);
+  line-height: var(--nf-typescale-body-md-line-height);
+}
+.nf-sheet__content:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }
+.nf-sheet:not(:has(.nf-sheet__footer)) .nf-sheet__content {
+  padding-bottom: max(var(--nf-sheet-pad), env(safe-area-inset-bottom));
+}
+.nf-sheet__description { margin: 0; color: var(--nf-color-on-surface-variant); }
+/* flow-root: the children's margins stay inside */
+.nf-sheet__body { display: flow-root; }
+.nf-sheet__body > :first-child { margin-top: 0; }
+.nf-sheet__body > :last-child { margin-bottom: 0; }
+.nf-sheet__description + .nf-sheet__body { margin-top: var(--nf-space-component-l); }
+.nf-sheet__footer {
+  flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--nf-space-component-s);
+  padding: var(--nf-space-component-m) var(--nf-sheet-pad) max(var(--nf-space-component-m), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--nf-color-outline);
+}
+
+/* reduced motion: appears and leaves in place (fade only); detent changes jump */
+@media (prefers-reduced-motion: reduce) {
+  .nf-sheet { transition-property: opacity; }
+  .nf-sheet[data-side][data-starting-style],
+  .nf-sheet[data-side][data-ending-style] {
+    transform: translateY(calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px)));
+    opacity: 0;
+  }
+  .nf-sheet[data-side='right'][data-starting-style],
+  .nf-sheet[data-side='right'][data-ending-style] { transform: none; }
+  .nf-sheet[data-side='bottom'][data-starting-style],
+  .nf-sheet[data-side='bottom'][data-ending-style] {
+    padding-bottom: max(0px, calc(var(--drawer-snap-point-offset, 0px)));
+  }
+}
+
+/* touch: tools and footer buttons hit area >= 44px (invisible) */
+@media (pointer: coarse) {
+  .nf-sheet__tool::before,
+  .nf-sheet__footer > :is(button, a, .nf-button)::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100%, 44px); height: max(100%, 44px);
+  }
+  .nf-sheet__footer > :is(button, a, .nf-button) { position: relative; }
+  /* tools sit 44px apart so the hit areas do not overlap */
+  .nf-sheet__tools { gap: max(var(--nf-space-component-xs), 44px - var(--nf-size-control-m)); }
+}

@@ -13,3 +13,11 @@
   display: inline-block; width: 16px; height: 16px; margin-left: var(--nf-space-component-xs); vertical-align: -0.15em;
   width: clamp(16px, round(down, 1em - 1px, 4px), 20px); height: clamp(16px, round(down, 1em - 1px, 4px), 20px);
 }
+
+/* touch: in running text the link box reaches about 25px top to bottom (2.5.8: inline targets are sized by the
+   line). Text with a link gets lines of 27px or more, so boxes on two lines never overlap.
+   A link on its own (an actions row) gets a 44px area from its container. */
+@media (pointer: coarse) {
+  .nf-link { padding-block: calc((24.5px - 1.15em) / 2); }
+  :is(p, li, dd, td):has(> .nf-link), .nf-checklist__item:has(.nf-link) { line-height: max(1lh, 27px); }
+}

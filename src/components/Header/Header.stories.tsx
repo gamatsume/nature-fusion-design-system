@@ -20,7 +20,10 @@ const meta = {
     navigation: <Navigation items={items} />,
     skipTo: '#main',
   },
-  argTypes: { variant: { control: 'inline-radio', options: [undefined, 'standard', 'ocean'] } },
+  argTypes: {
+    variant: { control: 'inline-radio', options: [undefined, 'standard', 'ocean'] },
+    menu: { control: 'inline-radio', options: ['responsive', 'always'] },
+  },
 } satisfies Meta<typeof Header>;
 export default meta;
 
@@ -34,3 +37,23 @@ export const DrawerActions: Story = {
   args: { drawerActions: <Button>予約する</Button> },
   globals: { viewport: { value: 'sp' } },
 };
+
+const whaleItems = [
+  { label: 'トップ', href: '#top' },
+  { label: '研究', href: '#research', current: true },
+  { label: '個体の図鑑', href: '#whales' },
+  { label: 'ツアー', href: '#tours' },
+  { label: '財団について', href: '#about' },
+];
+/** menu="always": menu button at every width, full-screen menu (a multi-page Ocean site). */
+export const MenuAlways: Story = {
+  args: {
+    menu: 'always',
+    logo: <a href="#top">Whale Song</a>,
+    navigation: <Navigation items={whaleItems} />,
+    drawerActions: <Button>ツアーを予約</Button>,
+  },
+  globals: { theme: 'ocean' },
+};
+export const MenuAlwaysSP: Story = { ...MenuAlways, globals: { theme: 'ocean', viewport: { value: 'sp' } } };
+export const MenuAlwaysMoss: Story = { args: { ...MenuAlways.args, variant: 'standard' }, globals: { theme: 'moss' } };

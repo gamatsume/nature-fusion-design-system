@@ -14,6 +14,9 @@
   --site-header-h: 64px;
   --site-sidebar-w: 240px;
   --site-toc-w: 200px;
+  /* doc tables (not samples): same size in every Theme (Moss body-sm = 12px is too small for long definitions) */
+  --site-doc-table-size: 0.875rem;
+  --site-doc-table-pad: 8px;
 }
 /* Dark: page = surface (flat, separated by borders); code = container instead of inverse */
 [data-mode='dark'] {
@@ -48,6 +51,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 
 .site-skip {
   position: absolute; left: var(--nf-space-3xs); top: -100px;
+  /* shown on focus: a 44px target */
+  display: inline-flex; align-items: center; min-height: 44px;
   background: var(--site-accent); color: var(--nf-color-primary-on-fill); padding: var(--nf-space-3xs) var(--nf-space-2xs);
   z-index: 100;
 }
@@ -490,8 +495,11 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .doc-coming-soon p { margin: var(--nf-space-4xs) 0 0; }
 
 .doc-preview { margin: var(--nf-space-xs) 0; border: 1px solid var(--site-border); border-radius: 12px; overflow: hidden; }
+/* a Header inside a preview is not the page's header: headings keep their own scroll-margin-top */
+:root:has(.doc-preview .nf-header) { scroll-padding-top: auto; }
+/* samples 12px apart or more (Moss space-2xs = 8: Panels stacked in a sample stay apart, density floor D1) */
 .doc-preview__stage {
-  display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-2xs);
+  display: flex; flex-wrap: wrap; align-items: center; gap: max(var(--nf-space-2xs), 12px);
   padding: var(--nf-space-s); background: var(--site-surface);
 }
 .site-main .doc-preview__code { margin: 0; border-radius: 0; }
@@ -503,9 +511,13 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .doc-dodont [data-kind='dont'] { border-color: var(--nf-color-error-fill); }
 
 .doc-table-wrap { overflow-x: auto; margin: var(--nf-space-2xs) 0; }
-.doc-table { border-collapse: collapse; width: 100%; font-size: var(--nf-typescale-body-sm-size); }
+.doc-table {
+  border-collapse: collapse; width: 100%;
+  font-size: max(var(--nf-typescale-body-sm-size), var(--site-doc-table-size));
+  line-height: max(var(--nf-typescale-body-sm-line-height), 1.6);
+}
 .doc-table th, .doc-table td {
-  text-align: left; padding: var(--nf-space-3xs) var(--nf-space-component-m);
+  text-align: left; padding: max(var(--nf-space-3xs), var(--site-doc-table-pad)) max(var(--nf-space-component-m), var(--site-doc-table-pad));
   border-bottom: 1px solid var(--site-border); white-space: nowrap;
 }
 /* cells wrap at spaces / between Japanese characters; code (names, values) stays on one line */
@@ -522,14 +534,16 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .doc-spacing-bar { display: inline-block; max-width: 120px; height: 12px; background: var(--nf-color-tertiary-fill); border-radius: 2px; vertical-align: middle; }
 
 .doc-type-scale { display: grid; grid-template-columns: max-content minmax(0, 1fr); min-width: 0; overflow: hidden; }
-.doc-type-scale__meta { display: flex; flex-direction: column; align-items: flex-start; gap: var(--nf-space-component-xs); }
-.doc-type-scale__use { color: var(--site-muted); font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height); max-width: 16em; }
+/* name and values on one line, the note under them */
+.doc-type-scale__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--nf-space-component-xs) var(--nf-space-component-m); max-width: 22em; }
+.doc-type-scale__use { color: var(--site-muted); font-size: max(var(--nf-typescale-label-sm-size), 0.75rem); line-height: var(--nf-typescale-label-sm-line-height); }
+.doc-type-scale__use:nth-child(n + 3) { flex-basis: 100%; }
 .doc-type-scale__row {
   grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline;
-  gap: var(--nf-space-2xs); padding: var(--nf-space-3xs) 0;
+  gap: var(--nf-space-2xs); padding: max(var(--nf-space-3xs), var(--site-doc-table-pad)) 0;
   border-bottom: 1px solid var(--site-border); overflow: hidden;
 }
-.doc-type-scale__sample { min-width: 0; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.doc-type-scale__sample { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: clip; }
 .doc-type-scale--theme {
   margin: var(--nf-space-2xs) 0; padding: 0 var(--nf-space-component-l); border-radius: var(--nf-shape-corner-s);
   background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
@@ -685,6 +699,11 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   .doc-table[data-stack] .doc-cell { min-width: 0; overflow-wrap: anywhere; }
   .doc-table [data-only='pc'] { display: none !important; }
   .doc-table[data-stack] tr > :first-child:nth-last-child(2) { width: auto; }
+  /* two columns (key / value): the key as the row's heading, the value under it; no repeated column labels */
+  .doc-table[data-stack] tr:has(> :first-child:nth-last-child(2)) { grid-template-columns: minmax(0, 1fr); row-gap: var(--nf-space-component-xs); }
+  .doc-table[data-stack] tr > :first-child:nth-last-child(2)::before,
+  .doc-table[data-stack] tr > :last-child:nth-child(2)::before { content: none; }
+  .doc-table[data-stack] tr > :first-child:nth-last-child(2) .doc-cell { font-weight: 600; }
   .doc-color-group tr:not(:last-child) { border-bottom: 0; padding-bottom: 0; }
 }
 
@@ -1013,3 +1032,41 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .site-main .doc-heading-row > .doc-heading { margin: 0; min-width: 0; }
 .doc-heading__anchor:hover { color: var(--site-accent); }
 .doc-heading__anchor:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
+
+/* Motion table (theme pages): fixed sample / name columns, one line each */
+.doc-motion-table .doc-motion { white-space: nowrap; }
+.doc-motion-table .doc-motion .nf-button { flex-shrink: 0; white-space: nowrap; }
+.doc-motion-table td[data-label='名前'] .doc-lines { white-space: nowrap; }
+@media (min-width: 1024px) {
+  .doc-motion-table td[data-label='見本'] { width: 1%; }
+  .doc-motion-table td[data-label='名前'] { width: 7em; }
+}
+/* one sample with its name (several samples in one Preview): name → sample 4px, samples 12px+ apart */
+.doc-sample { display: flex; flex-direction: column; align-items: flex-start; gap: var(--nf-space-component-xs); margin: 0; }
+.doc-sample__caption { color: var(--site-muted); font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height); }
+
+/* ---------- touch (pointer: coarse): 44px targets (Accessibility「SP の当たり判定」) ---------- */
+@media (pointer: coarse) {
+  /* the frame: logo, menu, footer, lineage */
+  .site-logo, .site-footer__link { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-menu-button { min-height: 44px; }
+  .site-sections .site-sections__link, .site-sections__pages a { display: flex; align-items: center; min-height: 44px; }
+  .site-sections__quick a { min-width: 44px; }
+  .site-footer { row-gap: 0; }
+  .doc-lineage a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .doc-playground-link a { display: inline-flex; align-items: center; min-height: 44px; }
+  .doc-details > summary { display: flex; align-items: center; min-height: 44px; padding-block: 0; }
+  /* links on their own in a sample or a row of actions */
+  :is(.home-scene__actions, .doc-preview__stage) > .nf-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+  /* a short link in a sentence: 5px of room on each side (the box reaches 24px across) */
+  .site-main :is(p, li, dd, figcaption, .doc-cell) > a:not([class]) { padding-inline: 5px; }
+  /* links in running text and table cells (2.5.8 inline): the box reaches about 25px (the lines stay) */
+  .site-main :is(p, li, dd, figcaption, .doc-cell) > a:not([class]) { padding-block: calc((24.5px - 1.15em) / 2); }
+  .site-main :is(p, li, dd, figcaption):has(> a:not([class])) { line-height: max(1lh, 27px); }
+  /* a short link stays on one line (a broken one leaves a sliver under 24px) */
+  .site-main :is(p, li, dd, figcaption) > a:not([class]) { white-space: nowrap; }
+  /* table cells with links: lines 28px apart, so the boxes of links on two lines do not overlap */
+  .doc-cell:has(> a) { line-height: max(1lh, 28px); }
+  /* a cell with one link and no other text: the link is a 44px target */
+  .site-main .doc-cell[data-link] > a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0; margin: 0; }
+}

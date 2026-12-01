@@ -1,0 +1,126 @@
+/*
+ * AnchorNav. Horizontal = a scrolling bar (sp); vertical = a list beside the content (pc).
+ * orientation="auto": horizontal under 1024px, vertical from 1024px (the vertical rules are written twice for that).
+ * --nf-anchor-nav-top: offset of the sticky position (e.g. var(--nf-header-height) under a sticky Header). Default 0.
+ */
+.nf-anchor-nav {
+  box-sizing: border-box; min-width: 0;
+  font-family: var(--nf-font-family-base);
+  font-size: var(--nf-typescale-label-lg-size); line-height: var(--nf-typescale-label-lg-line-height);
+  color: var(--nf-color-on-surface-variant);
+}
+.nf-anchor-nav[data-sticky] { position: sticky; top: var(--nf-anchor-nav-top, 0px); z-index: var(--nf-layer-sticky); }
+.nf-anchor-nav__title {
+  display: none; margin: 0 0 var(--nf-space-component-s);
+  font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height);
+  font-weight: var(--nf-font-weight-bold); letter-spacing: var(--nf-letter-spacing-wider); text-transform: uppercase;
+}
+.nf-anchor-nav__list { list-style: none; margin: 0; padding: 0; }
+.nf-anchor-nav__link {
+  position: relative; box-sizing: border-box; display: flex; align-items: center;
+  color: inherit; text-decoration: none;
+  transition: color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
+}
+.nf-anchor-nav__link:hover { color: var(--nf-color-surface-on-fill); }
+.nf-anchor-nav__link[aria-current] { color: var(--nf-color-surface-on-fill); font-weight: var(--nf-font-weight-bold); }
+/* the current mark: a bar on the track (bottom = horizontal, start = vertical) */
+.nf-anchor-nav__link::after {
+  content: ''; position: absolute; inset: auto 0 0 0; height: var(--nf-size-indicator);
+  background: var(--nf-color-primary-fill);
+  border-radius: var(--nf-size-indicator) var(--nf-size-indicator) 0 0;
+  transform: scaleX(0);
+  transition: transform var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
+}
+.nf-anchor-nav__link[aria-current]::after { transform: none; }
+.nf-anchor-nav__link:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; border-radius: var(--nf-shape-corner-xs); }
+
+/* horizontal (default) */
+.nf-anchor-nav {
+  background: var(--nf-color-surface-fill);
+  border-block-end: 1px solid var(--nf-color-outline-variant);
+}
+.nf-anchor-nav__list {
+  display: flex; gap: var(--nf-space-component-xs);
+  /* the first item's text starts at the grid margin */
+  padding-inline: calc(var(--nf-grid-margin) - var(--nf-space-component-s));
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  /* an edge fades only while the list continues that way (data-more-start / -end, set from the scroll position) */
+  --nf-anchor-nav-solid: var(--nf-color-surface-on-fill);
+  mask-image: linear-gradient(
+    to right,
+    var(--nf-anchor-nav-fade-start, var(--nf-anchor-nav-solid)),
+    var(--nf-anchor-nav-solid) var(--nf-grid-margin),
+    var(--nf-anchor-nav-solid) calc(100% - var(--nf-grid-margin)),
+    var(--nf-anchor-nav-fade-end, var(--nf-anchor-nav-solid))
+  );
+}
+.nf-anchor-nav__list[data-more-start] { --nf-anchor-nav-fade-start: transparent; }
+.nf-anchor-nav__list[data-more-end] { --nf-anchor-nav-fade-end: transparent; }
+.nf-anchor-nav__list::-webkit-scrollbar { display: none; }
+.nf-anchor-nav__item { flex: none; }
+.nf-anchor-nav__link {
+  min-height: var(--nf-size-control-item);
+  padding-inline: var(--nf-space-component-s);
+  white-space: nowrap;
+}
+
+/* vertical */
+.nf-anchor-nav[data-orientation='vertical'] {
+  inline-size: var(--nf-anchor-nav-width); max-inline-size: 100%;
+  background: none; border: 0;
+}
+.nf-anchor-nav[data-orientation='vertical'][data-sticky] {
+  align-self: start; max-block-size: calc(100vh - var(--nf-anchor-nav-top, 0px)); overflow-y: auto; overscroll-behavior: contain;
+  padding-block: var(--nf-space-component-s);
+}
+.nf-anchor-nav[data-orientation='vertical'] .nf-anchor-nav__title { display: block; }
+.nf-anchor-nav[data-orientation='vertical'] .nf-anchor-nav__list {
+  display: block; padding: 0; overflow: visible; mask-image: none;
+  border-inline-start: 1px solid var(--nf-color-outline-variant);
+}
+.nf-anchor-nav[data-orientation='vertical'] .nf-anchor-nav__link {
+  min-height: 0; white-space: normal; word-break: auto-phrase;
+  padding: var(--nf-space-component-xs) var(--nf-space-component-m);
+}
+.nf-anchor-nav[data-orientation='vertical'] [data-level='3'] .nf-anchor-nav__link { padding-inline-start: var(--nf-space-component-xl); }
+.nf-anchor-nav[data-orientation='vertical'] .nf-anchor-nav__link::after {
+  inset: 0 auto 0 -1px; width: var(--nf-size-indicator); height: auto; transform: scaleY(0);
+  border-radius: 0 var(--nf-size-indicator) var(--nf-size-indicator) 0;
+}
+.nf-anchor-nav[data-orientation='vertical'] .nf-anchor-nav__link[aria-current]::after { transform: none; }
+
+@media (min-width: 1024px) {
+  .nf-anchor-nav[data-orientation='auto'] {
+    inline-size: var(--nf-anchor-nav-width); max-inline-size: 100%;
+    background: none; border: 0;
+  }
+  .nf-anchor-nav[data-orientation='auto'][data-sticky] {
+    align-self: start; max-block-size: calc(100vh - var(--nf-anchor-nav-top, 0px)); overflow-y: auto; overscroll-behavior: contain;
+    padding-block: var(--nf-space-component-s);
+  }
+  .nf-anchor-nav[data-orientation='auto'] .nf-anchor-nav__title { display: block; }
+  .nf-anchor-nav[data-orientation='auto'] .nf-anchor-nav__list {
+    display: block; padding: 0; overflow: visible; mask-image: none;
+    border-inline-start: 1px solid var(--nf-color-outline-variant);
+  }
+  .nf-anchor-nav[data-orientation='auto'] .nf-anchor-nav__link {
+    min-height: 0; white-space: normal; word-break: auto-phrase;
+    padding: var(--nf-space-component-xs) var(--nf-space-component-m);
+  }
+  .nf-anchor-nav[data-orientation='auto'] [data-level='3'] .nf-anchor-nav__link { padding-inline-start: var(--nf-space-component-xl); }
+  .nf-anchor-nav[data-orientation='auto'] .nf-anchor-nav__link::after {
+    inset: 0 auto 0 -1px; width: var(--nf-size-indicator); height: auto; transform: scaleY(0);
+    border-radius: 0 var(--nf-size-indicator) var(--nf-size-indicator) 0;
+  }
+  .nf-anchor-nav[data-orientation='auto'] .nf-anchor-nav__link[aria-current]::after { transform: none; }
+}
+
+/* touch: every link is at least 44px high, even where a Theme makes the control size smaller (same as Tabs) */
+@media (pointer: coarse) {
+  .nf-anchor-nav[data-orientation] .nf-anchor-nav__link { min-height: max(var(--nf-size-control-item), 44px); min-width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-anchor-nav__link, .nf-anchor-nav__link::after { transition: none; }
+}
+:root[data-motion='paused'] .nf-anchor-nav__link,
+:root[data-motion='paused'] .nf-anchor-nav__link::after { transition: none; }

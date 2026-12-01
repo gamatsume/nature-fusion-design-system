@@ -54,3 +54,10 @@
 .nf-prose :is(th, td) { padding: var(--nf-space-component-xs) var(--nf-space-component-m); border-bottom: 1px solid var(--nf-color-outline-variant); text-align: left; }
 .nf-prose th { color: var(--nf-color-on-surface-variant); font-weight: var(--nf-typescale-label-sm-weight); }
 .nf-prose img { max-width: 100%; height: auto; border-radius: var(--nf-shape-control); }
+
+/* touch: a link in the text reaches about 25px top to bottom (2.5.8 inline); lines with a link are 27px or more,
+   so boxes on two lines do not overlap (same as Link) */
+@media (pointer: coarse) {
+  .nf-prose a { padding-block: calc((24.5px - 1.15em) / 2); }
+  .nf-prose :is(p, li, dd, td):has(> a) { line-height: max(1lh, 27px); }
+}

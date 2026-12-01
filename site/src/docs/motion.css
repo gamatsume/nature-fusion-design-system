@@ -168,3 +168,10 @@ html:root[data-nf-view-transition]::view-transition-new(doc-vt-page) {
 .doc-motion-compare .doc-motion__stage[data-motion='swell'] .doc-motion__ghost { translate: 0 var(--nf-motion-swell-distance); }
 .doc-motion-compare .doc-motion__stage[data-motion='current'] .doc-motion__ghost { border-radius: var(--nf-shape-corner-full); }
 .doc-motion-compare__label { font-size: var(--nf-typescale-label-md-size); color: var(--nf-color-on-surface-variant); }
+
+/* touch: the page's anchors are 44px targets; rows of sample buttons 8px apart (their 44px areas do not overlap) */
+@media (pointer: coarse) {
+  .doc-pattern-anchors a { min-height: 44px; min-width: 44px; }
+  .doc-pattern-anchors { row-gap: 0; }
+  .doc-pattern__controls { row-gap: max(var(--nf-space-component-s), 44px - var(--nf-size-control-s)); }
+}

@@ -46,3 +46,8 @@
 .nf-select__item[data-disabled] { color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed; }
 .nf-select__item-indicator { grid-column: 1; display: flex; }
 .nf-select__item > :last-child { grid-column: 2; }
+
+/* touch: every option is at least 44px tall */
+@media (pointer: coarse) {
+  .nf-select__item { min-height: max(var(--nf-size-control-item), 44px); }
+}

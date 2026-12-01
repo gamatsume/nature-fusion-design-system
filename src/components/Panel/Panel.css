@@ -26,7 +26,7 @@
   line-height: var(--nf-typescale-body-sm-line-height);
   font-variant-numeric: tabular-nums;
 }
-.nf-panel__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-component-xs); margin-left: auto; min-width: 0; max-width: 100%; }
+.nf-panel__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-component-s); margin-left: auto; min-width: 0; max-width: 100%; }
 .nf-panel__body { min-width: 0; }
 .nf-panel__body > :first-child { margin-top: 0; }
 .nf-panel__body > :last-child { margin-bottom: 0; }
@@ -49,10 +49,11 @@
   font-weight: var(--nf-typescale-title-lg-weight);
 }
 
-/* quiet: no frame, on the page background; muted title */
+/* quiet: no fill, on the page background; hairlines above and below mark its extent; muted title */
 .nf-panel[data-emphasis='quiet'] {
-  background: transparent; border-color: transparent;
-  padding-inline: var(--nf-space-component-s);
+  background: transparent; border-color: var(--nf-color-outline-variant) transparent; border-radius: 0;
+  /* the text lines up with the content of the panels beside it (Moss: 12px, D2) */
+  padding-inline: var(--nf-space-component-l);
 }
 .nf-panel[data-emphasis='quiet'] .nf-panel__title {
   color: var(--nf-color-on-surface-variant);
@@ -62,7 +63,7 @@
 }
 
 /* empty, inline: one line */
-.nf-panel[data-empty='inline'] { padding-block: var(--nf-space-component-m); }
+.nf-panel[data-empty='inline'] { padding-block: var(--nf-space-component-l); } /* Moss: 12px (D2) */
 .nf-panel__empty { flex: 1 1 auto; }
 .nf-panel[data-empty='inline'] .nf-panel__empty .nf-empty-state__message {
   font-size: var(--nf-typescale-body-sm-size);
@@ -71,3 +72,12 @@
 
 /* Tabs inside a panel: the panel already pads */
 .nf-panel__body > .nf-tabs > .nf-tabs__panel { padding: var(--nf-space-component-m) 0 0; }
+
+/* touch: a link or button in the actions is a 44 × 44px target — an invisible area; the row keeps its height */
+@media (pointer: coarse) {
+  .nf-panel__actions > :is(a, .nf-link) { position: relative; padding-block: 0; }
+  .nf-panel__actions > :is(a, .nf-link)::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100%, 44px); height: max(100%, 44px);
+  }
+}

@@ -10,14 +10,18 @@ description: Nature Fusion Design System の制作役の手順。指揮官の指
 - `CLAUDE.md`、`WRITING_RULES.md` に従う。
 - トークンは `tokens/**/*.json` だけを編集 → `npm run tokens`。生成物 `src/tokens/*` は触らない。
 - 色・余白・文字・角丸はセマンティックトークン（`--nf-*`）だけを使う。`--nf-ref-*` と生の値は使わない。
-  - 例外：1px / 2px の線、outline-offset、アイコンサイズ。操作部品の高さは `--nf-size-control-s / -m / -item`
+  - 例外：1px / 2px の線、outline-offset、アイコンサイズ、触れる大きさ（Navigation の項目 48・Carousel の前後ボタン 48 × 48・Footer のリンク 36・AppHeader の道具の当たり 44。Moss でも縮めない）。操作部品の高さは `--nf-size-control-s / -m / -item`
   - 例外：`@media` の幅（breakpoint と同値。CSS 変数を使えない）、Effect の模様の内部値（点の半径・タイルの寸法・位相）、Effect の強さ・倍率・揺らぎ、Hero のマスクの位置
   - 例外（Playground：`site/src/playground`）：レイアウト寸法（カード・パネルの幅、プレビュー・ペインの高さ、文字の列の幅、sticky のステージの高さ）。`playground.css` 冒頭の `--pg-*` にまとめる
 - 例外（デモ・装飾：`site/src/demos`）：vw によるレイアウト、keyframes の移動量、装飾 SVG の寸法・不透明度、マスクの `#000`、装飾マークの寸法、`color-mix()` の混合率、行長（`max-width` の em）、em による列幅・字下げ、下線のオフセット（`text-underline-offset`）、`vh`、スクロール連動アニメーションの `linear`、0s の切り替え。アニメーションの時間と緩急は motion トークンから計算する（例：`calc(var(--nf-motion-swell-duration) * 48)`）
 - 字間は `--nf-letter-spacing-*`（tight / normal / wide / wider / widest）
 - 1つの部品だけの寸法は component の層：`tokens/component/<name>.json` → `--nf-<name>-<prop>`。新しい部品も同じ
   - 例：`"accordion": { "height": { "$value": "{dimension.56}" } }` → `--nf-accordion-height`。その部品の CSS だけで使う
-  - 値は semantic を参照する。当たるものがないときだけ `{dimension.*}` か生の値（em・端数）。semantic から component は参照しない
+  - 例外：`--nf-header-height` は、sticky の Header の下に来るもの（ほかの部品・ページ）も参照してよい
+  - 部品の動きの値（easing。例：`"sink-easing": { "$type": "cubicBezier", "$value": "{easing.spring-firm}" }`）も component に置いてよい。Theme ごとの使い分けは部品の CSS で行う
+  - 値は Primitive（`{dimension.*}`・`{easing.*}`）か生の値（em・端数・線と細部の px）。semantic は Theme が上書きするので参照しない（部品の寸法を Theme で変えない）。Theme に合わせて変えたい寸法は `size-*` に置く
+  - semantic から component は参照しない。Theme は component を上書きしない（`npm run tokens` がエラーにする）
+  - トークンではない部品内の変数（`--nf-activity-grid-cell`・`--nf-media-fit` など、部品の CSS の中で状態ごとに切り替える値）は `tokens/` に置かない
 - コンポーネント間で共有する寸法は `--nf-size-*`（`tokens/semantic/size.json`）：control-s / control-m / control-item / indicator / drawer-width / dialog-width / hero-height / hero-max-height / footer-column-min / effect-*。余白は `--nf-space-*`（レイアウト）と `--nf-space-component-*`（部品の中）
 - 素材（半透明＋ぼかし＋光の縁）は `--nf-material-*`（`tokens/semantic/material.json`）：blur / opacity / edge / scrim-blur。使ってよいのは操作の層（Header・AppHeader・Dialog・Sheet・Toast・Popover）だけ。本文の面には使わない
 - 情景の色（トップ・Theme のページの絵）は `--nf-color-scene-*`

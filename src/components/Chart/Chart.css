@@ -6,7 +6,7 @@
   line-height: var(--nf-typescale-body-sm-line-height);
 }
 .nf-bar-chart__columns {
-  display: flex; align-items: stretch; gap: 2px;
+  display: flex; align-items: stretch; gap: var(--nf-space-component-xs);
   border-bottom: 1px solid var(--nf-color-outline-variant);
 }
 .nf-bar-chart__column { position: relative; flex: 1 1 0; min-width: 2px; }

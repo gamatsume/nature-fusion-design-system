@@ -57,7 +57,7 @@ import { MossSample } from '../../docs/dashboard';
 | 縞 | `--nf-color-table-stripe` | ゼブラの表の偶数行（面より一段上） |
 | リンク | `--nf-color-primary-fill` + 下線 | アクセントと同じ緑。区別は下線 |
 | フォーカス | `--nf-color-focus-ring` | 全コンポーネントの `:focus-visible` |
-| 状態 | `--nf-color-error-*` / `--nf-color-warning-*` | 期限切れ / 期限間近（warning = 黄土の 100） |
+| 状態 | `--nf-color-error-*` / `--nf-color-warning-*` | 期限切れ・失敗 / 期限間近（error = 錆の赤の 40、light 40-35 / dark 40-75。warning = 黄土の 100） |
 
 <ThemeTokenTable theme="moss" group="color" />
 
@@ -72,6 +72,33 @@ Base との差がある行。
 | 見出し | 21〜32px | 15 / 16 / 18 / 20 / 24px |
 | 行間 | 1.2 / 1.4 / 1.5 / 1.7 | 1.2 / 1.3 / 1.4 / 1.45 / 1.5 / 1.6 |
 | Button の角丸 | full | 6 |
+
+### Moss の密度の下限
+
+箱 = 要素の `getBoundingClientRect`。
+
+| # | 対象 | 下限 | 測り方 |
+|---|---|---|---|
+| A1 | 本文の行間（2行以上になる文） | 1.5 | line-height ÷ font-size |
+| A2 | ラベル・見出し（1行） | 1.3 | 同上 |
+| A3 | 数字・display（1行の大きな数字） | 1.2 | 同上 |
+| B1 | ラベルと値（縦に積む） | 4px | ラベルの箱の下端 → 値の箱の上端 |
+| B2 | ラベルと値（横に並べる） | 6px（Tag の中は 4px） | 箱の右端 → 箱の左端 |
+| B3 | 横並びのラベルと値が折り返したときの行の間 | 4px | 箱の間（縦） |
+| C1 | 部品の中で強く関係する要素（見出し → 補足、文 → タグ、値 → メーター・注記、図 → 凡例） | 4px | 箱の間 |
+| C2 | 部品の中で並ぶ項目（リストの行・凡例の項目・ボタンどうし） | 6px | 箱の間 |
+| C3 | 凡例・ラベルの組どうし | 組の中の間の2倍。折り返しの行の間 > 組の中の間 | 箱の間 |
+| C4 | データの印どうし（ActivityGrid のマス・BarChart の棒・Calendar の点） | 2px | 箱の間 |
+| C5 | 日付の印の行（DateGrid の丸） | 6px | 印の下端 → 次の行の印の上端 |
+| D1 | ブロック（Panel）の間 | 12px（全幅）。Panel の中の要素の間（8px）より広い | 枠の間 |
+| D2 | Panel の内側の余白 | 12px | padding |
+| D3 | SP で2段に折り返す帯（App Header の題の行 → ナビの行） | 8px | 行の箱の間 |
+| E1 | 表の本文の行 | 高さ 32px・文字の上下 8px | 行の高さ・padding ＋ 行間の半分 |
+| E2 | 表の見出しの行 | 高さ 28px・文字の上下 6px | 同上 |
+| F1 | アイコン（14px 以下）と文字 | 4px | アイコンの箱 → 文字の箱 |
+| F2 | アイコン（16px 以上）と文字 | 6px | 同上 |
+
+値はすべて Moss の段（2・4・6・8・12・16）。
 
 ### Typescale
 

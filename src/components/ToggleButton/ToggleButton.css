@@ -20,3 +20,10 @@
 /* pressed sits above its neighbours (its outline shows on both sides) */
 .nf-toggle-button-group > .nf-toggle-button[data-pressed] { position: relative; z-index: 1; }
 .nf-toggle-button-group > .nf-toggle-button:focus-visible { position: relative; z-index: 2; }
+
+/* touch: a joined group has no room around its buttons, so each button itself is 44 × 44px or more
+   (a lone toggle button: the invisible area of Button.css) */
+@media (pointer: coarse) {
+  /* 48: the joined 1px edges (and the raised pressed button) cover a little of each neighbour */
+  .nf-toggle-button-group > .nf-toggle-button { min-height: 48px; min-width: 48px; }
+}

@@ -26,7 +26,7 @@ import { PageHeader } from '../../docs';
 | 枠線・フォーカスリング | 3:1 以上 | 1.4.11 |
 | キーボード操作・フォーカス管理・ARIA | [Base UI](https://base-ui.com) に準拠。Base UI にないものだけ独自に追加 | 2.1.1・2.4.3・4.1.2 |
 | フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-primary-fill`）、offset 2px | 2.4.7 |
-| フォーカスが隠れない | 固定のヘッダー（[App Header](/dashboard/app-header) の `sticky`）= ルートに `scroll-padding-top`（ヘッダーの高さ + 余白） | 2.4.11 |
+| フォーカスが隠れない | 固定のヘッダー（[Header](/components/header)・[App Header](/dashboard/app-header) の `sticky`）= ルートに `scroll-padding-top`（ヘッダーの高さ + 余白） | 2.4.11 |
 | 文字の大きさ | `rem` | 1.4.4 |
 | 状態の表し方 | 色だけに頼らない（形・塗り・文字を併用） | 1.4.1 |
 | 動き | `prefers-reduced-motion: reduce` で移動距離 0・100ms（[Motion](/styles/motion#prefers-reduced-motion-と一時停止)） | 2.3.3（AAA） |
@@ -58,7 +58,7 @@ import { PageHeader } from '../../docs';
 | `check:effects` | 全 Effect の既定値・プリセット × Playground の全背景 | Effect を重ねた本文の列（Effect を 15% に弱める）での、見出し・本文のコントラスト 4.5:1 |
 | `check:theme-nesting` | 全 Theme × Mode × 入れ子 | 入れ子の中の色トークンの計算値 = 期待する Theme × Mode の値 |
 | `check:pages` | ドキュメントの全ページ・デモ | 描画時のエラー0、h2・h3 に重ならない id |
-| 当たり判定（375px・`pointer: coarse`） | 全操作要素 | 準備中 |
+| `check:tap-targets` | 全ページ × 全 Theme、幅 375px・`pointer: coarse`。開いて出る要素（Dialog・Sheet・メニュー・Select・Tooltip・Toast）も | 全操作要素の当たり判定（`elementFromPoint` で測る）。44 × 44px 以上。[例外](#sp-の当たり判定)は 24 × 24px 以上 |
 
 ## 手動で確かめること
 
@@ -78,8 +78,33 @@ import { PageHeader } from '../../docs';
 |---|---|
 | 目標 | 44 × 44px 以上（[2.5.5 ターゲットのサイズ（高度）](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)の水準） |
 | 最低 | 24 × 24px（[2.5.8 ターゲットのサイズ（最低限）](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)）。24px 未満は、2.5.8 の例外の規則（間隔・同じ機能の別の操作）を満たすものだけ |
-| 例外の対象 | 小さなマスが並ぶ部品（[Date Grid](/dashboard/date-grid#アクセシビリティ)・[Activity Grid](/dashboard/activity-grid#アクセシビリティ)） |
 | 例外の規則 | 44px 未満のマスは次のいずれかを満たす：間隔（直径 24px の円が隣と重ならない）／同じ機能の別の操作がある／SP では拡大して表示 |
+| 例外の一覧 | `scripts/tap-target-exceptions.json`（種類・対象・理由）。一覧にないものは例外にしない |
+
+### 広げ方
+
+| 部品 | `pointer: coarse` での当たり判定 |
+|---|---|
+| ボタン（[Button](/components/button)・アイコンだけのボタン・[Pager](/dashboard/pager) の前後） | 見えない範囲（`::before`）で 44 × 44px。見た目は Theme の大きさのまま |
+| 入力欄・選択欄（[Text Field](/components/text-field)・[Select](/components/select)） | 高さ 44px 以上。Pager の選択欄は要素だけ 44px、枠は `control-s` |
+| [Checkbox](/components/checkbox)・[Radio Group](/components/radio-group)・[Switch](/components/switch) | ラベルの行の高さ 44px。印・溝に 44 × 44px の見えない範囲 |
+| リンクの並び（[Footer](/components/footer)・[App Header](/dashboard/app-header) のナビ・[Anchor Nav](/components/anchor-nav)・[Tabs](/components/tabs)） | 44 × 44px 以上 |
+| 操作の行（Panel・Section Heading・Alert・Banner・Empty State の actions） | 中のリンク・ボタンに 44 × 44px の見えない範囲。行の高さは変えない |
+| 結合した [Toggle Button](/components/toggle-button) の並び | ボタン自体を 44 × 44px 以上 |
+| 文中のリンク | 例外（下の表）。リンクの箱を上下に広げて約 25px。リンクを含む文の行の高さ = 27px 以上 |
+| 隣との間 | 見えない範囲は重ねない。重なる所は `coarse` のときだけ間を広げる（App Header の道具・行の間 = 44px − `control-s`） |
+
+### 例外
+
+| 種類 | 対象 | 条件 | SP の別の手段 |
+|---|---|---|---|
+| 文中（2.5.8 の inline） | 段落・リスト・表のセルの文の中のリンク（同じ親に自分以外の文字がある）。単独のリンクは 44px | 24 × 24px 以上 | — |
+| 間隔 | [Date Grid](/dashboard/date-grid#アクセシビリティ) の押せる日 | 当たり = マス全体（列の幅 × 行の高さ）。印 24px。マスは重ならない | 日の選択欄（[Pager](/dashboard/pager)）を並べて置く（使う側） |
+| 間隔 | [Activity Grid](/dashboard/activity-grid#アクセシビリティ) の押せる日 | 24px のマス、間 3px | 日の選択欄・一覧を並べて置く（使う側）。`onPick` なしは表示だけ（対象外） |
+| 間隔 | [Calendar](/components/calendar#アクセシビリティ) の日 | 列の幅 × 44px。マスは重ならない | 月の選択欄・前後のボタン（44px） |
+| 同じ機能の別の操作 | 見出しの横の `#`（このサイト） | 24 × 24px | ページ内の目次（PC）・メニュー |
+
+スキップリンクは例外にしない（フォーカスで出たとき 44px）。
 
 ## チェックリスト
 

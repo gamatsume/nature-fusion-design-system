@@ -1,0 +1,28 @@
+/* layer: above Dialog / Sheet */
+.nf-tooltip__positioner { z-index: var(--nf-layer-popover); }
+.nf-tooltip {
+  box-sizing: border-box; max-width: var(--nf-tooltip-max-width);
+  padding: var(--nf-space-component-xs) var(--nf-space-component-s);
+  background: var(--nf-color-inverse-surface-fill); color: var(--nf-color-inverse-surface-on-fill);
+  border-radius: var(--nf-shape-inner);
+  box-shadow: var(--nf-motion-surface-to);
+  font-family: var(--nf-font-family-base);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-label-md-line-height);
+  font-weight: var(--nf-typescale-body-sm-weight);
+  overflow-wrap: anywhere;
+  /* Motion: enter = surface, exit = settle */
+  transition-property: opacity, translate, box-shadow;
+  transition-duration: var(--nf-motion-surface-duration);
+  transition-timing-function: var(--nf-motion-surface-easing);
+}
+.nf-tooltip[data-starting-style] {
+  opacity: 0; translate: 0 var(--nf-motion-surface-distance); box-shadow: var(--nf-motion-surface-from);
+}
+.nf-tooltip[data-ending-style] {
+  opacity: 0; translate: 0 var(--nf-motion-settle-distance); box-shadow: var(--nf-motion-settle-to);
+  transition-duration: var(--nf-motion-settle-duration);
+  transition-timing-function: var(--nf-motion-settle-easing);
+}
+/* inside a group, a neighbour replaces the open one without the enter / exit (keyboard focus still moves) */
+.nf-tooltip[data-instant='delay'] { transition-duration: 0s; }

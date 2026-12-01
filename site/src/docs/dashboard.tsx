@@ -13,13 +13,20 @@ import { Stat, StatGroup } from '@nf/components/Stat';
 
 /* Samples for the Dashboard pages (fictional data). */
 
-export function PagerSample({ withExtra }: { withExtra?: boolean }) {
+export function PagerSample({ withExtra, caption }: { withExtra?: boolean; /** Sample name above the Pager (one figure per sample). */ caption?: string }) {
   const labels = ['11月30日', '11月29日', '11月27日', '11月26日'];
   const [i, setI] = useState(0);
-  return (
+  const pager = (
     <Pager labels={labels} index={i} onIndexChange={setI} unit="日" resetLabel="今日">
       {withExtra ? `${labels.length - i} / ${labels.length}` : undefined}
     </Pager>
+  );
+  if (!caption) return pager;
+  return (
+    <figure className="doc-sample">
+      <figcaption className="doc-sample__caption">{caption}</figcaption>
+      {pager}
+    </figure>
   );
 }
 

@@ -1,0 +1,14 @@
+{
+  "$description": "Toast dimensions.",
+  "toast": {
+    "$type": "dimension",
+    "width": {
+      "$value": "{dimension.360}",
+      "$description": "Width of a toast on wide screens (bottom right). Below 768px: the viewport width minus the edge on both sides."
+    },
+    "peek": {
+      "$value": "{dimension.8}",
+      "$description": "How much of each toast behind the front one shows above it in the folded stack."
+    }
+  }
+}

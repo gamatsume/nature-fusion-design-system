@@ -16,7 +16,8 @@
   padding-bottom: var(--nf-space-component-xs);
   color: var(--nf-color-on-surface-variant); font-weight: var(--nf-font-weight-regular);
 }
-.nf-date-grid td { padding: var(--nf-space-4xs) 0; text-align: center; }
+/* rows of marks 6px apart (Moss density floor C5) */
+.nf-date-grid td { padding: calc(var(--nf-space-component-s) / 2) 0; text-align: center; }
 .nf-date-grid__mark,
 .nf-date-grid__swatch {
   box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
@@ -27,11 +28,11 @@
 .nf-date-grid__swatch { width: 12px; height: 12px; }
 /* full: filled. part: ring + fill level. zero: thin ring. none: number only */
 .nf-date-grid [data-level='full'] { background: var(--nf-color-data-fill); color: var(--nf-color-data-on-fill); }
-/* part: a ring and a low fill level (shape, not only line weight); digits stay above the level */
+/* part: a ring and a low fill level (shape, not only line weight); the level stays under the digits */
 .nf-date-grid [data-level='part'] {
   color: var(--nf-color-surface-on-fill);
   border: 2px solid var(--nf-color-data-fill);
-  background: linear-gradient(to top, var(--nf-color-data-fill) 28%, transparent 28%);
+  background: linear-gradient(to top, var(--nf-color-data-fill) 18%, transparent 18%);
 }
 .nf-date-grid__swatch[data-level='part'] { background: linear-gradient(to top, var(--nf-color-data-fill) 50%, transparent 50%); }
 .nf-date-grid [data-level='zero'] { border-color: var(--nf-color-outline); color: var(--nf-color-surface-on-fill); }
@@ -42,14 +43,13 @@
 .nf-date-grid__swatch[data-level='none'] { border: var(--nf-date-grid-ring-width) dashed var(--nf-color-outline); }
 /* future (after today, no record): no mark, the digits only (told apart by the missing mark and the name) */
 .nf-date-grid [data-level='future'] { color: var(--nf-color-on-surface-variant); font-weight: var(--nf-font-weight-regular); }
-.nf-date-grid__swatch[data-level='future'] { font-size: var(--nf-typescale-label-sm-size); line-height: 1; }
 /* today: bold + a thin (1px) on-surface ring, 2px outside the mark */
 .nf-date-grid__mark[data-today] {
   font-weight: var(--nf-font-weight-bold);
   box-shadow: 0 0 0 2px var(--nf-color-surface-fill), 0 0 0 3px var(--nf-color-surface-on-fill);
 }
 .nf-date-grid__legend {
-  display: flex; flex-wrap: wrap; gap: var(--nf-space-component-xs) var(--nf-space-component-m);
+  display: flex; flex-wrap: wrap; gap: var(--nf-space-component-s) var(--nf-space-component-l);
   margin: var(--nf-space-component-s) 0 0; padding: 0; list-style: none;
   color: var(--nf-color-on-surface-variant);
 }
@@ -71,3 +71,13 @@
 .nf-date-grid__pick:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-date-grid__pick:is([data-today], [data-selected]):focus-visible { outline-offset: 5px; }
 .nf-date-grid__pick[data-today][data-selected]:focus-visible { outline-offset: 8px; }
+
+/* touch: a pickable day's target is its whole cell (column width × row height; the mark stays 24px).
+   Cells do not overlap, so neighbours never share a point (2.5.8 spacing exception where the cell is under 44px). */
+@media (pointer: coarse) {
+  /* pickable (onPickDay = role grid): rows of days as tall as Calendar's (44px); a day's hit area stays inside its own row.
+     A grid only to look at keeps its rows */
+  .nf-date-grid__table[role='grid'] tbody td { height: var(--nf-date-grid-row-coarse); padding-block: 0; }
+  .nf-date-grid td:has(> button.nf-date-grid__pick) { position: relative; }
+  .nf-date-grid td > button.nf-date-grid__pick::before { content: ''; position: absolute; inset: 0; }
+}

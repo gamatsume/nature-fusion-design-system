@@ -42,7 +42,8 @@ export function Navigation({ items, className, 'aria-label': label = 'メイン'
               href={item.href}
               render={item.render}
               active={item.current === true}
-              aria-current={item.current === 'location' ? 'location' : undefined}
+              // an explicit undefined would override Base UI's aria-current="page" for `active`
+              aria-current={item.current === 'location' ? 'location' : item.current ? 'page' : undefined}
               onClick={onNavigate}
             >
               {item.label}

@@ -1,0 +1,68 @@
+/* Tone variables (--_tone / --_tone-bg / --_tone-fg): src/components/_shared/tone.css. */
+.nf-alert {
+  box-sizing: border-box; width: 100%;
+  display: flex; align-items: flex-start; gap: var(--nf-space-component-m);
+  padding: var(--nf-space-component-m) var(--nf-space-component-l);
+  border: 1px solid color-mix(in srgb, var(--_tone) 32%, transparent);
+  border-radius: var(--nf-shape-control);
+  background: var(--_tone-bg); color: var(--_tone-fg);
+  font-family: var(--nf-font-family-base);
+  font-size: var(--nf-typescale-body-md-size);
+  line-height: var(--nf-typescale-body-md-line-height);
+  word-break: auto-phrase;
+}
+.nf-alert:focus { outline: none; }
+.nf-alert:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+.nf-alert__icon,
+.nf-banner__icon {
+  flex: none; width: var(--nf-size-icon-m); height: var(--nf-size-icon-m);
+  margin-top: calc((1lh - var(--nf-size-icon-m)) / 2); /* centre on the first text line */
+  color: var(--_tone);
+}
+.nf-alert__content { display: flex; flex-direction: column; gap: var(--nf-space-component-xs); min-width: 0; flex: 1 1 auto; }
+.nf-alert__title { margin: 0; font-weight: var(--nf-typescale-label-lg-weight); }
+.nf-alert__body > :first-child { margin-top: 0; }
+.nf-alert__body > :last-child { margin-bottom: 0; }
+.nf-alert__body :is(a, .nf-link) { color: inherit; }
+.nf-alert__action { display: flex; flex-wrap: wrap; gap: var(--nf-space-component-s); margin-top: var(--nf-space-component-xs); }
+
+/* ErrorSummary: lands below a sticky header when it takes focus (same rule as Accordion) */
+.nf-error-summary { scroll-margin-top: calc(var(--nf-header-height) + var(--nf-space-component-m)); }
+/* the root already has scroll-padding-top (Header, sticky AppHeader): no second offset */
+:root:has(.nf-header, .nf-app-header[data-sticky]) .nf-error-summary { scroll-margin-top: var(--nf-space-component-m); }
+
+/* ErrorSummary: list of links to the fields. Bullet at the title's left edge; same gap between every item. */
+.nf-error-summary__list {
+  --_pad: 0px; /* block padding of each link (the hit area on touch) */
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: var(--nf-space-component-xs);
+}
+.nf-error-summary__list > li {
+  display: grid; grid-template-columns: 1em minmax(0, 1fr); align-items: start;
+}
+/* bullet: a small circle centred on the first text line */
+.nf-error-summary__list > li::before {
+  content: ''; width: 0.3em; height: 0.3em; border-radius: 50%; background: currentColor;
+  margin-top: calc(var(--_pad) + (1lh - 0.3em) / 2);
+}
+.nf-error-summary__link {
+  justify-self: start; padding-block: var(--_pad);
+  color: inherit; text-decoration: underline; text-underline-offset: 0.2em;
+  border-radius: var(--nf-shape-inner);
+}
+.nf-error-summary__link:hover { text-decoration-thickness: 2px; }
+.nf-error-summary__link:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+
+/* touch: a one-line link is 44px tall; the padding (not min-height) keeps the gaps even */
+@media (pointer: coarse) {
+  .nf-error-summary__list { --_pad: max(0px, calc((44px - 1lh) / 2)); gap: 0; }
+}
+
+/* touch: a link or button in the actions is a 44 × 44px target — an invisible area; the row keeps its height */
+@media (pointer: coarse) {
+  .nf-alert__action > :is(a, .nf-link) { position: relative; padding-block: 0; }
+  .nf-alert__action > :is(a, .nf-link)::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100%, 44px); height: max(100%, 44px);
+  }
+}

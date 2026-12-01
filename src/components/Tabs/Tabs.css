@@ -19,7 +19,7 @@
 .nf-tabs__tab:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }
 .nf-tabs__tab[data-disabled] { color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed; }
 .nf-tabs__indicator {
-  position: absolute; bottom: 0; left: 0;
+  position: absolute; bottom: 0; left: 0; pointer-events: none;
   height: var(--nf-size-indicator); border-radius: var(--nf-size-indicator) var(--nf-size-indicator) 0 0;
   width: var(--active-tab-width); translate: var(--active-tab-left) 0;
   background: var(--nf-color-primary-fill);
@@ -32,4 +32,12 @@
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
 }
+.nf-tabs__panel[data-inset='false'] { padding-inline: 0; }
+/* TabsList alone: no rule under the row; the indicator marks the choice */
+.nf-tabs[data-standalone] > .nf-tabs__list { border-bottom: 0; }
 .nf-tabs__panel:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+
+/* touch: every tab is at least 44 × 44px (the list scrolls sideways, so the target grows inside the row) */
+@media (pointer: coarse) {
+  .nf-tabs__tab { min-height: max(var(--nf-size-control-m), 44px); min-width: 44px; }
+}

@@ -1,3 +1,5 @@
+/* sticky: in-page links and focused elements land below the bar (2.4.11) */
+:root:has(.nf-header) { scroll-padding-top: calc(var(--nf-header-height) + var(--nf-space-component-m)); }
 .nf-header {
   position: sticky; top: 0; z-index: var(--nf-layer-sticky);
   font-family: var(--nf-font-family-base);
@@ -35,6 +37,8 @@
 /* skip link: visible on focus */
 .nf-header__skip {
   position: absolute; left: var(--nf-space-component-l); top: var(--nf-space-component-s); z-index: 1;
+  /* shown: a 44px target */
+  box-sizing: border-box; display: inline-flex; align-items: center; min-height: 44px;
   padding: var(--nf-space-component-s) var(--nf-space-component-l);
   border-radius: var(--nf-shape-corner-s);
   background: var(--nf-color-primary-fill); color: var(--nf-color-primary-on-fill);
@@ -56,7 +60,6 @@
   font-weight: var(--nf-typescale-label-lg-weight);
   transition: background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
-.nf-header__close { width: 48px; min-height: 48px; padding: 0; border: 0; }
 .nf-header__menu-button:hover,
 .nf-header__close:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
 .nf-header__menu-button:active,
@@ -64,9 +67,13 @@
 .nf-header__menu-button:focus-visible,
 .nf-header__close:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 
+/* menu="always": the menu and close buttons share a width, the icon stays in place */
+.nf-header[data-menu='always'] .nf-header__menu-button,
+.nf-header__menu .nf-header__menu-button { min-width: var(--nf-header-menu-button-min-width); justify-content: flex-start; }
+
 @media (min-width: 1024px) {
   .nf-header__nav { display: block; }
-  .nf-header__menu-button { display: none; }
+  .nf-header:not([data-menu='always']) .nf-header__menu-button { display: none; }
 }
 
 /* drawer (below pc): swell in from the right, settle out */
@@ -126,3 +133,86 @@
 /* closing: the fading layers no longer catch the next tap */
 .nf-header__backdrop[data-ending-style],
 .nf-header__drawer[data-ending-style] { pointer-events: none; }
+
+/* full-screen menu (menu="always"): the screen swells in (backdrop and surface at once), the links surface one by one */
+.nf-header__menu {
+  box-sizing: border-box; position: fixed; inset: 0; z-index: var(--nf-layer-dialog);
+  display: flex; flex-direction: column;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
+  font-family: var(--nf-font-family-base);
+  outline: none;
+  /* the surface fades in within half the swell, so the page and the links overlap briefly */
+  transition-property: opacity, transform;
+  transition-duration: calc(var(--nf-motion-swell-duration) / 2), var(--nf-motion-swell-duration);
+  transition-timing-function: var(--nf-motion-swell-easing);
+}
+/* ocean: lighter at the top (near the water's surface), darker below */
+.nf-header__menu[data-variant='ocean'] {
+  background: linear-gradient(to bottom, var(--nf-color-surface-container-low-fill), var(--nf-color-surface-fill));
+}
+.nf-header__menu[data-starting-style] { opacity: 0; transform: translateY(var(--nf-motion-swell-distance)); }
+.nf-header__menu[data-ending-style] {
+  opacity: 0; transform: translateY(var(--nf-motion-settle-distance)); pointer-events: none;
+  transition-duration: var(--nf-motion-settle-duration);
+  transition-timing-function: var(--nf-motion-settle-easing);
+}
+/* same row as the bar: the close button sits where the menu button was */
+.nf-header__menu-head {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--nf-space-component-l);
+  height: var(--nf-header-height);
+}
+/* the close button on the menu button's spot (measured when opening) */
+.nf-header__menu-button[data-spot] {
+  position: absolute; top: var(--_spot-top); left: var(--_spot-left);
+}
+.nf-header__menu-title {
+  /* at the container edge, like the logo; the link text below aligns with it */
+  margin: 0;
+  font-size: var(--nf-typescale-title-md-size);
+  line-height: var(--nf-typescale-title-md-line-height);
+  font-weight: var(--nf-typescale-title-md-weight);
+}
+.nf-header__menu-body {
+  /* links as wide as the longest one */
+  flex: 1 0 auto; display: flex; flex-direction: column; align-items: flex-start;
+  padding-block: var(--nf-space-s) var(--nf-space-l);
+}
+.nf-header__menu .nf-navigation { margin-inline-start: calc(-1 * var(--nf-space-component-l)); }
+.nf-header__menu .nf-navigation__list { gap: var(--nf-space-component-s); }
+/* the current-page line sits just before the text, inside the screen edge */
+.nf-header__menu .nf-navigation[data-placement='drawer'] .nf-navigation__link:is([aria-current])::after {
+  left: calc(var(--nf-space-component-l) - var(--nf-space-component-s) - var(--nf-size-indicator));
+}
+.nf-header__menu .nf-navigation__link {
+  padding-block: var(--nf-space-component-s);
+  font-size: var(--nf-typescale-headline-sm-size);
+  line-height: var(--nf-typescale-headline-sm-line-height);
+}
+.nf-header__menu-actions {
+  display: flex; flex-wrap: wrap; gap: var(--nf-space-component-s);
+  margin-top: var(--nf-space-s);
+}
+/* list entrance: surface (Ocean = spring-buoyant), one step = shimmer / 3, up to 5 steps; the exit has no stagger */
+.nf-header__menu :is(.nf-navigation__item, .nf-header__menu-actions) {
+  transition-property: opacity, translate;
+  transition-duration: var(--nf-motion-surface-duration);
+  transition-timing-function: var(--nf-motion-surface-easing);
+  transition-delay: calc(var(--_step, 0) * var(--nf-motion-shimmer-duration) / 3);
+}
+.nf-header__menu[data-starting-style] :is(.nf-navigation__item, .nf-header__menu-actions) {
+  opacity: 0; translate: 0 var(--nf-motion-surface-distance);
+}
+.nf-header__menu .nf-navigation__item:nth-child(2) { --_step: 1; }
+.nf-header__menu .nf-navigation__item:nth-child(3) { --_step: 2; }
+.nf-header__menu .nf-navigation__item:nth-child(4) { --_step: 3; }
+.nf-header__menu .nf-navigation__item:nth-child(n + 5),
+.nf-header__menu .nf-header__menu-actions { --_step: 4; }
+@media (prefers-reduced-motion: reduce) {
+  .nf-header__menu :is(.nf-navigation__item, .nf-header__menu-actions) { transition-delay: 0s; }
+}
+
+/* touch: the logo link is a 44px tall target (room above and below the text) */
+@media (pointer: coarse) {
+  .nf-header__logo > a { padding-block: max(0px, (44px - 1lh) / 2); }
+}

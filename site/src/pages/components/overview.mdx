@@ -9,7 +9,7 @@ import { PageHeader, StatusBadge } from '../../docs';
 ## 原則
 
 - 振る舞いとアクセシビリティは [Base UI](https://base-ui.com) に任せる。独自の ARIA は Base UI が持たないものだけ。
-- 見た目はセマンティックトークン（`--nf-*`）だけで描く。生の値とプリミティブ（`--nf-ref-*`）は使わない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
+- 見た目はセマンティックトークン（`--nf-*`）と、その部品だけの寸法（[component](/styles/dimension#component)：`--nf-<部品>-*`）で描く。生の値とプリミティブ（`--nf-ref-*`）は使わない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
 - 状態は Base UI の `data-*` 属性で書く。hover・pressed は面に文字の色（`on-fill`）を重ねる（state layer）。
 
 ### 問い
@@ -38,12 +38,19 @@ import { Button } from '@nature-fusion/design-system';
 | [Toggle Button](/components/toggle-button) | 押すたびにオン / オフ（単体・グループ） | <StatusBadge status="beta" /> |
 | [Link](/components/link) | ページ遷移 | <StatusBadge status="beta" /> |
 | [Text Field](/components/text-field) | 1行のテキスト入力 | <StatusBadge status="beta" /> |
+| [Textarea](/components/textarea) | 複数行のテキスト入力 | <StatusBadge status="beta" /> |
 | [Checkbox](/components/checkbox) | 複数選択・同意のオン / オフ | <StatusBadge status="beta" /> |
+| [Switch](/components/switch) | すぐに反映する設定のオン / オフ | <StatusBadge status="beta" /> |
 | [Radio Group](/components/radio-group) | 2〜5個の選択肢から1つ | <StatusBadge status="beta" /> |
 | [Select](/components/select) | 6個以上の選択肢から1つ | <StatusBadge status="beta" /> |
 | [Accordion](/components/accordion) | 開閉できるセクション（FAQ など） | <StatusBadge status="beta" /> |
 | [Tabs](/components/tabs) | 同じ階層の内容の切り替え | <StatusBadge status="beta" /> |
 | [Dialog](/components/dialog) | 操作を中断する確認・入力 | <StatusBadge status="beta" /> |
+| [Sheet](/components/sheet) | 作業を続けながら見る詳細（SP は下、PC は右から） | <StatusBadge status="beta" /> |
+| [Tooltip](/components/tooltip) | ホバー・フォーカスで出る短い補足 | <StatusBadge status="beta" /> |
+| [Alert](/components/alert) | ページ・パネルの中の知らせ（info・success・warning・error） | <StatusBadge status="beta" /> |
+| [Banner](/components/banner) | ページの上の全幅の知らせ。閉じられる | <StatusBadge status="beta" /> |
+| [Toast](/components/toast) | 操作の結果を画面の隅に短く知らせる | <StatusBadge status="beta" /> |
 | [Header](/components/header) | サイト名とナビゲーション | <StatusBadge status="beta" /> |
 | [Footer](/components/footer) | サイト全体のリンクと著作権表示 | <StatusBadge status="beta" /> |
 | [Hero](/components/hero) | ページ冒頭の見出し・リード・CTA | <StatusBadge status="beta" /> |

@@ -1,0 +1,158 @@
+---
+principles: [2]
+from: [/styles/color, /styles/motion, /styles/dimension]
+aliases: [スイッチ, トグル, Toggle]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, Usage, DoDont } from '../../docs';
+import { Panel } from '@nf/components/Panel';
+import { Switch } from '@nf/components/Switch';
+
+export const exampleCode = `
+<Switch defaultChecked>通知を受け取る</Switch>
+`;
+
+export const stateCode = `
+<Switch>オフ</Switch>
+<Switch defaultChecked>オン</Switch>
+<Switch disabled>無効</Switch>
+<Switch disabled defaultChecked>無効（オン）</Switch>
+`;
+
+export const settingsCode = `
+<Switch placement="end" defaultChecked>週の集計を表示</Switch>
+<Switch placement="end" description="記録のない日を点線で示す">空の日を表示</Switch>
+`;
+
+export const mossCode = `
+<Panel title="表示">
+  <Switch placement="end" defaultChecked>週の集計を表示</Switch>
+  <Switch placement="end" description="記録のない日を点線で示す">空の日を表示</Switch>
+  <Switch placement="end" disabled>自動で同期</Switch>
+</Panel>
+`;
+
+<PageHeader title="Switch" status="beta" lead="すぐに反映する設定のオン / オフ。" />
+
+<Preview code={exampleCode}>
+  <Switch defaultChecked>通知を受け取る</Switch>
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={[
+    '切り替えた時点で反映する設定（通知・表示・同期）',
+  ]}
+  avoid={[
+    '送信ボタンで確定するフォームの項目（代わりに Checkbox）',
+    '複数から選ぶ（代わりに Checkbox・Radio Group）',
+    '画面の表示を切り替えるボタン（代わりに Toggle Button）',
+  ]}
+/>
+
+<DoDont
+  do="ラベルは設定の名前（「通知を受け取る」）。オンのとき何が起きるか分かる言葉"
+  dont="ラベルを「オン / オフ」にする。切り替えのあとに保存ボタンを押させる"
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Checkbox](/components/checkbox) | 送信で確定する。同意・複数選択。一部選択を持つ |
+| [Toggle Button](/components/toggle-button) | ボタンの形。表示・道具の切り替え |
+
+### 根拠
+
+- 振る舞いは Base UI の Switch に任せる（`role="switch"`・`aria-checked`）。
+- オン / オフを塗りとつまみの位置で示す。色だけに頼らない（WCAG 1.4.1）。
+
+参考：[Base UI Switch](https://base-ui.com/react/components/switch)・[WAI-ARIA APG Switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/)
+
+## 使い方
+
+### 状態
+
+| 状態 | 指定 |
+|---|---|
+| オン | `checked` / `defaultChecked` |
+| 無効 | `disabled` |
+| 読み取りのみ | `readOnly` |
+
+<Preview column code={stateCode}>
+  <div className="doc-stack" style={{ gap: 'var(--nf-space-component-m)' }}>
+    <Switch>オフ</Switch>
+    <Switch defaultChecked>オン</Switch>
+    <Switch disabled>無効</Switch>
+    <Switch disabled defaultChecked>無効（オン）</Switch>
+  </div>
+</Preview>
+
+### ラベル
+
+| 項目 | 定義 |
+|---|---|
+| ラベル | `children`（必須）。`<label>` の中。ラベル全体が操作の対象 |
+| 説明 | `description`。ラベルの下。`aria-describedby` で結ぶ |
+| 置き場所 | `placement="start"`（既定）= スイッチが先。`"end"` = ラベルが先、スイッチは行の端（設定の一覧） |
+
+<Preview column code={settingsCode}>
+  <div className="doc-stack" style={{ gap: 'var(--nf-space-component-l)', width: '100%', maxWidth: '360px' }}>
+    <Switch placement="end" defaultChecked>週の集計を表示</Switch>
+    <Switch placement="end" description="記録のない日を点線で示す">空の日を表示</Switch>
+  </div>
+</Preview>
+
+### Moss の密度
+
+<Preview theme="moss" code={mossCode}>
+  <div style={{ width: '100%', maxWidth: '320px' }}>
+    <Panel title="表示">
+      <div className="doc-stack" style={{ gap: 'var(--nf-space-component-m)' }}>
+        <Switch placement="end" defaultChecked>週の集計を表示</Switch>
+        <Switch placement="end" description="記録のない日を点線で示す">空の日を表示</Switch>
+        <Switch placement="end" disabled>自動で同期</Switch>
+      </div>
+    </Panel>
+  </div>
+</Preview>
+
+| 大きさ | 値 |
+|---|---|
+| 溝 | 幅 = `--nf-size-icon-l` + `--nf-switch-travel`、高さ = `--nf-size-icon-l`（36 × 24px。Moss 32 × 20px） |
+| つまみ | 16px（Moss 12px） |
+| SP（`pointer: coarse`） | ラベルの行の高さ 44px 以上。説明つきは溝をラベルの1行目にそろえる |
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | ラベル（必須） |
+| `description` | `ReactNode` | — | 説明 |
+| `placement` | `'start' \| 'end'` | `'start'` | スイッチの側 |
+| `checked` / `defaultChecked` | `boolean` | `false` | オン / オフ |
+| `onCheckedChange` | `(checked: boolean) => void` | — | 変更時 |
+| `disabled` / `readOnly` / `required` | `boolean` | `false` | 無効 / 読み取りのみ / 必須 |
+| `name` / `value` | `string` | — | フォームの名前 / オンのときの値 |
+
+その他の props：[Base UI Switch](https://base-ui.com/react/components/switch)
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 名前・役割・状態 | `role="switch"`、`aria-checked`。名前 = ラベル（`aria-labelledby`）、説明 = `description`（`aria-describedby`） | 1.3.1・4.1.2 |
+| キーボード | Tab でフォーカス、Space・Enter で切り替え（Base UI） | 2.1.1 |
+| フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
+| 溝・つまみ | オフ = 枠とつまみ `outline`、オン = `primary-fill` とつまみ `primary-on-fill`。地との差 3:1 以上 | 1.4.11 |
+| 状態の表し方 | 塗り＋つまみの位置（色だけに頼らない） | 1.4.1 |
+| 大きさ | SP（`pointer: coarse`）でラベルの行 44px 以上 | 2.5.8 |
+
+| 使う側 | 定義 |
+|---|---|
+| ラベル | 設定の名前。「オン / オフ」は書かない |
+| 反映 | 切り替えた時点で反映する。時間のかかる反映は、終わるまで進行中を示す |

@@ -218,6 +218,12 @@ const breakable = (name: string) =>
   name.split(/(?<=-)(?=[^-])/).flatMap((part, i) => (i ? [<span key={i} className="doc-brk" />, part] : [part]));
 
 /** Docs table (also used by docs/material.tsx). */
+/** A cell that holds one link and nothing else (touch: the link is a 44px target, not a link inside text). */
+function onlyLink(c: ReactNode): boolean {
+  const parts = Children.toArray(c).filter((x) => !(typeof x === 'string' && x.trim() === ''));
+  return parts.length === 1 && isValidElement<{ href?: unknown }>(parts[0]) && typeof parts[0].props.href === 'string';
+}
+
 export function DocTable({
   head,
   rows,
@@ -247,7 +253,7 @@ export function DocTable({
             <tr key={i}>
               {r.map((c, j) => (
                 <td key={j} data-only={only?.[j]} data-label={stack ? labels?.[j] ?? (typeof head[j] === 'string' ? head[j] : undefined) : undefined}>
-                  <span className="doc-cell">{c}</span>
+                  <span className="doc-cell" data-link={onlyLink(c) || undefined}>{c}</span>
                 </td>
               ))}
             </tr>
@@ -810,7 +816,7 @@ const componentSizeUse: Record<string, string> = {
   'icon-m': 'アイコン：操作部品の中（Icon の size 20）',
   'icon-l': 'アイコン：単独（Icon の size 24）',
   'drawer-width': 'Header のドロワーの幅',
-  'dialog-width': 'Dialog の幅（上限 = 画面幅 − 32px）',
+  'dialog-width': 'Dialog の幅（既定の m。上限 = 画面幅 − 32px）',
   'hero-height': '全幅 Hero（ocean）の最小の高さ',
   'hero-max-height': '`hero-height` の上限',
   'footer-column-min': 'Footer のリンク列の最小幅（SP）',
@@ -874,10 +880,31 @@ const componentTokenSrc = Object.values(
 const componentTokenUse: Record<string, string> = {
   'accordion-height': 'Accordion の見出しの行の最小の高さ',
   'header-height': 'Header の帯の高さ。sticky の Header の下に来るもの（`scroll-margin-top`・Hero の上の余白）',
+  'header-menu-button-min-width': 'Header の `menu="always"` のメニューボタン・閉じるボタンの最小幅（em = ラベルの文字の大きさ）',
   'header-drawer-edge': 'Header のドロワーの横に残す画面の幅（幅 = `min(size-drawer-width, 100vw − drawer-edge)`）',
   'dialog-edge': 'Dialog の周りに残す画面の幅・高さ',
+  'dialog-width-s': 'Dialog の幅（`size="s"`。m = `size-dialog-width`）',
+  'dialog-width-l': 'Dialog の幅（`size="l"`）',
   'date-grid-ring-width': 'Date Grid の記録のない日の点線の輪の線幅（アイコンの線 regular と同値）',
+  'calendar-target-coarse': 'Calendar の日の当たり判定の高さ・月の送りのボタンの大きさ（`pointer: coarse`）',
+  'calendar-dot-size': 'Calendar の予定の点の直径',
+  'calendar-count-size': 'Calendar の予定の件数の文字の大きさ（`eventDisplay="count"`。Moss の 28px の丸に数字と収める）',
+  'calendar-count-gap': 'Calendar の日の数字と件数の間',
   'table-row-header-min-width': 'Table の行見出しの最小幅',
+  'switch-travel': 'Switch のつまみの移動距離。溝の幅 = `size-icon-l` + travel',
+  'switch-thumb-gap': 'Switch の溝の線とつまみの間',
+  'tooltip-max-width': 'Tooltip の最大幅。長い文は折り返す',
+  'sheet-width': 'Sheet の幅（右から。上限 = 画面幅 − `sheet-edge`）',
+  'sheet-edge': 'Sheet（右）の横に残す画面の幅。下の `full` の上の隙間 = この半分',
+  'sheet-bottom-max-width': 'Sheet（下）の最大幅。広い画面では中央',
+  'sheet-grabber-width': 'Sheet のつまみの幅',
+  'sheet-grabber-height': 'Sheet のつまみの高さ',
+  'sheet-grabber-area': 'Sheet のつまみの帯の高さ（ドラッグの起点）',
+  'toast-width': 'Toast の幅（768px 以上。未満は画面幅 − 両端）',
+  'toast-peek': 'Toast の重なりで、後ろの1件が手前の上にのぞく量',
+  'sheet-sink-easing': 'Sheet の段の切り替え（半分へ）の緩急。Ocean だけ。ほかの Theme は `surface`',
+  'sheet-rise-easing': 'Sheet の段の切り替え（全体へ）の緩急。Ocean だけ。ほかの Theme は `surface`',
+  'anchor-nav-width': 'Anchor Nav の縦の目次の幅（pc）',
 };
 
 /** Component tokens (--nf-<component>-*): sample, token, use, value, source. */
@@ -908,7 +935,7 @@ const layerUse: Record<string, string> = {
   header: 'アプリのヘッダー（AppHeader の sticky）',
   overlay: 'モーダルの背後の幕（Dialog・Header のドロワー）',
   dialog: 'モーダル（Dialog・Header のドロワー）',
-  popover: '操作部品から開くポップアップ（Select）',
+  popover: '操作部品から開くポップアップ（Select・Tooltip）',
 };
 
 /** Stacking order (z-index), from the bottom. */
@@ -1501,7 +1528,7 @@ export const mdxComponents: MDXComponents = {
   pre: (props) => <ScrollPre {...props} />,
   td: ({ children, ...props }) => (
     <td {...props}>
-      <span className="doc-cell">{Children.map(children, wrapLongCode)}</span>
+      <span className="doc-cell" data-link={onlyLink(children) || undefined}>{Children.map(children, wrapLongCode)}</span>
     </td>
   ),
 };

@@ -1,18 +1,26 @@
 ---
 principles: [2]
-from: [/styles/typography, /styles/dimension]
-aliases: [空の状態, ゼロ件]
-revision: 1
+from: [/styles/typography, /styles/dimension, /components/alert]
+aliases: [空の状態, ゼロ件, 読み込みエラー, 再読み込み]
+revision: 2
 updated: 2026-12-01
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { EmptyState } from '@nf/components/EmptyState';
 import { Button } from '@nf/components/Button';
+import { EmptyStateRetryDemo } from '../../docs/retryDemos';
 
 export const code = `
 <EmptyState>予定なし</EmptyState>
 <EmptyState size="block" description="今週の予定はまだない。" action={<Button variant="secondary">予定を見る</Button>}>
   予定なし
+</EmptyState>
+`;
+
+export const errorCode = `
+<EmptyState tone="error" onRetry={reload}>読み込めなかった</EmptyState>
+<EmptyState tone="error" size="block" description="通信を確かめて、もう一度読み込む。" onRetry={reload}>
+  読み込めなかった
 </EmptyState>
 `;
 
@@ -27,18 +35,20 @@ export const code = `
 
 ### 使いどころ
 
-<Usage use={['中身のない Panel・リスト・表']} avoid={['読み込み中', 'エラー']} />
+<Usage use={['中身のない Panel・リスト・表', '中身を読み込めなかった区画（tone="error"）']} avoid={['読み込み中', '中身がある区画の上の知らせ（代わりに Alert）', 'フォームのエラー']} />
 
 ### 関連
 
 | 部品 | 違い |
 |---|---|
 | [Panel](/dashboard/panel) | `empty` prop で Empty State を自動で表示 |
+| [Alert](/components/alert) | 中身はそのまま、上に知らせを置く |
 
 ### 根拠
 
 - 空の区画が中身のある区画と同じ場所を取らないように、`inline` は1行にする。
 - 空であることの次の行動を示すときは、説明と操作を置ける `block` を使う。
+- 読み込めなかった区画は、空の区画と見分ける。エラーのアイコンと色、再読み込みのボタンを出す。
 
 参考：なし（このデザインシステムの判断）
 
@@ -51,7 +61,19 @@ export const code = `
 | `inline` | 控えめな色で1行 |
 | `block` | 中央寄せ・点線の枠。説明と操作を足せる |
 
-Panel の `empty` prop = Empty State を自動で表示。
+### tone
+
+| `tone` | 定義 |
+|---|---|
+| `neutral`（既定） | 中身がない（「予定なし」） |
+| `error` | 読み込めなかった。文の前にエラーのアイコン（名前「エラー」・`error-fill`）、文 = `surface-on-fill`。`inline` でも `action` を出す（文の右）。`block` の枠 = `error-fill` 48% |
+
+`onRetry` = 再読み込みのボタン（`secondary`・`s`、`RefreshIcon`、既定のラベル「再読み込み」）。`action` の代わりに出る。
+
+<Preview theme="moss" code={errorCode} column>
+  <EmptyStateRetryDemo />
+  <EmptyStateRetryDemo size="block" />
+</Preview>
 
 ### Props
 
@@ -60,7 +82,11 @@ Panel の `empty` prop = Empty State を自動で表示。
 | `size` | `'inline' \| 'block'` | `'inline'` | 大きさ |
 | `children` | `ReactNode` | — | 文（「予定なし」） |
 | `description` | `ReactNode` | — | block：2行目 |
-| `action` | `ReactNode` | — | block：ボタン・リンク |
+| `tone` | `'neutral' \| 'error'` | `'neutral'` | 空 / 読み込めなかった |
+| `action` | `ReactNode` | — | block：ボタン・リンク。inline は `tone="error"` のときだけ |
+| `onRetry` | `() => void` | — | 再読み込みのボタン（`action` の代わり） |
+| `retryLabel` | `string` | `'再読み込み'` | そのボタンのラベル |
+| `live` | `'off' \| 'status' \| 'alert'` | `'off'` | live region。画面を開いた後に失敗を出すなら `status` |
 
 ## アクセシビリティ
 
@@ -68,6 +94,9 @@ Panel の `empty` prop = Empty State を自動で表示。
 |---|---|---|
 | 構造 | 文は `<p>`。`block` の説明も `<p>`。操作は `action` に置いたボタン・リンク | 1.3.1 |
 | 文字 | `inline` = `on-surface-variant` 4.5:1 以上。`block` の文 = `surface-on-fill` | 1.4.3 |
+| エラー | `tone="error"` = アイコンの形＋名前「エラー」＋色。色だけに頼らない | 1.4.1・1.3.1 |
+| 読み上げ | `live`：[Alert の role の使い分け](/components/alert#role-の使い分け)と同じ | 4.1.3 |
+| 大きさ（SP） | `action` のボタンの当たり = 44px（`pointer: coarse`） | 2.5.8 |
 
 | 使う側 | 定義 |
 |---|---|

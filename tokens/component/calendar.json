@@ -1,0 +1,22 @@
+{
+  "$description": "Calendar dimensions. The circle of a day = size.control-s (Moss: 28px).",
+  "calendar": {
+    "$type": "dimension",
+    "target-coarse": {
+      "$value": "{dimension.44}",
+      "$description": "Height of a day's hit area with a coarse pointer (the circle stays size.control-s)."
+    },
+    "dot-size": {
+      "$value": "{dimension.4}",
+      "$description": "Event dot under the day number."
+    },
+    "count-size": {
+      "$value": "9px",
+      "$description": "Event count under the day number (eventDisplay=\"count\"). Fits the 28px circle of Moss: number + gap + count + 1px."
+    },
+    "count-gap": {
+      "$value": "1px",
+      "$description": "Space between the day number and the event count."
+    }
+  }
+}

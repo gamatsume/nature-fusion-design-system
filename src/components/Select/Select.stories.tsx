@@ -25,3 +25,4 @@ export const InDialog: Story = {
     </Dialog>
   ),
 };
+export const WithDescription: Story = { args: { description: '記録を見せる相手の範囲' } };

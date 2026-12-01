@@ -161,10 +161,13 @@ export function DateGrid({
             .filter((l) => l !== 'future' || (today !== undefined && today < days))
             .map((l) => (
             <li key={l}>
-              <span className="nf-date-grid__swatch" data-level={l} aria-hidden="true">
-                {l === 'future' ? '1' : null}
-              </span>
-              {labels[l]}
+              {/* future has no mark: said in words (数字だけ = …) instead of a sample digit */}
+              {l === 'future' ? `数字だけ＝${labels[l]}` : (
+                <>
+                  <span className="nf-date-grid__swatch" data-level={l} aria-hidden="true" />
+                  {labels[l]}
+                </>
+              )}
             </li>
           ))}
         </ul>

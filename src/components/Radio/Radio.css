@@ -25,3 +25,12 @@
 }
 .nf-radio__circle[data-disabled] { border-color: var(--nf-color-outline-variant); background: var(--nf-color-surface-container-fill); }
 .nf-radio__circle[data-disabled] .nf-radio__dot { background: var(--nf-color-outline-variant); }
+
+/* touch: a 44px target — the label row is 44px tall and an invisible 44 × 44px area sits on the circle
+   (it reaches 12px left of the label); the rows touch, so the space between items comes from the 44px rows */
+@media (pointer: coarse) {
+  .nf-radio-group__items { gap: 0; }
+  .nf-radio { padding-block: max(0px, (44px - 1lh) / 2); }
+  .nf-radio__circle { position: relative; }
+  .nf-radio__circle::before { content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 44px; height: 44px; }
+}

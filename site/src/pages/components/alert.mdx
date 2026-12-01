@@ -1,0 +1,187 @@
+---
+principles: [2]
+from: [/styles/color, /styles/dimension, /assets/icons]
+aliases: [アラート, お知らせ, 通知, メッセージ, Callout, Notice, Inline message]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, Usage, DoDont } from '../../docs';
+import { Alert, ToneAction } from '@nf/components/Alert';
+import { Link } from '@nf/components/Link';
+import { Panel } from '@nf/components/Panel';
+import { AlertRetryDemo } from '../../docs/retryDemos';
+
+export const exampleCode = `
+<div role="status">
+  {synced ? (
+    <Alert tone="success" title="同期した">端末の記録 2件を送った。</Alert>
+  ) : (
+    <Alert
+      tone="error"
+      title="同期できなかった"
+      action={
+        <ToneAction onClick={retry} disabled={syncing} focusableWhenDisabled>
+          {syncing ? '同期中…' : '再試行'}
+        </ToneAction>
+      }
+    >
+      通信が切れた。記録は端末に残っている。
+    </Alert>
+  )}
+</div>
+`;
+
+export const tonesCode = `
+<Alert tone="info" title="明日は点検日">9時〜10時は記録できない。</Alert>
+<Alert tone="success" title="保存した" />
+<Alert tone="warning" title="残り3日">期限の前に提出する。</Alert>
+<Alert tone="error" title="同期できなかった">通信が切れた。</Alert>
+`;
+
+export const liveCode = `
+// 操作の結果：live region を先に置き、中身だけ入れる
+<div role="status">{saved && <Alert tone="success" title="保存した" />}</div>
+
+// 急ぐもの：出たときに読む
+{failed && <Alert tone="error" live="alert" title="保存できなかった">…</Alert>}
+`;
+
+export const mossCode = `
+<Panel title="今週の記録">
+  <Alert tone="warning" title="未同期 2件">端末に残っている。</Alert>
+</Panel>
+`;
+
+<PageHeader title="Alert" status="beta" lead="ページ・パネルの中に置く知らせ。" />
+
+<Preview code={exampleCode}>
+  <AlertRetryDemo />
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={['区画・フォームの上の知らせ（点検・期限・失敗）', '操作の結果（保存した・送れなかった）', 'フォームの送信時のエラーのまとめ（ErrorSummary）']}
+  avoid={['ページ全体・サービス全体の知らせ（代わりに Banner）', '1つの欄のエラー（欄の error）', '読み込みの失敗で中身がない区画（Empty State の tone="error"）']}
+/>
+
+<DoDont
+  do="何が起きたか（title）と、次に何をするか（本文・action）を書く"
+  dont="同じ画面に重さの違う Alert を並べ続ける"
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Banner](/components/banner) | ページの上の全幅。閉じられる |
+| [Toast](/components/toast) | 操作の結果を画面の隅に。時間で消える（操作を含むものは除く） |
+| [Empty State](/dashboard/empty-state) | `tone="error"`：中身の代わりに出す読み込みの失敗 |
+| [フォームのエラー](/guides/forms) | 欄のエラーと ErrorSummary |
+
+### 根拠
+
+- 4つの重さを、色・アイコンの輪郭（円・円・三角・八角形）・中の印（i・チェック・!）で分ける。色だけで区別しない（WCAG 1.4.1）。
+- アイコンは塗り。16〜20px でも輪郭が読める。
+- 読み上げの急ぎは、出す側が決める。急ぐもの（作業を止めるエラー）だけ `role="alert"`。
+- ほかの結果は `role="status"`。最初からある知らせは live region にしない。
+
+参考：[GOV.UK Notification banner](https://design-system.service.gov.uk/components/notification-banner/)・[Carbon Notification](https://carbondesignsystem.com/components/notification/usage/)・[WAI-ARIA APG Alert](https://www.w3.org/WAI/ARIA/apg/patterns/alert/)
+
+## 使い方
+
+### tone
+
+| `tone` | 用途 | 色（面 / 文字 / アイコン） | アイコン |
+|---|---|---|---|
+| `info` | 補足・予定 | `secondary-container` / `secondary-container-on-fill` / `secondary-fill` | 塗りの円＋i |
+| `success` | 完了した | `success-container` / `success-container-on-fill` / `success-fill` | 塗りの円＋チェック |
+| `warning` | 注意・期限が近い | `warning-container` / `warning-container-on-fill` / `warning-fill` | 塗りの三角＋! |
+| `error` | 失敗・止まっている | `error-container` / `error-container-on-fill` / `error-fill` | 塗りの八角形＋! |
+
+<Preview code={tonesCode} column>
+  <div className="doc-stack" style={{ gap: 'var(--nf-space-component-m)', width: '100%', maxWidth: '480px' }}>
+    <Alert tone="info" title="明日は点検日">9時〜10時は記録できない。</Alert>
+    <Alert tone="success" title="保存した" />
+    <Alert tone="warning" title="残り3日">期限の前に提出する。</Alert>
+    <Alert tone="error" title="同期できなかった">通信が切れた。</Alert>
+  </div>
+</Preview>
+
+### role の使い分け
+
+| `live` | role | 読み上げ | 用途 |
+|---|---|---|---|
+| `off`（既定） | なし | 読まない（ページの中で読む） | ページを開いたときからある知らせ |
+| `status` | `status` | 今の読み上げの後 | 操作の結果：保存した・送った・件数 |
+| `alert` | `alert` | すぐ（今の読み上げを止める） | 急ぐもの：作業を止めるエラー・データを失うおそれ |
+
+- `alert` は急ぐものだけ。`success`・`info` に使わない。
+- live region は、中身より先に画面に置く（先に置いた `role="status"` の箱に Alert を入れる）。
+- 送信時のエラーのまとめ（ErrorSummary）は live region にしない。フォーカスを移して読ませる（[フォームのエラー](/guides/forms#エラーのまとめ)）。
+
+<Preview code={liveCode}>
+  <div style={{ width: '100%', maxWidth: '480px' }}>
+    <Alert tone="error" title="保存できなかった">もう一度保存する。</Alert>
+  </div>
+</Preview>
+
+### 構成
+
+| 部分 | 定義 |
+|---|---|
+| アイコン | `--nf-size-icon-m`。名前 = tone の名前（「エラー」など。`toneLabel` で変更） |
+| `title` | 1行目・太字。何が起きたか |
+| `children` | 本文。次にすること |
+| `action` | 本文の下。リンク・`ToneAction`（tone の文字色の縁のボタン。Toast の操作と同じ） |
+| 枠 / 角 | 1px（tone の色 32%）/ `shape-control` |
+
+### Moss の密度
+
+<Preview theme="moss" code={mossCode}>
+  <div style={{ width: '100%', maxWidth: '360px' }}>
+    <Panel title="今週の記録">
+      <Alert tone="warning" title="未同期 2件">端末に残っている。</Alert>
+    </Panel>
+  </div>
+</Preview>
+
+Moss の `error` = 錆の赤（hue 40）。Moss の色：[Theme Moss](/themes/moss)。
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tone` | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` | 重さ |
+| `title` | `ReactNode` | — | 1行目 |
+| `children` | `ReactNode` | — | 本文 |
+| `action` | `ReactNode` | — | リンク・`ToneAction` |
+| `live` | `'off' \| 'status' \| 'alert'` | `'off'` | live region |
+| `toneLabel` | `string` | `alertToneLabels[tone]` | 本文の前に読む tone の名前 |
+| `id` / `className` | `string` | — | — |
+
+| `ErrorSummary` の Prop | Type | Default | Description |
+|---|---|---|---|
+| `errors` | `{ id, message }[]` | — | `id` = 欄の入力部品の id。0件なら出さない |
+| `title` | `ReactNode` | `入力内容を確認してください（n件）` | 見出し |
+| `focusKey` | `unknown` | — | 変わるたびにまとめへフォーカス（送信の回数） |
+| `autoFocus` | `boolean` | `true` | 出たときにフォーカスを移す |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 色だけに頼らない | tone = 色＋アイコンの形＋アイコンの名前（「エラー」） | 1.4.1・1.3.1 |
+| 文字 | 各 tone の container の fill / on-fill = 7:1 以上 | 1.4.3 |
+| アイコン | tone の fill × container = 3:1 以上 | 1.4.11 |
+| 読み上げ | `live`：急ぐものだけ `alert`、結果は `status` | 4.1.3 |
+| まとめ | ErrorSummary：フォーカスを受け（`tabindex="-1"`）、名前 = 見出し。各項目 = 欄へのリンク | 3.3.1・2.4.3 |
+| 大きさ（SP） | ErrorSummary のリンク = 高さ 44px（`pointer: coarse`） | 2.5.8 |
+
+| 使う側 | 定義 |
+|---|---|
+| `title` | 何が起きたかを短く |
+| `live` | 出すきっかけと急ぎで決める |
+| `action` | ボタン・リンクのラベル |

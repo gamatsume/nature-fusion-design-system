@@ -25,7 +25,10 @@ export interface DashboardGridProps {
   storageKey?: string;
   /** Move handles (drag, arrow keys). Default: true. */
   reorderable?: boolean;
-  /** Reordering mode: handles always shown. Touch devices (no hover) show handles only while editing. */
+  /**
+   * Reordering mode: handles and move buttons over each item (the layout does not move). Given (true / false): handles
+   * only while editing. Not given: a handle on hover / focus (touch devices: none).
+   */
   editing?: boolean;
   /** Pack heights: each item is as tall as its content; holes are filled by later, smaller items. Default: true. */
   dense?: boolean;
@@ -74,7 +77,7 @@ export function DashboardGrid({
   items,
   storageKey,
   reorderable = true,
-  editing = false,
+  editing: editingProp,
   dense = true,
   fillColumns = false,
   handleLabel = (label) => `「${label}」を移動（矢印キー）`,
@@ -85,6 +88,9 @@ export function DashboardGrid({
   onOrderChange,
   className,
 }: DashboardGridProps) {
+  const editing = editingProp ?? false;
+  // a sort mode controlled by the page (editing given): handles exist only while editing
+  const showBar = reorderable && (editingProp === undefined || editing);
   // order: storage (with a key) or memory. Server render = no saved order.
   const [memoryOrder, setMemoryOrder] = useState<string | null>(null);
   const saved = useSyncExternalStore(
@@ -246,71 +252,72 @@ export function DashboardGrid({
             }}
             onDragEnd={endDrag}
           >
-            {reorderable && (
-              <div className="nf-dashboard-grid__bar">
-              {editing && (
-                <Button
-                  ref={refFor(`${item.id}:prev`)}
-                  size="s"
-                  variant="secondary"
-                  className="nf-dashboard-grid__step"
-                  aria-label={prevLabel(item.label)}
-                  disabled={index === 0}
-                  focusableWhenDisabled
-                  onClick={() => move(index, index - 1, 'prev')}
-                >
-                  {oneColumn ? <ChevronUpIcon /> : <ChevronLeftIcon />}
-                </Button>
-              )}
-              <button
-                type="button"
-                ref={refFor(item.id)}
-                className="nf-dashboard-grid__handle"
-                aria-label={handleLabel(item.label)}
-                title="ドラッグ・矢印キーで並び替え"
-                onPointerDown={() => setArmed(item.id)}
-                onPointerUp={() => setArmed(null)}
-                onBlur={() => setFocusId((f) => (f === item.id ? null : f))}
-                onKeyDown={(e) => {
-                  // several columns: ← / → (order runs across rows; ↑ / ↓ would not match the screen).
-                  // one column: ↑ / ↓ as well.
-                  const oneColumn = !!grid.current && getComputedStyle(grid.current).gridTemplateColumns.trim().split(/\s+/).length === 1;
-                  const back = e.key === 'ArrowLeft' || (oneColumn && e.key === 'ArrowUp');
-                  const forward = e.key === 'ArrowRight' || (oneColumn && e.key === 'ArrowDown');
-                  if (back) {
-                    e.preventDefault();
-                    move(index, index - 1);
-                  } else if (forward) {
-                    e.preventDefault();
-                    move(index, index + 1);
-                  } else if (e.key === 'Home') {
-                    e.preventDefault();
-                    move(index, 0);
-                  } else if (e.key === 'End') {
-                    e.preventDefault();
-                    move(index, ids.length - 1);
-                  }
-                }}
-              >
-                <GripIcon />
-              </button>
-              {editing && (
-                <Button
-                  ref={refFor(`${item.id}:next`)}
-                  size="s"
-                  variant="secondary"
-                  className="nf-dashboard-grid__step"
-                  aria-label={nextLabel(item.label)}
-                  disabled={index === ordered.length - 1}
-                  focusableWhenDisabled
-                  onClick={() => move(index, index + 1, 'next')}
-                >
-                  {oneColumn ? <ChevronDownIcon /> : <ChevronRightIcon />}
-                </Button>
-              )}
-              </div>
-            )}
             <div ref={register(item.id)} className="nf-dashboard-grid__content">
+              {/* hover: on the item's top edge. Editing: over the card (the layout does not move) */}
+              {showBar && (
+                <div className="nf-dashboard-grid__bar">
+                {editing && (
+                  <Button
+                    ref={refFor(`${item.id}:prev`)}
+                    size="s"
+                    variant="secondary"
+                    className="nf-dashboard-grid__step"
+                    aria-label={prevLabel(item.label)}
+                    disabled={index === 0}
+                    focusableWhenDisabled
+                    onClick={() => move(index, index - 1, 'prev')}
+                  >
+                    {oneColumn ? <ChevronUpIcon /> : <ChevronLeftIcon />}
+                  </Button>
+                )}
+                <button
+                  type="button"
+                  ref={refFor(item.id)}
+                  className="nf-dashboard-grid__handle"
+                  aria-label={handleLabel(item.label)}
+                  title="ドラッグ・矢印キーで並び替え"
+                  onPointerDown={() => setArmed(item.id)}
+                  onPointerUp={() => setArmed(null)}
+                  onBlur={() => setFocusId((f) => (f === item.id ? null : f))}
+                  onKeyDown={(e) => {
+                    // several columns: ← / → (order runs across rows; ↑ / ↓ would not match the screen).
+                    // one column: ↑ / ↓ as well.
+                    const oneColumn = !!grid.current && getComputedStyle(grid.current).gridTemplateColumns.trim().split(/\s+/).length === 1;
+                    const back = e.key === 'ArrowLeft' || (oneColumn && e.key === 'ArrowUp');
+                    const forward = e.key === 'ArrowRight' || (oneColumn && e.key === 'ArrowDown');
+                    if (back) {
+                      e.preventDefault();
+                      move(index, index - 1);
+                    } else if (forward) {
+                      e.preventDefault();
+                      move(index, index + 1);
+                    } else if (e.key === 'Home') {
+                      e.preventDefault();
+                      move(index, 0);
+                    } else if (e.key === 'End') {
+                      e.preventDefault();
+                      move(index, ids.length - 1);
+                    }
+                  }}
+                >
+                  <GripIcon />
+                </button>
+                {editing && (
+                  <Button
+                    ref={refFor(`${item.id}:next`)}
+                    size="s"
+                    variant="secondary"
+                    className="nf-dashboard-grid__step"
+                    aria-label={nextLabel(item.label)}
+                    disabled={index === ordered.length - 1}
+                    focusableWhenDisabled
+                    onClick={() => move(index, index + 1, 'next')}
+                  >
+                    {oneColumn ? <ChevronDownIcon /> : <ChevronRightIcon />}
+                  </Button>
+                )}
+                </div>
+              )}
               {item.node}
             </div>
           </div>

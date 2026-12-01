@@ -1,0 +1,35 @@
+{
+  "_comment": "Exceptions for check:tap-targets. type: inline (a link inside running text) | spacing (WCAG 2.5.8 spacing exception: a 24px circle on the target does not meet a neighbour) | alternative (another control does the same thing). Each entry needs page ('*' = every page), selector (matched with element.matches) and reason. An exception still has to be at least 24x24.",
+  "exceptions": [
+    {
+      "type": "alternative",
+      "page": "*",
+      "selector": ".doc-heading__anchor",
+      "reason": "The # beside a heading links to the heading itself; the page contents (PageToc, the menu on SP) reach the same place. 24 x 24px."
+    },
+    {
+      "type": "inline",
+      "page": "*",
+      "selector": ":is(p, li, dd, figcaption, .doc-cell, .nf-checklist__text) > a:is(:not([class]), .nf-link)",
+      "reason": "A link inside a sentence or a table cell, with other text in the same parent (checked by the script; a lone link must be 44px): its size is set by the line (2.5.8 inline). On touch the link box reaches about 25px; text with a link has lines of 27px or more (table cells 28px), so boxes on two lines do not overlap."
+    },
+    {
+      "type": "spacing",
+      "page": "*",
+      "selector": ".nf-date-grid__pick",
+      "reason": "Date Grid: seven columns of 24px marks. On touch the target is the whole cell; cells never overlap (2.5.8 spacing). The same day can be chosen with the date select (Pager) beside the grid."
+    },
+    {
+      "type": "spacing",
+      "page": "*",
+      "selector": ".nf-activity-grid__pick",
+      "reason": "Activity Grid: 24px cells 3px apart (2.5.8 spacing). The same day can be chosen with the date select (Pager) or the list beside the grid."
+    },
+    {
+      "type": "spacing",
+      "page": "*",
+      "selector": ".nf-calendar__day",
+      "reason": "Calendar: seven columns; a day is the column width x 44px on touch. Cells never overlap (2.5.8 spacing). The month select and the arrows move by month."
+    }
+  ]
+}

@@ -33,3 +33,14 @@
   border-color: var(--nf-color-outline-variant); background: var(--nf-color-surface-container-fill);
 }
 .nf-checkbox__box[data-disabled][data-checked] { background: var(--nf-color-outline-variant); }
+
+/* with description / error: the text lines up with the label */
+.nf-checkbox-field__text { padding-left: calc(20px + var(--nf-space-component-m)); }
+
+/* touch: a 44px target — the label row is 44px tall and an invisible 44 × 44px area sits on the box
+   (it reaches 12px left of the label; the rows stay 44px apart, so areas never overlap) */
+@media (pointer: coarse) {
+  .nf-checkbox { padding-block: max(0px, (44px - 1lh) / 2); }
+  .nf-checkbox__box { position: relative; }
+  .nf-checkbox__box::before { content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 44px; height: 44px; }
+}

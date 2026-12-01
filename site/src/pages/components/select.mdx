@@ -101,7 +101,9 @@ export const items = [
 | `value` / `defaultValue` | `string \| null` | — | 選択中の値 |
 | `onValueChange` | `(value: string \| null) => void` | — | 変更時 |
 | `name` | `string` | — | フォームの名前 |
+| `description` | `ReactNode` | — | 欄の下の説明 |
 | `error` | `ReactNode` | — | エラーメッセージ。指定で invalid |
+| `id` | `string` | — | きっかけのボタンの id（[エラーのまとめ](/guides/forms#エラーのまとめ)のリンク先） |
 | `required` / `disabled` | `boolean` | `false` | 必須（未選択時：「選択してください」）/ 無効 |
 
 ## アクセシビリティ
@@ -111,9 +113,9 @@ export const items = [
 | 名前・役割 | Base UI Select。名前 = `label`。必須の `*` は `aria-hidden`（必須は `required` が伝える） | 4.1.2 |
 | キーボード | Tab でフォーカス、矢印キー・文字入力で項目を移動、Esc で閉じる（Base UI） | 2.1.1 |
 | フォーカスの表示 | トリガー = 2px の outline（`--nf-color-focus-ring`）。項目も同じ | 2.4.7 |
-| エラー | `error` = 枠（`error-fill`）＋メッセージの文。`required` で未選択のとき「選択してください」 | 3.3.1 |
+| エラー | `error` = 枠（`error-fill`）＋文、`aria-invalid`。説明・エラー = `aria-describedby`（型：[フォームのエラー](/guides/forms)） | 3.3.1 |
 | 枠線 | 枠（`outline`）× 地 = 3:1 以上 | 1.4.11 |
-| 大きさ | トリガーの高さ = `--nf-size-control-m`（32〜48px）、項目 = `--nf-size-control-item`（32〜44px） | 2.5.8 |
+| 大きさ | トリガーの高さ = `--nf-size-control-m`（32〜48px。`pointer: coarse` は 44px 以上）、項目 = `--nf-size-control-item`（32〜44px。`pointer: coarse` は 44px 以上） | 2.5.8 |
 
 | 使う側 | 定義 |
 |---|---|

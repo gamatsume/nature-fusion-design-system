@@ -9,6 +9,10 @@
     "drawer-edge": {
       "$value": "{dimension.48}",
       "$description": "Viewport width left beside the drawer (drawer width = min(size.drawer-width, 100vw - drawer-edge))."
+    },
+    "menu-button-min-width": {
+      "$value": "8.5em",
+      "$description": "Minimum width of the menu / close button with menu=\"always\" (em = the label's font size). Both buttons share it so the icon stays in place."
     }
   }
 }

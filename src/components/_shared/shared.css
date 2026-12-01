@@ -51,3 +51,7 @@
   border-color: var(--nf-color-outline-variant); cursor: not-allowed;
 }
 .nf-control[data-disabled]::placeholder { color: inherit; }
+/* touch: a text field or select box is at least 44px tall (an input cannot carry an invisible area) */
+@media (pointer: coarse) {
+  .nf-control { min-height: max(var(--nf-size-control-m), 44px); }
+}

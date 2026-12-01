@@ -245,3 +245,43 @@ koon で旧い CSS 変数を直接書いている変数は2つ。別名が効く
 - 参照を変えた部品（koon で使うもの）：DateGrid（記録のない日の点線の輪 = `--nf-date-grid-ring-width` 1.5px）、Table（行見出しの最小幅 = `--nf-table-row-header-min-width` 6em）
 - CSS を変えていない部品：AppHeader・Panel・Checklist・Pager・ModeToggle
 - koon の側の作業：なし
+- 新しく使えるもの：ビューの切り替え = `TabsList`（`value` / `onValueChange`）、削除の確認 = `ConfirmDialog`（`confirm()` の置き換え）。Components の Tabs・Dialog のページ
+- 新しく使えるもの：アイコンだけのボタンの補足 = `Tooltip`・`TooltipGroup`、すぐ反映する設定 = `Switch`、複数行の入力 = `Textarea`（`autoResize`・`showCount`）。Components の各ページ（Moss の見本あり）
+- 新しく使えるもの：予定の印つきの月の表・日／期間の選択 = `Calendar`（記録の達成は今までどおり DateGrid。使い分けは Calendar・Date Grid のページ）
+- 新しく使えるもの：表の行の詳細 = `Sheet`（SP は下から半分・全体の2段、PC は右から。中断する確認は今までどおり `ConfirmDialog`）。Components の Sheet のページ（Moss の見本：行 → 詳細）
+- 見た目が変わる：Moss の `error` を錆の赤（hue 40）に。koon では `Badge tone="error"`（ViewCard の「今日」）だけ：light 地 `#FFECEE`→`#FFEDEA`・文字 `#52001E`→`#4E0D05`、dark 地 `#6E1D34`→`#69241C`・文字 `#FFECEE`→`#FFEDEA`。koon の側の作業：なし
+- 新しく使えるもの：読み込みの失敗 = `EmptyState tone="error" onRetry`、全体の知らせ = `Banner`（同期の停止など）、区画の知らせ = `Alert`。Components の Alert・Banner、Empty State のページ
+- 新しく使えるもの：操作の結果 = `toast()`（記録した → 取り消す）。`ToastProvider` をアプリの根元（`NatureTheme` の内側）に1つ。Components の Toast のページ
+
+## 13. Moss の余白の下限（V3-08）
+
+Moss で詰めてよい最小の値を決め、下回る所を直した（Moss の Theme のページ「Moss の密度の下限」）。koon の側の作業：なし。
+
+| 部品・トークン | koon の使い所 | 変わり方 |
+|---|---|---|
+| `--nf-grid-gutter`（SP） | `app/page.tsx` の DashboardGrid | Panel の間 8 → 12px |
+| `--nf-color-outline-variant`（dark） | Panel の枠・表の線など全体 | `#383C39` → `#4F5350` |
+| DateGrid | `HabitCard`（推移） | 行の間 4 → 6px（5行で高さ +10px）。`part` の塗り 28 → 18%。凡例の行 4 → 6px・項目の間 8 → 12px |
+| BarChart | `HabitCard`（推移の縦棒） | 棒の間 2 → 4px |
+| ActivityGrid | `HabitCard`（直近の週） | light だけ、塗っていない部分・0 の段 `surface-container` → `surface-container-high`。dark は変わらない |
+| AppHeader | `PageHeader` | SP の題の行 → ナビの行 4 → 8px |
+| Stat `size="s"` | `HabitCard` の Summary | 折り返したときだけ、ラベル → 値 0 → 4px |
+| Panel `emphasis="quiet"` | 「控えめ」の区画（`_view.md` の emphasis） | 枠なし → 上下に細線（`outline-variant`）・角丸 0。左右の余白 6 → 12px |
+| Panel の空（`emptyLayout="inline"`） | 「予定タスク」など中身のない区画 | 上下の余白 8 → 12px（D2 にそろえる） |
+| Stat（m）・Panel の actions・DashboardGrid の取っ手 | ― | koon の今の使い方では変わらない（取っ手が変わるのは `editing` の並び替え中だけ） |
+
+## 14. SP の当たり判定（V3-09）
+
+タッチの端末（`pointer: coarse`）だけ、操作要素の当たり判定を 44 × 44px にした。PC は変わらない。koon の側の作業：なし。
+
+| 部品 | koon の使い所 | 375px・タッチで変わること |
+|---|---|---|
+| AppHeader | `PageHeader` | リンク・道具に 44px の見えない範囲。題の行 → ナビの行 8 → 16px、ナビが折り返したときの行の間 4 → 16px、道具の間 6 → 16px |
+| Pager | `CardPager`・`HabitCard` | 前後のボタンに 44px の見えない範囲。選択欄は要素の高さ 44px（枠は 28px のまま）で、Pager の行が 16px 高くなる。前後と選択欄の間 4 → 8px（狭い Panel では選択欄の文字が早めに「…」になる） |
+| DateGrid（`onPickDay`） | `HabitCard` のカレンダー | 押せる DateGrid だけ、日の行の高さ 30 → 44px（Calendar と同じ。5行で +70px、6行で +84px。押せない DateGrid は変わらない）。押せる日の当たり = 自分のマス全体（行の中に収まる）。印は 24px のまま。凡例の「これから」は「数字だけ＝これからの日」 |
+| Button・ModeToggle・Tabs | 更新・モード・ビューの切り替え | 見えない範囲だけ。見た目は変わらない（Tabs は前から 44px） |
+| Link・Prose（文中のリンク） | NoteView・Checklist の中のリンク | リンクの箱を上下に広げる。リンクを含む項目の行 = 27px 以上 |
+| Panel の actions | 「予定を見る」など | 44px の見えない範囲。行の高さは変わらない |
+| Header | 使っていない | ドロワーの閉じるボタンがアイコン＋文字に（koon への影響なし） |
+
+- 確かめ方：koon のコピーに入れて 375px・タッチで撮って比べた。ホーム（習慣のカードは「今日」）の高さ +60px（AppHeader・Pager の行）。「推移」のカレンダーは 5行の月で +70px、6行の月で +84px（DateGrid の行）

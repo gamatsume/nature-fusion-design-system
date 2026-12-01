@@ -1,0 +1,130 @@
+/* Viewport: bottom right (pc); bottom centre above the safe area below 768px (sp). */
+.nf-toast-viewport {
+  --_edge: var(--nf-space-component-xl);
+  position: fixed; z-index: var(--nf-layer-popover);
+  right: max(var(--_edge), env(safe-area-inset-right));
+  bottom: max(var(--_edge), env(safe-area-inset-bottom));
+  width: min(var(--nf-toast-width), calc(100vw - var(--_edge) * 2));
+  outline: none;
+}
+.nf-toast-viewport:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 4px; border-radius: var(--nf-shape-control); }
+@media (max-width: 767.98px) {
+  .nf-toast-viewport {
+    --_edge: var(--nf-space-component-l);
+    left: 0; right: 0; margin-inline: auto;
+    bottom: max(var(--_edge), env(safe-area-inset-bottom));
+  }
+}
+
+/* Tone variables and the action button (.nf-tone-action): src/components/_shared/tone.css. */
+
+/*
+ * Stack (Base UI vars: --toast-index 0 = newest, --toast-offset-y, --toast-height, --toast-frontmost-height).
+ * Folded: the newest in front; each one behind peeks out by toast-peek above it and shrinks by 4%.
+ * Expanded (hover / focus): a column, newest at the bottom, gap = space-component-s.
+ */
+.nf-toast {
+  --_gap: var(--nf-space-component-s);
+  --_scale: max(0, 1 - var(--toast-index) * 0.04);
+  --_height: var(--toast-frontmost-height, var(--toast-height));
+  box-sizing: border-box; position: absolute; right: 0; bottom: 0; width: 100%;
+  z-index: calc(10 - var(--toast-index));
+  height: var(--_height);
+  border: 1px solid color-mix(in srgb, var(--_tone) 32%, transparent);
+  border-radius: var(--nf-shape-control);
+  background: var(--_tone-bg); color: var(--_tone-fg);
+  box-shadow: var(--nf-motion-surface-to);
+  font-family: var(--nf-font-family-base);
+  font-size: var(--nf-typescale-body-md-size);
+  line-height: var(--nf-typescale-body-md-line-height);
+  outline: none; user-select: none; overflow: hidden;
+  transform-origin: bottom center;
+  transform:
+    translateX(var(--toast-swipe-movement-x, 0px))
+    translateY(calc(var(--toast-swipe-movement-y, 0px) - var(--toast-index) * var(--nf-toast-peek) - (1 - var(--_scale)) * var(--_height)))
+    scale(var(--_scale));
+  /* place in the stack (transform, height) = current; enter (opacity, translate, shadow) = surface */
+  transition-property: transform, height, opacity, translate, box-shadow;
+  transition-duration:
+    var(--nf-motion-current-duration), var(--nf-motion-current-duration),
+    var(--nf-motion-surface-duration), var(--nf-motion-surface-duration), var(--nf-motion-surface-duration);
+  transition-timing-function:
+    var(--nf-motion-current-easing), var(--nf-motion-current-easing),
+    var(--nf-motion-surface-easing), var(--nf-motion-surface-easing), var(--nf-motion-surface-easing);
+}
+/* the gap between expanded toasts keeps the hover */
+.nf-toast::after { content: ''; position: absolute; left: 0; top: 100%; width: 100%; height: calc(var(--_gap) + 1px); }
+.nf-toast[data-expanded] {
+  height: var(--toast-height);
+  transform:
+    translateX(var(--toast-swipe-movement-x, 0px))
+    translateY(calc(var(--toast-swipe-movement-y, 0px) - var(--toast-offset-y) - var(--toast-index) * var(--_gap)));
+}
+.nf-toast:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+.nf-toast[data-swiping] { transition-duration: 0s; }
+
+/* enter: surface (rises by its distance, shadow from → to) */
+.nf-toast[data-starting-style] {
+  opacity: 0; translate: 0 var(--nf-motion-surface-distance); box-shadow: var(--nf-motion-surface-from);
+  transition-duration: var(--nf-motion-surface-duration);
+  transition-timing-function: var(--nf-motion-surface-easing);
+}
+/* leave: settle (sinks by its distance, shadow → to); over the limit: same */
+/* the leaving toast stays on top of the one moving up in its place */
+.nf-toast[data-ending-style],
+.nf-toast[data-limited] {
+  z-index: 11;
+  opacity: 0; translate: 0 var(--nf-motion-settle-distance); box-shadow: var(--nf-motion-settle-to);
+  transition-duration: var(--nf-motion-settle-duration);
+  transition-timing-function: var(--nf-motion-settle-easing);
+  pointer-events: none;
+}
+
+.nf-toast__content {
+  box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--nf-space-component-m);
+  padding: var(--nf-space-component-m) var(--nf-space-component-xs) var(--nf-space-component-m) var(--nf-space-component-l);
+  transition: opacity var(--nf-motion-current-duration) var(--nf-motion-current-easing);
+}
+/* folded: only the front one's text shows */
+.nf-toast__content[data-behind]:not([data-expanded]) {
+  opacity: 0;
+  transition-duration: var(--nf-motion-settle-duration);
+  transition-timing-function: var(--nf-motion-settle-easing);
+}
+.nf-toast__icon {
+  flex: none; width: var(--nf-size-icon-m); height: var(--nf-size-icon-m);
+  margin-top: calc((1lh - var(--nf-size-icon-m)) / 2);
+  color: var(--_tone);
+}
+.nf-toast__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--nf-space-component-xs); }
+.nf-toast__title { margin: 0; font-size: inherit; line-height: inherit; letter-spacing: normal; font-weight: var(--nf-typescale-label-lg-weight); color: inherit; }
+.nf-toast__description { margin: 0; font-size: inherit; line-height: inherit; color: inherit; }
+.nf-toast__actions { display: flex; flex-wrap: wrap; gap: var(--nf-space-component-s); margin-top: var(--nf-space-component-xs); }
+
+/* close: round icon button, top right */
+.nf-toast__close {
+  flex: none; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  width: var(--nf-size-control-s); height: var(--nf-size-control-s); padding: 0;
+  margin-top: calc((1lh - var(--nf-size-control-s)) / 2);
+  border: 0; border-radius: var(--nf-shape-corner-full); background: none;
+  color: inherit; cursor: pointer;
+  transition: background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
+}
+.nf-toast__close > svg { width: var(--nf-size-icon-s); height: var(--nf-size-icon-s); }
+.nf-toast__close:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.nf-toast__close:active { background: color-mix(in srgb, currentColor 12%, transparent); }
+.nf-toast__close:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }
+
+/* reduced motion: the stack does not slide (current = 0ms); enter / leave fade in place (tokens: distance 0) */
+@media (prefers-reduced-motion: reduce) {
+  .nf-toast { --_scale: 1; }
+}
+
+/* touch: close >= 44px (the toast clips its overflow, so the size itself grows). Action: tone.css */
+@media (pointer: coarse) {
+  /* 1lh = the text line of the content (the button's own line-height would be `normal`) */
+  .nf-toast__close { width: 44px; height: 44px; line-height: inherit; margin-top: calc((1lh - 44px) / 2); }
+  /* the 44px close sits inside the padding: (44 - 1lh) / 2 above the first line, so the clip does not cut it */
+  .nf-toast__content { padding-right: 0; padding-block: max(var(--nf-space-component-m), (44px - 1lh) / 2); }
+}

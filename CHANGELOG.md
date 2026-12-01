@@ -14,7 +14,27 @@
 ## Unreleased
 
 ### 追加
+- SP の当たり判定（V3-09）：`pointer: coarse` で全操作要素 44 × 44px（見えない範囲。見た目は変えない）
+  - 2.5.8 の例外（24px 以上）：文中のリンク・Date Grid・Activity Grid・Calendar の日
+  - 検査 `npm run check:tap-targets`（例外 `scripts/tap-target-exceptions.json`）
+- Alert・Banner（Beta）。ガイド「フォームのエラー」
+  - 4つの重さ（`info`・`success`・`warning`・`error`。色＋塗りのアイコンの形）・`live`（`alert` / `status` / `off`）
+  - Banner：閉じるボタン。`ErrorSummary`：送信時のエラーのまとめ（欄へのリンク・フォーカス）
+- Toast（Beta）：`ToastProvider`・`useToast()`・`toast()`・`createToaster()`。キュー（上限3）・tone と文字数で決まる時間（操作つきは消えない）・F6 で領域へ
+- Empty State：`tone="error"`・`onRetry`・`retryLabel`・`live`。Select：`description`・`id`。Checkbox：`description`・`error`（`required` で `*`）
+- Sheet（Beta。Base UI Drawer の上）：`side`（`auto` = SP 下・768px 以上 右）、下の段 `detent`（`half` / `full`。ドラッグと段のボタン）、`SheetClose`
+  - 入り `swell`・段の切り替え `surface`（Ocean はスプリング）・出 `settle`。トークン `--nf-sheet-*`（幅・つまみ）
+- Calendar（Beta）：月の送り、単一・期間の選択、予定の印（点・件数）、選べない日、`locale`（`Intl`）
+  - キー操作 = APG の Grid。SP の日の当たり判定 = 高さ 44px。Date Grid のページに使い分け
+- Header：`menu="always"`（全幅でメニューボタン → 全画面のメニュー。項目は `surface` の時差）・`closeLabel`。既定 `responsive` は今までどおり
+- Header：ルートに `scroll-padding-top`（`--nf-header-height` + `--nf-space-component-m`。2.4.11）。ドロワー・メニューは囲む `NatureTheme scope="element"` の Theme を引き継ぐ
+- Tooltip・Switch・Textarea（Base UI の上）。`Tooltip`（`content`・`side`・`delay`）・`TooltipGroup`（隣はすぐ開く）・`TOOLTIP_DELAY`、`Switch`（`description`・`placement`）、`Textarea`（`rows`・`autoResize`・`maxRows`・`showCount`）。トークン `--nf-switch-travel`・`--nf-switch-thumb-gap`・`--nf-tooltip-max-width`
 
+- Anchor Nav（Beta）：ページ内の目次。現在地（`aria-current="location"`）・縦・横・`auto`・`landOnAnchor` の着地、判定のフック `useAnchorSpy`、トークン `--nf-anchor-nav-width`
+- Section（Beta）：1ページの節の枠。番号と線・Section Heading・余白の段（`spacing` = `l` / `xl`）
+- Tabs：`TabsList`（一覧だけ。外の内容を `value` / `onValueChange` で切り替え）・`TabsRoot`・`TabsPanel`。`Tabs`（`items`）はそのまま
+- Dialog：`size`（`s` 400px・`m` 560px 既定・`l` 800px・`full`。`--nf-dialog-width-s` / `-l`）
+- `ConfirmDialog`：確認用（`alertdialog`。初めのフォーカス = キャンセル、確定の色 = `error`）
 - アイコンの仕組み `src/icons`：1アイコン = 1ファイル（24 グリッドの形）。
   - 共通の枠 `<Icon>`：`size` 16 / 20 / 24・`weight` regular / semibold・`filled`・`label`
   - export：`Icon`・`iconList` と13個（名前は今までと同じ。新しく `SortIcon`）
@@ -90,6 +110,20 @@
 
 ### 変更
 
+- Header（`menu="responsive"`）：ドロワーの閉じるボタンをアイコンだけ → アイコン＋文字（`closeLabel`、既定「閉じる」）に。見た目が変わる
+- Moss の余白の下限（Moss の Theme のページ「Moss の密度の下限」）
+  - トークン：SP の `grid-gutter` 8→12px、dark の `outline-variant` `#383C39`→`#4F5350`、`body-xs` の行間 1.45→1.5
+  - Stat：縦に積む要素の間 2→4px、`size="s"` の折り返しの行 0→4px
+  - DateGrid：行の間 4→6px、`part` の塗り 28→18%、凡例 4/8→6/12px
+  - AppHeader：SP の行の間 4→8px。Panel：actions 4→6px、`quiet` に上下の細線、`quiet` の左右・空（inline）の上下の余白 = 12px（D2）。BarChart：棒の間 2→4px（`space-component-xs`）
+  - ActivityGrid：light の塗っていない部分・0 の段を `surface-container-high` に（dark は `surface-container` のまま）
+- ActivityGrid：途中の段を塗りの高さ（k ÷ levels）でも区別、記録なし = `outline` の枠
+- DashboardGrid：並び替え中の取っ手をカードの上に重ねる（高さ・位置はふだんと同じ）。`editing` を渡すと取っ手は並び替え中だけ
+- DateGrid：タッチで日の行 44px（`--nf-date-grid-row-coarse`）。凡例の「これから」を「数字だけ＝これからの日」に
+- Moss の `error`・`error-container`：hue 10（薔薇）→ hue 40（錆の赤）。Badge `tone="error"`・欄のエラーの色が変わる
+  - light：fill `#893749`→`#853E31`・container `#FFECEE`→`#FFEDEA`
+  - dark：fill `#FFC7CE`→`#F7A392`・container `#6E1D34`→`#69241C`（on-fill も hue 40）
+- サイトの右の目次：現在地の判定を `useAnchorSpy` に。ページの末尾では最後の見出しを現在地にする（今までは末尾でも上から4分の1の線で判定）
 - サイトのトップ（Moss）の題の大きさ：`clamp(48px, 5vw, 64px)` → `--nf-typescale-display-xl-size`（48 / 64px）。1024〜1279px で 51〜63px → 64px。サイトだけの変更
 - AppHeader・Hero のメディアクエリを SP の値から決める書き方（`min-width`）に直した。値と見た目は変わらない
 - Dimension：例外の表から Dialog の最大幅と重なり（z-index）を外した（トークンにした）。Layer の表を追加

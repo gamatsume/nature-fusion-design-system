@@ -28,3 +28,12 @@
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--nf-space-component-s);
   white-space: nowrap;
 }
+
+/* touch: a link or button in the actions is a 44 × 44px target — an invisible area; the row keeps its height */
+@media (pointer: coarse) {
+  .nf-section-heading__actions > :is(a, .nf-link) { position: relative; padding-block: 0; }
+  .nf-section-heading__actions > :is(a, .nf-link)::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100%, 44px); height: max(100%, 44px);
+  }
+}

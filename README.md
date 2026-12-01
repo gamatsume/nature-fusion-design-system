@@ -62,7 +62,7 @@ site/                     ← ドキュメントサイト（Principles / Styles 
 |---|---|---|---|
 | Primitive | `--nf-ref-*` | `tokens/primitive` | 生の値。semantic・component からだけ参照 |
 | Semantic | `--nf-*` | `tokens/semantic` | コンポーネント・ページで使う |
-| Component | `--nf-<部品>-*` | `tokens/component` | 1つの部品だけの寸法（例：`--nf-accordion-height`）。その部品の CSS だけで使う |
+| Component | `--nf-<部品>-*` | `tokens/component` | 1つの部品だけの寸法と動きの値（例：`--nf-accordion-height`・`--nf-sheet-sink-easing`）。primitive か生の値（em・端数・線と細部の px）を参照し、Theme で変えない。その部品の CSS だけで使う（`--nf-header-height` は sticky の Header の下に来るものも参照してよい） |
 
 | Semantic | 例 |
 |---|---|

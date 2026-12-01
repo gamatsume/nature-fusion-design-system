@@ -10,7 +10,12 @@ import { PageHeader, SpacingTable, ComponentSpacingTable, ComponentSizeTable, Co
 
 - トークンは3層：primitive（`--nf-ref-*`）→ semantic（`--nf-*`）→ component（`--nf-<部品>-*`）。
 - 使う側（ページ・アプリ）は semantic を使う。component は、その部品の CSS の中だけで使う。
-- component に置くのは1つの部品だけの寸法。値 = semantic の参照（当たるものがないときだけ Primitive の段か、生の値（em・端数））。
+- 例外：`--nf-header-height` は、sticky の Header の下に来るもの（ほかの部品・ページ）も参照してよい。
+- component に置くのは1つの部品だけの寸法。値 = Primitive（`{dimension.*}`）か生の値（em・端数・線と細部の px）。
+- 部品の動きの値（easing）も component に置いてよい。Theme ごとの使い分けは部品の CSS で行う。
+- component は semantic を参照しない。semantic は Theme が上書きし、部品の寸法は Theme で変えない。
+- Theme に合わせて変えたい寸法は、component ではなく `size-*` に置く。
+- トークンではない部品内の変数：`--nf-activity-grid-cell`・`--nf-media-fit` など。部品の CSS の中で状態ごとに切り替える。
 - 生の値は1本の段（`--nf-ref-dimension-*`）にまとめる。使うのは意味の名前（`space`・`size`、部品の CSS では component も）で、生の値は直接使わない。
 - 余白は段の名前で指定する（`4xs`〜`4xl`）。値は画面幅で広がり、名前は変わらない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
 - ページの余白（`space-*`）と部品の中の余白（`space-component-*`）を混ぜない。部品の中は画面幅で変えない。
@@ -55,6 +60,7 @@ import { PageHeader, SpacingTable, ComponentSpacingTable, ComponentSizeTable, Co
 | 線 | 1px / 2px |
 | `outline-offset` | 2px |
 | アイコン | 16 / 20 / 24 |
+| 触れる大きさ（Theme で縮めない） | Navigation の項目 48px・Carousel の前後ボタン 48 × 48px・Footer のリンク 36px・AppHeader の道具の当たり 44px |
 | `@media` の幅 | Breakpoints と同値 |
 | Effect の模様の内部値 | 点の半径・タイルの寸法・位相 |
 | Effect の強さ・倍率・揺らぎ | 不透明度・半径の倍率・揺らぎの振れ幅 |

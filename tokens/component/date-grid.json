@@ -5,6 +5,10 @@
     "ring-width": {
       "$value": "1.5px",
       "$description": "Dashed ring of a day without a record (= icon stroke regular)."
+    },
+    "row-coarse": {
+      "$value": "{dimension.44}",
+      "$description": "Height of a row of days with a coarse pointer (= calendar.target-coarse; the mark stays 24px)."
     }
   }
 }

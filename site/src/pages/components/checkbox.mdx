@@ -81,7 +81,10 @@ export const example2Code = `
 | `checked` / `defaultChecked` | `boolean` | `false` | オン / オフ |
 | `onCheckedChange` | `(checked: boolean) => void` | — | 変更時 |
 | `indeterminate` | `boolean` | `false` | 一部選択 |
-| `disabled` / `required` | `boolean` | `false` | 無効 / 必須 |
+| `disabled` / `required` | `boolean` | `false` | 無効 / 必須（`description`・`error` があるときは `*`） |
+| `description` | `ReactNode` | — | ラベルの下の説明 |
+| `error` | `ReactNode` | — | エラーメッセージ。指定で invalid。prop を渡すと（`undefined` でも）欄の形で描く |
+| `className` / `fieldClassName` | `string` | — | label のクラス / 欄の形のときの外の要素のクラス |
 | `name` | `string` | — | フォームの名前 |
 
 その他の props：[Base UI Checkbox](https://base-ui.com/react/components/checkbox)
@@ -92,10 +95,12 @@ export const example2Code = `
 |---|---|---|
 | 名前・役割・状態 | `<label>` の中の Base UI Checkbox。名前 = ラベルの文字。オン・一部選択・無効を伝える | 4.1.2 |
 | 操作の範囲 | ラベル全体が操作の対象 | — |
+| 大きさ（SP） | `pointer: coarse` はラベルの行の高さ 44px、箱に 44 × 44px の見えない範囲 | 2.5.8 |
 | キーボード | Tab でフォーカス、Space で切り替え（Base UI） | 2.1.1 |
 | フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
 | 枠線 | 枠（`outline`）× 地 = 3:1 以上 | 1.4.11 |
 | 状態の表し方 | オン = 塗り＋チェック、一部選択 = 塗り＋横線（色だけに頼らない） | 1.4.1 |
+| 説明・エラー | `description`・`error` = `aria-describedby`、`error` = `aria-invalid`。型：[フォームのエラー](/guides/forms) | 3.3.1・4.1.2 |
 
 | 使う側 | 定義 |
 |---|---|

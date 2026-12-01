@@ -1,0 +1,177 @@
+---
+principles: [2]
+from: [/styles/motion, /styles/dimension, /components/section]
+aliases: [目次, ページ内リンク, TOC, スクロールスパイ]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, Usage, DoDont } from '../../docs';
+import { AnchorGallerySample, AnchorMossSample } from '../../docs/anchorNav';
+
+export const code = `
+<div className="gallery">
+  <AnchorNav
+    title="Kikyo"
+    label="Kikyo の目次"
+    items={[
+      { id: 'observe', label: '観察' },
+      { id: 'words', label: '言葉' },
+      { id: 'tools', label: '道具' },
+      { id: 'visit', label: '見学' },
+    ]}
+  />
+  <main>
+    <Section id="observe" number="01" eyebrow="観察" title="桔梗の青紫">…</Section>
+    <Section id="words" number="02" eyebrow="言葉" title="紺桔梗と、斜めの光">…</Section>
+    …
+  </main>
+</div>
+
+/* sp: the sections start where the bar's items start */
+.gallery main { padding-inline: var(--nf-grid-margin); }
+/* pc: the nav beside the sections, its title level with the first rule */
+@media (min-width: 1024px) {
+  .gallery { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .gallery main { padding-inline: 0; }
+  .gallery .nf-anchor-nav { margin-block-start: calc(var(--nf-space-l) - var(--nf-space-component-s)); }
+}
+`;
+
+export const horizontalCode = `
+<AnchorNav orientation="horizontal" items={items} label="Kikyo の目次" />
+`;
+
+export const mossCode = `
+<AnchorNav orientation="horizontal" label="Kokeniwa の目次" items={[
+  { id: 'log', label: '記録' }, { id: 'plan', label: '予定' }, { id: 'memo', label: 'メモ' },
+]} />
+<Section id="log" title="水やりの記録" level={3} spacing="l">…</Section>
+`;
+
+<PageHeader title="Anchor Nav" status="beta" lead="ページ内の目次と、いまいる節。" />
+
+<Preview code={code}>
+  <AnchorGallerySample />
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={['1ページのギャラリー・長い読み物の節へのリンク', '節が4つ以上の縦に長いページ']}
+  avoid={['ページ間の移動（代わりに Header）', '内容の切り替え（代わりに Tabs）', '節が2つ以下のページ']}
+/>
+
+<DoDont
+  do="項目の言葉を、節の見出しか眉と同じにする"
+  dont="節の見出しにない言葉で項目を書く"
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Section](/components/section) | 目次が指す節の枠（`id`・番号・見出し） |
+| [Tabs](/components/tabs) | 同じ場所の内容を切り替える。スクロールしない |
+| [Header](/components/header) | ページ間のリンク。現在地は `aria-current="page"` |
+
+### 根拠
+
+- 現在地は「ページの中の場所」なので `aria-current="location"`。
+- 移動のあと、フォーカスを着いた見出しに移す（キーボードで続きを読める）。
+- このサイトの右の目次（1280px 以上）も、現在地の判定は同じ `useAnchorSpy`。並びと見た目はサイトのもの。
+
+参考：[WAI-ARIA aria-current](https://www.w3.org/TR/wai-aria-1.2/#aria-current)・[GOV.UK Contents list](https://design-system.service.gov.uk/components/contents-list/)
+
+## 使い方
+
+### 向き
+
+| `orientation` | 定義 |
+|---|---|
+| `auto`（既定） | 1024px 未満 = 横、1024px 以上 = 縦 |
+| `vertical` | 縦の一覧。幅 `--nf-anchor-nav-width`（212px）。`title` を上に出す |
+| `horizontal` | 横に並べ、はみ出した分は横にスクロール。続きのある側の端をぼかす。現在地を一覧の中央へ寄せる |
+
+| 置き方 | 定義 |
+|---|---|
+| 横の本文の左端 | 本文に `padding-inline: var(--nf-grid-margin)`（横の項目の左端と同じ） |
+| 縦の題 | 目次の `margin-block-start` = 最初の節の上の余白 − `--nf-space-component-s`。題と最初の節の線がそろう |
+
+<Preview code={horizontalCode} flush>
+  <AnchorGallerySample prefix="kikyo-h" orientation="horizontal" />
+</Preview>
+
+### 現在地
+
+| 項目 | 定義 |
+|---|---|
+| 判定 | 節の上端が線（画面の上から `line` = 25%）より上にある、最後の節 |
+| 最初の節より前 | なし |
+| ページの末尾 | 最後の節 |
+| しるし | 文字 = `surface-on-fill`・太字、線 = `primary-fill`（`--nf-size-indicator`）。横は下、縦は左 |
+| 仕組み | IntersectionObserver ＋ スクロールの終わりに確かめ直す |
+
+`useAnchorSpy(ids, { line, before, lastAtEnd })` = 判定だけのフック。並びを自分で描くときに使う。
+
+### 移動
+
+| 項目 | 定義 |
+|---|---|
+| スクロール | 動きが許されるとき smooth、ほかは一度に |
+| 止まる位置 | 節の上端 − 固定の帯（`--nf-anchor-nav-top`、横のときは目次の高さも）。ルートの `scroll-padding-top` と節の `scroll-margin-top` も引く |
+| 着地 | 節の中の最初の見出しに `landOnAnchor`（[Motion](/styles/motion#遷移のパターン)） |
+| フォーカス | その見出し（`tabindex="-1"` を足す） |
+| URL | `#id` に置き換える（履歴は増やさない） |
+| 移動中 | 押した項目を現在地のまま保つ（途中の節を通らない） |
+
+### 固定の位置
+
+`sticky`（既定 `true`）= 画面の上に留まる。上からの距離 = `--nf-anchor-nav-top`（既定 0）。
+
+```css
+.gallery { --nf-anchor-nav-top: var(--nf-header-height); }
+```
+
+### Moss の密度
+
+<Preview theme="moss" code={mossCode} flush>
+  <AnchorMossSample />
+</Preview>
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `{ id; label; level?: 2 \| 3 }[]` | — | 節の `id` と項目の言葉。`level: 3` = 縦で1段下げる |
+| `label` | `string` | `'このページの目次'` | nav の `aria-label` |
+| `title` | `ReactNode` | — | 縦の一覧の上の題 |
+| `orientation` | `'auto' \| 'vertical' \| 'horizontal'` | `'auto'` | 向き |
+| `sticky` | `boolean` | `true` | 画面の上に留まる |
+| `line` | `number` | `0.25` | 現在地を決める線（画面の高さに対する割合） |
+| `onCurrentChange` | `(id?: string) => void` | — | 現在地が変わったとき |
+| `className` | `string` | — | nav のクラス |
+
+| `useAnchorSpy` の option | Type | Default | Description |
+|---|---|---|---|
+| `line` | `number` | `0.25` | 現在地を決める線 |
+| `before` | `'none' \| 'first'` | `'none'` | 最初の節より前の現在地 |
+| `lastAtEnd` | `boolean` | `true` | ページの末尾で最後の節を現在地にする |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 名前 | `<nav aria-label>`。ページに nav が複数あるときは名前を変える | 1.3.1・2.4.1 |
+| 現在地 | `aria-current="location"`。色だけでなく太字と線 | 1.3.1・1.4.1 |
+| 移動のあとのフォーカス | 着いた節の見出し | 2.4.3 |
+| 固定の帯 | 止まる位置 − 固定の帯（[移動](#移動)） | 2.4.11 |
+| 動き | `prefers-reduced-motion`・一時停止で、スクロールは一度に、着地としるしの動きはなし | 2.3.3 |
+| 当たり判定 | 横 = 44px（`--nf-size-control-item`）。`pointer: coarse` で 44 × 44px 以上 | 2.5.8 |
+| フォーカス | 2px の outline（`focus-ring`） | 2.4.7 |
+
+| 使う側 | 定義 |
+|---|---|
+| 節の `id` | `items` の `id` と同じ要素がページにある（[Section](/components/section) の `id`） |
+| `--nf-anchor-nav-top` | 上に固定の Header があるとき、その高さ |

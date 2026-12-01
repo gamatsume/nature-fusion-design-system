@@ -16,6 +16,8 @@
 :where(.demo) ul { list-style: none; }
 .demo-main:focus { outline: none; }
 .demo-section { padding-block: var(--nf-space-xl); scroll-margin-top: var(--nf-header-height); }
+/* the root already has scroll-padding-top (Header): no second offset */
+:root:has(.nf-header) :is(.demo-section, .kikyo-anchor) { scroll-margin-top: 0; }
 
 .demo-lead { font-size: var(--nf-typescale-body-lg-size); line-height: var(--nf-typescale-body-lg-line-height); }
 
@@ -374,7 +376,7 @@
 
 @media (max-width: 767px) {
   .demo-back .nf-button { min-height: 36px; padding-inline: var(--nf-space-component-s); }
-  .demo-back__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* the label stays on SP: a bare ‹ over a panel's edge read as part of the panel */
   .nf-header .kikyo-logo__en { display: none; }
   .kikyo-mode__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .kikyo-mode.nf-button { padding-inline: var(--nf-space-component-l); }
@@ -686,3 +688,9 @@
 }
 [data-motion='paused'] .ws-hero-whale svg,
 [data-motion='paused'] .ws-deep-whale { animation: none; }
+
+/* touch (pointer: coarse): 44px targets */
+@media (pointer: coarse) {
+  .demo-back .nf-button { min-height: 44px; min-width: 44px; }
+  .demo-news__link, .kikyo-letter__past > .nf-link, .kikyo-intro__more > .nf-link, .ws-support__actions > .nf-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+}

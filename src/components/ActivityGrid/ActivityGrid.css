@@ -24,7 +24,8 @@
 .nf-activity-grid__month { position: relative; height: auto; vertical-align: bottom; }
 .nf-activity-grid td.nf-activity-grid__month { height: var(--nf-typescale-label-sm-line-height); }
 .nf-activity-grid__month > span {
-  position: absolute; left: 0; bottom: 0; white-space: nowrap;
+  /* bottom 1px: 4px above the cells (gap 3px + 1px) */
+  position: absolute; left: 0; bottom: 1px; white-space: nowrap;
   color: var(--nf-color-on-surface-variant); line-height: var(--nf-typescale-label-sm-line-height);
 }
 /* last two weeks: the name ends at the grid's right edge */
@@ -39,15 +40,22 @@
 .nf-activity-grid__weekday abbr { text-decoration: none; }
 
 /* steps 0…levels: data-fill mixed into surface-container at k / levels (set inline). srgb-linear: the
-   luminance changes in equal steps; 0 = surface-container (quietest), levels = data-fill */
+   luminance changes in equal steps; 0 = surface-container (quietest), levels = data-fill.
+   Steps between 0 and levels also show a fill level (k / levels of the height in data-fill): told apart
+   from the top step by shape, not only by colour (1.4.1) */
+/* unfilled part and step 0: light = one step darker surface (container-high; container is ~1.1:1 on the surface), dark = container */
 .nf-activity-grid__cell {
+  --_empty: light-dark(var(--nf-color-surface-container-high-fill), var(--nf-color-surface-container-fill));
   box-sizing: border-box; display: block; flex-shrink: 0;
   width: var(--nf-activity-grid-cell); height: var(--nf-activity-grid-cell);
   border: 0; border-radius: var(--nf-shape-corner-xs); padding: 0;
-  background: color-mix(in srgb-linear, var(--nf-color-data-fill) var(--nf-activity-grid-mix, 100%), var(--nf-color-surface-container-fill));
+  background: color-mix(in srgb-linear, var(--nf-color-data-fill) var(--nf-activity-grid-mix, 100%), var(--_empty));
 }
-/* no record: an empty outlined square */
-.nf-activity-grid__cell[data-level='none'] { background: transparent; border: 1px solid var(--nf-color-outline-variant); }
+.nf-activity-grid__cell:not([data-level='none'], [data-level='future'], [data-level='0']) {
+  background: linear-gradient(to top, var(--nf-color-data-fill) var(--nf-activity-grid-mix, 100%), var(--_empty) var(--nf-activity-grid-mix, 100%));
+}
+/* no record: an empty outlined square (outline: 3:1 on the surface; step 0 is a filled square without a ring) */
+.nf-activity-grid__cell[data-level='none'] { background: transparent; border: 1px solid var(--nf-color-outline); }
 /* future (after today, no record): nothing drawn */
 .nf-activity-grid__cell[data-level='future'] { background: transparent; }
 .nf-activity-grid__cell[data-today] { box-shadow: 0 0 0 2px var(--nf-color-surface-fill), 0 0 0 3px var(--nf-color-surface-on-fill); }

@@ -1,0 +1,135 @@
+---
+principles: [2]
+from: [/styles/color, /styles/motion, /assets/icons]
+aliases: [バナー, 帯, お知らせの帯, Notification banner, Site alert]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, Usage, DoDont } from '../../docs';
+import { Banner } from '@nf/components/Banner';
+import { Link } from '@nf/components/Link';
+
+export const exampleCode = `
+<Banner tone="warning" title="点検" action={<Link href="#">詳しく</Link>}>
+  12月3日 9時〜10時は記録できない。
+</Banner>
+`;
+
+export const tonesCode = `
+<Banner tone="info" title="点検">12月3日 9時〜10時は記録できない。</Banner>
+<Banner tone="success">新しい版に更新した。</Banner>
+<Banner tone="warning" title="容量">保存の容量が残り10%。</Banner>
+<Banner tone="error" title="同期の停止" closable={false}>サーバーにつながらない。</Banner>
+`;
+
+export const mossCode = `
+<Banner tone="error" title="同期の停止" live="alert">
+  サーバーにつながらない。記録は端末に残っている。
+</Banner>
+`;
+
+<PageHeader title="Banner" status="beta" lead="ページの上の全幅の、閉じられる知らせ。" />
+
+<Preview flush code={exampleCode}>
+  <Banner tone="warning" title="点検" action={<Link href="#">詳しく</Link>}>
+    12月3日 9時〜10時は記録できない。
+  </Banner>
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={['サービス全体・ページ全体に関わる知らせ（点検・障害・同期の停止）', '画面を開いたときから出ている知らせ']}
+  avoid={['区画・フォームの中の知らせ（代わりに Alert）', '操作の結果をすぐ伝える（Alert の live="status"）', '1画面に2本以上']}
+/>
+
+<DoDont
+  do="ページの一番上（ヘッダーの上か直下）に1本だけ置く"
+  dont="読み終えないと進めない知らせを、閉じられる Banner で出す"
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Alert](/components/alert) | ページ・パネルの中。閉じない |
+| [Dialog](/components/dialog) | 作業を止めて応答を求める |
+
+### 根拠
+
+- 色・アイコン・role の決まりは Alert と同じ。置き場所と閉じるボタンだけが違う。
+- 閉じたら、フォーカスは本文（`<main>`）へ移す。消えたボタンの上にフォーカスを残さない。
+
+参考：[GOV.UK Notification banner](https://design-system.service.gov.uk/components/notification-banner/)・[Atlassian Banner](https://atlassian.design/components/banner/)
+
+## 使い方
+
+### tone
+
+色・アイコン・用途は [Alert の tone](/components/alert#tone) と同じ。
+
+<Preview flush column code={tonesCode}>
+  <div style={{ width: '100%' }}>
+    <Banner tone="info" title="点検">12月3日 9時〜10時は記録できない。</Banner>
+    <Banner tone="success">新しい版に更新した。</Banner>
+    <Banner tone="warning" title="容量">保存の容量が残り10%。</Banner>
+    <Banner tone="error" title="同期の停止" closable={false}>サーバーにつながらない。</Banner>
+  </div>
+</Preview>
+
+### 閉じる
+
+| 項目 | 定義 |
+|---|---|
+| ボタン | 右端。名前 = `closeLabel`（既定「閉じる」）。`closable={false}` で出さない |
+| 制御 | `open` / `defaultOpen` / `onOpenChange`。閉じたことの保存は使う側 |
+| 閉じた後のフォーカス | `finalFocus`。省略時 = `<main>`（なければ `<body>`） |
+| 動き | 入 `surface`（閉じた後に開いたときだけ。最初からある Banner は動かない）、出 `settle`。どちらも高さをたたむ |
+| 閉じない知らせ | 障害・止まっている同期など、続いている間は `closable={false}` |
+
+### role
+
+`live` = [Alert の role の使い分け](/components/alert#role-の使い分け)と同じ（既定 `off`）。画面を開いた後に出す急ぐもの（同期の停止）だけ `live="alert"`。
+
+### Moss の密度
+
+<Preview theme="moss" flush code={mossCode}>
+  <div style={{ width: '100%' }}>
+    <Banner tone="error" title="同期の停止">サーバーにつながらない。記録は端末に残っている。</Banner>
+  </div>
+</Preview>
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tone` | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` | 重さ |
+| `title` | `ReactNode` | — | 本文の前の太字 |
+| `children` | `ReactNode` | — | 本文（必須） |
+| `action` | `ReactNode` | — | 本文の後のリンク・[`ToneAction`](/components/alert#構成) |
+| `live` | `'off' \| 'status' \| 'alert'` | `'off'` | live region |
+| `toneLabel` | `string` | `alertToneLabels[tone]` | 本文の前に読む tone の名前 |
+| `closable` | `boolean` | `true` | 閉じるボタン |
+| `closeLabel` | `string` | `'閉じる'` | 閉じるボタンの名前 |
+| `open` / `defaultOpen` / `onOpenChange` | — | `defaultOpen = true` | 開閉の制御 |
+| `finalFocus` | `RefObject<HTMLElement>` | `<main>` | 閉じた後のフォーカス |
+| `className` | `string` | — | — |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 色だけに頼らない | tone = 色＋アイコンの形＋アイコンの名前 | 1.4.1・1.3.1 |
+| 文字・アイコン | Alert と同じ（7:1・3:1 以上） | 1.4.3・1.4.11 |
+| 読み上げ | `live`：急ぐものだけ `alert` | 4.1.3 |
+| 閉じるボタン | `<button>`、名前 = `closeLabel`。Tab で届く | 4.1.2・2.1.1 |
+| 閉じた後 | フォーカス = `finalFocus` か `<main>` | 2.4.3 |
+| 大きさ（SP） | 閉じるボタンの当たり = 44px（`pointer: coarse`） | 2.5.8 |
+| 動き | reduced-motion で移動なし、高さはすぐたたむ、フェード 100ms | 2.3.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| 置き場所 | ページの一番上に1本 |
+| 閉じた状態 | 再び出さないなら、`onOpenChange` で保存する |

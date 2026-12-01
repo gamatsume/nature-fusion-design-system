@@ -447,3 +447,13 @@
     min-height: calc(var(--nf-typescale-label-md-size) * var(--nf-typescale-label-md-line-height) * 2);
   }
 }
+
+/* touch (pointer: coarse): every control is a 44px target */
+@media (pointer: coarse) {
+  .pg-segmented span { display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  .pg-chip, .pg-more > summary, .pg-control select, .pg-control--switch { min-height: 44px; }
+  .pg-control--range input { height: 44px; }
+  .pg-swatch { min-height: 44px; }
+  /* the copy button's area reaches over the code below it */
+  .pg-copy .nf-button { z-index: 1; }
+}

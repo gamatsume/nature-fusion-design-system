@@ -1,13 +1,13 @@
 ---
 principles: [2]
 from: [/styles/motion, /styles/dimension, /assets/icons]
-aliases: [ダイアログ, モーダル, Modal]
-revision: 1
+aliases: [ダイアログ, モーダル, Modal, ConfirmDialog, 確認ダイアログ, alertdialog]
+revision: 2
 updated: 2026-12-01
 ---
 import { PageHeader, Preview, DoDont, Usage } from '../../docs';
 import { Button } from '@nf/components/Button';
-import { Dialog, DialogClose } from '@nf/components/Dialog';
+import { ConfirmDialog, Dialog, DialogClose } from '@nf/components/Dialog';
 
 export const exampleCode = `
 <Dialog
@@ -20,6 +20,41 @@ export const exampleCode = `
       <DialogClose render={<Button />}>確定する</DialogClose>
     </>
   }
+/>
+`;
+
+export const sizeCode = `
+<Dialog size="s" … />    // 400px
+<Dialog size="m" … />    // 560px（既定）
+<Dialog size="l" … />    // 800px
+<Dialog size="full" … /> // 画面全体
+`;
+
+export const confirmCode = `
+<ConfirmDialog
+  trigger={<Button variant="secondary">削除</Button>}
+  title="3件の記録を削除しますか？"
+  description="削除した記録は元に戻せない。"
+  confirmLabel="削除する"
+  onConfirm={remove}
+/>
+`;
+
+export const mossCode = `
+<Dialog
+  size="s"
+  trigger={<Button size="s">メモ</Button>}
+  title="今日のメモ"
+  description="習慣：朝の散歩"
+  footer={…}
+>
+  苔の観察ノートに 3件。
+</Dialog>
+<ConfirmDialog
+  trigger={<Button size="s" variant="secondary">記録を削除</Button>}
+  title="今日の記録を削除しますか？"
+  description="削除した記録は元に戻せない。"
+  confirmLabel="削除する"
 />
 `;
 
@@ -63,6 +98,8 @@ export const exampleCode = `
 
 | 部品 | 違い |
 |---|---|
+| [ConfirmDialog](#確認) | 操作の前の確認（`alertdialog`） |
+| [Sheet](/components/sheet) | 作業を続けながら見る詳細（一覧の1件など）。端から出る |
 | [Header](/components/header) | SP のメニューは右端のドロワー（Dialog）で開く |
 
 ### 根拠
@@ -70,8 +107,11 @@ export const exampleCode = `
 - フォーカスの閉じ込め・Esc・戻り先は Base UI の Dialog に任せる。
 - 画面より高いときも、タイトルと操作のボタンを見えたままにする（値は[レイアウト](#レイアウト)）。
 - 現れ方は Motion の `swell`（大きな面が現れる）。影の始点と終点もその名前で決まる。
+- 確認は、決める前に閉じさせない（背景のクリックで閉じない）。
+- 確認の初めのフォーカスはキャンセル。Enter の押し間違いで破壊的な操作を実行しない（WAI-ARIA APG）。
+- 破壊的な操作の色は `error`。ボタンのラベル（動詞）でも示し、色だけに頼らない。
 
-参考：[Base UI Dialog](https://base-ui.com/react/components/dialog)
+参考：[Base UI Dialog](https://base-ui.com/react/components/dialog)・[Alert Dialog](https://base-ui.com/react/components/alert-dialog)・[APG Alert Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/)
 
 ## 使い方
 
@@ -79,11 +119,84 @@ export const exampleCode = `
 
 | 項目 | 値 |
 |---|---|
-| 幅 | 最大 560px。画面幅 − `--nf-dialog-edge`（32px）まで |
+| 幅 | [大きさ](#大きさ)の値。画面幅 − `--nf-dialog-edge`（32px）まで |
 | 高さ | 最大で画面の高さ − `--nf-dialog-edge`（32px） |
 | 画面より高いとき | タイトル・説明・フッターは固定。本文だけがスクロール |
 | 閉じるアニメーション中 | 背景と本体はタップを受けない |
 | 幕 | `scrim` × `--nf-opacity-scrim`、背後のぼかし `--nf-material-scrim-blur`（[Material](/styles/material)） |
+
+### 大きさ
+
+<Preview code={sizeCode}>
+  <Dialog size="s" trigger={<Button variant="secondary">s</Button>} title="名前を変更" description="s：一つの短い問い。" />
+  <Dialog trigger={<Button variant="secondary">m</Button>} title="予約を確定しますか？" description="m：既定。" />
+  <Dialog size="l" trigger={<Button variant="secondary">l</Button>} title="記録の一覧" description="l：表・長い入力。" />
+  <Dialog size="full" trigger={<Button variant="secondary">全画面</Button>} title="ノートを編集" description="全画面：画面全体を使う入力。" />
+</Preview>
+
+| `size` | 幅 | 用途 |
+|---|---|---|
+| `s` | `--nf-dialog-width-s`（400px） | 確認・一つの短い入力 |
+| `m` | `--nf-size-dialog-width`（560px。既定） | 確認・入力 |
+| `l` | `--nf-dialog-width-l`（800px） | 表・長い入力・並べた入力欄 |
+| `full` | 画面全体（角丸・枠なし。余白 = `space-component-xl` と safe area の大きい方）。中身の幅 = 最大 `--nf-dialog-width-l`、中央 | SP の長い入力・編集 |
+
+### 確認
+
+<Preview code={confirmCode}>
+  <ConfirmDialog
+    trigger={<Button variant="secondary">削除</Button>}
+    title="3件の記録を削除しますか？"
+    description="削除した記録は元に戻せない。"
+    confirmLabel="削除する"
+  />
+  <ConfirmDialog
+    trigger={<Button>公開</Button>}
+    tone="default"
+    title="ノートを公開しますか？"
+    description="リンクを知っている人が見られる。"
+    confirmLabel="公開する"
+  />
+</Preview>
+
+| 項目 | 定義 |
+|---|---|
+| 役割 | `alertdialog`（Base UI Alert Dialog） |
+| 初めのフォーカス | キャンセル |
+| 閉じる | キャンセル・Esc（= キャンセル）・確定。背景のクリックと閉じるボタン（×）はない |
+| 確定のボタン | `tone="destructive"`（既定）= `error-fill` × `error-on-fill`。`default` = primary |
+| 並び | キャンセル → 確定（確定が右端） |
+| 大きさ | 既定 `s` |
+
+<DoDont
+  do="確定のボタンは具体的な動詞（「削除する」）。"
+  dont="「OK」「はい」だけのボタン。"
+/>
+
+### 密度（Moss）
+
+<Preview theme="moss" code={mossCode}>
+  <Dialog
+    size="s"
+    trigger={<Button size="s">メモ</Button>}
+    title="今日のメモ"
+    description="習慣：朝の散歩"
+    footer={
+      <>
+        <DialogClose render={<Button size="s" variant="secondary" />}>キャンセル</DialogClose>
+        <DialogClose render={<Button size="s" />}>保存する</DialogClose>
+      </>
+    }
+  >
+    苔の観察ノートに 3件。
+  </Dialog>
+  <ConfirmDialog
+    trigger={<Button size="s" variant="secondary">記録を削除</Button>}
+    title="今日の記録を削除しますか？"
+    description="削除した記録は元に戻せない。"
+    confirmLabel="削除する"
+  />
+</Preview>
 
 ### Props
 
@@ -94,9 +207,25 @@ export const exampleCode = `
 | `description` | `ReactNode` | — | 説明文 |
 | `children` | `ReactNode` | — | 本文 |
 | `footer` | `ReactNode` | 「閉じる」ボタン | 操作ボタン |
+| `size` | `'s' \| 'm' \| 'l' \| 'full'` | `'m'` | 幅 |
 | `open` / `defaultOpen` | `boolean` | `false` | 開閉 |
 | `onOpenChange` | `(open: boolean) => void` | — | 開閉時 |
 | `onOpenChangeComplete` | `(open: boolean) => void` | — | 開閉のアニメーション終了時 |
+
+### ConfirmDialog
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `trigger` | `ReactElement` | — | 開くボタン |
+| `title` | `ReactNode` | — | 必須。問い（何が起きるか） |
+| `description` | `ReactNode` | — | 結果（元に戻せるか） |
+| `children` | `ReactNode` | — | 本文 |
+| `confirmLabel` | `ReactNode` | — | 必須。確定のボタン |
+| `cancelLabel` | `ReactNode` | `'キャンセル'` | キャンセルのボタン |
+| `onConfirm` | `() => void` | — | 確定時。呼んだ後に閉じる |
+| `tone` | `'destructive' \| 'default'` | `'destructive'` | 確定のボタンの色 |
+| `size` | `'s' \| 'm' \| 'l' \| 'full'` | `'s'` | 幅 |
+| `open` / `defaultOpen` / `onOpenChange` / `onOpenChangeComplete` | — | — | Dialog と同じ |
 
 ### DialogClose
 
@@ -108,14 +237,17 @@ export const exampleCode = `
 
 | 項目 | 定義 | 達成基準 |
 |---|---|---|
-| 名前・役割 | Base UI Dialog。名前 = `title`、説明 = `description` | 4.1.2 |
+| 名前・役割 | Base UI Dialog（ConfirmDialog は Alert Dialog = `alertdialog`）。名前 = `title`、説明 = `description` | 4.1.2 |
 | フォーカス | 表示中はダイアログ内に閉じ込める。閉じるとトリガーへ戻る | 2.4.3 |
-| 閉じる | Esc・閉じるボタン（`aria-label="閉じる"`）・背景クリック | 2.1.1 |
+| 閉じる | Esc・閉じるボタン（`aria-label="閉じる"`）・背景クリック。ConfirmDialog は Esc・キャンセル・確定だけ | 2.1.1 |
+| 確認の初めのフォーカス | キャンセル | 3.3.4 |
 | フォーカスの表示 | 閉じるボタンに 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
-| 大きさ | 閉じるボタン = `--nf-size-control-m`（32〜48px） | 2.5.8 |
-| 文字と面 | 文字 = `surface-overlay-on-fill` × `surface-overlay-fill`。説明 = `on-surface-variant` 4.5:1 以上 | 1.4.3 |
+| 大きさ | 閉じるボタン = `--nf-size-control-m`（32〜48px）。`pointer: coarse` は閉じるボタン・フッターのボタンの当たり判定 44px 以上（見えない範囲で広げる） | 2.5.8 |
+| 文字と面 | 文字 = `surface-overlay-on-fill` × `surface-overlay-fill`。説明 = `on-surface-variant` 4.5:1 以上。確定（destructive）= `error-on-fill` × `error-fill` | 1.4.3 |
 
 | 使う側 | 定義 |
 |---|---|
 | `title` | 操作の内容が分かる言葉（必須） |
 | `footer` | 動詞で具体的なボタンのラベル |
+| `confirmLabel` | 動詞で具体的なラベル（「削除する」） |
+| `description` | ConfirmDialog では、元に戻せるか |

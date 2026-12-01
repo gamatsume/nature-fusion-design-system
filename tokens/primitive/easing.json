@@ -13,6 +13,11 @@
       "$description": "Damped spring: damping ratio 0.5, natural frequency 10 rad per duration. Rises, overshoots 16%, sinks 2.6% below, settles. 25 samples.",
       "$value": "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)",
       "$extensions": { "nature-fusion": { "fallback": "{easing.out-buoyant}" } }
+    },
+    "spring-firm": {
+      "$description": "Damped spring: damping ratio 0.78, natural frequency 10 rad per duration. Rises, overshoots 2%, settles. 25 samples.",
+      "$value": "linear(0, 0.07, 0.223, 0.401, 0.569, 0.711, 0.822, 0.902, 0.956, 0.99, 1.009, 1.018, 1.02, 1.019, 1.016, 1.012, 1.009, 1.006, 1.004, 1.002, 1.001, 1, 1, 1, 1)",
+      "$extensions": { "nature-fusion": { "fallback": "{easing.out}" } }
     }
   }
 }

@@ -1,0 +1,46 @@
+/*
+ * Tones shared by Alert, Banner and Toast (data-tone): --_tone (icon, edge) / --_tone-bg / --_tone-fg.
+ * info = secondary (no own role).
+ */
+:is(.nf-alert, .nf-banner, .nf-toast) {
+  --_tone: var(--nf-color-secondary-fill);
+  --_tone-bg: var(--nf-color-secondary-container-fill);
+  --_tone-fg: var(--nf-color-secondary-container-on-fill);
+}
+:is(.nf-alert, .nf-banner, .nf-toast)[data-tone='success'] {
+  --_tone: var(--nf-color-success-fill);
+  --_tone-bg: var(--nf-color-success-container-fill);
+  --_tone-fg: var(--nf-color-success-container-on-fill);
+}
+:is(.nf-alert, .nf-banner, .nf-toast)[data-tone='warning'] {
+  --_tone: var(--nf-color-warning-fill);
+  --_tone-bg: var(--nf-color-warning-container-fill);
+  --_tone-fg: var(--nf-color-warning-container-on-fill);
+}
+:is(.nf-alert, .nf-banner, .nf-toast)[data-tone='error'] {
+  --_tone: var(--nf-color-error-fill);
+  --_tone-bg: var(--nf-color-error-container-fill);
+  --_tone-fg: var(--nf-color-error-container-on-fill);
+}
+
+/* Action button inside a message (Alert / Banner action, Toast action): outlined in the tone's text color */
+.nf-tone-action {
+  box-sizing: border-box; position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--nf-size-control-s); padding: 0 var(--nf-space-component-l);
+  border: 1px solid color-mix(in srgb, currentColor 48%, transparent); border-radius: var(--nf-shape-button);
+  background: transparent; color: inherit; cursor: pointer;
+  font-family: inherit; font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-typescale-label-lg-weight);
+  line-height: var(--nf-typescale-label-lg-line-height);
+  text-decoration: none; white-space: nowrap;
+  transition: background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
+}
+.nf-tone-action:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.nf-tone-action:active { background: color-mix(in srgb, currentColor 12%, transparent); }
+.nf-tone-action:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+.nf-tone-action[data-disabled] { opacity: 0.45; cursor: default; }
+
+/* touch: 44px tall (a toast clips its overflow, so the size itself grows) */
+@media (pointer: coarse) {
+  .nf-tone-action { min-height: 44px; }
+}

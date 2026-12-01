@@ -1,0 +1,265 @@
+---
+principles: [2]
+from: [/styles/color, /styles/motion, /assets/icons]
+aliases: [カレンダー, 日付の選択, 期間の選択, 予定]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, Usage } from '../../docs';
+import { CalendarSample, CalendarRangeSample, CalendarEventsSample, CalendarLimitsSample, CalendarLocaleSample, CalendarMossSample } from '../../docs/calendar';
+
+export const code = `
+const [day, setDay] = useState<Date | null>(null);
+<Calendar aria-label="日付" value={day} onValueChange={setDay} />
+`;
+
+export const rangeCode = `
+const [range, setRange] = useState<CalendarRange | null>(null);
+<Calendar aria-label="期間" mode="range" value={range} onValueChange={setRange} />
+`;
+
+export const eventsCode = `
+const events = {
+  '2026-11-09': [{ label: '見積もりの返事', tone: 'error' }, { label: '道具の手入れ' }],
+  '2026-11-18': [{ label: '打ち合わせ' }, { label: '石の手配', tone: 'neutral' }],
+};
+<Calendar aria-label="予定" events={events} />
+<Calendar aria-label="予定" events={events} eventDisplay="count" />
+`;
+
+export const limitsCode = `
+<Calendar
+  aria-label="予約日"
+  weekStart={1}
+  min={new Date(2026, 10, 10)}
+  max={new Date(2026, 11, 20)}
+  disabledDates={(d) => d.getDay() === 0}
+/>
+`;
+
+export const localeCode = `
+<Calendar
+  aria-label="Date"
+  locale="en"
+  weekStart={1}
+  labels={{ previousMonth: 'Previous month', nextMonth: 'Next month', today: 'Today' }}
+/>
+`;
+
+export const mossCode = `
+const [day, setDay] = useState(today);
+const [month, setMonth] = useState(today);
+<Panel
+  title="予定"
+  actions={<Pager labels={monthLabels} index={index} onIndexChange={…} unit="月" resetTo={6} resetLabel="今日" />}
+>
+  <Calendar
+    aria-label="予定"
+    header={false}
+    weekStart={1}
+    events={events}
+    month={month}
+    onMonthChange={setMonth}
+    value={day}
+    onValueChange={setDay}
+  />
+</Panel>
+<Panel title={dayTitle} empty="予定なし">…</Panel>
+`;
+
+<PageHeader title="Calendar" status="beta" lead="月の表から日・期間を選び、予定を見る。" />
+
+<Preview code={code}>
+  <CalendarSample />
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={['日・期間を選ぶ', '月の予定（件数・種類）を見る']}
+  avoid={[
+    '記録の濃さ・達成を見る（代わりに Date Grid）',
+    '数か月の続き具合（代わりに Activity Grid）',
+    '日付を文字で入れる（代わりに Text Field）',
+  ]}
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Date Grid](/dashboard/date-grid) | 月の送りなし。記録の段階の印。押せるのは記録のある日だけ |
+| [Activity Grid](/dashboard/activity-grid) | 数か月を1枚に並べる。月の送りなし |
+
+### 使い分け
+
+| 目的 | 部品 |
+|---|---|
+| 日・期間を選ぶ | Calendar |
+| 予定を見る（日ごとの件数・種類） | Calendar（`events`） |
+| 記録の濃さ・達成を見る | [Date Grid](/dashboard/date-grid) |
+| 長い期間の記録を見る | [Activity Grid](/dashboard/activity-grid) |
+
+### 根拠
+
+- キーボードは WAI-ARIA APG の Date Picker の表（Grid）に合わせる。
+- 日付の計算と名前は `Date` と `Intl` だけ（ライブラリを足さない）。月・曜日の名前はロケールに任せる。
+- 6週を常に描く。月を送っても高さが変わらず、送りのボタンの位置が動かない。
+- 選べない日にもフォーカスは乗る（`aria-disabled`）。矢印で日を順にたどるとき、飛ばされる日が出ない。
+
+参考：[WAI-ARIA APG Date Picker Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/)・[React Aria Calendar](https://react-spectrum.adobe.com/react-aria/Calendar.html)
+
+## 使い方
+
+### 単一の選択
+
+`value` / `onValueChange`（制御）か `defaultValue`（非制御）。
+
+### 期間の選択（mode="range"）
+
+| 段階 | 動き |
+|---|---|
+| 1回目 | 開始日。ポインター・フォーカスのある日まで薄い帯 |
+| 2回目 | 終了日（前後どちらでも可）。`onValueChange` |
+| Esc | 1回目を取り消す |
+
+<Preview code={rangeCode}>
+  <CalendarRangeSample />
+</Preview>
+
+### 予定の印（events）
+
+| `eventDisplay` | 見た目 |
+|---|---|
+| `dots`（既定） | 数字の下に点。1件 = 1点、最大3点。色 = `tone` |
+| `count` | 数字の下に件数（`--nf-calendar-count-size` 9px、間 `--nf-calendar-count-gap` 1px。`--nf-color-primary-fill`、選択中は丸の文字の色） |
+
+| `tone` | 用途 | 点の色 |
+|---|---|---|
+| `primary`（既定） | ふつうの予定 | `--nf-color-primary-fill` |
+| `error` | 期限 | `--nf-color-error-fill` |
+| `neutral` | 小さな予定 | `--nf-color-on-surface-variant` |
+
+| Theme | `primary` | `error` | `neutral` |
+|---|---|---|---|
+| Base | 紫 | 赤 | 灰 |
+| Moss | 緑 | 赤 | 灰 |
+| Ocean | 青 | 赤 | 青みの灰（`primary` と色相が近い。明るさで分かれる） |
+
+キー = `calendarDateKey(date)`（`YYYY-MM-DD`、ローカル時刻）。
+
+<Preview code={eventsCode}>
+  <CalendarEventsSample />
+  <CalendarEventsSample display="count" />
+</Preview>
+
+### 選べない日（min・max・disabledDates）
+
+| 種類 | 見た目 | フォーカス |
+|---|---|---|
+| `min` より前・`max` より後 | 薄い数字（45%） | 乗らない（端で止まる）。月の送りも止まる（`aria-disabled`） |
+| `disabledDates` | 薄い数字（45%）＋取り消し線 | 乗る（`aria-disabled`）。選べない |
+
+<Preview code={limitsCode}>
+  <CalendarLimitsSample />
+</Preview>
+
+### 状態
+
+| 状態 | 見た目 |
+|---|---|
+| 今日 | 太字＋細い輪（`--nf-color-surface-on-fill`、1px） |
+| 選択（単一・期間の両端） | `--nf-color-primary-fill` の丸。今日なら今日の輪を丸の外へ（2px 離して 1px） |
+| 期間の中 | `--nf-color-primary-container-fill` の帯（高さ = 丸）。両端は半分 |
+| 期間の選択中 | 帯 60%。終了日の候補 = `--nf-color-primary-fill` の破線の輪（2px） |
+| hover / 押下 | 丸に `--nf-color-surface-on-fill` の 8% / 12% |
+| フォーカス | 丸の外に `--nf-color-focus-ring` の outline（2px） |
+
+### 月の送り
+
+| 操作 | 動き |
+|---|---|
+| ‹ / › | 前 / 次の月 |
+| 今日 | 今日の月へ。Tab で入る日 = 今日（`todayButton={false}` で消す） |
+| 月が変わったとき | 日が `surface` で入る（`prefers-reduced-motion` では移動なし・100ms）。月の名前は `aria-live="polite"` |
+
+### キーボード
+
+| キー | 動き |
+|---|---|
+| Tab | 表に入るのは1か所：最後にフォーカスした日 → 期間の開始日 → 選択中の日 → 今日 → 月の最初のたどれる日 |
+| ← / → | 前 / 次の日（月をまたぐと月も変わる） |
+| ↑ / ↓ | 前 / 次の週の同じ曜日 |
+| PageUp / PageDown | 前 / 次の月の同じ日（Shift で年） |
+| Home / End | その週の最初 / 最後の日 |
+| Enter / Space | 選ぶ。期間：1回目 = 開始日、2回目 = 終了日 |
+| Esc | 期間の開始日を取り消す |
+
+### ロケールと週の始まり
+
+月・曜日・日付の読み上げ = `Intl.DateTimeFormat(locale)`。ボタンと読み上げの言葉 = `labels`（既定は日本語）。
+
+<Preview code={localeCode}>
+  <CalendarLocaleSample />
+</Preview>
+
+### 大きさ
+
+| 部分 | 寸法 |
+|---|---|
+| 日の丸 | `--nf-size-control-s`（Moss 28px） |
+| 日の当たり判定 | 幅 = 列の幅、高さ = 丸と同じ。`pointer: coarse` は高さ `--nf-calendar-target-coarse`（44px） |
+| 月の送りのボタン | `--nf-size-control-s`。`pointer: coarse` では 44px |
+| 予定の点 | `--nf-calendar-dot-size`（4px） |
+| 予定の件数 | 文字 `--nf-calendar-count-size`（9px）、数字との間 `--nf-calendar-count-gap`（1px） |
+
+### Moss のダッシュボード
+
+<Preview theme="moss" flush code={mossCode}>
+  <CalendarMossSample />
+</Preview>
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `mode` | `'single' \| 'range'` | `'single'` | 選び方 |
+| `value` / `defaultValue` | `Date \| null`（range：`CalendarRange \| null`） | — | 選択（制御 / 非制御）。`CalendarRange` = `{ start, end }`（両端を含む） |
+| `onValueChange` | `(value) => void` | — | 選んだとき。range は両端がそろったとき |
+| `month` / `defaultMonth` | `Date` | 選択の月 → 今日の月 | 見せる月（制御 / 非制御） |
+| `onMonthChange` | `(month: Date) => void` | — | 月が変わったとき（月の1日） |
+| `today` | `Date` | 現在の日付 | 今日。SSR では渡す |
+| `min` / `max` | `Date` | — | 選べる・たどれる最初 / 最後の日 |
+| `disabledDates` | `Date[] \| (date: Date) => boolean` | — | 選べない日 |
+| `weekStart` | `0 \| 1` | `0` | 週の始まり（0 = 日曜） |
+| `locale` | `string` | `'ja'` | 月・曜日の名前（`Intl`） |
+| `events` | `Record<string, CalendarEvent[]>` | — | 日ごとの予定。`CalendarEvent`：`label`・`tone?` |
+| `eventDisplay` | `'dots' \| 'count'` | `'dots'` | 予定の印 |
+| `todayButton` | `boolean` | `true` | 「今日」のボタン |
+| `header` | `boolean` | `true` | 月の名前と ‹ 今日 › の行。`false` = 行なし（月の名前は表の名前として残る）。月の送りを外に置くとき（Panel の `actions` の [Pager](/dashboard/pager)） |
+| `labels` | `Partial<CalendarLabels>` | 日本語 | ボタン・読み上げの言葉 |
+| `dayLabel` | `(date, info) => string` | 日付（`Intl`）＋今日・期間の端・予定・選べない日 | 日の名前 |
+| `onFocusDate` | `(date: Date) => void` | — | 日にフォーカスが移ったとき |
+| `aria-label` | `string` | — | カレンダー全体（`group`）の名前 |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 構造 | 全体 = `role="group"`（名前 = `aria-label`）。表 = `role="grid"`（名前 = 月の名前）。列見出し = 曜日（`abbr` に曜日の正式名） | 1.3.1 |
+| 各日 | `<button>`。名前 = 日付＋今日・期間の端・予定（件数・題）・選べない日。選択 = セルの `aria-selected`、今日 = `aria-current="date"`。range では表に `aria-multiselectable` | 1.3.1・4.1.2 |
+| 選べない日 | `aria-disabled`。フォーカスは乗る | 4.1.2 |
+| キーボード | Tab で1か所、矢印・PageUp / PageDown・Home / End（「キーボード」の表） | 2.1.1 |
+| 月の変化 | 月の名前 = `aria-live="polite"`。期間の開始日を選んだあと「終了日を選ぶ」を読み上げ | 4.1.3 |
+| フォーカスの表示 | 丸の外に 2px の outline（`--nf-color-focus-ring`） | 2.4.7 |
+| 予定の印 | 色だけでなく点の数・名前の件数と題 | 1.4.1 |
+| 大きさ | 日の当たり判定 = 列の幅 × 丸の高さ（24px 以上）。`pointer: coarse` では高さ 44px、月の送りは 44px 四方。幅 44px 未満は 2.5.8 の間隔の例外（マスは重ならない） | 2.5.8 |
+| 動き | 月の変化の動きは `prefers-reduced-motion` で移動なし | 2.3.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| `aria-label` | カレンダーの用途（日付・期間・予定） |
+| `events[].label` | 予定の題（読み上げと title に入る） |
+| `labels` | `locale` を変えたときの言葉 |

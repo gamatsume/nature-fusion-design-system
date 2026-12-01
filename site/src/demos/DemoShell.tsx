@@ -59,7 +59,7 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
   useEffect(() => {
     let last = window.scrollY;
     // controls near the bottom-right corner: the link steps aside while one is under it
-    const AVOID = '.ws-listen__player, .nf-carousel__controls, .kikyo-process__pos, .nf-section-heading__actions, .ws-support__actions, .kikyo-letter__form, .ws-letter__form, .ws-tour__body .nf-button';
+    const AVOID = '.ws-listen__player, .nf-carousel__controls, .kikyo-process__pos, .nf-section-heading__actions, .nf-panel__actions, .nf-pager, .ws-support__actions, .kikyo-letter__form, .ws-letter__form, .ws-tour__body .nf-button';
     const overlapsControl = () => {
       // resting place of the link (offset* ignores the slide-away transform)
       const el = document.querySelector<HTMLElement>('.demo-back');

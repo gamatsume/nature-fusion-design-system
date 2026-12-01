@@ -19,7 +19,7 @@
 }
 .nf-app-header__inner {
   box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center;
-  gap: var(--nf-space-component-xs) var(--nf-space-component-xl);
+  gap: var(--nf-space-component-m) var(--nf-space-component-xl);
   width: 100%; max-width: calc(var(--nf-grid-max-width) + var(--nf-grid-margin) * 2);
   margin-inline: auto;
   padding: var(--nf-space-component-m) var(--nf-grid-margin);
@@ -83,14 +83,19 @@
   .nf-app-header__tools .nf-button[data-size='s']:has(.nf-tool-label) { padding-inline: var(--nf-space-component-l); }
 }
 
-/* touch: every tool's target is at least 44px tall (an invisible area above and below; the width stays the
-   button's, so neighbours never overlap) */
+/* touch: every link and tool is a 44 × 44px target (an invisible area around it; the look stays).
+   The tools sit (44 - control-s) apart and the rows open up to the same, so no two areas overlap. */
 @media (pointer: coarse) {
+  .nf-app-header__inner { row-gap: max(var(--nf-space-component-m), 44px - var(--nf-size-control-s)); }
+  .nf-app-header__tools { column-gap: max(var(--nf-space-component-s), 44px - var(--nf-size-control-s)); }
+  .nf-app-header__nav { row-gap: max(var(--nf-space-component-xs), 44px - var(--nf-size-control-s)); }
+  .nf-app-header__link { position: relative; min-width: 44px; justify-content: center; }
   .nf-app-header__tools > :is(button, a, .nf-button, [role='button']),
   .nf-app-header__tools > * > :is(button, a, .nf-button, [role='button']) { position: relative; }
+  .nf-app-header__link::before,
   .nf-app-header__tools > :is(button, a, .nf-button, [role='button'])::before,
   .nf-app-header__tools > * > :is(button, a, .nf-button, [role='button'])::before {
     content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
-    width: 100%; height: max(100%, 44px);
+    width: max(100%, 44px); height: max(100%, 44px);
   }
 }

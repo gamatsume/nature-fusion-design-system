@@ -349,7 +349,7 @@ export default function Kikyo() {
               <div className="kikyo-intro__body nf-col-span-4 nf-col-span-tablet-5 nf-col-span-pc-5 nf-reveal">
                 <p className="demo-lead">土を挽き、藍を建て、木を割る。桔梗の道具は、どれも自然の素材が持つ時間から生まれます。</p>
                 <p>使うほどに手になじみ、欠けたら直して、また使う。100年先の食卓まで残る道具を、工房の人たちと一緒に考えています。</p>
-                <p>
+                <p className="kikyo-intro__more">
                   <Link href="#journal">桔梗の考え方を読む</Link>
                 </p>
               </div>

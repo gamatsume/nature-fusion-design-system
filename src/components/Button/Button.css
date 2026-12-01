@@ -63,3 +63,13 @@
   border-color: transparent;
   cursor: not-allowed;
 }
+
+/* touch: the target is at least 44 × 44px — an invisible area around the button (the look stays).
+   Rows of small buttons: the container keeps them 44px apart (the areas never overlap a neighbour). */
+@media (pointer: coarse) {
+  :where(.nf-button) { position: relative; }
+  .nf-button::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100%, 44px); height: max(100%, 44px);
+  }
+}

@@ -1,0 +1,29 @@
+/* Sheet page: rows of the Moss sample open the sheet */
+.doc-sheet-row { cursor: pointer; }
+.doc-sheet-row:hover > * { background: color-mix(in srgb, var(--nf-color-on-surface) 6%, transparent); }
+.doc-sheet-row__button {
+  position: relative; padding: 0; border: 0; background: none;
+  font: inherit; font-weight: inherit; color: var(--nf-color-primary-fill);
+  text-align: start; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer;
+}
+.doc-sheet-row__button:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; border-radius: var(--nf-shape-corner-xs); }
+@media (pointer: coarse) {
+  /* rows 44px apart: the areas of the row buttons do not overlap */
+  .doc-sheet-row > * { height: 44px; }
+  .doc-sheet-row__button::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100%, 44px); height: max(100%, 44px);
+  }
+}
+.doc-sheet-detail { display: flex; flex-direction: column; gap: var(--nf-space-component-l); }
+.doc-sheet-detail p { margin: 0; }
+.doc-sheet-dash-row { max-width: calc(560px + 2 * var(--nf-grid-margin)); }
+.doc-sheet-week__label { margin: 0 0 var(--nf-space-component-s); font-size: var(--nf-typescale-label-md-size); color: var(--nf-color-on-surface-variant); }
+.doc-sheet-week { display: flex; gap: var(--nf-space-component-s); margin: 0; padding: 0; list-style: none; }
+.doc-sheet-week li { display: flex; flex-direction: column; align-items: center; gap: var(--nf-space-component-xs); }
+.doc-sheet-week__dot {
+  box-sizing: border-box; width: var(--nf-size-icon-m); height: var(--nf-size-icon-m);
+  border: 2px solid var(--nf-color-outline); border-radius: var(--nf-shape-corner-full);
+}
+.doc-sheet-week li[data-done] .doc-sheet-week__dot { border-color: var(--nf-color-primary-fill); background: var(--nf-color-primary-fill); }
+.doc-sheet-week__day { font-size: var(--nf-typescale-body-sm-size); color: var(--nf-color-on-surface-variant); }

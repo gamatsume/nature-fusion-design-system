@@ -1,12 +1,15 @@
 ---
 principles: [2]
 from: [/styles/color, /styles/motion, /styles/dimension]
-aliases: [タブ]
-revision: 1
+aliases: [タブ, TabsList, ビューの切り替え, セグメント]
+revision: 2
 updated: 2026-12-01
 ---
-import { PageHeader, Preview, Usage } from '../../docs';
-import { Tabs } from '@nf/components/Tabs';
+import { useState } from 'react';
+import { PageHeader, Preview, Usage, DoDont } from '../../docs';
+import { Tabs, TabsList, TabsPanel, TabsRoot } from '@nf/components/Tabs';
+import { Panel } from '@nf/components/Panel';
+import { Stat, StatGroup } from '@nf/components/Stat';
 
 export const exampleCode = `
 <Tabs
@@ -29,6 +32,80 @@ export const example2Code = `
 />
 `;
 
+export const listCode = `
+const [view, setView] = useState('today');
+
+<Panel
+  title="習慣"
+  actions={
+    <TabsList
+      aria-label="表示の期間"
+      items={[
+        { value: 'today', label: '今日' },
+        { value: 'week', label: '週' },
+        { value: 'month', label: '月' },
+      ]}
+      value={view}
+      onValueChange={setView}
+      controls="habit-view"
+    />
+  }
+>
+  <div id="habit-view">
+    <StatGroup>…{view} の数字…</StatGroup>
+  </div>
+</Panel>
+`;
+
+export const rootCode = `
+<TabsRoot defaultValue="sns">
+  <header>
+    <h2>フィード</h2>
+    <TabsList aria-label="フィードの種類" items={[…]} />
+  </header>
+  <TabsPanel value="sns" inset={false}>…</TabsPanel>
+  <TabsPanel value="news" inset={false}>…</TabsPanel>
+</TabsRoot>
+`;
+
+export const VIEWS = [
+  { value: 'today', label: '今日' },
+  { value: 'week', label: '週' },
+  { value: 'month', label: '月' },
+];
+export const STATS = {
+  today: [
+    ['達成', '2', '/ 3', 0.67],
+    ['歩数', '6,200', '歩', 0.62],
+  ],
+  week: [
+    ['達成', '15', '/ 21', 0.71],
+    ['歩数', '52,800', '歩', 0.75],
+  ],
+  month: [
+    ['達成', '58', '/ 90', 0.64],
+    ['歩数', '231,000', '歩', 0.77],
+  ],
+};
+
+export function ViewSwitchSample() {
+  const [view, setView] = useState('today');
+  return (
+    <Panel
+      title="習慣"
+      actions={<TabsList aria-label="表示の期間" items={VIEWS} value={view} onValueChange={setView} controls="tabs-habit-view" />}
+    >
+      <div id="tabs-habit-view">
+        <StatGroup>
+          {STATS[view].map(([label, value, unit, meter]) => (
+            <Stat key={label} label={label} value={value} unit={unit} meter={meter} />
+          ))}
+        </StatGroup>
+      </div>
+    </Panel>
+  );
+}
+
 <PageHeader title="Tabs" status="beta" lead="同じ階層の内容を切り替える。" />
 
 <Preview column code={exampleCode}>
@@ -49,10 +126,12 @@ export const example2Code = `
 <Usage
   use={[
     '同じ対象の別の側面を切り替える（概要・仕様・レビュー）',
+    'ダッシュボードのビューを切り替える（今日・週・月）。TabsList 単体',
   ]}
   avoid={[
     'ページ遷移（代わりに Link）',
     '内容を見比べる（並べて表示）',
+    '値の設定（オン・オフ、選択肢。代わりに Toggle Button・Radio Group）',
   ]}
 />
 
@@ -62,16 +141,62 @@ export const example2Code = `
 |---|---|
 | [Link](/components/link) | ページ遷移 |
 | [Accordion](/components/accordion) | 見出しから必要な項目だけ開く。複数同時に開ける |
+| [Toggle Button](/components/toggle-button) | 値の設定。表示する内容は変えない |
 
 ### 根拠
 
 - タブの役割・左右キー・パネルとの結び付けは Base UI の Tabs に任せる。
 - 選択中は文字の色に加えて下の線（`--nf-size-indicator`）で示す。色だけに頼らない（WCAG 1.4.1）。
 - ボタン・入力欄と同じ高さのトークンを使う。同じ行に並べたとき、高さがそろう。
+- タブの一覧と内容の場所が離れる画面（見出しの行のビューの切り替え）のため、一覧だけを部品にする。内容とは `aria-controls` で結ぶ（WAI-ARIA APG の Tabs）。
 
-参考：[Base UI Tabs](https://base-ui.com/react/components/tabs)
+参考：[Base UI Tabs](https://base-ui.com/react/components/tabs)・[WAI-ARIA APG Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
 
 ## 使い方
+
+### 構成
+
+| 形 | 部品 | 用途 |
+|---|---|---|
+| まとめて | `Tabs`（`items` に内容まで） | 一覧のすぐ下に内容 |
+| 一覧だけ | `TabsList` | 一覧の外の内容を切り替える（ビュー・期間）。`value` / `onValueChange` で制御 |
+| 組み立て | `TabsRoot` ＋ `TabsList` ＋ `TabsPanel` | 一覧と内容の間にほかの要素が入る |
+
+### 一覧だけ（Moss）
+
+<Preview theme="moss" column code={listCode}>
+  <ViewSwitchSample />
+</Preview>
+
+| 項目 | 定義 |
+|---|---|
+| 切り替える内容 | 使う側が `value` から描く |
+| 結び付け | 内容の要素の `id` = `controls`（各タブの `aria-controls`） |
+| 下の線 | なし。選択中は印の 3px だけ |
+
+<DoDont
+  do="切り替えるのは一覧のすぐ近くの内容。"
+  dont="ページ全体の移動に使う（代わりに Navigation・Link）。"
+/>
+
+### 組み立て
+
+<Preview column code={rootCode}>
+  <TabsRoot defaultValue="sns">
+    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--nf-space-component-l)' }}>
+      <strong>フィード</strong>
+      <TabsList
+        aria-label="フィードの種類"
+        items={[
+          { value: 'sns', label: 'SNS' },
+          { value: 'news', label: 'ニュース' },
+        ]}
+      />
+    </div>
+    <TabsPanel value="sns" inset={false}>SNS の要約。</TabsPanel>
+    <TabsPanel value="news" inset={false}>ニュースの要約。</TabsPanel>
+  </TabsRoot>
+</Preview>
 
 ### 状態
 
@@ -87,6 +212,8 @@ export const example2Code = `
 
 ### Props
 
+`Tabs`
+
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `items` | `TabItem[]` | — | タブと内容。`TabItem`：`value`・`label`・`content`・`disabled?` |
@@ -94,18 +221,46 @@ export const example2Code = `
 | `onValueChange` | `(value: string) => void` | — | 変更時 |
 | `aria-label` | `string` | — | タブリストの名前 |
 
+`TabsList`
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `TabsListItem[]` | — | `value`・`label`・`disabled?` |
+| `value` / `defaultValue` | `string` | 先頭 | 選択中のタブ。単体のときだけ（`TabsRoot` の中では Root が持つ） |
+| `onValueChange` | `(value: string) => void` | — | 変更時。単体のときだけ |
+| `controls` | `string` | — | 切り替える内容の `id`。単体のときだけ |
+| `aria-label` / `aria-labelledby` | `string` | — | タブリストの名前 |
+
+`TabsRoot`
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` / `defaultValue` | `string` | — | 選択中のタブ |
+| `onValueChange` | `(value: string) => void` | — | 変更時 |
+| `children` | `ReactNode` | — | `TabsList`・`TabsPanel` を含む内容 |
+
+`TabsPanel`
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string` | — | 対応するタブ |
+| `keepMounted` | `boolean` | `false` | 隠れている間も DOM に残す |
+| `inset` | `boolean` | `true` | `false` = 左右の余白なし（上の見出しと左端をそろえる） |
+
 ## アクセシビリティ
 
 | 項目 | 定義 | 達成基準 |
 |---|---|---|
 | 名前・役割 | Base UI Tabs。`tablist`（名前 = `aria-label`）・`tab`・`tabpanel` | 4.1.2 |
+| 一覧だけ | 各タブの `aria-controls` = `controls` | 1.3.1 |
 | キーボード | 左右キーでタブ移動、Tab でパネルへ（Base UI） | 2.1.1 |
 | フォーカスの表示 | タブ・パネルに 2px の outline（`--nf-color-focus-ring`） | 2.4.7 |
 | 選択中 | `primary-fill` の文字＋下の 3px の線（色だけに頼らない） | 1.4.1 |
 | 文字 | 選択中でないタブ = `on-surface-variant` 4.5:1 以上 | 1.4.3 |
-| 大きさ | タブの高さ = `--nf-size-control-m`（32〜48px） | 2.5.8 |
+| 大きさ | タブの高さ = `--nf-size-control-m`（32〜48px）。`pointer: coarse` は 44 × 44px 以上 | 2.5.8 |
 
 | 使う側 | 定義 |
 |---|---|
 | `aria-label` | タブリストの名前 |
 | `label` | 内容が分かる短い言葉 |
+| `controls` | 一覧だけのとき、切り替える内容の要素の `id` |

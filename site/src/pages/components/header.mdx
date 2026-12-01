@@ -2,11 +2,22 @@
 principles: [2]
 from: [/styles/motion, /styles/dimension, /assets/icons]
 aliases: [ヘッダー, グローバルナビ, ハンバーガーメニュー]
-revision: 1
+revision: 2
 updated: 2026-12-01
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
-import { SampleHeader, SampleHero } from '../../docs/samples';
+import { SampleHeader, SampleHero, navItems } from '../../docs/samples';
+import { Header } from '@nf/components/Header';
+import { Navigation } from '@nf/components/Navigation';
+import { Button } from '@nf/components/Button';
+
+export const whaleItems = [
+  { label: 'トップ', href: '#ws-top' },
+  { label: '研究', href: '#ws-research', current: true },
+  { label: '個体の図鑑', href: '#ws-whales' },
+  { label: 'ツアー', href: '#ws-tours' },
+  { label: '財団について', href: '#ws-about' },
+];
 
 export const exampleCode = `
 <Header
@@ -29,6 +40,27 @@ export const oceanCode = `
 <NatureTheme theme="ocean">
   <Header logo={…} navigation={…} />
   <Hero title="大きく、静かな海へ" />
+</NatureTheme>
+`;
+
+export const alwaysCode = `
+<NatureTheme theme="ocean">
+  <Header
+    menu="always"
+    logo={<a href="/">Whale Song</a>}
+    navigation={
+      <Navigation
+        items={[
+          { label: 'トップ', href: '/' },
+          { label: '研究', href: '/research', current: true },
+          { label: '個体の図鑑', href: '/whales' },
+          { label: 'ツアー', href: '/tours' },
+          { label: '財団について', href: '/about' },
+        ]}
+      />
+    }
+    drawerActions={<Button>ツアーを予約</Button>}
+  />
 </NatureTheme>
 `;
 
@@ -60,6 +92,7 @@ export const oceanCode = `
 
 - pc より狭い幅ではナビをドロワーに入れる。ドロワーは Base UI の Dialog で、フォーカスの閉じ込めと Esc をそのまま使う。
 - pc の幅に広がるとドロワーを閉じる。開いたまま見えなくなる状態を作らない。
+- `menu="always"` の閉じるボタンは、メニューボタンと同じ位置。開く・閉じるの手が動かない。
 
 参考：[WAI-ARIA APG Dialog (Modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
@@ -79,6 +112,29 @@ export const oceanCode = `
   <SampleHero variant="ocean" />
 </Preview>
 
+### メニュー
+
+| `menu` | ナビの置き場所 | 用途 |
+|---|---|---|
+| `responsive` | pc：バー、pc 未満：右端のドロワー | 項目が5個まで |
+| `always` | 全幅でメニューボタン → 全画面のメニュー | 項目が6個以上のとき・ナビより情景を見せるとき |
+
+<Preview flush code={alwaysCode} theme="ocean">
+  <Header
+    menu="always"
+    logo={<a href="#ws-top">Whale Song</a>}
+    navigation={<Navigation items={whaleItems} />}
+    drawerActions={<Button>ツアーを予約</Button>}
+    skipTo="#ws-main"
+  />
+  <SampleHero variant="ocean" />
+  <div id="ws-main" tabIndex={-1} className="doc-sample-main">本文</div>
+</Preview>
+
+<Preview flush theme="moss">
+  <Header menu="always" logo={<a href="#sample-home">Nature Fusion</a>} navigation={<Navigation items={navItems} />} />
+</Preview>
+
 ### レイアウト
 
 <div className="doc-tables">
@@ -87,12 +143,18 @@ export const oceanCode = `
 |---|---|
 | SP・tablet（〜1023px） | メニューボタン → 右端のドロワー（Dialog） |
 | pc（1024px〜） | 横並び |
+| `menu="always"` | 全画面のメニュー（Dialog）。閉じるボタン = 開いたときのメニューボタンと同じ位置・同じ最小幅（`--nf-header-menu-button-min-width`） |
 | 高さ | バー = `--nf-header-height`（64px）、リンク・メニューボタン 48px |
+| 固定 | `position: sticky`。ルートに `scroll-padding-top` = `--nf-header-height` + `--nf-space-component-m` |
 
 | 動き | Motion |
 |---|---|
-| ドロワーを開く | `swell` |
-| ドロワーを閉じる | `settle` |
+| ドロワー・全画面のメニューを開く | `swell`（幕と面は同時） |
+| 全画面のメニューの面の不透明度 | `swell` の半分の時間 |
+| 全画面のメニューの項目 | `surface` を時差で（1段 = `shimmer` ÷ 3、最大5段。Ocean = `spring-buoyant`） |
+| 閉じる | `settle`（時差なし） |
+| `prefers-reduced-motion` | 移動距離 0、100ms、時差 0 |
+| 一時停止 | そのまま（[Motion](/styles/motion#prefers-reduced-motion-と一時停止)） |
 
 </div>
 
@@ -114,11 +176,13 @@ export const oceanCode = `
 | `material` | `boolean` | `false` | `standard` のバーを [Material](/styles/material) にする（`ocean` は常に） |
 | `logo` | `ReactNode` | — | サイト名。トップページへのリンク |
 | `navigation` | `ReactElement<NavigationProps>` | — | `<Navigation>` |
+| `menu` | `'responsive' \| 'always'` | `responsive` | ナビの置き場所（[メニュー](#メニュー)） |
 | `actions` | `ReactNode` | — | バーの右端（検索・言語） |
-| `drawerActions` | `ReactNode` | — | ドロワーの末尾（pc 未満）。操作するとドロワーが閉じる |
+| `drawerActions` | `ReactNode` | — | ドロワー・全画面のメニューの末尾。操作するとメニューが閉じる |
 | `skipTo` | `string` | — | スキップリンクの飛び先（`#main`） |
 | `skipLabel` | `string` | `本文へスキップ` | スキップリンクの文言 |
 | `menuLabel` | `string` | `メニュー` | メニューボタン・ドロワーの見出し |
+| `closeLabel` | `string` | `閉じる` | 閉じるボタンの文言（ドロワー・全画面のメニュー） |
 
 ### Navigation
 
@@ -138,8 +202,10 @@ export const oceanCode = `
 | ランドマーク | `<header>` の中に `<nav aria-label="メイン">`（`aria-label`） | 1.3.1・4.1.2 |
 | 現在の位置 | 現在のページのリンクに `aria-current="page"`。1ページのサイトで表示中のセクションは `aria-current="location"`。太字＋ 3px の線も併用 | 4.1.2・1.4.1 |
 | スキップリンク | `skipTo` 指定時、先頭に置く。フォーカス時だけ表示 | 2.4.1 |
-| ドロワー | Dialog。フォーカスを閉じ込める。Esc・閉じるボタン・リンク選択で閉じ、メニューボタンへ戻る。pc 幅になると閉じる | 2.4.3 |
-| 大きさ | リンク・メニューボタン・閉じるボタン 48px 以上 | 2.5.8 |
+| ドロワー・全画面のメニュー | Dialog（modal）。フォーカスを閉じ込める。背景のスクロールを止める。Esc・閉じるボタン・リンク選択で閉じ、メニューボタンへ戻る。ドロワーは pc 幅になると閉じる | 2.4.3・2.1.2 |
+| メニューボタン | `aria-expanded`・`aria-haspopup="dialog"` | 4.1.2 |
+| 固定 | ルートに `scroll-padding-top`（バーの高さ + 余白） | 2.4.11 |
+| 大きさ | リンク・メニューボタン・閉じるボタン 48px 以上。スキップリンク 44px。`pointer: coarse` はロゴのリンクの高さ 44px | 2.5.8 |
 | フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
 
 | 使う側 | 定義 |

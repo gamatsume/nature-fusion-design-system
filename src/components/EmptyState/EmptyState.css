@@ -19,3 +19,29 @@
   line-height: var(--nf-typescale-body-sm-line-height);
 }
 .nf-empty-state__action { margin-top: var(--nf-space-component-xs); }
+
+/* tone="error": failed load. Icon + error color on the message; retry beside (inline) or under (block). */
+.nf-empty-state__icon {
+  flex: none; width: var(--nf-size-icon-s); height: var(--nf-size-icon-s);
+  color: var(--nf-color-error-fill);
+}
+.nf-empty-state[data-tone='error'] .nf-empty-state__message {
+  display: flex; align-items: flex-start; gap: var(--nf-space-component-s);
+  color: var(--nf-color-surface-on-fill);
+}
+.nf-empty-state[data-tone='error'] .nf-empty-state__icon { margin-top: calc((1lh - var(--nf-size-icon-s)) / 2); }
+.nf-empty-state[data-tone='error'][data-size='inline'] {
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--nf-space-component-m); row-gap: var(--nf-space-component-xs);
+}
+.nf-empty-state[data-tone='error'][data-size='inline'] .nf-empty-state__action { margin-top: 0; }
+.nf-empty-state[data-tone='error'][data-size='block'] { border-color: color-mix(in srgb, var(--nf-color-error-fill) 48%, transparent); }
+.nf-empty-state[data-tone='error'][data-size='block'] .nf-empty-state__icon { width: var(--nf-size-icon-m); height: var(--nf-size-icon-m); margin-top: calc((1lh - var(--nf-size-icon-m)) / 2); }
+
+/* touch: the action's buttons get a 44px hit area (invisible) */
+@media (pointer: coarse) {
+  .nf-empty-state__action > :is(button, a, .nf-button) { position: relative; }
+  .nf-empty-state__action > :is(button, a, .nf-button)::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100%, 44px); height: max(100%, 44px);
+  }
+}

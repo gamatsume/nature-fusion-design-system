@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useAnchorSpy } from '@nf/components/AnchorNav';
 
 type Entry = { id: string; text: string; level: 2 | 3 };
 
@@ -14,10 +15,10 @@ const sameEntries = (a: Entry[], b: Entry[]) => a.length === b.length && a.every
 /**
  * pc (≥ 1280px): the page's h2 / h3 as in-page links, beside the content. The current section is marked.
  * Moves to a heading through the anchor motion of the layout (useAnchorLanding).
+ * Site-only markup (headings read from the page, site.css); the current section comes from useAnchorSpy (AnchorNav).
  */
 export function PageToc({ main }: { main: React.RefObject<HTMLElement | null> }) {
   const [entries, setEntries] = useState<Entry[]>([]);
-  const [current, setCurrent] = useState<string>();
 
   // headings: the page loads after the route (lazy MDX), so follow the content
   useEffect(() => {
@@ -37,32 +38,11 @@ export function PageToc({ main }: { main: React.RefObject<HTMLElement | null> })
     return () => mo.disconnect();
   }, [main]);
 
-  // current section: the last heading above the upper quarter of the viewport
-  useEffect(() => {
-    if (!entries.length) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const line = window.innerHeight / 4;
-      let id = entries[0].id;
-      for (const e of entries) {
-        const el = document.getElementById(e.id);
-        if (el && el.getBoundingClientRect().top <= line) id = e.id;
-      }
-      setCurrent(id);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [entries]);
+  // current section: the last heading above the upper quarter of the viewport (the same spy as AnchorNav)
+  const current = useAnchorSpy(
+    entries.map((e) => e.id),
+    { before: 'first' },
+  );
 
   if (entries.length < 3) return null;
   return (

@@ -1,0 +1,129 @@
+---
+principles: [2]
+from: [/components/text-field, /components/select, /components/checkbox, /components/textarea, /components/alert]
+aliases: [フォーム, 入力エラー, バリデーション, 検証, Error summary, Validation]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview } from '../../docs';
+import { FormErrorsExample } from '../../docs/formErrors';
+import { TextField } from '@nf/components/TextField';
+import { Checkbox } from '@nf/components/Checkbox';
+
+export const fieldCode = `
+<TextField
+  id="email"
+  label="メールアドレス"
+  required
+  description="返信をここに送る"
+  error={errors.email}
+/>
+`;
+
+export const formCode = `
+const [submits, setSubmits] = useState(0);
+const errors = submits > 0 ? validate(values) : {};
+
+<form noValidate onSubmit={(e) => { e.preventDefault(); setSubmits((n) => n + 1); }}>
+  <ErrorSummary
+    focusKey={submits}
+    errors={[
+      { id: 'name', message: '氏名を入力してください' },
+      { id: 'kind', message: '種類を選んでください' },
+    ]}
+  />
+  <TextField id="name" label="氏名" required error={errors.name} />
+  <TextField id="email" label="メールアドレス" type="email" required description="返信をここに送る" error={errors.email} />
+  <Select id="kind" label="種類" required items={kinds} error={errors.kind} />
+  <Textarea id="message" label="内容" required description="10文字以上" error={errors.message} />
+  <Checkbox id="agree" required error={errors.agree}>利用規約に同意する</Checkbox>
+  <Button type="submit">送信</Button>
+  <div role="status">{sent && <Alert tone="success" title="送信した" />}</div>
+</form>
+`;
+
+<PageHeader title="フォームのエラー" status="beta" lead="欄のエラーと、送信時のまとめ。" />
+
+## 原則
+
+- エラーは、色と文の両方で伝える。枠の色だけにしない（WCAG 1.4.1・3.3.1）。
+- 送信したら、まずまとめに連れて行く。まとめから各欄へ1回で戻れる。
+- 同じエラーは、まとめと欄の下で同じ言葉にする。
+
+参考：[GOV.UK Error summary](https://design-system.service.gov.uk/components/error-summary/)・[WAI Tutorials: Form validation](https://www.w3.org/WAI/tutorials/forms/notifications/)
+
+### 問い
+
+- 枠の色が見えなくても、どの欄を、どう直せばよいか分かるか。
+
+## 見本
+
+<Preview code={formCode}>
+  <FormErrorsExample />
+</Preview>
+
+<Preview theme="moss">
+  <FormErrorsExample idPrefix="fe-moss" />
+</Preview>
+
+## 欄のエラー
+
+4つの部品で API をそろえる。
+
+| Prop | TextField | Textarea | Select | Checkbox | 定義 |
+|---|---|---|---|---|---|
+| `label` / `children` | `label` | `label` | `label` | `children` | 名前 |
+| `description` | ○ | ○ | ○ | ○ | 欄の下の説明 |
+| `error` | ○ | ○ | ○ | ○ | エラーの文。指定で invalid |
+| `required` | ○ | ○ | ○ | `description`・`error` と一緒のとき | `*`（`aria-hidden`）。TextField・Textarea・Select は未入力のときの文も出す |
+| `id` | 入力欄 | 入力欄 | きっかけのボタン | チェックボックス | まとめのリンク先 |
+
+<Preview code={fieldCode}>
+  <div style={{ width: '100%', maxWidth: '360px' }}>
+    <div className="doc-stack" style={{ gap: 'var(--nf-space-component-xl)' }}>
+      <TextField id="fs-email" label="メールアドレス" required description="返信をここに送る" defaultValue="name@" error="メールアドレスの形（name@example.com）で入力してください" />
+      <Checkbox id="fs-agree" required error="利用規約に同意してください">利用規約に同意する</Checkbox>
+    </div>
+  </div>
+</Preview>
+
+| 状態 | 見た目 | 属性 |
+|---|---|---|
+| 説明 | 欄の下、`on-surface-variant` | 入力部品の `aria-describedby` に入る |
+| invalid | 入力欄の枠 2px 相当・チェックボックスの枠（`error-fill`）、エラーの文（`error-fill`）。説明は残す | `aria-invalid="true"`。エラーの文も `aria-describedby` に入る |
+| 必須 | ラベルの後の `*`（`error-fill`） | `required`（`*` は `aria-hidden`） |
+
+- 使う側は `error` を渡すだけ。
+- エラーの文 = 何が違うか＋どう直すか（「メールアドレスの形（name@example.com）で入力してください」）。
+- 出すとき：送信の後（入力の途中では出さない）。その後は入力に合わせて消す。
+
+## エラーのまとめ
+
+`ErrorSummary`（Alert の `tone="error"` の形）。
+
+| 項目 | 定義 |
+|---|---|
+| 置き場所 | フォームの一番上（最初の欄の前） |
+| 見出し | 既定「入力内容を確認してください（n件）」。読み上げは「エラー：」から |
+| 項目 | 欄の順。文は欄の下のエラーと同じ。リンク先 = 欄の `id` |
+| リンク | 押すと欄にフォーカス、欄（ラベルを含む）を画面の中央へ |
+| フォーカス | 出たとき・`focusKey` が変わるたび（送信の回数を渡す）にまとめへ。`tabindex="-1"` |
+| 0件 | 出さない |
+| 送信できたとき | まとめは消える。結果は先に置いた `role="status"` の箱に Alert（`success`）を入れる |
+
+| 使わない | 代わり |
+|---|---|
+| まとめに `role="alert"` | フォーカスの移動で読む |
+| 送信後、1つ目の欄へ直接フォーカス | まとめへフォーカス |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| エラーの特定 | 欄の下の文＋まとめの一覧。色だけに頼らない | 3.3.1・1.4.1 |
+| ラベル・説明 | 名前 = `label`、説明・エラー = `aria-describedby` | 1.3.1・3.3.2 |
+| 状態 | `aria-invalid="true"` | 4.1.2 |
+| 修正の提案 | エラーの文にどう直すかを書く | 3.3.3 |
+| フォーカスの順 | 送信 → まとめ → リンク → 欄 | 2.4.3 |
+| 結果の通知 | 送信できた = `role="status"` | 4.1.3 |
+| 文字 | エラーの文（`error-fill`）× 地 = 4.5:1 以上（全 Theme × Mode） | 1.4.3 |

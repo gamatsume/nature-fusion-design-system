@@ -1,0 +1,14 @@
+{
+  "$description": "Switch dimensions. Track height = size.icon-l (24px; Moss 20px); width = height + travel.",
+  "switch": {
+    "$type": "dimension",
+    "travel": {
+      "$value": "{dimension.12}",
+      "$description": "Distance the thumb moves. Track width = size.icon-l + travel (36px; Moss 32px)."
+    },
+    "thumb-gap": {
+      "$value": "2px",
+      "$description": "Gap between the track border and the thumb. Thumb = track height - 2 × (border 2px + thumb-gap) (16px; Moss 12px)."
+    }
+  }
+}

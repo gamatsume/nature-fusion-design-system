@@ -1,0 +1,78 @@
+/* Tone variables (--_tone / --_tone-bg / --_tone-fg): src/components/_shared/tone.css. */
+/* grid rows 1fr ⇄ 0fr: the band folds its height in and out (no jump of the page below) */
+.nf-banner {
+  box-sizing: border-box; width: 100%;
+  display: grid; grid-template-rows: 1fr;
+  background: var(--_tone-bg); color: var(--_tone-fg);
+  font-family: var(--nf-font-family-base);
+  font-size: var(--nf-typescale-body-md-size);
+  line-height: var(--nf-typescale-body-md-line-height);
+  word-break: auto-phrase;
+  transition-property: opacity, translate, grid-template-rows;
+  transition-duration: var(--nf-motion-surface-duration);
+  transition-timing-function: var(--nf-motion-surface-easing);
+}
+/* in only when shown after the page (data-entering); a banner there from the start does not move */
+@starting-style {
+  .nf-banner[data-entering] { opacity: 0; translate: 0 calc(-1 * var(--nf-motion-surface-distance)); grid-template-rows: 0fr; }
+}
+.nf-banner[data-ending-style] {
+  opacity: 0; translate: 0 calc(-1 * var(--nf-motion-settle-distance)); grid-template-rows: 0fr;
+  transition-duration: var(--nf-motion-settle-duration);
+  transition-timing-function: var(--nf-motion-settle-easing);
+  pointer-events: none;
+}
+/* reduced motion: the height folds at once (only the 100ms fade is left) */
+@media (prefers-reduced-motion: reduce) {
+  .nf-banner { transition-property: opacity; }
+}
+.nf-banner__clip { min-height: 0; overflow: hidden; }
+.nf-banner__inner {
+  display: flex; align-items: flex-start; gap: var(--nf-space-component-m);
+  padding: var(--nf-space-component-m) var(--nf-space-component-l);
+  border-bottom: 1px solid color-mix(in srgb, var(--_tone) 32%, transparent);
+}
+.nf-banner__content {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--nf-space-component-l); row-gap: var(--nf-space-component-xs);
+}
+.nf-banner__message { margin: 0; flex: 0 1 auto; min-width: 0; }
+.nf-banner__message > p { display: inline; margin: 0; }
+.nf-banner__title { font-weight: var(--nf-typescale-label-lg-weight); margin-right: var(--nf-space-component-s); }
+.nf-banner__message :is(a, .nf-link),
+.nf-banner__action :is(a, .nf-link) { color: inherit; }
+.nf-banner__action { display: flex; flex-wrap: wrap; gap: var(--nf-space-component-s); }
+.nf-banner__close {
+  position: relative; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  width: var(--nf-size-control-s); height: var(--nf-size-control-s); padding: 0;
+  /* centre on the first text line */
+  margin-block: calc((1lh - var(--nf-size-control-s)) / 2);
+  margin-inline-end: calc(-1 * var(--nf-space-component-xs));
+  border: 0; border-radius: var(--nf-shape-corner-full); background: none;
+  color: inherit; cursor: pointer;
+  font: inherit; line-height: inherit; /* 1lh = the text line */
+}
+.nf-banner__close svg { width: var(--nf-size-icon-m); height: var(--nf-size-icon-m); }
+.nf-banner__close:hover { background: color-mix(in srgb, var(--_tone-fg) 8%, transparent); }
+.nf-banner__close:active { background: color-mix(in srgb, var(--_tone-fg) 12%, transparent); }
+.nf-banner__close:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+
+/* touch: close button hit area >= 44px (invisible). The band is at least 44px tall around the first line,
+   so the area is not clipped and does not reach the next banner */
+@media (pointer: coarse) {
+  .nf-banner__inner { padding-block: max(var(--nf-space-component-m), (44px - 1lh) / 2); }
+  .nf-banner__close::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100%, 44px); height: max(100%, 44px);
+  }
+}
+
+/* touch: a link or button in the actions is a 44 × 44px target — an invisible area; the row keeps its height */
+@media (pointer: coarse) {
+  .nf-banner__action > :is(a, .nf-link) { position: relative; padding-block: 0; }
+  .nf-banner__action > :is(a, .nf-link)::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100%, 44px); height: max(100%, 44px);
+  }
+}

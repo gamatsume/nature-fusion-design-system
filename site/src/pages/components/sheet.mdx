@@ -1,0 +1,242 @@
+---
+principles: [2]
+from: [/styles/motion, /styles/dimension, /assets/icons]
+aliases: [シート, ハーフモーダル, ボトムシート, サイドシート, Bottom Sheet, Drawer]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, DoDont, Usage } from '../../docs';
+import { SheetMossSample } from '../../docs/sheet';
+import { Button } from '@nf/components/Button';
+import { Sheet, SheetClose } from '@nf/components/Sheet';
+
+export const exampleCode = `
+<Sheet
+  trigger={<Button>詳細を見る</Button>}
+  title="スナゴケ"
+  description="屋上の鉢・11/16 から記録"
+>
+  …
+</Sheet>
+`;
+
+export const sideCode = `
+<Sheet side="auto" … />   // 既定
+<Sheet side="bottom" … /> // 常に下
+<Sheet side="right" … />  // 常に右
+`;
+
+export const detentCode = `
+<Sheet defaultDetent="full" … />
+<Sheet detent={detent} onDetentChange={setDetent} … />
+`;
+
+export const footerCode = `
+<Sheet
+  …
+  footer={
+    <>
+      <SheetClose render={<Button variant="secondary" />}>閉じる</SheetClose>
+      <Button>記録を編集</Button>
+    </>
+  }
+/>
+`;
+
+export const mossCode = `
+const [bed, setBed] = useState(null);
+const [open, setOpen] = useState(false);
+
+<Table caption="苔の区画">
+  …
+  <tr onClick={…}>
+    <th scope="row">
+      <button aria-haspopup="dialog" onClick={() => { setBed(b); setOpen(true); }}>{b.name}</button>
+    </th>
+    …
+  </tr>
+</Table>
+<Sheet open={open} onOpenChange={setOpen} title={bed?.name} footer={…}>
+  …
+</Sheet>
+`;
+
+export const notes = Array.from({ length: 10 }, (_, i) => `苔の記録 ${i + 1}：朝の水やり、半日陰、湿度 70%。`);
+
+<PageHeader title="Sheet" status="beta" lead="作業を続けながら詳細を見る、端から出る面。" />
+
+<Preview code={exampleCode}>
+  <Sheet trigger={<Button>詳細を見る</Button>} title="スナゴケ" description="屋上の鉢・11/16 から記録">
+    {notes.map((n) => <p key={n}>{n}</p>)}
+  </Sheet>
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={[
+    '一覧・表の1件の詳細（一覧に戻って次を見る）',
+    '絞り込み・表示の設定など、今の画面に付く補助の操作',
+  ]}
+  avoid={[
+    '操作を中断する確認・取り消せない操作（代わりに Dialog）',
+    'サイトの移動のメニュー（代わりに Header のドロワー）',
+    '長い入力・複数ステップ（ページに分ける）',
+  ]}
+/>
+
+<DoDont
+  do="一覧の1件の詳細を Sheet に出す。閉じると一覧の同じ行に戻る。"
+  dont="削除の確認を Sheet に出す（確認は Dialog）。"
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Dialog](/components/dialog) | 操作を中断する確認・短い入力。画面の中央 |
+| [Header](/components/header) | SP のメニューは右端のドロワー（サイトの移動） |
+
+### 根拠
+
+- 振る舞い（閉じ込め・Esc・戻り先・背景・ドラッグ・段）は Base UI の Drawer に任せる。
+- 段の切り替えと閉じるはドラッグだけにしない。同じ操作をボタンでも行える（WCAG 2.5.7）。
+- SP は親指の届く下から、PC は表を隠さない右から出す。
+- 入りは Motion の `swell`、出は `settle`、段の切り替えは `surface`。
+- Ocean の段の切り替えは減衰の強いバネ。半分へは少し沈んで浮き戻り（浮力）、全体へは上端を越えない。
+- 幕は色だけで、Dialog の半分の濃さ。作業を続けながら見るので、後ろの一覧を読めたままにする。
+- Dialog は作業を中断するので、幕を濃くぼかす。
+
+参考：[Base UI Drawer](https://base-ui.com/react/components/drawer)・[M3 Bottom sheets](https://m3.material.io/components/bottom-sheets/overview)
+
+参考：[Apple HIG Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets)・[WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)
+
+## 使い方
+
+### 出る向き
+
+<Preview code={sideCode}>
+  <Sheet side="bottom" trigger={<Button variant="secondary">下から</Button>} title="スナゴケ" description={'side="bottom"'}>
+    {notes.map((n) => <p key={n}>{n}</p>)}
+  </Sheet>
+  <Sheet side="right" trigger={<Button variant="secondary">右から</Button>} title="スナゴケ" description={'side="right"'}>
+    {notes.map((n) => <p key={n}>{n}</p>)}
+  </Sheet>
+</Preview>
+
+| `side` | 向き | 大きさ |
+|---|---|---|
+| `auto`（既定） | 768px 未満 = 下、768px 以上 = 右 | — |
+| `bottom` | 下 | 幅 = 最大 `--nf-sheet-bottom-max-width`（800px）・中央。高さ = [段](#高さの段) |
+| `right` | 右 | 幅 = `--nf-sheet-width`（400px。上限 = 画面幅 − `--nf-sheet-edge`）。高さ = 画面全体 |
+
+### 高さの段
+
+下から出るときだけ。
+
+| `detent` | 高さ |
+|---|---|
+| `half`（既定） | 画面の高さの半分 |
+| `full` | 画面の高さ − `--nf-sheet-edge` の半分（24px）− 上の safe area |
+
+| 操作 | 結果 |
+|---|---|
+| つまみ・見出しの帯を上へドラッグ | `half` → `full` |
+| 下へドラッグ | `full` → `half`、`half` → 閉じる |
+| 段のボタン（全体に広げる / 半分に戻す） | `half` ⇄ `full` |
+| 開くたび | `defaultDetent` に戻る |
+
+<Preview code={detentCode}>
+  <Sheet side="bottom" defaultDetent="full" trigger={<Button variant="secondary">全体で開く</Button>} title="記録の一覧">
+    {notes.map((n) => <p key={n}>{n}</p>)}
+  </Sheet>
+</Preview>
+
+### レイアウト
+
+<Preview code={footerCode}>
+  <Sheet
+    trigger={<Button variant="secondary">フッターつき</Button>}
+    title="スナゴケ"
+    description="屋上の鉢・11/16 から記録"
+    footer={
+      <>
+        <SheetClose render={<Button variant="secondary" />}>閉じる</SheetClose>
+        <Button>記録を編集</Button>
+      </>
+    }
+  >
+    {notes.map((n) => <p key={n}>{n}</p>)}
+  </Sheet>
+</Preview>
+
+| 項目 | 値 |
+|---|---|
+| 並び | つまみ（下のみ）→ 題と道具（段のボタン・閉じる）→ 説明・本文 → フッター |
+| スクロール | 説明と本文だけ。題とフッターは固定。`half` では見えている範囲で終わる |
+| つまみ | `--nf-sheet-grabber-width` × `--nf-sheet-grabber-height`（36 × 4px）、`outline`。帯の高さ `--nf-sheet-grabber-area`（24px） |
+| safe area | 下 = 本文・フッターの余白に足す。右 = 右の余白。上 = `full` の上の隙間と、右から出るときの題の上 |
+| 幕 | `scrim` × `--nf-opacity-scrim` の半分。ぼかしなし |
+| 閉じる | 閉じるボタン・Esc・幕のクリック・下（右）へのドラッグ |
+
+### 動き
+
+| 場面 | 名前 | Ocean |
+|---|---|---|
+| 入り | `swell`（端から滑り入る、影 level0 → level2） | 600ms・`out-gentle` |
+| 段の切り替え・ドラッグを離す | `surface` | 400ms。半分へ = `--nf-sheet-sink-easing`（`spring-firm`：2% 行き過ぎて戻る）、全体へ = `--nf-sheet-rise-easing`（`out-gentle`） |
+| 出 | `settle`。速く払うほど短い | 300ms |
+| reduced-motion | 移動なし。その場で薄く現れ・消える（100ms）。段はすぐ切り替わる | — |
+
+緩急のトークン（`--nf-sheet-sink-easing`・`--nf-sheet-rise-easing`）= 部品の層。Theme ごとの使い分けは部品の CSS（Ocean だけに当てる）。
+
+### Moss の密度
+
+表の行 → Sheet に1件の詳細。表は幕の後ろで読めたまま。
+
+<Preview theme="moss" code={mossCode}>
+  <SheetMossSample />
+</Preview>
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `trigger` | `ReactElement` | — | 開くボタン |
+| `title` | `ReactNode` | — | 必須 |
+| `description` | `ReactNode` | — | 説明文 |
+| `children` | `ReactNode` | — | 本文 |
+| `footer` | `ReactNode` | — | 操作ボタン |
+| `side` | `'auto' \| 'bottom' \| 'right'` | `'auto'` | 出る向き |
+| `detent` / `defaultDetent` | `'half' \| 'full'` | `'half'` | 高さの段（下のみ） |
+| `onDetentChange` | `(detent) => void` | — | 段の変更時 |
+| `open` / `defaultOpen` | `boolean` | `false` | 開閉 |
+| `onOpenChange` | `(open: boolean) => void` | — | 開閉時 |
+| `onOpenChangeComplete` | `(open: boolean) => void` | — | 開閉のアニメーション終了時 |
+| `closeLabel` | `string` | `'閉じる'` | 閉じるボタンの名前 |
+| `expandLabel` / `collapseLabel` | `string` | `'全体に広げる'` / `'半分に戻す'` | 段のボタンの名前 |
+| `className` | `string` | — | 面（`.nf-sheet`）に足すクラス |
+
+`SheetClose`：`render` の要素を閉じるボタンにする。
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 名前・役割 | `dialog`。名前 = `title`、説明 = `description` | 4.1.2 |
+| フォーカス | 表示中は Sheet の中に閉じ込める。閉じると開いたボタンへ戻る | 2.4.3 |
+| 背景 | 外の要素 = `aria-hidden`。フォーカスは入らず、クリックは幕が受ける | 2.4.3 |
+| 中身のスクロール | はみ出すときだけ中身の領域 = `region`（名前 = `title`、`tabIndex=0`、`:focus-visible` に 2px の outline）。キーボードでスクロール | 2.1.1 |
+| 閉じる | Esc・閉じるボタン（`closeLabel`）・幕のクリック | 2.1.1 |
+| ドラッグの代わり | 段のボタン（`expandLabel` / `collapseLabel`）・閉じるボタン | 2.5.7 |
+| フォーカスの表示 | 道具のボタンに 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
+| 大きさ | 道具のボタン = `--nf-size-control-m`（32〜48px）。`pointer: coarse` は道具・フッターのボタンの当たり判定 44px 以上 | 2.5.8 |
+| 文字と面 | 文字 = `surface-overlay-on-fill` × `surface-overlay-fill`。説明 = `on-surface-variant` 4.5:1 以上 | 1.4.3 |
+| 動き | reduced-motion で移動しない | 2.3.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| `title` | 中身が分かる言葉（必須）。一覧の詳細なら、その項目の名前 |
+| 開くボタン | 行全体を押せる表でも、行の中にボタンを1つ置く |

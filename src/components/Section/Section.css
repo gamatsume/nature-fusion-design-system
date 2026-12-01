@@ -1,0 +1,23 @@
+/*
+ * Section: the rhythm of a long page. Outer space = spacing (l / xl), inner: mark → heading < heading → body (xl: s / m, l: xs / s).
+ * Space is responsive (--nf-space-*).
+ */
+.nf-section {
+  box-sizing: border-box;
+  padding-block: var(--nf-space-xl);
+  color: var(--nf-color-surface-on-fill);
+}
+.nf-section[data-spacing='l'] { padding-block: var(--nf-space-l); }
+.nf-section__mark {
+  display: flex; align-items: center; gap: var(--nf-space-component-m);
+  margin-block-end: var(--nf-space-s);
+  font-family: var(--nf-font-family-base);
+  font-size: var(--nf-typescale-label-lg-size); line-height: var(--nf-typescale-label-lg-line-height);
+  font-weight: var(--nf-font-weight-bold); letter-spacing: var(--nf-letter-spacing-wide);
+  font-variant-numeric: tabular-nums;
+  color: var(--nf-color-primary-fill);
+}
+.nf-section__mark[data-rule]::after { content: ''; flex: 1; border-block-start: 1px solid var(--nf-color-outline-variant); }
+.nf-section__body { margin-block-start: var(--nf-space-m); }
+.nf-section[data-spacing='l'] .nf-section__mark { margin-block-end: var(--nf-space-xs); }
+.nf-section[data-spacing='l'] .nf-section__body { margin-block-start: var(--nf-space-s); }

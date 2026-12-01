@@ -74,3 +74,49 @@
 /* closing: the fading layers no longer catch the next tap */
 .nf-dialog__backdrop[data-ending-style],
 .nf-dialog__popup[data-ending-style] { pointer-events: none; }
+
+/* sizes: s / m (default) / l capped by the viewport; full covers it */
+.nf-dialog__popup[data-size='s'] { width: min(var(--nf-dialog-width-s), calc(100vw - var(--nf-dialog-edge))); }
+.nf-dialog__popup[data-size='l'] { width: min(var(--nf-dialog-width-l), calc(100vw - var(--nf-dialog-edge))); }
+.nf-dialog__popup[data-size='full'] {
+  top: 0; left: 0; translate: none;
+  width: 100vw; height: 100dvh; max-height: none;
+  padding:
+    max(var(--nf-space-component-xl), env(safe-area-inset-top))
+    max(var(--nf-space-component-xl), env(safe-area-inset-right))
+    max(var(--nf-space-component-xl), env(safe-area-inset-bottom))
+    max(var(--nf-space-component-xl), env(safe-area-inset-left));
+  /* wide screens: the content column is at most width-l, centred */
+  padding-inline: max(var(--nf-space-component-xl), env(safe-area-inset-left), env(safe-area-inset-right), (100vw - var(--nf-dialog-width-l)) / 2);
+  border: 0; border-radius: 0;
+}
+/* full: the footer sits at the bottom edge */
+.nf-dialog__popup[data-size='full'] .nf-dialog__footer { margin-top: auto; padding-top: var(--nf-space-component-xl); }
+.nf-dialog__popup[data-size='full'] .nf-dialog__close {
+  top: calc(max(var(--nf-space-component-xl), env(safe-area-inset-top)) + var(--nf-typescale-title-lg-size) * var(--nf-typescale-title-lg-line-height) / 2 - var(--nf-size-control-m) / 2);
+  /* inside the right edge of the content column (= its inline padding − xl + m) */
+  right: calc(max(var(--nf-space-component-xl), env(safe-area-inset-left), env(safe-area-inset-right), (100vw - var(--nf-dialog-width-l)) / 2) - var(--nf-space-component-xl) + var(--nf-space-component-m));
+}
+
+/* ConfirmDialog: no close button; the confirm button carries the tone */
+.nf-confirm-dialog .nf-dialog__title { margin-right: 0; }
+.nf-confirm-dialog[data-tone='destructive'] .nf-confirm-dialog__confirm:not([data-disabled]) {
+  background: var(--nf-color-error-fill);
+  color: var(--nf-color-error-on-fill);
+}
+.nf-confirm-dialog[data-tone='destructive'] .nf-confirm-dialog__confirm:not([data-disabled]):hover {
+  background: color-mix(in srgb, var(--nf-color-error-fill), var(--nf-color-error-on-fill) 10%);
+}
+.nf-confirm-dialog[data-tone='destructive'] .nf-confirm-dialog__confirm:not([data-disabled]):active {
+  background: color-mix(in srgb, var(--nf-color-error-fill), var(--nf-color-error-on-fill) 16%);
+}
+
+/* touch: close button and footer buttons hit area >= 44px (invisible) */
+@media (pointer: coarse) {
+  .nf-dialog__close::before,
+  .nf-dialog__footer > :is(button, a, .nf-button)::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100%, 44px); height: max(100%, 44px);
+  }
+  .nf-dialog__footer > :is(button, a, .nf-button) { position: relative; }
+}

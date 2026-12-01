@@ -1,0 +1,72 @@
+.nf-switch {
+  display: inline-flex; align-items: flex-start; gap: var(--nf-space-component-m);
+  color: var(--nf-color-surface-on-fill);
+  font-family: var(--nf-font-family-base);
+  font-size: var(--nf-typescale-body-md-size);
+  line-height: var(--nf-typescale-label-lg-line-height);
+  cursor: pointer;
+}
+.nf-switch[data-placement='end'] { display: flex; box-sizing: border-box; width: 100%; flex-direction: row-reverse; justify-content: space-between; }
+.nf-switch__text { display: flex; flex-direction: column; gap: var(--nf-space-component-xs); min-width: 0; }
+.nf-switch__description {
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}
+
+/* track: on = primary fill; off = outline ring with a hollow-looking thumb */
+.nf-switch__track {
+  box-sizing: border-box; flex-shrink: 0; position: relative;
+  display: inline-flex; align-items: center;
+  width: calc(var(--nf-size-icon-l) + var(--nf-switch-travel)); height: var(--nf-size-icon-l);
+  margin: calc((1lh - var(--nf-size-icon-l)) / 2) 0 0; /* centre on the first text line */
+  padding: var(--nf-switch-thumb-gap);
+  border: 2px solid var(--nf-color-outline); border-radius: var(--nf-shape-button);
+  background: var(--nf-color-surface-fill);
+  cursor: inherit;
+  transition: background-color var(--nf-motion-current-duration) var(--nf-motion-current-easing),
+    border-color var(--nf-motion-current-duration) var(--nf-motion-current-easing);
+}
+.nf-switch__thumb {
+  --_thumb: calc(var(--nf-size-icon-l) - 2 * (2px + var(--nf-switch-thumb-gap)));
+  display: block; width: var(--_thumb); height: var(--_thumb);
+  border-radius: var(--nf-shape-button);
+  background: var(--nf-color-outline);
+  transition: translate var(--nf-motion-current-duration) var(--nf-motion-current-easing),
+    background-color var(--nf-motion-current-duration) var(--nf-motion-current-easing);
+}
+.nf-switch__track:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
+.nf-switch__track:not([data-disabled]):hover .nf-switch__thumb { background: var(--nf-color-surface-on-fill); }
+.nf-switch__track[data-checked] { background: var(--nf-color-primary-fill); border-color: var(--nf-color-primary-fill); }
+.nf-switch__track[data-checked] .nf-switch__thumb,
+.nf-switch__track[data-checked]:not([data-disabled]):hover .nf-switch__thumb {
+  background: var(--nf-color-primary-on-fill);
+  translate: var(--nf-switch-travel) 0;
+}
+.nf-switch__track[data-checked]:not([data-disabled]):hover {
+  border-color: var(--nf-color-primary-fill);
+  background: color-mix(in srgb, var(--nf-color-primary-on-fill) 10%, var(--nf-color-primary-fill));
+}
+.nf-switch__track:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+.nf-switch__track[data-invalid] { border-color: var(--nf-color-error-fill); }
+
+.nf-switch:has([data-disabled]) {
+  color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed;
+}
+.nf-switch:has([data-disabled]) .nf-switch__description { color: inherit; }
+.nf-switch__track[data-disabled] { border-color: var(--nf-color-outline-variant); background: var(--nf-color-surface-container-fill); }
+.nf-switch__track[data-disabled] .nf-switch__thumb { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 38%, transparent); }
+.nf-switch__track[data-disabled][data-checked] {
+  border-color: transparent; background: color-mix(in srgb, var(--nf-color-surface-on-fill) 38%, transparent);
+}
+.nf-switch__track[data-disabled][data-checked] .nf-switch__thumb { background: var(--nf-color-surface-container-fill); }
+
+/* touch: the whole label row is the target, at least 44px tall */
+@media (pointer: coarse) {
+  .nf-switch { min-height: 44px; align-items: center; }
+  .nf-switch__track { margin: 0; }
+  /* with a description: the track stays on the label's first line */
+  /* … with 22px of label above the line's middle (a 44px band around the track) */
+  .nf-switch:has(.nf-switch__description) { align-items: flex-start; padding-top: max(0px, (44px - 1lh) / 2); }
+  .nf-switch:has(.nf-switch__description) .nf-switch__track { margin-top: calc((1lh - var(--nf-size-icon-l)) / 2); }
+}

@@ -5,8 +5,8 @@
 //                                            a value can be { sp, tablet, pc } per breakpoint
 //                                            or { light, dark } per mode; a CSS value may hold {references}
 //                                            inside it, e.g. color-mix(in oklab, {color.surface.fill} 72%, transparent))
-//   tokens/component/*.json  → --nf-<component>-* (dimensions of one component; {references} to semantics
-//                                            or primitives; resolved like semantics)
+//   tokens/component/*.json  → --nf-<component>-* (dimensions of one component; {references} to primitives
+//                                            or raw values only; not themed; resolved like semantics)
 //   tokens/mode.json         → modes (:root / [data-mode] / prefers-color-scheme)
 //   tokens/themes/*.json     → themes ([data-theme]); semantic overrides + "$modes" (supported modes, first = default)
 //   tokens/aliases.json      → old names (V1): written with the same value right after the new name in every block
@@ -70,7 +70,8 @@ for (const { path, token } of leaves(primitiveTree)) {
 
 // ---------- semantics (+ component) ----------
 // Component tokens (tokens/component/*.json → --nf-<component>-*) resolve like semantics, in the same blocks.
-// One way: a component token may refer to semantics; a semantic token must not refer to a component token.
+// Component tokens refer to primitives or raw values only: semantics change by theme, component dimensions do not.
+// Semantics must not refer to component tokens; themes must not override them.
 const semanticOnly = Object.assign({}, ...readDir('semantic').map(stripMeta));
 const componentTree = Object.assign({}, ...readDir('component').map(stripMeta));
 for (const g of Object.keys(componentTree))
@@ -82,10 +83,14 @@ for (const { path, token } of leaves(semanticTree)) {
 }
 const keys = [...semantics.keys()];
 const componentKeys = new Set(leaves(componentTree).map(({ path }) => path.join('.')));
+const refsOf = (token) => [...JSON.stringify(token.$value).matchAll(/\{([^}]+)\}/g)].map((m) => m[1]);
 for (const { path, token } of leaves(semanticOnly)) {
-  const refs = [...JSON.stringify(token.$value).matchAll(/\{([^}]+)\}/g)].map((m) => m[1]);
-  const bad = refs.find((r) => componentKeys.has(r));
+  const bad = refsOf(token).find((r) => componentKeys.has(r));
   if (bad) throw new Error(`${path.join('.')}: a semantic token must not refer to the component token ${bad}`);
+}
+for (const { path, token } of leaves(componentTree)) {
+  const bad = refsOf(token).find((r) => !primitives.has(r));
+  if (bad) throw new Error(`${path.join('.')}: a component token refers to primitives only (not ${bad})`);
 }
 
 // ---------- aliases (old key → new key) ----------
@@ -133,6 +138,7 @@ const themes = Object.fromEntries(
     for (const { path, token } of leaves(src)) {
       const key = path.join('.');
       if (!semantics.has(key)) throw new Error(`themes/${name}: unknown semantic token ${key}`);
+      if (componentKeys.has(key)) throw new Error(`themes/${name}: component token ${key} is not themed (use size.*)`);
       overrides.set(key, token.$value);
     }
     if (name === BASE_THEME && overrides.size) throw new Error(`themes/${BASE_THEME}: must not override tokens`);

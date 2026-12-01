@@ -1,0 +1,207 @@
+---
+principles: [2]
+from: [/styles/motion, /styles/dimension, /styles/color]
+aliases: [ツールチップ, ヒント, Hint]
+revision: 1
+updated: 2026-12-01
+---
+import { PageHeader, Preview, Usage, DoDont } from '../../docs';
+import { Button } from '@nf/components/Button';
+import { Panel } from '@nf/components/Panel';
+import { Tooltip, TooltipGroup } from '@nf/components/Tooltip';
+import { CopyIcon, DownloadIcon, EditIcon, TrashIcon } from '@nf/icons';
+
+export const exampleCode = `
+<Tooltip content="コピー">
+  <Button variant="secondary" aria-label="コピー"><CopyIcon /></Button>
+</Tooltip>
+`;
+
+export const groupCode = `
+<TooltipGroup>
+  <Tooltip content="編集">
+    <Button variant="secondary" size="s" aria-label="編集"><EditIcon /></Button>
+  </Tooltip>
+  <Tooltip content="コピー">
+    <Button variant="secondary" size="s" aria-label="コピー"><CopyIcon /></Button>
+  </Tooltip>
+  <Tooltip content="CSV で保存">
+    <Button variant="secondary" size="s" aria-label="CSV で保存"><DownloadIcon /></Button>
+  </Tooltip>
+</TooltipGroup>
+`;
+
+export const sideCode = `
+<Tooltip side="bottom" content="CSV で保存"><Button variant="secondary" aria-label="CSV で保存"><DownloadIcon /></Button></Tooltip>
+`;
+
+export const mossCode = `
+<Panel
+  title="記録"
+  actions={
+    <TooltipGroup>
+      <Tooltip content="編集">
+        <Button variant="secondary" aria-label="編集"><EditIcon /></Button>
+      </Tooltip>
+      <Tooltip content="CSV で保存">
+        <Button variant="secondary" aria-label="CSV で保存"><DownloadIcon /></Button>
+      </Tooltip>
+      <Tooltip content="削除">
+        <Button variant="secondary" aria-label="削除"><TrashIcon /></Button>
+      </Tooltip>
+    </TooltipGroup>
+  }
+>
+  …
+</Panel>
+`;
+
+<PageHeader title="Tooltip" status="beta" lead="ホバー・フォーカスで出る短い補足。" />
+
+<Preview code={exampleCode}>
+  <Tooltip content="コピー">
+    <Button variant="secondary" aria-label="コピー"><CopyIcon /></Button>
+  </Tooltip>
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={[
+    'アイコンだけのボタンの名前を目でも示す',
+    '略語・記号の短い補足',
+  ]}
+  avoid={[
+    '操作に必須の情報・エラー・警告（代わりに本文・欄の下の説明・Alert）',
+    'リンク・ボタンなど操作できる中身',
+    'タッチだけの画面で読ませたい説明（タッチでは出ない）',
+  ]}
+/>
+
+<DoDont
+  do="名前のあるボタンに、同じ言葉を目で見える形で添える"
+  dont="入力の条件や料金など、知らないと困る情報を入れる"
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Text Field](/components/text-field) | 必須の補足は `description` で欄の下に常に出す |
+| [Dialog](/components/dialog) | 操作を中断して確認・入力を求める |
+
+### 根拠
+
+- Base UI の Tooltip は目で見る人のための補足。支援技術には名前（`aria-label`）で伝える。
+- ポインタをツールチップに移しても閉じない、Esc で閉じる、自分で消えない（WCAG 1.4.13）。
+
+参考：[Base UI Tooltip](https://base-ui.com/react/components/tooltip)・[WAI-ARIA APG Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)
+
+## 使い方
+
+### 開き方
+
+| 操作 | 開くまで |
+|---|---|
+| ホバー | `delay`（既定 500ms。`TOOLTIP_DELAY`） |
+| フォーカス（キーボード） | すぐ |
+| グループの中で隣へ移る | すぐ（前が閉じてから `timeout` 400ms 以内） |
+| 閉じる | ポインタが外れる・フォーカスが外れる・Esc |
+| タップ（SP） | 開かない。ボタンの操作だけが行われる |
+
+### グループ
+
+並んだボタン（ツールバー・Panel の操作）は `TooltipGroup` で包む。最初の1つだけ待つ。
+
+<Preview code={groupCode}>
+  <TooltipGroup>
+    <div style={{ display: 'flex', gap: 'var(--nf-space-component-xs)' }}>
+      <Tooltip content="編集"><Button variant="secondary" size="s" aria-label="編集"><EditIcon /></Button></Tooltip>
+      <Tooltip content="コピー"><Button variant="secondary" size="s" aria-label="コピー"><CopyIcon /></Button></Tooltip>
+      <Tooltip content="CSV で保存"><Button variant="secondary" size="s" aria-label="CSV で保存"><DownloadIcon /></Button></Tooltip>
+    </div>
+  </TooltipGroup>
+</Preview>
+
+### 位置
+
+| `side` | 既定 |
+|---|---|
+| `top` / `bottom` / `left` / `right` | `top`。画面の端では反対側へ移る |
+
+<Preview code={sideCode}>
+  <Tooltip side="bottom" content="CSV で保存"><Button variant="secondary" aria-label="CSV で保存"><DownloadIcon /></Button></Tooltip>
+</Preview>
+
+### 見た目と動き
+
+| 項目 | 値 |
+|---|---|
+| 面 / 文字 | `inverse-surface-fill` / `inverse-surface-on-fill` |
+| 文字 | `body-sm` |
+| 最大幅 | `--nf-tooltip-max-width`（220px）。長い文は折り返す |
+| 重なり | `--nf-layer-popover`（Dialog の上） |
+| 出入り | 入 `surface`、出 `settle`。グループの中の移り変わりは動きなし |
+
+### Moss の密度
+
+<Preview theme="moss" code={mossCode}>
+  <div style={{ width: '100%', maxWidth: '360px' }}>
+    <Panel
+      title="記録"
+      actions={
+        <TooltipGroup>
+          <Tooltip content="編集"><Button variant="secondary" aria-label="編集"><EditIcon /></Button></Tooltip>
+          <Tooltip content="CSV で保存"><Button variant="secondary" aria-label="CSV で保存"><DownloadIcon /></Button></Tooltip>
+          <Tooltip content="削除"><Button variant="secondary" aria-label="削除"><TrashIcon /></Button></Tooltip>
+        </TooltipGroup>
+      }
+    >
+      苔の水やり 12日続けて記録。
+    </Panel>
+  </div>
+</Preview>
+
+ポップアップ = `<body>` の直下。Theme・Mode = きっかけの側の一番近い `data-theme`・`data-mode`。
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `content` | `ReactNode` | — | 補足の文（必須） |
+| `children` | `ReactElement` | — | きっかけの要素（1つ。ref と props を受ける） |
+| `side` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | 出す側 |
+| `align` | `'start' \| 'center' \| 'end'` | `'center'` | 揃え |
+| `sideOffset` | `number` | `8` | きっかけとの間（px） |
+| `delay` / `closeDelay` | `number` | グループの値、なければ `500` / `0` | 開く / 閉じるまで（ms） |
+| `open` / `defaultOpen` / `onOpenChange` | — | — | 開閉の制御 |
+| `disabled` | `boolean` | `false` | 出さない |
+| `className` | `string` | — | ポップアップのクラス |
+
+| `TooltipGroup` の Prop | Type | Default | Description |
+|---|---|---|---|
+| `delay` | `number` | `500` | 最初の1つが開くまで（ms） |
+| `closeDelay` | `number` | `0` | 閉じるまで（ms） |
+| `timeout` | `number` | `400` | 隣がすぐ開く時間（ms） |
+
+その他：[Base UI Tooltip](https://base-ui.com/react/components/tooltip)
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| ホバーとフォーカス | どちらでも開く。フォーカスはすぐ | 2.1.1 |
+| 消せる | Esc で閉じる（フォーカスは動かない） | 1.4.13 |
+| ホバーできる | ポインタがツールチップに移っても閉じない | 1.4.13 |
+| 出続ける | ポインタ・フォーカスが外れるか Esc まで消えない | 1.4.13 |
+| 文字 | `inverse-surface-on-fill` × `inverse-surface-fill` = 4.5:1 以上 | 1.4.3 |
+| タッチ | タッチでは出ない。補足は目で見る人のためだけ | — |
+
+| 使う側 | 定義 |
+|---|---|
+| きっかけの名前 | `aria-label` か見える文字で付ける。アイコンだけのボタンは `content` と同じ言葉 |
+| 名前と内容 | 内容と同じ言葉を、きっかけの名前に含める（`role="tooltip"`・`aria-describedby` は付かない） |
+| SP | タッチでは Tooltip に頼らない。アイコンだけのボタンは、SP では文字のラベルを出すか、`aria-label` を必ず付ける（見本 = `aria-label`） |
+| `content` | 短い補足だけ。必須の情報・操作できる中身は入れない |

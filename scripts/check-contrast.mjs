@@ -37,6 +37,13 @@ const SINGLES = [
   ['outline', ['outline'], SURFACES, 3],
   ['focus-ring', ['focus-ring'], SURFACES, 3],
   ['data-fill (darkest step)', ['data', 'fill'], ['surface', 'surface-container-low', 'surface-container'], 3],
+  // field error text / required mark (V3-03)
+  ['error-fill (field error)', ['error', 'fill'], SURFACES, 4.5],
+  // Alert / Banner: the tone's icon on its container (info = secondary)
+  ['secondary-fill (info icon)', ['secondary', 'fill'], ['secondary-container'], 3],
+  ['success-fill (icon)', ['success', 'fill'], ['success-container'], 3],
+  ['warning-fill (icon)', ['warning', 'fill'], ['warning-container'], 3],
+  ['error-fill (icon)', ['error', 'fill'], ['error-container'], 3],
 ];
 
 const primitive = readJson('primitive/color.json').color;

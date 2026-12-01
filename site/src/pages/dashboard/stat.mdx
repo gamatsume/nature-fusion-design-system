@@ -13,14 +13,19 @@ export const code = `
   <Stat label="今月の達成率" value="72" unit="%" meter={0.72} />
   <Stat label="連続" value="4" unit="日" note="最長 12日" />
 </StatGroup>
+<StatGroup>
+  <Stat size="s" label="歩数" value="10,400" unit="歩" />
+</StatGroup>
 `;
 
 <PageHeader title="Stat" status="beta" lead="数字と見出し。" />
 
-<Preview theme="moss" code={code}>
+<Preview theme="moss" code={code} column>
   <StatGroup>
     <Stat label="今月の達成率" value="72" unit="%" meter={0.72} />
     <Stat label="連続" value="4" unit="日" note="最長 12日" />
+  </StatGroup>
+  <StatGroup>
     <Stat size="s" label="歩数" value="10,400" unit="歩" />
   </StatGroup>
 </Preview>

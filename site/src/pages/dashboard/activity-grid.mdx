@@ -25,7 +25,7 @@ const [day, setDay] = useState<string>();
 <ActivityGrid end="2026-11-30" values={values} max={1} caption="直近17週間の記録" onPick={(date) => setDay(date)} selected={day} />
 `;
 
-<PageHeader title="Activity Grid" status="beta" lead="週×曜日のマス目。日ごとの量を段階の濃さで。" />
+<PageHeader title="Activity Grid" status="beta" lead="週×曜日のマス目。日ごとの量を塗りの高さで。" />
 
 <Preview theme="moss" code={code}>
   <ActivityGridSample />
@@ -69,9 +69,9 @@ const [day, setDay] = useState<string>();
 
 | 段階 | 見た目 |
 |---|---|
-| 記録なし（`values` にない日） | 枠だけ（`--nf-color-outline-variant`） |
+| 記録なし（`values` にない日） | 枠だけ（`--nf-color-outline`） |
 | これからの日（`today` より後で記録なし） | 何も描かない。読み上げ「これからの日」 |
-| 0〜`levels` | 段 k = `--nf-color-surface-container-fill` に `--nf-color-data-fill` を k ÷ `levels` 混ぜた色（`srgb-linear`）。0 = surface-container（いちばん静か）、`levels` = data-fill |
+| 0〜`levels` | 段 k = 下から k ÷ `levels` の高さを `--nf-color-data-fill`、残りを light = `--nf-color-surface-container-high-fill`・dark = `--nf-color-surface-container-fill`。0 = 枠のない、その色の四角、`levels` = 全面 data-fill |
 | 今日 | 外側の輪 |
 | 選択（`selected`） | 段の色はそのまま。`--nf-color-surface-on-fill` の太い輪（3px、マスに密着）。今日 = 細い輪（1px、2px 離す）。フォーカス = `--nf-color-focus-ring` の外枠（輪の外側） |
 
@@ -79,7 +79,6 @@ const [day, setDay] = useState<string>();
 |---|---|
 | 値 → 段階 | `toLevel(value, max, levels)`。既定 = `activityLevel`：`max` を `levels` 等分して切り上げ（0 より大きければ 1 以上） |
 | `max` | 既定 = 値の最大（1 以上） |
-| 明るさ | 段ごとに相対輝度が等しい差で変わる（light は暗く、dark は明るく）。4段で隣との差 ≥ 0.05（`check:contrast`） |
 | コントラスト | 最も濃い段と面（surface / container-low / container）≥ 3:1（`check:contrast`） |
 
 ### 押せる日（onPick）
@@ -144,11 +143,11 @@ const [day, setDay] = useState<string>();
 |---|---|---|
 | 構造 | `<table>`。行見出し = 曜日。名前 = `caption`、続けて要約（期間・記録のある日数） | 1.3.1 |
 | 各マス | 日付＋値（`formatValue`）を読み上げ。今日 = `aria-current="date"`。月の名前・凡例は読み上げない | 1.3.1・4.1.2 |
-| 段階 | 最も濃い段 × 面（surface / container-low / container）= 3:1 以上。段ごとの明るさの差 0.05 以上。記録なし = 枠だけ、0 = 面の色 | 1.4.11 |
+| 段階 | 色だけでなく塗りの高さでも区別。data-fill × 面（surface / container-low / container）= 3:1 以上。記録なし = 枠（`--nf-color-outline`、3:1 以上）だけ、0 = 枠のない面の色 | 1.4.1・1.4.11 |
 | 横スクロール（`onPick` なし） | 領域が `role="region"`・`tabindex="0"`（名前 = `scrollLabel`）。`:focus-visible` に 2px の outline | 2.1.1・2.4.7 |
 | 押せる日（`onPick` あり） | 表 = `role="grid"`。記録のある日 = `<button>`（名前 = 日付＋値）。キー操作は「使い方」の「キーボード（onPick あり）」 | 2.1.1・4.1.2 |
 | フォーカスの表示 | 押せるマスに 2px の outline（`--nf-color-focus-ring`）。今日・選択の輪の外側 | 2.4.7 |
-| 大きさ | 押せるマス = 24px | 2.5.8 |
+| 大きさ | 押せるマス = 24px、間 3px（2.5.8 の間隔の例外）。SP では日の選択欄・一覧を並べて置く（使う側）。`onPick` なしは表示だけ | 2.5.8 |
 
 | 使う側 | 定義 |
 |---|---|

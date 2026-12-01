@@ -16,6 +16,8 @@ import { Prose } from '@nf/components/Prose';
 import { Stat, StatGroup } from '@nf/components/Stat';
 import { Table } from '@nf/components/Table';
 import { Tabs } from '@nf/components/Tabs';
+import { ToastProvider, createToaster } from '@nf/components/Toast';
+import { storage } from '@nf/components/_shared/storage';
 import { SortIcon } from '@nf/icons';
 import type { Mode } from '@nf/tokens';
 import { DemoShell, useSectionSpy } from './DemoShell';
@@ -28,6 +30,8 @@ import './kokeniwa.css';
 
 const MODE_KEY = DEMO_MODE_KEYS.kokeniwa!;
 const ORDER_KEY = 'nf-demo-kokeniwa-order';
+/** This demo's own toasts (完了 → 取り消す). */
+const kkToaster = createToaster();
 /** Base date of the demo (fixed: dates, rates and the streak agree on every visit). */
 const TODAY = new Date(2026, 10, 26);
 const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
@@ -406,6 +410,31 @@ export default function Kokeniwa() {
   // saved choice of this demo wins over the docs site's mode (same rule as the loading screen)
   const [mode, setMode] = useState<Mode>(() => demoStartMode('moss', 'kokeniwa'));
   const [editing, setEditing] = useState(false);
+  // order when 並び替え started: 完了 with a different order → a toast with 取り消す (back to this order)
+  const [orderBefore, setOrderBefore] = useState<string | null>(null);
+  const toggleEditing = () => {
+    if (!editing) {
+      setOrderBefore(storage.get(ORDER_KEY));
+      setEditing(true);
+      return;
+    }
+    setEditing(false);
+    const before = orderBefore;
+    if (storage.get(ORDER_KEY) === before) return;
+    kkToaster({
+      id: 'kk-order',
+      tone: 'success',
+      title: '並び順を保存した',
+      action: {
+        label: '取り消す',
+        onClick: () => {
+          storage.set(ORDER_KEY, before);
+          kkToaster({ id: 'kk-order', tone: 'info', title: '並び順を元に戻した' });
+        },
+        close: false,
+      },
+    });
+  };
   // the nav marks the part of the page in view (subs / memo; above them = ホーム)
   const section = useSectionSpy(['subs', 'memo']) ?? 'top';
   // the "メール" link in 今日のマスト opens the mail tab of フィード
@@ -432,6 +461,7 @@ export default function Kokeniwa() {
 
   return (
     <DemoShell theme="moss" mode={mode} title="苔庭の手帳 — Moss のダッシュボード">
+      <ToastProvider toaster={kkToaster} label="苔庭の手帳の通知">
       <div className="kokeniwa">
         <AppHeader
           sticky
@@ -449,7 +479,7 @@ export default function Kokeniwa() {
           tools={
             <>
               {/* the label says what a press does (並び替え ⇄ 完了); no aria-pressed */}
-              <Button variant="secondary" className="kk-sort" data-on={editing || undefined} onClick={() => setEditing((v) => !v)}>
+              <Button variant="secondary" className="kk-sort" data-on={editing || undefined} onClick={toggleEditing}>
                 <SortIcon />
                 <span className="nf-tool-label">{editing ? '完了' : '並び替え'}</span>
               </Button>
@@ -462,6 +492,7 @@ export default function Kokeniwa() {
           <p className="kokeniwa__note">表示しているのは架空のデータで、団体・人物の名前はすべて架空です。並び順はこのブラウザに保存。Nature Fusion Design System のデモ。</p>
         </main>
       </div>
+      </ToastProvider>
     </DemoShell>
   );
 }

@@ -72,3 +72,9 @@
   .nf-footer__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .nf-footer__copyright { grid-column: 1 / -1; }
 }
+
+/* touch: links and the logo are 44px targets (the text stays; the rows open up by 8px) */
+@media (pointer: coarse) {
+  .nf-footer__link { min-height: 44px; min-width: 44px; }
+  .nf-footer__logo a { display: inline-flex; align-items: center; min-height: 44px; }
+}

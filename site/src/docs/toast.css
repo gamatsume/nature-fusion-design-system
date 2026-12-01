@@ -1,0 +1,29 @@
+/* Toast page samples */
+.doc-toast-buttons { display: flex; flex-wrap: wrap; gap: var(--nf-space-component-s); }
+.doc-toast-dash-row { max-width: calc(480px + 2 * var(--nf-grid-margin)); }
+.doc-toast-table :is(th, td) { white-space: nowrap; }
+.doc-toast-ops { display: flex; flex-wrap: nowrap; justify-content: flex-end; align-items: center; gap: var(--nf-space-component-s); }
+.doc-toast-ops .nf-button { position: relative; white-space: nowrap; }
+/* sp: the row's undo is a text button (no outline, small side padding); the row stays one line */
+@media (max-width: 767.98px) {
+  .doc-toast-table.nf-table :is(th, td) { padding-inline: var(--nf-space-component-s); }
+  .doc-toast-table.nf-table :is(th, td):first-child { padding-left: 0; }
+  .doc-toast-table.nf-table :is(th, td):last-child { padding-right: 0; }
+  .doc-toast-table.nf-table tbody th { min-width: 0; }
+  .doc-toast-ops { gap: var(--nf-space-component-xs); }
+  .doc-toast-ops .nf-button { min-width: 44px; padding-inline: var(--nf-space-component-s); }
+  .doc-toast-ops .doc-toast-undo.nf-button {
+    border-color: transparent; padding-inline: var(--nf-space-component-xs);
+    font-size: var(--nf-typescale-label-sm-size);
+  }
+  .doc-toast-ops .doc-toast-undo.nf-button[data-disabled] { background: transparent; }
+}
+/* touch: row buttons hit area >= 44px tall (invisible); rows >= 44px so the areas stay inside their own row */
+@media (pointer: coarse) {
+  .doc-toast-table.nf-table tbody :is(th, td) { height: 46px; vertical-align: middle; } /* 44px hit + 1px row line, 1px spare */
+  .doc-toast-buttons { row-gap: max(var(--nf-space-component-s), 44px - var(--nf-size-control-s)); }
+  .doc-toast-ops .nf-button::before {
+    content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100%, 44px); height: max(100%, 44px);
+  }
+}

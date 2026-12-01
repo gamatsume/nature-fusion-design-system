@@ -8,6 +8,8 @@
   /* in-page links land below a sticky Header */
   scroll-margin-top: var(--nf-header-height);
 }
+/* the root already has scroll-padding-top (Header, sticky AppHeader): no second offset */
+:root:has(.nf-header, .nf-app-header[data-sticky]) .nf-accordion__item { scroll-margin-top: 0; }
 .nf-accordion__header { margin: 0; }
 .nf-accordion__trigger {
   box-sizing: border-box; width: 100%; min-height: var(--nf-accordion-height);
