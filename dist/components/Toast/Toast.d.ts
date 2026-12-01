@@ -14,7 +14,7 @@ export interface ToastAction {
     close?: boolean;
 }
 export interface ToastOptions {
-    /** Same id = update that toast in place (and restart its time). */
+    /** Same id = replace that toast (options not passed go back to their defaults) and restart its time. */
     id?: string;
     /** Default: info. Same tones and icons as Alert. */
     tone?: AlertTone;

@@ -104,5 +104,17 @@
         "$value": "{elevation.level0}"
       }
     }
+  },
+  "motion-instant": {
+    "$description": "A switch with no motion (a state that leaves at once).",
+    "duration": {
+      "$value": "{duration.0}"
+    }
+  },
+  "motion-linear": {
+    "$description": "Progress tied to scrolling (scroll-driven animation).",
+    "easing": {
+      "$value": "{easing.linear}"
+    }
   }
 }

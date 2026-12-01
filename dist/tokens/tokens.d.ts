@@ -798,6 +798,12 @@ export declare const tokens: {
             readonly to: "0px 0px 0px rgb(0 0 0 / 0)";
         };
     };
+    readonly "motion-instant": {
+        readonly duration: "0ms";
+    };
+    readonly "motion-linear": {
+        readonly easing: "cubic-bezier(0, 0, 1, 1)";
+    };
     readonly opacity: {
         readonly scrim: {
             readonly light: "40%";
@@ -1080,6 +1086,7 @@ export declare const tokens: {
     readonly toast: {
         readonly width: "360px";
         readonly peek: "8px";
+        readonly "beside-min-width": "280px";
     };
     readonly tooltip: {
         readonly "max-width": "220px";
@@ -1923,6 +1930,12 @@ export declare const vars: {
             readonly to: "var(--nf-motion-current-to)";
         };
     };
+    readonly "motion-instant": {
+        readonly duration: "var(--nf-motion-instant-duration)";
+    };
+    readonly "motion-linear": {
+        readonly easing: "var(--nf-motion-linear-easing)";
+    };
     readonly opacity: {
         readonly scrim: "var(--nf-opacity-scrim)";
     };
@@ -2117,6 +2130,7 @@ export declare const vars: {
     readonly toast: {
         readonly width: "var(--nf-toast-width)";
         readonly peek: "var(--nf-toast-peek)";
+        readonly "beside-min-width": "var(--nf-toast-beside-min-width)";
     };
     readonly tooltip: {
         readonly "max-width": "var(--nf-tooltip-max-width)";

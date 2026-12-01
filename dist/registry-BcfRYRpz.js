@@ -817,6 +817,8 @@ var e = {
 			to: "0px 0px 0px rgb(0 0 0 / 0)"
 		}
 	},
+	"motion-instant": { duration: "0ms" },
+	"motion-linear": { easing: "cubic-bezier(0, 0, 1, 1)" },
 	opacity: { scrim: {
 		light: "40%",
 		dark: "64%"
@@ -1090,7 +1092,8 @@ var e = {
 	table: { "row-header-min-width": "6em" },
 	toast: {
 		width: "360px",
-		peek: "8px"
+		peek: "8px",
+		"beside-min-width": "280px"
 	},
 	tooltip: { "max-width": "220px" },
 	spacing: {
@@ -1889,6 +1892,8 @@ var e = {
 			to: "var(--nf-motion-current-to)"
 		}
 	},
+	"motion-instant": { duration: "var(--nf-motion-instant-duration)" },
+	"motion-linear": { easing: "var(--nf-motion-linear-easing)" },
 	opacity: { scrim: "var(--nf-opacity-scrim)" },
 	shape: {
 		"corner-none": "var(--nf-shape-corner-none)",
@@ -2074,7 +2079,8 @@ var e = {
 	table: { "row-header-min-width": "var(--nf-table-row-header-min-width)" },
 	toast: {
 		width: "var(--nf-toast-width)",
-		peek: "var(--nf-toast-peek)"
+		peek: "var(--nf-toast-peek)",
+		"beside-min-width": "var(--nf-toast-beside-min-width)"
 	},
 	tooltip: { "max-width": "var(--nf-tooltip-max-width)" },
 	spacing: {

@@ -9,7 +9,8 @@ export declare function anchorTarget(hash: string): HTMLElement | null;
 /**
  * Emphasizes `target` (element, or "#id") once the page's scroll has settled: sets data-nf-landing for one run of the
  * landing animation (motion.css). Nothing under prefers-reduced-motion or while motion is paused.
- * `selector`: only elements that match it (default LANDING_TARGETS; null = any element).
+ * `selector`: only elements that match it (default LANDING_TARGETS; null = any element). A section (section / article /
+ * aside) that does not match lands on its heading.
  */
 export declare function landOnAnchor(target: Element | string | null, selector?: string | null): void;
 export interface AnchorLandingOptions {
