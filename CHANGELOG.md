@@ -180,6 +180,11 @@
 - 色（濃さ）・ぼかし・`--nf-light-*` の値は変えていない
 - 動き：Base・Moss の時間・距離・緩急は変えていない。Ocean は `surface` の緩急だけ
 - koon-dashboard（Moss）：トップ・/views・/dev は変化なし（影 = level0）。ノートのモーダル（level2）は影が右へ 4px・上へ 1px ずれる
+- トークンを3層にした（primitive・semantic・component）。component = 1つの部品だけの寸法（`tokens/component/*.json` → `--nf-<部品>-*`）
+  - 6個：`--nf-accordion-height`・`--nf-header-height`・`--nf-header-drawer-edge`・`--nf-dialog-edge`・`--nf-date-grid-ring-width`・`--nf-table-row-header-min-width`
+  - 置き換えた CSS：Accordion・Header・Dialog・DateGrid・Table。全 Theme × Mode × 画面幅で計算値は同じ
+  - `--nf-header-height` は名前も値も同じ（定義の場所が部品の CSS から `tokens.css` へ）
+  - Primitive に `--nf-ref-dimension-56` を追加
 
 #### アイコンの見た目
 

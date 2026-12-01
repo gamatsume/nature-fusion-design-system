@@ -5,6 +5,8 @@
 //                                            a value can be { sp, tablet, pc } per breakpoint
 //                                            or { light, dark } per mode; a CSS value may hold {references}
 //                                            inside it, e.g. color-mix(in oklab, {color.surface.fill} 72%, transparent))
+//   tokens/component/*.json  → --nf-<component>-* (dimensions of one component; {references} to semantics
+//                                            or primitives; resolved like semantics)
 //   tokens/mode.json         → modes (:root / [data-mode] / prefers-color-scheme)
 //   tokens/themes/*.json     → themes ([data-theme]); semantic overrides + "$modes" (supported modes, first = default)
 //   tokens/aliases.json      → old names (V1): written with the same value right after the new name in every block
@@ -66,13 +68,25 @@ for (const { path, token } of leaves(primitiveTree)) {
   });
 }
 
-// ---------- semantics ----------
-const semanticTree = Object.assign({}, ...readDir('semantic').map(stripMeta));
+// ---------- semantics (+ component) ----------
+// Component tokens (tokens/component/*.json → --nf-<component>-*) resolve like semantics, in the same blocks.
+// One way: a component token may refer to semantics; a semantic token must not refer to a component token.
+const semanticOnly = Object.assign({}, ...readDir('semantic').map(stripMeta));
+const componentTree = Object.assign({}, ...readDir('component').map(stripMeta));
+for (const g of Object.keys(componentTree))
+  if (g in semanticOnly) throw new Error(`tokens/component: group "${g}" is also a semantic group`);
+const semanticTree = { ...semanticOnly, ...componentTree };
 const semantics = new Map(); // 'a.b' → { path, name, type, value }
 for (const { path, token } of leaves(semanticTree)) {
   semantics.set(path.join('.'), { path, name: `--${PREFIX}-${path.join('-')}`, type: token.$type, value: token.$value });
 }
 const keys = [...semantics.keys()];
+const componentKeys = new Set(leaves(componentTree).map(({ path }) => path.join('.')));
+for (const { path, token } of leaves(semanticOnly)) {
+  const refs = [...JSON.stringify(token.$value).matchAll(/\{([^}]+)\}/g)].map((m) => m[1]);
+  const bad = refs.find((r) => componentKeys.has(r));
+  if (bad) throw new Error(`${path.join('.')}: a semantic token must not refer to the component token ${bad}`);
+}
 
 // ---------- aliases (old key → new key) ----------
 const aliasSrc = readJson('aliases.json');
@@ -556,5 +570,5 @@ ts += `export type MotionName = keyof typeof tokens.motion;\n`;
 writeFileSync(join(root, 'src/tokens/tokens.ts'), ts);
 
 console.log(
-  `tokens: ${primitives.size} primitives, ${keys.length} semantic tokens, ${aliases.length} aliases (${bpDep.size} responsive, ${modeDep.size} by mode: ${modes.join(' / ')}); themes: ${themeNames.join(' / ')}`,
+  `tokens: ${primitives.size} primitives, ${keys.length - componentKeys.size} semantic tokens, ${componentKeys.size} component tokens, ${aliases.length} aliases (${bpDep.size} responsive, ${modeDep.size} by mode: ${modes.join(' / ')}); themes: ${themeNames.join(' / ')}`,
 );

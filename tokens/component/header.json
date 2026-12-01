@@ -1,0 +1,14 @@
+{
+  "$description": "Header dimensions.",
+  "header": {
+    "$type": "dimension",
+    "height": {
+      "$value": "{dimension.64}",
+      "$description": "Height of the bar. Also the offset below a sticky Header (scroll-margin-top, Hero padding)."
+    },
+    "drawer-edge": {
+      "$value": "{dimension.48}",
+      "$description": "Viewport width left beside the drawer (drawer width = min(size.drawer-width, 100vw - drawer-edge))."
+    }
+  }
+}

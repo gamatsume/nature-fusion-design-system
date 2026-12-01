@@ -1,5 +1,5 @@
 {
-  "$description": "Dimensions shared by components. control-* = control heights, icon-* = icon sizes (themes can make them compact; control-xs / control-l / icon-xs are theme-only steps that fall back to the next step). Header / Accordion heights stay in component CSS. Old names (--nf-component-*): tokens/aliases.json.",
+  "$description": "Dimensions shared by components. control-* = control heights, icon-* = icon sizes (themes can make them compact; control-xs / control-l / icon-xs are theme-only steps that fall back to the next step). Dimensions of one component: tokens/component. Old names (--nf-component-*): tokens/aliases.json.",
   "size": {
     "$type": "dimension",
     "indicator": {

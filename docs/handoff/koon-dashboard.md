@@ -237,3 +237,11 @@ koon で旧い CSS 変数を直接書いている変数は2つ。別名が効く
 | ModeToggle の太陽・月 | 線 1.5。太陽の円 半径 4.5 相当。月は細い三日月 | 線 1.5。太陽の円 半径 4・光の線を外へ。月は口の広い三日月 |
 | Checklist の check | 線 2 | 線 2（semibold）。形は同じ位置 |
 | Pager の矢印 | 線 1.75（16）/ 約 2.2（20） | 1.5 |
+
+## 12. 部品のトークン（component の層）
+
+部品だけの寸法をトークンにした（`--nf-<部品>-*`）。値は変わらない。
+
+- 参照を変えた部品（koon で使うもの）：DateGrid（記録のない日の点線の輪 = `--nf-date-grid-ring-width` 1.5px）、Table（行見出しの最小幅 = `--nf-table-row-header-min-width` 6em）
+- CSS を変えていない部品：AppHeader・Panel・Checklist・Pager・ModeToggle
+- koon の側の作業：なし

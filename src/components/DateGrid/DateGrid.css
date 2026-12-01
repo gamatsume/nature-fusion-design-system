@@ -36,10 +36,10 @@
 .nf-date-grid__swatch[data-level='part'] { background: linear-gradient(to top, var(--nf-color-data-fill) 50%, transparent 50%); }
 .nf-date-grid [data-level='zero'] { border-color: var(--nf-color-outline); color: var(--nf-color-surface-on-fill); }
 .nf-date-grid [data-level='none'] { color: var(--nf-color-on-surface-variant); }
-.nf-date-grid__mark[data-level='none'] { border: 1.5px dashed var(--nf-color-outline); }
+.nf-date-grid__mark[data-level='none'] { border: var(--nf-date-grid-ring-width) dashed var(--nf-color-outline); }
 /* today without a record: only the today ring (no dashed ring inside it) */
 .nf-date-grid__mark[data-level='none'][data-today] { border-color: transparent; }
-.nf-date-grid__swatch[data-level='none'] { border: 1.5px dashed var(--nf-color-outline); }
+.nf-date-grid__swatch[data-level='none'] { border: var(--nf-date-grid-ring-width) dashed var(--nf-color-outline); }
 /* future (after today, no record): no mark, the digits only (told apart by the missing mark and the name) */
 .nf-date-grid [data-level='future'] { color: var(--nf-color-on-surface-variant); font-weight: var(--nf-font-weight-regular); }
 .nf-date-grid__swatch[data-level='future'] { font-size: var(--nf-typescale-label-sm-size); line-height: 1; }

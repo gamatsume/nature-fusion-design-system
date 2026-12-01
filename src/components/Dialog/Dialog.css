@@ -12,7 +12,7 @@
 }
 .nf-dialog__popup {
   box-sizing: border-box; position: fixed; z-index: var(--nf-layer-dialog); top: 50%; left: 50%;
-  width: min(var(--nf-size-dialog-width), calc(100vw - 32px)); max-height: calc(100dvh - 32px);
+  width: min(var(--nf-size-dialog-width), calc(100vw - var(--nf-dialog-edge))); max-height: calc(100dvh - var(--nf-dialog-edge));
   /* taller than the screen: title and footer stay, only the body scrolls */
   display: flex; flex-direction: column; overflow: clip;
   translate: -50% -50%;

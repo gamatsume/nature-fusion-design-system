@@ -1,0 +1,10 @@
+{
+  "$description": "Dialog dimensions.",
+  "dialog": {
+    "$type": "dimension",
+    "edge": {
+      "$value": "{dimension.32}",
+      "$description": "Viewport width and height left around the dialog (width = min(size.dialog-width, 100vw - edge))."
+    }
+  }
+}

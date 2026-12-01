@@ -35,7 +35,7 @@
 .nf-table tbody th {
   font-weight: var(--nf-font-weight-medium);
   /* row heads keep a width and break between phrases (auto-phrase; <wbr> in the text where it is not supported) */
-  min-width: 6em;
+  min-width: var(--nf-table-row-header-min-width);
   word-break: keep-all; word-break: auto-phrase; line-break: strict; overflow-wrap: anywhere;
 }
 .nf-table tbody tr:last-child > * { border-bottom: 0; }

@@ -1,0 +1,10 @@
+{
+  "$description": "Date Grid dimensions.",
+  "date-grid": {
+    "$type": "dimension",
+    "ring-width": {
+      "$value": "1.5px",
+      "$description": "Dashed ring of a day without a record (= icon stroke regular)."
+    }
+  }
+}

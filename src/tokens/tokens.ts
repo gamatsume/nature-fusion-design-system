@@ -247,6 +247,7 @@ export const ref = {
     "44": "44px",
     "48": "48px",
     "52": "52px",
+    "56": "56px",
     "64": "64px",
     "84": "84px",
     "104": "104px",
@@ -997,6 +998,22 @@ export const tokens = {
       "line-height": 1.4,
       "weight": 500
     }
+  },
+  "accordion": {
+    "height": "56px"
+  },
+  "date-grid": {
+    "ring-width": "1.5px"
+  },
+  "dialog": {
+    "edge": "32px"
+  },
+  "header": {
+    "height": "64px",
+    "drawer-edge": "48px"
+  },
+  "table": {
+    "row-header-min-width": "6em"
   },
   /** @deprecated V1 alias of `tokens.space`. Removed in V2. */
   "spacing": {
@@ -1971,6 +1988,22 @@ export const vars = {
       "line-height": "var(--nf-typescale-label-xs-line-height)",
       "weight": "var(--nf-typescale-label-xs-weight)"
     }
+  },
+  "accordion": {
+    "height": "var(--nf-accordion-height)"
+  },
+  "date-grid": {
+    "ring-width": "var(--nf-date-grid-ring-width)"
+  },
+  "dialog": {
+    "edge": "var(--nf-dialog-edge)"
+  },
+  "header": {
+    "height": "var(--nf-header-height)",
+    "drawer-edge": "var(--nf-header-drawer-edge)"
+  },
+  "table": {
+    "row-header-min-width": "var(--nf-table-row-header-min-width)"
   },
   /** @deprecated V1 alias of `vars.space`. Removed in V2. */
   "spacing": {

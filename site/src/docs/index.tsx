@@ -859,6 +859,50 @@ export function ComponentSizeTable() {
   );
 }
 
+/** tokens/component/*.json: component → token → source ($value). */
+const componentTokenSrc = Object.values(
+  import.meta.glob<Record<string, unknown>>('../../../tokens/component/*.json', { eager: true, import: 'default' }),
+).flatMap((json) =>
+  Object.entries(json)
+    .filter(([k]) => !k.startsWith('$'))
+    .flatMap(([component, group]) =>
+      Object.entries(group as Record<string, Src>)
+        .filter(([k]) => !k.startsWith('$'))
+        .map(([name, src]) => ({ component, name, src: src.$value as string })),
+    ),
+);
+const componentTokenUse: Record<string, string> = {
+  'accordion-height': 'Accordion の見出しの行の最小の高さ',
+  'header-height': 'Header の帯の高さ。sticky の Header の下に来るもの（`scroll-margin-top`・Hero の上の余白）',
+  'header-drawer-edge': 'Header のドロワーの横に残す画面の幅（幅 = `min(size-drawer-width, 100vw − drawer-edge)`）',
+  'dialog-edge': 'Dialog の周りに残す画面の幅・高さ',
+  'date-grid-ring-width': 'Date Grid の記録のない日の点線の輪の線幅（アイコンの線 regular と同値）',
+  'table-row-header-min-width': 'Table の行見出しの最小幅',
+};
+
+/** Component tokens (--nf-<component>-*): sample, token, use, value, source. */
+export function ComponentTokenTable() {
+  const values = tokens as unknown as Record<string, Record<string, string>>;
+  return (
+    <DocTable
+      stack
+      className="doc-spacing-table"
+      head={['見本', 'トークン', '用途', '値', '参照元']}
+      rows={componentTokenSrc.map(({ component, name, src }) => {
+        const value = String(values[component][name]);
+        const key = `${component}-${name}`;
+        return [
+          value.endsWith('px') ? <SizeBar px={parseFloat(value)} /> : <span className="doc-muted">—</span>,
+          <code className="doc-name">{breakable(`--nf-${key}`)}</code>,
+          <Use>{withCode(componentTokenUse[key] ?? '—')}</Use>,
+          px(value),
+          src.startsWith('{') ? <Ref>{refName(src)}</Ref> : <span className="doc-muted">—</span>,
+        ];
+      })}
+    />
+  );
+}
+
 const layerUse: Record<string, string> = {
   sticky: '画面の上に留まる帯（Header）',
   header: 'アプリのヘッダー（AppHeader の sticky）',

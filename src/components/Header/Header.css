@@ -84,7 +84,7 @@
 }
 .nf-header__drawer {
   box-sizing: border-box; position: fixed; z-index: var(--nf-layer-dialog); top: 0; right: 0; bottom: 0;
-  width: min(var(--nf-size-drawer-width), calc(100vw - 48px)); overflow-y: auto;
+  width: min(var(--nf-size-drawer-width), calc(100vw - var(--nf-header-drawer-edge))); overflow-y: auto;
   padding: var(--nf-space-component-m) var(--nf-space-component-l) var(--nf-space-component-xl);
   background: var(--nf-color-surface-overlay-fill); color: var(--nf-color-surface-overlay-on-fill);
   border-left: 1px solid var(--nf-color-outline-variant);

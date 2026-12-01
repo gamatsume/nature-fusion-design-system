@@ -190,6 +190,7 @@
   --nf-ref-dimension-44: 44px;
   --nf-ref-dimension-48: 48px;
   --nf-ref-dimension-52: 52px;
+  --nf-ref-dimension-56: 56px;
   --nf-ref-dimension-64: 64px;
   --nf-ref-dimension-84: 84px;
   --nf-ref-dimension-104: 104px;
@@ -473,6 +474,12 @@
   --nf-typescale-label-xs-size: var(--nf-ref-font-size-12);
   --nf-typescale-label-xs-line-height: var(--nf-ref-line-height-140);
   --nf-typescale-label-xs-weight: var(--nf-ref-font-weight-500);
+  --nf-accordion-height: var(--nf-ref-dimension-56);
+  --nf-date-grid-ring-width: 1.5px;
+  --nf-dialog-edge: var(--nf-ref-dimension-32);
+  --nf-header-height: var(--nf-ref-dimension-64);
+  --nf-header-drawer-edge: var(--nf-ref-dimension-48);
+  --nf-table-row-header-min-width: 6em;
 }
 
 /* Mode: light (default) */

@@ -78,7 +78,7 @@ export const code = `
 |---|---|
 | `thead` | 小さく控えめな色。下に `outline` の線 |
 | `tbody` | 行の間に `outline-variant` の線。行見出しは `<th scope="row">` |
-| 行見出し | 最小幅 6em。文節で折り返す（`word-break: auto-phrase`。未対応のブラウザ向けに、名前の文節の間へ `<wbr>`） |
+| 行見出し | 最小幅 = `--nf-table-row-header-min-width`（6em）。文節で折り返す（`word-break: auto-phrase`。未対応のブラウザ向けに、名前の文節の間へ `<wbr>`） |
 | `tfoot` | 合計。上に `outline` の線 |
 
 ### Props
