@@ -126,6 +126,18 @@
 }
 .nf-calendar__day[data-selected] .nf-calendar__count { color: inherit; }
 .nf-calendar__count::after { content: attr(data-count); }
+/* enlarged text (root font size up): when the circle is narrower than number + gap + count need
+   (0.4 × number + 2 × (count + gap) + 2px ≈ 1.5rem + 2px; checked as 1.625rem, a raw value: a container query
+   cannot read a variable), the count becomes a dot. The day's name still says the count. */
+.nf-calendar__mark:has(.nf-calendar__count) { container: nf-calendar-mark / inline-size; }
+@container nf-calendar-mark (width < 1.625rem) {
+  .nf-calendar__count {
+    left: 50%; right: auto; translate: -50% 0;
+    width: var(--nf-calendar-dot-size); height: var(--nf-calendar-dot-size);
+    border-radius: var(--nf-shape-corner-full); background: currentColor;
+  }
+  .nf-calendar__count::after { content: none; }
+}
 
 /* touch: a day's hit area is 44px tall (the circle keeps its size); the month buttons 44px square */
 @media (pointer: coarse) {

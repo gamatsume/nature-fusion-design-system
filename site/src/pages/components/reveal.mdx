@@ -31,6 +31,13 @@ const ref = useReveal<HTMLDivElement>();
 
 <Usage use={['節・カードの最初の表示']} avoid={['操作の結果の表示（その場で出す）', 'ページ冒頭（最初から見えている内容）']} />
 
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Motion Pause Toggle](/components/motion-pause-toggle) | ページの動きを止める操作。止めると Reveal は最初から表示 |
+| [Carousel](/components/carousel) | 操作で1枚ずつ切り替える。スクロールでは動かない |
+
 ### 根拠
 
 - どの環境でも中身が隠れたままにならないため、動けない環境では最初から表示する。

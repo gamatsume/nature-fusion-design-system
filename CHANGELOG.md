@@ -110,6 +110,8 @@
 
 ### 変更
 
+- Header（`menu="always"`）：開くときに途中のスムーズスクロールを止める。閉じるボタンは、メニューのボタンが画面の中にあるときだけその位置に出す（画面の外では頭の行に）
+- Calendar：`--nf-calendar-count-size` 9px → 0.5625rem（既定で同じ 9px）。文字を大きくして丸に収まらないとき、件数は点に変わる
 - Header（`menu="responsive"`）：ドロワーの閉じるボタンをアイコンだけ → アイコン＋文字（`closeLabel`、既定「閉じる」）に。見た目が変わる
 - Moss の余白の下限（Moss の Theme のページ「Moss の密度の下限」）
   - トークン：SP の `grid-gutter` 8→12px、dark の `outline-variant` `#383C39`→`#4F5350`、`body-xs` の行間 1.45→1.5

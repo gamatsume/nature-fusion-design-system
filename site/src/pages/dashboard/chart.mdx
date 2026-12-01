@@ -39,6 +39,14 @@ export const sparkCode = `
 
 <Usage use={['日・月ごとの回数や達成の推移', '数字の横の傾向（Sparkline）']} avoid={['軸・目盛りの読み取りが要る分析（代わりにグラフのライブラリ）']} />
 
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Stat](/dashboard/stat) | 1つの数字。傾向は出さない |
+| [Table](/dashboard/table) | 数字の比較の一覧 |
+| [Activity Grid](/dashboard/activity-grid) | 日ごとの量の濃淡。数か月を1枚に並べる |
+
 ### 根拠
 
 - 読み上げでも値を数字で聞けるように、値は見えない表に入れる（WCAG 1.1.1）。

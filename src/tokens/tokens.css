@@ -482,7 +482,7 @@
   --nf-anchor-nav-width: var(--nf-ref-dimension-212);
   --nf-calendar-target-coarse: var(--nf-ref-dimension-44);
   --nf-calendar-dot-size: var(--nf-ref-dimension-4);
-  --nf-calendar-count-size: 9px;
+  --nf-calendar-count-size: 0.5625rem;
   --nf-calendar-count-gap: 1px;
   --nf-date-grid-ring-width: 1.5px;
   --nf-date-grid-row-coarse: var(--nf-ref-dimension-44);

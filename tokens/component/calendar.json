@@ -11,8 +11,8 @@
       "$description": "Event dot under the day number."
     },
     "count-size": {
-      "$value": "9px",
-      "$description": "Event count under the day number (eventDisplay=\"count\"). Fits the 28px circle of Moss: number + gap + count + 1px."
+      "$value": "0.5625rem",
+      "$description": "Event count under the day number (eventDisplay=\"count\"), 9px at the default text size. Follows the browser's text size; when the circle gets too small for number + gap + count (Moss 28px from a root font size of about 17px), the count turns into a dot."
     },
     "count-gap": {
       "$value": "1px",

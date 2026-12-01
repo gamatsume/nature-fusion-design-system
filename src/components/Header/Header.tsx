@@ -72,15 +72,22 @@ export function Header({
   // always: the close button opens on the menu button's spot (in a preview frame or at the screen edge)
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [spot, setSpot] = useState<{ top: number; left: number } | null>(null);
+  // Only a spot inside the viewport: a spot outside it (the button scrolled away) would make the menu taller than the
+  // screen, and focusing the close button would scroll the links out of view. Otherwise the close button stays in the head row.
   const measure = () => {
     const r = triggerRef.current?.getBoundingClientRect();
-    setSpot(r && r.width ? { top: r.top, left: r.left } : null);
+    const inView = !!r && r.width > 0 && r.top >= 0 && r.left >= 0 && r.bottom <= window.innerHeight && r.right <= document.documentElement.clientWidth;
+    setSpot(inView ? { top: r.top, left: r.left } : null);
   };
 
   const onOpenChange = (next: boolean) => {
     if (next) {
       read();
-      if (always) measure();
+      if (always) {
+        // stop a smooth scroll in progress (the spot is measured on a still page)
+        window.scrollTo({ top: window.scrollY, left: window.scrollX, behavior: 'instant' });
+        measure();
+      }
     }
     setOpen(next);
   };

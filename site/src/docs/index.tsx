@@ -885,6 +885,7 @@ const componentTokenUse: Record<string, string> = {
   'dialog-edge': 'Dialog の周りに残す画面の幅・高さ',
   'dialog-width-s': 'Dialog の幅（`size="s"`。m = `size-dialog-width`）',
   'dialog-width-l': 'Dialog の幅（`size="l"`）',
+  'date-grid-row-coarse': 'Date Grid の押せる日の行の高さ（`onPickDay` あり、`pointer: coarse`。Calendar と同じ）',
   'date-grid-ring-width': 'Date Grid の記録のない日の点線の輪の線幅（アイコンの線 regular と同値）',
   'calendar-target-coarse': 'Calendar の日の当たり判定の高さ・月の送りのボタンの大きさ（`pointer: coarse`）',
   'calendar-dot-size': 'Calendar の予定の点の直径',

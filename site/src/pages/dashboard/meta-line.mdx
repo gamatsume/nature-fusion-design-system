@@ -5,7 +5,7 @@ aliases: [メタ情報, 出典]
 revision: 1
 updated: 2026-12-01
 ---
-import { PageHeader, Preview } from '../../docs';
+import { PageHeader, Preview, Usage } from '../../docs';
 import { MetaLine } from '@nf/components/MetaLine';
 
 export const code = `
@@ -23,6 +23,17 @@ export const code = `
 </Preview>
 
 ## 概要
+
+### 使いどころ
+
+<Usage use={['出典・日付・作者・所要時間など、記事や項目のメタ情報']} avoid={['本文・要約（Prose）', '状態・分類の印（代わりに Badge）']} />
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Badge / Tag](/dashboard/badge) | 状態・分類の印。面と枠がある |
+| [Prose](/dashboard/prose) | 本文の段落・見出し・リスト |
 
 ### 根拠
 

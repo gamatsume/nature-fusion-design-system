@@ -1011,7 +1011,7 @@ export const tokens = {
   "calendar": {
     "target-coarse": "44px",
     "dot-size": "4px",
-    "count-size": "9px",
+    "count-size": "0.5625rem",
     "count-gap": "1px"
   },
   "date-grid": {

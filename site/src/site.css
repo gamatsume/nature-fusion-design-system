@@ -403,7 +403,7 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   font-size: var(--nf-typescale-label-md-size); line-height: var(--nf-typescale-label-md-line-height);
 }
 .doc-facts > div { display: flex; gap: var(--nf-space-3xs); }
-.doc-facts dt { font-weight: 600; }
+.doc-facts dt { font-weight: 600; white-space: nowrap; }
 .doc-facts dd { margin: 0; }
 /* the label as a small band */
 .doc-lineage dt {
