@@ -1,0 +1,18 @@
+/*
+ * Fill (満ちる): the selected state of Checkbox・Radio・Switch・Toggle Button is a fill that grows inside the control.
+ * Ocean = rises from the bottom (a water level); Base・Moss = spreads from the centre. Timing = motion surface
+ * (each component's CSS). Reduced motion or <html data-motion="paused">: no transition (at once).
+ * The nearest [data-theme] decides (a Base island inside Ocean spreads from the centre).
+ * Each component clips its fill with clip-path: var(--_clip-empty) → var(--_clip-full), eased by var(--_fill-easing).
+ * Ocean's surface easing (spring-buoyant) is ~80% done at 15% of the time and the water would not read as rising, so Ocean uses the current easing (in-out-gentle).
+ */
+:where(:root, [data-theme]) {
+  --_clip-empty: circle(0% at 50% 50%);
+  --_clip-full: circle(75% at 50% 50%);
+  --_fill-easing: var(--nf-motion-surface-easing);
+}
+:where([data-theme='ocean']) {
+  --_clip-empty: inset(100% 0 0 0);
+  --_clip-full: inset(0);
+  --_fill-easing: var(--nf-motion-current-easing);
+}

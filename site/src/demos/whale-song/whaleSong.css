@@ -141,3 +141,10 @@
 @media (pointer: coarse) {
   .ws-more > .nf-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
 }
+
+/* headings: lines of even length (over demos.css `.demo :is(h2, h3, …)`) */
+.demo .ws :is(.nf-section-heading__title, .ws-study__title) { text-wrap: balance; word-break: auto-phrase; }
+/* body text (Ocean body-md = 18px): break at phrases, no one-character last line */
+.demo .ws :is(p, dd, li, figcaption, label, .ws-seas__text) { text-wrap: pretty; word-break: auto-phrase; }
+/* a phrase kept whole: the heading breaks between phrases only (narrow column = 3 even lines, never a lone 「呼ぶ。」) */
+.ws-nobr { display: inline-block; }

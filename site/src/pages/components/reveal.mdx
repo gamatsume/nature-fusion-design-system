@@ -11,6 +11,9 @@ import { RevealSample } from '../../docs/samples';
 export const code = `
 <Reveal as="section">…</Reveal>
 
+// stagger: position in the group (0–5)
+{items.map((item, i) => <Reveal key={item.id} stagger={i}>…</Reveal>)}
+
 // many at once: one observer for the container
 const ref = useReveal<HTMLDivElement>();
 <div ref={ref}>
@@ -55,6 +58,7 @@ const ref = useReveal<HTMLDivElement>();
 |---|---|
 | 開始 | 画面の下端の 10% 手前に入ったとき（1回だけ） |
 | 動き | Motion `surface`：不透明度 0 → 1、`--nf-motion-surface-distance` 下から |
+| 時差（`stagger`） | 1段 = Motion `shimmer` ÷ 3、最大5段。全体で `swell` の時間以内（Base 50ms・Moss 33ms・Ocean 67ms） |
 | ページ内リンクの移動後 | 画面内のものはすぐ表示 |
 | `prefers-reduced-motion: reduce` | 動きなしで表示 |
 | `<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)） | 最初から表示 |
@@ -65,8 +69,9 @@ const ref = useReveal<HTMLDivElement>();
 
 | 名前 | 定義 |
 |---|---|
-| `<Reveal as? className? …>` | 要素1つ（既定 `div`）。`.nf-reveal` |
+| `<Reveal as? stagger? className? …>` | 要素1つ（既定 `div`）。`.nf-reveal`。`stagger` = 並びの中の位置（0〜5。0 = 時差なし） |
 | `useReveal<T>()` | コンテナの ref。中の `.nf-reveal` 要素すべてを1つの監視で表示 |
+| `staggerStyle(index)` | `--nf-reveal-step`（0〜5）を持つ style。`useReveal` の `.nf-reveal` 要素に付ける |
 | `.nf-reveal` / `[data-shown]` | 隠れている状態 / 表示後。動きを変えるときはこの2つを上書き |
 
 ## アクセシビリティ
@@ -75,5 +80,6 @@ const ref = useReveal<HTMLDivElement>();
 |---|---|---|
 | 隠れている間 | 不透明度だけを変える。読み上げ・フォーカスの対象のまま | 1.3.2 |
 | 動き | Motion `surface` だけ。`prefers-reduced-motion: reduce` では動きなしで表示 | 2.3.3（AAA） |
+| 時差 | 読む順（上 → 下）。全体で `swell` の時間以内。`prefers-reduced-motion: reduce`・一時停止では 0（すぐ表示） | 2.2.2・2.3.3（AAA） |
 | 一時停止 | `<html data-motion="paused">` で最初から表示 | 2.2.2 |
 | JavaScript なし | 最初から表示（`scripting: enabled` のときだけ隠す） | — |

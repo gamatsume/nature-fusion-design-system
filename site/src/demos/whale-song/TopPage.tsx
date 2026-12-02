@@ -257,7 +257,7 @@ export function TopPage() {
       <section id="whales" className="demo-section ws-whales" aria-labelledby="ws-whales-title">
         <div className="nf-container nf-grid">
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 ws-whales__text nf-reveal">
-            <SectionHeading className="demo-heading-inline" eyebrow="Whales this season" id="ws-whales-title" title={<>尾びれの模様で、<br />一頭ずつ名前を呼ぶ。</>} />
+            <SectionHeading className="demo-heading-inline" eyebrow="Whales this season" id="ws-whales-title" title={<>尾びれの模様で、<br /><span className="ws-nobr">一頭ずつ</span><span className="ws-nobr">名前を呼ぶ。</span></>} />
             <p>今シーズン、観測船が再会した鯨たち。</p>
             <p className="ws-more"><Link href={wsHref('whales')}>尾びれの図鑑</Link></p>
           </div>

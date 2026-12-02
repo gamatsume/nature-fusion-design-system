@@ -318,6 +318,7 @@
   --nf-grid-gutter: var(--nf-ref-dimension-16);
   --nf-grid-margin: var(--nf-ref-dimension-20);
   --nf-grid-max-width: var(--nf-ref-dimension-1200);
+  --nf-icon-weight: var(--nf-ref-font-weight-400);
   --nf-layer-sticky: 40;
   --nf-layer-header: 50;
   --nf-layer-overlay: 100;
@@ -1998,6 +1999,8 @@
   --nf-shape-corner-l: var(--nf-ref-radius-24);
   --nf-shape-card: var(--nf-ref-radius-24);
   --nf-shape-drawer: var(--nf-ref-radius-24);
+  --nf-typescale-headline-weight: var(--nf-ref-font-weight-500);
+  --nf-typescale-headline-sm-weight: var(--nf-ref-font-weight-500);
 }
 @media (min-width: 768px) {
   :root[data-theme="ocean"],
@@ -2020,10 +2023,11 @@
     --nf-typescale-display-xl-size: var(--nf-ref-font-size-96);
     --nf-typescale-display-lg-size: var(--nf-ref-font-size-96);
     --nf-typescale-display-md-size: var(--nf-ref-font-size-64);
-    --nf-typescale-headline-size: var(--nf-ref-font-size-32);
-    --nf-typescale-headline-sm-size: var(--nf-ref-font-size-32);
+    --nf-typescale-headline-size: var(--nf-ref-font-size-40);
+    --nf-typescale-headline-sm-size: var(--nf-ref-font-size-40);
     --nf-typescale-title-xl-size: var(--nf-ref-font-size-24);
     --nf-typescale-title-lg-size: var(--nf-ref-font-size-24);
+    --nf-typescale-body-md-size: var(--nf-ref-font-size-18);
   }
 }
 @media (min-width: 1024px) {
@@ -2042,12 +2046,18 @@
     --nf-typescale-display-lg-size: var(--nf-ref-font-size-192);
     --nf-typescale-display-md-size: var(--nf-ref-font-size-96);
     --nf-typescale-display-sm-size: var(--nf-ref-font-size-64);
+    --nf-typescale-headline-size: var(--nf-ref-font-size-40);
+    --nf-typescale-headline-sm-size: var(--nf-ref-font-size-40);
+    --nf-typescale-body-md-size: var(--nf-ref-font-size-18);
   }
 }
 @media (min-width: 1280px) {
   :root[data-theme="ocean"],
   [data-theme="ocean"] {
     --nf-grid-gutter: var(--nf-ref-dimension-40);
+    --nf-typescale-headline-size: var(--nf-ref-font-size-40);
+    --nf-typescale-headline-sm-size: var(--nf-ref-font-size-40);
+    --nf-typescale-body-md-size: var(--nf-ref-font-size-18);
   }
 }
 

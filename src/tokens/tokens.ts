@@ -688,6 +688,9 @@ export const tokens = {
     },
     "max-width": "1200px"
   },
+  "icon": {
+    "weight": 400
+  },
   "layer": {
     "sticky": 40,
     "header": 50,
@@ -1734,6 +1737,34 @@ export const themeTokens = {
       "card": "24px",
       "drawer": "24px"
     },
+    "typescale": {
+      "headline": {
+        "size": {
+          "sp": "24px",
+          "tablet": "40px",
+          "pc": "40px",
+          "wide": "40px"
+        },
+        "weight": 500
+      },
+      "headline-sm": {
+        "size": {
+          "sp": "24px",
+          "tablet": "40px",
+          "pc": "40px",
+          "wide": "40px"
+        },
+        "weight": 500
+      },
+      "body-md": {
+        "size": {
+          "sp": "16px",
+          "tablet": "18px",
+          "pc": "18px",
+          "wide": "18px"
+        }
+      }
+    },
     /** @deprecated V1 alias of `themeTokens.ocean.material.blur`. Removed in V2. */
     "component": {
       "header-blur": "20px"
@@ -1861,6 +1892,9 @@ export const vars = {
     "gutter": "var(--nf-grid-gutter)",
     "margin": "var(--nf-grid-margin)",
     "max-width": "var(--nf-grid-max-width)"
+  },
+  "icon": {
+    "weight": "var(--nf-icon-weight)"
   },
   "layer": {
     "sticky": "var(--nf-layer-sticky)",
@@ -3082,9 +3116,9 @@ export const tailwindTokens = [
       "moss": "24px",
       "ocean": {
         "sp": "24px",
-        "tablet": "32px",
-        "pc": "32px",
-        "wide": "32px"
+        "tablet": "40px",
+        "pc": "40px",
+        "wide": "40px"
       }
     }
   },
@@ -3105,7 +3139,7 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 600,
-      "ocean": 700
+      "ocean": 500
     }
   },
   {
@@ -3122,9 +3156,9 @@ export const tailwindTokens = [
       "moss": "20px",
       "ocean": {
         "sp": "24px",
-        "tablet": "32px",
-        "pc": "32px",
-        "wide": "32px"
+        "tablet": "40px",
+        "pc": "40px",
+        "wide": "40px"
       }
     }
   },
@@ -3145,7 +3179,7 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 600,
-      "ocean": 700
+      "ocean": 500
     }
   },
   {
@@ -3325,7 +3359,12 @@ export const tailwindTokens = [
     "values": {
       "base": "16px",
       "moss": "14px",
-      "ocean": "16px"
+      "ocean": {
+        "sp": "16px",
+        "tablet": "18px",
+        "pc": "18px",
+        "wide": "18px"
+      }
     }
   },
   {

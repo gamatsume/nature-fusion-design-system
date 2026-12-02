@@ -1,6 +1,6 @@
 ---
 principles: [2]
-from: [/styles/color, /components/button]
+from: [/styles/color, /styles/motion, /components/button]
 aliases: [トグルボタン, 切り替えボタン]
 revision: 1
 updated: 2026-12-01
@@ -44,7 +44,7 @@ export const groupCode = `
 
 - 何を切り替えるのかが分からなくなるため、押した状態でラベルを変えない（状態は `aria-pressed` が伝える）。
 
-由来：light 300-95 ← [Base「紺桔梗 = 基準の色」](/themes/base#obs-base-color) → `--nf-color-primary-container-fill`、150ms ← [shimmer「一瞬・明るさだけ」](/styles/motion#obs-shimmer) → `--nf-motion-shimmer-duration`
+由来：light 300-95 ← [Base「紺桔梗 = 基準の色」](/themes/base#obs-base-color) → `--nf-color-primary-container-fill`、200ms ← [surface「下から・少しだけ・行き過ぎて戻る」](/styles/motion#obs-surface) → `--nf-motion-surface-duration`
 
 参考：[WAI-ARIA APG Button（Toggle button）](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
 

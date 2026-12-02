@@ -97,7 +97,7 @@ const rows: Row[] = [
     ],
     sample: () => (
       <div className="theme-compare__type">
-        <p className="theme-compare__headline">雨上がりの庭</p>
+        <p className="theme-compare__headline">雨上がり</p>
         <p className="theme-compare__body">葉の先に残った水が、朝の光をひとつずつ返す。</p>
       </div>
     ),

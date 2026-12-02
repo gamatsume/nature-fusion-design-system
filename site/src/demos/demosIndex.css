@@ -1,0 +1,129 @@
+/*
+ * Demos list (/demos): the loading ground of a thumbnail, and the card → demo transition.
+ * Loaded with the docs (DemosIndex is not lazy), so the transition rules are there on the demo page too.
+ */
+
+/* ---------- list and cards ---------- */
+.demo-index {
+  list-style: none; margin: var(--nf-space-s) 0 0; padding: 0;
+  display: grid; gap: var(--nf-space-xs);
+}
+@media (min-width: 768px) { .demo-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.demo-index__card {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-m);
+  background: var(--nf-color-surface-fill); color: inherit; text-decoration: none;
+  box-shadow: var(--nf-motion-settle-to);
+  transition-property: translate, box-shadow;
+  transition-duration: var(--nf-motion-settle-duration); transition-timing-function: var(--nf-motion-settle-easing);
+}
+/* hover only with a pointer that hovers: a tap leaves :hover on the card (back on the list, it stayed lifted and underlined) */
+@media (hover: hover) {
+  .demo-index__card:hover {
+    translate: 0 calc(-1 * var(--nf-motion-surface-distance)); box-shadow: var(--nf-motion-surface-to);
+    transition-duration: var(--nf-motion-surface-duration); transition-timing-function: var(--nf-motion-surface-easing);
+  }
+  .demo-index__card:hover .demo-index__name { text-decoration: underline; text-underline-offset: 0.2em; }
+}
+/* pressed while the demo's chunk loads (DemosIndex; up to 1s): back on the page, a pressed state layer on the picture */
+.demo-index__card[data-pending] { translate: none; box-shadow: var(--nf-motion-settle-to); cursor: progress; }
+.demo-index__card[data-pending] .demo-index__thumb::after {
+  content: ''; position: absolute; inset: 0;
+  background: color-mix(in srgb, var(--nf-color-surface-on-fill) 14%, transparent);
+}
+.demo-index__thumb {
+  position: relative; overflow: hidden; aspect-ratio: 16 / 10;
+  /* the top corners of the card (inside its 1px border): kept while the thumbnail is the stage */
+  border-radius: calc(var(--nf-shape-corner-m) - 1px) calc(var(--nf-shape-corner-m) - 1px) 0 0;
+  border-bottom: 1px solid var(--nf-color-outline-variant);
+  background: var(--nf-color-surface-container-fill);
+}
+.demo-index__skeleton {
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--nf-color-surface-on-fill) 6%, transparent) 50%, transparent 70%) 0 0 / 200% 100%;
+  animation: demo-skeleton calc(var(--nf-motion-swell-duration) * 3) var(--nf-motion-current-easing) infinite;
+}
+@keyframes demo-skeleton { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.demo-index__thumb[data-loaded] .demo-index__skeleton { display: none; }
+.demo-index__thumb[data-loaded] iframe { opacity: 1; }
+.demo-index__thumb iframe {
+  opacity: 0; transition: opacity var(--nf-motion-swell-duration) var(--nf-motion-swell-easing);
+  position: absolute; left: 0; top: 0; border: 0;
+  transform: scale(var(--demo-thumb-scale, 0.25)); transform-origin: 0 0;
+  pointer-events: none;
+}
+.demo-index__body { display: flex; flex-direction: column; gap: var(--nf-space-component-s); padding: var(--nf-space-component-xl); }
+.demo-index__name {
+  font-size: var(--nf-typescale-title-lg-size); line-height: var(--nf-typescale-title-lg-line-height);
+  font-weight: var(--nf-typescale-title-lg-weight);
+}
+.demo-index__ja { margin-left: var(--nf-space-component-s); color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-md-size); font-weight: var(--nf-font-weight-regular); }
+.demo-index__meta { color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }
+@media (prefers-reduced-motion: reduce) { .demo-index__skeleton { animation: none; } }
+[data-motion='paused'] .demo-index__skeleton { animation: none; }
+
+/* ---------- thumbnail: until the demo has painted ---------- */
+/* the demo's scene (its theme × mode): sky → ground, lit from --nf-light-angle; one line at the foot */
+.demo-index__wait {
+  position: absolute; inset: 0;
+  display: flex; align-items: flex-end;
+  padding: var(--nf-space-component-xl);
+  background:
+    linear-gradient(calc(180deg - var(--nf-light-angle)), color-mix(in oklab, var(--nf-color-scene-light) 28%, transparent), transparent 62%),
+    linear-gradient(var(--nf-color-scene-sky), color-mix(in oklab, var(--nf-color-scene-earth), var(--nf-color-surface-fill) 35%));
+  color: var(--nf-color-on-surface);
+}
+.demo-index__scene {
+  position: relative;
+  font-size: var(--nf-typescale-body-md-size); line-height: var(--nf-typescale-body-md-line-height);
+  letter-spacing: var(--nf-letter-spacing-wide);
+}
+
+/* ---------- card → demo: the thumbnail grows into the demo's first screen ---------- */
+/* only the stage is named for the run (the site header, the demo's own named parts: in the page) */
+:root[data-demo-vt] body * { view-transition-name: none !important; }
+:root[data-demo-vt] .demo-index__thumb[data-stage] { view-transition-name: demo-stage !important; }
+/* the demo (its chunk is loaded before the run, list.ts). Not its loading screen: the skeleton would cross-fade with
+   the thumbnail (if the chunk is late, the stage fades out and the loading screen comes with the page) */
+:root[data-demo-vt]:has(.demo) { view-transition-name: demo-stage; }
+
+/* same values as the site's page transition (motion.css): page = settle out → surface in, the stage = swell */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-demo-vt]:not([data-motion='paused'])::view-transition-group(root) { animation: none; }
+  :root[data-demo-vt]:not([data-motion='paused'])::view-transition-old(root) {
+    animation: nf-page-out var(--nf-motion-settle-duration) var(--nf-motion-settle-easing) both;
+  }
+  :root[data-demo-vt]:not([data-motion='paused'])::view-transition-new(root) {
+    animation: nf-page-in var(--nf-motion-surface-duration) var(--nf-motion-surface-easing) calc(var(--nf-motion-settle-duration) * 0.75) both;
+  }
+  /* back to the list: no old page to wait for (the demo is the stage) */
+  :root[data-demo-vt='close']:not([data-motion='paused'])::view-transition-new(root) { animation-delay: initial; }
+  /* above the page that leaves or arrives */
+  :root[data-demo-vt]:not([data-motion='paused'])::view-transition-group(demo-stage) {
+    z-index: 1;
+    /* the swell of the demo's theme (set on <html> for the run, DemosIndex), else the site's */
+    animation-duration: var(--demo-vt-duration, var(--nf-motion-swell-duration));
+    animation-timing-function: var(--demo-vt-easing, var(--nf-motion-swell-easing));
+  }
+  /* the screen: cut to the stage from its top (the card shows the top of the screen). The thumbnail: its full width */
+  :root[data-demo-vt='open']:not([data-motion='paused'])::view-transition-new(demo-stage),
+  :root[data-demo-vt='close']:not([data-motion='paused'])::view-transition-old(demo-stage) {
+    height: 100%; object-fit: cover; object-position: top;
+    /* one picture, not a cross-fade: the thumbnail is the same screen, two would show doubled */
+    animation: none; opacity: 1;
+  }
+  :root[data-demo-vt='open']:not([data-motion='paused'])::view-transition-old(demo-stage),
+  :root[data-demo-vt='close']:not([data-motion='paused'])::view-transition-new(demo-stage) {
+    animation: none; opacity: 0;
+  }
+}
+
+/* reduced motion / paused: any transition that still starts (the router's back) switches at once */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+:root[data-motion='paused']::view-transition-group(*),
+:root[data-motion='paused']::view-transition-old(*),
+:root[data-motion='paused']::view-transition-new(*) { animation: none !important; }

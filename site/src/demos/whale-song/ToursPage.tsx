@@ -98,7 +98,7 @@ function ReserveForm({ area, onArea }: { area: Area; onArea: (a: Area) => void }
       <div className="ws-booked">
         <h3 id="ws-booked-title" className="ws-booked__title" tabIndex={-1}>予約を受け付けました</h3>
         <Summary title="予約の内容" rows={booked.rows} />
-        <p className="ws-booked__note">乗船の詳細は、出航の7日前までにメールで送ります。変更・取り消しは出航の8日前まで、受付番号を添えて<Link href={wsHref('about', 'contact')}>事務局</Link>へ。（デモのため送信されません）</p>
+        <p className="ws-booked__note">乗船の詳細は、出航の7日前までにメールで送ります。変更・取り消しは出航の7日前まで、受付番号を添えて<Link href={wsHref('about', 'contact')}>事務局</Link>へ。（デモのため送信されません）</p>
         <div>
           <Button variant="secondary" onClick={again}>新しく予約する</Button>
         </div>
@@ -145,7 +145,7 @@ function ReserveForm({ area, onArea }: { area: Area; onArea: (a: Area) => void }
           error={errors.date}
         />
       </div>
-      <p className="ws-date__note">出航の8日前まで予約できます。</p>
+      <p className="ws-date__note">出航の7日前まで予約できます。</p>
       <RadioGroup label="便" name="slot" value={values.slot} onValueChange={(v) => set('slot', String(v))}>
         <Radio value="morning">午前便 8:00</Radio>
         <Radio value="afternoon">午後便 13:00</Radio>
@@ -242,7 +242,7 @@ export function ToursPage({ hash }: { hash: string }) {
       <section id="reserve" className="demo-section ws-reserve" aria-labelledby="ws-reserve-title">
         <div className="nf-container nf-grid">
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
-            <SectionHeading className="demo-heading-inline" eyebrow="Booking" id="ws-reserve-title" title="ウォッチングの予約" />
+            <SectionHeading className="demo-heading-inline" eyebrow="Booking" id="ws-reserve-title" title="乗船を予約" />
             <p>乗船の詳細は、出航の7日前までにメールでお送りします。</p>
           </div>
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-reserve__col">

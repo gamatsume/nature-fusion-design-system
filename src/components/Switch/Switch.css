@@ -24,11 +24,24 @@
   border: 2px solid var(--nf-color-outline); border-radius: var(--nf-shape-button);
   background: var(--nf-color-surface-fill);
   cursor: inherit;
-  transition: background-color var(--nf-motion-current-duration) var(--nf-motion-current-easing),
-    border-color var(--nf-motion-current-duration) var(--nf-motion-current-easing);
+  transition: border-color var(--nf-motion-current-duration) var(--nf-motion-current-easing);
+}
+/* on: the fill (満ちる, _shared/fill.css) covers the track and its border; the thumb slides on it (current) */
+.nf-switch__track::before {
+  content: ''; position: absolute; inset: -2px; border-radius: var(--nf-shape-button);
+  background: var(--_fill, var(--nf-color-primary-fill));
+  clip-path: var(--_clip-empty);
+}
+.nf-switch__track[data-checked]::before { clip-path: var(--_clip-full); }
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-motion='paused'])) .nf-switch__track::before {
+    transition: clip-path var(--nf-motion-surface-duration) var(--_fill-easing),
+      background-color var(--nf-motion-current-duration) var(--nf-motion-current-easing);
+  }
 }
 .nf-switch__thumb {
   --_thumb: calc(var(--nf-size-icon-l) - 2 * (2px + var(--nf-switch-thumb-gap)));
+  position: relative;
   display: block; width: var(--_thumb); height: var(--_thumb);
   border-radius: var(--nf-shape-button);
   background: var(--nf-color-outline);
@@ -37,7 +50,7 @@
 }
 .nf-switch__track:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
 .nf-switch__track:not([data-disabled]):hover .nf-switch__thumb { background: var(--nf-color-surface-on-fill); }
-.nf-switch__track[data-checked] { background: var(--nf-color-primary-fill); border-color: var(--nf-color-primary-fill); }
+.nf-switch__track[data-checked] { border-color: var(--nf-color-primary-fill); }
 .nf-switch__track[data-checked] .nf-switch__thumb,
 .nf-switch__track[data-checked]:not([data-disabled]):hover .nf-switch__thumb {
   background: var(--nf-color-primary-on-fill);
@@ -45,7 +58,7 @@
 }
 .nf-switch__track[data-checked]:not([data-disabled]):hover {
   border-color: var(--nf-color-primary-fill);
-  background: color-mix(in srgb, var(--nf-color-primary-on-fill) 10%, var(--nf-color-primary-fill));
+  --_fill: color-mix(in srgb, var(--nf-color-primary-on-fill) 10%, var(--nf-color-primary-fill));
 }
 .nf-switch__track:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-switch__track[data-invalid] { border-color: var(--nf-color-error-fill); }
@@ -56,8 +69,9 @@
 .nf-switch:has([data-disabled]) .nf-switch__description { color: inherit; }
 .nf-switch__track[data-disabled] { border-color: var(--nf-color-outline-variant); background: var(--nf-color-surface-container-fill); }
 .nf-switch__track[data-disabled] .nf-switch__thumb { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 38%, transparent); }
-.nf-switch__track[data-disabled][data-checked] {
-  border-color: transparent; background: color-mix(in srgb, var(--nf-color-surface-on-fill) 38%, transparent);
+.nf-switch__track[data-disabled][data-checked] { border-color: transparent; }
+.nf-switch__track[data-disabled][data-checked]::before {
+  --_fill: color-mix(in srgb, var(--nf-color-surface-on-fill) 38%, var(--nf-color-surface-container-fill));
 }
 .nf-switch__track[data-disabled][data-checked] .nf-switch__thumb { background: var(--nf-color-surface-container-fill); }
 

@@ -3,7 +3,7 @@ principles: [1, 2]
 from: [/principles/overview, /styles/light]
 ---
 import { PageHeader, MotionTable, MotionThemeTable, MediumTable, PrimitiveTable, PrimitiveNote, ObservationNote, NoteObservation, NoteItem, NoteWords, NoteValues } from '../../docs';
-import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTransitionSample, StaggerSample } from '../../docs/motion';
+import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTransitionSample, StaggerCompare, StaggerSample } from '../../docs/motion';
 
 <PageHeader title="Motion" status="beta" lead="光 → 影 → 動き。" />
 
@@ -221,6 +221,10 @@ Base = 空気、Ocean = 水、Moss = 地面。名前は共通、値は媒質の�
 ### 振り付け
 
 <StaggerSample />
+
+<StaggerCompare />
+
+[Reveal](/components/reveal) の `stagger` と同じ値。1段 = `shimmer` ÷ 3（Base 50ms・Ocean 67ms・Moss 33ms）、5段まで。
 
 ### デモの動き
 

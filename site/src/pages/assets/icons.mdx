@@ -54,7 +54,8 @@ import { ChevronRightIcon, CloseIcon, SortIcon } from '@nf/icons';
 |---|---|
 | 単位 | 画面の px。アイコンを縮めても線は細らない（`vector-effect: non-scaling-stroke`） |
 | 種類 | 1.5 / 2 / 2.5 の3種だけ。表の外の値は `npm run check:icons` のエラー |
-| 単独のアイコン | regular |
+| 既定（`weight` なし） | Theme の本文の太さ：`--nf-icon-weight` = `--nf-typescale-body-md-weight`。Base・Ocean・Moss = 400 → regular |
+| 単独のアイコン | 既定 |
 | 状態の印 | semibold（Checkbox・Checklist の check・minus） |
 | 16 の semibold | 線の少ない形だけ（check・minus・chevron・close・arrow など） |
 | 線の多い形（`dense`） | 16 では semibold でも regular（1.5）。dice・trash・menu・sort・settings・grip・link など |
@@ -157,7 +158,7 @@ import { CheckIcon, CloseIcon, SunIcon } from '@nature-fusion/design-system';
 | Prop | 型 | 既定 | 定義 |
 |---|---|---|---|
 | `size` | `16 \| 20 \| 24` | `16` | 大きさ（px） |
-| `weight` | `'regular' \| 'semibold'` | `'regular'` | 線の太さ。横の文字の太さ |
+| `weight` | `'regular' \| 'semibold'` | Theme の本文の太さ | 線の太さ。横の文字の太さ |
 | `filled` | `boolean` | `false` | 選択・現在地の塗り |
 | `label` | `string` | — | アクセシブルネーム。あると `role="img"`、ないと `aria-hidden` |
 

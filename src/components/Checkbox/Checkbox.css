@@ -17,8 +17,27 @@
 }
 .nf-checkbox__box:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
 .nf-checkbox__box[data-checked],
-.nf-checkbox__box[data-indeterminate] {
-  background: var(--nf-color-primary-fill); border-color: var(--nf-color-primary-fill);
+.nf-checkbox__box[data-indeterminate] { border-color: var(--nf-color-primary-fill); }
+/* checked: the fill (満ちる, _shared/fill.css) covers the box and its border; the mark sits on it */
+.nf-checkbox__box { position: relative; }
+.nf-checkbox__box::after {
+  content: ''; position: absolute; inset: -2px; border-radius: var(--nf-shape-inner);
+  background: var(--nf-color-primary-fill);
+  clip-path: var(--_clip-empty);
+}
+.nf-checkbox__box[data-checked]::after,
+.nf-checkbox__box[data-indeterminate]::after { clip-path: var(--_clip-full); }
+.nf-checkbox__box[data-disabled]::after { background: var(--nf-color-outline-variant); }
+.nf-checkbox__indicator { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-motion='paused'])) .nf-checkbox__box::after {
+    transition: clip-path var(--nf-motion-surface-duration) var(--_fill-easing);
+  }
+  /* the mark appears once the fill is under way (after one shimmer; light only) */
+  :where(:root:not([data-motion='paused'])) .nf-checkbox__indicator {
+    transition: opacity var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing) var(--nf-motion-shimmer-duration);
+  }
+  :where(:root:not([data-motion='paused'])) .nf-checkbox__indicator[data-starting-style] { opacity: 0; }
 }
 .nf-checkbox__box:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-checkbox__box[data-invalid] { border-color: var(--nf-color-error-fill); }
@@ -32,7 +51,6 @@
 .nf-checkbox__box[data-disabled] {
   border-color: var(--nf-color-outline-variant); background: var(--nf-color-surface-container-fill);
 }
-.nf-checkbox__box[data-disabled][data-checked] { background: var(--nf-color-outline-variant); }
 
 /* with description / error: the text lines up with the label */
 .nf-checkbox-field__text { padding-left: calc(20px + var(--nf-space-component-m)); }
@@ -41,6 +59,5 @@
    (it reaches 12px left of the label; the rows stay 44px apart, so areas never overlap) */
 @media (pointer: coarse) {
   .nf-checkbox { padding-block: max(0px, (44px - 1lh) / 2); }
-  .nf-checkbox__box { position: relative; }
   .nf-checkbox__box::before { content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 44px; height: 44px; }
 }

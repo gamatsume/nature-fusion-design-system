@@ -2,6 +2,7 @@
 import { useId, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Switch as BaseSwitch } from '@base-ui/react/switch';
 import { cx } from '../_shared/cx';
+import '../_shared/fill.css';
 import './Switch.css';
 
 export interface SwitchProps extends Omit<ComponentPropsWithoutRef<typeof BaseSwitch.Root>, 'className' | 'children'> {

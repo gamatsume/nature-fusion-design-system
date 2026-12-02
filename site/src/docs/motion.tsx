@@ -19,10 +19,10 @@ async function localTransition(sample: 'page' | 'card', update: () => void) {
 /** view-transition-name of a card part, applied only during the card sample's transition (motion.css). */
 const vtName = (name: string) => ({ '--doc-vt': name }) as CSSProperties;
 
-function Sample({ label, controls, children }: { label: string; controls: ReactNode; children: ReactNode }) {
+function Sample({ label, controls, children, fit }: { label: string; controls: ReactNode; children: ReactNode; fit?: boolean }) {
   return (
     <figure className="doc-pattern">
-      <div className="doc-pattern__stage" role="group" aria-label={label}>
+      <div className="doc-pattern__stage" data-fit={fit || undefined} role="group" aria-label={label}>
         {children}
       </div>
       <figcaption className="doc-pattern__controls">{controls}</figcaption>
@@ -209,17 +209,42 @@ export function StaggerSample({ count = 5 }: { count?: number }) {
   );
 }
 
+/** The stagger in Base / Ocean / Moss: the step comes from each Theme's shimmer. */
+export function StaggerCompare() {
+  const [shown, setShown] = useState(true);
+  const play = () => {
+    flushSync(() => setShown(false));
+    requestAnimationFrame(() => requestAnimationFrame(() => setShown(true)));
+  };
+  return (
+    <Sample label="Theme ごとの時差の見本" fit controls={<Button size="s" variant="secondary" onClick={play}>再生</Button>}>
+      <div className="doc-stagger-compare" aria-hidden="true">
+        {([['base', 'Base'], ['ocean', 'Ocean'], ['moss', 'Moss']] as const).map(([t, name]) => (
+          <div key={t} className="doc-stagger-compare__row">
+            <span className="doc-stagger-compare__label">{name}</span>
+            <ul className="doc-pattern-stagger" data-theme={t === 'base' ? undefined : t} data-shown={shown || undefined}>
+              {Array.from({ length: 5 }, (_, i) => (
+                <li key={i} style={{ '--doc-i': i } as CSSProperties} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </Sample>
+  );
+}
+
 /* ---------- the same motion in each theme ---------- */
 
 const compareNames = ['surface', 'swell', 'settle', 'current'] as const;
 type CompareName = (typeof compareNames)[number];
 const compareThemes = [
   { id: 'base', label: 'Base' },
-  { id: 'moss', label: 'Moss' },
   { id: 'ocean', label: 'Ocean' },
+  { id: 'moss', label: 'Moss' },
 ] as const;
 
-/** One motion, played at once in Base / Moss / Ocean (each stage carries its data-theme). */
+/** One motion, played at once in Base / Ocean / Moss (each stage carries its data-theme). */
 export function MotionCompare() {
   const [name, setName] = useState<CompareName>('surface');
   const [slow, setSlow] = useState(false);

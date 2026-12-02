@@ -25,14 +25,18 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
 
     <NoteItem id="obs-ocean-buoyancy">浮かぶものはゆっくり上がり、少し行き過ぎて戻る。</NoteItem>
 
+    <NoteItem id="obs-ocean-depth">深くなるほど光と音が遠のき、水は静かになる。</NoteItem>
+
     <NoteItem id="obs-ocean-horizon">水平線は横にどこまでも続く。</NoteItem>
 
     <NoteItem id="obs-ocean-shape">クジラの背や波に洗われた岩は、大きな曲線で角がない。</NoteItem>
   </NoteObservation>
   <NoteWords>
-    深い・冷たい・大きい・浮力。光 = ほぼ真上から柔らかく、動き = 長く、浮力で少し行き過ぎる。
+    深い・静か・冷たい・大きい・浮力。光 = ほぼ真上から柔らかく、動き = 長く、浮力で少し行き過ぎる。
 
-    文字 = 字面をそろえてから、水平線のように一様に広げる。形 = 大きな丸み。
+    文字 = 海のように大きく、深い水のように静かに（太さを抑える）。字面をそろえてから、水平線のように一様に広げる。
+
+    形 = 大きな丸み。
   </NoteWords>
   <NoteValues>
     - [`--nf-color-primary-fill`](#color) = 235-85、[`--nf-color-surface-fill`](#color) = 250-5（冷たい青の色相）。Mode = dark のみ
@@ -42,6 +46,8 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
     - [`settle`](#motion) = 300ms・`in-terminal`（水の中の終端速度：すぐ一定の速さになる。[Motion](/styles/motion#終端速度の近似)）
     - Footer の `ocean` = `surface-fill` → [`--nf-color-scrim`](#color) 60%（海底）
     - [`--nf-grid-max-width`](#grid) = 1440px（Base 1200px）
+    - [`--nf-typescale-headline-size`](#typography) = 40px・`weight` = 500（Base 32px・700）。`headline-sm` も同じ値
+    - [`--nf-typescale-body-md-size`](#typography) = 18px（Base 16px）。大きさは tablet 以上
     - [`--nf-letter-spacing-heading`](#typography) = 0.04em・[`--nf-font-feature-heading`](#typography) = `"palt"`（Base 0・`normal`）
     - [`--nf-shape-card`](#shape) = 24px・[`--nf-shape-corner-l`](#shape) = 24px（`drawer` も。Base 12px・16px）・`corner-m` = 16px（Base 12px）
     - 夜の海の光 → [Noctiluca](/effects/noctiluca)
@@ -62,7 +68,11 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
 
 ## Typography
 
-対象 = [Typography の和欧の組み](/styles/typography#和欧の組み)の部品の題。
+<ThemeTokenTable theme="ocean" group="typescale" />
+
+由来：500 ← [Ocean「深い・静か」](/themes/ocean#obs-ocean-depth) → `--nf-typescale-headline-weight`・`-headline-sm-weight`、40px ← [Ocean「大きい」](/themes/ocean#obs-ocean-sea) → `--nf-typescale-headline-size`・`-headline-sm-size`
+
+字間・組みの対象 = [Typography の和欧の組み](/styles/typography#和欧の組み)の部品の題。
 
 <ThemeTokenTable theme="ocean" group="letter-spacing" />
 

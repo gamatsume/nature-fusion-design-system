@@ -12,6 +12,7 @@ import { Header } from '@nf/components/Header';
 import { Hero } from '@nf/components/Hero';
 import { SectionHeading } from '@nf/components/SectionHeading';
 import { useReveal } from '@nf/components/Reveal';
+import { staggerStyle } from '@nf/motion';
 import { Link } from '@nf/components/Link';
 import { Navigation } from '@nf/components/Navigation';
 import { Radio, RadioGroup } from '@nf/components/Radio';
@@ -375,7 +376,7 @@ export default function Kikyo() {
               onPointerLeave={track.handlers.onPointerUp}
             >
               {steps.map((s, i) => (
-                <li key={s.n} className="kikyo-step nf-reveal" style={{ '--kikyo-step': i } as CSSProperties}>
+                <li key={s.n} className="kikyo-step nf-reveal" style={staggerStyle(i)}>
                   <span className="kikyo-step__kanji" aria-hidden="true">{s.kanji}</span>
                   <DemoImage scene={s.scene} ratio="4 / 3" caption={`仮の図：${s.title}`} />
                   <p className="kikyo-step__n">{s.n}</p>

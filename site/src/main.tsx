@@ -9,22 +9,22 @@ import { Home } from './Home';
 import { mdxComponents, PageMetaContext } from './docs';
 import { DemosIndex } from './demos/DemosIndex';
 import { DemoLoading, type DemoLayout } from './demos/DemoLoading';
-import type { ThemeName } from '@nf/tokens';
+import { demos } from './demos/list';
 import type { MDXProps } from 'mdx/types';
 
-const Kikyo = lazy(() => import('./demos/Kikyo'));
 const Playground = lazy(() => import('./playground/Playground'));
 const BubbleNet = lazy(() => import('./playground/works/bubble-net/BubbleNet'));
 const Terminal = lazy(() => import('./playground/works/terminal/Terminal'));
 const Friction = lazy(() => import('./playground/works/friction/Friction'));
-const WhaleSong = lazy(() => import('./demos/WhaleSong'));
-const Kokeniwa = lazy(() => import('./demos/Kokeniwa'));
-const Hidamari = lazy(() => import('./demos/Hidamari'));
-const demoPage = (Page: typeof Kikyo, theme: ThemeName, layout: DemoLayout) => (
-  <Suspense fallback={<DemoLoading theme={theme} layout={layout} />}>
-    <Page />
-  </Suspense>
-);
+// demo pages: preloadable (list.ts), so the card's view transition renders the demo itself
+const demoPage = (slug: DemoLayout) => {
+  const { Page, theme } = demos.find((d) => d.slug === slug)!;
+  return (
+    <Suspense fallback={<DemoLoading theme={theme} layout={slug} />}>
+      <Page />
+    </Suspense>
+  );
+};
 
 /** Path redirect that keeps the query and the #heading. */
 function Redirect({ to }: { to: string }) {
@@ -108,14 +108,14 @@ const router = createBrowserRouter(
       ],
     },
     // Demos: full screen, outside the docs layout
-    { path: 'demos/kikyo', element: demoPage(Kikyo, 'base', 'kikyo') },
-    { path: 'demos/whale-song', element: demoPage(WhaleSong, 'ocean', 'whale-song') },
-    { path: 'demos/whale-song/research', element: demoPage(WhaleSong, 'ocean', 'whale-song') },
-    { path: 'demos/whale-song/whales', element: demoPage(WhaleSong, 'ocean', 'whale-song') },
-    { path: 'demos/whale-song/tours', element: demoPage(WhaleSong, 'ocean', 'whale-song') },
-    { path: 'demos/whale-song/about', element: demoPage(WhaleSong, 'ocean', 'whale-song') },
-    { path: 'demos/kokeniwa', element: demoPage(Kokeniwa, 'moss', 'kokeniwa') },
-    { path: 'demos/hidamari', element: demoPage(Hidamari, 'base', 'hidamari') },
+    { path: 'demos/kikyo', element: demoPage('kikyo') },
+    { path: 'demos/whale-song', element: demoPage('whale-song') },
+    { path: 'demos/whale-song/research', element: demoPage('whale-song') },
+    { path: 'demos/whale-song/whales', element: demoPage('whale-song') },
+    { path: 'demos/whale-song/tours', element: demoPage('whale-song') },
+    { path: 'demos/whale-song/about', element: demoPage('whale-song') },
+    { path: 'demos/kokeniwa', element: demoPage('kokeniwa') },
+    { path: 'demos/hidamari', element: demoPage('hidamari') },
   ],
   { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
 );

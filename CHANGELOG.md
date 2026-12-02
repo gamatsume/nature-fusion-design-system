@@ -14,8 +14,13 @@
 ## Unreleased
 
 ### 追加
+- Ocean の文字に情景の差：見出しを大きく・静かに、本文を大きく（由来 = Ocean の観察「深い・静か」「大きい」）
+  - 値の変更：Ocean の `--nf-typescale-headline-size` = 32px → 40px（tablet 以上。SP は 24px のまま）、`--nf-typescale-headline-weight` = 700 → 500、`--nf-typescale-headline-sm-size` = 32px → 40px（tablet 以上）・`--nf-typescale-headline-sm-weight` = 700 → 500、`--nf-typescale-body-md-size` = 16px → 18px（tablet 以上）
+- アイコンの線を Theme の本文の太さに連動：トークン `--nf-icon-weight`（= `--nf-typescale-body-md-weight`）。`weight` を渡さないアイコンが従う（400–500 → regular、600–700 → semibold）。現在の3 Theme は 400 で、見た目は変わらない
+- `Reveal` の `stagger`（0〜5）と `staggerStyle(index)`：Reveal に時差。1段 = `shimmer` ÷ 3、最大5段（`swell` の時間以内）。Theme の `shimmer` から Moss は短く・Ocean は長く。reduced motion・一時停止は 0
 - Themes の概要に「並べて見る」：同じ内容を3つの Theme で並べる。対象 = 情景と Effect・見出しと本文・ボタン・カード
   - 1つずつ（タブ）と light / dark の切り替え。値はトークンと `defineTheme` から
+- Demos：カードのサムネイルがデモの最初の画面に広がる遷移（戻ると縮んでカードへ）。View Transitions のないブラウザ・reduced motion・一時停止 = すぐに切り替え。読み込み中のサムネイル = その Theme の情景の色と一行
 - サイト内の検索：ヘッダーの「検索」・⌘K（Ctrl+K）・`/`。対象 = ページ名・部品の別名・見出し・トークン名（表の行へ移動）
   - 部分一致。かな・カナ・全角半角を区別しない。索引はビルド時
 - 部品ごとの由来（V5-06）：部品ページと Icons の「由来：」= 値 ← 観察の言葉 → トークン（1〜2項目）。観察ノートの各観察に id（`#obs-…`）。リンクで着くと強調
@@ -155,8 +160,12 @@
 - トークンの値の中の参照：`color-mix(in oklab, {color.surface.fill} 72%, transparent)` のように、CSS の値の中に `{参照}` を書ける
 
 ### 変更
+- Checkbox・Radio・Switch・Toggle Button の選択 = 塗りが満ちる（`surface` の時間と緩急）。reduced motion・一時停止では即時
+  - 向き：Ocean = 下から（`current` の緩急）、Base・Moss = 中心から。チェックの表示 = `shimmer` の後
+  - 値の変更：Switch の無効・オンのトラックの色（`surface-on-fill` 38% を `surface-container-fill` に重ねた色）
 - 文章の整理：About の「作り方」の節、リンクのない出典の括弧、「参考：なし」の行を削除。全ページの文章を推敲（意味・値は変えない）
   - 部品ページの「参考：」の行は任意（出典があるときだけ）
+- Kikyo の手順の時差 = `staggerStyle`（全幅・最大5段。従来は 1024px 以上・最大4段）
 
 - Header（`menu="always"`）：開くときに途中のスムーズスクロールを止める。閉じるボタンは、メニューのボタンが画面の中にあるときだけその位置に出す（画面の外では頭の行に）
 - Calendar：`--nf-calendar-count-size` 9px → 0.5625rem（既定で同じ 9px）。文字を大きくして丸に収まらないとき、件数は点に変わる

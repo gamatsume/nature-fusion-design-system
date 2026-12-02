@@ -121,7 +121,7 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
           {children}
           {!thumb && <div className="demo-back" data-hidden={away || undefined} inert={away} {...(import.meta.env.DEV && { 'data-nf-devtools-ignore': '' })}>
             {motion && <MotionPauseToggle size="s" />}
-            <Button size="s" variant="secondary" nativeButton={false} render={<RouterLink to="/demos" />}>
+            <Button size="s" variant="secondary" nativeButton={false} render={<RouterLink to="/demos" viewTransition />}>
               <ChevronLeftIcon />
               <span className="demo-back__label">デモ一覧へ</span>
             </Button>

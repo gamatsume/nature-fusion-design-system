@@ -102,7 +102,7 @@ export function AboutPage() {
       <section id="mission" className="demo-section ws-mission" aria-labelledby="ws-mission-title">
         <div className="nf-container nf-grid">
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
-            <Heading id="ws-mission-title" label="Mission">聴く、記録する、返す。</Heading>
+            <Heading id="ws-mission-title" label="Mission">聴く、記す、返す。</Heading>
           </div>
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-mission__body nf-reveal">
             <p className="demo-lead">海の中の変化は、目に見えない。けれど、耳には届く。</p>

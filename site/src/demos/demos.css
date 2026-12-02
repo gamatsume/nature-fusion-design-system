@@ -108,55 +108,9 @@
 
 /* reveal on scroll: .nf-reveal (Reveal / useReveal in the design system) */
 
-/* ---------- index (/demos) ---------- */
-.demo-index {
-  list-style: none; margin: var(--nf-space-s) 0 0; padding: 0;
-  display: grid; gap: var(--nf-space-xs);
-}
-@media (min-width: 768px) { .demo-index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.demo-index__card {
-  display: flex; flex-direction: column; height: 100%; overflow: hidden;
-  border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-m);
-  background: var(--nf-color-surface-fill); color: inherit; text-decoration: none;
-  box-shadow: var(--nf-motion-settle-to);
-  transition-property: translate, box-shadow;
-  transition-duration: var(--nf-motion-settle-duration); transition-timing-function: var(--nf-motion-settle-easing);
-}
-.demo-index__card:hover {
-  translate: 0 calc(-1 * var(--nf-motion-surface-distance)); box-shadow: var(--nf-motion-surface-to);
-  transition-duration: var(--nf-motion-surface-duration); transition-timing-function: var(--nf-motion-surface-easing);
-}
-.demo-index__thumb {
-  position: relative; overflow: hidden; aspect-ratio: 16 / 10;
-  border-bottom: 1px solid var(--nf-color-outline-variant);
-  background: var(--nf-color-surface-container-fill);
-}
-.demo-index__skeleton {
-  position: absolute; inset: 0;
-  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--nf-color-surface-on-fill) 6%, transparent) 50%, transparent 70%) 0 0 / 200% 100%;
-  animation: demo-skeleton calc(var(--nf-motion-swell-duration) * 3) var(--nf-motion-current-easing) infinite;
-}
-@keyframes demo-skeleton { from { background-position: 100% 0; } to { background-position: -100% 0; } }
-.demo-index__thumb[data-loaded] .demo-index__skeleton { display: none; }
-.demo-index__thumb[data-loaded] iframe { opacity: 1; }
-/* inside a thumbnail: everything shown at once, no effect layer */
+/* ---------- inside a thumbnail of /demos (the list: demosIndex.css) ---------- */
 .demo[data-thumb] .nf-reveal { opacity: 1; translate: none; }
 .demo[data-thumb] .nf-effect { display: none; }
-.demo-index__thumb iframe {
-  opacity: 0; transition: opacity var(--nf-motion-swell-duration) var(--nf-motion-swell-easing);
-  position: absolute; left: 0; top: 0; border: 0;
-  transform: scale(var(--demo-thumb-scale, 0.25)); transform-origin: 0 0;
-  pointer-events: none;
-}
-.demo-index__body { display: flex; flex-direction: column; gap: var(--nf-space-component-s); padding: var(--nf-space-component-xl); }
-.demo-index__name {
-  font-size: var(--nf-typescale-title-lg-size); line-height: var(--nf-typescale-title-lg-line-height);
-  font-weight: var(--nf-typescale-title-lg-weight);
-}
-.demo-index__card:hover .demo-index__name { text-decoration: underline; text-underline-offset: 0.2em; }
-.demo-index__ja { margin-left: var(--nf-space-component-s); color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-md-size); font-weight: var(--nf-font-weight-regular); }
-.demo-index__meta { color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }
-
 
 /* card media: the placeholder fills the card's own 16:9 box */
 /* headings break at phrases, never leaving one character alone */
@@ -260,7 +214,6 @@
   :where(:root:not([data-motion='paused'])) .demo .kikyo-step.nf-reveal { translate: calc(-1 * var(--nf-motion-surface-distance)) 0; }
   :where(:root:not([data-motion='paused'])) .demo .kikyo-step.nf-reveal[data-shown] { translate: 0 0; }
 }
-@media (min-width: 1024px) { .demo .kikyo-step.nf-reveal { transition-delay: calc(min(var(--kikyo-step), 4) * var(--nf-motion-shimmer-duration) / 3); } }
 
 /* tools */
 .kikyo-tabs.nf-tabs .nf-tabs__panel { padding: var(--nf-space-s) 0 0; }
@@ -427,10 +380,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .demo-index__skeleton { animation: none; }
   .kikyo-hero .kikyo-hero__mark { animation: none; }
 }
-[data-motion='paused'] .demo-index__skeleton,
 [data-motion='paused'] .kikyo-hero .kikyo-hero__mark { animation: none; }
 
 /* ======================================================================

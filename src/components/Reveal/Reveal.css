@@ -6,6 +6,8 @@
     transition:
       opacity var(--nf-motion-surface-duration) var(--nf-motion-surface-easing),
       translate var(--nf-motion-surface-duration) var(--nf-motion-surface-easing);
+    /* stagger: 1 step = shimmer ÷ 3, at most 5 steps (≤ swell in every Theme). 0 without --nf-reveal-step */
+    transition-delay: calc(min(var(--nf-reveal-step, 0), 5) * var(--nf-motion-shimmer-duration) / 3);
   }
   :where(:root:not([data-motion='paused'])) .nf-reveal[data-shown] { opacity: 1; translate: 0 0; }
 }

@@ -27,3 +27,21 @@ export const Scrolling: Story = {
     );
   },
 };
+
+/** Time lag by Theme: 1 step = shimmer ÷ 3 (Moss shortest, Ocean longest). Scroll down to play. */
+export const Stagger: Story = {
+  render: () => (
+    <div>
+      <div style={{ height: '120vh' }}>下へスクロール</div>
+      {([undefined, 'moss', 'ocean'] as const).map((theme) => (
+        <div key={theme ?? 'base'} data-theme={theme} style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 16, marginBottom: 32 }}>
+          {Array.from({ length: 5 }, (_, i) => (
+            <Reveal key={i} stagger={i} style={box}>
+              {theme ?? 'base'} {i}
+            </Reveal>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+};

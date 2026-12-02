@@ -19,7 +19,18 @@
 .nf-radio__circle:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
 .nf-radio__circle[data-checked] { border-color: var(--nf-color-primary-fill); }
 .nf-radio__circle:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
-.nf-radio__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--nf-color-primary-fill); }
+.nf-radio__dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--nf-color-primary-fill);
+  clip-path: var(--_clip-full);
+}
+/* checked: the dot fills in (満ちる, _shared/fill.css) and drains out */
+.nf-radio__dot[data-starting-style],
+.nf-radio__dot[data-ending-style] { clip-path: var(--_clip-empty); }
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-motion='paused'])) .nf-radio__dot {
+    transition: clip-path var(--nf-motion-surface-duration) var(--_fill-easing);
+  }
+}
 .nf-radio:has([data-disabled]) {
   color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed;
 }

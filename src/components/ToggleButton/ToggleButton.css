@@ -1,10 +1,31 @@
-/* On state: .nf-button[data-variant='secondary'][aria-pressed='true'] (Button.css). */
-.nf-toggle-button { flex-shrink: 0; }
+/* On state: .nf-button[data-variant='secondary'][aria-pressed='true'] (Button.css): its colours and border.
+   The tint itself is the fill (満ちる, _shared/fill.css) under the label. */
+.nf-toggle-button { flex-shrink: 0; position: relative; isolation: isolate; }
+.nf-toggle-button::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--_fill, var(--nf-color-primary-container-fill));
+  clip-path: var(--_clip-empty);
+}
+.nf-button.nf-toggle-button[aria-pressed='true'] { background: transparent; }
+.nf-toggle-button[data-pressed]::after { clip-path: var(--_clip-full); }
 .nf-toggle-button[data-pressed]:not([data-disabled]):hover {
-  background: color-mix(in srgb, var(--nf-color-primary-container-fill), var(--nf-color-primary-container-on-fill) 8%);
+  --_fill: color-mix(in srgb, var(--nf-color-primary-container-fill), var(--nf-color-primary-container-on-fill) 8%);
 }
 .nf-toggle-button[data-pressed]:not([data-disabled]):active {
-  background: color-mix(in srgb, var(--nf-color-primary-container-fill), var(--nf-color-primary-container-on-fill) 12%);
+  --_fill: color-mix(in srgb, var(--nf-color-primary-container-fill), var(--nf-color-primary-container-on-fill) 12%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* the label colour switches with the fill (at half its time), both ways */
+  :where(:root:not([data-motion='paused'])) .nf-button.nf-toggle-button {
+    transition:
+      background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing),
+      border-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing),
+      color 0s linear calc(var(--nf-motion-surface-duration) / 2);
+  }
+  :where(:root:not([data-motion='paused'])) .nf-toggle-button::after {
+    transition: clip-path var(--nf-motion-surface-duration) var(--_fill-easing),
+      background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
+  }
 }
 
 /* group: joined, one outline around the row */

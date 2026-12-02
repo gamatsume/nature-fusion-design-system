@@ -18,7 +18,7 @@ export const iconWeights = ['regular', 'semibold'] as const satisfies readonly I
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'fill' | 'stroke' | 'strokeWidth' | 'width' | 'height' | 'viewBox'> {
   /** Rendered size in px. Default 16. */
   size?: IconSize;
-  /** Stroke weight, matched to the text beside the icon. Default regular. */
+  /** Stroke weight, matched to the text beside the icon. Default: the theme's body text (`--nf-icon-weight`). */
   weight?: IconWeight;
   /** Selected / current: filled shapes (only glyphs with a filled variant). */
   filled?: boolean;
@@ -30,11 +30,23 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'f
 export const strokeWeight = (glyph: Glyph, size: IconSize, weight: IconWeight): IconWeight =>
   glyph.dense && size === 16 ? 'regular' : weight;
 
+/**
+ * Default stroke (no `weight`): follows the theme's body text weight (`--nf-icon-weight`).
+ * 400–500 → regular, 600–700 → semibold: the step is `clamp(0, (weight − 500) / 100, 1)`, so only table values are drawn.
+ */
+const themeStroke = (size: IconSize) => {
+  const { regular, semibold } = iconStroke[size];
+  return `calc(${regular}px + ${semibold - regular}px * clamp(0, (var(--nf-icon-weight, 400) - 500) / 100, 1))`;
+};
+
 /** Fill changes (outline ⇄ filled) follow Motion's shimmer. */
 const fade = { transition: 'fill-opacity var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing), opacity var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing)' };
 
 /** Frame for every icon: 24 grid, currentColor, round caps and joins. */
-export function Icon({ glyph, size = 16, weight = 'regular', filled = false, label, ...props }: IconProps & { glyph: Glyph }) {
+export function Icon({ glyph, size = 16, weight, filled = false, label, style, ...props }: IconProps & { glyph: Glyph }) {
+  const drawn = strokeWeight(glyph, size, weight ?? 'regular');
+  // no weight given and the glyph may thicken: the theme decides (the attribute is the fallback)
+  const follow = weight === undefined && strokeWeight(glyph, size, 'semibold') === 'semibold';
   const fillOn = filled && hasFilled(glyph);
   const cuts = glyph.parts.filter((p) => p.cut);
   const maskId = 'nf-icon-cut-' + useId().replace(/[^\w-]/g, '');
@@ -45,7 +57,7 @@ export function Icon({ glyph, size = 16, weight = 'regular', filled = false, lab
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={iconStroke[size][strokeWeight(glyph, size, weight)]}
+      strokeWidth={iconStroke[size][drawn]}
       strokeLinecap="round"
       strokeLinejoin="round"
       focusable="false"
@@ -53,6 +65,7 @@ export function Icon({ glyph, size = 16, weight = 'regular', filled = false, lab
       data-filled={fillOn || undefined}
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
       {...props}
+      style={follow ? { strokeWidth: themeStroke(size), ...style } : style}
     >
       {cuts.length > 0 && (
         <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">

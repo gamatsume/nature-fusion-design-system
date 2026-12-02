@@ -240,6 +240,29 @@
       "$value": "6px"
     }
   },
+  "typescale": {
+    "headline": {
+      "size": {
+        "$value": {
+          "sp": "{font-size.24}",
+          "tablet": "{font-size.40}",
+          "pc": "{font-size.40}"
+        }
+      },
+      "weight": {
+        "$value": "{font-weight.500}"
+      }
+    },
+    "body-md": {
+      "size": {
+        "$value": {
+          "sp": "{font-size.16}",
+          "tablet": "{font-size.18}",
+          "pc": "{font-size.18}"
+        }
+      }
+    }
+  },
   "letter-spacing": {
     "heading": {
       "$value": "{letter-spacing.4}"

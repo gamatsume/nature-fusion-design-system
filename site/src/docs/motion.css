@@ -5,6 +5,7 @@
   border-radius: var(--nf-shape-corner-s); background: var(--nf-color-surface-container-low-fill);
   box-shadow: inset 0 0 0 1px var(--nf-color-outline-variant);
 }
+.doc-pattern__stage[data-fit] { height: auto; }
 .doc-pattern__controls { display: flex; flex-wrap: wrap; gap: var(--nf-space-component-s); margin-top: var(--nf-space-component-m); }
 
 /* sample only: no root capture, the named parts of that sample move */
@@ -138,6 +139,13 @@ html:root[data-nf-view-transition]::view-transition-new(doc-vt-page) {
 @media (prefers-reduced-motion: reduce) {
   .doc-pattern-stagger[data-shown] li { transition-delay: 0s; }
 }
+
+.doc-stagger-compare { display: grid; gap: var(--nf-space-component-s); padding: var(--nf-space-component-m); width: 100%; }
+.doc-stagger-compare__row { display: grid; grid-template-columns: 3.5em 1fr; align-items: center; gap: var(--nf-space-component-s); }
+.doc-stagger-compare__label { font-size: var(--nf-typescale-label-md-size); color: var(--nf-color-on-surface-variant); }
+.doc-stagger-compare .doc-pattern-stagger { padding: 0; height: 2em; }
+.doc-stagger-compare .doc-pattern-stagger li { background: var(--nf-color-primary-container-fill); box-shadow: inset 0 0 0 1px var(--nf-color-outline-variant), var(--nf-motion-surface-from); }
+.doc-stagger-compare .doc-pattern-stagger[data-shown] li { box-shadow: inset 0 0 0 1px var(--nf-color-outline-variant), var(--nf-motion-surface-to); }
 
 /* the same motion in each theme */
 .doc-motion-compare {

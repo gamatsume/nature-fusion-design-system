@@ -1,6 +1,7 @@
 'use client';
 import { useLayoutEffect, useEffect, useRef, type ComponentPropsWithoutRef, type ElementType, type RefObject } from 'react';
 import { cx } from '../_shared/cx';
+import { staggerStyle } from '../../motion/stagger';
 import './Reveal.css';
 
 const useIsoLayoutEffect = typeof document === 'undefined' ? useEffect : useLayoutEffect;
@@ -56,14 +57,16 @@ export type RevealProps<E extends ElementType = 'div'> = {
   /** Element to render. Default: div. */
   as?: E;
   className?: string;
+  /** Position in a staggered group (0 = no delay). Each step delays by Motion `shimmer` ÷ 3, at most 5 steps. */
+  stagger?: number;
 } & Omit<ComponentPropsWithoutRef<E>, 'as' | 'className'>;
 
 /**
  * Rises into view (motion: surface) the first time it scrolls into view. prefers-reduced-motion, the page's motion pause
- * (<html data-motion="paused">), no JavaScript, or no IntersectionObserver: shown at once.
+ * (<html data-motion="paused">), no JavaScript, or no IntersectionObserver: shown at once, without the stagger delay.
  */
-export function Reveal<E extends ElementType = 'div'>({ as, className, ...props }: RevealProps<E>) {
+export function Reveal<E extends ElementType = 'div'>({ as, className, stagger, style, ...props }: RevealProps<E>) {
   const ref = useReveal<HTMLElement>();
   const Tag: ElementType = as ?? 'div';
-  return <Tag ref={ref} className={cx('nf-reveal', className)} {...props} />;
+  return <Tag ref={ref} className={cx('nf-reveal', className)} style={stagger === undefined ? style : { ...staggerStyle(stagger), ...style }} {...props} />;
 }
