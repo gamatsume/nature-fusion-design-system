@@ -10,7 +10,7 @@ export declare const iconWeights: readonly ["regular", "semibold"];
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'fill' | 'stroke' | 'strokeWidth' | 'width' | 'height' | 'viewBox'> {
     /** Rendered size in px. Default 16. */
     size?: IconSize;
-    /** Stroke weight, matched to the text beside the icon. Default: the theme's body text (`--nf-icon-weight`). */
+    /** Stroke weight, matched to the text beside the icon. Default: the weight of the text the icon sits in (`--nf-icon-weight`). */
     weight?: IconWeight;
     /** Selected / current: filled shapes (only glyphs with a filled variant). */
     filled?: boolean;
@@ -19,7 +19,7 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'f
 }
 /** Weight actually drawn: dense glyphs stay regular at 16px. */
 export declare const strokeWeight: (glyph: Glyph, size: IconSize, weight: IconWeight) => IconWeight;
-/** Frame for every icon: 24 grid, currentColor, round caps and joins. */
+/** Frame for every icon: 24 grid, currentColor, caps and joins from Shape (`--nf-icon-line-cap / -join`, icon.css). */
 export declare function Icon({ glyph, size, weight, filled, label, style, ...props }: IconProps & {
     glyph: Glyph;
 }): import('react').JSX.Element;

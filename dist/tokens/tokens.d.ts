@@ -722,6 +722,8 @@ export declare const tokens: {
     };
     readonly icon: {
         readonly weight: 400;
+        readonly "line-cap": "round";
+        readonly "line-join": "round";
     };
     readonly layer: {
         readonly sticky: 40;
@@ -1063,7 +1065,7 @@ export declare const tokens: {
     };
     readonly calendar: {
         readonly "target-coarse": "44px";
-        readonly "dot-size": "4px";
+        readonly "dot-size": "5px";
         readonly "count-size": "0.5625rem";
         readonly "count-gap": "1px";
     };
@@ -1796,6 +1798,18 @@ export declare const themeTokens: {
                 };
                 readonly weight: 500;
             };
+            readonly "title-xl": {
+                readonly weight: 500;
+            };
+            readonly "title-lg": {
+                readonly weight: 500;
+            };
+            readonly "title-md": {
+                readonly weight: 500;
+            };
+            readonly "title-sm": {
+                readonly weight: 500;
+            };
             readonly "body-md": {
                 readonly size: {
                     readonly sp: "16px";
@@ -1934,6 +1948,8 @@ export declare const vars: {
     };
     readonly icon: {
         readonly weight: "var(--nf-icon-weight)";
+        readonly "line-cap": "var(--nf-icon-line-cap)";
+        readonly "line-join": "var(--nf-icon-line-join)";
     };
     readonly layer: {
         readonly sticky: "var(--nf-layer-sticky)";
@@ -3191,7 +3207,7 @@ export declare const tailwindTokens: readonly [{
     readonly values: {
         readonly base: 700;
         readonly moss: 700;
-        readonly ocean: 700;
+        readonly ocean: 500;
     };
 }, {
     readonly name: "--text-nf-title-lg";
@@ -3228,7 +3244,7 @@ export declare const tailwindTokens: readonly [{
     readonly values: {
         readonly base: 700;
         readonly moss: 700;
-        readonly ocean: 700;
+        readonly ocean: 500;
     };
 }, {
     readonly name: "--text-nf-title-md";
@@ -3255,7 +3271,7 @@ export declare const tailwindTokens: readonly [{
     readonly values: {
         readonly base: 700;
         readonly moss: 600;
-        readonly ocean: 700;
+        readonly ocean: 500;
     };
 }, {
     readonly name: "--text-nf-title-sm";
@@ -3282,7 +3298,7 @@ export declare const tailwindTokens: readonly [{
     readonly values: {
         readonly base: 700;
         readonly moss: 600;
-        readonly ocean: 700;
+        readonly ocean: 500;
     };
 }, {
     readonly name: "--text-nf-body-lg";

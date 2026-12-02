@@ -737,7 +737,11 @@ var e = {
 		},
 		"max-width": "1200px"
 	},
-	icon: { weight: 400 },
+	icon: {
+		weight: 400,
+		"line-cap": "round",
+		"line-join": "round"
+	},
 	layer: {
 		sticky: 40,
 		header: 50,
@@ -1068,7 +1072,7 @@ var e = {
 	"anchor-nav": { width: "212px" },
 	calendar: {
 		"target-coarse": "44px",
-		"dot-size": "4px",
+		"dot-size": "5px",
 		"count-size": "0.5625rem",
 		"count-gap": "1px"
 	},
@@ -1759,6 +1763,10 @@ var e = {
 				},
 				weight: 500
 			},
+			"title-xl": { weight: 500 },
+			"title-lg": { weight: 500 },
+			"title-md": { weight: 500 },
+			"title-sm": { weight: 500 },
 			"body-md": { size: {
 				sp: "16px",
 				tablet: "18px",
@@ -1884,7 +1892,11 @@ var e = {
 		margin: "var(--nf-grid-margin)",
 		"max-width": "var(--nf-grid-max-width)"
 	},
-	icon: { weight: "var(--nf-icon-weight)" },
+	icon: {
+		weight: "var(--nf-icon-weight)",
+		"line-cap": "var(--nf-icon-line-cap)",
+		"line-join": "var(--nf-icon-line-join)"
+	},
 	layer: {
 		sticky: "var(--nf-layer-sticky)",
 		header: "var(--nf-layer-header)",
@@ -3190,7 +3202,7 @@ var e = {
 		values: {
 			base: 700,
 			moss: 700,
-			ocean: 700
+			ocean: 500
 		}
 	},
 	{
@@ -3230,7 +3242,7 @@ var e = {
 		values: {
 			base: 700,
 			moss: 700,
-			ocean: 700
+			ocean: 500
 		}
 	},
 	{
@@ -3260,7 +3272,7 @@ var e = {
 		values: {
 			base: 700,
 			moss: 600,
-			ocean: 700
+			ocean: 500
 		}
 	},
 	{
@@ -3290,7 +3302,7 @@ var e = {
 		values: {
 			base: 700,
 			moss: 600,
-			ocean: 700
+			ocean: 500
 		}
 	},
 	{

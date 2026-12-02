@@ -256,6 +256,16 @@
         "$value": "{font-weight.500}"
       }
     },
+    "title-lg": {
+      "weight": {
+        "$value": "{font-weight.500}"
+      }
+    },
+    "title-md": {
+      "weight": {
+        "$value": "{font-weight.500}"
+      }
+    },
     "body-md": {
       "size": {
         "$value": {
