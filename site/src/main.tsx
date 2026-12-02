@@ -16,6 +16,7 @@ const Kikyo = lazy(() => import('./demos/Kikyo'));
 const Playground = lazy(() => import('./playground/Playground'));
 const BubbleNet = lazy(() => import('./playground/works/bubble-net/BubbleNet'));
 const Terminal = lazy(() => import('./playground/works/terminal/Terminal'));
+const Friction = lazy(() => import('./playground/works/friction/Friction'));
 const WhaleSong = lazy(() => import('./demos/WhaleSong'));
 const Kokeniwa = lazy(() => import('./demos/Kokeniwa'));
 const Hidamari = lazy(() => import('./demos/Hidamari'));
@@ -92,6 +93,14 @@ const router = createBrowserRouter(
           element: (
             <Suspense fallback={<PageLoading />}>
               <Terminal />
+            </Suspense>
+          ),
+        },
+        {
+          path: 'playground/friction',
+          element: (
+            <Suspense fallback={<PageLoading />}>
+              <Friction />
             </Suspense>
           ),
         },

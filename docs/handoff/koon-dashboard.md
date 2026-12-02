@@ -209,7 +209,20 @@ koon で旧い CSS 変数を直接書いている変数は2つ。別名が効く
 | `--nf-motion-surface-easing` | Ocean | `out-buoyant`（`cubic-bezier(0.3, 1.6, 0.5, 1)`） | `spring-buoyant`（`linear()` のスプリングの近似。`linear()` のないブラウザは `out-buoyant`） |
 
 - 足したもの（使うかは任意）：`--nf-ref-easing-spring-buoyant`、`src/motion` の `useAnchorLanding`・`startViewTransition` など（サイト：Styles → Motion → 遷移のパターン）。
-- Moss の動きの値（参考）：`shimmer` 100ms、`surface` 150ms・2px、`swell` 200ms・8px、`settle` 100ms・2px、`current` 150ms。緩急は Base と同じ（`out`・`in`・`in-out`）。
+- Moss の動きの値（参考）：`shimmer` 100ms、`surface` 150ms・2px、`swell` 200ms・8px、`settle` 100ms・2px、`current` 150ms。緩急は Base と同じ（`out`・`in`・`in-out`）。`current` だけ `out-friction`（V5-05。下）。
+
+### V5-05：Moss の `current` = 摩擦
+
+| トークン | Theme | 前 | 後 |
+|---|---|---|---|
+| `--nf-motion-current-easing` | Moss | `in-out`（`cubic-bezier(0.4, 0, 0.2, 1)`） | `out-friction`（`cubic-bezier(0.33, 0.67, 0.67, 1)`。一定の減速） |
+
+- 足したもの：`--nf-ref-easing-out-friction`。
+- `--nf-motion-current-easing` を読むもの：Tabs のインジケーター、Accordion（矢印・高さ）、Switch（つまみ・色）、Select の矢印、Toast（重なりの位置・高さ・領域の位置・中身の不透明度）、Carousel の送り、Komorebi の dark のちらつき（`effects.css`）。
+- koon で今変わる所：`HabitCard` の `Tabs`（今日・推移・タスク別）のインジケーター。時間は 150ms のまま、動き出しが速くなり、一定の割合で遅くなって止まる。終わりの位置・幅は同じ。
+- koon が使うと動きが変わる部品（今は使っていない）：Switch・Toast・Select・Accordion・Carousel。どれも時間は 150ms のまま、行き過ぎない。Moss で Accordion の開閉・Toast の重なりを 1/10 の速さで見て、途中の形が崩れないことを確かめた。
+- 変わらない所：koon の自前の CSS（`nf-motion` を使っていない）。koon の使う AppHeader・Panel・Pager・DateGrid（`current` を使っていない）。`prefers-reduced-motion` では `current` = 0ms のまま。
+- koon の側の作業：なし。
 
 ## 10. 素材（Material）と情景の色
 

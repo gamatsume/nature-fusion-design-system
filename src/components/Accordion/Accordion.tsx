@@ -16,12 +16,15 @@ export function Accordion({ className, ...props }: AccordionProps) {
 export interface AccordionItemProps extends Omit<ComponentPropsWithoutRef<typeof BaseAccordion.Item>, 'className' | 'title'> {
   title: ReactNode;
   className?: string;
+  /** Heading level of the header. Default: 3. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
 }
 
-export function AccordionItem({ title, children, className, ...props }: AccordionItemProps) {
+export function AccordionItem({ title, children, className, headingLevel = 3, ...props }: AccordionItemProps) {
+  const Heading = `h${headingLevel}` as const;
   return (
     <BaseAccordion.Item className={cx('nf-accordion__item', className)} {...props}>
-      <BaseAccordion.Header className="nf-accordion__header">
+      <BaseAccordion.Header className="nf-accordion__header" render={<Heading />}>
         <BaseAccordion.Trigger className="nf-accordion__trigger">
           <span>{title}</span>
           <ChevronDownIcon className="nf-accordion__icon" />

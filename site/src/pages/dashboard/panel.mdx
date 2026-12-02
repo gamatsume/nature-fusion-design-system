@@ -17,7 +17,7 @@ export const code = `
 
 export const emptyCode = `
 <Panel title="予定タスク" empty="今日の予定タスクなし">{tasks.map(…)}</Panel>
-<Panel title="予定タスク" empty="今日の予定タスクなし" emptyLayout="block">{[]}</Panel>
+<Panel title="今週の予定タスク" empty="今週の予定タスクなし" emptyLayout="block">{[]}</Panel>
 `;
 
 <PageHeader title="Panel" status="beta" lead="見出し・操作・本文・脚のカード枠。" />
@@ -43,6 +43,7 @@ export const emptyCode = `
 - `emphasis` の3段（primary・default・quiet）は、区画が並ぶと、どれから見るかが伝わらないため足した。
 - 空のときの既定（`empty` を見出しの行に1行）は、空の区画が全幅の帯として場所を取るため決めた。
 
+由来：形（[Base](/themes/base#由来)・[Ocean](/themes/ocean#由来)・[Moss](/themes/moss#由来)）、影（[Moss](/themes/moss#由来)）
 
 ## 使い方
 
@@ -67,7 +68,7 @@ export const emptyCode = `
 
 <Preview theme="moss" code={emptyCode} column>
   <Panel title="予定タスク" empty="今日の予定タスクなし">{[]}</Panel>
-  <Panel title="予定タスク" empty="今日の予定タスクなし" emptyLayout="block">{[]}</Panel>
+  <Panel title="今週の予定タスク" empty="今週の予定タスクなし" emptyLayout="block">{[]}</Panel>
 </Preview>
 
 ### Props

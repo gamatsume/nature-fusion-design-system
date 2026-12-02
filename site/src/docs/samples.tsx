@@ -67,10 +67,11 @@ export function SampleHero({ variant, effect }: { variant?: HeroVariant; effect?
   );
 }
 
-export function SampleFooter({ variant }: { variant?: FooterVariant }) {
+export function SampleFooter({ variant, navigationLabel }: { variant?: FooterVariant; navigationLabel?: string }) {
   return (
     <Footer
       variant={variant}
+      navigationLabel={navigationLabel}
       logo={<a href="#sample-home">Nature Fusion</a>}
       description="Nature, fused into design"
       groups={[
@@ -129,11 +130,11 @@ const cards: { title: string; meta: string; text: string; scene: Scene; href: st
   { title: '深さで影が変わる', meta: 'Motion', text: '高さと光から影を決める。', scene: 'deep', href: '#sample-card-3' },
 ];
 
-export function SampleCards({ count = 3 }: { count?: number }) {
+export function SampleCards({ count = 3, headingLevel }: { count?: number; headingLevel?: 2 | 3 | 4 }) {
   return (
     <div className="doc-card-grid">
       {cards.slice(0, count).map((c) => (
-        <Card key={c.href} title={c.title} href={c.href} meta={c.meta} media={<SampleMedia scene={c.scene} />}>
+        <Card key={c.href} title={c.title} href={c.href} meta={c.meta} media={<SampleMedia scene={c.scene} />} headingLevel={headingLevel}>
           <p>{c.text}</p>
         </Card>
       ))}

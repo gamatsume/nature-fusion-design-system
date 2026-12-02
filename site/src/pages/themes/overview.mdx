@@ -2,7 +2,7 @@
 principles: [1, 2]
 from: [/styles/color, /styles/light, /styles/motion, /components/overview, /effects/overview]
 ---
-import { PageHeader, ThemeTable } from '../../docs';
+import { PageHeader, ThemeTable, ThemeCompareTable } from '../../docs';
 
 <PageHeader title="Themes" status="beta" lead="自然の情景ごとのスタイルとコンポーネントのセット。" />
 
@@ -20,19 +20,7 @@ import { PageHeader, ThemeTable } from '../../docs';
 
 ## 6分野の比較
 
-| 分野 | [Base](/themes/base) | [Ocean](/themes/ocean) | [Moss](/themes/moss) |
-|---|---|---|---|
-| 文字：本文 | 16px | 16px | 14px |
-| 文字：見出し（headline・pc） | 32px | 32px | 24px |
-| 文字：display-lg（pc） | 192px | 192px | 32px |
-| 文字：見出しの字間・組み | 0・`normal`（ベタ組み） | 0.04em・`"palt"` | 0・`normal`（ベタ組み） |
-| 形：card・corner-l・control・button・ドロワー | 12・16・8・全丸・16 | 24・24・8・全丸・24 | 8・8・6・6・8 |
-| 動き：swell | 250ms・`out`・16px | 600ms・`out-gentle`・24px | 200ms・`out`・8px |
-| 動き：surface | 200ms・`out`・4px | 400ms・`spring-buoyant`・8px | 150ms・`out`・2px |
-| 素材：ぼかし・不透明度 | 12px・light 86% / dark 80% | 20px・78% | 8px・92% |
-| 素材：光の向き・強さ | 27deg・light 0.35 / dark 1 | 8deg・0.7 | 27deg・light 0.25 / dark 0.8 |
-| 既定の部品 | すべて `standard` | Header・Footer・Hero = `ocean` | Button = `size="s"`。部品セット = [Dashboard](/dashboard/overview) |
-| Effect | [Komorebi](/effects/komorebi) | [Noctiluca](/effects/noctiluca) | [Hotaru](/effects/hotaru)（dark のみ。light = なし：朝の苔庭に蛍は出ない） |
+<ThemeCompareTable />
 
 ## Theme と Mode
 

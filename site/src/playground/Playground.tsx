@@ -799,7 +799,7 @@ export function Playground() {
 /* ---------- 観察の実験室：stages and links (data: lab.ts) ---------- */
 
 const works = labEntries.filter((e) => e.kind === 'work');
-const workText: Record<string, string> = { 'bubble-net': '見上げた水面と泡の輪', terminal: '水の中で一定になる速さ' };
+const workText: Record<string, string> = { 'bubble-net': '見上げた水面と泡の輪', terminal: '水の中で一定になる速さ', friction: '地面の上で摩擦で止まる滑り' };
 const workThumbs: Record<string, ReactNode> = {
   'bubble-net': (
     <div className="pg-card__preview pg-card__preview--image">
@@ -812,6 +812,14 @@ const workThumbs: Record<string, ReactNode> = {
       <span style={{ '--pg-at': 0.32 } as CSSProperties} />
       <span style={{ '--pg-at': 0.73 } as CSSProperties} />
       <span style={{ '--pg-at': 0.42 } as CSSProperties} />
+    </NatureTheme>
+  ),
+  // still: three dots where the three current easings are at the same moment (in-out, in-out-gentle, out-friction at t = 0.3)
+  friction: (
+    <NatureTheme theme="moss" mode="dark" scope="element" className="pg-card__preview pg-friction-thumb">
+      <span style={{ '--pg-at': 0.37 } as CSSProperties} />
+      <span style={{ '--pg-at': 0.28 } as CSSProperties} />
+      <span style={{ '--pg-at': 0.51 } as CSSProperties} />
     </NatureTheme>
   ),
 };

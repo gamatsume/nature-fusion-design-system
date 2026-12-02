@@ -1058,6 +1058,12 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .doc-motion-table .doc-motion { white-space: nowrap; }
 .doc-motion-table .doc-motion .nf-button { flex-shrink: 0; white-space: nowrap; }
 .doc-motion-table td[data-label='名前'] .doc-lines { white-space: nowrap; }
+/* 媒質の物理：the name column keeps「きらめき」on one line */
+.doc-medium-table td:first-child { min-width: 7em; }
+.doc-medium-table td:first-child .doc-lines { white-space: nowrap; }
+.doc-medium-table__what { font-weight: var(--nf-font-weight-regular); color: var(--site-muted); }
+/* the medium's words under the Theme wrap like a cell */
+.doc-medium-table th { white-space: normal; }
 @media (min-width: 1024px) {
   .doc-motion-table td[data-label='見本'] { width: 1%; }
   .doc-motion-table td[data-label='名前'] { width: 7em; }

@@ -10,8 +10,8 @@ import { Accordion, AccordionItem } from '@nf/components/Accordion';
 
 export const exampleCode = `
 <Accordion>
-  <AccordionItem title="送料はいくらですか？">全国一律 500円。5,000円以上で無料。</AccordionItem>
-  <AccordionItem title="返品できますか？">到着後 7日以内なら返品可。</AccordionItem>
+  <AccordionItem headingLevel={2} title="送料はいくらですか？">全国一律 500円。5,000円以上で無料。</AccordionItem>
+  <AccordionItem headingLevel={2} title="返品できますか？">到着後 7日以内なら返品可。</AccordionItem>
 </Accordion>
 `;
 
@@ -26,8 +26,8 @@ export const example2Code = `
 
 <Preview column code={exampleCode}>
   <Accordion>
-    <AccordionItem title="送料はいくらですか？">全国一律 500円。5,000円以上で無料。</AccordionItem>
-    <AccordionItem title="返品できますか？">到着後 7日以内なら返品可。</AccordionItem>
+    <AccordionItem headingLevel={2} title="送料はいくらですか？">全国一律 500円。5,000円以上で無料。</AccordionItem>
+    <AccordionItem headingLevel={2} title="返品できますか？">到着後 7日以内なら返品可。</AccordionItem>
   </Accordion>
 </Preview>
 
@@ -57,6 +57,8 @@ export const example2Code = `
 - 開閉・見出しとボタンの組み・キーボードは Base UI の Accordion に任せる。
 - 子は `AccordionItem` に限る。見出しと中身の組みを部品の側でそろえる。
 
+由来：動き = [`current`](/styles/motion#current-潮流)
+
 参考：[WAI-ARIA APG Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
 
 ## 使い方
@@ -80,12 +82,13 @@ export const example2Code = `
 | `AccordionItem` | `title` | `ReactNode` | — | 必須。見出し |
 | `AccordionItem` | `value` | `string` | — | 項目の値 |
 | `AccordionItem` | `disabled` | `boolean` | `false` | 無効 |
+| `AccordionItem` | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | 見出しのレベル |
 
 ## アクセシビリティ
 
 | 項目 | 定義 | 達成基準 |
 |---|---|---|
-| 構造 | 見出し（`h3`）の中のボタン（Base UI）。項目の名前 = `title` | 4.1.2 |
+| 構造 | 見出し（既定 `h3`。`headingLevel`）の中のボタン（Base UI）。項目の名前 = `title` | 4.1.2 |
 | キーボード | Tab でフォーカス、Enter・Space で開閉 | 2.1.1 |
 | フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`） | 2.4.7 |
 | 大きさ | ボタンの高さ = `--nf-accordion-height`（56px）以上 | 2.5.8 |
@@ -93,3 +96,4 @@ export const example2Code = `
 | 使う側 | 定義 |
 |---|---|
 | `title` | 内容が分かる言葉 |
+| 見出しのレベル | ページの階層に合わせて `headingLevel` を指定 |

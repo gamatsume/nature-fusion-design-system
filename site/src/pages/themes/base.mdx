@@ -24,17 +24,22 @@ import { ThemeSceneCard } from '../../ThemeScene';
     夜の暗がりでは、ものの下の影がいっそう濃く沈んで、形の重なりを見せる。
 
     工芸の銘は升目にそろえて刻み、器の縁は手に当たらない程度に丸める。
+
+    日なたの空気の中で、落ちる葉や種は速くなり続ける。風に押されたものは、空気の抵抗で止まる。
   </NoteObservation>
   <NoteWords>
     紺桔梗 = 基準の色、光 = 斜め上から。暗い面では影が見えにくいので、dark の影は濃くする。
 
     文字 = 升目（ベタ組み）、形 = 手に当たらない丸み。
+
+    空気 = 軽く、抵抗が小さい。落ちる動き = 速くなり続ける、押された動き = 抵抗で止まる。
   </NoteWords>
   <NoteValues>
     - [`--nf-color-primary-fill`](/styles/color#アクション) = light 300-15 #211E55（紺桔梗）/ dark 300-85
     - [`--nf-light-angle`](/styles/light#向き) = 27deg（左上から。影は右下へ）、[`--nf-light-softness`](/styles/light#light) = 1
     - [`--nf-light-intensity`](/styles/light#light) = light 0.35 / dark 1
     - [`--nf-letter-spacing-heading`](/styles/typography#letter-spacing) = 0・[`--nf-font-feature-heading`](/styles/typography#和欧の組み) = `normal`（ベタ組み）、[`--nf-shape-card`](/styles/shape#corner) = 12px・`button` = 全丸
+    - 動き（空気）：[`settle`](/styles/motion#motion) = `in`、[`surface`](/styles/motion#motion)・[`swell`](/styles/motion#motion) = `out`（[媒質の物理](/styles/motion#媒質の物理)）
     - 日なたの光 → [Komorebi](/effects/komorebi)
   </NoteValues>
 </ObservationNote>

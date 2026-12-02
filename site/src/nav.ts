@@ -337,6 +337,7 @@ export const routeMeta: Record<string, PageMeta> = {
   '/playground': { principles: [1], from: ['/effects/overview', '/themes/overview'] },
   '/playground/bubble-net': { principles: [1], from: ['/playground', '/themes/ocean'] },
   '/playground/terminal': { principles: [1], from: ['/playground', '/styles/motion'] },
+  '/playground/friction': { principles: [1], from: ['/playground', '/styles/motion'] },
 };
 
 const standaloneLabels: Record<string, string> = {
@@ -352,6 +353,7 @@ const standaloneLabels: Record<string, string> = {
   '/playground': 'Playground',
   '/playground/bubble-net': 'Bubble Net',
   '/playground/terminal': 'Terminal',
+  '/playground/friction': 'Friction',
 };
 
 /** Short name of a page for links: its title; an Overview page goes by its section (and group). */

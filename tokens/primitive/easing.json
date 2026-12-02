@@ -13,6 +13,10 @@
       "$description": "Terminal velocity in water: speed = 1 - e^(-t / 0.15), t = 0..1 of the duration. Speeds up at once, then keeps one speed. Fit error under 0.2%.",
       "$value": "cubic-bezier(0.16, 0, 0.42, 0.32)"
     },
+    "out-friction": {
+      "$description": "Sliding to a stop on the ground: friction slows it by one constant amount. position = 1 - (1 - t)^2, t = 0..1 of the duration. Starts at full speed, slows evenly, stops. Fit error under 0.3%.",
+      "$value": "cubic-bezier(0.33, 0.67, 0.67, 1)"
+    },
     "spring-buoyant": {
       "$description": "Damped spring: damping ratio 0.5, natural frequency 10 rad per duration. Rises, overshoots 16%, sinks 2.6% below, settles. 25 samples.",
       "$value": "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)",

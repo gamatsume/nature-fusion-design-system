@@ -687,6 +687,9 @@
     "current": {
       "duration": {
         "$value": "{duration.150}"
+      },
+      "easing": {
+        "$value": "{easing.out-friction}"
       }
     }
   },

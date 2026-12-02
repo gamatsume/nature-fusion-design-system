@@ -1,0 +1,59 @@
+/* Friction (playground work): three dots slide with the current of three Themes (air, water, ground). */
+.fr {
+  --fr-dot: 16px;
+  --fr-tick: 6px;
+}
+.fr-section { display: grid; gap: var(--nf-space-2xs); }
+.fr .doc-table { margin: 0; }
+.fr-figure { margin: 0; display: grid; gap: var(--nf-space-2xs); }
+.fr-stage { padding: var(--nf-space-component-l); background: var(--nf-color-surface-fill); }
+.fr-lanes {
+  /* resolved here, in the outer (Moss) Theme, and inherited by every lane: one time (Moss's current × 8),
+     one gap and one label size, so a lane's own Theme changes only its easing */
+  --fr-duration: calc(var(--nf-motion-current-duration) * 8);
+  --fr-gap: var(--nf-space-s);
+  --fr-gap-label: var(--nf-space-4xs);
+  --fr-label-size: var(--nf-typescale-label-md-size);
+  --fr-label-columns: minmax(0, 12rem) minmax(0, 1fr);
+  display: grid; gap: var(--fr-gap);
+}
+.fr-lane-theme { background: none; }
+.fr-lane { display: grid; grid-template-columns: var(--fr-label-columns); align-items: center; gap: var(--fr-gap); }
+.fr-track {
+  position: relative; height: var(--fr-dot); container-type: inline-size;
+  border-block: 1px solid var(--nf-color-outline-variant);
+}
+.fr-dot {
+  position: absolute; top: 0; left: 0; width: var(--fr-dot); height: var(--fr-dot);
+  border-radius: 50%; background: var(--nf-color-primary-fill);
+  transition-property: translate;
+  transition-duration: var(--fr-duration);
+  /* each lane's own Theme */
+  transition-timing-function: var(--nf-motion-current-easing);
+}
+/* the dot's place at every tenth of the time (from the easing) */
+.fr-mark {
+  position: absolute; top: 50%; left: calc(var(--fr-at) * (100% - var(--fr-dot)) + var(--fr-dot) / 2);
+  width: var(--fr-tick); height: var(--fr-tick); margin: calc(var(--fr-tick) / -2) 0 0 calc(var(--fr-tick) / -2); border-radius: 50%;
+  background: var(--nf-color-primary-fill); opacity: 0.4;
+}
+.fr-lanes[data-on] .fr-dot { translate: calc(100cqi - var(--fr-dot)) 0; }
+.fr-lanes:is([data-instant], [data-still]) .fr-dot { transition: none; }
+.fr-label {
+  display: grid; gap: var(--fr-gap-label);
+  color: var(--nf-color-surface-on-fill); font-size: var(--fr-label-size); font-weight: var(--nf-font-weight-semibold);
+}
+.fr-label__sub, .fr-label code { color: var(--nf-color-on-surface-variant); font-weight: var(--nf-font-weight-regular); }
+.fr-label code { justify-self: start; font-size: var(--fr-label-size); }
+.fr-caption { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-2xs); }
+.fr-note { color: var(--site-muted); font-size: var(--nf-typescale-label-md-size); }
+@media (max-width: 767px) {
+  .fr-stage { padding: var(--nf-space-component-m); }
+  /* SP: the label above its track (still set once, on the lanes) */
+  .fr-lanes {
+    --fr-gap: var(--nf-space-3xs);
+    --fr-label-size: var(--nf-typescale-label-sm-size);
+    --fr-label-columns: minmax(0, 1fr);
+    row-gap: var(--nf-space-s);
+  }
+}

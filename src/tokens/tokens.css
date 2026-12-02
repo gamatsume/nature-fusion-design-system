@@ -225,6 +225,7 @@
   --nf-ref-easing-out-buoyant: cubic-bezier(0.3, 1.6, 0.5, 1);
   --nf-ref-easing-in-out-gentle: cubic-bezier(0.45, 0, 0.25, 1);
   --nf-ref-easing-in-terminal: cubic-bezier(0.16, 0, 0.42, 0.32);
+  --nf-ref-easing-out-friction: cubic-bezier(0.33, 0.67, 0.67, 1);
   --nf-ref-easing-spring-buoyant: var(--nf-ref-easing-out-buoyant);
   --nf-ref-easing-spring-firm: var(--nf-ref-easing-out);
   --nf-ref-font-family-latin: "Montserrat";
@@ -1434,6 +1435,7 @@
   --nf-motion-settle-distance: var(--nf-ref-dimension-2);
   --nf-motion-settle-from: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
   --nf-motion-current-duration: var(--nf-ref-duration-150);
+  --nf-motion-current-easing: var(--nf-ref-easing-out-friction);
   --nf-opacity-scrim: 40%;
   --nf-shape-corner-s: var(--nf-ref-radius-4);
   --nf-shape-corner-m: var(--nf-ref-radius-6);

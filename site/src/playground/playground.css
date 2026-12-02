@@ -474,6 +474,21 @@
   content: ''; position: absolute; left: 50%; top: calc(var(--pg-at) * (100% - var(--pg-terminal-dot))); width: var(--pg-terminal-dot); height: var(--pg-terminal-dot); margin-left: calc(var(--pg-terminal-dot) / -2);
   border-radius: 50%; background: var(--nf-color-primary-fill);
 }
+/* three tracks spread evenly over the preview's height (room above, between and below) */
+.pg-friction-thumb { display: grid; align-content: space-evenly; padding-inline: var(--nf-space-component-l); background: var(--nf-color-surface-fill); }
+.pg-friction-thumb > span {
+  position: relative; height: var(--pg-terminal-dot);
+  /* one center line per track */
+  background: linear-gradient(var(--nf-color-outline-variant), var(--nf-color-outline-variant)) center / 100% 1px no-repeat;
+}
+.pg-friction-thumb > span::after {
+  content: ''; position: absolute; top: 0; left: calc(var(--pg-at) * (100% - var(--pg-terminal-dot))); width: var(--pg-terminal-dot); height: var(--pg-terminal-dot);
+  border-radius: 50%; background: var(--nf-color-primary-fill);
+}
+/* works: the date column of the 昇格 table stays on one line (over .doc-table's cell rules) */
+.pg .doc-table td.pg-date { white-space: nowrap; }
+/* the 内容 of the 昇格 table: lines of even length (no single character left alone) */
+.pg .doc-table td.pg-what { text-wrap: balance; }
 
 /* ---------- 観察の実験室 (data: lab.ts) ---------- */
 .pg-lab { display: grid; gap: var(--nf-space-xs); padding-top: var(--nf-space-m); border-top: 1px solid var(--site-border); }

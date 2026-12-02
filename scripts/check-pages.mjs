@@ -48,11 +48,12 @@ try {
   const { default: Playground } = await load('site/src/playground/Playground.tsx');
   const { default: BubbleNet } = await load('site/src/playground/works/bubble-net/BubbleNet.tsx');
   const { default: Terminal } = await load('site/src/playground/works/terminal/Terminal.tsx');
+  const { default: Friction } = await load('site/src/playground/works/friction/Friction.tsx');
   const h = React.createElement;
 
   // ---- links ----
   /** Routes of main.tsx that are not docs pages. Keep in sync: every literal `path: '…'` there must be here. */
-  const STANDALONE = ['/', '/demos', '/playground', '/playground/bubble-net', '/playground/terminal', '/demos/kikyo', '/demos/whale-song', '/demos/whale-song/research', '/demos/whale-song/whales', '/demos/whale-song/tours', '/demos/whale-song/about', '/demos/kokeniwa', '/demos/hidamari'];
+  const STANDALONE = ['/', '/demos', '/playground', '/playground/bubble-net', '/playground/terminal', '/playground/friction', '/demos/kikyo', '/demos/whale-song', '/demos/whale-song/research', '/demos/whale-song/whales', '/demos/whale-song/tours', '/demos/whale-song/about', '/demos/kokeniwa', '/demos/hidamari'];
   /** Files served next to the site (written by the build). */
   const STATIC = ['/licenses.txt'];
   const mainSrc = readFileSync(join(root, 'site/src/main.tsx'), 'utf8');
@@ -233,6 +234,7 @@ try {
   collectLinks('/playground', render('/playground', h(Playground)));
   collectLinks('/playground/bubble-net', render('/playground/bubble-net', h(BubbleNet)));
   collectLinks('/playground/terminal', render('/playground/terminal', h(Terminal)));
+  collectLinks('/playground/friction', render('/playground/friction', h(Friction)));
   render('/playground?e0=inazuma&e0.frequency=0.8&e1=hotaru&bg=ocean&on=surface', h(Playground));
   // query values that name prototype keys must fall back to the defaults
   for (const q of ['bg=toString', 'on=constructor', 'bg=__proto__', 'on=hasOwnProperty', 'e0=constructor', 'e0=__proto__', 'e0=yuki&e0.color=toString&e0.motion=__proto__&e0.density=constructor']) {

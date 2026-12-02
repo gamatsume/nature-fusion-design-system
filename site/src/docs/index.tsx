@@ -242,7 +242,7 @@ const breakable = (name: string) =>
 /** A cell that holds one link and nothing else (touch: the link is a 44px target, not a link inside text). */
 function onlyLink(c: ReactNode): boolean {
   const parts = Children.toArray(c).filter((x) => !(typeof x === 'string' && x.trim() === ''));
-  return parts.length === 1 && isValidElement<{ href?: unknown }>(parts[0]) && typeof parts[0].props.href === 'string';
+  return parts.length === 1 && isValidElement<{ href?: unknown; to?: unknown }>(parts[0]) && typeof (parts[0].props.href ?? parts[0].props.to) === 'string';
 }
 
 export function DocTable({
@@ -1197,6 +1197,68 @@ export function MotionThemeTable() {
   );
 }
 
+/* ---------- motion: the physics of each Theme's medium (words here, values from the tokens) ---------- */
+
+const mediumThemes = ['base', 'ocean', 'moss'] as const;
+const medium: Record<(typeof mediumThemes)[number], { label: string; what: string }> = {
+  base: { label: '空気', what: '軽く、抵抗が小さい。落ちるものは速くなり続ける' },
+  ocean: { label: '水', what: '重く、粘る。浮力で行き過ぎ、すぐ一定の速さになる' },
+  moss: { label: '地面', what: '支えがあり、摩擦がある。高さはわずかで、すぐ止まる' },
+};
+const mediumPhysics: Record<MotionName, Record<(typeof mediumThemes)[number], string>> = {
+  shimmer: { base: '光が一瞬だけ照り返す', ocean: '揺れる水面で、光が長く残る', moss: '湿った葉が、短く照る' },
+  surface: { base: '持ち上がり、空気の抵抗で止まる', ocean: '浮力で行き過ぎ、沈み戻る', moss: '支えから少し離れるだけ' },
+  swell: { base: '風に押された面が、寄って止まる', ocean: '大きな水の塊が、ゆっくり持ち上がる', moss: '低い起伏が、短く寄る' },
+  settle: { base: '落ちるほど速くなる（重力）', ocean: 'すぐ一定の速さになる（終端速度）', moss: '地面の上で、わずかに沈む' },
+  current: { base: '風に運ばれ、始めと終わりが緩やか', ocean: '潮に運ばれ、長く緩やか', moss: '滑り出し、摩擦で一定に遅くなって止まる' },
+};
+/** 5 motion names × 3 Themes, as the physics of each Theme's medium (air, water, ground). */
+export function MediumTable() {
+  const value = (t: ThemeName, name: MotionName, k: MotionField) =>
+    motionRef(((themeSrc[t]?.motion ?? {}) as Partial<MotionSrc>)[name]?.[k], motionSrcEntries[name][k]);
+  return (
+    <DocTable
+      stack
+      className="doc-medium-table"
+      head={[
+        '動き',
+        ...mediumThemes.map((t) => (
+          <span key={t} className="doc-lines">
+            <RouterLink to={`/themes/${t}#由来`}>
+              {themeDefinitions[t].label}（{medium[t].label}）
+            </RouterLink>
+            <span className="doc-medium-table__what">{medium[t].what}</span>
+          </span>
+        )),
+      ]}
+      labels={['動き', ...mediumThemes.map((t) => `${themeDefinitions[t].label}（${medium[t].label}）`)]}
+      rows={[
+        ...motionNames.map((name) => [
+          <span className="doc-lines">
+            <code className="doc-name">{name}</code>
+            <span>{motionLabel[name]}</span>
+          </span>,
+          ...mediumThemes.map((t) => {
+            const duration = value(t, name, 'duration');
+            const easing = value(t, name, 'easing');
+            const distance = value(t, name, 'distance');
+            return (
+              <span className="doc-lines">
+                <span>{mediumPhysics[name][t]}</span>
+                <span>
+                  {duration.endsWith('ms') ? duration : `${duration}ms`}・
+                  <code>{easing}</code>
+                  {distance === '0px' ? '' : `・${distance.endsWith('px') ? distance : `${distance}px`}`}
+                </span>
+              </span>
+            );
+          }),
+        ]),
+      ]}
+    />
+  );
+}
+
 /* ---------- semantic: grid ---------- */
 
 const gridDef: Record<keyof typeof tokens.grid, string> = {
@@ -1278,6 +1340,119 @@ export function ThemeTable() {
     />
   );
 }
+
+/* ---------- Themes: the six fields side by side (values from the tokens and defineTheme) ---------- */
+
+const compareOrder = ['base', 'ocean', 'moss'] as const;
+/** A theme's resolved value at `path` (its override, else the semantic token). */
+const themeValue = (t: ThemeName, path: string[]) => at(themeTokens[t], path) ?? at(tokens, path);
+/** One value as text: by mode ("light 86% / dark 80%") when the theme has both and they differ; pc for responsive. */
+const compareText = (t: ThemeName, v: unknown): string => {
+  if (v && typeof v === 'object' && 'pc' in v) return compareText(t, (v as Responsive).pc);
+  if (v && typeof v === 'object' && ('light' in v || 'dark' in v)) {
+    const byMode = (themeModes[t] as readonly Mode[]).map((m) => [m, compareText(t, (v as Record<Mode, unknown>)[m])] as const);
+    return new Set(byMode.map(([, x]) => x)).size === 1 ? byMode[0][1] : byMode.map(([m, x]) => `${m} ${x}`).join(' / ');
+  }
+  const s = String(v);
+  return s === '9999px' ? '全丸' : s.replace(/px$/, '');
+};
+const compareMotion = (t: ThemeName, name: MotionName) => {
+  const over = ((themeSrc[t]?.motion ?? {}) as Partial<MotionSrc>)[name];
+  const f = (k: MotionField) => motionRef(over?.[k], motionSrcEntries[name][k]);
+  const distance = f('distance').replace(/px$/, '');
+  return (
+    <>
+      {f('duration')}ms・<code>{f('easing')}</code>
+      {distance === '0' ? '' : `・${distance}px`}
+    </>
+  );
+};
+/** Extra links per theme (not a token): Moss's component set. */
+const compareKit: Partial<Record<ThemeName, ReactNode>> = {
+  moss: (
+    <>
+      部品セット = <RouterLink to="/dashboard/overview">Dashboard</RouterLink>
+    </>
+  ),
+};
+
+/** Themes overview「6分野の比較」: every cell from the tokens (themeTokens / tokens) and the theme definitions. */
+export function ThemeCompareTable() {
+  const join = (t: ThemeName, paths: string[][]) => paths.map((p) => compareText(t, themeValue(t, p))).join('・');
+  const rows: [string, (t: ThemeName) => ReactNode][] = [
+    ['文字：本文', (t) => `${compareText(t, themeValue(t, ['typescale', 'body-md', 'size']))}px`],
+    ['文字：見出し（headline・pc）', (t) => `${compareText(t, themeValue(t, ['typescale', 'headline', 'size']))}px`],
+    ['文字：display-lg（pc）', (t) => `${compareText(t, themeValue(t, ['typescale', 'display-lg', 'size']))}px`],
+    [
+      '文字：見出しの字間・組み',
+      (t) => (
+        <>
+          {compareText(t, themeValue(t, ['letter-spacing', 'heading'])).replace(/^0em$/, '0')}・<code>{compareText(t, themeValue(t, ['font-feature', 'heading']))}</code>
+        </>
+      ),
+    ],
+    ['形：card・corner-l・control・button・drawer', (t) => join(t, ['card', 'corner-l', 'control', 'button', 'drawer'].map((k) => ['shape', k]))],
+    ['動き：swell', (t) => compareMotion(t, 'swell')],
+    ['動き：surface', (t) => compareMotion(t, 'surface')],
+    ['動き：current', (t) => compareMotion(t, 'current')],
+    ['素材：ぼかし・不透明度', (t) => `${compareText(t, themeValue(t, ['material', 'blur']))}px・${compareText(t, themeValue(t, ['material', 'opacity']))}`],
+    ['素材：光の向き・強さ', (t) => `${compareText(t, themeValue(t, ['light', 'angle']))}・${compareText(t, themeValue(t, ['light', 'intensity']))}`],
+    [
+      '既定の部品',
+      (t) => {
+        const set = Object.entries(themeDefinitions[t].components);
+        const groups = new Map<string, string[]>();
+        for (const [c, v] of set) groups.set(String(v), [...(groups.get(String(v)) ?? []), c]);
+        return (
+          <>
+            {set.length
+              ? join_(
+                  [...groups].map(([v, cs]) => (
+                    <span key={v}>
+                      {cs.join('・')} = <code>{v}</code>
+                    </span>
+                  )),
+                  '、',
+                )
+              : <>すべて <code>standard</code></>}
+            {compareKit[t] && <>、{compareKit[t]}</>}
+          </>
+        );
+      },
+    ],
+    [
+      'Effect',
+      (t) => {
+        const def = themeDefinitions[t];
+        if (!def.effect) return 'なし';
+        const link = <RouterLink to={`/effects/${def.effect}`}>{getEffectDefinition(def.effect)?.title ?? def.effect}</RouterLink>;
+        // a link alone: the cell makes it a full-size target (DocTable onlyLink)
+        if (def.effectModes.length === themeModes[t].length) return link;
+        return (
+          <>
+            {link}（{def.effectModes.join(' / ')} のみ。<RouterLink to={`/themes/${t}#由来`}>由来</RouterLink>）
+          </>
+        );
+      },
+    ],
+  ];
+  return (
+    <DocTable
+      stack
+      head={[
+        '分野',
+        ...compareOrder.map((t) => (
+          <RouterLink key={t} to={`/themes/${t}`}>
+            {themeDefinitions[t].label}
+          </RouterLink>
+        )),
+      ]}
+      labels={['分野', ...compareOrder.map((t) => themeDefinitions[t].label)]}
+      rows={rows.map(([label, cell]) => [label, ...compareOrder.map((t) => cell(t))])}
+    />
+  );
+}
+const join_ = (items: ReactNode[], sep: string): ReactNode[] => items.flatMap((el, i) => (i ? [sep, el] : [el]));
 
 type Tree = { [k: string]: unknown };
 /** Leaves of a raw value tree; { sp, tablet, pc } / { light, dark } objects are values. */

@@ -27,10 +27,16 @@ import { MossSample } from '../../docs/dashboard';
   <NoteObservation>
     地面に近い苔。小さな葉が密に重なって影をほとんど作らず、地の灰色の中に緑が一つだけある。
 
+    苔の上の小石や落ち葉は、押されると滑り出し、同じ割合で遅くなって止まる。
+
+    雨のあと、湿った葉の先が短く光る。苔の面は低く波打ち、起伏は小さい。
+
     夕暮れから夜、湿った苔の上を蛍が低く、ゆっくり飛ぶ。朝の苔庭には出ない。
   </NoteObservation>
   <NoteWords>
     低い・小さい・密・平ら。色 = 無彩色の地＋苔の緑1系統、動き = 短く、わずかに。
+
+    横の動き = 摩擦、照り = 短く、起伏 = 小さく。形 = 小さな丸み。
 
     光 = 近く・小さく・湿って弱い。夜だけ。
   </NoteWords>
@@ -40,6 +46,8 @@ import { MossSample } from '../../docs/dashboard';
     - [`--nf-size-control-s`](#component-size) = 28px、`-m` = 32px、`-item` = 32px
     - [`--nf-light-intensity`](#light-elevation) = light 0.25 / dark 0.8（Base 0.35 / 1）。Elevation の高さ = level1 4・level2 16（Base 8・20）
     - [`swell`](#motion) = 200ms・8px、[`surface`](#motion) = 150ms・2px（Base 250ms・16px、200ms・4px）
+    - [`current`](#motion) = 150ms・`out-friction`（地面の摩擦：一定の割合で遅くなって止まる。[Motion](/styles/motion#摩擦の近似)。Base 200ms・`in-out`）
+    - [`--nf-shape-card`](#shape) = 8px・`control` = 6px・`button` = 6px（Base 12px・8px・全丸）
     - [`--nf-grid-max-width`](#grid) = 1600px、列 = 1 / 2 / 3 / 6
     - 苔の上の蛍 → [Hotaru](/effects/hotaru)（[`color`](/effects/hotaru#props) = `primary`・`opacity` 0.4・`size` 0.8・`count` 12・`speed` 0.4。既定 `tertiary`・0.85・1・16・0.6）。Mode = dark のみ
   </NoteValues>

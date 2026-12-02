@@ -178,10 +178,10 @@ export function Terminal() {
                 <td>
                   <LabStageBadge stage={h.stage} />
                 </td>
-                <td className="tm-date">
+                <td className="pg-date">
                   <time dateTime={h.date}>{h.date}</time>
                 </td>
-                <td>{h.what}</td>
+                <td className="pg-what">{h.what}</td>
               </tr>
             ))}
           </tbody>

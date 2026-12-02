@@ -114,6 +114,25 @@ const workEntries: LabEntry[] = [
       { stage: 'default', date: '2026-12-01', what: 'Ocean の settle の easing' },
     ],
   },
+  {
+    id: 'friction',
+    kind: 'work',
+    title: 'Friction',
+    nameJa: '摩擦',
+    page: '/playground/friction',
+    stage: 'default',
+    themes: ['moss'],
+    motions: ['current'],
+    effects: [],
+    demos: ['/demos/kokeniwa'],
+    note: { to: '/styles/motion#current-潮流', label: 'current 潮流' },
+    from: [],
+    history: [
+      { stage: 'trial', date: '2026-12-02', what: '3つの媒質の current の見比べ' },
+      { stage: 'beta', date: '2026-12-02', what: 'Primitive の out-friction' },
+      { stage: 'default', date: '2026-12-02', what: 'Moss の current の easing' },
+    ],
+  },
 ];
 
 export const labEntries: readonly LabEntry[] = [...effectEntries, ...workEntries];

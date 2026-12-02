@@ -52,4 +52,3 @@
   .tm-label__sub { display: none; }
   .tm-label code { overflow-wrap: anywhere; font-size: var(--nf-typescale-label-sm-size); }
 }
-.tm-date { white-space: nowrap; }

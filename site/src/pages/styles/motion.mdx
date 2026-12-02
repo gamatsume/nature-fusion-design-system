@@ -2,7 +2,7 @@
 principles: [1, 2]
 from: [/principles/overview, /styles/light]
 ---
-import { PageHeader, MotionTable, MotionThemeTable, PrimitiveTable, PrimitiveNote, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, MotionTable, MotionThemeTable, MediumTable, PrimitiveTable, PrimitiveNote, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTransitionSample, StaggerSample } from '../../docs/motion';
 
 <PageHeader title="Motion" status="beta" lead="光 → 影 → 動き。" />
@@ -52,7 +52,7 @@ import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTra
 | Theme | 動き方 | スキーム |
 |---|---|---|
 | Base | 基準。短く、行き過ぎない | standard |
-| Moss | 小さく速い：時間 × 0.67〜0.8、距離 × 0.5 | standard |
+| Moss | 小さく速い：時間 × 0.67〜0.8、距離 × 0.5。`current` = 摩擦 | standard |
 | Ocean | 重くゆっくり、浮力：時間 × 1.33〜2.4、距離 × 1.5〜2。`surface` = スプリング、`settle` = 終端速度 | expressive |
 
 Ocean の出（`settle`）は Base と同じく終わりで減速しない形。重さは時間と距離で出す。
@@ -81,7 +81,23 @@ Ocean の出（`settle`）は Base と同じく終わりで減速しない形。
 | CSS | `cubic-bezier(0.16, 0, 0.42, 0.32)`（誤差 0.2% 未満） |
 | 試作 | [Terminal](/playground/terminal)（段階 = Theme の既定） |
 
+### 摩擦の近似
+
+| 項目 | 値 |
+|---|---|
+| トークン | `--nf-ref-easing-out-friction`（Moss の `current`） |
+| モデル | 一定の減速：位置 = 1 − (1 − t)²（duration を 1 として） |
+| 形 | 最初が最も速い → 同じ割合で遅くなる → 止まる。行き過ぎない |
+| CSS | `cubic-bezier(0.33, 0.67, 0.67, 1)`（誤差 0.3% 未満） |
+| 試作 | [Friction](/playground/friction)（段階 = Theme の既定） |
+
 ## 由来
+
+### 媒質の物理
+
+Base = 空気、Ocean = 水、Moss = 地面。名前は共通、値は媒質の振る舞いから決める。
+
+<MediumTable />
 
 ### shimmer きらめき
 
@@ -152,13 +168,18 @@ Ocean の出（`settle`）は Base と同じく終わりで減速しない形。
 <ObservationNote>
   <NoteObservation>
     潮の流れは、水面の高さを変えずに浮かんだものを横へ運ぶ。動き出しも止まりも緩やか。
+
+    苔の上の小石や落ち葉は、押されると滑り出し、同じ割合で遅くなって止まる。
   </NoteObservation>
   <NoteWords>
     高さを変えない・運ぶ・始めと終わりが緩やか。影を変えず、位置と大きさだけを動かす。
+
+    地面の上 = すぐ動く・一定に遅くなる・その場で止まる。Moss だけ摩擦にする。
   </NoteWords>
   <NoteValues>
     - [`current`](#motion)：移動距離 0px（位置の差だけ動く）、影 level0 → level0
     - duration = 200ms（Moss 150ms・Ocean 400ms）、easing `in-out`（Ocean `in-out-gentle`）
+    - Moss の easing = [`out-friction`](#摩擦の近似)（試作 = [Friction](/playground/friction)）
   </NoteValues>
 </ObservationNote>
 

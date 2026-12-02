@@ -14,6 +14,19 @@
 ## Unreleased
 
 ### 追加
+- 観察 → 言葉 → 値のリンク（V5-05）
+  - 部品ページ（Components・Dashboard）の「根拠」に「由来」の1行。動き = 名前、形・文字・色・影・素材 = 分野と Theme の観察ノート
+  - Icons の「角と線の端」に由来の行
+  - Principles の「体現しているもの」に Motion・Material の観察ノートと観察の実験室
+  - Motion のページに「媒質の物理」：5つの名前 × Base（空気）・Ocean（水）・Moss（地面）。値はトークンから
+  - Themes の概要の「6分野の比較」をトークンと `defineTheme` から作る（行に「動き：current」）
+  - 観察ノート：Base に空気の振る舞い、Moss に摩擦・湿った葉の照り・低い起伏
+- `AccordionItem` の `headingLevel`（2〜6。既定 3）
+- 昇格の実例（V5-05）：Playground の試作 Friction（地面の摩擦）→ Moss の `current`
+  - Primitive `--nf-ref-easing-out-friction` = `cubic-bezier(0.33, 0.67, 0.67, 1)`（一定の減速）
+  - 値の変更：Moss の `--nf-motion-current-easing` = `in-out` → `out-friction`（Base・Ocean は変えない）
+    - 変わる動き（Moss）：Tabs・Accordion・Switch・Select
+    - 同：Toast・Carousel・Komorebi（dark）
 - 観察の実験室（V5-02）：Effect と作品の段階（試作 → Beta → Theme の既定）・つながり先
   - データ = `site/src/playground/lab.ts`。表示 = Playground・Effect のページ・作品のページ
   - 段階の基準 = Playground のページ
