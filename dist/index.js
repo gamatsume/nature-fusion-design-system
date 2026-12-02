@@ -1,7 +1,7 @@
 "use client";
-import { a as e, c as t, l as n, n as r, o as i, r as a, s as o, t as s, u as c } from "./motionPause-BTlHm2ty.js";
-import { r as l, t as u } from "./motionScript-BOZ6TLqm.js";
-import { _ as d, a as f, c as p, d as m, f as h, g, h as _, i as v, l as y, m as b, n as x, o as S, p as C, r as w, s as T, t as E, u as ee, v as D } from "./registry-CYGSJqqo.js";
+import { a as e, c as t, l as n, n as r, o as i, r as a, s as o, t as s, u as c } from "./motionPause-By6LwIr_.js";
+import { r as l, t as u } from "./motionScript-b70wfvHK.js";
+import { _ as d, a as f, c as p, d as m, f as h, g, h as _, i as v, l as y, m as b, n as x, o as S, p as C, r as w, s as T, t as E, u as ee, v as D } from "./registry-DpzPSRzh.js";
 import { Children as O, Fragment as k, cloneElement as A, createContext as te, useCallback as ne, useContext as j, useEffect as M, useId as N, useLayoutEffect as P, useMemo as re, useRef as F, useState as I, useSyncExternalStore as ie } from "react";
 import { Fragment as L, jsx as R, jsxs as z } from "react/jsx-runtime";
 import { Button as ae } from "@base-ui/react/button";
@@ -1685,12 +1685,14 @@ function _r({ className: e, ...t }) {
 		...t
 	});
 }
-function vr({ title: e, children: t, className: n, ...r }) {
+function vr({ title: e, children: t, className: n, headingLevel: r = 3, ...i }) {
+	let a = `h${r}`;
 	return /* @__PURE__ */ z(fe.Item, {
 		className: Q("nf-accordion__item", n),
-		...r,
+		...i,
 		children: [/* @__PURE__ */ R(fe.Header, {
 			className: "nf-accordion__header",
+			render: /* @__PURE__ */ R(a, {}),
 			children: /* @__PURE__ */ z(fe.Trigger, {
 				className: "nf-accordion__trigger",
 				children: [/* @__PURE__ */ R("span", { children: e }), /* @__PURE__ */ R(vt, { className: "nf-accordion__icon" })]

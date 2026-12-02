@@ -348,6 +348,7 @@ var e = {
 		"out-buoyant": "cubic-bezier(0.3, 1.6, 0.5, 1)",
 		"in-out-gentle": "cubic-bezier(0.45, 0, 0.25, 1)",
 		"in-terminal": "cubic-bezier(0.16, 0, 0.42, 0.32)",
+		"out-friction": "cubic-bezier(0.33, 0.67, 0.67, 1)",
 		"spring-buoyant": "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)",
 		"spring-firm": "linear(0, 0.07, 0.223, 0.401, 0.569, 0.711, 0.822, 0.902, 0.956, 0.99, 1.009, 1.018, 1.02, 1.019, 1.016, 1.012, 1.009, 1.006, 1.004, 1.002, 1.001, 1, 1, 1, 1)"
 	},
@@ -1457,7 +1458,10 @@ var e = {
 					dark: "1px 2px 8px rgb(0 0 0 / 0.288)"
 				}
 			},
-			current: { duration: "150ms" }
+			current: {
+				duration: "150ms",
+				easing: "cubic-bezier(0.33, 0.67, 0.67, 1)"
+			}
 		},
 		shape: {
 			"corner-s": "4px",
@@ -4129,7 +4133,7 @@ var e = {
 		token: "motion.current.easing",
 		values: {
 			base: "cubic-bezier(0.4, 0, 0.2, 1)",
-			moss: "cubic-bezier(0.4, 0, 0.2, 1)",
+			moss: "cubic-bezier(0.33, 0.67, 0.67, 1)",
 			ocean: "cubic-bezier(0.45, 0, 0.25, 1)"
 		}
 	},
