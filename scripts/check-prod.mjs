@@ -1,5 +1,6 @@
 // After a push: waits until the live site serves this build, then opens every page there and reports runtime errors.
-//   1. Wait: the live index.html references the same JS file as the local site-dist/index.html (up to 10 min)
+//   1. Wait: the live index.html references the same JS file as the local site-dist/index.html (up to 10 min),
+//      then 30s more (right after the switch, some edges still answer old asset URLs with index.html)
 //   2. Pages: every site/src/pages/**/*.mdx route + STANDALONE from check-pages.mjs, in headless Chrome
 //      (exceptions, console errors, failed loads, "Unexpected Application Error")
 // Needs a local Chrome (CHROME_PATH). Exits 1 on any error. Run: npm run check:prod
@@ -16,7 +17,7 @@ if (!local) { console.error('check:prod — run npm run site:build first'); proc
 const until = Date.now() + 10 * 60_000;
 for (;;) {
   const live = jsOf(await (await fetch(`${BASE}/`, { cache: 'no-store' })).text());
-  if (live === local) { console.log(`deployed: ${live}`); break; }
+  if (live === local) { console.log(`deployed: ${live} (waiting 30s for every edge to serve it)`); await new Promise((r) => setTimeout(r, 30_000)); break; }
   if (Date.now() > until) { console.error(`check:prod — live ${live} ≠ local ${local} after 10 min`); process.exit(1); }
   await new Promise((r) => setTimeout(r, 20_000));
 }
