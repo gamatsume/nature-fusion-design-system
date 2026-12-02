@@ -54,6 +54,11 @@ interface CalendarBaseProps {
     events?: Record<string, CalendarEvent[]>;
     /** dots: one dot per event (up to 3, tone colors). count: the number of events in a badge. Default: dots. */
     eventDisplay?: 'dots' | 'count';
+    /**
+     * Legend of the dot colors under the grid: the name of each tone, e.g. { primary: '予定', error: '期限' }.
+     * Only the tones given are listed. Default: none.
+     */
+    legend?: Partial<Record<CalendarTone, string>>;
     /** The 今日 button in the header. Default: true. */
     todayButton?: boolean;
     /**
