@@ -3,8 +3,9 @@ import { Link, useSearchParams } from 'react-router';
 import { effectColorRoles, motionNames, type EffectColorRole, type ParamSpec } from '@nf/effects';
 import { NatureTheme } from '@nf/themes';
 import { Button } from '@nf/components/Button';
+import { Textarea } from '@nf/components/Textarea';
 import { useMotionPaused } from '@nf/components/MotionPreference';
-import { DiceIcon, LinkIcon, ResetIcon, ShuffleIcon } from '@nf/icons';
+import { DiceIcon, DownloadIcon, LinkIcon, ResetIcon, ShuffleIcon } from '@nf/icons';
 import { tokens, type Mode, type ThemeName } from '@nf/tokens';
 import { LabStageBadge, LabTable, PageHeader } from '../docs';
 import { routeMeta } from '../nav';
@@ -16,6 +17,9 @@ import {
   changed,
   coerce,
   defOf,
+  exportFormats,
+  exporters,
+  fromExport,
   fromSearch,
   HEADING_VAR,
   MAX_PANES,
@@ -28,6 +32,7 @@ import {
   toJsx,
   toSearch,
   type Backdrop,
+  type ExportFormat,
   type Def,
   type Slot,
   type State,
@@ -498,6 +503,10 @@ export function Playground() {
   const stageRef = useRef<HTMLElement>(null);
   const [scope, setScope] = useState<'cell' | 'all'>('cell');
   const codeId = useId();
+  const exportId = useId();
+  const [format, setFormat] = useState<ExportFormat>('css');
+  const [pasted, setPasted] = useState('');
+  const [importError, setImportError] = useState('');
 
   // opened with settings in the query: go to the stage (after the layout's scroll to top)
   useEffect(() => {
@@ -570,6 +579,29 @@ export function Playground() {
     const names = [...new Set(state.slots.map((s) => defOf(s.effect).title))];
     return `import { ${names.join(', ')} } from '@nature-fusion/design-system/effects';\n\n${state.slots.map(toJsx).join('\n')}`;
   }, [state.slots]);
+  const exported = useMemo(() => exporters[format](state), [format, state]);
+  const exportMeta = exportFormats.find((f) => f.id === format)!;
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([exported], { type: exportMeta.mime }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = exportMeta.file;
+    a.click();
+    URL.revokeObjectURL(url);
+    announce('ダウンロードした');
+  };
+  const load = () => {
+    const r = fromExport(pasted);
+    if ('error' in r) {
+      setImportError(r.error);
+      return;
+    }
+    setImportError('');
+    setState(r.state);
+    setActive(0);
+    setPasted('');
+    announce('読み込んだ');
+  };
   const shareUrl = () => `${window.location.origin}${window.location.pathname}?${toSearch(state).toString()}`;
   const reset = () => {
     setSlot(slotIndex, { ...slot, values: resolve(def, {}) });
@@ -764,6 +796,40 @@ export function Playground() {
             <span className="pg-actions__status" role="status">
               {status}
             </span>
+          </div>
+          <div className="pg-code pg-export">
+            <div className="pg-code__head">
+              <h3 id={exportId}>書き出しと読み込み</h3>
+              <span className="pg-export__buttons">
+                <CopyButton label="コピー" text={() => exported} done="コピーした" onStatus={announce} />
+                <Button size="s" variant="secondary" className="pg-export__download" onClick={download} aria-label="ダウンロード" title="ダウンロード">
+                  <DownloadIcon aria-hidden="true" />
+                </Button>
+              </span>
+            </div>
+            <Segmented label="形式" value={format} options={exportFormats.map((f) => [f.id, f.label] as [string, string])} onChange={(v) => setFormat(v as ExportFormat)} />
+            <CodeScroll>
+              <pre aria-labelledby={exportId} tabIndex={0}>
+                <code>{exported}</code>
+              </pre>
+            </CodeScroll>
+            <Textarea
+              label="読み込み"
+              description="CSS 変数か JSON（プリセット・Tokens JSON）を貼る"
+              error={importError ? <span role="alert">{importError}</span> : undefined}
+              rows={3}
+              spellCheck={false}
+              value={pasted}
+              onChange={(e) => {
+                setPasted(e.target.value);
+                setImportError('');
+              }}
+            />
+            <div className="pg-export__buttons">
+              <Button size="s" variant="secondary" onClick={load} disabled={!pasted.trim()}>
+                読み込む
+              </Button>
+            </div>
           </div>
         </aside>
 

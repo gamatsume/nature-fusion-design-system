@@ -7,6 +7,7 @@ import { Button } from '@nf/components/Button';
 import { CheckIcon } from '@nf/icons';
 import { getEffectDefinition, type ParamSpec } from '@nf/effects';
 import { useHashTarget } from './useHashTarget';
+import { CodeCopy, CopyName, copyText } from './copy';
 import { Lineage, PageFacts } from './lineage';
 import type { PageMeta } from '../nav';
 import { effectTextContrast, fmt, layersOf, modesOf } from './effectContrast';
@@ -231,7 +232,11 @@ export function ScrollRegion({ className, label, children }: { className: string
 function ScrollPre(props: ComponentPropsWithoutRef<'pre'>) {
   const ref = useRef<HTMLPreElement>(null);
   useScrollRegion(ref, undefined, 'コード');
-  return <pre ref={ref} {...props} />;
+  return (
+    <CodeCopy source={ref}>
+      <pre ref={ref} {...props} />
+    </CodeCopy>
+  );
 }
 
 /** Token name with break opportunities after each hyphen (active below 1280px, see site.css). */
@@ -328,7 +333,7 @@ export function PrimitiveTable({ group, only }: { group: PrimitiveGroup; only?: 
       stack
       head={['トークン', '値']}
       rows={entries.map(([k, v]) => [
-        <code className="doc-name">--nf-ref-{group}-{k}</code>,
+        <code className="doc-name"><CopyName name={`--nf-ref-${group}-${k}`} /></code>,
         Array.isArray(v) ? v.join(', ') : String(v),
       ])}
     />
@@ -351,11 +356,11 @@ export function ColorPaletteGrid() {
   const [copied, setCopied] = useState<string | null>(null);
   const copy = async (cssVar: string) => {
     try {
-      await navigator.clipboard.writeText(`var(${cssVar})`);
+      if (!(await copyText(`var(${cssVar})`, `var(${cssVar})`))) return;
       setCopied(cssVar);
       setTimeout(() => setCopied((c) => (c === cssVar ? null : c)), 1200);
     } catch {
-      /* clipboard unavailable: ignore */
+      /* copyText reports the failure */
     }
   };
   const palette = ref.color as unknown as Record<string, Record<number, string>>;
@@ -386,7 +391,7 @@ export function ColorPaletteGrid() {
                   data-used={used || undefined}
                   style={{ background: hex }}
                   onClick={() => copy(cssVar)}
-                  aria-label={`${p.name} ${tone} ${hex}${isSeed ? '（紺桔梗）' : ''}${used ? '（使用中）' : ''}：CSS変数をコピー`}
+                  aria-label={`${p.name} ${tone} ${hex}${isSeed ? '紺桔梗' : ''}${used ? '（使用中）' : ''}：CSS変数をコピー`}
                   title={cssVar}
                 >
                   {copied === cssVar ? 'Copied' : hex}
@@ -543,7 +548,7 @@ export function ColorTokenTable({ group }: { group: ColorGroup }) {
                     </>
                   )}
                   <td className="doc-color-part" data-label={labels[2]}>
-                    <span className="doc-cell"><code className="doc-name">{breakable(p.name)}</code></span>
+                    <span className="doc-cell"><code className="doc-name"><CopyName name={p.name}>{breakable(p.name)}</CopyName></code></span>
                   </td>
                   <td className="doc-color-part" data-label={labels[3]}>
                     <span className="doc-cell">
@@ -1503,7 +1508,7 @@ export function ThemeTokenTable({
         rows={rows.map(({ path, value }) => {
           const full = [group, ...path];
           return [
-            <code className="doc-name">{breakable(`--nf-${full.join('-')}`)}</code>,
+            <code className="doc-name"><CopyName name={`--nf-${full.join('-')}`}>{breakable(`--nf-${full.join('-')}`)}</CopyName></code>,
             ...themeModeList.map((m) => modeCell(value, m, isColor ? srcRef(themeSrc[theme], full, m) : undefined)),
           ];
         })}
@@ -1525,7 +1530,7 @@ export function ThemeTokenTable({
         const baseRef = isColor ? srcRef(colorSrc, full, mode) : undefined;
         const themeRef = isColor ? srcRef(themeSrc[theme], full, mode) : undefined;
         return [
-          <code className="doc-name">{breakable(`--nf-${full.join('-')}`)}</code>,
+          <code className="doc-name"><CopyName name={`--nf-${full.join('-')}`}>{breakable(`--nf-${full.join('-')}`)}</CopyName></code>,
           cell(at(tokens, full), baseRef),
           cell(value, themeRef),
         ];

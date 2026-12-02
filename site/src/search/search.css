@@ -1,0 +1,80 @@
+/* Site search: header entry (Layout.tsx) and the dialog (SiteSearch.tsx) */
+.site-search__trigger {
+  position: relative; display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
+  padding: 0; border-radius: var(--nf-shape-corner-full);
+  background: none; color: var(--site-text); cursor: pointer; font: inherit;
+}
+.site-search__trigger:hover { background: color-mix(in srgb, var(--site-text) 8%, transparent); }
+.site-search__trigger:active { background: color-mix(in srgb, var(--site-text) 12%, transparent); }
+.site-search__trigger:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+.site-search__label {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+/* pc: a small icon next to the logo, taking 40px from the bar (36 + 4): the section links keep their room (Layout.tsx overflow).
+   The pull cancels the header gap (site.css .site-header: space-s; 1024–1279: space-component-l). */
+@media (min-width: 1024px) {
+  .site-search__trigger {
+    --site-search-pull: var(--nf-space-s);
+    width: 36px; height: 36px; margin-inline-start: calc(4px - var(--site-search-pull));
+    border: 0;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-search__trigger { --site-search-pull: var(--nf-space-component-l); }
+}
+/* touch: hit area 44px (invisible) */
+@media (min-width: 1024px) and (pointer: coarse) {
+  .site-search__trigger::before { content: ''; position: absolute; inset: -4px; }
+}
+/* SP / tablet: 44px, before the menu button */
+@media (max-width: 1023px) {
+  .site-search__trigger {
+    width: 44px; height: 44px; margin-left: auto;
+    border: 1px solid var(--site-border);
+  }
+  .site-search__trigger + .site-menu-button { margin-left: 0; }
+}
+
+/* dialog: fixed to the upper part of the screen and grows downward only (the field stays under the finger) */
+.nf-dialog__popup:has(.site-search) {
+  top: var(--site-search-top); translate: -50% 0;
+  max-height: calc(100dvh - var(--site-search-top) * 2);
+  --site-search-top: max(var(--nf-space-s), 8dvh);
+}
+.site-search { display: flex; flex-direction: column; gap: var(--nf-space-component-s); }
+/* after the first key: the same height while the results change */
+.site-search[data-query] { min-height: min(60dvh, 28rem); }
+.site-search__status {
+  min-height: var(--nf-typescale-body-sm-line-height); margin: 0;
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height);
+}
+.site-search__status[data-empty] {
+  position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.site-search__tip { display: block; }
+.site-search__list { display: flex; flex-direction: column; gap: 2px; }
+.site-search__list[hidden] { display: none; }
+.site-search__option {
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: var(--nf-size-control-m); padding: var(--nf-space-component-xs) var(--nf-space-component-m);
+  border-radius: var(--nf-shape-corner-s); cursor: pointer;
+  scroll-margin-block: var(--nf-space-component-xs);
+}
+.site-search__option[aria-selected='true'] {
+  background: var(--nf-color-primary-container-fill); color: var(--nf-color-primary-container-on-fill);
+}
+.site-search__option-label {
+  overflow-wrap: anywhere;
+  font-size: var(--nf-typescale-body-md-size); line-height: var(--nf-typescale-body-md-line-height);
+}
+.site-search__option[data-kind='token'] .site-search__option-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--nf-typescale-body-sm-size); }
+.site-search__option-context {
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height);
+}
+.site-search__option[aria-selected='true'] .site-search__option-context { color: inherit; }
+
+/* landed token row: tint inside the row; focused after the move */
+.doc-table tr[data-nf-landing] { --nf-landing-spread: 0px; }
+.doc-table td[tabindex='-1']:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }

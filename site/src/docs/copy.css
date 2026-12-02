@@ -1,0 +1,48 @@
+/* Copy buttons: code blocks, token names. Result in one shared live region. */
+
+/* token name: the button is the text itself, so the cell width does not change */
+.doc-copy-name {
+  display: inline; margin: 0; padding: 0; border: 0; background: none; color: inherit;
+  font: inherit; text-align: inherit; white-space: inherit; overflow-wrap: inherit; cursor: copy;
+  text-decoration: underline dotted transparent; text-underline-offset: 3px;
+}
+.doc-copy-name:hover { text-decoration-color: currentColor; }
+.doc-copy-name:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; border-radius: 2px; }
+.doc-copy-name[data-copied] { text-decoration-color: var(--nf-color-primary-fill); }
+
+/* code block */
+.doc-code { position: relative; }
+.doc-code > pre { padding-inline-end: 44px; }
+.doc-code__copy {
+  position: absolute; inset-block-start: var(--nf-space-3xs); inset-inline-end: var(--nf-space-3xs);
+  display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 32px; block-size: 32px; padding: 0; border: 0; border-radius: var(--nf-shape-corner-s); cursor: pointer;
+  background: var(--site-code-bg); color: var(--site-code-text);
+  opacity: 0.72; font-size: 18px;
+}
+.doc-code__copy:hover, .doc-code__copy:focus-visible, .doc-code__copy[data-copied] { opacity: 1; }
+.doc-code__copy:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
+.doc-code__copy svg { inline-size: 1em; block-size: 1em; }
+
+/* touch / SP: 44px hit area */
+@media (max-width: 767px), (pointer: coarse) {
+  .doc-code > pre { padding-inline-end: 52px; min-block-size: 44px; box-sizing: border-box; }
+  .doc-code__copy { inset-block-start: 0; inset-inline-end: 0; inline-size: 44px; block-size: 44px; }
+  /* inline-block (not flex): the hyphen breaks stay inline; text on the label's top line (no centering), padding below reaches 44px */
+  .doc-copy-name { display: inline-block; vertical-align: top; padding-block: 0 max(0px, calc(44px - 1lh)); text-align: start; }
+}
+
+/* result */
+.doc-copy-status {
+  position: fixed; inset-inline: var(--nf-space-xs); inset-block-end: var(--nf-space-xs); z-index: var(--nf-layer-popover);
+  inline-size: fit-content; max-inline-size: calc(100vw - 2 * var(--nf-space-xs)); margin-inline: auto;
+  padding: var(--nf-space-3xs) var(--nf-space-2xs); border-radius: var(--nf-shape-corner-s);
+  background: var(--nf-color-inverse-surface-fill, var(--site-text)); color: var(--nf-color-inverse-surface-on-fill, var(--site-surface));
+  font-size: var(--nf-typescale-label-md-size); overflow-wrap: anywhere; pointer-events: none;
+}
+.doc-copy-status:not([data-show='true']) {
+  /* empty: hidden visually, still in the DOM for assistive tech */
+  inset: auto; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.doc-copy-status[data-failed='true'] { background: var(--nf-color-error-fill); color: var(--nf-color-error-on-fill); }
+@media print { .doc-code__copy, .doc-copy-status { display: none; } }

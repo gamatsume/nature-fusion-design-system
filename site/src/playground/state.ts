@@ -1,4 +1,4 @@
-import { effectCatalog, getEffectDefinition, motionNames, type EffectDefinition, type ParamSchema, type ParamSpec } from '@nf/effects';
+import { effectCatalog, effectColorRoles, getEffectDefinition, motionNames, type EffectColorRole, type EffectDefinition, type ParamSchema, type ParamSpec } from '@nf/effects';
 import type { Mode, ThemeName } from '@nf/tokens';
 
 export type Value = number | string | boolean;
@@ -161,4 +161,168 @@ export function toJsx(slot: Slot): string {
   const def = defOf(slot.effect);
   const props = changed(def, slot.values).map(([k, v]) => (typeof v === 'string' ? `${k}="${v}"` : typeof v === 'boolean' ? (v ? k : `${k}={false}`) : `${k}={${v}}`));
   return `<${def.title}${props.length ? ' ' + props.join(' ') : ''} />`;
+}
+
+/* ---------- export: CSS variables · W3C Design Tokens JSON · preset JSON (and reading them back) ---------- */
+
+export type ExportFormat = 'css' | 'tokens' | 'preset';
+export const exportFormats: { id: ExportFormat; label: string; file: string; mime: string }[] = [
+  { id: 'css', label: 'CSS 変数', file: 'nf-effects.css', mime: 'text/css' },
+  { id: 'tokens', label: 'Tokens JSON', file: 'nf-effects.tokens.json', mime: 'application/json' },
+  { id: 'preset', label: 'プリセット', file: 'nf-effect-preset.json', mime: 'application/json' },
+];
+
+const COLOR_VAR = '--nf-color-';
+/** Role → semantic CSS variable. */
+const roleVar = (role: string) => effectColorRoles[role as EffectColorRole];
+/** Role → token reference in tokens/semantic/color.json: --nf-color-primary-fill → {color.primary.fill}. */
+function roleRef(role: string): string {
+  const name = roleVar(role).slice(COLOR_VAR.length);
+  const path = name.endsWith('-on-fill') ? `${name.slice(0, -8)}.on-fill` : name.endsWith('-fill') ? `${name.slice(0, -5)}.fill` : name;
+  return `{color.${path}}`;
+}
+/** var(--nf-color-…) / {color.…} / role name → role. */
+function roleFrom(raw: string): string | undefined {
+  const s = raw.trim().replace(/^var\(\s*(.*?)\s*\)$/, '$1');
+  return (Object.keys(effectColorRoles) as EffectColorRole[]).find((r) => r === s || roleVar(r) === s || roleRef(r) === s);
+}
+
+/** Key of each slot: the effect name, with -2, -3 … when the same effect is on the stage again. */
+function slotKeys(slots: readonly Slot[]): string[] {
+  const seen: Record<string, number> = {};
+  return slots.map((s) => {
+    seen[s.effect] = (seen[s.effect] ?? 0) + 1;
+    return seen[s.effect] > 1 ? `${s.effect}-${seen[s.effect]}` : s.effect;
+  });
+}
+
+export function toCss(state: State): string {
+  const keys = slotKeys(state.slots);
+  const lines = state.slots.flatMap((slot, i) => {
+    const def = defOf(slot.effect);
+    return Object.entries(def.params).map(([k, spec]) => {
+      const v = slot.values[k];
+      return `  --nf-effect-${keys[i]}-${k}: ${spec.type === 'role' ? `var(${roleVar(String(v))})` : String(v)};`;
+    });
+  });
+  return `:root {\n  --nf-effect-backdrop: ${state.backdrop};\n  --nf-effect-surface: ${state.surface};\n${lines.join('\n')}\n}\n`;
+}
+
+export function toTokens(state: State): string {
+  const keys = slotKeys(state.slots);
+  const effect: Record<string, Record<string, unknown>> = {};
+  state.slots.forEach((slot, i) => {
+    const def = defOf(slot.effect);
+    effect[keys[i]] = Object.fromEntries(
+      Object.entries(def.params).map(([k, spec]) => {
+        const v = slot.values[k];
+        const base = { $description: spec.label };
+        if (spec.type === 'range') return [k, { $type: 'number', $value: v, ...base }];
+        if (spec.type === 'role') return [k, { $type: 'color', $value: roleRef(String(v)), ...base }];
+        // no W3C type for these: the value and its kind under $extensions
+        if (spec.type === 'motion') return [k, { $value: `{motion.${v}}`, ...base, $extensions: { 'nf.playground': { type: 'motion' } } }];
+        return [k, { $value: v, ...base, $extensions: { 'nf.playground': { type: 'boolean' } } }];
+      }),
+    );
+  });
+  const out = { $description: 'Nature Fusion effect values (Playground)', $extensions: { 'nf.playground': { backdrop: state.backdrop, surface: state.surface } }, effect };
+  return `${JSON.stringify(out, null, 2)}\n`;
+}
+
+/** Props of each effect that differ from its defaults (what the component needs). */
+export function toPreset(state: State): string {
+  const out = {
+    backdrop: state.backdrop,
+    surface: state.surface,
+    slots: state.slots.map((s) => ({ effect: s.effect, props: Object.fromEntries(changed(defOf(s.effect), s.values)) })),
+  };
+  return `${JSON.stringify(out, null, 2)}\n`;
+}
+
+export const exporters: Record<ExportFormat, (state: State) => string> = { css: toCss, tokens: toTokens, preset: toPreset };
+
+export type Imported = { state: State } | { error: string };
+
+const slotFrom = (name: string, raw: Record<string, unknown>): { slot: Slot } | { error: string } => {
+  const def = getEffectDefinition(name);
+  if (!def) return { error: `Effect「${name}」は使えない` };
+  const given: Partial<Values> = {};
+  for (const [k, spec] of Object.entries(def.params)) {
+    const v = raw[k];
+    if (v === undefined) continue;
+    if (typeof v === 'string' && spec.type === 'role') given[k] = roleFrom(v) ?? v;
+    else if (typeof v === 'string' && spec.type === 'motion') given[k] = /^\{motion\.(.+)\}$/.exec(v.trim())?.[1] ?? v;
+    else given[k] = v as Value;
+  }
+  const keys = Object.keys(raw);
+  if (keys.length && !keys.some((k) => k in def.params)) return { error: `「${name}」に使える項目がない（${keys.slice(0, 3).join('・')}）` };
+  return { slot: { effect: def.name, values: resolve(def, given) } };
+};
+const withBackdrop = (slots: Slot[], bg: unknown, on: unknown): State => ({
+  slots: slots.slice(0, MAX_PANES),
+  backdrop: typeof bg === 'string' && own(backdrops, bg) ? bg : initialState.backdrop,
+  surface: typeof on === 'string' && own(surfaces, on) ? on : initialState.surface,
+});
+
+/** Reads back any of the three formats (detected from the text). The error says where it failed. */
+export function fromExport(text: string): Imported {
+  const t = text.trim();
+  if (!t) return { error: '何も貼られていない' };
+  const done = (slots: Slot[], bg: unknown, on: unknown, none: string): Imported => (slots.length ? { state: withBackdrop(slots, bg, on) } : { error: none });
+  if (t.startsWith('{')) {
+    let json: Record<string, any>;
+    try {
+      json = JSON.parse(t);
+    } catch (e) {
+      const at = e instanceof Error ? /position (\d+)/.exec(e.message)?.[1] : undefined;
+      return { error: at ? `JSON として読めない（${t.slice(0, Number(at)).split('\n').length} 行目付近）` : 'JSON として読めない' };
+    }
+    const slots: Slot[] = [];
+    if (Array.isArray(json.slots)) {
+      for (const [i, s] of json.slots.entries()) {
+        if (!s || typeof s.effect !== 'string') return { error: `slots[${i}] に effect がない` };
+        const r = slotFrom(s.effect, s.props ?? s.values ?? {});
+        if ('error' in r) return r;
+        slots.push(r.slot);
+      }
+      return done(slots, json.backdrop, json.surface, 'slots が空');
+    }
+    if (json.effect && typeof json.effect === 'object') {
+      for (const [key, group] of Object.entries<any>(json.effect)) {
+        const r = slotFrom(key.replace(/-\d+$/, ''), Object.fromEntries(Object.entries(group ?? {}).map(([k, tok]: [string, any]) => [k, tok?.$value])));
+        if ('error' in r) return r;
+        slots.push(r.slot);
+      }
+      const ext = json.$extensions?.['nf.playground'] ?? {};
+      return done(slots, ext.backdrop, ext.surface, 'effect が空');
+    }
+    return { error: 'slots（プリセット）も effect（Tokens JSON）もない' };
+  }
+  // CSS: --nf-effect-<effect>[-N]-<param>: value;
+  const groups = new Map<string, Record<string, string>>();
+  let bg: string | undefined;
+  let on: string | undefined;
+  let found = false;
+  for (const m of t.matchAll(/--nf-effect-([a-z0-9-]+)\s*:\s*([^;}]+?)\s*(?=;|\}|$)/gm)) {
+    const [, key, value] = m;
+    found = true;
+    if (key === 'backdrop') bg = value;
+    else if (key === 'surface') on = value;
+    else {
+      const def = catalog.find((d) => key.startsWith(`${d.name}-`));
+      if (!def) return { error: `--nf-effect-${key} の Effect が使えない` };
+      const rest = key.slice(def.name.length + 1);
+      const n = /^(\d+)-(.+)$/.exec(rest);
+      const [id, param] = n ? [`${def.name}-${n[1]}`, n[2]] : [def.name, rest];
+      groups.set(id, { ...groups.get(id), [param]: value });
+    }
+  }
+  if (!found) return { error: '--nf-effect-… の変数も JSON も見つからない' };
+  const slots: Slot[] = [];
+  for (const [id, raw] of groups) {
+    const r = slotFrom(id.replace(/-\d+$/, ''), raw);
+    if ('error' in r) return r;
+    slots.push(r.slot);
+  }
+  return done(slots, bg, on, '--nf-effect-<effect>-<param> の変数がない');
 }

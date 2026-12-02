@@ -6,6 +6,7 @@ import mdx from '@mdx-js/rollup';
 import remarkGfm from 'remark-gfm';
 import remarkHeadingIds from './remarkHeadingIds';
 import mdxFrontmatter from './mdxFrontmatter';
+import searchIndex from './src/search/indexPlugin.mjs';
 import { fileURLToPath } from 'node:url';
 import { buildModeScript } from '../src/themes/modeScriptCore.ts';
 import { buildMotionScript } from '../src/components/MotionPreference/motionScriptCore.ts';
@@ -63,6 +64,7 @@ export default defineConfig({
     mdxFrontmatter(),
     { enforce: 'pre', ...mdx({ remarkPlugins: [remarkGfm, remarkHeadingIds] }) },
     thirdPartyLicenses(),
+    searchIndex(),
     react({ include: /\.(mdx|tsx?)$/ }),
     // Saved theme / mode / motion pause before first paint (see src/Appearance.tsx). Fixed-mode themes come from themeModes.
     {

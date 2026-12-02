@@ -505,3 +505,9 @@
 @media (max-width: 1023px) {
   .pg-workbench > .pg-works { order: 4; position: relative; z-index: 6; padding-top: var(--nf-space-2xs); background: var(--site-bg); }
 }
+
+/* ---------- export (CSS variables · tokens JSON · preset) ---------- */
+.pg-export { margin-top: var(--nf-space-2xs); }
+.pg-export__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-3xs); }
+.site-main .pg-export pre { max-height: calc(var(--pg-stage-sticky) * 0.8); overflow: auto; }
+@media (pointer: coarse) { .pg-export__download { min-width: 44px; min-height: 44px; } }

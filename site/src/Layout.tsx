@@ -5,6 +5,7 @@ import { anchorRedirects, DEMOS_AFTER, sectionHome, sectionOf, sections, type Se
 import { NatureTheme } from '@nf/themes';
 import { useAnchorLanding, VIEW_TRANSITION_ATTRIBUTE } from '@nf/motion';
 import { PageToc } from './PageToc';
+import { SiteSearch } from './search/SiteSearch';
 import { AppearancePopover, ModeSwitch, MotionSwitch, SwitchWithoutTransition, ThemeSwitch, useAppearance } from './Appearance';
 
 /** Top-level links of the bar, in the order of the hierarchy (nav.ts). Playground sits apart, on the right. */
@@ -171,6 +172,7 @@ export function Layout() {
             <Link to="/" className="site-logo">
               Nature Fusion <span>Design System</span>
             </Link>
+            <SiteSearch />
             <button
               ref={menuButtonRef}
               type="button"

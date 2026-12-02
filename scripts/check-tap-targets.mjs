@@ -57,6 +57,7 @@ const paths = [...new Set([...STANDALONE, ...[...navSrc.matchAll(/\{ path: '(\/[
 // contains `text`; `focus` = focus it instead of a click (Tooltip)
 const OPEN = [
   { page: '/components/button', name: 'site menu', trigger: '.site-menu-button' },
+  { page: '/components/button', name: 'Site search', trigger: '.site-search__trigger', text: '' },
   { page: '/components/dialog', name: 'Dialog', trigger: '.site-main .nf-button', text: '予約を確定' },
   { page: '/components/dialog', name: 'ConfirmDialog', trigger: '.site-main .nf-button', text: '削除' },
   { page: '/components/sheet', name: 'Sheet', trigger: '.site-main .nf-button', text: '詳細を見る' },
