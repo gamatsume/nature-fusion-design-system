@@ -820,7 +820,7 @@ const workThumbs: Record<string, ReactNode> = {
 const stageRules: [LabStage, string, string][] = [
   ['trial', '自然の観察から作った見本。観察と、そこから取り出した言葉がある。まだ配布しない', '配布物（dist）の外'],
   ['beta', '配布して使える。ページに観察ノート（観察 → 言葉 → 値）がある。重ねても本文が読め、動きを止める設定で止まる', 'check:effects（本文 4.5:1）、reduced-motion・一時停止'],
-  ['default', 'Theme がいつも使う。Theme の既定の Effect か、Theme の動きの値になっている', 'defineTheme の effect か Theme の motion のトークン。check:effects・check:theme-nesting。Moss の値はオーナーの見た目の確認'],
+  ['default', 'Theme がいつも使う。Theme の既定の Effect か、Theme の動きの値になっている', 'defineTheme の effect か Theme の motion のトークン。check:effects・check:theme-nesting。Moss の値は見た目の確認'],
 ];
 
 function LabSection() {

@@ -274,7 +274,7 @@ export function BubbleNet() {
               <th scope="row">作者</th>
               <td>
                 <a href={AUTHOR_URL}>Koon Katakuri</a>
-                （このデザインシステムのオーナー）
+                （このデザインシステムの作者）
               </td>
             </tr>
             <tr>

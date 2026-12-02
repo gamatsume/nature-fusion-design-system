@@ -8,7 +8,7 @@
 //          (href="/…" in the rendered pages outside live examples, and ](/…) in the .mdx sources) reaches a
 //          route or a redirect to one (nav.ts redirects / anchorRedirects); #id must exist on a docs page
 //   Old anchors: every h2 / h3 id of 0.1.0 (scripts/anchors-0.1.0.json) still resolves (in place or redirected)
-//   Component / Effect pages: aliases, revision, updated set in the frontmatter; component pages: 根拠 with a 参考 line
+//   Component / Effect pages: aliases, revision, updated set in the frontmatter; component pages: a 根拠 section (a 参考 line only when it names a source)
 //   Inheritance: every page sets principles and from (frontmatter / routeMeta); from must name an existing page
 //
 // Exits 1 when a page throws. Run: npm run check:pages
@@ -167,13 +167,13 @@ try {
         else links.push([`${path} (from)`, to]);
       }
     }
-    // component pages: the「根拠」section ends with a「参考：」line (a source, or 参考：なし（このデザインシステムの判断）)
+    // component pages: a「根拠」section. A「参考：」line is optional and must name a source (no「参考：なし」)
     if (/^\/(components|dashboard)\/(?!overview$)/.test(path)) {
       const page = pages.find((p) => p.path === path);
       const src = page ? readFileSync(join(root, 'site/src/pages', `${path.slice(1)}.mdx`), 'utf8') : '';
       const section = src.match(/^### 根拠\n([\s\S]*?)(?=^## )/m)?.[1];
       if (!section) problems.push('no「### 根拠」section');
-      else if (!/^参考：/m.test(section)) problems.push('「根拠」has no「参考：」line');
+      else if (/^参考：なし/m.test(section)) problems.push('「根拠」has「参考：なし」(drop the line)');
     }
     // component and Effect pages: 別名・改訂 (frontmatter aliases / revision / updated)
     if (/^\/(components|dashboard|effects)\/(?!overview$)/.test(path)) {

@@ -13,10 +13,10 @@ import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTra
 - 動きは名前で指定する。時間・緩急・移動距離・始点と終点の影を個別に書かない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
 - 始点と終点は Elevation の影。`prefers-reduced-motion` では移動距離 0。
 - 目的は3つ：知らせる・つなぐ・表す（[名前と目的](#名前と目的)）。目的のない動きは足さない。
-- 時間：短い操作 = 5つの名前（Base 150〜250ms）、長い表現 = `swell` の倍数（× 3〜× 64）。Carbon の productive／expressive に当たる。
-- 振り付け：順番 = 読む順（上 → 下）、消えるものが先。時差は全体で `swell` の時間まで（Uber の Choreography）。
+- 時間：短い操作 = 5つの名前（Base 150〜250ms）、長い表現 = `swell` の倍数（× 3〜× 64）。
+- 振り付け：順番 = 読む順（上 → 下）、消えるものが先。時差は全体で `swell` の時間まで。
 - 表現的な動き（Effect の intro・Hero の入り・デモの見せ場）は1ページに1回。置く場所 = 最初の表示か、主要な操作の直後。
-- 同じものは消えて現れず、つながって動く（Uber の Continuity）。変わらない部分は動かさない。
+- 同じものは消えて現れず、つながって動く。変わらない部分は動かさない。
 
 ### 問い
 
@@ -143,7 +143,7 @@ Ocean の出（`settle`）は Base と同じく終わりで減速しない形。
   </NoteWords>
   <NoteValues>
     - [`settle`](#motion)：移動距離 4px（Moss 2px・Ocean 8px）、影 level1 → level0
-    - duration = 150ms（Moss 100ms・Ocean 300ms）、easing `in`（Ocean = [`in-terminal`](#終端速度の近似)。2026-12-01 に `in-out-gentle` から昇格。試作 = [Terminal](/playground/terminal)）
+    - duration = 150ms（Moss 100ms・Ocean 300ms）、easing `in`（Ocean = [`in-terminal`](#終端速度の近似)。試作 = [Terminal](/playground/terminal)）
   </NoteValues>
 </ObservationNote>
 

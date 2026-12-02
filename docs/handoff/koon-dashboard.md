@@ -278,10 +278,10 @@ Moss で詰めてよい最小の値を決め、下回る所を直した（Moss �
 |---|---|---|
 | AppHeader | `PageHeader` | リンク・道具に 44px の見えない範囲。題の行 → ナビの行 8 → 16px、ナビが折り返したときの行の間 4 → 16px、道具の間 6 → 16px |
 | Pager | `CardPager`・`HabitCard` | 前後のボタンに 44px の見えない範囲。選択欄は要素の高さ 44px（枠は 28px のまま）で、Pager の行が 16px 高くなる。前後と選択欄の間 4 → 8px（狭い Panel では選択欄の文字が早めに「…」になる） |
-| DateGrid（`onPickDay`） | `HabitCard` のカレンダー | 押せる DateGrid だけ、日の行の高さ 30 → 44px（Calendar と同じ。5行で +70px、6行で +84px。押せない DateGrid は変わらない）。押せる日の当たり = 自分のマス全体（行の中に収まる）。印は 24px のまま。凡例の「これから」は「数字だけ＝これからの日」 |
+| DateGrid（`onPickDay`） | `HabitCard` のカレンダー | 押せる DateGrid だけ、日の行の高さ 30 → 44px（Calendar と同じ。5行で +70px、6行で +84px（koon の sample-db、375px・タッチでの実測は +80px）。押せない DateGrid は変わらない）。押せる日の当たり = 自分のマス全体（行の中に収まる）。印は 24px のまま。凡例の「これから」は「数字だけ＝これからの日」 |
 | Button・ModeToggle・Tabs | 更新・モード・ビューの切り替え | 見えない範囲だけ。見た目は変わらない（Tabs は前から 44px） |
 | Link・Prose（文中のリンク） | NoteView・Checklist の中のリンク | リンクの箱を上下に広げる。リンクを含む項目の行 = 27px 以上 |
 | Panel の actions | 「予定を見る」など | 44px の見えない範囲。行の高さは変わらない |
 | Header | 使っていない | ドロワーの閉じるボタンがアイコン＋文字に（koon への影響なし） |
 
-- 確かめ方：koon のコピーに入れて 375px・タッチで撮って比べた。ホーム（習慣のカードは「今日」）の高さ +60px（AppHeader・Pager の行）。「推移」のカレンダーは 5行の月で +70px、6行の月で +84px（DateGrid の行）
+- 確かめ方：koon のコピーに入れて 375px・タッチで撮って比べた。ホーム（習慣のカードは「今日」）の高さ +60px（AppHeader・Pager の行）。「推移」のカレンダーは 5行の月で +70px、6行の月で +84px（DateGrid の行。koon が dist b0cbdec で測った実測は +80px）

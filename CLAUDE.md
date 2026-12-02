@@ -5,6 +5,7 @@ React + Base UI のデザインシステム。Nature, fused into design.
 ## 制作ルール
 
 - 文章は [WRITING_RULES.md](WRITING_RULES.md) に従う。
+- サイトを公開する前に、変えたページの文章をスキル `yomiyasu` で推敲する（[WRITING_RULES.md](WRITING_RULES.md) の「公開前の推敲」）。
 - ドキュメント・README・コメントを書いたら、完了前に以下を通す:
   1. `npm run lint:docs`（エラー0）
   2. `doc-checker` エージェントでレビュー → 指摘を反映

@@ -1,4 +1,4 @@
-// Mechanical checks for WRITING_RULES.md. Judgement calls (R1–R9) are left to the doc-checker agent.
+// Mechanical checks for WRITING_RULES.md. Judgement calls (R1–R10) are left to the doc-checker agent.
 //
 // Exception areas (WRITING_RULES.md「例外の場所」):
 //   narrative  frontmatter `voice: narrative` (only NARRATIVE_PAGES) → R2 / R5 / R6 not flagged

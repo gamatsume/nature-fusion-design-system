@@ -47,7 +47,7 @@ const errors = submits > 0 ? validate(values) : {};
 ## 原則
 
 - エラーは、色と文の両方で伝える。枠の色だけにしない（WCAG 1.4.1・3.3.1）。
-- 送信したら、まずまとめに連れて行く。まとめから各欄へ1回で戻れる。
+- 送信したら、まずまとめへフォーカスを移す。まとめから各欄へ1回で移れる。
 - 同じエラーは、まとめと欄の下で同じ言葉にする。
 
 参考：[GOV.UK Error summary](https://design-system.service.gov.uk/components/error-summary/)・[WAI Tutorials: Form validation](https://www.w3.org/WAI/tutorials/forms/notifications/)

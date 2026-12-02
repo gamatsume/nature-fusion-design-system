@@ -711,7 +711,7 @@ export default function Kokeniwa() {
             }
             editing={editing}
           />
-          <p className="kokeniwa__note">表示しているのは架空のデータで、団体・人物の名前はすべて架空です。週は月曜始まり（手帳の週の区切り）。並び順はこのブラウザに保存。Nature Fusion Design System のデモ。</p>
+          <p className="kokeniwa__note">データと、団体・人物の名前はすべて架空です。週は月曜始まり（手帳の週の区切り）。並び順はこのブラウザに保存。Nature Fusion Design System のデモ。</p>
         </main>
       </div>
       </ToastProvider>

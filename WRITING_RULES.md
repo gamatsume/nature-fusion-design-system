@@ -26,15 +26,20 @@ R2 の補足：用途（いつ・どこで使うか）は理由ではなく定�
 | R7 | 図・表・コードで分かることを文章で繰り返さない | 表の内容を本文でも列挙する | 表のみ |
 | R8 | 準備中は「準備中」だけ。予定の説明を書かない | カラーパレットとセマンティックカラーを定義予定です。 | 準備中 |
 | R9 | 内部メモを書かない — 出典（M3 等）・算出方法・内部データ形式・制作上の都合 | M3 のカラーロール。値は `{ light, dark }`（Figma Variables のモードと 1:1）。 | （削除） |
+| R10 | 使う人・見る人に要らないことを書かない — 制作の体制（担当・AI の役割・レビューの手順）、画像の作り方、リンクも中身もない出典の言及。例外の場所でも外さない（R9 の外れる例外の場所でも、リンクのない出典の括弧は書かない） | 制作は役割ごとに別の AI が担当する。 | （削除） |
+
+## 公開前の推敲
+
+サイトを公開する前（`release:dist` と本番への反映の前）に、変えたページの文章をスキル `yomiyasu` で推敲する。推敲は意味・条件・数値を変えない。推敲のあとで `npm run lint:docs` を通す。
 
 ## 例外の場所
 
 | 場所 | 判定（lint と doc-checker で共通） | 外す規則 | 残る規則 |
 |---|---|---|---|
-| About・原則のページ | MDX の frontmatter `voice: narrative`。置けるページ = `principles/about.mdx`・`principles/overview.mdx`（`scripts/lint-docs.mjs` の `NARRATIVE_PAGES`）。ほかのページに置くと lint のエラー | R2・R9（根拠・出典を書いてよい）、R5（です・ます可）、R6 | R1・R3・R4・R7・R8 |
-| 観察ノート（由来） | Theme・Effect・Motion・Material のページ（`themes/*.mdx`・`effects/*.mdx`・`styles/motion.mdx`・`styles/material.mdx`）の `<ObservationNote>` の中、または見出し「由来」の節（次の同じ階層以上の見出しまで） | R2・R9（由来・根拠・出典を書いてよい） | R5（常体）・R6 ほか |
-| 分野の原則 | Style・アイコンのページ（`styles/*.mdx`・`icons.mdx`）と、Effects・Components・Dashboard・Themes の overview、Assets（`assets/logo.mdx`）、Guidelines（`guides/*.mdx`）の見出し「原則」の節（中の「問い」を含む）。Demos の原則は `site/src/demos/DemosIndex.tsx`（lint の対象外） | R2・R9 | R5・R6 ほか |
-| 部品ページの根拠 | 部品ページ（`components/*.mdx`・`dashboard/*.mdx`。overview を除く）の見出し「根拠」の節 | R2・R9（根拠・参考にした DS の URL を書いてよい） | R5・R6 ほか |
+| About・原則のページ | MDX の frontmatter `voice: narrative`。置けるページ = `principles/about.mdx`・`principles/overview.mdx`（`scripts/lint-docs.mjs` の `NARRATIVE_PAGES`）。ほかのページに置くと lint のエラー | R2・R9（根拠・出典を書いてよい）、R5（です・ます可）、R6 | R1・R3・R4・R7・R8・R10 |
+| 観察ノート（由来） | Theme・Effect・Motion・Material のページ（`themes/*.mdx`・`effects/*.mdx`・`styles/motion.mdx`・`styles/material.mdx`）の `<ObservationNote>` の中、または見出し「由来」の節（次の同じ階層以上の見出しまで） | R2・R9（由来・根拠・出典を書いてよい） | R5（常体）・R6・R10 ほか |
+| 分野の原則 | Style・アイコンのページ（`styles/*.mdx`・`icons.mdx`）と、Effects・Components・Dashboard・Themes の overview、Assets（`assets/logo.mdx`）、Guidelines（`guides/*.mdx`）の見出し「原則」の節（中の「問い」を含む）。Demos の原則は `site/src/demos/DemosIndex.tsx`（lint の対象外） | R2・R9 | R5・R6・R10 ほか |
+| 部品ページの根拠 | 部品ページ（`components/*.mdx`・`dashboard/*.mdx`。overview を除く）の見出し「根拠」の節 | R2・R9（根拠・参考にした DS の URL を書いてよい） | R5・R6・R10 ほか |
 
 ```mdx
 ---
@@ -88,4 +93,4 @@ voice: narrative
 ## チェック
 
 1. `npm run lint:docs` — 機械チェック（禁止表現、リード文の長さ、文の長さ、`voice: narrative` の置き場所）。最初に例外の内外の検出を自己テスト
-2. `doc-checker` エージェント — R1〜R9 の判定（機械で拾えないもの）。例外の場所は同じ判定で外す
+2. `doc-checker` エージェント — R1〜R10 の判定（機械で拾えないもの）。例外の場所は同じ判定で外す
