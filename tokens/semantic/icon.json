@@ -1,0 +1,9 @@
+{
+  "$description": "Icons (src/icons). weight = the text weight the default icon stroke follows: 400–500 → regular, 600–700 → semibold (stroke table in src/icons/Icon.tsx). Follows the theme's body text.",
+  "icon": {
+    "weight": {
+      "$type": "fontWeight",
+      "$value": "{typescale.body-md.weight}"
+    }
+  }
+}

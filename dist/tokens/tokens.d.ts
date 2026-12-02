@@ -720,6 +720,9 @@ export declare const tokens: {
         };
         readonly "max-width": "1200px";
     };
+    readonly icon: {
+        readonly weight: 400;
+    };
     readonly layer: {
         readonly sticky: 40;
         readonly header: 50;
@@ -1765,6 +1768,34 @@ export declare const themeTokens: {
             readonly card: "24px";
             readonly drawer: "24px";
         };
+        readonly typescale: {
+            readonly headline: {
+                readonly size: {
+                    readonly sp: "24px";
+                    readonly tablet: "40px";
+                    readonly pc: "40px";
+                    readonly wide: "40px";
+                };
+                readonly weight: 500;
+            };
+            readonly "headline-sm": {
+                readonly size: {
+                    readonly sp: "24px";
+                    readonly tablet: "40px";
+                    readonly pc: "40px";
+                    readonly wide: "40px";
+                };
+                readonly weight: 500;
+            };
+            readonly "body-md": {
+                readonly size: {
+                    readonly sp: "16px";
+                    readonly tablet: "18px";
+                    readonly pc: "18px";
+                    readonly wide: "18px";
+                };
+            };
+        };
         /** @deprecated V1 alias of `themeTokens.ocean.material.blur`. Removed in V2. */
         readonly component: {
             readonly "header-blur": "20px";
@@ -1891,6 +1922,9 @@ export declare const vars: {
         readonly gutter: "var(--nf-grid-gutter)";
         readonly margin: "var(--nf-grid-margin)";
         readonly "max-width": "var(--nf-grid-max-width)";
+    };
+    readonly icon: {
+        readonly weight: "var(--nf-icon-weight)";
     };
     readonly layer: {
         readonly sticky: "var(--nf-layer-sticky)";
@@ -3052,9 +3086,9 @@ export declare const tailwindTokens: readonly [{
         readonly moss: "24px";
         readonly ocean: {
             readonly sp: "24px";
-            readonly tablet: "32px";
-            readonly pc: "32px";
-            readonly wide: "32px";
+            readonly tablet: "40px";
+            readonly pc: "40px";
+            readonly wide: "40px";
         };
     };
 }, {
@@ -3073,7 +3107,7 @@ export declare const tailwindTokens: readonly [{
     readonly values: {
         readonly base: 700;
         readonly moss: 600;
-        readonly ocean: 700;
+        readonly ocean: 500;
     };
 }, {
     readonly name: "--text-nf-headline-sm";
@@ -3089,9 +3123,9 @@ export declare const tailwindTokens: readonly [{
         readonly moss: "20px";
         readonly ocean: {
             readonly sp: "24px";
-            readonly tablet: "32px";
-            readonly pc: "32px";
-            readonly wide: "32px";
+            readonly tablet: "40px";
+            readonly pc: "40px";
+            readonly wide: "40px";
         };
     };
 }, {
@@ -3110,7 +3144,7 @@ export declare const tailwindTokens: readonly [{
     readonly values: {
         readonly base: 700;
         readonly moss: 600;
-        readonly ocean: 700;
+        readonly ocean: 500;
     };
 }, {
     readonly name: "--text-nf-title-xl";
@@ -3274,7 +3308,12 @@ export declare const tailwindTokens: readonly [{
     readonly values: {
         readonly base: "16px";
         readonly moss: "14px";
-        readonly ocean: "16px";
+        readonly ocean: {
+            readonly sp: "16px";
+            readonly tablet: "18px";
+            readonly pc: "18px";
+            readonly wide: "18px";
+        };
     };
 }, {
     readonly name: "--text-nf-body-md--line-height";

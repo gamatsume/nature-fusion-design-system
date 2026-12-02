@@ -1,4 +1,4 @@
-import { p as e } from "./registry-DpzPSRzh.js";
+import { p as e } from "./registry-MBGx-iD-.js";
 // src/themes/modeScriptCore.ts
 function t(e, { storageKey: t = "nf-mode", legacyStorageKey: n, resolveSystem: r = !0, theme: i, themeStorageKey: a } = {}) {
 	let o = Object.keys(e), s = Object.fromEntries(o.filter((t) => e[t].length === 1).map((t) => [t, e[t][0]])), c = (e) => JSON.stringify(e ?? null);

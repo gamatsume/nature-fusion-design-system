@@ -5,9 +5,11 @@ export type RevealProps<E extends ElementType = 'div'> = {
     /** Element to render. Default: div. */
     as?: E;
     className?: string;
+    /** Position in a staggered group (0 = no delay). Each step delays by Motion `shimmer` ÷ 3, at most 5 steps. */
+    stagger?: number;
 } & Omit<ComponentPropsWithoutRef<E>, 'as' | 'className'>;
 /**
  * Rises into view (motion: surface) the first time it scrolls into view. prefers-reduced-motion, the page's motion pause
- * (<html data-motion="paused">), no JavaScript, or no IntersectionObserver: shown at once.
+ * (<html data-motion="paused">), no JavaScript, or no IntersectionObserver: shown at once, without the stagger delay.
  */
-export declare function Reveal<E extends ElementType = 'div'>({ as, className, ...props }: RevealProps<E>): import('react').JSX.Element;
+export declare function Reveal<E extends ElementType = 'div'>({ as, className, stagger, style, ...props }: RevealProps<E>): import('react').JSX.Element;
