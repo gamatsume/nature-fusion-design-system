@@ -17,6 +17,12 @@
   background: color-mix(in srgb, var(--nf-color-surface-fill) var(--nf-material-opacity), transparent);
   backdrop-filter: blur(var(--nf-material-blur));
   box-shadow: var(--nf-material-edge);
+  background-image: var(--nf-material-grain);
+}
+/* grain off: reduced transparency, print */
+@media (prefers-reduced-transparency: reduce), print {
+  .nf-header[data-variant='ocean'],
+  .nf-header[data-material] { background-image: none; }
 }
 .nf-header__inner {
   display: flex; align-items: center; gap: var(--nf-space-component-l);

@@ -15,6 +15,7 @@ import { MaterialTable, MaterialSample } from '../../docs/material';
 - 光の当たる側の縁だけを明るくする。向きは影と同じ [`--nf-light-angle`](/styles/light#向き)。
 - ぼかし・透明度・縁の光は Theme の情景から決める（[原則 1](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)）。部品は名前だけを指定する（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
 - 透明度の下限：背後が最も濃い内容でも、帯の上の本文 7:1・補足とリンク 4.5:1。
+- 粒（`grain`）は無地の面だけ（Toast・Alert など tone の面には乗せない）。`prefers-reduced-transparency: reduce` と印刷で外す。
 - 最も濃い内容 = 本文の色・`inverse-surface`・`primary` の面。
 
 ### 問い
@@ -32,12 +33,13 @@ import { MaterialTable, MaterialSample } from '../../docs/material';
 
 | 場所 | 素材 | 部品の指定 |
 |---|---|---|
-| [Header](/components/header)（ocean） | 帯 | 常に |
-| [Header](/components/header)（standard） | 帯 | `material` |
-| [AppHeader](/dashboard/app-header) | 帯 | `sticky` ＋ `material`。既定は不透明 |
+| [Header](/components/header)（ocean） | 帯・粒 | 常に |
+| [Header](/components/header)（standard） | 帯・粒 | `material` |
+| [AppHeader](/dashboard/app-header) | 帯・粒 | `sticky` ＋ `material`。既定は不透明 |
 | [Dialog](/components/dialog)・Header のドロワーの幕 | 幕のぼかし | 常に |
+| [Dialog](/components/dialog)・[Sheet](/components/sheet) の面 | 粒 | 常に |
 | Sheet・Toast・Popover | 帯 | 使ってよい（未使用） |
-| サイトのヘッダー | 帯 | 常に |
+| サイトのヘッダー | 帯・粒 | 常に |
 | Card・Panel・Table・Prose・ページの地 | — | 使わない |
 
 ```css
@@ -45,6 +47,10 @@ import { MaterialTable, MaterialSample } from '../../docs/material';
   background: color-mix(in srgb, var(--nf-color-surface-fill) var(--nf-material-opacity), transparent);
   backdrop-filter: blur(var(--nf-material-blur));
   box-shadow: var(--nf-material-edge);
+  background-image: var(--nf-material-grain);
+}
+@media (prefers-reduced-transparency: reduce), print {
+  .bar { background-image: none; }
 }
 .scrim {
   background: color-mix(in srgb, var(--nf-color-scrim) var(--nf-opacity-scrim), transparent);
@@ -61,11 +67,12 @@ import { MaterialTable, MaterialSample } from '../../docs/material';
     <NoteItem id="obs-material-base">障子の和紙越しの朝の光。向こうの形は輪郭だけが残り、紙の縁が白く光る。</NoteItem>
   </NoteObservation>
   <NoteWords>
-    薄い・輪郭だけ・縁が光る。向こうの色は透かし、形はぼかす。
+    薄い・輪郭だけ・縁が光る。向こうの色は透かし、形はぼかし、面には紙の目が残る。
   </NoteWords>
   <NoteValues>
     - [`--nf-material-blur`](#material) = 12px、[`--nf-material-opacity`](#material) = 86%（L）/ 80%（D）
     - [`--nf-material-edge-color`](#material) = white（L）/ `surface-on-fill` 22%（D）、[`--nf-material-scrim-blur`](#material) = 2px
+    - [`--nf-material-grain`](#material) = 紙：横に長い目（`baseFrequency` 0.35 / 0.9）
   </NoteValues>
 </ObservationNote>
 
@@ -81,6 +88,7 @@ import { MaterialTable, MaterialSample } from '../../docs/material';
   <NoteValues>
     - [`--nf-material-blur`](#material) = 8px、[`--nf-material-opacity`](#material) = 92%
     - [`--nf-material-edge-color`](#material) = white（L）/ `surface-on-fill` 14%（D）、[`--nf-material-scrim-blur`](#material) = 4px
+    - [`--nf-material-grain`](#material) = 霧：細かく均一な粒（`baseFrequency` 1.2）
   </NoteValues>
 </ObservationNote>
 
@@ -97,5 +105,6 @@ import { MaterialTable, MaterialSample } from '../../docs/material';
     - [`--nf-material-blur`](#material) = 20px、[`--nf-material-opacity`](#material) = 78%
     - [`--nf-material-edge-color`](#material) = `tertiary-fill` 36%、[`--nf-material-scrim-blur`](#material) = 6px
     - 縁の向き = [`--nf-light-angle`](/styles/light#向き) 8deg（ほぼ上の縁だけ）
+    - [`--nf-material-grain`](#material) = 砂：まばらな粒（`baseFrequency` 0.8）← [水に沈む砂粒](/styles/motion#obs-settle-water)
   </NoteValues>
 </ObservationNote>

@@ -6,6 +6,7 @@ import './site.css';
 import { pages, redirects } from './nav';
 import { Layout } from './Layout';
 import { Home } from './Home';
+import { NotFound } from './NotFound';
 import { mdxComponents, PageMetaContext } from './docs';
 import { DemosIndex } from './demos/DemosIndex';
 import { DemoLoading, type DemoLayout } from './demos/DemoLoading';
@@ -104,7 +105,7 @@ const router = createBrowserRouter(
             </Suspense>
           ),
         },
-        { path: '*', element: <p>ページが見つかりません。</p> },
+        { path: '*', element: <NotFound /> },
       ],
     },
     // Demos: full screen, outside the docs layout

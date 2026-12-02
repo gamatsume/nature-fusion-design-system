@@ -582,6 +582,7 @@
   --nf-material-opacity: 86%;
   --nf-material-edge-color: var(--nf-ref-color-white);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 var(--nf-ref-color-white);
+  --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.112 0 0 0 -0.032'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0 0 0 -0.04'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
   --nf-motion-surface-to: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
   --nf-motion-swell-to: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
   --nf-motion-settle-from: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
@@ -651,6 +652,7 @@
   --nf-material-opacity: 80%;
   --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
+  --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.078 0 0 0 -0.022'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.098 0 0 0 -0.028'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
   --nf-motion-surface-to: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
   --nf-motion-swell-to: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
   --nf-motion-settle-from: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
@@ -721,6 +723,7 @@
     --nf-material-opacity: 80%;
     --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
+    --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.078 0 0 0 -0.022'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.098 0 0 0 -0.028'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
     --nf-motion-surface-to: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
     --nf-motion-swell-to: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
     --nf-motion-settle-from: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
@@ -849,6 +852,7 @@
   --nf-material-opacity: 86%;
   --nf-material-edge-color: var(--nf-ref-color-white);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 var(--nf-ref-color-white);
+  --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.112 0 0 0 -0.032'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0 0 0 -0.04'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
   --nf-material-scrim-blur: 2px;
   --nf-motion-shimmer-duration: var(--nf-ref-duration-150);
   --nf-motion-surface-duration: var(--nf-ref-duration-200);
@@ -1062,6 +1066,7 @@
   --nf-material-opacity: 86%;
   --nf-material-edge-color: var(--nf-ref-color-white);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 var(--nf-ref-color-white);
+  --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.112 0 0 0 -0.032'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0 0 0 -0.04'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
   --nf-motion-surface-to: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
   --nf-motion-swell-to: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
   --nf-motion-settle-from: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
@@ -1134,6 +1139,7 @@
   --nf-material-opacity: 80%;
   --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
+  --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.078 0 0 0 -0.022'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.098 0 0 0 -0.028'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
   --nf-motion-surface-to: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
   --nf-motion-swell-to: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
   --nf-motion-settle-from: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
@@ -1204,6 +1210,7 @@
     --nf-material-opacity: 86%;
     --nf-material-edge-color: var(--nf-ref-color-white);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 var(--nf-ref-color-white);
+    --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.112 0 0 0 -0.032'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0 0 0 -0.04'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
     --nf-motion-surface-to: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
     --nf-motion-swell-to: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
     --nf-motion-settle-from: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
@@ -1275,6 +1282,7 @@
     --nf-material-opacity: 80%;
     --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
+    --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.078 0 0 0 -0.022'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.098 0 0 0 -0.028'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
     --nf-motion-surface-to: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
     --nf-motion-swell-to: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
     --nf-motion-settle-from: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
@@ -1347,6 +1355,7 @@
     --nf-material-opacity: 80%;
     --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
+    --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.078 0 0 0 -0.022'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.098 0 0 0 -0.028'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
     --nf-motion-surface-to: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
     --nf-motion-swell-to: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
     --nf-motion-settle-from: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
@@ -1424,6 +1433,7 @@
   --nf-material-opacity: 92%;
   --nf-material-edge-color: var(--nf-ref-color-white);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 var(--nf-ref-color-white);
+  --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0 0 0 -0.016'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0 0 0 -0.02'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
   --nf-material-scrim-blur: 4px;
   --nf-motion-shimmer-duration: var(--nf-ref-duration-100);
   --nf-motion-surface-duration: var(--nf-ref-duration-150);
@@ -1613,6 +1623,7 @@
   --nf-material-opacity: 92%;
   --nf-material-edge-color: var(--nf-ref-color-white);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 var(--nf-ref-color-white);
+  --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0 0 0 -0.016'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0 0 0 -0.02'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
   --nf-motion-surface-to: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
   --nf-motion-swell-to: 4px 7px 32px color-mix(in srgb, var(--nf-ref-color-black) 12%, transparent);
   --nf-motion-settle-from: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
@@ -1685,6 +1696,7 @@
   --nf-material-opacity: 92%;
   --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 14%, transparent);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 14%, transparent);
+  --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.072 0 0 0 -0.014'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.09 0 0 0 -0.018'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
   --nf-motion-surface-to: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 28.8%, transparent);
   --nf-motion-swell-to: 4px 7px 32px color-mix(in srgb, var(--nf-ref-color-black) 38.4%, transparent);
   --nf-motion-settle-from: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 28.8%, transparent);
@@ -1755,6 +1767,7 @@
     --nf-material-opacity: 92%;
     --nf-material-edge-color: var(--nf-ref-color-white);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 var(--nf-ref-color-white);
+    --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0 0 0 -0.016'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0 0 0 -0.02'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
     --nf-motion-surface-to: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
     --nf-motion-swell-to: 4px 7px 32px color-mix(in srgb, var(--nf-ref-color-black) 12%, transparent);
     --nf-motion-settle-from: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
@@ -1826,6 +1839,7 @@
     --nf-material-opacity: 92%;
     --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 14%, transparent);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 14%, transparent);
+    --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.072 0 0 0 -0.014'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.09 0 0 0 -0.018'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
     --nf-motion-surface-to: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 28.8%, transparent);
     --nf-motion-swell-to: 4px 7px 32px color-mix(in srgb, var(--nf-ref-color-black) 38.4%, transparent);
     --nf-motion-settle-from: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 28.8%, transparent);
@@ -1898,6 +1912,7 @@
     --nf-material-opacity: 92%;
     --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 14%, transparent);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 14%, transparent);
+    --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.072 0 0 0 -0.014'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.09 0 0 0 -0.018'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
     --nf-motion-surface-to: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 28.8%, transparent);
     --nf-motion-swell-to: 4px 7px 32px color-mix(in srgb, var(--nf-ref-color-black) 38.4%, transparent);
     --nf-motion-settle-from: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 28.8%, transparent);
@@ -1978,6 +1993,7 @@
   --nf-material-opacity: 78%;
   --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-190-85) 36%, transparent);
   --nf-material-edge: inset calc(sin(8deg) * 1px) calc(cos(8deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-190-85) 36%, transparent);
+  --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.202 0 0 0 -0.112'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.252 0 0 0 -0.14'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
   --nf-material-scrim-blur: 6px;
   --nf-motion-shimmer-duration: var(--nf-ref-duration-200);
   --nf-motion-surface-duration: var(--nf-ref-duration-400);
@@ -2125,6 +2141,7 @@
     --nf-material-opacity: 78%;
     --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-190-85) 36%, transparent);
     --nf-material-edge: inset calc(sin(8deg) * 1px) calc(cos(8deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-190-85) 36%, transparent);
+    --nf-material-grain: image-set(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.202 0 0 0 -0.112'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E") 1x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.252 0 0 0 -0.14'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E") 2x);
     --nf-motion-surface-to: 1px 4px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
     --nf-motion-swell-to: 1px 10px 60px color-mix(in srgb, var(--nf-ref-color-black) 36.4%, transparent);
     --nf-motion-settle-from: 1px 4px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);

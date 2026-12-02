@@ -20,8 +20,8 @@
 [data-scene] {
   /* entrance unit */
   --scene-u: var(--nf-motion-swell-duration);
-  /* the page under the scene picks up a few % of its light */
-  --scene-ground: color-mix(in oklab, var(--site-bg), var(--nf-color-scene-light) 4%);
+  /* the page under the scene picks up a few % of its light (--site-bg already has 3%: about 4% in all) */
+  --scene-ground: color-mix(in oklab, var(--site-bg), var(--nf-color-scene-light) 1%);
 }
 /* heavy water: a longer unit, still under 5s in all */
 [data-scene='ocean'] { --scene-u: calc(var(--nf-motion-swell-duration) * 0.5); }

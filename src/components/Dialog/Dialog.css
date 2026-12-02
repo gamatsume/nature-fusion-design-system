@@ -19,12 +19,17 @@
   padding: var(--nf-space-component-xl);
   background: var(--nf-color-surface-overlay-fill); color: var(--nf-color-surface-overlay-on-fill);
   border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-l);
+  background-image: var(--nf-material-grain);
   box-shadow: var(--nf-motion-swell-to);
   font-family: var(--nf-font-family-base);
   /* swell: rises into place while its shadow grows; settle: sinks away */
   transition-property: opacity, transform, box-shadow;
   transition-duration: var(--nf-motion-swell-duration);
   transition-timing-function: var(--nf-motion-swell-easing);
+}
+/* grain off: reduced transparency, print */
+@media (prefers-reduced-transparency: reduce), print {
+  .nf-dialog__popup { background-image: none; }
 }
 .nf-dialog__popup[data-starting-style] {
   opacity: 0; transform: translateY(var(--nf-motion-swell-distance)); box-shadow: var(--nf-motion-swell-from);

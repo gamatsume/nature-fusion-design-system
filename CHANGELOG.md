@@ -14,6 +14,14 @@
 ## Unreleased
 
 ### 追加
+- 素材の粒 `--nf-material-grain`（Base = 紙・Moss = 霧・Ocean = 砂）
+  - ノイズのタイル。不透明度 = 平均 3% 以下、1x の画面 = 0.8 倍
+  - 使う面：Header（`material`・ocean）・AppHeader（`sticky` ＋ `material`）・Dialog・Sheet
+  - `prefers-reduced-transparency: reduce`・印刷で外れる
+  - 見た目の変更：Dialog・Sheet の面に既定で粒（Moss = 霧の細かい粒）。外す = `--nf-material-grain: none`
+  - Header（standard）・AppHeader は `material` なしなら不透明・粒なし。Toast（tone の面）は粒なし
+  - サイトの地 `--site-bg` に `scene-light` 3%
+- 404：Layout のまま、季節の一行（4行）とホーム・Components への戻り先、検索の ⌘K。`/demos/*`・`/components/*` の未知の URL も同じ。声の規則を WRITING_RULES.md に追加
 - Ocean の文字に情景の差：見出しを大きく・静かに、本文を大きく（由来 = Ocean の観察「深い・静か」「大きい」）
   - 値の変更：Ocean の `--nf-typescale-headline-size` = 32px → 40px（tablet 以上。SP は 24px のまま）、`--nf-typescale-headline-weight` = 700 → 500、`--nf-typescale-headline-sm-size` = 32px → 40px（tablet 以上）・`--nf-typescale-headline-sm-weight` = 700 → 500、`--nf-typescale-body-md-size` = 16px → 18px（tablet 以上）
 - アイコンの線を Theme の本文の太さに連動：トークン `--nf-icon-weight`（= `--nf-typescale-body-md-weight`）。`weight` を渡さないアイコンが従う（400–500 → regular、600–700 → semibold）。現在の3 Theme は 400 で、見た目は変わらない

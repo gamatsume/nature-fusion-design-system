@@ -2,7 +2,8 @@
  * Docs site styles. Built on NF semantic tokens.
  */
 :root {
-  --site-bg: var(--nf-color-surface-container-low-fill);
+  /* page ground: the scene's light, 3% (themeScene.css --scene-ground adds 4% more at the top of Theme pages) */
+  --site-bg: color-mix(in oklab, var(--nf-color-surface-container-low-fill), var(--nf-color-scene-light) 3%);
   --site-surface: var(--nf-color-surface-fill);
   --site-text: var(--nf-color-surface-on-fill);
   --site-muted: var(--nf-color-on-surface-variant);
@@ -20,13 +21,13 @@
 }
 /* Dark: page = surface (flat, separated by borders); code = container instead of inverse */
 [data-mode='dark'] {
-  --site-bg: var(--nf-color-surface-fill);
+  --site-bg: color-mix(in oklab, var(--nf-color-surface-fill), var(--nf-color-scene-light) 3%);
   --site-code-bg: var(--nf-color-surface-container-low-fill);
   --site-code-text: var(--nf-color-surface-container-low-on-fill);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode='light']) {
-    --site-bg: var(--nf-color-surface-fill);
+    --site-bg: color-mix(in oklab, var(--nf-color-surface-fill), var(--nf-color-scene-light) 3%);
     --site-code-bg: var(--nf-color-surface-container-low-fill);
     --site-code-text: var(--nf-color-surface-container-low-on-fill);
   }
@@ -69,8 +70,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   background: color-mix(in srgb, var(--site-surface) var(--nf-material-opacity), transparent);
   backdrop-filter: blur(var(--nf-material-blur));
   box-shadow: var(--nf-material-edge);
+  background-image: var(--nf-material-grain);
   border-bottom: 1px solid var(--site-border);
 }
+@media (prefers-reduced-transparency: reduce), print { .site-header { background-image: none; } }
 .site-logo {
   flex-shrink: 0;
   color: var(--site-text); text-decoration: none; font-weight: 700;

@@ -5,11 +5,15 @@ import './material.css';
 
 type MaterialName = keyof typeof tokens.material;
 
+/** grain: the kind of each theme's grain */
+const grainName: Record<ThemeName, string> = { base: '紙', moss: '霧', ocean: '砂' };
+
 const materialDef: Record<MaterialName, string> = {
   blur: '帯の背景のぼかし（backdrop-filter）',
   opacity: '帯の面（surface）の割合。残り = 背後',
   'edge-color': '光の縁の色',
   edge: '光の縁：光の来る側の内側 1px（`box-shadow`）。表の値 = 光の向き',
+  grain: '面の粒（`background-image`。フラクタルノイズのタイル、不透明度 = 平均 3% 以下、1x の画面 = 0.8 倍）。無地の面だけ。表の見本 = 8倍の濃さ',
   'scrim-blur': 'モーダルの幕の背景のぼかし',
 };
 
@@ -23,6 +27,17 @@ export function MaterialTable() {
   const names = Object.keys(materialDef) as MaterialName[];
   const cell = (theme: ThemeName, name: MaterialName) => {
     const ms = themeModes[theme] as readonly Mode[];
+    if (name === 'grain')
+      return (
+        <span className="doc-material__grain">
+          {ms.map((m) => (
+            <NatureTheme key={m} theme={theme} mode={m} scope="element" className="doc-material__grain-swatch">
+              <span aria-hidden="true" />
+            </NatureTheme>
+          ))}
+          {grainName[theme]}
+        </span>
+      );
     const show = (m: Mode) => {
       const v = valueOf(theme, name, m);
       // edge: its angle; a translucent color: hex + share

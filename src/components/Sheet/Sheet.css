@@ -23,6 +23,7 @@
   box-sizing: border-box; position: relative;
   display: flex; flex-direction: column; min-height: 0;
   background: var(--nf-color-surface-overlay-fill); color: var(--nf-color-surface-overlay-on-fill);
+  background-image: var(--nf-material-grain);
   border: 1px solid var(--nf-color-outline-variant);
   box-shadow: var(--nf-motion-swell-to);
   font-family: var(--nf-font-family-base);
@@ -31,6 +32,10 @@
   transition-property: transform, box-shadow, opacity;
   transition-duration: var(--nf-motion-swell-duration);
   transition-timing-function: var(--nf-motion-swell-easing);
+}
+/* grain off: reduced transparency, print */
+@media (prefers-reduced-transparency: reduce), print {
+  .nf-sheet { background-image: none; }
 }
 /* after the opening: detent changes and drag release = surface */
 .nf-sheet[data-entered] {
