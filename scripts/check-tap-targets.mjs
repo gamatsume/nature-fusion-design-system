@@ -302,6 +302,23 @@ try {
       measured += r.count;
       skipped += r.skipped;
       for (const f of r.out) failures.push({ page: path, theme, ...f });
+      // ModeToggle (V7-03): its two labels are switched by CSS only. Under data-mode=dark the shown one is __to-light, under
+      // light __to-dark (computed display); the rules once went missing from ModeToggle.css and the toggle stuck on "to dark".
+      const { result: toggles } = await send('Runtime.evaluate', { returnByValue: true, expression: `(() => {
+        const els = [...document.querySelectorAll('.nf-mode-toggle')].filter((b) => b.checkVisibility());
+        if (!els.length) return null;
+        const html = document.documentElement, was = html.getAttribute('data-mode'), bad = [];
+        for (const [mode, want, hide] of [['dark', 'to-light', 'to-dark'], ['light', 'to-dark', 'to-light']]) {
+          html.setAttribute('data-mode', mode);
+          for (const b of els) {
+            const shown = (c) => getComputedStyle(b.querySelector('.nf-mode-toggle__' + c)).display !== 'none';
+            if (!shown(want) || shown(hide)) bad.push(mode + ': ' + (shown(want) ? '' : want + ' hidden ') + (shown(hide) ? hide + ' shown' : ''));
+          }
+        }
+        was === null ? html.removeAttribute('data-mode') : html.setAttribute('data-mode', was);
+        return bad;
+      })()` }, sessionId);
+      if (toggles.value?.length) failures.push({ page: path, theme, selector: '.nf-mode-toggle (label shown for the mode)', size: [0, 0], rect: [0, 0], hit: [0, 0], text: toggles.value.join('; ') });
       // open states, one at a time from a fresh page: mark what is shown, press the trigger (waiting for it),
       // wait for the motion to end, measure only the controls that appeared (the new layer), then reload
       for (const o of OPEN.filter((x) => x.page === path)) {
