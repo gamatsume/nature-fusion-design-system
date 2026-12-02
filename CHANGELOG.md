@@ -14,6 +14,10 @@
 ## Unreleased
 
 ### 追加
+- サイトのトップの情景に写真の層（Ocean から。H-03 のザトウクジラ）
+  - Theme のページの Ocean のカードにも同じ写真
+  - PC：文字の側を `--nf-color-scene-sky` で沈める。タブレット・SP：写真は上の帯、文字はその下
+  - 部品・トークンは変更なし
 - Calendar の `legend`：表の下に予定の点の凡例（`tone` ごとの名前）。既定はなし
 - 素材の粒 `--nf-material-grain`（Base = 紙・Moss = 霧・Ocean = 砂）
   - ノイズのタイル。不透明度 = 平均 3% 以下、1x の画面 = 0.8 倍

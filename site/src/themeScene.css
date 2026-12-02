@@ -1,5 +1,5 @@
 /*
- * ThemeScene: the scene of a theme (one subject), from Style tokens and the Effects' point clouds. No image.
+ * ThemeScene: the scene of a theme (one subject), from Style tokens and the Effects' point clouds, over a photo where one exists (Ocean: H-03).
  * Used by the home (full screen, with an entrance: home.css) and the Theme pages (a still card).
  * Sizes in cq units: the scene is its own container (the viewport on the home, the card on the Theme pages).
  *
@@ -13,6 +13,11 @@
  *   - 点の模様のタイル：241・467・293・409・197・157px
  *   - Theme のページのカードの高さ 320px、航跡（Ocean）の縁の線を消す clip-path: inset(2px)
  *   - 濃淡：color-mix の混合率（下地 4%、光の芯 16%・航跡 20%、苔の粒 70・50%、葉先 18%、雫 30・40%、霧の帯 30%）
+ *   - 写真の層（Ocean：H-03）
+ *     - mask の位置：全面 #000 68% → 透明 96%、上の帯（タブレット・SP）#000 55% → 透明
+ *     - スクリム（--nf-color-scene-sky の混合率と止まりの位置）：PC・横長 横 94%（0%）→ 78%（max(50%, 720px)：文字の列の幅）→ 透明（max(74%, 960px)）、カード 下だけ 透明 55% → 50%
+ *     - 上の帯（縦長のときだけ）の高さ：タブレット 54cqw・SP 64cqw（写真の比率に合わせる）。home.css の文字の上の余白も同じ値（vw）
+ *     - object-position：PC・カード 72% 38%、上の帯 60% 70%（出典：写真の方針 §1）
  */
 
 
@@ -36,6 +41,29 @@
 .theme-scene__subject, .theme-scene__motes { position: absolute; }
 .theme-scene__motes { inset: 0; }
 .theme-scene__sky { background: linear-gradient(var(--nf-color-scene-sky), var(--scene-ground) 82%); }
+/* photo layer (H-01〜05): under the drawn light and motes; fades into the page at the bottom. object-position: 写真の方針 §1 */
+.theme-scene__photo { position: absolute; inset: 0; mask-image: linear-gradient(#000 68%, transparent 96%); }
+.theme-scene__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 38%; }
+/* the text column (left; about 700px wide, so at least 720px on narrower screens) sinks into the scene's sky, so the thesis reads on the photo */
+.theme-scene__photo::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--nf-color-scene-sky) 94%, transparent) 0%, color-mix(in oklab, var(--nf-color-scene-sky) 78%, transparent) max(50%, 720px), transparent max(74%, 960px));
+}
+@container (max-width: 1023px) and (orientation: portrait) {
+  /* tablet and SP, portrait (landscape keeps the PC form): the text runs nearly full width, over the whale; the photo becomes a band at the top (the whole whale in it)
+     and the text sits below it, on the dark water (home.css keeps the text below the band). No scrim.
+     Height in cqw: the band keeps the photo's own ratio on any screen height */
+  .theme-scene__photo { inset: 0 0 auto; height: 54cqw; mask-image: linear-gradient(#000 55%, transparent); }
+  .theme-scene__photo img { object-position: 60% 70%; }
+  .theme-scene__photo::after { content: none; }
+}
+@container (max-width: 767px) and (orientation: portrait) {
+  .theme-scene__photo { height: 64cqw; }
+}
+/* Theme pages' card: no text on it, so the photo stays whole at any width; only the bottom sinks */
+.theme-scene-card .theme-scene__photo { inset: 0; height: auto; mask-image: linear-gradient(#000 68%, transparent 96%); }
+.theme-scene-card .theme-scene__photo img { object-position: 72% 38%; }
+.theme-scene-card .theme-scene__photo::after { content: ''; background: linear-gradient(transparent 55%, color-mix(in oklab, var(--nf-color-scene-sky) 50%, transparent)); }
 
 /* Base: one shaft of light along --nf-light-angle, dust in it; leaves of the canopy in the corners */
 [data-scene='base'] .theme-scene__subject {

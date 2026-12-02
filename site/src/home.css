@@ -44,6 +44,13 @@
   padding-bottom: var(--nf-space-2xl);
 }
 .home-scene > .theme-scene { z-index: -1; }
+/* a photo band at the top (themeScene.css: 54cqw tablet / 64cqw SP, portrait only): the text starts below it, on any screen height */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .home-scene:has(.theme-scene__photo) { padding-top: max(calc(var(--site-header-h) + var(--nf-space-xl)), 54vw); }
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  .home-scene:has(.theme-scene__photo) { padding-top: max(calc(var(--site-header-h) + var(--nf-space-xl)), 64vw); }
+}
 
 /* ---------- thesis ---------- */
 .home-scene__text p { margin: 0; }
@@ -85,6 +92,7 @@
   :where(:root:not([data-motion='paused'])) .home .theme-scene__subject { animation: home-light calc(var(--scene-u) * 9) var(--nf-motion-swell-easing) calc(var(--scene-u) * 1) both; }
   /* Base: the source moves a little as the light comes in */
   :where(:root:not([data-motion='paused'])) .home[data-scene='base'] .theme-scene__subject { animation-name: home-light, home-source; }
+  :where(:root:not([data-motion='paused'])) .home .theme-scene__photo,
   :where(:root:not([data-motion='paused'])) .home .theme-scene__shade,
   :where(:root:not([data-motion='paused'])) .home .theme-scene__sky::before,
   :where(:root:not([data-motion='paused'])) .home .theme-scene__sky::after { animation: home-appear calc(var(--scene-u) * 7) var(--nf-motion-swell-easing) calc(var(--scene-u) * 3) both; }
