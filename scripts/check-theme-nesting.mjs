@@ -4,8 +4,9 @@
 //
 //   Nestings: dark > light > theme, light > dark > theme, dark > div > light > theme, theme[data-mode] inside the
 //             other mode, theme > data-mode descendant, a theme inside another theme, …
-//   How:      headless Chrome (DevTools protocol) renders src/tokens/tokens.css; computed values of color tokens
-//             are compared with a reference <div data-theme data-mode> of the expected theme × mode.
+//   How:      headless Chrome (DevTools protocol) renders src/tokens/tokens.css; computed values of every semantic
+//             token are compared with a reference <div data-theme data-mode> of the expected theme × mode. Inside
+//             another theme (each of the others): nothing of the outer theme's values may reach the inner one.
 //   Fallback: the same with the @scope blocks removed (browsers without @scope) must pass every case except
 //             two modes above the probe, and a data-mode inside a one-mode theme (both need @scope).
 //   Widths:   every case at each breakpoint (sp = 375px).
@@ -129,20 +130,13 @@ const nestings = [
   { outer: true, wrap: [], self: 'light' },
   { outer: true, wrap: ['light'], self: 'dark' },
   { outer: true, wrap: ['dark'] },
+  { outer: true, wrap: [] },
 ];
+/** Cases of a theme: the "outer" ones once per other theme. */
+const casesOf = (theme) => nestings.flatMap((n) => (n.outer ? themes.filter((t) => t !== theme).map((o) => ({ ...n, outer: o })) : [n]));
 
-const PROPS = [
-  '--nf-color-surface-fill',
-  '--nf-color-surface-on-fill',
-  '--nf-color-primary-fill',
-  '--nf-color-on-surface-variant',
-  '--nf-color-outline',
-  '--nf-color-data-fill',
-  '--nf-elevation-level2',
-  '--nf-space-m',
-  '--nf-space-component-m',
-  '--nf-size-control-m',
-];
+// every semantic token (and old name) the stylesheet declares; primitives (--nf-ref-*) are on :root only
+const PROPS = [...new Set([...css.matchAll(/^\s*(--nf-(?!ref-)[\w-]+)\s*:/gm)].map((m) => m[1]))];
 const SEMANTIC_ALIASES = tokenAliases.filter((a) => !a.old.startsWith('--nf-ref-'));
 const PRIMITIVE_ALIASES = tokenAliases.filter((a) => a.old.startsWith('--nf-ref-'));
 
@@ -155,8 +149,8 @@ const pageScript = (theme, nesting) => `(() => {
   if (n.outer) {
     // another theme around it (with a mode of its own)
     const o = document.createElement('div');
-    o.dataset.theme = Object.keys(themeModes).find((t) => t !== theme);
-    o.dataset.mode = 'light';
+    o.dataset.theme = n.outer;
+    o.dataset.mode = themeModes[n.outer][0];
     parent.appendChild(o);
     parent = o;
   }
@@ -215,12 +209,12 @@ try {
         for (const rootMode of [null, ...MODES]) {
           await send('Runtime.evaluate', { expression: rootMode ? `document.documentElement.dataset.mode = '${rootMode}'` : 'delete document.documentElement.dataset.mode' }, sessionId);
           for (const theme of themes)
-            for (const nesting of nestings) {
+            for (const nesting of casesOf(theme)) {
               total++;
               const { result } = await send('Runtime.evaluate', { expression: pageScript(theme, nesting), returnByValue: true }, sessionId);
               const r = result.value;
-              const tree = () => [`html${rootMode ? `[${rootMode}]` : ''}`, ...(nesting.outer ? ['other-theme[light]'] : []), ...nesting.wrap.map((w) => (w === '-' ? 'div' : w)), `${theme}${nesting.self ? `[${nesting.self}]` : ''}`, ...(nesting.child ? [nesting.child] : [])].join(' > ');
-              if (r.diff.length && !accept(r)) failures.push(`${label} system:${system}  width:${width}  ${tree()}  expected ${theme}/${r.mode}; differs: ${r.diff.join(', ')}`);
+              const tree = () => [`html${rootMode ? `[${rootMode}]` : ''}`, ...(nesting.outer ? [`${nesting.outer}[${modesByTheme[nesting.outer][0]}]`] : []), ...nesting.wrap.map((w) => (w === '-' ? 'div' : w)), `${theme}${nesting.self ? `[${nesting.self}]` : ''}`, ...(nesting.child ? [nesting.child] : [])].join(' > ');
+              if (r.diff.length && !accept(r)) failures.push(`${label} system:${system}  width:${width}  ${tree()}  expected ${theme}/${r.mode}; differs: ${r.diff.slice(0, 6).join(', ')}${r.diff.length > 6 ? ` … (${r.diff.length})` : ''}`);
               // aliases: no exemption (old and new are in the same blocks)
               for (const [o, ov, n, nv] of r.alias) failures.push(`alias ${label} system:${system}  width:${width}  ${tree()}  ${o} (${ov}) ≠ ${n} (${nv})`);
             }

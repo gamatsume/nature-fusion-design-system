@@ -1,7 +1,11 @@
-import { useDeferredValue, useId, useRef, useState, type ReactNode } from 'react';
+import { useDeferredValue, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { TextField } from '@nf/components/TextField';
+import { Button } from '@nf/components/Button';
+import { ToggleButton } from '@nf/components/ToggleButton';
+import { themeNames, type ThemeName } from '@nf/tokens';
 import { Icon, hasFilled, iconList, iconSizes, iconStroke, iconWeights, type Glyph, type IconWeight } from '@nf/icons';
 import { ScrollRegion } from './index';
+import motionSrc from '../../../tokens/semantic/motion.json';
 import './icons.css';
 
 const glyphOf = (name: string) => iconList.find((c) => c.glyph.name === name)!.glyph;
@@ -95,6 +99,87 @@ export function IconStrokeTable() {
         </tbody>
       </table>
     </ScrollRegion>
+  );
+}
+
+/* ---------- three themes ---------- */
+
+const themeLabel: Record<ThemeName, string> = { base: 'Base', moss: 'Moss', ocean: 'Ocean' };
+const compareOrder: ThemeName[] = (['base', 'ocean', 'moss'] as const).filter((t) => themeNames.includes(t));
+
+type ShimmerSrc = { motion?: { shimmer?: { duration?: { $value: string }; $reduced?: { duration: string } } } };
+const themeJson = Object.fromEntries(
+  Object.entries(import.meta.glob<ShimmerSrc>('../../../tokens/themes/*.json', { eager: true, import: 'default' })).map(([path, json]) => [path.replace(/^.*\/|\.json$/g, ''), json]),
+) as Record<ThemeName, ShimmerSrc>;
+/** `{duration.150}` → 150 */
+const refMs = (ref: string) => Number(ref.match(/\d+/)![0]);
+/** Fill change = the theme's shimmer duration, from the tokens (not measured: reduced motion would read its own value). */
+const shimmerText = (theme: ThemeName) => {
+  const base = (motionSrc as ShimmerSrc).motion!.shimmer!;
+  const d = refMs(themeJson[theme]?.motion?.shimmer?.duration?.$value ?? base.duration!.$value);
+  const reduced = refMs(base.$reduced!.duration);
+  return reduced === d ? `塗り ${d}ms` : `塗り ${d}ms（動きを減らす設定 = ${reduced}ms）`;
+};
+
+/** Values read from the page: text weight → stroke, inner corner. Measured, so they follow the tokens. */
+function useMeasured(root: RefObject<HTMLElement | null>) {
+  const [m, setM] = useState<Record<string, string>>({});
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const out: Record<string, string> = {};
+    el.querySelectorAll<HTMLElement>('[data-measure]').forEach((row) => {
+      const svg = row.querySelector('svg');
+      if (svg?.parentElement) out[row.dataset.measure!] = `文字 ${getComputedStyle(svg.parentElement).fontWeight} → 線 ${parseFloat(getComputedStyle(svg).strokeWidth)}px`;
+    });
+    const cs = getComputedStyle(el);
+    out.inner = `角 ${cs.getPropertyValue('--nf-shape-inner').trim()}・端 ${cs.getPropertyValue('--nf-icon-line-cap').trim()}`;
+    setM(out);
+  }, [root]);
+  return m;
+}
+
+function IconThemeColumn({ theme }: { theme: ThemeName }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
+  const m = useMeasured(ref);
+  const meta = (k: string) => <span className="doc-icon-theme__meta">{m[k] ?? '—'}</span>;
+  return (
+    <div ref={ref} className="doc-icon-theme" data-theme={theme} role="group" aria-label={themeLabel[theme]}>
+      <p className="doc-icon-theme__name">{themeLabel[theme]}</p>
+      <div className="doc-icon-theme__row" data-measure="headline">
+        <p className="nf-typescale-headline-sm doc-icon-theme__text">
+          <Icon glyph={glyphOf('sun')} size={24} />天気
+        </p>
+        {meta('headline')}
+      </div>
+      <div className="doc-icon-theme__row" data-measure="body">
+        <p className="nf-typescale-body-md doc-icon-theme__text">
+          <Icon glyph={glyphOf('info')} />本文の横
+        </p>
+        {meta('body')}
+      </div>
+      <div className="doc-icon-theme__row" data-measure="button">
+        <Button variant="secondary"><Icon glyph={glyphOf('sort')} />並び替え</Button>
+        {meta('button')}
+      </div>
+      <div className="doc-icon-theme__row">
+        <ToggleButton pressed={on} onPressedChange={setOn}>
+          <Icon glyph={glyphOf('bell')} filled={on} />通知
+        </ToggleButton>
+        <span className="doc-icon-theme__meta">{shimmerText(theme)}</span>
+      </div>
+      <p className="doc-icon-theme__shape">{m.inner ?? '—'}</p>
+    </div>
+  );
+}
+
+/** Same icons in Base / Ocean / Moss beside their text: weight from the text, corners from Shape, fill from Motion. */
+export function IconThemeCompare() {
+  return (
+    <div className="doc-icon-themes">
+      {compareOrder.map((t) => <IconThemeColumn key={t} theme={t} />)}
+    </div>
   );
 }
 

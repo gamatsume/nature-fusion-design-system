@@ -10,6 +10,7 @@ import { SampleHeader, SampleHero, navItems } from '../../docs/samples';
 import { Header } from '@nf/components/Header';
 import { Navigation } from '@nf/components/Navigation';
 import { Button } from '@nf/components/Button';
+import { HomeIcon, InfoIcon } from '@nf/icons';
 
 export const whaleItems = [
   { label: 'トップ', href: '#ws-top' },
@@ -62,6 +63,21 @@ export const alwaysCode = `
     drawerActions={<Button>ツアーを予約</Button>}
   />
 </NatureTheme>
+`;
+
+export const navIconCode = `
+const row = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 'var(--nf-space-component-s)',
+};
+
+<Navigation
+  items={[
+    { label: <span style={row}><HomeIcon />ホーム</span>, href: '/', current: true },
+    { label: <span style={row}><InfoIcon />概要</span>, href: '/about' },
+  ]}
+/>
 `;
 
 <PageHeader title="Header" status="beta" lead="サイト名とナビゲーション。" />
@@ -196,6 +212,18 @@ export const alwaysCode = `
 </div>
 
 `render` = ルーターのリンク（`<RouterLink to="/" />`）。
+
+項目のアイコンは、項目の文字の太さに従う。現在地は bold なので semibold（[Icons の線の太さ](/assets/icons#線の太さ)）。
+
+<Preview code={navIconCode}>
+  <Navigation
+    aria-label="アイコン付きの例"
+    items={[
+      { label: <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--nf-space-component-s)' }}><HomeIcon />ホーム</span>, href: '#nav-icon-home', current: true },
+      { label: <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--nf-space-component-s)' }}><InfoIcon />概要</span>, href: '#nav-icon-about' },
+    ]}
+  />
+</Preview>
 
 ## アクセシビリティ
 

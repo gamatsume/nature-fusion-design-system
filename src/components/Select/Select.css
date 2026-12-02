@@ -42,7 +42,11 @@
   background: color-mix(in srgb, var(--nf-color-surface-overlay-on-fill) 8%, transparent);
 }
 .nf-select__item[data-highlighted]:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }
-.nf-select__item[data-selected] { color: var(--nf-color-primary-fill); font-weight: var(--nf-typescale-label-lg-weight); }
+.nf-select__item[data-selected] {
+  color: var(--nf-color-primary-fill);
+  font-weight: var(--nf-typescale-label-lg-weight);
+  --nf-icon-weight: var(--nf-typescale-label-lg-weight);
+}
 .nf-select__item[data-disabled] { color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed; }
 .nf-select__item-indicator { grid-column: 1; display: flex; }
 .nf-select__item > :last-child { grid-column: 2; }

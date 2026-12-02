@@ -19,6 +19,7 @@
   font-size: var(--nf-typescale-label-lg-size);
   line-height: var(--nf-typescale-label-lg-line-height);
   font-weight: var(--nf-typescale-label-lg-weight);
+  --nf-icon-weight: var(--nf-typescale-label-lg-weight);
   font-variant-numeric: tabular-nums;
 }
 .nf-carousel__button {

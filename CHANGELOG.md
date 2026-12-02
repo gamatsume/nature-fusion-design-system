@@ -24,10 +24,27 @@
   - サイトの地 `--site-bg` に `scene-light` 3%
 - 404：Layout のまま、季節の一行（4行）とホーム・Components への戻り先、検索の ⌘K。`/demos/*`・`/components/*` の未知の URL も同じ。声の規則を WRITING_RULES.md に追加
 - Ocean の文字に情景の差：見出しを大きく・静かに、本文を大きく（由来 = Ocean の観察「深い・静か」「大きい」）
-  - 値の変更：Ocean の `--nf-typescale-headline-size` = 32px → 40px（tablet 以上。SP は 24px のまま）、`--nf-typescale-headline-weight` = 700 → 500、`--nf-typescale-headline-sm-size` = 32px → 40px（tablet 以上）・`--nf-typescale-headline-sm-weight` = 700 → 500、`--nf-typescale-body-md-size` = 16px → 18px（tablet 以上）
+  - 値の変更（Ocean）
+    - `--nf-typescale-headline-size` = 32px → 40px（tablet 以上。SP は 24px のまま）、`--nf-typescale-headline-weight` = 700 → 500
+    - `--nf-typescale-headline-sm-size` = 32px → 40px（tablet 以上）、`--nf-typescale-headline-sm-weight` = 700 → 500
+    - `--nf-typescale-body-md-size` = 16px → 18px（tablet 以上）
 - アンカーの移動の距離の規則：画面の高さ × 2 を超える移動 = すぐに移動し、着地の強調だけ（`anchorScrollSmooth`・`ANCHOR_SMOOTH_MAX_VIEWPORTS`。`useAnchorLanding`・AnchorNav が使う）
-- アイコンの線を Theme の本文の太さに連動：トークン `--nf-icon-weight`（= `--nf-typescale-body-md-weight`）。`weight` を渡さないアイコンが従う（400–500 → regular、600–700 → semibold）。現在の3 Theme は 400 で、見た目は変わらない
-- `Reveal` の `stagger`（0〜5）と `staggerStyle(index)`：Reveal に時差。1段 = `shimmer` ÷ 3、最大5段（`swell` の時間以内）。Theme の `shimmer` から Moss は短く・Ocean は長く。reduced motion・一時停止は 0
+- アイコンの線を、囲む文字の太さに連動（/assets/icons に3 Theme の比較）
+  - トークン `--nf-icon-weight`：初期値 = 本文（`--nf-typescale-body-md-weight`）
+  - `weight` なしのアイコンが従う：400–500 → regular、600–700 → semibold
+  - 文字の太さに置き換える場所：`.nf-typescale-*`（src/icons/icon.css）
+  - 同じく部品のラベル：Button・Accordion・Tabs・Tag・EmptyState・Carousel
+  - 同じく：Select の選択中の項目
+  - 同じく：Header のメニュー、tone の操作ボタン（Alert・Banner・Toast）
+  - 同じく見出し：Navigation（現在地 = bold）・Card・Dialog
+  - Alert の題は 500 なので見た目は変わらない
+  - トークン `--nf-icon-line-cap`・`--nf-icon-line-join`：Shape の `inner` が丸いあいだ = round
+  - 見た目の変更：文字 600–700 の横のアイコンが semibold になる
+  - 該当：Base・Moss の見出し、Card・Dialog の見出し、Navigation の現在地
+  - 部品のラベル（500）と本文の横は変わらない。Moss の部品も同じ
+- `Reveal` の `stagger`（0〜5）と `staggerStyle(index)`：Reveal に時差
+  - 1段 = `shimmer` ÷ 3、最大5段（`swell` の時間以内）
+  - Theme の `shimmer` から Moss は短く・Ocean は長く。reduced motion・一時停止は 0
 - Themes の概要に「並べて見る」：同じ内容を3つの Theme で並べる。対象 = 情景と Effect・見出しと本文・ボタン・カード
   - 1つずつ（タブ）と light / dark の切り替え。値はトークンと `defineTheme` から
 - Demos：カードのサムネイルがデモの最初の画面に広がる遷移（戻ると縮んでカードへ）。View Transitions のないブラウザ・reduced motion・一時停止 = すぐに切り替え。読み込み中のサムネイル = その Theme の情景の色と一行
@@ -65,16 +82,23 @@
   - Moss の既定の Effect = Hotaru（`defineTheme` の `effectProps`：`primary`・0.4・0.8・12匹・0.4）、dark のみ（`effectModes`）。`check:effects` に各 Theme の既定の Effect × 描く Mode
 - デモの動き（V4-04）：4つのデモにアンカーの移動（`DemoShell` で `useAnchorLanding`）。`landOnAnchor` は区切り（`section`・`article`・`aside`）をその見出しに着地させる。Motion のページに「デモの動き」の表
   - デモの Dialog の入り = `swell`（`surface` の上書きをやめた）。Reveal の時差 = `shimmer` ÷ 3・5段まで・横に並ぶ幅だけ
-  - Whale Song：ページ遷移 = 型どおり（出 `settle`・入 `surface`）、別ページの `#` = 遷移のあとで着地、財団についての深海の鯨 = 止まった絵
+  - Whale Song：ページ遷移 = 型どおり（出 `settle`・入 `surface`）
+  - Whale Song：別ページの `#` = 遷移のあとで着地、財団についての深海の鯨 = 止まった絵
   - Kikyo の紋 = Hero を通る間だけ回る。Section Heading の題 = 文字の幅（`width: fit-content`）
   - 検査 `npm run check:demo-motion`：デモの transition・animation の時間と緩急の直書き0
   - Kokeniwa の SP（767px 以下）：予定タスクを予定の直後に（保存した並び順も）
-- デモ Kokeniwa（V4-03）：予定（`TabsList` で月 ⇄ 一覧、`Calendar` で選んだ日 → 予定タスク）、苔の区画とメモの詳細（`Sheet`・`Switch`・`Textarea`）、メモの削除（`ConfirmDialog`）、フィードの同期の失敗（`Alert` と再試行）、記録・保存の `Toast`（取り消す）、並び替えの `Tooltip`
+- デモ Kokeniwa（V4-03）
+  - 予定：`TabsList` で月 ⇄ 一覧、`Calendar` で選んだ日 → 予定タスク
+  - 苔の区画とメモの詳細：`Sheet`・`Switch`・`Textarea`。メモの削除：`ConfirmDialog`
+  - フィードの同期の失敗：`Alert` と再試行
+  - 記録・保存の `Toast`（取り消す）、並び替えの `Tooltip`
 - デモ Whale Song の複数ページ（V4-02）：トップ・研究・尾びれの図鑑・ウォッチング・財団について（`/demos/whale-song/*`）。`Header menu="always"`、ページの間 = `startViewTransition`（沈んで浮かぶ）、図鑑の `Tabs`・`Sheet`、予約のフォーム（`ErrorSummary`・`Checkbox`・`Toast`）
   - ハッシュつきの URL で直接開くと、その節へ。旧い1ページの `#support` などは移った先のページへ
 - デモ Hidamari（陽だまり、V4-01）：Base の1ページのギャラリー `/demos/hidamari`。観察 → 言葉（Style）→ Effect → 部品 → Theme → デモ
 - SP の当たり判定（V3-09）：`pointer: coarse` で全操作要素 44 × 44px（見えない範囲。見た目は変えない）
-  - 2.5.8 の例外（24px 以上）：文中のリンク・Date Grid・Activity Grid・Calendar の日
+  - 2.5.8 の例外（24px 以上）
+    - 文中のリンク
+    - Date Grid・Activity Grid・Calendar の日
   - 検査 `npm run check:tap-targets`（例外 `scripts/tap-target-exceptions.json`）
 - Alert・Banner（Beta）。ガイド「フォームのエラー」
   - 4つの重さ（`info`・`success`・`warning`・`error`。色＋塗りのアイコンの形）・`live`（`alert` / `status` / `off`）
@@ -173,6 +197,28 @@
 - 見た目の変更（Calendar）
   - 予定の点のある日の数字を上げない（点のない日とそろう）。`eventDisplay="count"` は今までどおり
   - 月の送り：日が押した側から横に入る（次 = 右から）。reduced motion・一時停止では動かない
+  - 予定の点：`--nf-calendar-dot-size` = 4px → 5px、点の位置 = 円の下から 12% → 8%
+  - 選択中の日（点あり）：点 = 円の下から 11%、数字 = 0.1em 上
+  - dark の点
+    - `primary` = `--nf-color-data-fill`（同じ色相の tone 65）の彩度 2 倍（`oklch(from …)`。相対色のないブラウザは `data-fill` のまま）
+      - Base 300-85 → 300-65
+      - Moss 130-75 → 130-65
+      - Ocean 235-85 → 235-65
+    - `neutral` = `outline` と `outline-variant` の中間（約 tone 50。Base・Moss gray 75 → 約 50、Ocean 250-75 → 約 250-50）
+    - light と `error` は同じ
+- 入れ子の Theme（`data-theme` の要素・`NatureTheme scope="element"`）：どれかの Theme が変えるトークンを、各 Theme の要素がすべて出す。外側の Theme の値を引き継がない（例：Ocean の中の Moss のボタン = 28px・角丸 6px）。`<html data-theme>` だけで使うときの値は同じ
+  - 見た目の変更：別の Theme の中に置いた Theme の要素が、自分の Theme の値になる
+  - Koon で Moss の中に `data-theme="base"`・`"ocean"` の要素を置いていれば、その中が変わる
+- 値の変更（Ocean）：`--nf-typescale-title-lg-weight`・`-title-md-weight` = 700 → 500（`title-xl`・`title-sm` も従う。部品の題 = Card・Dialog など）
+- 利用者への影響（上の3項目）
+  - Base・Moss の既定の値：次の2つのほかは同じ
+    - Calendar の点（大きさ・位置・dark の色）
+    - アイコン（regular → semibold）
+      - Card・Dialog の見出しの中
+      - Navigation の現在地の中
+  - Moss で Card・Dialog の見出しや Navigation にアイコンを置いていれば、線が太くなる
+  - Ocean：Card・Dialog などの題が 500 になる
+  - 互換：入れ子の Theme の要素は、外側の Theme の値を引き継がなくなる。外側の値に頼っていた入れ子は、その要素に値を直接書く
 - 見た目の変更（Toast）：説明のない Toast は1行（題の横に操作）
   - 条件：768px 未満で、Sheet・Dialog の操作の帯の上へ移ったとき
 - 見た目の変更（AnchorNav の横）：端のぼかしの幅 = `--nf-grid-margin` ＋ `space-component-l`
@@ -310,8 +356,12 @@
 
 ### 修正
 - `effects.css`：Komorebi が dark（`data-mode` なし）のとき、reduced-motion でも止まらなかった
-- ModeToggle：AppHeader の tools（タッチ・768px 未満）で、ボタン 30 × 28 から 44px のタップ領域がはみ出し、scrollWidth 36 / clientWidth 28 だった。アイコンだけのボタンの横の padding を広げ、幅を 46px にした
-  - 見た目の変更：その幅で ModeToggle のボタンが 30 × 28 から 46 × 28 になる（高さは隣のボタンと同じ。Koon の ModeToggle も同じ）
+- ModeToggle：AppHeader の tools（タッチ・768px 未満）で、タップ領域がはみ出した
+  - ボタン 30 × 28 から 44px のタップ領域
+  - scrollWidth 36 / clientWidth 28 だった
+  - アイコンだけのボタンの横の padding を広げ、幅を 46px にした
+  - 見た目の変更：その幅で ModeToggle のボタンが 30 × 28 から 46 × 28 になる
+  - 高さは隣のボタンと同じ。Koon の ModeToggle も同じ
 
 ## 0.2.0 - 2026-12-01
 

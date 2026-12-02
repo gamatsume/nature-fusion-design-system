@@ -31,6 +31,7 @@
   border: 1px solid color-mix(in srgb, currentColor 48%, transparent); border-radius: var(--nf-shape-button);
   background: transparent; color: inherit; cursor: pointer;
   font-family: inherit; font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-typescale-label-lg-weight);
+  --nf-icon-weight: var(--nf-typescale-label-lg-weight);
   line-height: var(--nf-typescale-label-lg-line-height);
   text-decoration: none; white-space: nowrap;
   transition: background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);

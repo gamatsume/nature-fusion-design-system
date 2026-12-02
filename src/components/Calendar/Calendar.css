@@ -113,14 +113,23 @@
 .nf-calendar__number { line-height: 1; }
 .nf-calendar__mark:has(.nf-calendar__count) .nf-calendar__number { translate: 0 -0.3em; }
 .nf-calendar__dots {
-  position: absolute; left: 0; right: 0; bottom: 12%;
+  position: absolute; left: 0; right: 0; bottom: 8%;
   display: flex; justify-content: center; gap: 2px;
 }
-.nf-calendar__dot { flex-shrink: 0; width: var(--nf-calendar-dot-size); height: var(--nf-calendar-dot-size); border-radius: var(--nf-shape-corner-full); background: var(--nf-color-primary-fill); }
+/* dark: primary dots = data-fill (the primary hue at tone 65) with twice its chroma: apart from the pale error dots
+   by brightness and from the gray neutral dots by hue. Without relative colors: data-fill as it is */
+.nf-calendar__dot { flex-shrink: 0; width: var(--nf-calendar-dot-size); height: var(--nf-calendar-dot-size); border-radius: var(--nf-shape-corner-full); background: light-dark(var(--nf-color-primary-fill), var(--nf-color-data-fill)); }
+@supports (color: oklch(from red l c h)) {
+  .nf-calendar__dot { background: light-dark(var(--nf-color-primary-fill), oklch(from var(--nf-color-data-fill) l calc(c * 2) h)); }
+}
 .nf-calendar__dot[data-tone='error'] { background: var(--nf-color-error-fill); }
-.nf-calendar__dot[data-tone='neutral'] { background: var(--nf-color-on-surface-variant); }
+/* dark: neutral between outline and outline-variant (about tone 50), under the primary dots (tone 65) */
+.nf-calendar__dot[data-tone='neutral'] { background: light-dark(var(--nf-color-on-surface-variant), color-mix(in oklab, var(--nf-color-outline), var(--nf-color-outline-variant))); }
 /* on a filled circle: dots take the digits' color */
 .nf-calendar__day[data-selected] .nf-calendar__dot { background: currentColor; }
+/* on a filled circle: dots away from its edge, the number 0.1em up to keep the space above them */
+.nf-calendar__day[data-selected] .nf-calendar__dots { bottom: 11%; }
+.nf-calendar__day[data-selected] .nf-calendar__mark:has(.nf-calendar__dots) .nf-calendar__number { translate: 0 -0.1em; }
 /* count: count-gap under the number box (number bottom = 50% + 0.5em − 0.3em).
    Moss 28px: number 13px → count 17.6–26.6px, 1.4px left to the bottom */
 .nf-calendar__count {

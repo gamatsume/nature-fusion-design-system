@@ -49,6 +49,7 @@
   border-radius: var(--nf-shape-corner-s);
   background: var(--nf-color-primary-fill); color: var(--nf-color-primary-on-fill);
   font-size: var(--nf-typescale-label-lg-size); font-weight: var(--nf-typescale-label-lg-weight);
+  --nf-icon-weight: var(--nf-typescale-label-lg-weight);
   translate: 0 -200%;
 }
 .nf-header__skip:focus { translate: 0 0; outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
@@ -64,6 +65,7 @@
   font-size: var(--nf-typescale-label-lg-size);
   line-height: var(--nf-typescale-label-lg-line-height);
   font-weight: var(--nf-typescale-label-lg-weight);
+  --nf-icon-weight: var(--nf-typescale-label-lg-weight);
   transition: background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
 .nf-header__menu-button:hover,

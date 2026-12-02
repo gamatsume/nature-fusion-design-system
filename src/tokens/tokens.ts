@@ -689,7 +689,9 @@ export const tokens = {
     "max-width": "1200px"
   },
   "icon": {
-    "weight": 400
+    "weight": 400,
+    "line-cap": "round",
+    "line-join": "round"
   },
   "layer": {
     "sticky": 40,
@@ -1031,7 +1033,7 @@ export const tokens = {
   },
   "calendar": {
     "target-coarse": "44px",
-    "dot-size": "4px",
+    "dot-size": "5px",
     "count-size": "0.5625rem",
     "count-gap": "1px"
   },
@@ -1765,6 +1767,18 @@ export const themeTokens = {
         },
         "weight": 500
       },
+      "title-xl": {
+        "weight": 500
+      },
+      "title-lg": {
+        "weight": 500
+      },
+      "title-md": {
+        "weight": 500
+      },
+      "title-sm": {
+        "weight": 500
+      },
       "body-md": {
         "size": {
           "sp": "16px",
@@ -1903,7 +1917,9 @@ export const vars = {
     "max-width": "var(--nf-grid-max-width)"
   },
   "icon": {
-    "weight": "var(--nf-icon-weight)"
+    "weight": "var(--nf-icon-weight)",
+    "line-cap": "var(--nf-icon-line-cap)",
+    "line-join": "var(--nf-icon-line-join)"
   },
   "layer": {
     "sticky": "var(--nf-layer-sticky)",
@@ -3229,7 +3245,7 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 700,
-      "ocean": 700
+      "ocean": 500
     }
   },
   {
@@ -3269,7 +3285,7 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 700,
-      "ocean": 700
+      "ocean": 500
     }
   },
   {
@@ -3299,7 +3315,7 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 600,
-      "ocean": 700
+      "ocean": 500
     }
   },
   {
@@ -3329,7 +3345,7 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 600,
-      "ocean": 700
+      "ocean": 500
     }
   },
   {

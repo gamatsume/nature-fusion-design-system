@@ -319,6 +319,8 @@
   --nf-grid-margin: var(--nf-ref-dimension-20);
   --nf-grid-max-width: var(--nf-ref-dimension-1200);
   --nf-icon-weight: var(--nf-ref-font-weight-400);
+  --nf-icon-line-cap: round;
+  --nf-icon-line-join: round;
   --nf-layer-sticky: 40;
   --nf-layer-header: 50;
   --nf-layer-overlay: 100;
@@ -490,7 +492,7 @@
   --nf-accordion-height: var(--nf-ref-dimension-56);
   --nf-anchor-nav-width: var(--nf-ref-dimension-212);
   --nf-calendar-target-coarse: var(--nf-ref-dimension-44);
-  --nf-calendar-dot-size: var(--nf-ref-dimension-4);
+  --nf-calendar-dot-size: 5px;
   --nf-calendar-count-size: 0.5625rem;
   --nf-calendar-count-gap: 1px;
   --nf-date-grid-ring-width: 1.5px;
@@ -933,8 +935,10 @@
   --nf-typescale-headline-sm-weight: var(--nf-ref-font-weight-700);
   --nf-typescale-title-xl-size: var(--nf-ref-font-size-21);
   --nf-typescale-title-xl-line-height: var(--nf-ref-line-height-150);
+  --nf-typescale-title-xl-weight: var(--nf-ref-font-weight-700);
   --nf-typescale-title-lg-size: var(--nf-ref-font-size-21);
   --nf-typescale-title-lg-line-height: var(--nf-ref-line-height-150);
+  --nf-typescale-title-lg-weight: var(--nf-ref-font-weight-700);
   --nf-typescale-title-md-size: var(--nf-ref-font-size-21);
   --nf-typescale-title-md-line-height: var(--nf-ref-line-height-150);
   --nf-typescale-title-md-weight: var(--nf-ref-font-weight-700);
@@ -1413,6 +1417,7 @@
   --nf-color-link-visited: var(--nf-ref-color-130-25);
   --nf-color-effect-blossom: var(--nf-ref-color-350-65);
   --nf-color-effect-ember: var(--nf-ref-color-40-65);
+  --nf-color-effect-sunlight: var(--nf-ref-color-70-85);
   --nf-color-focus-ring: var(--nf-ref-color-130-35);
   --nf-color-scene-light: var(--nf-ref-color-130-95);
   --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-130-95) 60%, var(--nf-ref-color-gray-98));
@@ -1423,11 +1428,15 @@
   --nf-color-scene-glint: var(--nf-ref-color-white);
   --nf-elevation-level1: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
   --nf-elevation-level2: 4px 7px 32px color-mix(in srgb, var(--nf-ref-color-black) 12%, transparent);
+  --nf-font-feature-heading: normal;
   --nf-grid-columns: 1;
   --nf-grid-gutter: var(--nf-ref-dimension-12);
   --nf-grid-margin: var(--nf-ref-dimension-12);
   --nf-grid-max-width: var(--nf-ref-dimension-1600);
+  --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-0);
+  --nf-light-angle: 27deg;
   --nf-light-intensity: 0.25;
+  --nf-light-softness: 1;
   --nf-material-blur: 8px;
   --nf-component-header-blur: 8px;
   --nf-material-opacity: 92%;
@@ -1437,12 +1446,15 @@
   --nf-material-scrim-blur: 4px;
   --nf-motion-shimmer-duration: var(--nf-ref-duration-100);
   --nf-motion-surface-duration: var(--nf-ref-duration-150);
+  --nf-motion-surface-easing: var(--nf-ref-easing-out);
   --nf-motion-surface-distance: var(--nf-ref-dimension-2);
   --nf-motion-surface-to: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
   --nf-motion-swell-duration: var(--nf-ref-duration-200);
+  --nf-motion-swell-easing: var(--nf-ref-easing-out);
   --nf-motion-swell-distance: var(--nf-ref-dimension-8);
   --nf-motion-swell-to: 4px 7px 32px color-mix(in srgb, var(--nf-ref-color-black) 12%, transparent);
   --nf-motion-settle-duration: var(--nf-ref-duration-100);
+  --nf-motion-settle-easing: var(--nf-ref-easing-in);
   --nf-motion-settle-distance: var(--nf-ref-dimension-2);
   --nf-motion-settle-from: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
   --nf-motion-current-duration: var(--nf-ref-duration-150);
@@ -1503,6 +1515,7 @@
   --nf-typescale-display-md-line-height: var(--nf-ref-line-height-130);
   --nf-typescale-display-sm-size: var(--nf-ref-font-size-24);
   --nf-typescale-display-sm-line-height: var(--nf-ref-line-height-130);
+  --nf-typescale-headline-size: var(--nf-ref-font-size-24);
   --nf-typescale-headline-line-height: var(--nf-ref-line-height-130);
   --nf-typescale-headline-weight: var(--nf-ref-font-weight-600);
   --nf-typescale-headline-sm-size: var(--nf-ref-font-size-20);
@@ -1510,8 +1523,10 @@
   --nf-typescale-headline-sm-weight: var(--nf-ref-font-weight-600);
   --nf-typescale-title-xl-size: var(--nf-ref-font-size-18);
   --nf-typescale-title-xl-line-height: var(--nf-ref-line-height-130);
+  --nf-typescale-title-xl-weight: var(--nf-ref-font-weight-700);
   --nf-typescale-title-lg-size: var(--nf-ref-font-size-16);
   --nf-typescale-title-lg-line-height: var(--nf-ref-line-height-140);
+  --nf-typescale-title-lg-weight: var(--nf-ref-font-weight-700);
   --nf-typescale-title-md-size: var(--nf-ref-font-size-16);
   --nf-typescale-title-md-line-height: var(--nf-ref-line-height-140);
   --nf-typescale-title-md-weight: var(--nf-ref-font-weight-600);
@@ -1537,7 +1552,6 @@
   [data-theme="moss"] {
     --nf-grid-columns: 2;
     --nf-grid-margin: var(--nf-ref-dimension-16);
-    --nf-typescale-headline-size: var(--nf-ref-font-size-24);
   }
 }
 @media (min-width: 1024px) {
@@ -1546,14 +1560,12 @@
     --nf-grid-columns: 3;
     --nf-grid-margin: var(--nf-ref-dimension-24);
     --nf-typescale-display-xl-size: var(--nf-ref-font-size-64);
-    --nf-typescale-headline-size: var(--nf-ref-font-size-24);
   }
 }
 @media (min-width: 1280px) {
   :root[data-theme="moss"],
   [data-theme="moss"] {
     --nf-grid-columns: 6;
-    --nf-typescale-headline-size: var(--nf-ref-font-size-24);
   }
 }
 
@@ -1982,6 +1994,8 @@
   --nf-elevation-level1: 1px 4px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
   --nf-elevation-level2: 1px 10px 60px color-mix(in srgb, var(--nf-ref-color-black) 36.4%, transparent);
   --nf-font-feature-heading: "palt";
+  --nf-grid-columns: 4;
+  --nf-grid-gutter: var(--nf-ref-dimension-16);
   --nf-grid-margin: var(--nf-ref-dimension-24);
   --nf-grid-max-width: var(--nf-ref-dimension-1440);
   --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-4);
@@ -2011,19 +2025,99 @@
   --nf-motion-current-duration: var(--nf-ref-duration-400);
   --nf-motion-current-easing: var(--nf-ref-easing-in-out-gentle);
   --nf-opacity-scrim: 64%;
+  --nf-shape-corner-s: var(--nf-ref-radius-8);
   --nf-shape-corner-m: var(--nf-ref-radius-16);
   --nf-shape-corner-l: var(--nf-ref-radius-24);
   --nf-shape-card: var(--nf-ref-radius-24);
+  --nf-shape-control: var(--nf-ref-radius-8);
+  --nf-shape-button: var(--nf-ref-radius-9999);
   --nf-shape-drawer: var(--nf-ref-radius-24);
+  --nf-size-control-xs: var(--nf-ref-dimension-36);
+  --nf-size-control-s: var(--nf-ref-dimension-36);
+  --nf-component-control-s: var(--nf-ref-dimension-36);
+  --nf-size-control-m: var(--nf-ref-dimension-48);
+  --nf-component-control-m: var(--nf-ref-dimension-48);
+  --nf-size-control-l: var(--nf-ref-dimension-48);
+  --nf-size-control-item: var(--nf-ref-dimension-44);
+  --nf-component-control-item: var(--nf-ref-dimension-44);
+  --nf-size-icon-xs: var(--nf-ref-dimension-16);
+  --nf-size-icon-s: var(--nf-ref-dimension-16);
+  --nf-size-icon-m: var(--nf-ref-dimension-20);
+  --nf-size-icon-l: var(--nf-ref-dimension-24);
+  --nf-space-4xs: var(--nf-ref-dimension-4);
+  --nf-spacing-4xs: var(--nf-ref-dimension-4);
+  --nf-space-3xs: var(--nf-ref-dimension-8);
+  --nf-spacing-3xs: var(--nf-ref-dimension-8);
+  --nf-space-2xs: var(--nf-ref-dimension-12);
+  --nf-spacing-2xs: var(--nf-ref-dimension-12);
+  --nf-space-xs: var(--nf-ref-dimension-20);
+  --nf-spacing-xs: var(--nf-ref-dimension-20);
+  --nf-space-s: var(--nf-ref-dimension-32);
+  --nf-spacing-s: var(--nf-ref-dimension-32);
+  --nf-space-m: var(--nf-ref-dimension-52);
+  --nf-spacing-m: var(--nf-ref-dimension-52);
+  --nf-space-l: var(--nf-ref-dimension-64);
+  --nf-spacing-l: var(--nf-ref-dimension-64);
+  --nf-space-xl: var(--nf-ref-dimension-84);
+  --nf-spacing-xl: var(--nf-ref-dimension-84);
+  --nf-space-2xl: var(--nf-ref-dimension-104);
+  --nf-spacing-2xl: var(--nf-ref-dimension-104);
+  --nf-space-3xl: var(--nf-ref-dimension-136);
+  --nf-spacing-3xl: var(--nf-ref-dimension-136);
+  --nf-space-4xl: var(--nf-ref-dimension-212);
+  --nf-spacing-4xl: var(--nf-ref-dimension-212);
+  --nf-space-component-s: var(--nf-ref-dimension-8);
+  --nf-spacing-component-s: var(--nf-ref-dimension-8);
+  --nf-space-component-m: var(--nf-ref-dimension-12);
+  --nf-spacing-component-m: var(--nf-ref-dimension-12);
+  --nf-space-component-l: var(--nf-ref-dimension-16);
+  --nf-spacing-component-l: var(--nf-ref-dimension-16);
+  --nf-space-component-xl: var(--nf-ref-dimension-24);
+  --nf-spacing-component-xl: var(--nf-ref-dimension-24);
+  --nf-typescale-display-xl-size: var(--nf-ref-font-size-64);
+  --nf-typescale-display-lg-size: var(--nf-ref-font-size-64);
+  --nf-typescale-display-md-size: var(--nf-ref-font-size-32);
+  --nf-typescale-display-md-line-height: var(--nf-ref-line-height-120);
+  --nf-typescale-display-sm-size: var(--nf-ref-font-size-32);
+  --nf-typescale-display-sm-line-height: var(--nf-ref-line-height-120);
+  --nf-typescale-headline-size: var(--nf-ref-font-size-24);
+  --nf-typescale-headline-line-height: var(--nf-ref-line-height-140);
   --nf-typescale-headline-weight: var(--nf-ref-font-weight-500);
+  --nf-typescale-headline-sm-size: var(--nf-ref-font-size-24);
+  --nf-typescale-headline-sm-line-height: var(--nf-ref-line-height-140);
   --nf-typescale-headline-sm-weight: var(--nf-ref-font-weight-500);
+  --nf-typescale-title-xl-size: var(--nf-ref-font-size-21);
+  --nf-typescale-title-xl-line-height: var(--nf-ref-line-height-150);
+  --nf-typescale-title-xl-weight: var(--nf-ref-font-weight-500);
+  --nf-typescale-title-lg-size: var(--nf-ref-font-size-21);
+  --nf-typescale-title-lg-line-height: var(--nf-ref-line-height-150);
+  --nf-typescale-title-lg-weight: var(--nf-ref-font-weight-500);
+  --nf-typescale-title-md-size: var(--nf-ref-font-size-21);
+  --nf-typescale-title-md-line-height: var(--nf-ref-line-height-150);
+  --nf-typescale-title-md-weight: var(--nf-ref-font-weight-500);
+  --nf-typescale-title-sm-size: var(--nf-ref-font-size-21);
+  --nf-typescale-title-sm-line-height: var(--nf-ref-line-height-150);
+  --nf-typescale-title-sm-weight: var(--nf-ref-font-weight-500);
+  --nf-typescale-body-lg-size: var(--nf-ref-font-size-21);
+  --nf-typescale-body-lg-line-height: var(--nf-ref-line-height-170);
+  --nf-typescale-body-md-size: var(--nf-ref-font-size-16);
+  --nf-typescale-body-md-line-height: var(--nf-ref-line-height-170);
+  --nf-typescale-body-sm-size: var(--nf-ref-font-size-14);
+  --nf-typescale-body-sm-line-height: var(--nf-ref-line-height-170);
+  --nf-typescale-body-xs-size: var(--nf-ref-font-size-14);
+  --nf-typescale-body-xs-line-height: var(--nf-ref-line-height-170);
+  --nf-typescale-label-lg-size: var(--nf-ref-font-size-16);
+  --nf-typescale-label-md-size: var(--nf-ref-font-size-14);
+  --nf-typescale-label-sm-line-height: var(--nf-ref-line-height-140);
+  --nf-typescale-label-xs-size: var(--nf-ref-font-size-12);
+  --nf-typescale-label-xs-line-height: var(--nf-ref-line-height-140);
 }
 @media (min-width: 768px) {
   :root[data-theme="ocean"],
   [data-theme="ocean"] {
-    --nf-grid-margin: var(--nf-ref-dimension-52);
     --nf-grid-columns: 8;
     --nf-grid-gutter: var(--nf-ref-dimension-32);
+    --nf-grid-margin: var(--nf-ref-dimension-52);
     --nf-space-2xs: var(--nf-ref-dimension-16);
     --nf-spacing-2xs: var(--nf-ref-dimension-16);
     --nf-space-xs: var(--nf-ref-dimension-24);
@@ -2049,9 +2143,9 @@
 @media (min-width: 1024px) {
   :root[data-theme="ocean"],
   [data-theme="ocean"] {
-    --nf-grid-margin: var(--nf-ref-dimension-84);
     --nf-grid-columns: 12;
     --nf-grid-gutter: var(--nf-ref-dimension-40);
+    --nf-grid-margin: var(--nf-ref-dimension-84);
     --nf-space-s: var(--nf-ref-dimension-40);
     --nf-spacing-s: var(--nf-ref-dimension-40);
     --nf-space-m: var(--nf-ref-dimension-64);
@@ -2062,18 +2156,6 @@
     --nf-typescale-display-lg-size: var(--nf-ref-font-size-192);
     --nf-typescale-display-md-size: var(--nf-ref-font-size-96);
     --nf-typescale-display-sm-size: var(--nf-ref-font-size-64);
-    --nf-typescale-headline-size: var(--nf-ref-font-size-40);
-    --nf-typescale-headline-sm-size: var(--nf-ref-font-size-40);
-    --nf-typescale-body-md-size: var(--nf-ref-font-size-18);
-  }
-}
-@media (min-width: 1280px) {
-  :root[data-theme="ocean"],
-  [data-theme="ocean"] {
-    --nf-grid-gutter: var(--nf-ref-dimension-40);
-    --nf-typescale-headline-size: var(--nf-ref-font-size-40);
-    --nf-typescale-headline-sm-size: var(--nf-ref-font-size-40);
-    --nf-typescale-body-md-size: var(--nf-ref-font-size-18);
   }
 }
 

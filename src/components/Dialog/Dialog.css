@@ -45,6 +45,7 @@
   font-size: var(--nf-typescale-title-lg-size);
   line-height: var(--nf-typescale-title-lg-line-height);
   font-weight: var(--nf-typescale-title-lg-weight);
+  --nf-icon-weight: var(--nf-typescale-title-lg-weight);
   letter-spacing: var(--nf-letter-spacing-heading); font-feature-settings: var(--nf-font-feature-heading);
 }
 .nf-dialog__title, .nf-dialog__description, .nf-dialog__footer { flex: none; }

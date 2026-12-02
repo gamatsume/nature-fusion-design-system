@@ -70,3 +70,17 @@
   border: 1px solid var(--site-border); border-radius: var(--nf-shape-card);
 }
 .doc-icon-detail .doc-icon-gallery__head { flex: 1 1 200px; }
+
+/* Icons page: the same icons in three themes */
+.doc-icon-themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--nf-space-component-l); margin: var(--nf-space-xs) 0; }
+.doc-icon-theme {
+  display: flex; flex-direction: column; gap: var(--nf-space-component-l);
+  padding: var(--nf-space-component-xl); border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-card);
+  background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill); font-family: var(--nf-font-family-base);
+}
+.doc-icon-theme__name { margin: 0; color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-typescale-label-md-weight); letter-spacing: var(--nf-letter-spacing-wide); }
+.doc-icon-theme__row { display: flex; flex-direction: column; align-items: flex-start; gap: var(--nf-space-component-xs); }
+.doc-icon-theme__text { display: inline-flex; align-items: center; gap: var(--nf-space-component-s); margin: 0; }
+.doc-icon-theme__text svg { flex-shrink: 0; }
+.doc-icon-theme__meta, .doc-icon-theme__shape { margin: 0; color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); font-variant-numeric: tabular-nums; }
+.doc-icon-theme__shape { padding-top: var(--nf-space-component-s); border-top: 1px solid var(--nf-color-outline-variant); }

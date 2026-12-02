@@ -8,6 +8,7 @@ updated: 2026-12-01
 import { PageHeader, Preview, Usage, DoDont } from '../../docs';
 import { Card } from '@nf/components/Card';
 import { SampleCards } from '../../docs/samples';
+import { CalendarIcon } from '@nf/icons';
 
 export const exampleCode = `
 <Card
@@ -18,6 +19,26 @@ export const exampleCode = `
   headingLevel={2}
 >
   <p>冷たい光を primary に。</p>
+</Card>
+`;
+
+export const iconCode = `
+const row = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 'var(--nf-space-component-s)',
+};
+
+<Card
+  title={
+    <span style={row}>
+      <CalendarIcon size={20} />
+      営業時間
+    </span>
+  }
+  meta="お知らせ"
+>
+  <p>平日 10:00〜18:00</p>
 </Card>
 `;
 
@@ -87,6 +108,18 @@ export const staticCode = `
   do="リンク付きカードの中は文と画像だけ。"
   dont="リンク付きカードの中に別のリンク・ボタンを置く。"
 />
+
+### アイコン
+
+見出しの横のアイコンは、見出しの太さに従う（Base 700・Moss 600 → semibold）。[Icons の線の太さ](/assets/icons#線の太さ)。
+
+<Preview code={iconCode}>
+  <div style={{ maxWidth: 320 }}>
+    <Card title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--nf-space-component-s)' }}><CalendarIcon size={20} />営業時間</span>} meta="お知らせ">
+      <p>平日 10:00〜18:00</p>
+    </Card>
+  </div>
+</Preview>
 
 ### Props
 

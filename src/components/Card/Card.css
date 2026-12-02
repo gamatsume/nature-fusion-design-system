@@ -21,6 +21,7 @@
   font-size: var(--nf-typescale-title-md-size);
   line-height: var(--nf-typescale-title-md-line-height);
   font-weight: var(--nf-typescale-title-md-weight);
+  --nf-icon-weight: var(--nf-typescale-title-md-weight);
   letter-spacing: var(--nf-letter-spacing-heading); font-feature-settings: var(--nf-font-feature-heading);
 }
 .nf-card__meta {

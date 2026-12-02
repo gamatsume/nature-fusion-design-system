@@ -144,15 +144,15 @@ const [month, setMonth] = useState(today);
 
 | `tone` | 用途 | 点の色 |
 |---|---|---|
-| `primary`（既定） | ふつうの予定 | `--nf-color-primary-fill` |
+| `primary`（既定） | ふつうの予定 | `--nf-color-primary-fill`。dark は `--nf-color-data-fill`（同じ色相の tone 65）の彩度 2 倍 |
 | `error` | 期限 | `--nf-color-error-fill` |
-| `neutral` | 小さな予定 | `--nf-color-on-surface-variant` |
+| `neutral` | 小さな予定 | `--nf-color-on-surface-variant`。dark は `outline` と `outline-variant` の中間（約 tone 50） |
 
 | Theme | `primary` | `error` | `neutral` |
 |---|---|---|---|
 | Base | 紫 | 赤 | 灰 |
 | Moss | 緑 | 赤 | 灰 |
-| Ocean | 青 | 赤 | 青みの灰（`primary` と色相が近い。明るさで分かれる） |
+| Ocean | 青 | 赤 | 青みの灰（`primary` と色相が近い。dark は `primary` より暗い） |
 
 キー = `calendarDateKey(date)`（`YYYY-MM-DD`、ローカル時刻）。
 
@@ -218,7 +218,7 @@ const [month, setMonth] = useState(today);
 | 日の丸 | `--nf-size-control-s`（Moss 28px） |
 | 日の当たり判定 | 幅 = 列の幅、高さ = 丸と同じ。`pointer: coarse` は高さ `--nf-calendar-target-coarse`（44px） |
 | 月の送りのボタン | `--nf-size-control-s`。`pointer: coarse` では 44px |
-| 予定の点 | `--nf-calendar-dot-size`（4px） |
+| 予定の点 | `--nf-calendar-dot-size`（5px）。位置 = 丸の下から 8%（選択中の日 = 11%、数字は 0.1em 上） |
 | 予定の件数 | 文字 `--nf-calendar-count-size`（0.5625rem。既定で 9px）、数字との間 `--nf-calendar-count-gap`（1px）。Typography の最小の段（`label-xs`）より小さい例外。件数は日の名前でも読み上げる |
 
 ### Moss のダッシュボード

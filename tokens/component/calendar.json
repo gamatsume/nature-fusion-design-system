@@ -7,8 +7,8 @@
       "$description": "Height of a day's hit area with a coarse pointer (the circle stays size.control-s)."
     },
     "dot-size": {
-      "$value": "{dimension.4}",
-      "$description": "Event dot under the day number."
+      "$value": "5px",
+      "$description": "Event dot under the day number. 5px: three dots stay inside the Moss 28px circle."
     },
     "count-size": {
       "$value": "0.5625rem",

@@ -546,6 +546,8 @@
 /* research */
 .ws-research__list { row-gap: var(--nf-space-s); }
 .ws-research__list .nf-card { height: 100%; }
+/* body under the title (title 500): one step back in color */
+.ws-research .nf-card__text { color: var(--nf-color-on-surface-variant); }
 
 /* watching */
 .ws-tabs.nf-tabs .nf-tabs__panel { padding: var(--nf-space-s) 0 0; }
@@ -554,6 +556,7 @@
 .ws-tour__title {
   margin: var(--nf-space-component-xs) 0 var(--nf-space-component-l);
   font-size: var(--nf-typescale-title-lg-size); line-height: var(--nf-typescale-title-lg-line-height);
+  font-weight: var(--nf-typescale-title-lg-weight);
 }
 .ws-tour__pref { margin-left: var(--nf-space-component-m); color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-font-weight-regular); }
 .ws-amount__note { display: block; color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }
@@ -572,8 +575,9 @@
 /* support */
 .ws-support__title {
   margin: 0 0 var(--nf-space-xs);
+  /* display size for the call, but an h2: the headings' weight (Ocean 500). Only the H1 (display) stays 700 */
   font-size: var(--nf-typescale-display-sm-size); line-height: var(--nf-typescale-display-sm-line-height);
-  font-weight: var(--nf-typescale-display-sm-weight); word-break: auto-phrase;
+  font-weight: var(--nf-typescale-headline-weight); word-break: auto-phrase;
 }
 .ws-support__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-component-l) var(--nf-space-xs); margin-top: var(--nf-space-xs); }
 

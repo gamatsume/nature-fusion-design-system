@@ -3,7 +3,7 @@ principles: [2]
 from: [/styles/typography, /styles/shape, /styles/dimension]
 ---
 import { PageHeader, Preview } from '../../docs';
-import { IconKeylines, IconStrokeTable, IconStates, IconGallery } from '../../docs/icons';
+import { IconKeylines, IconStrokeTable, IconStates, IconGallery, IconThemeCompare } from '../../docs/icons';
 import { Button } from '@nf/components/Button';
 import { Link } from '@nf/components/Link';
 import { ChecklistItem, Checklist } from '@nf/components/Checklist';
@@ -14,9 +14,9 @@ import { ChevronRightIcon, CloseIcon, SortIcon } from '@nf/icons';
 ## 原則
 
 - アイコンは、操作か状態の意味を1つの形にする（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。自然のモチーフ（葉・波・雫）は装飾の層に分ける。
-- 線の太さは、横の文字の太さから決める。アイコンと文字が同じ重さで読める。
+- 線の太さは、アイコンを囲む文字の太さから決める。アイコンと文字が同じ重さで読める。
 - 選択・現在地は、線から塗りへの変化で表す。色だけに頼らず、形の量で状態が分かる。
-- 角と線の端は丸。Shape の角丸と同じく、外側の形ほど角を大きく、内側の小さい形ほど小さくする。
+- 角と線の端は [Shape](/styles/shape) に従う。Theme の最小の角（`--nf-shape-inner`）が丸いあいだは丸。
 - アイコンは形を変えず、向きと塗りだけを動かす（[Motion](/styles/motion#motion)）。
 
 ### 問い
@@ -24,6 +24,20 @@ import { ChevronRightIcon, CloseIcon, SortIcon } from '@nf/icons';
 - このアイコンは、操作か状態の1つの意味を持つか。装飾のモチーフと混ざっていないか。
 - 線の太さは、横の文字の太さと合っているか。
 - このアイコンの動きは、向きか塗りか。形を変えていないか。
+
+## 3つの Theme
+
+同じアイコンを、各 Theme の文字の横に置く。線と角はこのページの表示から読んだ値、塗りの時間はトークンの値。
+
+<IconThemeCompare />
+
+| 連動 | 規則 | Base | Ocean | Moss |
+|---|---|---|---|---|
+| 文字（太さ） | 囲む文字の太さ → 線。[線の太さ](#線の太さ) | 見出し 700 → semibold | 見出し 500 → regular | 見出し 600 → semibold |
+| Shape（角・端） | `--nf-shape-inner` が 0 より大きい → 端と角は丸。[角と線の端](#角と線の端) | 4 → 丸 | 4 → 丸 | 4 → 丸 |
+| Motion（塗り） | 塗りの変化 = Theme の `shimmer`。動きを減らす設定では3 Theme とも 100ms。[動き](#動き) | 150ms | 200ms | 100ms |
+
+本文とラベルは3 Theme とも 400〜500 なので regular。差が出るのは見出しの横。
 
 ## グリッド
 
@@ -46,7 +60,7 @@ import { ChevronRightIcon, CloseIcon, SortIcon } from '@nf/icons';
 
 ## 線の太さ
 
-太さ = 横の文字の太さ。regular = 文字 400–500、semibold = 文字 600–700。
+太さ = アイコンを囲む文字の太さ。regular = 文字 400–500、semibold = 文字 600–700。
 
 <IconStrokeTable />
 
@@ -54,7 +68,10 @@ import { ChevronRightIcon, CloseIcon, SortIcon } from '@nf/icons';
 |---|---|
 | 単位 | 画面の px。アイコンを縮めても線は細らない（`vector-effect: non-scaling-stroke`） |
 | 種類 | 1.5 / 2 / 2.5 の3種だけ。表の外の値は `npm run check:icons` のエラー |
-| 既定（`weight` なし） | Theme の本文の太さ：`--nf-icon-weight` = `--nf-typescale-body-md-weight`。Base・Ocean・Moss = 400 → regular |
+| 既定（`weight` なし） | 囲む文字の太さ：`--nf-icon-weight`。初期値 = 本文（`--nf-typescale-body-md-weight`） |
+| 文字の段 | `.nf-typescale-*` の中 = その段の太さ（例：`nf-typescale-headline-sm` の中 = `--nf-typescale-headline-sm-weight`） |
+| 部品の中 | ラベル・見出しの太さ（Button・Accordion・Tabs・Select の項目・Tag・EmptyState・Carousel・Header のメニュー・Navigation・Alert・Card・Dialog の見出し） |
+| 自作の部品 | 文字の太さと同じトークンを `--nf-icon-weight` にも置く |
 | 単独のアイコン | 既定 |
 | 状態の印 | semibold（Checkbox・Checklist の check・minus） |
 | 16 の semibold | 線の少ない形だけ（check・minus・chevron・close・arrow など） |
@@ -65,8 +82,10 @@ import { ChevronRightIcon, CloseIcon, SortIcon } from '@nf/icons';
 
 | 項目 | 値 |
 |---|---|
-| 線の端 | 丸（`stroke-linecap: round`） |
-| 線の角 | 丸（`stroke-linejoin: round`） |
+| 線の端 | `--nf-icon-line-cap`。`--nf-shape-inner` が 0 より大きい → `round`、0 → `butt` |
+| 線の角 | `--nf-icon-line-join`。`--nf-shape-inner` が 0 より大きい → `round`、0 → `miter` |
+| 3 Theme | `--nf-shape-inner` = 4（Base・Ocean・Moss）→ 端も角も丸 |
+| 切り替え | `--nf-shape-inner` を読む（CSS の style query）。Theme の inner を 0 にすると `butt`・`miter`。style query のないブラウザは丸 |
 | 外形の角 | 半径 2（24 グリッド）＝ [Shape](/styles/shape) の inner |
 | 内側の小さい形の角 | 半径 1 以下 |
 | 矢じり | 2本の腕は直角、角は丸。円弧の矢印（reset・refresh）も同じ |
@@ -158,7 +177,7 @@ import { CheckIcon, CloseIcon, SunIcon } from '@nature-fusion/design-system';
 | Prop | 型 | 既定 | 定義 |
 |---|---|---|---|
 | `size` | `16 \| 20 \| 24` | `16` | 大きさ（px） |
-| `weight` | `'regular' \| 'semibold'` | Theme の本文の太さ | 線の太さ。横の文字の太さ |
+| `weight` | `'regular' \| 'semibold'` | 囲む文字の太さ | 線の太さ。指定すると文字の太さより優先 |
 | `filled` | `boolean` | `false` | 選択・現在地の塗り |
 | `label` | `string` | — | アクセシブルネーム。あると `role="img"`、ないと `aria-hidden` |
 

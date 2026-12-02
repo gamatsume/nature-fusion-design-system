@@ -22,11 +22,12 @@
 .theme-compare__cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--nf-space-2xs); }
 .theme-compare__heads { padding-block: var(--nf-space-4xs); }
 
-/* side by side: each column = sample + values on the row's subgrid, so every sample starts at the top
-   and every value list starts at the same height */
-.theme-compare__cells { grid-template-rows: auto auto; row-gap: 0; }
+/* side by side: each column = sample + one row per value on the row's subgrid, so every sample starts at the top
+   and each value starts at the same height in every column (a value on two lines moves the others down too).
+   --tc-facts-span / --tc-slot-span / --tc-rows: set per row (number of values) in themeCompare.tsx */
+.theme-compare__cells { grid-template-rows: var(--tc-rows); row-gap: 0; }
 .theme-compare__slot {
-  display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0;
+  display: grid; grid-row: var(--tc-slot-span); grid-template-rows: subgrid; min-width: 0;
   border: 1px solid var(--site-border); border-radius: var(--nf-shape-corner-m); overflow: hidden;
   background: var(--site-surface);
 }
@@ -38,7 +39,9 @@
   .theme-compare[data-layout='single'] .theme-compare__slot {
     grid-row: auto; grid-template-rows: none; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
   }
-  .theme-compare[data-layout='single'] .theme-compare__facts { border-top: 0; border-left: 1px solid var(--site-border); }
+  .theme-compare[data-layout='single'] .theme-compare__facts {
+    display: flex; grid-row: auto; border-top: 0; border-left: 1px solid var(--site-border);
+  }
 }
 /* below 40rem: one at a time, whatever the layout */
 @container theme-compare (max-width: 40rem) {
@@ -72,11 +75,12 @@
 .theme-compare__names > code { font-size: var(--nf-typescale-label-sm-size); }
 .theme-compare__names-label { color: var(--site-muted); font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height); }
 
-.theme-compare__reset { display: contents; }
+/* the frame's padding = the page's (resolved on the slot, outside the sample's theme): the same in every column */
+.theme-compare__slot { --theme-compare-pad: var(--nf-space-component-l); }
 /* the sample: drawn in its theme, content at the top */
 .theme-compare__sample {
   display: flex; flex-direction: column; justify-content: flex-start; min-width: 0;
-  padding: var(--nf-space-component-l);
+  padding: var(--theme-compare-pad);
   background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
   font-family: var(--nf-font-family-base);
 }
@@ -113,8 +117,9 @@
 
 /* values, in the site's type: the ones that differ between the themes stand out; shared ones step back */
 .theme-compare__facts {
-  display: flex; flex-direction: column; gap: var(--nf-space-component-xs);
-  margin: 0; padding: var(--nf-space-component-m) var(--nf-space-component-l) var(--nf-space-component-l);
+  display: grid; grid-row: var(--tc-facts-span); grid-template-rows: subgrid;
+  flex-direction: column; gap: var(--nf-space-component-xs);
+  margin: 0; padding: var(--nf-space-component-m) var(--theme-compare-pad) var(--theme-compare-pad);
   border-top: 1px solid var(--site-border);
   color: var(--site-muted);
   font-size: var(--nf-typescale-label-md-size); line-height: var(--nf-typescale-label-md-line-height);

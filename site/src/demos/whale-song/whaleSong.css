@@ -59,7 +59,7 @@
 /* a quiet band: one line and one button */
 .ws-band { border-top: 1px solid var(--nf-color-outline-variant); }
 .ws-band__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--nf-space-xs); }
-.ws-band__title { margin: 0; font-size: var(--nf-typescale-title-lg-size); line-height: var(--nf-typescale-title-lg-line-height); }
+.ws-band__title { margin: 0; font-size: var(--nf-typescale-title-lg-size); line-height: var(--nf-typescale-title-lg-line-height); font-weight: var(--nf-typescale-title-lg-weight); }
 
 /* ---------- top: the three seas ---------- */
 .ws-seas__list { display: grid; }

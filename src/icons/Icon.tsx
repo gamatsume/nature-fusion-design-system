@@ -1,5 +1,6 @@
 import { useId, type SVGProps } from 'react';
 import { hasFilled, type Glyph } from './glyph';
+import './icon.css';
 
 export type IconSize = 16 | 20 | 24;
 /** = the weight of the text beside the icon: regular (400–500) / semibold (600–700). */
@@ -18,7 +19,7 @@ export const iconWeights = ['regular', 'semibold'] as const satisfies readonly I
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'children' | 'fill' | 'stroke' | 'strokeWidth' | 'width' | 'height' | 'viewBox'> {
   /** Rendered size in px. Default 16. */
   size?: IconSize;
-  /** Stroke weight, matched to the text beside the icon. Default: the theme's body text (`--nf-icon-weight`). */
+  /** Stroke weight, matched to the text beside the icon. Default: the weight of the text the icon sits in (`--nf-icon-weight`). */
   weight?: IconWeight;
   /** Selected / current: filled shapes (only glyphs with a filled variant). */
   filled?: boolean;
@@ -31,7 +32,8 @@ export const strokeWeight = (glyph: Glyph, size: IconSize, weight: IconWeight): 
   glyph.dense && size === 16 ? 'regular' : weight;
 
 /**
- * Default stroke (no `weight`): follows the theme's body text weight (`--nf-icon-weight`).
+ * Default stroke (no `weight`): follows the weight of the text the icon sits in (`--nf-icon-weight`):
+ * body text by default; `.nf-typescale-*` and components with a label set their own weight (icon.css).
  * 400–500 → regular, 600–700 → semibold: the step is `clamp(0, (weight − 500) / 100, 1)`, so only table values are drawn.
  */
 const themeStroke = (size: IconSize) => {
@@ -42,10 +44,10 @@ const themeStroke = (size: IconSize) => {
 /** Fill changes (outline ⇄ filled) follow Motion's shimmer. */
 const fade = { transition: 'fill-opacity var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing), opacity var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing)' };
 
-/** Frame for every icon: 24 grid, currentColor, round caps and joins. */
+/** Frame for every icon: 24 grid, currentColor, caps and joins from Shape (`--nf-icon-line-cap / -join`, icon.css). */
 export function Icon({ glyph, size = 16, weight, filled = false, label, style, ...props }: IconProps & { glyph: Glyph }) {
   const drawn = strokeWeight(glyph, size, weight ?? 'regular');
-  // no weight given and the glyph may thicken: the theme decides (the attribute is the fallback)
+  // no weight given and the glyph may thicken: the text around decides (the attribute is the fallback)
   const follow = weight === undefined && strokeWeight(glyph, size, 'semibold') === 'semibold';
   const fillOn = filled && hasFilled(glyph);
   const cuts = glyph.parts.filter((p) => p.cut);

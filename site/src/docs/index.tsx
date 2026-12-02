@@ -1,4 +1,4 @@
-import { Children, cloneElement, isValidElement, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react';
+import { Children, Fragment, cloneElement, isValidElement, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import { Link as RouterLink } from 'react-router';
 import { breakpoints, colorPalettes, colorTones, ref, modes, themeModes, themeNames, themeTokens, tokens, type Mode, type ThemeName } from '@nf/tokens';
@@ -1728,25 +1728,33 @@ function OriginLine({ children }: { children: ReactNode[] }) {
       if (piece) items[items.length - 1].push(piece);
     });
   });
-  // each item: value nodes (ending with「 ← 」), link, 「 → 」, token
-  const whole = items.every((it) => it.length >= 4 && typeof it[it.length - 2] === 'string' && typeof it[it.length - 4] === 'string');
+  // each item: value nodes (ending with「 ← 」), link, 「 → 」, tokens (joined by「・」)
+  const arrowAt = (it: ReactNode[]) => it.map((n) => typeof n === 'string' && n.trim() === '→').lastIndexOf(true);
+  const whole = items.every((it) => {
+    const k = arrowAt(it);
+    return k >= 2 && k < it.length - 1 && typeof it[k - 2] === 'string';
+  });
   if (!whole) return <p>{children}</p>;
   return (
     <p className="doc-origin">
       {items.map((it, i) => {
-        const value = it.slice(0, -3);
+        const k = arrowAt(it);
+        const value = it.slice(0, k - 1);
         const last = value.length - 1;
         value[last] = (value[last] as string).trimEnd();
         if (typeof value[0] === 'string') value[0] = value[0].trimStart();
+        const [first, ...rest] = it.slice(k + 1);
         return (
           <span key={i} className="doc-origin__item">
             {i === 0 && '由来：'}
             <span className="doc-origin__keep">{value}</span>{' '}
-            <span className="doc-origin__keep">
-              {it[it.length - 3]}
-              {` ${(it[it.length - 2] as string).trim()}`}
+            <span className="doc-origin__keep doc-origin__src">
+              {it[k - 1]}
+              {'\u00a0→'}
             </span>{' '}
-            <span className="doc-origin__keep">{it[it.length - 1]}</span>
+            {/* tokens: each whole (inline-block code); a long list breaks after「・」 */}
+            {first}
+            {rest.map((n, j) => (typeof n === 'string' ? <Fragment key={j}>{n}<wbr /></Fragment> : <Fragment key={j}>{n}</Fragment>))}
             {i < items.length - 1 && '、'}
           </span>
         );

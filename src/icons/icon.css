@@ -1,0 +1,28 @@
+/* Icons: the stroke follows the text it sits in (tokens/semantic/icon.json).
+   Weight: a text style resets --nf-icon-weight to its own weight; components do the same next to their label.
+   Caps and joins: --nf-icon-line-cap / -join (Shape). CSS wins over the svg attributes, which stay as the fallback. */
+svg[data-icon] { stroke-linecap: var(--nf-icon-line-cap, round); stroke-linejoin: var(--nf-icon-line-join, round); }
+/* Shape rule: the theme's smallest corner (--nf-shape-inner) is square → square ends and corners.
+   Style query on the inherited token; browsers without style queries keep round. */
+@container style(--nf-shape-inner: 0px) {
+  svg[data-icon] { --nf-icon-line-cap: butt; --nf-icon-line-join: miter; }
+}
+
+.nf-typescale-display-xl { --nf-icon-weight: var(--nf-typescale-display-xl-weight); }
+.nf-typescale-display-lg { --nf-icon-weight: var(--nf-typescale-display-lg-weight); }
+.nf-typescale-display-md { --nf-icon-weight: var(--nf-typescale-display-md-weight); }
+.nf-typescale-display-sm { --nf-icon-weight: var(--nf-typescale-display-sm-weight); }
+.nf-typescale-headline { --nf-icon-weight: var(--nf-typescale-headline-weight); }
+.nf-typescale-headline-sm { --nf-icon-weight: var(--nf-typescale-headline-sm-weight); }
+.nf-typescale-title-xl { --nf-icon-weight: var(--nf-typescale-title-xl-weight); }
+.nf-typescale-title-lg { --nf-icon-weight: var(--nf-typescale-title-lg-weight); }
+.nf-typescale-title-md { --nf-icon-weight: var(--nf-typescale-title-md-weight); }
+.nf-typescale-title-sm { --nf-icon-weight: var(--nf-typescale-title-sm-weight); }
+.nf-typescale-body-lg { --nf-icon-weight: var(--nf-typescale-body-lg-weight); }
+.nf-typescale-body-md { --nf-icon-weight: var(--nf-typescale-body-md-weight); }
+.nf-typescale-body-sm { --nf-icon-weight: var(--nf-typescale-body-sm-weight); }
+.nf-typescale-body-xs { --nf-icon-weight: var(--nf-typescale-body-xs-weight); }
+.nf-typescale-label-lg { --nf-icon-weight: var(--nf-typescale-label-lg-weight); }
+.nf-typescale-label-md { --nf-icon-weight: var(--nf-typescale-label-md-weight); }
+.nf-typescale-label-sm { --nf-icon-weight: var(--nf-typescale-label-sm-weight); }
+.nf-typescale-label-xs { --nf-icon-weight: var(--nf-typescale-label-xs-weight); }

@@ -13,6 +13,7 @@
 .nf-empty-state[data-size='block'] .nf-empty-state__message {
   color: var(--nf-color-surface-on-fill);
   font-weight: var(--nf-typescale-label-lg-weight);
+  --nf-icon-weight: var(--nf-typescale-label-lg-weight);
 }
 .nf-empty-state__description {
   font-size: var(--nf-typescale-body-sm-size);

@@ -6,6 +6,7 @@
   font-family: var(--nf-font-family-base);
   line-height: var(--nf-typescale-label-lg-line-height);
   font-weight: var(--nf-typescale-label-lg-weight);
+  --nf-icon-weight: var(--nf-typescale-label-lg-weight);
   cursor: pointer; text-decoration: none;
   transition:
     background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing),

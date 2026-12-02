@@ -52,6 +52,7 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
     - Footer の `ocean` = `surface-fill` → [`--nf-color-scrim`](#color) 60%（海底）
     - [`--nf-grid-max-width`](#grid) = 1440px（Base 1200px）
     - [`--nf-typescale-headline-size`](#typography) = 40px・`weight` = 500（Base 32px・700）。`headline-sm` も同じ値
+    - `title-lg`・`title-md` の `weight` = 500（Base 700。`title-xl`・`title-sm` も従う）。`display-*`（ページの題 H1）は 700 のまま
     - [`--nf-typescale-body-md-size`](#typography) = 18px（Base 16px）。大きさは tablet 以上
     - [`--nf-letter-spacing-heading`](#typography) = 0.04em・[`--nf-font-feature-heading`](#typography) = `"palt"`（Base 0・`normal`）
     - [`--nf-shape-card`](#shape) = 24px・[`--nf-shape-corner-l`](#shape) = 24px（`drawer` も。Base 12px・16px）・`corner-m` = 16px（Base 12px）
@@ -75,7 +76,7 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
 
 <ThemeTokenTable theme="ocean" group="typescale" />
 
-由来：500 ← [Ocean「深い・静か」](/themes/ocean#obs-ocean-depth) → `--nf-typescale-headline-weight`・`-headline-sm-weight`、40px ← [Ocean「大きい」](/themes/ocean#obs-ocean-sea) → `--nf-typescale-headline-size`・`-headline-sm-size`
+由来：500 ← [Ocean「深い・静か」](/themes/ocean#obs-ocean-depth) → `--nf-typescale-headline-weight`・`-headline-sm-weight`・`-title-lg-weight`・`-title-md-weight`、40px ← [Ocean「大きい」](/themes/ocean#obs-ocean-sea) → `--nf-typescale-headline-size`・`-headline-sm-size`
 
 字間・組みの対象 = [Typography の和欧の組み](/styles/typography#和欧の組み)の部品の題。
 

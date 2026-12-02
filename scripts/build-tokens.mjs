@@ -306,9 +306,10 @@ for (const name of themeNames) {
   for (const k of themeModeDep)
     if (t.modes.some((m) => varies(k, bps.map((b) => () => css(k, name, m, b)))))
       throw new Error(`themes/${name}: ${semantics.get(k).name} varies by both mode and breakpoint`);
-  // Every mode token + every token that differs from base: the theme block is complete on its own.
+  // Every mode token + every token any theme changes (base included): the theme block is complete on its own,
+  // so a theme element inside another theme keeps none of the outer theme's values.
   const inBlock = keys.filter((k) =>
-    isBase ? changedByThemes.has(k) || modeDep.has(k) : modeDep.has(k) || themeModeDep.has(k) || css(k, name, first, sp) !== css(k, BASE_THEME, defaultMode, sp),
+    changedByThemes.has(k) || modeDep.has(k) || themeModeDep.has(k) || css(k, name, first, sp) !== css(k, BASE_THEME, defaultMode, sp),
   );
   // Mode blocks hold only what changes with the mode (the rest, incl. responsive values, comes from the theme block).
   const modeKeys = inBlock.filter((k) => modeDep.has(k) || themeModeDep.has(k));

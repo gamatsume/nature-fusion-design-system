@@ -6,6 +6,7 @@
   font-size: var(--nf-typescale-label-sm-size);
   line-height: var(--nf-typescale-label-sm-line-height);
   font-weight: var(--nf-typescale-label-sm-weight);
+  --nf-icon-weight: var(--nf-typescale-label-sm-weight);
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .nf-badge {

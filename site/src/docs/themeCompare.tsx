@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { themeModes, themeTokens, tokens, type Mode, type ThemeName } from '@nf/tokens';
 import { NatureTheme, themeDefinitions, useNatureTheme } from '@nf/themes';
@@ -283,14 +283,20 @@ export function ThemeCompare() {
                   ))}
                 </span>
               </div>
-              <div className="theme-compare__cells">
+              <div
+                className="theme-compare__cells"
+                style={
+                  {
+                    '--tc-rows': `auto repeat(${row.facts.length}, auto)`,
+                    '--tc-slot-span': `span ${row.facts.length + 1}`,
+                    '--tc-facts-span': `span ${row.facts.length}`,
+                  } as CSSProperties
+                }
+              >
                 {order.map((t) => (
                   <div key={t} className="theme-compare__slot" data-selected={t === current || undefined}>
-                    {/* base first: a theme element inside another theme (the page) keeps the outer values it does not override */}
-                    <NatureTheme theme="base" mode={mode} scope="element" className="theme-compare__reset">
-                      <NatureTheme theme={t} mode={mode} scope="element" className="theme-compare__sample">
-                        {row.sample(t)}
-                      </NatureTheme>
+                    <NatureTheme theme={t} mode={mode} scope="element" className="theme-compare__sample">
+                      {row.sample(t)}
                     </NatureTheme>
                     <dl className="theme-compare__facts">
                       {row.facts.map((f) => (

@@ -20,7 +20,11 @@
   color: var(--_tone);
 }
 .nf-alert__content { display: flex; flex-direction: column; gap: var(--nf-space-component-xs); min-width: 0; flex: 1 1 auto; }
-.nf-alert__title { margin: 0; font-weight: var(--nf-typescale-label-lg-weight); }
+.nf-alert__title {
+  margin: 0;
+  font-weight: var(--nf-typescale-label-lg-weight);
+  --nf-icon-weight: var(--nf-typescale-label-lg-weight);
+}
 .nf-alert__body > :first-child { margin-top: 0; }
 .nf-alert__body > :last-child { margin-bottom: 0; }
 .nf-alert__body :is(a, .nf-link) { color: inherit; }

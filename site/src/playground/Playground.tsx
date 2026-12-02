@@ -192,7 +192,7 @@ function CopyButton({
 }
 
 /** Horizontal scroller with a fade on the right while more is hidden there. */
-function CodeScroll({ children }: { children: ReactNode }) {
+function CodeScroll({ children, labelledBy }: { children: ReactNode; labelledBy: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const box = ref.current;
@@ -213,7 +213,7 @@ function CodeScroll({ children }: { children: ReactNode }) {
     };
   });
   return (
-    <div ref={ref} className="pg-code__scroll">
+    <div ref={ref} className="pg-code__scroll" role="region" aria-labelledby={labelledBy}>
       {children}
     </div>
   );
@@ -797,8 +797,8 @@ export function Playground() {
               <h3 id={codeId}>コード</h3>
               <CopyButton label="コードをコピー" text={() => jsx} done="コピーした" />
             </div>
-            <CodeScroll>
-              <pre aria-labelledby={codeId} tabIndex={0}>
+            <CodeScroll labelledBy={codeId}>
+              <pre tabIndex={0}>
                 <code>{jsx}</code>
               </pre>
             </CodeScroll>
@@ -817,7 +817,7 @@ export function Playground() {
                 <span id="pg-random-label" className="pg-actions__group-label">
                   ランダム
                 </span>
-                <Button size="s" variant="secondary" aria-label="値をランダム" title="値をランダム" onClick={() => randomize(false)}>
+                <Button size="s" variant="secondary" aria-label="値 ランダム" title="値をランダム" onClick={() => randomize(false)}>
                   <Icon name="dice" />
                   <span className="pg-actions__short">値</span>
                 </Button>
@@ -846,8 +846,8 @@ export function Playground() {
               </span>
             </div>
             <Segmented label="形式" value={format} options={exportFormats.map((f) => [f.id, f.label] as [string, string])} onChange={(v) => setFormat(v as ExportFormat)} />
-            <CodeScroll>
-              <pre aria-labelledby={exportId} tabIndex={0}>
+            <CodeScroll labelledBy={exportId}>
+              <pre tabIndex={0}>
                 <code>{exported}</code>
               </pre>
             </CodeScroll>

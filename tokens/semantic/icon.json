@@ -1,9 +1,17 @@
 {
-  "$description": "Icons (src/icons). weight = the text weight the default icon stroke follows: 400–500 → regular, 600–700 → semibold (stroke table in src/icons/Icon.tsx). Follows the theme's body text.",
+  "$description": "Icons (src/icons). weight = the text weight the icon stroke follows: 400–500 → regular, 600–700 → semibold (stroke table in src/icons/Icon.tsx). This is the default (body text); a text context resets it to its own weight (src/icons/icon.css: .nf-typescale-*, and components next to their label). line-cap / line-join follow Shape: round while the smallest corner (shape.inner) is rounded (Base, Ocean, Moss = 4); with shape.inner = 0 icons switch to butt / miter (style query in src/icons/icon.css).",
   "icon": {
     "weight": {
       "$type": "fontWeight",
       "$value": "{typescale.body-md.weight}"
+    },
+    "line-cap": {
+      "$value": "round",
+      "$description": "stroke-linecap while shape.inner > 0. shape.inner = 0 → butt (src/icons/icon.css)."
+    },
+    "line-join": {
+      "$value": "round",
+      "$description": "stroke-linejoin while shape.inner > 0. shape.inner = 0 → miter (src/icons/icon.css)."
     }
   }
 }

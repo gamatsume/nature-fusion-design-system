@@ -15,8 +15,10 @@
   --site-header-h: 64px;
   --site-sidebar-w: 240px;
   --site-toc-w: 200px;
-  /* doc tables (not samples): same size in every Theme (Moss body-sm = 12px is too small for long definitions) */
-  --site-doc-table-size: 0.875rem;
+  /* doc tables and quiet lists (not samples): 14px, or one step under the body (Ocean tablet+: body-md 18px → 16px).
+     Not below 14px (Moss body-sm = 12px is too small for long definitions) */
+  --site-doc-step-down: calc(var(--nf-typescale-body-md-size) - 0.125rem);
+  --site-doc-table-size: max(0.875rem, var(--site-doc-step-down));
   --site-doc-table-pad: 8px;
 }
 /* Dark: page = surface (flat, separated by borders); code = container instead of inverse */
@@ -490,7 +492,7 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .doc-heading-row:has(> h2#原則) + ul {
   margin: var(--nf-space-2xs) 0; padding: var(--nf-space-3xs) 0 var(--nf-space-3xs) calc(var(--nf-space-xs) + 1.2em);
   border-left: 1px solid var(--site-border); color: var(--site-muted);
-  font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height);
+  font-size: max(var(--nf-typescale-body-sm-size), var(--site-doc-step-down)); line-height: var(--nf-typescale-body-sm-line-height);
 }
 /* the 問い heading itself: small, like the block it introduces */
 .doc-heading-row:has(> h3[id^='問い']) { margin: var(--nf-space-xs) 0 0; }
@@ -749,8 +751,11 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .doc-observation__item { scroll-margin-top: calc(var(--site-header-h) + var(--nf-space-xs)); }
 .doc-observation dd > .doc-observation__item { margin-block: 0; --nf-landing-spread: 2px; }
 .doc-observation dd > .doc-observation__item + .doc-observation__item { margin-block-start: var(--nf-space-4xs); }
-/* 由来：below 768px one item per line; the「value ←」,「link →」and the token are not broken */
+/* 由来：below 768px one item per line; the「value ←」is not broken, the「→」stays after the link.
+   A token moves to the next line whole, and breaks inside only when it is wider than the line */
 .doc-origin__keep { white-space: nowrap; }
+.doc-origin__src { white-space: normal; }
+.doc-origin code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; text-indent: 0; }
 @media (max-width: 767px) {
   .doc-origin { padding-inline-start: 3em; }
   .doc-origin__item { display: block; }

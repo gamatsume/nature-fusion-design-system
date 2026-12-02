@@ -20,6 +20,7 @@
   font-size: var(--nf-typescale-label-lg-size);
   line-height: var(--nf-typescale-label-lg-line-height);
   font-weight: var(--nf-typescale-label-lg-weight);
+  --nf-icon-weight: var(--nf-typescale-label-lg-weight);
 }
 .nf-accordion__trigger:not([data-disabled]):hover { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
 .nf-accordion__trigger:not([data-disabled]):active { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 12%, transparent); }
