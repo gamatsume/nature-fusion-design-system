@@ -2,7 +2,7 @@
 principles: [1, 2]
 from: [/principles/overview, /styles/light]
 ---
-import { PageHeader, MotionTable, MotionThemeTable, MediumTable, PrimitiveTable, PrimitiveNote, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, MotionTable, MotionThemeTable, MediumTable, PrimitiveTable, PrimitiveNote, ObservationNote, NoteObservation, NoteItem, NoteWords, NoteValues } from '../../docs';
 import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTransitionSample, StaggerSample } from '../../docs/motion';
 
 <PageHeader title="Motion" status="beta" lead="光 → 影 → 動き。" />
@@ -103,7 +103,7 @@ Base = 空気、Ocean = 水、Moss = 地面。名前は共通、値は媒質の�
 
 <ObservationNote>
   <NoteObservation>
-    日の当たる水面で、さざ波の向きが変わるたびに光の点が一瞬だけ明るくなる。点の場所は動かない。
+    <NoteItem id="obs-shimmer">日の当たる水面で、さざ波の向きが変わるたびに光の点が一瞬だけ明るくなる。点の場所は動かない。</NoteItem>
   </NoteObservation>
   <NoteWords>
     動かない・一瞬・明るさだけ。移動を持たず、色の変化だけに使う。
@@ -118,7 +118,7 @@ Base = 空気、Ocean = 水、Moss = 地面。名前は共通、値は媒質の�
 
 <ObservationNote>
   <NoteObservation>
-    池の底から上がる泡や、手を離した浮き木。水面で少し行き過ぎ、沈み戻って浮かぶ。
+    <NoteItem id="obs-surface">池の底から上がる泡や、手を離した浮き木。水面で少し行き過ぎ、沈み戻って浮かぶ。</NoteItem>
   </NoteObservation>
   <NoteWords>
     下から・少しだけ・行き過ぎて戻る。短い距離を上へ動いて影が1段上がり、浮力の強い Ocean だけ行き過ぎを残す。
@@ -133,7 +133,7 @@ Base = 空気、Ocean = 水、Moss = 地面。名前は共通、値は媒質の�
 
 <ObservationNote>
   <NoteObservation>
-    沖のうねりは、遠くで大きな水の塊がゆっくり持ち上がって寄せてくる。さざ波より遅く、高い。
+    <NoteItem id="obs-swell">沖のうねりは、遠くで大きな水の塊がゆっくり持ち上がって寄せてくる。さざ波より遅く、高い。</NoteItem>
   </NoteObservation>
   <NoteWords>
     大きく・遠くから・高く。5つの中で距離と影が最大で、倍数にすると情景の長い動きになる。
@@ -148,9 +148,9 @@ Base = 空気、Ocean = 水、Moss = 地面。名前は共通、値は媒質の�
 
 <ObservationNote>
   <NoteObservation>
-    舞い落ちた葉や、水に沈む砂粒。最後に少しだけ下がって止まり、影が地面に重なって消える。
+    <NoteItem id="obs-settle">舞い落ちた葉や、水に沈む砂粒。最後に少しだけ下がって止まり、影が地面に重なって消える。</NoteItem>
 
-    水の中では、沈む砂粒も浮かぶ泡も、すぐに一定の速さになる（終端速度）。[Bubble Net](/playground/bubble-net) の泡は、大きさで決まる速さで浮かぶ。
+    <NoteItem id="obs-settle-water">水の中では、沈む砂粒も浮かぶ泡も、すぐに一定の速さになる（終端速度）。[Bubble Net](/playground/bubble-net) の泡は、大きさで決まる速さで浮かぶ。</NoteItem>
   </NoteObservation>
   <NoteWords>
     少し下へ・速くなりながら・影が消える。消える動きと、元の高さに戻る動きに使う。
@@ -167,9 +167,9 @@ Base = 空気、Ocean = 水、Moss = 地面。名前は共通、値は媒質の�
 
 <ObservationNote>
   <NoteObservation>
-    潮の流れは、水面の高さを変えずに浮かんだものを横へ運ぶ。動き出しも止まりも緩やか。
+    <NoteItem id="obs-current">潮の流れは、水面の高さを変えずに浮かんだものを横へ運ぶ。動き出しも止まりも緩やか。</NoteItem>
 
-    苔の上の小石や落ち葉は、押されると滑り出し、同じ割合で遅くなって止まる。
+    <NoteItem id="obs-current-ground">苔の上の小石や落ち葉は、押されると滑り出し、同じ割合で遅くなって止まる。</NoteItem>
   </NoteObservation>
   <NoteWords>
     高さを変えない・運ぶ・始めと終わりが緩やか。影を変えず、位置と大きさだけを動かす。

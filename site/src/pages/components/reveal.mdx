@@ -43,7 +43,7 @@ const ref = useReveal<HTMLDivElement>();
 - どの環境でも中身が隠れたままにならないため、動けない環境では最初から表示する。
 - ページ内リンクで飛んだ先を待たせないため、見えているものはすぐに表示する。
 
-由来：動き = [`surface`](/styles/motion#surface-浮上)
+由来：4px ← [surface「下から・少しだけ」](/styles/motion#obs-surface) → `--nf-motion-surface-distance`、Ocean `spring-buoyant` ← [Ocean「浮力で少し行き過ぎる」](/themes/ocean#obs-ocean-buoyancy) → `--nf-motion-surface-easing`
 
 参考：[WCAG Understanding 2.3.3](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
 

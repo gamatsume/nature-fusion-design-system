@@ -2,7 +2,7 @@
 principles: [1, 2]
 from: [/styles/color, /styles/light, /styles/grid, /effects/noctiluca, /components/overview]
 ---
-import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable, ObservationNote, NoteObservation, NoteItem, NoteWords, NoteValues } from '../../docs';
 import { ThemeSceneCard } from '../../ThemeScene';
 import { SampleSite, SampleCarousel } from '../../docs/samples';
 
@@ -19,11 +19,15 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
 
 <ObservationNote>
   <NoteObservation>
-    クジラが泳ぐ、大きく冷たい海。深い水の中では光が真上から届き、輪郭がにじむ。
+    <NoteItem id="obs-ocean-sea">クジラが泳ぐ、大きく冷たい海。</NoteItem>
 
-    浮かぶものはゆっくり上がり、少し行き過ぎて戻る。
+    <NoteItem id="obs-ocean-light">深い水の中では光が真上から届き、輪郭がにじむ。</NoteItem>
 
-    水平線は横にどこまでも続く。クジラの背や波に洗われた岩は、大きな曲線で角がない。
+    <NoteItem id="obs-ocean-buoyancy">浮かぶものはゆっくり上がり、少し行き過ぎて戻る。</NoteItem>
+
+    <NoteItem id="obs-ocean-horizon">水平線は横にどこまでも続く。</NoteItem>
+
+    <NoteItem id="obs-ocean-shape">クジラの背や波に洗われた岩は、大きな曲線で角がない。</NoteItem>
   </NoteObservation>
   <NoteWords>
     深い・冷たい・大きい・浮力。光 = ほぼ真上から柔らかく、動き = 長く、浮力で少し行き過ぎる。
@@ -36,9 +40,10 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
     - [`swell`](#motion) = 600ms・`out-gentle`・24px（Base 250ms・`out`・16px）
     - [`surface`](#motion) = 400ms・`spring-buoyant`（スプリングの近似：16% 行き過ぎて、沈んで戻る。[Motion](/styles/motion#スプリングの近似)）
     - [`settle`](#motion) = 300ms・`in-terminal`（水の中の終端速度：すぐ一定の速さになる。[Motion](/styles/motion#終端速度の近似)）
+    - Footer の `ocean` = `surface-fill` → [`--nf-color-scrim`](#color) 60%（海底）
     - [`--nf-grid-max-width`](#grid) = 1440px（Base 1200px）
     - [`--nf-letter-spacing-heading`](#typography) = 0.04em・[`--nf-font-feature-heading`](#typography) = `"palt"`（Base 0・`normal`）
-    - [`--nf-shape-card`](#shape) = 24px・[`--nf-shape-corner-l`](#shape) = 24px（ドロワー・Sheet の角も。Base 12px・16px）
+    - [`--nf-shape-card`](#shape) = 24px・[`--nf-shape-corner-l`](#shape) = 24px（`drawer` も。Base 12px・16px）・`corner-m` = 16px（Base 12px）
     - 夜の海の光 → [Noctiluca](/effects/noctiluca)
   </NoteValues>
 </ObservationNote>

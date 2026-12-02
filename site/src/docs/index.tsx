@@ -1,12 +1,12 @@
 import { Children, cloneElement, isValidElement, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react';
 import type { MDXComponents } from 'mdx/types';
-import { Link as RouterLink, useLocation } from 'react-router';
+import { Link as RouterLink } from 'react-router';
 import { breakpoints, colorPalettes, colorTones, ref, modes, themeModes, themeNames, themeTokens, tokens, type Mode, type ThemeName } from '@nf/tokens';
 import { NatureTheme, themeDefinitions } from '@nf/themes';
 import { Button } from '@nf/components/Button';
 import { CheckIcon } from '@nf/icons';
 import { getEffectDefinition, type ParamSpec } from '@nf/effects';
-import { landOnAnchor } from '@nf/motion';
+import { useHashTarget } from './useHashTarget';
 import { Lineage, PageFacts } from './lineage';
 import type { PageMeta } from '../nav';
 import { effectTextContrast, fmt, layersOf, modesOf } from './effectContrast';
@@ -31,7 +31,7 @@ const themeSrc = Object.fromEntries(
 /* ---------- building blocks used inside .mdx pages ---------- */
 
 export { PageMetaContext } from './lineage';
-export { ObservationNote, NoteObservation, NoteWords, NoteValues } from './observation';
+export { ObservationNote, NoteObservation, NoteItem, NoteWords, NoteValues } from './observation';
 export { LabFacts, LabStageBadge, LabTable } from './lab';
 import { LabStageBadge } from './lab';
 import { labEntry } from '../playground/lab';
@@ -1667,31 +1667,7 @@ function principleHeading(tag: 'h2' | 'h3', children: ReactNode) {
 }
 
 function DocHeading({ as: Tag, id, children, ...props }: ComponentPropsWithoutRef<'h2'> & { as: 'h2' | 'h3' }) {
-  // scroll to #id once this heading exists (the page loads after the route), and again when the hash changes
-  // to it later (a redirect of an old #anchor lands on a page that is already shown)
-  const { hash } = useLocation();
-  const shown = useRef(false);
-  useLayoutEffect(() => {
-    let target = hash.slice(1);
-    try {
-      target = decodeURIComponent(target);
-    } catch {}
-    const first = !shown.current;
-    shown.current = true;
-    if (!id || target !== id) return;
-    const el = document.getElementById(id);
-    // the page has just loaded: jump now, and once more after the rest of the page has laid out
-    if (first) {
-      const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
-      scroll();
-      landOnAnchor(el);
-      const timer = setTimeout(scroll, 100);
-      return () => clearTimeout(timer);
-    }
-    // the hash changed on a shown page: move with the anchor motion (scroll-behavior of <html>)
-    el?.scrollIntoView();
-    landOnAnchor(el);
-  }, [id, hash]);
+  useHashTarget(id);
   // the "#" link sits after the heading (not inside it): the heading's name stays its text
   return (
     <div className="doc-heading-row" data-level={Tag}>
@@ -1720,8 +1696,54 @@ function MdxLink({ href = '', ...props }: ComponentPropsWithoutRef<'a'>) {
   return internal ? <RouterLink to={href} viewTransition {...props} /> : <a href={href} {...props} />;
 }
 
+/**
+ * 「由来：値 ← [出典「言葉」](…) → `token`、…」of a component page: one item per line below 768px, and no line
+ * starts with「→」or breaks a token (the「value ←」,「link →」and the token stay whole).
+ */
+function OriginLine({ children }: { children: ReactNode[] }) {
+  const parts = Children.toArray(children);
+  const items: ReactNode[][] = [[]];
+  parts.forEach((part, i) => {
+    if (typeof part !== 'string') return items[items.length - 1].push(part);
+    const pieces = (i === 0 ? part.replace(/^由来：/, '') : part).split('、');
+    pieces.forEach((piece, j) => {
+      if (j > 0) items.push([]);
+      if (piece) items[items.length - 1].push(piece);
+    });
+  });
+  // each item: value nodes (ending with「 ← 」), link, 「 → 」, token
+  const whole = items.every((it) => it.length >= 4 && typeof it[it.length - 2] === 'string' && typeof it[it.length - 4] === 'string');
+  if (!whole) return <p>{children}</p>;
+  return (
+    <p className="doc-origin">
+      {items.map((it, i) => {
+        const value = it.slice(0, -3);
+        const last = value.length - 1;
+        value[last] = (value[last] as string).trimEnd();
+        if (typeof value[0] === 'string') value[0] = value[0].trimStart();
+        return (
+          <span key={i} className="doc-origin__item">
+            {i === 0 && '由来：'}
+            <span className="doc-origin__keep">{value}</span>{' '}
+            <span className="doc-origin__keep">
+              {it[it.length - 3]}
+              {` ${(it[it.length - 2] as string).trim()}`}
+            </span>{' '}
+            <span className="doc-origin__keep">{it[it.length - 1]}</span>
+            {i < items.length - 1 && '、'}
+          </span>
+        );
+      })}
+    </p>
+  );
+}
+
 export const mdxComponents: MDXComponents = {
   a: MdxLink,
+  p: ({ children, ...props }) => {
+    const first = Children.toArray(children)[0];
+    return typeof first === 'string' && first.startsWith('由来：') ? <OriginLine>{Children.toArray(children)}</OriginLine> : <p {...props}>{children}</p>;
+  },
   h2: (props) => <DocHeading as="h2" {...props} />,
   h3: (props) => <DocHeading as="h3" {...props} />,
   table: MdxTable,

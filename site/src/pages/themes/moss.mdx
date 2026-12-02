@@ -2,7 +2,7 @@
 principles: [1, 2]
 from: [/styles/color, /styles/typography, /styles/grid, /dashboard/overview]
 ---
-import { PageHeader, Preview, ThemeTokenTable, ThemeTypescaleSamples, MotionTable, GridTable, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, Preview, ThemeTokenTable, ThemeTypescaleSamples, MotionTable, GridTable, ObservationNote, NoteObservation, NoteItem, NoteWords, NoteValues } from '../../docs';
 import { ThemeSceneCard } from '../../ThemeScene';
 import { MossSample } from '../../docs/dashboard';
 
@@ -25,13 +25,19 @@ import { MossSample } from '../../docs/dashboard';
 
 <ObservationNote>
   <NoteObservation>
-    地面に近い苔。小さな葉が密に重なって影をほとんど作らず、地の灰色の中に緑が一つだけある。
+    <NoteItem id="obs-moss-dense">地面に近い苔。小さな葉が密に重なって、影をほとんど作らない。</NoteItem>
 
-    苔の上の小石や落ち葉は、押されると滑り出し、同じ割合で遅くなって止まる。
+    <NoteItem id="obs-moss-shape">苔の葉は一枚が数ミリで、先も縁も小さく丸い。</NoteItem>
 
-    雨のあと、湿った葉の先が短く光る。苔の面は低く波打ち、起伏は小さい。
+    <NoteItem id="obs-moss-color">地の灰色の中に、緑が一つだけある。</NoteItem>
 
-    夕暮れから夜、湿った苔の上を蛍が低く、ゆっくり飛ぶ。朝の苔庭には出ない。
+    <NoteItem id="obs-moss-friction">苔の上の小石や落ち葉は、押されると滑り出し、同じ割合で遅くなって止まる。</NoteItem>
+
+    <NoteItem id="obs-moss-sheen">雨のあと、湿った葉の先が短く光る。</NoteItem>
+
+    <NoteItem id="obs-moss-relief">苔の面は低く波打ち、起伏は小さい。</NoteItem>
+
+    <NoteItem id="obs-moss-firefly">夕暮れから夜、湿った苔の上を蛍が低く、ゆっくり飛ぶ。朝の苔庭には出ない。</NoteItem>
   </NoteObservation>
   <NoteWords>
     低い・小さい・密・平ら。色 = 無彩色の地＋苔の緑1系統、動き = 短く、わずかに。
@@ -42,12 +48,18 @@ import { MossSample } from '../../docs/dashboard';
   </NoteWords>
   <NoteValues>
     - [`--nf-color-primary-fill`](#色の役割) = light 130-35 / dark 130-75。secondary・tertiary = gray
-    - [`--nf-typescale-body-md-size`](#typescale) = 14px / 1.6（Base 16px / 1.7）
+    - `primary-container` = light 130-95 / dark 130-25
+    - [`--nf-color-data-fill`](#色の役割) = light 130-45 / dark 130-65（Base 300-35 / 300-65）
+    - 段階 = `data-fill` 1色を混ぜる割合（Activity Grid の `--nf-activity-grid-mix` = k / levels）
+    - Date Grid のリング `--nf-date-grid-ring-width` = 1.5px
+    - [`--nf-typescale-body-md-size`](#typescale) = 14px / 1.6、`body-sm` = 12px / 1.5（Base 16px / 1.7、14px / 1.7）
+    - `headline` = 24px / 1.3（Base 24〜32px / 1.4）
     - [`--nf-size-control-s`](#component-size) = 28px、`-m` = 32px、`-item` = 32px
-    - [`--nf-light-intensity`](#light-elevation) = light 0.25 / dark 0.8（Base 0.35 / 1）。Elevation の高さ = level1 4・level2 16（Base 8・20）
+    - [`--nf-light-intensity`](#light-elevation) = light 0.25 / dark 0.8（Base 0.35 / 1）。Elevation の高さ = level0 0・level1 4・level2 16（Base 0・8・20）
+    - [`shimmer`](#motion) = 100ms（Base 150ms）
     - [`swell`](#motion) = 200ms・8px、[`surface`](#motion) = 150ms・2px（Base 250ms・16px、200ms・4px）
     - [`current`](#motion) = 150ms・`out-friction`（地面の摩擦：一定の割合で遅くなって止まる。[Motion](/styles/motion#摩擦の近似)。Base 200ms・`in-out`）
-    - [`--nf-shape-card`](#shape) = 8px・`control` = 6px・`button` = 6px（Base 12px・8px・全丸）
+    - [`--nf-shape-card`](#shape) = 8px・`control` = 6px・`button` = 6px・`inner` = 4px（Base 12px・8px・全丸・4px）
     - [`--nf-grid-max-width`](#grid) = 1600px、列 = 1 / 2 / 3 / 6
     - 苔の上の蛍 → [Hotaru](/effects/hotaru)（[`color`](/effects/hotaru#props) = `primary`・`opacity` 0.4・`size` 0.8・`count` 12・`speed` 0.4。既定 `tertiary`・0.85・1・16・0.6）。Mode = dark のみ
   </NoteValues>

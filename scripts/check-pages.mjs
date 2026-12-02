@@ -175,6 +175,14 @@ try {
       const section = src.match(/^### 根拠\n([\s\S]*?)(?=^## )/m)?.[1];
       if (!section) problems.push('no「### 根拠」section');
       else if (/^参考：なし/m.test(section)) problems.push('「根拠」has「参考：なし」(drop the line)');
+      // 由来：値 ← [出典「言葉」](/…#obs-…) → `token`. 1–2 items, each to an observation item (its id is checked with the links)
+      const origin = section?.match(/^由来：(.*)$/m)?.[1];
+      if (section && !origin) problems.push('「根拠」has no「由来：」line');
+      else if (origin) {
+        const items = origin.split('、');
+        const form = /^[^←]+ ← \[[^\]「]+「[^」]+」\]\(\/[^)#]+#obs-[a-z-]+\) → `--nf-[a-z0-9-]+`$/;
+        if (items.length > 2 || items.some((i) => !form.test(i))) problems.push('「由来：」is not「値 ← [出典「言葉」](/…#obs-…) → `--nf-…`」(1–2 items)');
+      }
     }
     // component and Effect pages: 別名・改訂 (frontmatter aliases / revision / updated)
     if (/^\/(components|dashboard|effects)\/(?!overview$)/.test(path)) {

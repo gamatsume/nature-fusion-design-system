@@ -739,6 +739,16 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .doc-observation dd ul { padding-left: 1.2em; }
 .site-main .doc-observation :not(pre) > code { background: none; padding: 0; color: inherit; }
 .doc-observation dd li + li { margin-top: var(--nf-space-4xs); }
+.doc-observation__item { scroll-margin-top: calc(var(--site-header-h) + var(--nf-space-xs)); }
+.doc-observation dd > .doc-observation__item { margin-block: 0; --nf-landing-spread: 2px; }
+.doc-observation dd > .doc-observation__item + .doc-observation__item { margin-block-start: var(--nf-space-4xs); }
+/* 由来：below 768px one item per line; the「value ←」,「link →」and the token are not broken */
+.doc-origin__keep { white-space: nowrap; }
+@media (max-width: 767px) {
+  .doc-origin { padding-inline-start: 3em; }
+  .doc-origin__item { display: block; }
+  .doc-origin__item:first-child { text-indent: -3em; }
+}
 .doc-usage { display: grid; gap: var(--nf-space-2xs); grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); margin: var(--nf-space-2xs) 0; }
 .doc-usage > div { padding: var(--nf-space-2xs); border-radius: var(--nf-shape-corner-s); background: var(--site-surface); }
 .doc-usage strong { display: block; }
@@ -1086,10 +1096,10 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   /* links on their own in a sample or a row of actions */
   :is(.home-scene__actions, .doc-preview__stage) > .nf-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
   /* a short link in a sentence: 5px of room on each side (the box reaches 24px across) */
-  .site-main :is(p, li, dd, figcaption, .doc-cell) > a:not([class]) { padding-inline: 5px; }
+  .site-main :is(p, li, dd, figcaption, .doc-cell, .doc-origin__keep) > a:not([class]) { padding-inline: 5px; }
   /* links in running text and table cells (2.5.8 inline): the box reaches about 25px (the lines stay) */
-  .site-main :is(p, li, dd, figcaption, .doc-cell) > a:not([class]) { padding-block: calc((24.5px - 1.15em) / 2); }
-  .site-main :is(p, li, dd, figcaption):has(> a:not([class])) { line-height: max(1lh, 27px); }
+  .site-main :is(p, li, dd, figcaption, .doc-cell, .doc-origin__keep) > a:not([class]) { padding-block: calc((24.5px - 1.15em) / 2); }
+  .site-main :is(p, li, dd, figcaption):has(> a:not([class])), .site-main .doc-origin { line-height: max(1lh, 27px); }
   /* a short link stays on one line (a broken one leaves a sliver under 24px) */
   .site-main :is(p, li, dd, figcaption) > a:not([class]) { white-space: nowrap; }
   /* table cells with links: lines 28px apart, so the boxes of links on two lines do not overlap */

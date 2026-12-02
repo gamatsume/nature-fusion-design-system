@@ -2,7 +2,7 @@
 principles: [1, 2]
 from: [/styles/light, /styles/color]
 ---
-import { PageHeader, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, ObservationNote, NoteObservation, NoteItem, NoteWords, NoteValues } from '../../docs';
 import { MaterialTable, MaterialSample } from '../../docs/material';
 
 <PageHeader title="Material" status="beta" lead="操作の層の素材：霧と水面。" />
@@ -58,7 +58,7 @@ import { MaterialTable, MaterialSample } from '../../docs/material';
 
 <ObservationNote>
   <NoteObservation>
-    障子の和紙越しの朝の光。向こうの形は輪郭だけが残り、紙の縁が白く光る。
+    <NoteItem id="obs-material-base">障子の和紙越しの朝の光。向こうの形は輪郭だけが残り、紙の縁が白く光る。</NoteItem>
   </NoteObservation>
   <NoteWords>
     薄い・輪郭だけ・縁が光る。向こうの色は透かし、形はぼかす。
@@ -73,7 +73,7 @@ import { MaterialTable, MaterialSample } from '../../docs/material';
 
 <ObservationNote>
   <NoteObservation>
-    雨のあとの苔庭に、低く溜まる霧。粒が細かく濃いので、近くの石まで白く沈む。
+    <NoteItem id="obs-material-moss">雨のあとの苔庭に、低く溜まる霧。粒が細かく濃いので、近くの石まで白く沈む。</NoteItem>
   </NoteObservation>
   <NoteWords>
     濃い・近い・細かい。面はほとんど透けず、ぼけも縁の光も小さい。
@@ -88,7 +88,7 @@ import { MaterialTable, MaterialSample } from '../../docs/material';
 
 <ObservationNote>
   <NoteObservation>
-    水中から見上げる水面。上の景色は大きく揺れてにじみ、水面の縁だけが青白く光る。
+    <NoteItem id="obs-material-ocean">水中から見上げる水面。上の景色は大きく揺れてにじみ、水面の縁だけが青白く光る。</NoteItem>
   </NoteObservation>
   <NoteWords>
     大きくにじむ・よく透ける・冷たい光。ぼかしは最大、透明度は下限の近く、縁は tertiary の光。

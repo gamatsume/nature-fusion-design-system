@@ -8,14 +8,15 @@
   :root[data-nf-anchor-scroll]:not([data-motion='paused']) { scroll-behavior: smooth; }
 }
 
-/* Anchor: the landed heading tints once (shimmer): in = 1 shimmer, held, out. Length = shimmer × 8 */
+/* Anchor: the landed heading tints once (shimmer): in = 1 shimmer, held, out. Length = shimmer × 8.
+   --nf-landing-spread: how far the tint reaches past the element (default space-component-xs) */
 @keyframes nf-landing {
-  0% { background-color: transparent; box-shadow: 0 0 0 var(--nf-space-component-xs) transparent; }
+  0% { background-color: transparent; box-shadow: 0 0 0 var(--nf-landing-spread, var(--nf-space-component-xs)) transparent; }
   12.5%, 50% {
     background-color: var(--nf-color-primary-container-fill);
-    box-shadow: 0 0 0 var(--nf-space-component-xs) var(--nf-color-primary-container-fill);
+    box-shadow: 0 0 0 var(--nf-landing-spread, var(--nf-space-component-xs)) var(--nf-color-primary-container-fill);
   }
-  100% { background-color: transparent; box-shadow: 0 0 0 var(--nf-space-component-xs) transparent; }
+  100% { background-color: transparent; box-shadow: 0 0 0 var(--nf-landing-spread, var(--nf-space-component-xs)) transparent; }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-motion='paused']) [data-nf-landing] {

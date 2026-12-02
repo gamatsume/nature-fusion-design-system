@@ -109,7 +109,7 @@ export const notes = Array.from({ length: 10 }, (_, i) => `苔の記録 ${i + 1}
 - 幕は色だけで、Dialog の半分の濃さ。作業を続けながら見るので、後ろの一覧を読めたままにする。
 - Dialog は作業を中断するので、幕を濃くぼかす。
 
-由来：動き = [`swell`](/styles/motion#swell-うねり)・[`surface`](/styles/motion#surface-浮上)・[`settle`](/styles/motion#settle-着地)・[`shimmer`](/styles/motion#shimmer-きらめき)、形（[Base](/themes/base#由来)・[Ocean](/themes/ocean#由来)・[Moss](/themes/moss#由来)）、文字（[Base](/themes/base#由来)・[Ocean](/themes/ocean#由来)）
+由来：Ocean 24px ← [Ocean「形 = 大きな丸み」](/themes/ocean#obs-ocean-shape) → `--nf-shape-drawer`、250ms ← [swell「大きく・遠くから・高く」](/styles/motion#obs-swell) → `--nf-motion-swell-duration`
 
 参考：[Base UI Drawer](https://base-ui.com/react/components/drawer)・[M3 Bottom sheets](https://m3.material.io/components/bottom-sheets/overview)・[Apple HIG Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets)・[WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)
 

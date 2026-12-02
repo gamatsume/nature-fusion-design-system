@@ -2,7 +2,7 @@
 principles: [1, 2]
 from: [/styles/color, /styles/light, /effects/komorebi]
 ---
-import { PageHeader, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { PageHeader, ObservationNote, NoteObservation, NoteItem, NoteWords, NoteValues } from '../../docs';
 import { ThemeSceneCard } from '../../ThemeScene';
 
 <PageHeader title="Base" status="beta" lead="紺桔梗を基準色にした、既定の Theme。" />
@@ -19,13 +19,17 @@ import { ThemeSceneCard } from '../../ThemeScene';
 
 <ObservationNote>
   <NoteObservation>
-    桔梗の花の、深く沈んだ青紫。日なたでは、光が斜め上から差し、影は短く柔らかい。
+    <NoteItem id="obs-base-color">桔梗の花の、深く沈んだ青紫。</NoteItem>
 
-    夜の暗がりでは、ものの下の影がいっそう濃く沈んで、形の重なりを見せる。
+    <NoteItem id="obs-base-light">日なたでは、光が斜め上から差し、影は短く柔らかい。</NoteItem>
 
-    工芸の銘は升目にそろえて刻み、器の縁は手に当たらない程度に丸める。
+    <NoteItem id="obs-base-shadow">夜の暗がりでは、ものの下の影がいっそう濃く沈んで、形の重なりを見せる。</NoteItem>
 
-    日なたの空気の中で、落ちる葉や種は速くなり続ける。風に押されたものは、空気の抵抗で止まる。
+    <NoteItem id="obs-base-type">工芸の銘は、升目にそろえて刻む。</NoteItem>
+
+    <NoteItem id="obs-base-shape">器の縁は、手に当たらない程度に丸める。</NoteItem>
+
+    <NoteItem id="obs-base-air">日なたの空気の中で、落ちる葉や種は速くなり続ける。風に押されたものは、空気の抵抗で止まる。</NoteItem>
   </NoteObservation>
   <NoteWords>
     紺桔梗 = 基準の色、光 = 斜め上から。暗い面では影が見えにくいので、dark の影は濃くする。
@@ -36,9 +40,11 @@ import { ThemeSceneCard } from '../../ThemeScene';
   </NoteWords>
   <NoteValues>
     - [`--nf-color-primary-fill`](/styles/color#アクション) = light 300-15 #211E55（紺桔梗）/ dark 300-85
+    - `primary-container` = light 300-95 / dark 300-25
     - [`--nf-light-angle`](/styles/light#向き) = 27deg（左上から。影は右下へ）、[`--nf-light-softness`](/styles/light#light) = 1
     - [`--nf-light-intensity`](/styles/light#light) = light 0.35 / dark 1
-    - [`--nf-letter-spacing-heading`](/styles/typography#letter-spacing) = 0・[`--nf-font-feature-heading`](/styles/typography#和欧の組み) = `normal`（ベタ組み）、[`--nf-shape-card`](/styles/shape#corner) = 12px・`button` = 全丸
+    - [`--nf-letter-spacing-heading`](/styles/typography#letter-spacing) = 0・[`--nf-font-feature-heading`](/styles/typography#和欧の組み) = `normal`（ベタ組み）、[`--nf-shape-card`](/styles/shape#corner) = 12px・`control` = 8px・`inner` = 4px・`button` = 全丸
+    - アイコンの外形の角 = 半径 2（24 グリッド）＝ `inner`（[Icons](/assets/icons#角と線の端)）
     - 動き（空気）：[`settle`](/styles/motion#motion) = `in`、[`surface`](/styles/motion#motion)・[`swell`](/styles/motion#motion) = `out`（[媒質の物理](/styles/motion#媒質の物理)）
     - 日なたの光 → [Komorebi](/effects/komorebi)
   </NoteValues>

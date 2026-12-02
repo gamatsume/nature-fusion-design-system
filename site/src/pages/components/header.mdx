@@ -94,7 +94,7 @@ export const alwaysCode = `
 - pc の幅に広がるとドロワーを閉じる。開いたまま見えなくなる状態を作らない。
 - `menu="always"` の閉じるボタンは、メニューボタンと同じ位置。開くときと閉じるときで、押す位置が変わらない。
 
-由来：動き = [`shimmer`](/styles/motion#shimmer-きらめき)・[`surface`](/styles/motion#surface-浮上)・[`swell`](/styles/motion#swell-うねり)・[`settle`](/styles/motion#settle-着地)、形（[Base](/themes/base#由来)・[Ocean](/themes/ocean#由来)・[Moss](/themes/moss#由来)）、文字（[Base](/themes/base#由来)・[Ocean](/themes/ocean#由来)）、素材（[Material](/styles/material#由来)）
+由来：12px ← [Material Base「薄い・輪郭だけ」](/styles/material#obs-material-base) → `--nf-material-blur`、16px ← [swell「大きく・遠くから・高く」](/styles/motion#obs-swell) → `--nf-motion-swell-distance`
 
 参考：[WAI-ARIA APG Dialog (Modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 

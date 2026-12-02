@@ -39,7 +39,7 @@ R2 の補足：用途（いつ・どこで使うか）は理由ではなく定�
 | About・原則のページ | MDX の frontmatter `voice: narrative`。置けるページ = `principles/about.mdx`・`principles/overview.mdx`（`scripts/lint-docs.mjs` の `NARRATIVE_PAGES`）。ほかのページに置くと lint のエラー | R2・R9（根拠・出典を書いてよい）、R5（です・ます可）、R6 | R1・R3・R4・R7・R8・R10 |
 | 観察ノート（由来） | Theme・Effect・Motion・Material のページ（`themes/*.mdx`・`effects/*.mdx`・`styles/motion.mdx`・`styles/material.mdx`）の `<ObservationNote>` の中、または見出し「由来」の節（次の同じ階層以上の見出しまで） | R2・R9（由来・根拠・出典を書いてよい） | R5（常体）・R6・R10 ほか |
 | 分野の原則 | Style・アイコンのページ（`styles/*.mdx`・`icons.mdx`）と、Effects・Components・Dashboard・Themes の overview、Assets（`assets/logo.mdx`）、Guidelines（`guides/*.mdx`）の見出し「原則」の節（中の「問い」を含む）。Demos の原則は `site/src/demos/DemosIndex.tsx`（lint の対象外） | R2・R9 | R5・R6・R10 ほか |
-| 部品ページの根拠 | 部品ページ（`components/*.mdx`・`dashboard/*.mdx`。overview を除く）の見出し「根拠」の節 | R2・R9（根拠・参考にした DS の URL を書いてよい） | R5・R6・R10 ほか |
+| 部品ページの根拠 | 部品ページ（`components/*.mdx`・`dashboard/*.mdx`。overview を除く）の見出し「根拠」の節。「由来：」の行 = `` 値 ← [出典「言葉」](/…#obs-…) → `--nf-…` ``（1〜2項目。既定の Theme（components = Base、dashboard = Moss）と違う値は前に Theme 名。`check:pages` で検査） | R2・R9（根拠・参考にした DS の URL を書いてよい） | R5・R6・R10 ほか |
 
 ```mdx
 ---

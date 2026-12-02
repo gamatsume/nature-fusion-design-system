@@ -10,7 +10,7 @@
     {
       "type": "inline",
       "page": "*",
-      "selector": ":is(p, li, dd, figcaption, .doc-cell, .nf-checklist__text) > a:is(:not([class]), .nf-link)",
+      "selector": ":is(p, li, dd, figcaption, .doc-cell, .nf-checklist__text, .doc-origin__keep) > a:is(:not([class]), .nf-link)",
       "reason": "A link inside a sentence or a table cell, with other text in the same parent (checked by the script; a lone link must be 44px): its size is set by the line (2.5.8 inline). On touch the link box reaches about 25px; text with a link has lines of 27px or more (table cells 28px), so boxes on two lines do not overlap."
     },
     {
