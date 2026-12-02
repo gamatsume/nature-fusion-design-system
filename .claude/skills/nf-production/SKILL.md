@@ -24,7 +24,7 @@ description: Nature Fusion Design System の制作フロー（指揮官用）。
    - 打ち切りで残った指摘 → ISSUES.md に追記（ID は `NF-連番`）
    - 制作役が「今回の範囲外」と判断したもの → 同じく ISSUES.md
    - 完了条件（PRODUCTION_FLOW.md）を確認
-   - commit・push 後、PRODUCTION_FLOW.md の「デプロイ後の確認」を行う（本番の全ページでコンソールエラー0）
+   - 区切りの公開（確認・推敲・commit・push・dist・本番の確認・koon への連絡）は、下の「公開」のとおり nf-release で行う
    - ユーザーへの報告：変更点、ラリー回数、積み残し、デプロイ後の確認結果
 
 ## ルール
@@ -45,3 +45,7 @@ description: Nature Fusion Design System の制作フロー（指揮官用）。
 | ユーザー | 1 | OK |
 | 審査員 | 2 | OK |
 ```
+
+## 公開
+
+区切りの公開はスキル `nf-release` の手順で行う。並行作業を頼むときは、指示に `.claude/skills/nf-build/parallel.md` と作業フォルダの場所を書く（毎回の共通の決まりを書き直さない）。

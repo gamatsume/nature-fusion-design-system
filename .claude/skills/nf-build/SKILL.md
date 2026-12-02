@@ -7,6 +7,7 @@ description: Nature Fusion Design System の制作役の手順。指揮官の指
 
 ## 前提
 
+- ほかの制作役と同時に動くときは [parallel.md](parallel.md) に従う。
 - `CLAUDE.md`、`WRITING_RULES.md` に従う。
 - トークンは `tokens/**/*.json` だけを編集 → `npm run tokens`。生成物 `src/tokens/*` は触らない。
 - 色・余白・文字・角丸はセマンティックトークン（`--nf-*`）だけを使う。`--nf-ref-*` と生の値は使わない。

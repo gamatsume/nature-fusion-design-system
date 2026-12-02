@@ -53,6 +53,8 @@
     "check:tap-targets": "node scripts/check-tap-targets.mjs",
     "check:deprecated-names": "node scripts/check-deprecated-names.mjs",
     "check:demo-motion": "node scripts/check-demo-motion.mjs",
+    "check:all": "node scripts/check-all.mjs",
+    "check:prod": "node scripts/check-prod.mjs",
     "release:dist": "node scripts/release-dist.mjs"
   },
   "peerDependencies": {
