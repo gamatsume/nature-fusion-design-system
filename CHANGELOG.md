@@ -14,6 +14,7 @@
 ## Unreleased
 
 ### 追加
+- Calendar の `legend`：表の下に予定の点の凡例（`tone` ごとの名前）。既定はなし
 - 素材の粒 `--nf-material-grain`（Base = 紙・Moss = 霧・Ocean = 砂）
   - ノイズのタイル。不透明度 = 平均 3% 以下、1x の画面 = 0.8 倍
   - 使う面：Header（`material`・ocean）・AppHeader（`sticky` ＋ `material`）・Dialog・Sheet
@@ -24,6 +25,7 @@
 - 404：Layout のまま、季節の一行（4行）とホーム・Components への戻り先、検索の ⌘K。`/demos/*`・`/components/*` の未知の URL も同じ。声の規則を WRITING_RULES.md に追加
 - Ocean の文字に情景の差：見出しを大きく・静かに、本文を大きく（由来 = Ocean の観察「深い・静か」「大きい」）
   - 値の変更：Ocean の `--nf-typescale-headline-size` = 32px → 40px（tablet 以上。SP は 24px のまま）、`--nf-typescale-headline-weight` = 700 → 500、`--nf-typescale-headline-sm-size` = 32px → 40px（tablet 以上）・`--nf-typescale-headline-sm-weight` = 700 → 500、`--nf-typescale-body-md-size` = 16px → 18px（tablet 以上）
+- アンカーの移動の距離の規則：画面の高さ × 2 を超える移動 = すぐに移動し、着地の強調だけ（`anchorScrollSmooth`・`ANCHOR_SMOOTH_MAX_VIEWPORTS`。`useAnchorLanding`・AnchorNav が使う）
 - アイコンの線を Theme の本文の太さに連動：トークン `--nf-icon-weight`（= `--nf-typescale-body-md-weight`）。`weight` を渡さないアイコンが従う（400–500 → regular、600–700 → semibold）。現在の3 Theme は 400 で、見た目は変わらない
 - `Reveal` の `stagger`（0〜5）と `staggerStyle(index)`：Reveal に時差。1段 = `shimmer` ÷ 3、最大5段（`swell` の時間以内）。Theme の `shimmer` から Moss は短く・Ocean は長く。reduced motion・一時停止は 0
 - Themes の概要に「並べて見る」：同じ内容を3つの Theme で並べる。対象 = 情景と Effect・見出しと本文・ボタン・カード
@@ -168,6 +170,12 @@
 - トークンの値の中の参照：`color-mix(in oklab, {color.surface.fill} 72%, transparent)` のように、CSS の値の中に `{参照}` を書ける
 
 ### 変更
+- 見た目の変更（Calendar）
+  - 予定の点のある日の数字を上げない（点のない日とそろう）。`eventDisplay="count"` は今までどおり
+  - 月の送り：日が押した側から横に入る（次 = 右から）。reduced motion・一時停止では動かない
+- 見た目の変更（Toast）：説明のない Toast は1行（題の横に操作）
+  - 条件：768px 未満で、Sheet・Dialog の操作の帯の上へ移ったとき
+- 見た目の変更（AnchorNav の横）：端のぼかしの幅 = `--nf-grid-margin` ＋ `space-component-l`
 - Checkbox・Radio・Switch・Toggle Button の選択 = 塗りが満ちる（`surface` の時間と緩急）。reduced motion・一時停止では即時
   - 向き：Ocean = 下から（`current` の緩急）、Base・Moss = 中心から。チェックの表示 = `shimmer` の後
   - 値の変更：Switch の無効・オンのトラックの色（`surface-on-fill` 38% を `surface-container-fill` に重ねた色）
@@ -302,6 +310,8 @@
 
 ### 修正
 - `effects.css`：Komorebi が dark（`data-mode` なし）のとき、reduced-motion でも止まらなかった
+- ModeToggle：AppHeader の tools（タッチ・768px 未満）で、ボタン 30 × 28 から 44px のタップ領域がはみ出し、scrollWidth 36 / clientWidth 28 だった。アイコンだけのボタンの横の padding を広げ、幅を 46px にした
+  - 見た目の変更：その幅で ModeToggle のボタンが 30 × 28 から 46 × 28 になる（高さは隣のボタンと同じ。Koon の ModeToggle も同じ）
 
 ## 0.2.0 - 2026-12-01
 

@@ -25,6 +25,8 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
 
     <NoteItem id="obs-ocean-buoyancy">浮かぶものはゆっくり上がり、少し行き過ぎて戻る。</NoteItem>
 
+    <NoteItem id="obs-ocean-level">満ちてくる潮は、底から水位を上げて岩のくぼみを満たす。</NoteItem>
+
     <NoteItem id="obs-ocean-depth">深くなるほど光と音が遠のき、水は静かになる。</NoteItem>
 
     <NoteItem id="obs-ocean-horizon">水平線は横にどこまでも続く。</NoteItem>
@@ -37,6 +39,8 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
     文字 = 海のように大きく、深い水のように静かに（太さを抑える）。字面をそろえてから、水平線のように一様に広げる。
 
     形 = 大きな丸み。
+
+    選択の塗り = 水位のように底から満ちる。
   </NoteWords>
   <NoteValues>
     - [`--nf-color-primary-fill`](#color) = 235-85、[`--nf-color-surface-fill`](#color) = 250-5（冷たい青の色相）。Mode = dark のみ
@@ -44,6 +48,7 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
     - [`swell`](#motion) = 600ms・`out-gentle`・24px（Base 250ms・`out`・16px）
     - [`surface`](#motion) = 400ms・`spring-buoyant`（スプリングの近似：16% 行き過ぎて、沈んで戻る。[Motion](/styles/motion#スプリングの近似)）
     - [`settle`](#motion) = 300ms・`in-terminal`（水の中の終端速度：すぐ一定の速さになる。[Motion](/styles/motion#終端速度の近似)）
+    - 選択の塗り（Checkbox・Radio Group・Switch・Toggle Button）= 下から満ちる・[`current`](#motion) の easing（Base・Moss = 中心から広がる・`surface`）
     - Footer の `ocean` = `surface-fill` → [`--nf-color-scrim`](#color) 60%（海底）
     - [`--nf-grid-max-width`](#grid) = 1440px（Base 1200px）
     - [`--nf-typescale-headline-size`](#typography) = 40px・`weight` = 500（Base 32px・700）。`headline-sm` も同じ値

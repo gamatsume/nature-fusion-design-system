@@ -9,6 +9,7 @@ import { anchorTarget, useAnchorLanding } from '@nf/motion';
 import { ChevronLeftIcon } from '@nf/icons';
 import type { Mode, ThemeName } from '@nf/tokens';
 import { SwitchWithoutTransition } from '../Appearance';
+import { demoArrived, demoLeft } from './demoFocus';
 import './demos.css';
 
 // dev only: the production build drops this import (no chunk, no CSS)
@@ -43,6 +44,23 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
     void document.fonts?.ready.then(go);
     return () => cancelAnimationFrame(frame);
   }, []);
+  // opened from the list: focus on the page's heading (else its main), where the page already is. The ring only
+  // after keys (:focus-visible). Back on the list, the card that opened it takes the focus again (DemosIndex)
+  useEffect(() => {
+    if (thumb) return;
+    if (demoArrived()) {
+      const main = document.querySelector<HTMLElement>('.demo main');
+      const target = main?.querySelector<HTMLElement>('h1') ?? document.querySelector<HTMLElement>('.demo h1') ?? main;
+      if (target) {
+        if (!target.hasAttribute('tabindex')) {
+          target.setAttribute('tabindex', '-1');
+          target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+        }
+        target.focus({ preventScroll: true });
+      }
+    }
+    return demoLeft;
+  }, [thumb]);
   useLayoutEffect(() => {
     if (!name) return;
     const root = document.documentElement;

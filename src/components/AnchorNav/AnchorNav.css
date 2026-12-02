@@ -44,13 +44,16 @@
   /* the first item's text starts at the grid margin */
   padding-inline: calc(var(--nf-grid-margin) - var(--nf-space-component-s));
   overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
-  /* an edge fades only while the list continues that way (data-more-start / -end, set from the scroll position) */
+  /* an edge fades only while the list continues that way (data-more-start / -end, set from the scroll position).
+     Fade band = grid margin + space-component-l: the cut item at the edge shows as a fading word */
   --nf-anchor-nav-solid: var(--nf-color-surface-on-fill);
+  --_anchor-nav-fade: calc(var(--nf-grid-margin) + var(--nf-space-component-l));
+  scroll-padding-inline: var(--_anchor-nav-fade);
   mask-image: linear-gradient(
     to right,
     var(--nf-anchor-nav-fade-start, var(--nf-anchor-nav-solid)),
-    var(--nf-anchor-nav-solid) var(--nf-grid-margin),
-    var(--nf-anchor-nav-solid) calc(100% - var(--nf-grid-margin)),
+    var(--nf-anchor-nav-solid) var(--_anchor-nav-fade),
+    var(--nf-anchor-nav-solid) calc(100% - var(--_anchor-nav-fade)),
     var(--nf-anchor-nav-fade-end, var(--nf-anchor-nav-solid))
   );
 }

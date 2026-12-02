@@ -281,10 +281,14 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 @media (min-width: 1024px) {
   .site-sections__theme { display: none; }
 }
-/* small pc: tighter links */
+/* pc: link padding 8px (space-component-s) at every width. The default padding (space-2xs) is 12px, and 16px from 1440 up:
+   at 1280 that left 9px to spare, and at 1439 -> 1440 it cut the bar from 9 links to 5. 8px keeps Icons, Themes and Demos at 1280
+   with room to spare (Layout.tsx NAV_SLACK) and the count of links changes by one at a time as the width grows. */
+@media (min-width: 1024px) {
+  .site-sections__link { padding-inline: var(--nf-space-component-s); }
+}
 @media (min-width: 1024px) and (max-width: 1279px) {
   .site-header { gap: var(--nf-space-component-l); }
-  .site-sections__link { padding-inline: var(--nf-space-component-s); }
 }
 
 /* SP / tablet: sections, theme and mode go into a toggle menu */

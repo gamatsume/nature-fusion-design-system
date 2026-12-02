@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import { effectColorRoles, motionNames, type EffectColorRole, type ParamSpec } from '@nf/effects';
 import { NatureTheme } from '@nf/themes';
 import { Button } from '@nf/components/Button';
+import { ToggleButton, ToggleButtonGroup } from '@nf/components/ToggleButton';
 import { Textarea } from '@nf/components/Textarea';
 import { useMotionPaused } from '@nf/components/MotionPreference';
 import { DiceIcon, DownloadIcon, LinkIcon, ResetIcon, ShuffleIcon } from '@nf/icons';
@@ -358,20 +359,47 @@ export function Control({ spec, value, swatch, onChange }: { spec: ParamSpec; va
   }
 }
 
+/** A value as its slider shows it (same digits). */
+const shown = (spec: ParamSpec, v: Value) => (typeof v === 'number' && 'step' in spec ? v.toFixed(spec.step < 0.1 ? 2 : spec.step < 1 ? 1 : 0) : String(v));
+
+/** What a load changed, one line each (screen readers hear the list through role=status). */
+function describeImport(before: State, after: State, notes: string[]): string[] {
+  const out: string[] = [];
+  if (before.backdrop !== after.backdrop) out.push(`背景：${backdrops[before.backdrop].label} → ${backdrops[after.backdrop].label}`);
+  if (before.surface !== after.surface) out.push(`面：${surfaces[before.surface].label} → ${surfaces[after.surface].label}`);
+  if (before.slots.length !== after.slots.length) out.push(`比較：${before.slots.length} → ${after.slots.length} つ`);
+  after.slots.forEach((s, i) => {
+    const d = defOf(s.effect);
+    const was = before.slots[i];
+    const at = after.slots.length > 1 ? `${i + 1}番目 ` : '';
+    if (!was || was.effect !== s.effect) {
+      out.push(`${at}Effect：${was ? `${defOf(was.effect).title} → ` : ''}${d.title}`);
+      return;
+    }
+    for (const [k, spec] of Object.entries(d.params)) {
+      if (was.values[k] !== s.values[k]) out.push(`${at}${d.title} の ${spec.label}：${shown(spec, was.values[k])} → ${shown(spec, s.values[k])}`);
+    }
+  });
+  out.push(...notes);
+  return out.length ? out : ['変わったところはない（今と同じ値）'];
+}
+
 function Segmented({ label, value, options, onChange }: { label: string; value: string; options: [string, string][]; onChange: (v: string) => void }) {
-  const name = useId();
+  const id = useId();
   return (
-    <fieldset className="pg-segmented">
-      <legend>{label}</legend>
-      <div className="pg-segmented__options">
+    <div className="pg-segmented">
+      <span id={id} className="pg-segmented__label">
+        {label}
+      </span>
+      {/* DS Toggle Button Group: the selection fill applies. One value stays pressed. */}
+      <ToggleButtonGroup aria-labelledby={id} value={[value]} onValueChange={(v) => v[0] && onChange(v[0])}>
         {options.map(([v, text]) => (
-          <label key={v}>
-            <input type="radio" name={name} value={v} checked={value === v} onChange={() => onChange(v)} />
-            <span>{text}</span>
-          </label>
+          <ToggleButton key={v} size="s" value={v}>
+            {text}
+          </ToggleButton>
         ))}
-      </div>
-    </fieldset>
+      </ToggleButtonGroup>
+    </div>
   );
 }
 
@@ -507,6 +535,8 @@ export function Playground() {
   const [format, setFormat] = useState<ExportFormat>('css');
   const [pasted, setPasted] = useState('');
   const [importError, setImportError] = useState('');
+  const [importLog, setImportLog] = useState<string[]>([]);
+  const [stageOpen, setStageOpen] = useState(true);
 
   // opened with settings in the query: go to the stage (after the layout's scroll to top)
   useEffect(() => {
@@ -597,6 +627,7 @@ export function Playground() {
       return;
     }
     setImportError('');
+    setImportLog(describeImport(state, r.state, r.notes));
     setState(r.state);
     setActive(0);
     setPasted('');
@@ -688,7 +719,12 @@ export function Playground() {
             />
           </div>
 
-          <section ref={stageRef} className="pg-workbench__stage" aria-label="ステージ">
+          <p className="pg-sp-note">「Effect の見え方」の目安は、画面が広いときだけ出す。</p>
+
+          <section ref={stageRef} className="pg-workbench__stage" aria-label="ステージ" data-collapsed={stageOpen ? undefined : ''}>
+            <Button size="s" variant="secondary" className="pg-stage-toggle" aria-expanded={stageOpen} aria-label={stageOpen ? 'プレビューをたたむ' : 'プレビューを開く'} onClick={() => setStageOpen((o) => !o)}>
+              {stageOpen ? 'たたむ' : 'プレビューを開く'}
+            </Button>
             <NatureTheme theme={theme} mode={mode} scope="element" className="pg-stage">
               <div className="pg-stage__grid" data-count={state.slots.length} data-surface={state.surface}>
                 {state.slots.map((s, i) => (
@@ -720,21 +756,23 @@ export function Playground() {
             </label>
           </div>
 
-          <div className="pg-presets" role="group" aria-label="プリセット">
-            {def.presets.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                className="pg-chip"
-                aria-pressed={preset?.id === p.id}
-                onClick={() => {
-                  setSlot(slotIndex, { ...slot, values: resolve(def, p.values as Partial<Values>) });
-                  announce(`プリセット「${p.label}」にした`);
-                }}
-              >
-                {p.label}
-              </button>
-            ))}
+          <div className="pg-presets">
+            <ToggleButtonGroup
+              aria-label="プリセット"
+              value={preset ? [preset.id] : []}
+              onValueChange={(v) => {
+                const p = def.presets.find((x) => x.id === v[0]);
+                if (!p) return;
+                setSlot(slotIndex, { ...slot, values: resolve(def, p.values as Partial<Values>) });
+                announce(`プリセット「${p.label}」にした`);
+              }}
+            >
+              {def.presets.map((p) => (
+                <ToggleButton key={p.id} size="s" value={p.id}>
+                  {p.label}
+                </ToggleButton>
+              ))}
+            </ToggleButtonGroup>
           </div>
           </div>
 
@@ -823,12 +861,25 @@ export function Playground() {
               onChange={(e) => {
                 setPasted(e.target.value);
                 setImportError('');
+                setImportLog([]);
               }}
             />
             <div className="pg-export__buttons">
               <Button size="s" variant="secondary" onClick={load} disabled={!pasted.trim()}>
                 読み込む
               </Button>
+            </div>
+            <div className="pg-import-log" role="status">
+              {importLog.length > 0 && (
+                <>
+                  <p className="pg-import-log__title">読み込みで変わったところ</p>
+                  <ul>
+                    {importLog.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </div>
           </div>
         </aside>

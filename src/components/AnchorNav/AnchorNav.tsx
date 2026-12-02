@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
-import { landOnAnchor, LANDING_TARGETS, motionAllowed } from '../../motion';
+import { anchorScrollSmooth, landOnAnchor, LANDING_TARGETS, motionAllowed } from '../../motion';
 import { cx } from '../_shared/cx';
 import { useAnchorSpy } from './useAnchorSpy';
 import './AnchorNav.css';
@@ -92,7 +92,9 @@ export function AnchorNav({
     if (!link) return;
     const start = link.offsetLeft - list.offsetLeft;
     const end = start + link.offsetWidth;
-    if (start >= list.scrollLeft && end <= list.scrollLeft + list.clientWidth) return;
+    // in view = outside the edge fades (scroll-padding-inline = the fade band, AnchorNav.css)
+    const fade = parseFloat(getComputedStyle(list).scrollPaddingLeft) || 0;
+    if (start >= list.scrollLeft + fade && end <= list.scrollLeft + list.clientWidth - fade) return;
     list.scrollTo({ left: start - (list.clientWidth - link.offsetWidth) / 2, behavior: motionAllowed() ? 'smooth' : 'auto' });
   }, [current]);
 
@@ -111,8 +113,8 @@ export function AnchorNav({
     const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
     const top = target.getBoundingClientRect().top + window.scrollY - Math.max(bar, padding) - margin;
-    const smooth = motionAllowed();
-    window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+    const smooth = anchorScrollSmooth(top);
+    window.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' });
     history.replaceState(history.state, '', `#${encodeURIComponent(id)}`);
 
     const heading = landingElement(target);

@@ -7,7 +7,7 @@ import { Button } from '@nf/components/Button';
 import { CheckIcon } from '@nf/icons';
 import { getEffectDefinition, type ParamSpec } from '@nf/effects';
 import { useHashTarget } from './useHashTarget';
-import { CodeCopy, CopyName, copyText } from './copy';
+import { CodeCopy, CopyHint, CopyName, copyText } from './copy';
 import { Lineage, PageFacts } from './lineage';
 import type { PageMeta } from '../nav';
 import { effectTextContrast, fmt, layersOf, modesOf } from './effectContrast';
@@ -257,9 +257,12 @@ export function DocTable({
   stack,
   only,
   labels,
+  copyHint,
 }: {
   head: ReactNode[];
   rows: ReactNode[][];
+  /** The rows hold token names that copy (CopyName): one line above says so (shown once per page, copy.css). */
+  copyHint?: boolean;
   className?: string;
   /** SP: rows become stacked cards labelled by `head`. */
   stack?: boolean;
@@ -269,6 +272,8 @@ export function DocTable({
   labels?: string[];
 }) {
   return (
+    <>
+    {copyHint && <CopyHint />}
     <ScrollRegion className="doc-table-wrap">
       <table className={['doc-table', className].filter(Boolean).join(' ')} data-stack={stack || undefined}>
         <thead>
@@ -287,6 +292,7 @@ export function DocTable({
         </tbody>
       </table>
     </ScrollRegion>
+    </>
   );
 }
 
@@ -331,6 +337,7 @@ export function PrimitiveTable({ group, only }: { group: PrimitiveGroup; only?: 
   return (
     <DocTable
       stack
+      copyHint
       head={['トークン', '値']}
       rows={entries.map(([k, v]) => [
         <code className="doc-name"><CopyName name={`--nf-ref-${group}-${k}`} /></code>,
@@ -522,6 +529,8 @@ export function ColorTokenTable({ group }: { group: ColorGroup }) {
   const head = ['見本（L / D）', '用途', 'トークン', '値（L ライト / D ダーク）'];
   const labels = ['見本（L / D）', '用途', 'トークン', '値（L / D）'];
   return (
+    <>
+    <CopyHint />
     <ScrollRegion className="doc-table-wrap">
       <table className="doc-table doc-color-table" data-stack>
         <thead>
@@ -571,6 +580,7 @@ export function ColorTokenTable({ group }: { group: ColorGroup }) {
         })}
       </table>
     </ScrollRegion>
+    </>
   );
 }
 
@@ -1504,6 +1514,7 @@ export function ThemeTokenTable({
     return (
       <DocTable
         stack
+        copyHint
         head={['トークン', ...themeModeList.map((m) => `${label}（${modeLabel[m]}）`)]}
         rows={rows.map(({ path, value }) => {
           const full = [group, ...path];
@@ -1524,6 +1535,7 @@ export function ThemeTokenTable({
   return (
     <DocTable
       stack
+      copyHint
       head={['トークン', `Base（${modeLabel[mode]}）`, label]}
       rows={rows.map(({ path, value }) => {
         const full = [group, ...path];

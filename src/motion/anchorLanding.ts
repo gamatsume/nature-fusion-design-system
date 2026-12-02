@@ -16,6 +16,18 @@ const SCROLL_LIMIT = 1500;
 
 const pending = new WeakMap<Element, () => void>();
 
+/** Longest anchor move that scrolls smoothly, in viewport heights. Farther = jump at once (only the landing moves). */
+export const ANCHOR_SMOOTH_MAX_VIEWPORTS = 2;
+
+/**
+ * Whether a move of the page to `top` (document scroll position, px) scrolls smoothly: motion may run and the distance is
+ * at most ANCHOR_SMOOTH_MAX_VIEWPORTS viewport heights. Pass the result to window.scrollTo's behavior.
+ */
+export function anchorScrollSmooth(top: number): boolean {
+  if (typeof window === 'undefined' || !motionAllowed()) return false;
+  return Math.abs(top - window.scrollY) <= window.innerHeight * ANCHOR_SMOOTH_MAX_VIEWPORTS;
+}
+
 /** The element a "#id" (or "id") points to, or null. */
 export function anchorTarget(hash: string): HTMLElement | null {
   if (typeof document === 'undefined') return null;
@@ -97,15 +109,16 @@ export interface AnchorLandingOptions {
 }
 
 /**
- * In-page links of the document: smooth scroll (CSS scroll-behavior, only while motion may run) and a short emphasis
- * of the landed heading. Follows clicks on same-page "#id" links and hashchange (back / forward).
+ * In-page links of the document: smooth scroll (CSS scroll-behavior, only while motion may run; a jump beyond
+ * ANCHOR_SMOOTH_MAX_VIEWPORTS) and a short emphasis of the landed heading. Follows clicks on same-page "#id" links and hashchange (back / forward).
  * Returns the cleanup.
  */
 export function startAnchorLanding({ smooth = true, highlight = true, selector = LANDING_TARGETS }: AnchorLandingOptions = {}) {
   if (typeof document === 'undefined') return () => {};
   const root = document.documentElement;
   if (smooth) root.setAttribute(ANCHOR_SCROLL_ATTRIBUTE, '');
-  if (!highlight) return () => smooth && root.removeAttribute(ANCHOR_SCROLL_ATTRIBUTE);
+  if (!smooth && !highlight) return () => {};
+  let active = true;
 
   const onClick = (e: MouseEvent) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -114,13 +127,20 @@ export function startAnchorLanding({ smooth = true, highlight = true, selector =
     const url = new URL(a.href, window.location.href);
     const here = window.location;
     if (!url.hash || url.origin !== here.origin || url.pathname !== here.pathname || url.search !== here.search) return;
+    // a far target: the browser's scroll jumps (scroll-behavior off for this move)
+    const target = smooth && anchorTarget(url.hash);
+    if (target && root.hasAttribute(ANCHOR_SCROLL_ATTRIBUTE) && !anchorScrollSmooth(target.getBoundingClientRect().top + window.scrollY)) {
+      root.removeAttribute(ANCHOR_SCROLL_ATTRIBUTE);
+      setTimeout(() => active && root.setAttribute(ANCHOR_SCROLL_ATTRIBUTE, ''), 0);
+    }
     // after the browser (or a router) has moved
-    setTimeout(() => landOnAnchor(url.hash, selector), 0);
+    if (highlight) setTimeout(() => landOnAnchor(url.hash, selector), 0);
   };
   const onHash = () => landOnAnchor(window.location.hash, selector);
   document.addEventListener('click', onClick);
-  window.addEventListener('hashchange', onHash);
+  if (highlight) window.addEventListener('hashchange', onHash);
   return () => {
+    active = false;
     document.removeEventListener('click', onClick);
     window.removeEventListener('hashchange', onHash);
     if (smooth) root.removeAttribute(ANCHOR_SCROLL_ATTRIBUTE);

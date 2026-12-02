@@ -48,7 +48,7 @@ export const Range: Story = {
   },
 };
 export const RangeUncontrolled: Story = { args: { mode: 'range' } };
-export const EventDots: Story = { args: { events } };
+export const EventDots: Story = { args: { events, legend: { primary: '予定', error: '期限', neutral: '小さな予定' } } };
 export const EventCount: Story = { args: { events, eventDisplay: 'count' } };
 export const Limits: Story = {
   args: { min: new Date(2026, 10, 10), max: new Date(2026, 11, 20), disabledDates: (d: Date) => d.getDay() === 0 },

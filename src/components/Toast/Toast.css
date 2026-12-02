@@ -126,6 +126,18 @@
 .nf-toast__close:active { background: color-mix(in srgb, currentColor 12%, transparent); }
 .nf-toast__close:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }
 
+/* SP, lifted above the action band of a Sheet / Dialog (data-lifted, toastAvoid.ts): a toast without a
+   description is one line, the action beside the title */
+@media (max-width: 767.98px) {
+  .nf-toast-viewport[data-lifted] .nf-toast__content:not(:has(.nf-toast__description)) { align-items: center; }
+  .nf-toast-viewport[data-lifted] .nf-toast__content:not(:has(.nf-toast__description)) :is(.nf-toast__icon, .nf-toast__close) { margin-top: 0; }
+  .nf-toast-viewport[data-lifted] .nf-toast__text:not(:has(.nf-toast__description)) {
+    flex-direction: row; align-items: center; column-gap: var(--nf-space-component-s);
+  }
+  .nf-toast-viewport[data-lifted] .nf-toast__text:not(:has(.nf-toast__description)) .nf-toast__title { flex: 1 1 auto; min-width: 0; text-wrap: pretty; word-break: auto-phrase; }
+  .nf-toast-viewport[data-lifted] .nf-toast__text:not(:has(.nf-toast__description)) .nf-toast__actions { flex: none; margin-top: 0; }
+}
+
 /* reduced motion: the stack does not slide (current = 0ms); enter / leave fade in place (tokens: distance 0) */
 @media (prefers-reduced-motion: reduce) {
   .nf-toast { --_scale: 1; }

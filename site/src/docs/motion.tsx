@@ -212,13 +212,25 @@ export function StaggerSample({ count = 5 }: { count?: number }) {
 /** The stagger in Base / Ocean / Moss: the step comes from each Theme's shimmer. */
 export function StaggerCompare() {
   const [shown, setShown] = useState(true);
+  const [slow, setSlow] = useState(false);
   const play = () => {
     flushSync(() => setShown(false));
     requestAnimationFrame(() => requestAnimationFrame(() => setShown(true)));
   };
   return (
-    <Sample label="Theme ごとの時差の見本" fit controls={<Button size="s" variant="secondary" onClick={play}>再生</Button>}>
-      <div className="doc-stagger-compare" aria-hidden="true">
+    <Sample
+      label="Theme ごとの時差の見本"
+      fit
+      controls={
+        <>
+          <Button size="s" variant="secondary" onClick={play}>
+            再生
+          </Button>
+          <SlowToggle slow={slow} onChange={setSlow} />
+        </>
+      }
+    >
+      <div className="doc-stagger-compare" data-slow={slow || undefined} aria-hidden="true">
         {([['base', 'Base'], ['ocean', 'Ocean'], ['moss', 'Moss']] as const).map(([t, name]) => (
           <div key={t} className="doc-stagger-compare__row">
             <span className="doc-stagger-compare__label">{name}</span>
@@ -235,6 +247,15 @@ export function StaggerCompare() {
 }
 
 /* ---------- the same motion in each theme ---------- */
+
+/** Slow playback of the Theme comparisons: duration (and stagger step) × 4. */
+function SlowToggle({ slow, onChange }: { slow: boolean; onChange: (slow: boolean) => void }) {
+  return (
+    <Button size="s" variant={slow ? 'primary' : 'secondary'} aria-pressed={slow} onClick={() => onChange(!slow)}>
+      ゆっくり（× 4）
+    </Button>
+  );
+}
 
 const compareNames = ['surface', 'swell', 'settle', 'current'] as const;
 type CompareName = (typeof compareNames)[number];
@@ -287,9 +308,7 @@ export function MotionCompare() {
         <Button size="s" variant="secondary" onClick={play}>
           再生
         </Button>
-        <Button size="s" variant={slow ? 'primary' : 'secondary'} aria-pressed={slow} onClick={() => setSlow(!slow)}>
-          ゆっくり（× 4）
-        </Button>
+        <SlowToggle slow={slow} onChange={setSlow} />
       </figcaption>
     </figure>
   );

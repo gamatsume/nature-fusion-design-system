@@ -184,11 +184,14 @@
   gap: var(--nf-grid-gutter);
   padding: 0 var(--nf-grid-margin) var(--nf-space-3xs);
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--nf-grid-margin);
-  background: linear-gradient(to right, var(--nf-color-primary-fill) 92%, transparent)
-    var(--nf-grid-margin) calc(var(--nf-typescale-display-sm-size) * var(--nf-typescale-display-sm-line-height) / 2) / calc(100% - var(--nf-grid-margin) * 2) 1px no-repeat;
 }
 .kikyo-process__track:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
-.kikyo-step { scroll-snap-align: start; }
+/* each step's rule: from its kanji to the end of its own column (the gutter, 16–24px, stays open before the next) */
+.kikyo-step { position: relative; scroll-snap-align: start; }
+.kikyo-step::before {
+  content: ''; position: absolute; inset-inline: 0; height: 1px; background: var(--nf-color-primary-fill);
+  top: calc(var(--nf-typescale-display-sm-size) * var(--nf-typescale-display-sm-line-height) / 2);
+}
 .kikyo-process.demo-section { padding-bottom: var(--nf-space-l); }
 .kikyo-process__track[data-dragging] { cursor: grabbing; user-select: none; scroll-snap-type: none; }
 .kikyo-process__track { cursor: grab; }
@@ -198,11 +201,24 @@
 }
 .kikyo-process__pos span { color: var(--nf-color-primary-fill); font-weight: var(--nf-font-weight-bold); }
 .kikyo-step__kanji {
-  display: inline-block; margin-bottom: var(--nf-space-2xs); padding-inline-end: var(--nf-space-component-l);
+  position: relative; display: inline-block; margin-bottom: var(--nf-space-2xs); padding-inline-end: var(--nf-space-component-l);
   background: var(--kikyo-bg-low); color: var(--nf-color-primary-fill);
   font-size: var(--nf-typescale-display-sm-size); line-height: var(--nf-typescale-display-sm-line-height); font-weight: var(--nf-typescale-display-sm-weight);
 }
 .kikyo-step .nf-media__frame { border-radius: var(--nf-shape-corner-m); }
+/* dark: the illustration's grey surfaces take a little indigo, the indigo art a little light (it reads on them) */
+:root[data-demo='kikyo'][data-mode='dark'] {
+  --kikyo-art-low: color-mix(in srgb, var(--nf-color-surface-container-low-fill), var(--nf-color-primary-container-fill) 32%);
+  --kikyo-art: color-mix(in srgb, var(--nf-color-surface-container-fill), var(--nf-color-primary-container-fill) 32%);
+  --kikyo-art-high: color-mix(in srgb, var(--nf-color-surface-container-high-fill), var(--nf-color-primary-container-fill) 32%);
+  --kikyo-art-indigo: color-mix(in srgb, var(--nf-color-primary-container-fill), var(--nf-color-primary-fill) 24%);
+}
+:root[data-demo='kikyo'][data-mode='dark'] .kikyo-step .demo-image {
+  --nf-color-surface-container-low-fill: var(--kikyo-art-low);
+  --nf-color-surface-container-fill: var(--kikyo-art);
+  --nf-color-surface-container-high-fill: var(--kikyo-art-high);
+  --demo-indigo: var(--kikyo-art-indigo);
+}
 .demo .kikyo-step__n { margin: var(--nf-space-2xs) 0 0; color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-label-sm-size); font-weight: var(--nf-font-weight-bold); letter-spacing: var(--nf-letter-spacing-wider); font-variant-numeric: tabular-nums; }
 .kikyo-step__title {
   margin: var(--nf-space-component-xs) 0 var(--nf-space-component-s);

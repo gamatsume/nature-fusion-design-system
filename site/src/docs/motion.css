@@ -146,6 +146,16 @@ html:root[data-nf-view-transition]::view-transition-new(doc-vt-page) {
 .doc-stagger-compare .doc-pattern-stagger { padding: 0; height: 2em; }
 .doc-stagger-compare .doc-pattern-stagger li { background: var(--nf-color-primary-container-fill); box-shadow: inset 0 0 0 1px var(--nf-color-outline-variant), var(--nf-motion-surface-from); }
 .doc-stagger-compare .doc-pattern-stagger[data-shown] li { box-shadow: inset 0 0 0 1px var(--nf-color-outline-variant), var(--nf-motion-surface-to); }
+/* slow playback: duration and step × 4 */
+.doc-stagger-compare { --doc-speed: 1; }
+.doc-stagger-compare[data-slow] { --doc-speed: 4; }
+.doc-stagger-compare .doc-pattern-stagger[data-shown] li {
+  transition-duration: calc(var(--nf-motion-surface-duration) * var(--doc-speed));
+  transition-delay: calc(var(--doc-i) * var(--nf-motion-shimmer-duration) / 3 * var(--doc-speed));
+}
+@media (prefers-reduced-motion: reduce) {
+  .doc-stagger-compare .doc-pattern-stagger[data-shown] li { transition-delay: 0s; }
+}
 
 /* the same motion in each theme */
 .doc-motion-compare {
@@ -159,13 +169,19 @@ html:root[data-nf-view-transition]::view-transition-new(doc-vt-page) {
 .doc-motion-compare :is(.doc-motion__box, .doc-motion__ghost) { left: calc(50% - 48px); top: 48px; width: 96px; height: 64px; }
 .doc-motion-compare .doc-motion__stage[data-motion='swell'] :is(.doc-motion__box, .doc-motion__ghost) { top: 40px; }
 .doc-motion-compare .doc-motion__stage[data-motion='current'] :is(.doc-motion__box, .doc-motion__ghost) { left: 16px; top: 80px; width: 64px; height: 32px; }
-.doc-motion-compare .doc-motion__stage[data-motion='current'][data-on] .doc-motion__box { translate: 160px 0; }
+/* accent boxes; settle = the exit (fades out); current = position and size (the box widens as it moves) */
+.doc-motion-compare .doc-motion__box {
+  background: var(--nf-color-primary-fill); border-color: transparent;
+  transition-property: translate, box-shadow, opacity, width;
+}
+.doc-motion-compare .doc-motion__stage[data-motion='settle'][data-on] .doc-motion__box { opacity: 0; }
+.doc-motion-compare .doc-motion__stage[data-motion='current'][data-on] .doc-motion__box { translate: 112px 0; width: 96px; }
 /* slow playback: the theme's duration × 4 */
 .doc-motion-compare .doc-motion__stage[data-motion='surface'] .doc-motion__box { transition-duration: calc(var(--nf-motion-surface-duration) * var(--doc-speed)); }
 .doc-motion-compare .doc-motion__stage[data-motion='swell'] .doc-motion__box { transition-duration: calc(var(--nf-motion-swell-duration) * var(--doc-speed)); }
 .doc-motion-compare .doc-motion__stage[data-motion='settle'] .doc-motion__box { transition-duration: calc(var(--nf-motion-settle-duration) * var(--doc-speed)); }
 .doc-motion-compare .doc-motion__stage[data-motion='current'] .doc-motion__box { transition-duration: calc(var(--nf-motion-current-duration) * var(--doc-speed)); }
-/* the start, left as a faint shadow */
+/* the start (current: the end), left as a faint shadow */
 .doc-motion__ghost { display: none; }
 .doc-motion-compare .doc-motion__ghost {
   position: absolute; display: block; border-radius: var(--nf-shape-corner-xs);
@@ -174,7 +190,8 @@ html:root[data-nf-view-transition]::view-transition-new(doc-vt-page) {
 }
 .doc-motion-compare .doc-motion__stage[data-motion='surface'] .doc-motion__ghost { translate: 0 var(--nf-motion-surface-distance); }
 .doc-motion-compare .doc-motion__stage[data-motion='swell'] .doc-motion__ghost { translate: 0 var(--nf-motion-swell-distance); }
-.doc-motion-compare .doc-motion__stage[data-motion='current'] .doc-motion__ghost { border-radius: var(--nf-shape-corner-full); }
+/* current: the ghost marks the end (where the box arrives, at its end size) */
+.doc-motion-compare .doc-motion__stage[data-motion='current'] .doc-motion__ghost { border-radius: var(--nf-shape-corner-full); translate: 112px 0; width: 96px; }
 .doc-motion-compare__label { font-size: var(--nf-typescale-label-md-size); color: var(--nf-color-on-surface-variant); }
 
 /* touch: the page's anchors are 44px targets; rows of sample buttons 8px apart (their 44px areas do not overlap) */
@@ -182,4 +199,9 @@ html:root[data-nf-view-transition]::view-transition-new(doc-vt-page) {
   .doc-pattern-anchors a { min-height: 44px; min-width: 44px; }
   .doc-pattern-anchors { row-gap: 0; }
   .doc-pattern__controls { row-gap: max(var(--nf-space-component-s), 44px - var(--nf-size-control-s)); }
+}
+
+/* デモの動き: the page-transition column keeps a readable width (the table wrapper scrolls when it does not fit) */
+@media (min-width: 768px) {
+  .doc-table td[data-label='ページ遷移'] { min-width: 10em; }
 }

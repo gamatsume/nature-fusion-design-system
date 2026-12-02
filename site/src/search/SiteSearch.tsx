@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Dialog } from '@nf/components/Dialog';
 import { TextField } from '@nf/components/TextField';
 import { SearchIcon } from '@nf/icons';
 import { landOnAnchor } from '@nf/motion';
 import { sectionOf } from '../nav';
-import { prepare, search, tokenCell, MAX_HITS, type Hit, type HitKind, type PreparedIndex } from './search';
+import { markRanges, prepare, search, tokenCell, MAX_HITS, type Hit, type HitKind, type PreparedIndex } from './search';
 import './search.css';
 
 const kindLabel: Record<HitKind, string> = { page: 'ページ', heading: '見出し', token: 'トークン' };
@@ -19,6 +19,19 @@ const loadIndex = () =>
       loading = undefined;
       throw e;
     }));
+
+/** `text` with the words of the query in <mark> (styled by tokens in search.css). */
+function Marked({ text, terms }: { text: string; terms: string[] }) {
+  const parts: ReactNode[] = [];
+  let at = 0;
+  for (const [from, to] of markRanges(text, terms)) {
+    if (from > at) parts.push(text.slice(at, from));
+    parts.push(<mark key={from}>{text.slice(from, to)}</mark>);
+    at = to;
+  }
+  parts.push(text.slice(at));
+  return <>{parts}</>;
+}
 
 /** Typing into a field: "/" is a character there, not the shortcut. */
 const editable = (el: EventTarget | null) =>
@@ -152,6 +165,8 @@ export function SiteSearch() {
 
   const q = query.trim();
   const none = !!q && !!index && !hits.length;
+  // hits, but none is a token: the words are in page names, headings or descriptions (the reason is on each row)
+  const noToken = hits.length > 0 && !hits.some((h) => h.kind === 'token');
   const status = failed
     ? '索引を読み込めなかった'
     : !q
@@ -160,8 +175,8 @@ export function SiteSearch() {
         ? '読み込み中'
         : hits.length
           ? hits.length >= MAX_HITS
-            ? `上位${MAX_HITS}件`
-            : `${hits.length}件`
+            ? `上位${MAX_HITS}件${noToken ? '・トークン名の一致なし' : ''}`
+            : `${hits.length}件${noToken ? '・トークン名の一致なし' : ''}`
           : `「${q}」に一致する項目なし`;
 
   return (
@@ -224,9 +239,12 @@ export function SiteSearch() {
                 onClick={() => go(hit)}
                 onPointerMove={() => i !== active && setActive(i)}
               >
-                <span className="site-search__option-label">{hit.label}</span>
+                <span className="site-search__option-label">
+                  <Marked text={hit.label} terms={hit.terms} />
+                </span>
                 <span className="site-search__option-context">
                   {kindLabel[hit.kind]}・{hit.context}
+                  {hit.reason && `・${hit.reason}`}
                 </span>
               </div>
             ))}

@@ -6,6 +6,7 @@ import { PageHeader } from '../docs';
 import { demos, type DemoEntry } from './list';
 import { demoStartMode } from './DemoLoading';
 import { principleLinks, routeMeta } from '../nav';
+import { INDEX_PATH, demoFocus, demoSlugOf, onLeaveDemos, pathOf } from './demoFocus';
 import './demosIndex.css';
 
 const FRAME_W = 1280;
@@ -18,12 +19,6 @@ const FRAME_H = 800;
  * No View Transitions API, prefers-reduced-motion or motion paused: the page switches at once.
  */
 const VT_ATTR = 'data-demo-vt';
-const INDEX_PATH = '/demos';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const pathOf = (url: string) => {
-  const p = new URL(url, window.location.href).pathname;
-  return (base && p.startsWith(base) ? p.slice(base.length) : p).replace(/\/$/, '') || '/';
-};
 /** The card's loading ground: in the demo's theme × mode. */
 const waitOf = (slug: string) => document.querySelector(`.demo-index__wait[data-slug="${slug}"]`);
 /**
@@ -56,6 +51,71 @@ const rememberListScroll = (viaCard = false) => {
   };
   setTimeout(wait, 50);
 };
+
+/**
+ * Thumbnails kept across the round trip to a demo: the list unmounts while the demo shows, and a new iframe would
+ * load again (the scene's ground until it paints, also under the stage shrinking back). The iframe waits in a hidden
+ * box on <body> and comes back into its card as it was: moveBefore keeps a document that moves (an iframe removed
+ * and inserted reloads). Without moveBefore, or when the page leaves the demos, the iframes go.
+ */
+interface KeptFrame { frame: HTMLIFrameElement; loaded: boolean; onLoaded?: () => void; resume?: () => void }
+/**
+ * While parked: the thumbnail's page is still (same origin): the motion pause (<html data-motion="paused">, as the
+ * Motion Pause Toggle sets it, without saving), and its running animations and videos paused. Undone in the card.
+ */
+function stillFrame(k: KeptFrame) {
+  try {
+    const doc = k.frame.contentDocument;
+    const root = doc?.documentElement;
+    if (!doc || !root || k.resume) return;
+    const prev = root.getAttribute('data-motion');
+    root.setAttribute('data-motion', 'paused');
+    const anims = doc.getAnimations().filter((a) => a.playState === 'running');
+    anims.forEach((a) => a.pause());
+    const videos = [...doc.querySelectorAll('video')].filter((v) => !v.paused);
+    videos.forEach((v) => v.pause());
+    k.resume = () => {
+      k.resume = undefined;
+      if (prev === null) root.removeAttribute('data-motion');
+      else root.setAttribute('data-motion', prev);
+      anims.forEach((a) => a.play());
+      videos.forEach((v) => void v.play().catch(() => {}));
+    };
+  } catch {
+    /* not reachable: left as it is */
+  }
+}
+const kept = new Map<string, KeptFrame>();
+let park: HTMLElement | null = null;
+const canKeep = () => typeof Element !== 'undefined' && 'moveBefore' in Element.prototype;
+const moveInto = (parent: Element, el: Element) => {
+  if (canKeep() && parent.isConnected && el.isConnected) {
+    try {
+      (parent as Element & { moveBefore: (n: Node, ref: Node | null) => void }).moveBefore(el, null);
+      return;
+    } catch {
+      /* not movable state-preserving: plain insert */
+    }
+  }
+  parent.append(el);
+};
+const parkFrame = (el: Element) => {
+  if (!park) {
+    park = document.createElement('div');
+    park.className = 'demo-index__park';
+    park.setAttribute('aria-hidden', 'true');
+    park.inert = true;
+    document.body.append(park);
+  }
+  moveInto(park, el);
+};
+/** The page left the list and its demos: the kept thumbnails go. */
+onLeaveDemos(() => {
+  kept.forEach((k) => k.frame.remove());
+  kept.clear();
+  park?.remove();
+  park = null;
+});
 
 const canMorph = () => typeof document !== 'undefined' && 'startViewTransition' in document && motionAllowed();
 
@@ -97,6 +157,7 @@ if (typeof window !== 'undefined') {
   window.addEventListener('popstate', () => {
     const to = pathOf(window.location.href);
     const leavingDemo = !!document.querySelector('.demo') && to === INDEX_PATH;
+    if (document.querySelector('.demo-index') && demoSlugOf(to)) demoFocus.arriving = true;
     if (!canMorph()) return;
     if (!leavingDemo && demos.some((d) => to.startsWith(`${INDEX_PATH}/${d.slug}`))) rememberListScroll();
     const entering = document.querySelector('.demo-index') ? demos.find((d) => to === `${INDEX_PATH}/${d.slug}`) : undefined;
@@ -121,7 +182,8 @@ if (typeof window !== 'undefined') {
 function DemoThumb({ demo }: { demo: DemoEntry }) {
   const { slug, theme, scene } = demo;
   const box = useRef<HTMLDivElement>(null);
-  const [loaded, setLoaded] = useState(false);
+  const slot = useRef<HTMLSpanElement>(null);
+  const [loaded, setLoaded] = useState(() => kept.get(slug)?.loaded ?? false);
   // during the router's view transition to or from this demo (any of its pages): this thumbnail is the stage.
   // The context, not useViewTransitionState: that one needs a data router (the page also renders in a MemoryRouter)
   const vt = useContext(ViewTransitionContext);
@@ -142,6 +204,34 @@ function DemoThumb({ demo }: { demo: DemoEntry }) {
       clearTimeout(fallback);
     };
   }, []);
+  // the iframe: kept from the last visit (as it was painted), else a new one
+  useLayoutEffect(() => {
+    let k = kept.get(slug);
+    if (!k) {
+      const frame = document.createElement('iframe');
+      Object.assign(frame, { src: `${import.meta.env.BASE_URL}demos/${slug}?thumb`, width: String(FRAME_W), height: String(FRAME_H), loading: 'lazy', tabIndex: -1, title: '' });
+      const entry: KeptFrame = { frame, loaded: false };
+      frame.addEventListener('load', () => setTimeout(() => ((entry.loaded = true), entry.onLoaded?.()), 600), { once: true });
+      kept.set(slug, (k = entry));
+    }
+    const entry = k;
+    entry.onLoaded = () => setLoaded(true);
+    if (entry.loaded) setLoaded(true);
+    moveInto(slot.current!, entry.frame);
+    entry.resume?.();
+    return () => {
+      entry.onLoaded = undefined;
+      // still on the list or one of its demos: kept for the way back (the list unmounts before its demo mounts)
+      if (canKeep() && pathOf(window.location.href).startsWith(INDEX_PATH)) {
+        parkFrame(entry.frame);
+        stillFrame(entry);
+      }
+      else {
+        entry.frame.remove();
+        kept.delete(slug);
+      }
+    };
+  }, [slug]);
   return (
     <div ref={box} className="demo-index__thumb" data-loaded={loaded || undefined} data-stage={stage || undefined} aria-hidden="true" inert>
       {/* until the page has painted: the ground of the demo's scene (its theme × mode) and one line */}
@@ -149,15 +239,8 @@ function DemoThumb({ demo }: { demo: DemoEntry }) {
         <span className="demo-index__skeleton" />
         <span className="demo-index__scene">{scene}</span>
       </span>
-      <iframe
-        src={`${import.meta.env.BASE_URL}demos/${slug}?thumb`}
-        onLoad={() => setTimeout(() => setLoaded(true), 600)}
-        width={FRAME_W}
-        height={FRAME_H}
-        loading="lazy"
-        tabIndex={-1}
-        title=""
-      />
+      {/* the iframe goes in here (kept across the visit to a demo, above) */}
+      <span ref={slot} className="demo-index__frame" />
     </div>
   );
 }
@@ -169,6 +252,7 @@ function DemoCard({ demo }: { demo: DemoEntry }) {
   const open = async (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     rememberListScroll(true);
+    demoFocus.arriving = true;
     if (!canMorph()) return;
     e.preventDefault();
     // while the chunk loads: the card stays pressed (cleared before the transition takes its picture)
@@ -182,7 +266,7 @@ function DemoCard({ demo }: { demo: DemoEntry }) {
     void navigate(to, { viewTransition: true });
   };
   return (
-    <RouterLink to={to} className="demo-index__card" onClick={open} onPointerEnter={() => void demo.load().catch(() => {})} onFocus={() => void demo.load().catch(() => {})}>
+    <RouterLink to={to} className="demo-index__card" data-slug={demo.slug} onClick={open} onPointerEnter={() => void demo.load().catch(() => {})} onFocus={() => void demo.load().catch(() => {})}>
       <DemoThumb demo={demo} />
       <span className="demo-index__body">
         <span className="demo-index__name">
@@ -206,6 +290,10 @@ export function DemosIndex() {
       const stage = document.querySelector('.demo-index__thumb[data-stage]');
       const r = stage?.getBoundingClientRect();
       if (stage && r && (r.bottom < 0 || r.top > window.innerHeight)) stage.scrollIntoView({ block: 'center', behavior: 'instant' });
+      // back from a demo: focus on its card (where the page already is: no scroll; the ring only after keys)
+      const back = demoFocus.returnTo ? document.querySelector<HTMLElement>(`.demo-index__card[data-slug="${demoFocus.returnTo}"]`) : null;
+      demoFocus.returnTo = null;
+      back?.focus({ preventScroll: true });
       // no transition back (reduced motion, paused, no API): the browser's restoration on again after this frame
       if (y !== null && !document.documentElement.hasAttribute(VT_ATTR)) requestAnimationFrame(() => requestAnimationFrame(() => setRestoration('auto')));
     });

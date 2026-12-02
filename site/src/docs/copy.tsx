@@ -69,7 +69,10 @@ function useCopied(ms = 1600) {
   return [copied, flash] as const;
 }
 
-/** Token name that copies `var(name)` (sits inside `code.doc-name`; adds no width to the cell). */
+/**
+ * Token name that copies itself (sits inside `code.doc-name`; adds no width to the cell).
+ * Click = `var(--nf-…)` (what gets pasted into CSS; touch has no Shift), Shift + click (or Shift + Enter) = the name only. Explained in the title, the aria-label and the page note (getting-started).
+ */
 export function CopyName({ name, children }: { name: string; children?: ReactNode }) {
   const [copied, flash] = useCopied();
   return (
@@ -77,9 +80,11 @@ export function CopyName({ name, children }: { name: string; children?: ReactNod
       type="button"
       className="doc-copy-name"
       data-copied={copied || undefined}
-      aria-label={`${name} の var() をコピー`}
-      onClick={async () => {
-        if (await copyText(`var(${name})`, `var(${name})`)) flash();
+      aria-label={`${name} の var() をコピー（Shift + クリックで名前だけ）`}
+      title="クリックで var() 付きをコピー。Shift + クリックで名前だけ"
+      onClick={async (e) => {
+        const text = e.shiftKey ? name : `var(${name})`;
+        if (await copyText(text, text)) flash();
       }}
     >
       {children ?? name}
@@ -107,4 +112,9 @@ export function CodeCopy({ source, children }: { source: RefObject<HTMLElement |
       </button>
     </div>
   );
+}
+
+/** One line above token tables: the names copy. Every table renders it; copy.css shows the first on a page only. */
+export function CopyHint() {
+  return <p className="doc-copy-hint">トークン名を押すと <code>var()</code> 付きでコピーする（Shift を押しながらで名前だけ）</p>;
 }

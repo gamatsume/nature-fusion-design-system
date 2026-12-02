@@ -79,6 +79,11 @@ interface CalendarBaseProps {
   events?: Record<string, CalendarEvent[]>;
   /** dots: one dot per event (up to 3, tone colors). count: the number of events in a badge. Default: dots. */
   eventDisplay?: 'dots' | 'count';
+  /**
+   * Legend of the dot colors under the grid: the name of each tone, e.g. { primary: '予定', error: '期限' }.
+   * Only the tones given are listed. Default: none.
+   */
+  legend?: Partial<Record<CalendarTone, string>>;
   /** The 今日 button in the header. Default: true. */
   todayButton?: boolean;
   /**
@@ -153,6 +158,7 @@ export function Calendar(props: CalendarProps) {
     locale = 'ja',
     events,
     eventDisplay = 'dots',
+    legend,
     todayButton = true,
     header = true,
     labels: labelsProp,
@@ -180,9 +186,10 @@ export function Calendar(props: CalendarProps) {
     if (sameMonth(next, month)) return;
     if (!monthProp) setInnerMonth(next);
     onMonthChange?.(next);
-    setAnimate(true);
+    // the days enter from the side of the button: next = from the right, previous = from the left
+    setAnimate(cmp(next, month) > 0 ? 'next' : 'previous');
   };
-  const [animate, setAnimate] = useState(false);
+  const [animate, setAnimate] = useState<'next' | 'previous' | null>(null);
 
   // range: the first picked day while the second is pending; preview = hovered / focused day
   const [anchor, setAnchor] = useState<Date | null>(null);
@@ -363,7 +370,7 @@ export function Calendar(props: CalendarProps) {
             ))}
           </tr>
         </thead>
-        <tbody key={calendarDateKey(month)} data-animate={animate || undefined}>
+        <tbody key={calendarDateKey(month)} data-animate={animate ?? undefined}>
           {Array.from({ length: 6 }, (_, w) => (
             <tr key={w}>
               {cellsOf.slice(w * 7, w * 7 + 7).map((d, c) => {
@@ -448,6 +455,18 @@ export function Calendar(props: CalendarProps) {
           ))}
         </tbody>
       </table>
+      {legend && (
+        <ul className="nf-calendar__legend" aria-label="凡例">
+          {(['primary', 'error', 'neutral'] as const)
+            .filter((t) => legend[t])
+            .map((t) => (
+              <li key={t}>
+                <span className="nf-calendar__dot" data-tone={t} aria-hidden="true" />
+                {legend[t]}
+              </li>
+            ))}
+        </ul>
+      )}
       {mode === 'range' && (
         <span className="nf-visually-hidden" aria-live="polite">
           {anchor ? labels.pickEnd : ''}

@@ -1,4 +1,5 @@
 import { effectCatalog, effectColorRoles, getEffectDefinition, motionNames, type EffectColorRole, type EffectDefinition, type ParamSchema, type ParamSpec } from '@nf/effects';
+import { themeDefinitions } from '@nf/themes';
 import type { Mode, ThemeName } from '@nf/tokens';
 
 export type Value = number | string | boolean;
@@ -111,7 +112,13 @@ export function nextSlot(slots: readonly Slot[]): Slot {
 
 /* ---------- URL: ?bg=ocean&on=hero&e0=yuki&e0.density=0.6&e1=shigure ---------- */
 
-export const initialState: State = { slots: [{ effect: 'yuki', values: resolve(defOf('yuki'), {}) }], backdrop: 'base-dark', surface: 'hero' };
+/** First load: the Base Theme's own Effect (its default), on the backdrop that Effect is made for. */
+const START = themeDefinitions.base.effect ?? 'komorebi';
+export const initialState: State = {
+  slots: [{ effect: START, values: resolve(defOf(START), {}) }],
+  backdrop: bestBackdrop(defOf(START), 'base-light'),
+  surface: 'hero',
+};
 
 export function fromSearch(search: URLSearchParams): State {
   const slots: Slot[] = [];
@@ -241,9 +248,10 @@ export function toPreset(state: State): string {
 
 export const exporters: Record<ExportFormat, (state: State) => string> = { css: toCss, tokens: toTokens, preset: toPreset };
 
-export type Imported = { state: State } | { error: string };
+/** `notes`: what the load did not take as typed (clamped values, ignored names), one line each. */
+export type Imported = { state: State; notes: string[] } | { error: string };
 
-const slotFrom = (name: string, raw: Record<string, unknown>): { slot: Slot } | { error: string } => {
+const slotFrom = (name: string, raw: Record<string, unknown>, notes: string[]): { slot: Slot } | { error: string } => {
   const def = getEffectDefinition(name);
   if (!def) return { error: `Effect「${name}」は使えない` };
   const given: Partial<Values> = {};
@@ -253,8 +261,18 @@ const slotFrom = (name: string, raw: Record<string, unknown>): { slot: Slot } | 
     if (typeof v === 'string' && spec.type === 'role') given[k] = roleFrom(v) ?? v;
     else if (typeof v === 'string' && spec.type === 'motion') given[k] = /^\{motion\.(.+)\}$/.exec(v.trim())?.[1] ?? v;
     else given[k] = v as Value;
+    const got = coerce(spec, given[k]);
+    if (got === undefined) notes.push(`${spec.label}：${String(v)} は読めないので既定にした`);
+    else if (spec.type === 'range') {
+      const n = typeof v === 'number' ? v : parseFloat(String(v));
+      if (n > spec.max) notes.push(`${spec.label}：${String(v)} は上限の ${spec.max} にした`);
+      else if (n < spec.min) notes.push(`${spec.label}：${String(v)} は下限の ${spec.min} にした`);
+      else if (n !== got) notes.push(`${spec.label}：${String(v)} は刻みに合わせて ${got} にした`);
+    }
   }
   const keys = Object.keys(raw);
+  const unknown = keys.filter((k) => !(k in def.params));
+  if (unknown.length && unknown.length < keys.length) notes.push(`${def.title} にない項目は読まなかった：${unknown.join('・')}`);
   if (keys.length && !keys.some((k) => k in def.params)) return { error: `「${name}」に使える項目がない（${keys.slice(0, 3).join('・')}）` };
   return { slot: { effect: def.name, values: resolve(def, given) } };
 };
@@ -268,7 +286,8 @@ const withBackdrop = (slots: Slot[], bg: unknown, on: unknown): State => ({
 export function fromExport(text: string): Imported {
   const t = text.trim();
   if (!t) return { error: '何も貼られていない' };
-  const done = (slots: Slot[], bg: unknown, on: unknown, none: string): Imported => (slots.length ? { state: withBackdrop(slots, bg, on) } : { error: none });
+  const notes: string[] = [];
+  const done = (slots: Slot[], bg: unknown, on: unknown, none: string): Imported => (slots.length ? { state: withBackdrop(slots, bg, on), notes } : { error: none });
   if (t.startsWith('{')) {
     let json: Record<string, any>;
     try {
@@ -281,7 +300,7 @@ export function fromExport(text: string): Imported {
     if (Array.isArray(json.slots)) {
       for (const [i, s] of json.slots.entries()) {
         if (!s || typeof s.effect !== 'string') return { error: `slots[${i}] に effect がない` };
-        const r = slotFrom(s.effect, s.props ?? s.values ?? {});
+        const r = slotFrom(s.effect, s.props ?? s.values ?? {}, notes);
         if ('error' in r) return r;
         slots.push(r.slot);
       }
@@ -289,7 +308,7 @@ export function fromExport(text: string): Imported {
     }
     if (json.effect && typeof json.effect === 'object') {
       for (const [key, group] of Object.entries<any>(json.effect)) {
-        const r = slotFrom(key.replace(/-\d+$/, ''), Object.fromEntries(Object.entries(group ?? {}).map(([k, tok]: [string, any]) => [k, tok?.$value])));
+        const r = slotFrom(key.replace(/-\d+$/, ''), Object.fromEntries(Object.entries(group ?? {}).map(([k, tok]: [string, any]) => [k, tok?.$value])), notes);
         if ('error' in r) return r;
         slots.push(r.slot);
       }
@@ -318,9 +337,11 @@ export function fromExport(text: string): Imported {
     }
   }
   if (!found) return { error: '--nf-effect-… の変数も JSON も見つからない' };
+  const others = [...new Set([...t.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]).filter((n) => !n.startsWith('--nf-effect-')))];
+  if (others.length) notes.push(`--nf-effect-… 以外の変数は読まなかった：${others.join('・')}`);
   const slots: Slot[] = [];
   for (const [id, raw] of groups) {
-    const r = slotFrom(id.replace(/-\d+$/, ''), raw);
+    const r = slotFrom(id.replace(/-\d+$/, ''), raw, notes);
     if ('error' in r) return r;
     slots.push(r.slot);
   }

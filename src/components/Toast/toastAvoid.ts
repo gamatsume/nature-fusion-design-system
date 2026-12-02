@@ -64,7 +64,7 @@ const SELECTOR = `[${TOAST_AVOID_ATTRIBUTE}]`;
 /**
  * While toasts are shown: watches for surfaces with the avoid attribute (Sheet, Dialog). Only while one is
  * in the page, measures every frame (it slides in and changes height) and writes --nf-toast-inset-bottom /
- * --nf-toast-inset-right on the viewport. Returns the stop.
+ * --nf-toast-inset-right and data-lifted (above a band) on the viewport. Returns the stop.
  */
 export function followToastInsets(el: HTMLElement): () => void {
   const doc = el.ownerDocument;
@@ -78,6 +78,8 @@ export function followToastInsets(el: HTMLElement): () => void {
     last = key;
     el.style.setProperty('--nf-toast-inset-bottom', `${bottom}px`);
     el.style.setProperty('--nf-toast-inset-right', `${right}px`);
+    // lifted above an action band: Toast.css makes a toast without a description one line on SP
+    el.toggleAttribute('data-lifted', bottom > 0);
   };
   const tick = () => {
     write(measureToastInsets(el));

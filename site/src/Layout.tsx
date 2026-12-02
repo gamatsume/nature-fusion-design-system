@@ -30,6 +30,15 @@ const overflowOrder = [...OVERFLOW_ORDER, ...barLinks.map((l) => l.key).filter((
   (k) => !ALWAYS_SHOWN.includes(k),
 );
 
+/**
+ * Room kept free in the bar (px). A link goes into "その他" when the bar would be fuller than `available - NAV_SLACK`,
+ * not only when it would overflow: a font swap, a Theme's label width or one more character in a label stays inside the
+ * bar instead of moving a link at random. 24px = about one link's padding; with the 8px link padding at pc widths (site.css),
+ * the bar at 1280 shows Icons and Themes with 50px or more to spare (it was 9px).
+ * Rule: shown links + "その他" (if any) + gaps <= bar width - NAV_SLACK.
+ */
+const NAV_SLACK = 24;
+
 /** Keys of bar links that do not fit the nav (pc only; SP / tablet use the toggle menu). */
 function useOverflow(nav: React.RefObject<HTMLElement | null>, measure: React.RefObject<HTMLElement | null>) {
   const [hidden, setHidden] = useState<string[]>([]);
@@ -42,7 +51,7 @@ function useOverflow(nav: React.RefObject<HTMLElement | null>, measure: React.Re
       if (!pc.matches) return setHidden((h) => (h.length ? [] : h));
       const gap = parseFloat(getComputedStyle(navEl).columnGap) || 0;
       const widths = new Map([...measureEl.children].map((el) => [(el as HTMLElement).dataset.key!, (el as HTMLElement).offsetWidth]));
-      const available = navEl.clientWidth;
+      const available = navEl.clientWidth - NAV_SLACK;
       const moreWidth = (widths.get('__more') ?? 0) + gap;
       const total = (keys: string[]) => keys.reduce((sum, k) => sum + (widths.get(k) ?? 0) + gap, -gap);
       const shown = barLinks.map((l) => l.key);

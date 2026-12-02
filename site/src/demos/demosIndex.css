@@ -62,6 +62,14 @@
 @media (prefers-reduced-motion: reduce) { .demo-index__skeleton { animation: none; } }
 [data-motion='paused'] .demo-index__skeleton { animation: none; }
 
+/* the iframe's box (DemosIndex). While a demo shows, the iframes wait off the page, hidden, at their full size */
+.demo-index__frame { display: contents; }
+.demo-index__park {
+  position: fixed; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; contain: strict;
+  z-index: -1;
+}
+.demo-index__park iframe { position: absolute; left: 0; top: 0; border: 0; }
+
 /* ---------- thumbnail: until the demo has painted ---------- */
 /* the demo's scene (its theme × mode): sky → ground, lit from --nf-light-angle; one line at the foot */
 .demo-index__wait {

@@ -74,6 +74,15 @@
   font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height);
 }
 .site-search__option[aria-selected='true'] .site-search__option-context { color: inherit; }
+/* matched words: a tint of the primary container, not a bold weight (the label's width stays); on the selected row (already primary container) an underline */
+.site-search__option mark {
+  background: color-mix(in srgb, var(--nf-color-primary-fill) 22%, transparent); color: inherit;
+  border-radius: var(--nf-shape-corner-xs); padding-inline: 1px; margin-inline: -1px;
+}
+.site-search__option[aria-selected='true'] mark {
+  background: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
+@media (forced-colors: active) { .site-search__option mark { background: Mark; color: MarkText; } }
 
 /* landed token row: tint inside the row; focused after the move */
 .doc-table tr[data-nf-landing] { --nf-landing-spread: 0px; }

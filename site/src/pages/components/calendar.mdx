@@ -23,7 +23,11 @@ const events = {
   '2026-11-09': [{ label: '見積もりの返事', tone: 'error' }, { label: '道具の手入れ' }],
   '2026-11-18': [{ label: '打ち合わせ' }, { label: '石の手配', tone: 'neutral' }],
 };
-<Calendar aria-label="予定" events={events} />
+<Calendar
+  aria-label="予定"
+  events={events}
+  legend={{ primary: '予定', error: '期限', neutral: '小さな予定' }}
+/>
 <Calendar aria-label="予定" events={events} eventDisplay="count" />
 `;
 
@@ -135,8 +139,8 @@ const [month, setMonth] = useState(today);
 
 | `eventDisplay` | 見た目 |
 |---|---|
-| `dots`（既定） | 数字の下に点。1件 = 1点、最大3点。色 = `tone` |
-| `count` | 数字の下に件数（`--nf-calendar-count-size` 0.5625rem = 既定の文字の大きさで 9px、間 `--nf-calendar-count-gap` 1px。`--nf-color-primary-fill`、選択中は丸の文字の色）。文字を大きくして丸に収まらないとき（Moss の 28px の丸では root の文字の大きさが約 17px から）、件数は点に変わる |
+| `dots`（既定） | 数字の下に点（数字の位置は予定のない日と同じ）。1件 = 1点、最大3点。色 = `tone`。凡例 = `legend` |
+| `count` | 数字を 0.3em 上げ、下に件数（`--nf-calendar-count-size` 0.5625rem = 既定の文字の大きさで 9px、間 `--nf-calendar-count-gap` 1px。`--nf-color-primary-fill`、選択中は丸の文字の色）。文字を大きくして丸に収まらないとき（Moss の 28px の丸では root の文字の大きさが約 17px から）、件数は点に変わる |
 
 | `tone` | 用途 | 点の色 |
 |---|---|---|
@@ -185,7 +189,7 @@ const [month, setMonth] = useState(today);
 |---|---|
 | ‹ / › | 前 / 次の月 |
 | 今日 | 今日の月へ。Tab で入る日 = 今日（`todayButton={false}` で消す） |
-| 月が変わったとき | 日が `surface` で入る（`prefers-reduced-motion` では移動なし・100ms）。月の名前は `aria-live="polite"` |
+| 月が変わったとき | 日が `surface` で、押した側から横に入る（次 = 右から、前 = 左から）。`prefers-reduced-motion`・動きの一時停止では動かない。月の名前は `aria-live="polite"` |
 
 ### キーボード
 
@@ -215,7 +219,7 @@ const [month, setMonth] = useState(today);
 | 日の当たり判定 | 幅 = 列の幅、高さ = 丸と同じ。`pointer: coarse` は高さ `--nf-calendar-target-coarse`（44px） |
 | 月の送りのボタン | `--nf-size-control-s`。`pointer: coarse` では 44px |
 | 予定の点 | `--nf-calendar-dot-size`（4px） |
-| 予定の件数 | 文字 `--nf-calendar-count-size`（0.5625rem。既定で 9px）、数字との間 `--nf-calendar-count-gap`（1px） |
+| 予定の件数 | 文字 `--nf-calendar-count-size`（0.5625rem。既定で 9px）、数字との間 `--nf-calendar-count-gap`（1px）。Typography の最小の段（`label-xs`）より小さい例外。件数は日の名前でも読み上げる |
 
 ### Moss のダッシュボード
 
@@ -239,6 +243,7 @@ const [month, setMonth] = useState(today);
 | `locale` | `string` | `'ja'` | 月・曜日の名前（`Intl`） |
 | `events` | `Record<string, CalendarEvent[]>` | — | 日ごとの予定。`CalendarEvent`：`label`・`tone?` |
 | `eventDisplay` | `'dots' \| 'count'` | `'dots'` | 予定の印 |
+| `legend` | `Partial<Record<CalendarTone, string>>` | — | 表の下の点の凡例。`tone` ごとの名前。渡した `tone` だけを並べる |
 | `todayButton` | `boolean` | `true` | 「今日」のボタン |
 | `header` | `boolean` | `true` | 月の名前と ‹ 今日 › の行。`false` = 行なし（月の名前は表の名前として残る）。月の送りを外に置くとき（Panel の `actions` の [Pager](/dashboard/pager)） |
 | `labels` | `Partial<CalendarLabels>` | 日本語 | ボタン・読み上げの言葉 |
@@ -259,7 +264,7 @@ const [month, setMonth] = useState(today);
 | 予定の印 | 色だけでなく点の数・名前の件数と題 | 1.4.1 |
 | 文字の大きさ | 数字・件数は rem。root の文字の大きさ 20px・200% のズームで、件数は丸の外にはみ出さない（収まらない丸では点に変わり、件数は日の名前で伝わる） | 1.4.4 |
 | 大きさ | 日の当たり判定 = 列の幅 × 丸の高さ（24px 以上）。`pointer: coarse` では高さ 44px、月の送りは 44px 四方。幅 44px 未満は 2.5.8 の間隔の例外（マスは重ならない） | 2.5.8 |
-| 動き | 月の変化の動きは `prefers-reduced-motion` で移動なし | 2.3.3 |
+| 動き | 月の変化の動きは `prefers-reduced-motion`・動きの一時停止でなし | 2.3.3 |
 
 | 使う側 | 定義 |
 |---|---|

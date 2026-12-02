@@ -189,7 +189,7 @@ Base = 空気、Ocean = 水、Moss = 地面。名前は共通、値は媒質の�
 |---|---|---|---|
 | [ページ遷移](#ページ遷移) | 出 `settle`（フェード）→ 入 `surface`（フェード・上へ） | 入は出の 3/4 から始まる（`settle` × 0.75） | ヘッダー・ナビは動かない。内容だけ |
 | [カード → 詳細](#カード-詳細) | `swell`（位置と大きさ） | — | 共有する要素（画像・題）が移り、ほかは同じ時間でクロスフェード |
-| [アンカーの移動](#アンカーの移動) | スクロール（`scroll-behavior: smooth`）→ 着地の強調 `shimmer` | 強調 = `shimmer` × 8（入り `shimmer`・保持・消え） | スクロールが止まってから強調 |
+| [アンカーの移動](#アンカーの移動) | スクロール（`scroll-behavior: smooth`）→ 着地の強調 `shimmer` | 強調 = `shimmer` × 8（入り `shimmer`・保持・消え）。画面の高さ × 2 を超える移動 = スクロールなし | スクロールが止まってから強調 |
 | [出入り](#出入り)：Dialog・Sheet・ドロワー | 入 `swell`、出 `settle` | — | 背景の幕と面は同時 |
 | [出入り](#出入り)：Toast・ポップアップ・メニュー | 入 `surface`、出 `settle` | — | — |
 | [振り付け](#振り付け)：一覧の入り | `surface` を時差で | 1段 = `shimmer` ÷ 3（50ms）、最大5段 | 読む順。出は時差なし |
@@ -209,6 +209,11 @@ Base = 空気、Ocean = 水、Moss = 地面。名前は共通、値は媒質の�
 ### アンカーの移動
 
 <AnchorSample links={[['#原則', '原則'], ['#名前と目的', '名前と目的'], ['#出入り', '出入り'], ['#仕組み', '仕組み']]} />
+
+| 移動の距離 | 動き |
+|---|---|
+| 画面の高さ × 2 まで | スクロール → 着地の強調 |
+| 画面の高さ × 2 を超える | すぐに移動 → 着地の強調 |
 
 対象：ページ内リンク（見出しの「#」・目次）。着地の強調 = 見出し（`h1`〜`h6`）・`[data-nf-landing-target]`・区切り（`section`・`article`・`aside`）の見出し（`aria-labelledby`、なければ最初の見出し）。
 
@@ -248,6 +253,7 @@ Theme ごとの差 = トークンの値だけ（[Theme ごとの動き](#theme-�
 |---|---|
 | `useAnchorLanding(options?)` | ページ内リンクの移動（`<html data-nf-anchor-scroll>` → `scroll-behavior: smooth`）と着地の強調（`data-nf-landing`）。マウント中だけ |
 | `startAnchorLanding(options?)` | 同上（React なし）。戻り値 = 解除 |
+| `anchorScrollSmooth(top)` | `top`（px）までの移動をスクロールにするか。動きが許され、距離が画面の高さ × `ANCHOR_SMOOTH_MAX_VIEWPORTS`（2）まで。`window.scrollTo` の `behavior` に使う |
 | `landOnAnchor(target, selector?)` | 要素（または `"#id"`）を、スクロールが止まった後に強調する。区切りはその見出し。ルーターの移動のあとに呼ぶ |
 | `startViewTransition(update)` | `update` を View Transition で行う。`<html data-nf-view-transition>` の間、ページ = `settle` → `surface`、名前つきの要素 = `swell` |
 | `VIEW_TRANSITION_ATTRIBUTE` | `data-nf-view-transition`。ルーターが自分で View Transition を始めるとき（React Router の `viewTransition`）は `<html>` に常に付ける |

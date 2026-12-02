@@ -43,12 +43,17 @@
 }
 .nf-calendar__grid td { padding: 0; text-align: center; }
 
-/* month change: the days enter with surface (tokens: distance 0 and 100ms with reduced motion) */
-.nf-calendar__grid tbody[data-animate] {
-  animation: nf-calendar-in var(--nf-motion-surface-duration) var(--nf-motion-surface-easing);
+/* month change: the days enter with surface from the side of the button (next = from the right).
+   Reduced motion or the page's motion pause: no animation */
+.nf-calendar__grid tbody[data-animate='next'] { --_calendar-from: var(--nf-motion-surface-distance); }
+.nf-calendar__grid tbody[data-animate='previous'] { --_calendar-from: calc(-1 * var(--nf-motion-surface-distance)); }
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-motion='paused'])) .nf-calendar__grid tbody[data-animate] {
+    animation: nf-calendar-in var(--nf-motion-surface-duration) var(--nf-motion-surface-easing);
+  }
 }
 @keyframes nf-calendar-in {
-  from { opacity: 0; translate: 0 var(--nf-motion-surface-distance); }
+  from { opacity: 0; translate: var(--_calendar-from) 0; }
 }
 
 /* a day: the button fills the cell (hit area), the circle (mark) inside */
@@ -103,14 +108,15 @@
 .nf-calendar__day[aria-disabled] { color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed; }
 .nf-calendar__day[aria-disabled]:not([data-out-of-range]) .nf-calendar__number { text-decoration: line-through; }
 
-/* events: dots or the count under the number; the number moves up 0.3em on both (line-height 1: box = font size) */
+/* events: dots under the number (the number stays in the middle, as on days without events);
+   the count needs more room: the number moves up 0.3em (line-height 1: box = font size) */
 .nf-calendar__number { line-height: 1; }
-.nf-calendar__mark:is(:has(.nf-calendar__dots), :has(.nf-calendar__count)) .nf-calendar__number { translate: 0 -0.3em; }
+.nf-calendar__mark:has(.nf-calendar__count) .nf-calendar__number { translate: 0 -0.3em; }
 .nf-calendar__dots {
   position: absolute; left: 0; right: 0; bottom: 12%;
   display: flex; justify-content: center; gap: 2px;
 }
-.nf-calendar__dot { width: var(--nf-calendar-dot-size); height: var(--nf-calendar-dot-size); border-radius: var(--nf-shape-corner-full); background: var(--nf-color-primary-fill); }
+.nf-calendar__dot { flex-shrink: 0; width: var(--nf-calendar-dot-size); height: var(--nf-calendar-dot-size); border-radius: var(--nf-shape-corner-full); background: var(--nf-color-primary-fill); }
 .nf-calendar__dot[data-tone='error'] { background: var(--nf-color-error-fill); }
 .nf-calendar__dot[data-tone='neutral'] { background: var(--nf-color-on-surface-variant); }
 /* on a filled circle: dots take the digits' color */
@@ -138,6 +144,16 @@
   }
   .nf-calendar__count::after { content: none; }
 }
+
+/* legend (legend prop): a dot and the tone's name */
+.nf-calendar__legend {
+  display: flex; flex-wrap: wrap; gap: var(--nf-space-component-s) var(--nf-space-component-l);
+  margin: var(--nf-space-component-s) 0 0; padding: 0; list-style: none;
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-sm-size);
+  line-height: var(--nf-typescale-label-sm-line-height);
+}
+.nf-calendar__legend li { display: inline-flex; align-items: center; gap: var(--nf-space-component-xs); }
 
 /* touch: a day's hit area is 44px tall (the circle keeps its size); the month buttons 44px square */
 @media (pointer: coarse) {

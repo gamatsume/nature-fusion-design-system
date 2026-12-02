@@ -47,9 +47,16 @@ export function CalendarRangeSample() {
 }
 
 export function CalendarEventsSample({ display }: { display?: 'dots' | 'count' }) {
+  // side by side: top-aligned (the dots sample is taller by its legend); stacked: room after the legend
   return (
-    <div style={{ width: '100%', maxWidth: 320 }}>
-      <Calendar aria-label="予定" today={sampleToday} events={sampleEvents} eventDisplay={display} />
+    <div style={{ width: '100%', maxWidth: 320, alignSelf: 'flex-start', marginBottom: display === 'count' ? undefined : 'var(--nf-space-s)' }}>
+      <Calendar
+        aria-label="予定"
+        today={sampleToday}
+        events={sampleEvents}
+        eventDisplay={display}
+        legend={display === 'count' ? undefined : { primary: '予定', error: '期限', neutral: '小さな予定' }}
+      />
     </div>
   );
 }
