@@ -1,10 +1,11 @@
 .nf-section-heading {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end;
-  column-gap: var(--nf-space-xs);
-  font-family: var(--nf-font-family-base);
+  /* text and actions in one row; the actions go under the text only when the text would be narrower than 10em */
+  display: flex; flex-wrap: wrap; align-items: flex-end;
+  column-gap: var(--nf-space-xs); row-gap: var(--nf-space-component-s);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   color: var(--nf-color-surface-on-fill);
 }
-.nf-section-heading > :not(.nf-section-heading__actions) { grid-column: 1; }
+.nf-section-heading__text { flex: 1 1 10em; min-width: 0; }
 .nf-section-heading__eyebrow {
   margin: 0 0 var(--nf-space-3xs);
   color: var(--nf-color-primary-fill);
@@ -23,12 +24,12 @@
   margin: var(--nf-space-2xs) 0 0; max-width: 40em;
   color: var(--nf-color-on-surface-variant);
   font-size: var(--nf-typescale-body-lg-size); line-height: var(--nf-typescale-body-lg-line-height);
+  word-break: auto-phrase; text-wrap: pretty;
 }
 /* actions: end of the row, level with the last line */
 .nf-section-heading__actions {
-  grid-column: 2; grid-row: 1 / span 3; align-self: end;
+  flex: 0 1 auto; max-width: 100%; min-width: 0;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--nf-space-component-s);
-  white-space: nowrap;
 }
 
 /* touch: a link or button in the actions is a 44 × 44px target — an invisible area; the row keeps its height */

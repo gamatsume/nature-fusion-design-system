@@ -23,11 +23,13 @@ export function SectionHeading({ title, eyebrow, lead, actions, level = 2, id, c
   const Heading = `h${level}` as const;
   return (
     <div className={cx('nf-section-heading', className)} data-has-actions={actions ? true : undefined}>
-      {eyebrow && <p className="nf-section-heading__eyebrow">{eyebrow}</p>}
-      <Heading id={id} className="nf-section-heading__title">
-        {title}
-      </Heading>
-      {lead && <p className="nf-section-heading__lead">{lead}</p>}
+      <div className="nf-section-heading__text">
+        {eyebrow && <p className="nf-section-heading__eyebrow">{eyebrow}</p>}
+        <Heading id={id} className="nf-section-heading__title">
+          {title}
+        </Heading>
+        {lead && <p className="nf-section-heading__lead">{lead}</p>}
+      </div>
       {actions && <div className="nf-section-heading__actions">{actions}</div>}
     </div>
   );

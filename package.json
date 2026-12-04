@@ -27,13 +27,22 @@
   },
   "files": [
     "dist",
-    "tokens"
+    "tokens",
+    "ai",
+    "skills",
+    "bin",
+    "AGENTS.md"
   ],
+  "bin": {
+    "nfds-lint": "./bin/nfds-lint.mjs"
+  },
   "sideEffects": [
     "**/*.css"
   ],
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
+    "ai:docs": "npm run tokens && node scripts/build-ai-docs.mjs",
+    "check:ai-docs": "node scripts/build-ai-docs.mjs --check",
     "dev": "npm run tokens && storybook dev",
     "build": "npm run tokens && tsc -p tsconfig.build.json && vite build && cp src/tokens/tokens.css dist/tokens.css && cp src/tokens/tailwind.css dist/tailwind.css",
     "build-storybook": "npm run tokens && storybook build",
@@ -53,6 +62,10 @@
     "check:tap-targets": "node scripts/check-tap-targets.mjs",
     "check:deprecated-names": "node scripts/check-deprecated-names.mjs",
     "check:demo-motion": "node scripts/check-demo-motion.mjs",
+    "check:hover-gating": "node scripts/check-hover-gating.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs",
+    "check:overflow": "node scripts/check-overflow.mjs",
+    "check:perf": "node scripts/check-perf.mjs",
     "check:all": "node scripts/check-all.mjs",
     "check:prod": "node scripts/check-prod.mjs",
     "release:dist": "node scripts/release-dist.mjs"

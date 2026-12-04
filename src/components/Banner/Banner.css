@@ -7,7 +7,7 @@
   font-family: var(--nf-font-family-base);
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
-  word-break: auto-phrase;
+  word-break: auto-phrase; overflow-wrap: anywhere;
   transition-property: opacity, translate, grid-template-rows;
   transition-duration: var(--nf-motion-surface-duration);
   transition-timing-function: var(--nf-motion-surface-easing);
@@ -54,7 +54,9 @@
   font: inherit; line-height: inherit; /* 1lh = the text line */
 }
 .nf-banner__close svg { width: var(--nf-size-icon-m); height: var(--nf-size-icon-m); }
-.nf-banner__close:hover { background: color-mix(in srgb, var(--_tone-fg) 8%, transparent); }
+@media (hover: hover) {
+  .nf-banner__close:hover { background: color-mix(in srgb, var(--_tone-fg) 8%, transparent); }
+}
 .nf-banner__close:active { background: color-mix(in srgb, var(--_tone-fg) 12%, transparent); }
 .nf-banner__close:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 

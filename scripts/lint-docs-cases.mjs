@@ -47,4 +47,10 @@ export const cases = [
   // rationale: 「原則」heading section on a Style page (R2)
   { name: 'Style の原則の内：根拠', file: 'site/src/pages/styles/color.mdx', src: '## 原則\n\n明度をそろえると対比を予測しやすくなる。\n', expect: [] },
   { name: 'Style 以外の「原則」：根拠', file: 'site/src/pages/components/button.mdx', src: '## 原則\n\n明度をそろえると対比を予測しやすくなる。\n', expect: ['R2'] },
+
+  // AI-ish copy (WRITING_RULES.md「AIっぽさ（文）」): warnings
+  { name: '徳の言葉', file: 'site/src/pages/components/button.mdx', src: 'シームレスな操作。\n', expect: ['A1'] },
+  { name: '徳の言葉：引用の UI 文は対象外', file: 'site/src/pages/components/button.mdx', src: '「シームレス」と書かない。\n', expect: [] },
+  { name: '「ではなく」2回まで', file: 'site/src/pages/styles/color.mdx', src: '色ではなく光。\n\n線ではなく面。\n', expect: [] },
+  { name: '「ではなく」3回目', file: 'site/src/pages/styles/color.mdx', src: '色ではなく光。\n\n線ではなく面。\n\n形というより影。\n', expect: ['A2'] },
 ];

@@ -11,7 +11,7 @@ React + Base UI のデザインシステム。Nature, fused into design.
   2. `doc-checker` エージェントでレビュー → 指摘を反映
 - トークンは `tokens/*.json` だけを編集し、`npm run tokens` で再生成。`src/tokens/tokens.{css,ts}` は手で編集しない。
 - 個人情報・秘密情報（ローカルの絶対パス、メールアドレス、キー・トークン）をファイルに書かない。`npm run check:private` で検査（pre-commit フックでも実行）。
-- 完了前に `npm run check:all` を通す（全検査を順に流し、1行ずつ結果を出す。失敗した検査だけログの末尾を出す）。各検査の中身は [PRODUCTION_FLOW.md](PRODUCTION_FLOW.md) の「検査の一覧」。`check:pages`・`check:theme-nesting`・`check:tap-targets`・`check:prod` はローカルの Chrome が要る（`CHROME_PATH`）。
+- 完了前に `npm run check:all` を通す（全検査を順に流し、1行ずつ結果を出す。失敗した検査だけログの末尾を出す）。各検査の中身は [PRODUCTION_FLOW.md](PRODUCTION_FLOW.md) の「検査の一覧」。`check:pages`・`check:theme-nesting`・`check:tap-targets`・`check:a11y`・`check:overflow`・`check:perf`・`check:prod` はローカルの Chrome が要る（`CHROME_PATH`）。
 - push の後は `npm run check:prod`（push した版で `site:build` した `site-dist` と本番を比べて配信を待ち、全ページのエラーを見る）。
 
 ## 制作フロー

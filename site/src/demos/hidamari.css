@@ -173,13 +173,13 @@
 .hd-motion__use { color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-label-sm-size); }
 @media (max-width: 767px) { .hd-motion__track { grid-column: 1 / -1; grid-row: 2; } }
 .hd-motion__track {
-  position: relative; display: block; height: var(--nf-space-component-l);
+  position: relative; display: block; height: var(--nf-space-component-l); container-type: inline-size;
   border-radius: var(--nf-shape-corner-full); background: var(--nf-color-surface-container-fill);
 }
 .hd-motion__dot {
   position: absolute; inset-block: 0; left: 0; width: var(--nf-space-component-l);
   border-radius: var(--nf-shape-corner-full); background: var(--nf-color-primary-fill);
-  transition: left calc(var(--hd-duration) * var(--hd-slow, 1)) var(--hd-easing);
+  transition: translate calc(var(--hd-duration) * var(--hd-slow, 1)) var(--hd-easing);
 }
 .hd-motion__lane[data-motion='shimmer'] { --hd-duration: var(--nf-motion-shimmer-duration); --hd-easing: var(--nf-motion-shimmer-easing); }
 .hd-motion__lane[data-motion='surface'] { --hd-duration: var(--nf-motion-surface-duration); --hd-easing: var(--nf-motion-surface-easing); }
@@ -194,7 +194,8 @@
   color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-label-xs-size);
 }
 @media (min-width: 768px) { .hd-motion__value { grid-column: 2 / -1; } }
-.hd-motion[data-played] .hd-motion__dot { left: calc(100% - var(--nf-space-component-l)); }
+/* moved by translate (composited), across the track: 100cqi = the track's width */
+.hd-motion[data-played] .hd-motion__dot { translate: calc(100cqi - var(--nf-space-component-l)) 0; }
 @media (prefers-reduced-motion: reduce) { .hd-motion__dot { transition: none; } }
 :root[data-motion='paused'] .hd-motion__dot { transition: none; }
 

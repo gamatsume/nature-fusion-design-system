@@ -1,4 +1,4 @@
-.nf-bar-chart { margin: 0; min-width: 0; font-family: var(--nf-font-family-base); color: var(--nf-color-surface-on-fill); }
+.nf-bar-chart { margin: 0; min-width: 0; font-family: var(--nf-font-family-base); overflow-wrap: anywhere; color: var(--nf-color-surface-on-fill); }
 .nf-chart__label {
   margin-bottom: var(--nf-space-component-s);
   color: var(--nf-color-on-surface-variant);
@@ -20,21 +20,25 @@
   line-height: var(--nf-typescale-label-sm-line-height);
   font-variant-numeric: tabular-nums;
 }
+.nf-bar-chart__edges > :first-child { min-width: 0; }
+/* the last label stays whole (the first one wraps if they meet) */
+.nf-bar-chart__edges > :last-child { flex-shrink: 0; white-space: nowrap; overflow-wrap: normal; }
 .nf-bar-chart__rows { display: flex; flex-direction: column; gap: var(--nf-space-component-s); margin: 0; padding: 0; list-style: none; }
 .nf-bar-chart__rows li {
-  display: grid; grid-template-columns: minmax(3em, auto) 1fr minmax(3em, auto); align-items: center;
+  /* label: 3em up to 40% (longer = an ellipsis, the full text in title and the table) */
+  display: grid; grid-template-columns: fit-content(40%) 1fr minmax(3em, auto); align-items: center;
   gap: var(--nf-space-component-m);
   font-size: var(--nf-typescale-label-sm-size);
   line-height: var(--nf-typescale-label-sm-line-height);
   font-variant-numeric: tabular-nums;
 }
-.nf-bar-chart__row-label { color: var(--nf-color-on-surface-variant); white-space: nowrap; }
+.nf-bar-chart__row-label { min-width: 3em; color: var(--nf-color-on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nf-bar-chart__track {
   position: relative; height: var(--nf-space-component-s); overflow: hidden;
   border-radius: var(--nf-shape-corner-full); background: var(--nf-color-surface-container-fill);
 }
 .nf-bar-chart__track > .nf-bar-chart__bar { position: absolute; inset: 0 auto 0 0; border-radius: inherit; }
-.nf-bar-chart__value { text-align: right; white-space: nowrap; }
+.nf-bar-chart__value { min-width: 0; text-align: right; }
 
 .nf-sparkline { display: inline-block; vertical-align: middle; overflow: visible; }
 .nf-sparkline__line { fill: none; stroke: var(--nf-color-data-fill); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }

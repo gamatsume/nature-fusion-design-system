@@ -1,0 +1,4 @@
+{
+  "_comment": "Exceptions for check:hover-gating. file (repo-relative), selector (the exact selector text of the rule) and reason (24 chars or more). Keep this list empty unless a hover effect must also show on touch.",
+  "exceptions": []
+}

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../Button';
 import { Navigation } from '../Navigation';
 import { Header } from './Header';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const items = [
   { label: 'ホーム', href: '#home', current: true },
@@ -57,3 +58,24 @@ export const MenuAlways: Story = {
 };
 export const MenuAlwaysSP: Story = { ...MenuAlways, globals: { theme: 'ocean', viewport: { value: 'sp' } } };
 export const MenuAlwaysMoss: Story = { args: { ...MenuAlways.args, variant: 'standard' }, globals: { theme: 'moss' } };
+
+/** Long logo / links / actions; 1 / 12 links; menu by arg. */
+export const Stress = stressStory({
+  args: { menu: 'responsive' },
+  argTypes: { menu: { name: 'menu', control: 'inline-radio', options: ['responsive', 'always'] } },
+  cases: (a) => [
+    ...contentCases((t) => (
+      <Header
+        variant="standard"
+        menu={a.menu as 'responsive'}
+        logo={<a href="#home">{t}</a>}
+        navigation={<Navigation items={[{ label: t, href: '#a', current: true }, { label: '事例', href: '#b' }]} />}
+        actions={<Button size="s">{orShort(t, '予約')}</Button>}
+      />
+    ), ['short', 'ja', 'jaWord', 'url']),
+    ...countCases(
+      (n) => <Header variant="standard" menu={a.menu as 'responsive'} logo={<a href="#home">Nature Fusion</a>} navigation={<Navigation items={repeat(n, (i) => ({ label: `項目 ${i + 1}`, href: `#n${i}`, current: i === 0 }))} />} />,
+      [1, 12],
+    ),
+  ],
+});

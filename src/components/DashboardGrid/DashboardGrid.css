@@ -1,4 +1,4 @@
-.nf-dashboard-grid { font-family: var(--nf-font-family-base); }
+.nf-dashboard-grid { font-family: var(--nf-font-family-base); overflow-wrap: anywhere; }
 .nf-dashboard-grid__toolbar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
   gap: var(--nf-space-component-s) var(--nf-space-component-m);
@@ -43,9 +43,11 @@
 .nf-dashboard-grid__step.nf-button { padding: 0; width: var(--nf-size-control-s); background: var(--nf-color-surface-fill); }
 .nf-dashboard-grid__handle svg { rotate: 90deg; }
 .nf-dashboard-grid__handle:active { cursor: grabbing; }
-.nf-dashboard-grid__item:hover .nf-dashboard-grid__handle,
 .nf-dashboard-grid__handle:focus-visible { opacity: 1; }
-.nf-dashboard-grid__handle:hover { color: var(--nf-color-surface-on-fill); background: var(--nf-color-surface-container-fill); }
+@media (hover: hover) {
+  .nf-dashboard-grid__item:hover .nf-dashboard-grid__handle { opacity: 1; }
+  .nf-dashboard-grid__handle:hover { color: var(--nf-color-surface-on-fill); background: var(--nf-color-surface-container-fill); }
+}
 .nf-dashboard-grid__handle:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 /* reordering mode: a dashed frame per item (offset 2px < gutter / 2: frames stay apart); the bar covers the card
    with a scrim and holds the handle and ‹ / › at its centre. Nothing is added to the height: the layout stays put */

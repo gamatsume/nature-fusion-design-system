@@ -1,6 +1,6 @@
 .nf-stat-group {
   display: flex; flex-wrap: wrap; gap: var(--nf-space-component-m) var(--nf-space-component-xl);
-  margin: 0; font-family: var(--nf-font-family-base); color: var(--nf-color-surface-on-fill);
+  margin: 0; font-family: var(--nf-font-family-base); overflow-wrap: anywhere; color: var(--nf-color-surface-on-fill);
 }
 .nf-stat { display: flex; flex-direction: column; gap: var(--nf-space-component-xs); min-width: 0; }
 .nf-stat dd { margin: 0; }

@@ -1,4 +1,4 @@
-.nf-tabs { font-family: var(--nf-font-family-base); color: var(--nf-color-surface-on-fill); }
+.nf-tabs { font-family: var(--nf-font-family-base); overflow-wrap: anywhere; color: var(--nf-color-surface-on-fill); }
 .nf-tabs__list {
   position: relative; display: flex; overflow-x: auto;
   border-bottom: 1px solid var(--nf-color-outline-variant);
@@ -14,7 +14,9 @@
   font-weight: var(--nf-typescale-label-lg-weight);
   --nf-icon-weight: var(--nf-typescale-label-lg-weight);
 }
-.nf-tabs__tab:not([data-disabled]):hover { color: var(--nf-color-surface-on-fill); background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+@media (hover: hover) {
+  .nf-tabs__tab:not([data-disabled]):hover { color: var(--nf-color-surface-on-fill); background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+}
 .nf-tabs__tab:not([data-disabled]):active { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 12%, transparent); }
 .nf-tabs__tab[data-active] { color: var(--nf-color-primary-fill); }
 .nf-tabs__tab:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }

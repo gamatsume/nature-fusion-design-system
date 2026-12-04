@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Link } from '../Link';
 import { Section } from './Section';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const meta = {
   title: 'Components/Section',
@@ -36,3 +37,12 @@ export const Sequence: Story = {
 export const Dark: Story = { globals: { mode: 'dark' } };
 export const Moss: Story = { args: { spacing: 'l' }, globals: { theme: 'moss' } };
 export const MossDark: Story = { args: { spacing: 'l' }, globals: { theme: 'moss', mode: 'dark' } };
+
+/** Long eyebrow / title / lead / action / body. */
+export const Stress = stressStory({
+  cases: () => contentCases((t, k, w) => (
+    <Section id={`stress-${k}-${w}`} number="03" eyebrow={t} title={t} lead={t} actions={<Link href="#tools">{orShort(t, 'すべて見る')}</Link>}>
+      <p style={{ margin: 0 }}>{t}</p>
+    </Section>
+  )),
+});

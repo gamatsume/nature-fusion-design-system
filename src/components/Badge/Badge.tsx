@@ -13,11 +13,14 @@ export interface BadgeProps {
   className?: string;
 }
 
+/** Text children: also the title (a badge longer than its box ends in an ellipsis). */
+const textOf = (node: ReactNode) => (typeof node === 'string' || typeof node === 'number' ? String(node) : undefined);
+
 /** Small round piece: count, days left, state. */
 export function Badge({ tone = 'neutral', variant = 'soft', children, className }: BadgeProps) {
   return (
     <span className={cx('nf-badge', className)} data-tone={tone} data-variant={variant}>
-      {children}
+      <span className="nf-badge__text" title={textOf(children)}>{children}</span>
     </span>
   );
 }
@@ -33,8 +36,8 @@ export interface TagProps {
 export function Tag({ label, children, className }: TagProps) {
   return (
     <span className={cx('nf-tag', className)}>
-      {label && <span className="nf-tag__label">{label}</span>}
-      <span className="nf-tag__value">{children}</span>
+      {label && <span className="nf-tag__label" title={textOf(label)}>{label}</span>}
+      <span className="nf-tag__value" title={textOf(children)}>{children}</span>
     </span>
   );
 }

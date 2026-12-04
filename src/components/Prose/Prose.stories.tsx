@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Prose } from './Prose';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const meta = {
   title: 'Dashboard/Prose',
@@ -24,3 +25,17 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
+
+/** Long text in each element: heading, paragraph, link, list, quote, code. */
+export const Stress = stressStory({
+  cases: () => contentCases((t) => (
+    <Prose>
+      <h2>{t}</h2>
+      <p>{t} <a href="#guide">{t}</a></p>
+      <ul><li>{t}</li></ul>
+      <blockquote>{t}</blockquote>
+      <p><code>{t}</code></p>
+      <pre><code>{t}</code></pre>
+    </Prose>
+  )),
+});

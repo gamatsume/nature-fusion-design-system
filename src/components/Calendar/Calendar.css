@@ -3,20 +3,20 @@
   color: var(--nf-color-surface-on-fill);
   font-size: var(--nf-typescale-label-md-size);
   line-height: var(--nf-typescale-label-md-line-height);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
   min-width: 0;
 }
 
 /* header: month name left, ‹ 今日 › right */
 .nf-calendar__header {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--nf-space-component-s);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--nf-space-component-s);
   margin-bottom: var(--nf-space-component-s);
 }
 .nf-calendar__title {
   font-size: var(--nf-typescale-title-sm-size);
   line-height: var(--nf-typescale-title-sm-line-height);
   font-weight: var(--nf-typescale-title-sm-weight);
-  white-space: nowrap;
+  min-width: 0;
 }
 .nf-calendar__nav { margin-left: auto; display: flex; align-items: center; gap: var(--nf-space-component-xs); flex-shrink: 0; }
 .nf-calendar__nav button {
@@ -27,7 +27,9 @@
   font: inherit; cursor: pointer;
 }
 .nf-calendar__nav .nf-calendar__today { padding: 0 var(--nf-space-component-s); color: var(--nf-color-primary-fill); }
-.nf-calendar__nav button:not([aria-disabled]):hover { color: var(--nf-color-surface-on-fill); background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+@media (hover: hover) {
+  .nf-calendar__nav button:not([aria-disabled]):hover { color: var(--nf-color-surface-on-fill); background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+}
 .nf-calendar__nav button:not([aria-disabled]):active { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 12%, transparent); }
 .nf-calendar__nav button[aria-disabled] { color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed; }
 .nf-calendar__nav button:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
@@ -69,7 +71,9 @@
   transition: background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing),
     color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
-.nf-calendar__day:not([aria-disabled], [data-selected]):hover .nf-calendar__mark { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+@media (hover: hover) {
+  .nf-calendar__day:not([aria-disabled], [data-selected]):hover .nf-calendar__mark { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+}
 .nf-calendar__day:not([aria-disabled], [data-selected]):active .nf-calendar__mark { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 12%, transparent); }
 
 /* focus: the outline around the circle */
@@ -162,7 +166,9 @@
   font-size: var(--nf-typescale-label-sm-size);
   line-height: var(--nf-typescale-label-sm-line-height);
 }
-.nf-calendar__legend li { display: inline-flex; align-items: center; gap: var(--nf-space-component-xs); }
+/* the dot on the first line */
+.nf-calendar__legend li { display: inline-flex; align-items: flex-start; gap: var(--nf-space-component-xs); min-width: 0; }
+.nf-calendar__legend li > .nf-calendar__dot { margin-top: calc((1lh - var(--nf-calendar-dot-size)) / 2); }
 
 /* touch: a day's hit area is 44px tall (the circle keeps its size); the month buttons 44px square */
 @media (pointer: coarse) {

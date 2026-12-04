@@ -1,7 +1,7 @@
 .nf-checklist {
   display: flex; flex-direction: column; gap: var(--nf-space-component-s);
   margin: 0; padding: 0; list-style: none;
-  font-family: var(--nf-font-family-base);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
   color: var(--nf-color-surface-on-fill);
@@ -18,4 +18,4 @@
   text-decoration: line-through; text-decoration-color: var(--nf-color-outline); text-decoration-thickness: 1px;
 }
 .nf-checklist__text { flex: 1 1 auto; min-width: 0; }
-.nf-checklist__meta { flex-shrink: 0; margin-left: auto; color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); line-height: inherit; }
+.nf-checklist__meta { flex-shrink: 0; max-width: 50%; margin-left: auto; color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); line-height: inherit; }

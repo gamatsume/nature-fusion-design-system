@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Tabs, TabsList, TabsPanel, TabsRoot } from './Tabs';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const meta = {
   title: 'Components/Tabs',
@@ -53,3 +54,30 @@ export const Composed: Story = {
     </TabsRoot>
   ),
 };
+
+/** Long labels and panels; tab count (1 / 3 / 12) and value by arg. */
+export const Stress = stressStory({
+  args: { value: 'b', tabs: 3 },
+  argTypes: {
+    value: { name: '選んだタブ', control: 'inline-radio', options: ['a', 'b'] },
+    tabs: { name: 'タブの数', control: 'inline-radio', options: [1, 3, 12] },
+  },
+  cases: (a) => [
+    ...contentCases((t) => (
+      <Tabs
+        key={String(a.value)}
+        aria-label="商品情報"
+        defaultValue={String(a.value)}
+        items={[
+          { value: 'a', label: t, content: t },
+          { value: 'b', label: '仕様', content: t },
+          { value: 'c', label: t, content: '', disabled: true },
+        ]}
+      />
+    )),
+    {
+      label: `${a.tabs}タブ`,
+      render: () => <Tabs aria-label="多い" items={repeat(Number(a.tabs), (i) => ({ value: `t${i}`, label: `タブ ${i + 1}`, content: `内容 ${i + 1}` }))} />,
+    },
+  ],
+});

@@ -5,6 +5,7 @@
 //   rationale  on Theme・Effect・Motion・Material pages: inside <ObservationNote>…</ObservationNote> or the section under a「由来」heading;
 //              the section under a「原則」heading on a Style page or a field overview;
 //              the section under a「根拠」heading on a component page → R2 not flagged
+// AI-ish copy (A1 virtue words, A2 more than two「ではなく」per page) is a warning everywhere.
 // Outside them every rule applies. The cases in lint-docs-cases.mjs run first (inside / outside each area).
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
@@ -37,6 +38,10 @@ const BANNED = [
   [/予定です|ここにまとめ|今後追加/, 'R8', '準備中の説明'],
   [/です[。）)]|ます[。）)]|です$|ます$/, 'R5', 'です・ます'],
 ];
+/** AI-ish copy (WRITING_RULES.md「AIっぽさ（文）」). Warnings only. */
+const VIRTUE = /シームレス|直感的|洗練|革新的|圧倒的|最先端|唯一無二|次世代|ワンランク上|パワフル|ストレスフリー/;
+const CONTRAST = /ではなく|というより/g;
+const CONTRAST_MAX = 2; // per page
 const LEAD_MAX = 30;
 const SENTENCE_MAX = 60;
 
@@ -70,6 +75,7 @@ export function lintSource(file, src) {
   let inTemplate = false;
   let inNote = false; // <ObservationNote>
   let rationaleDepth = 0; // heading level of the open「由来」/「原則」section (0 = none)
+  let contrasts = 0; // 「ではなく」「というより」 so far
 
   lines.forEach((raw, i) => {
     const n = i + 1;
@@ -105,8 +111,14 @@ export function lintSource(file, src) {
     // Example markup inside <Preview> etc. is UI copy, not prose. Prose props are checked separately.
     const isExampleJsx = !isCode && /^\s*<\/?[A-Z]/.test(raw) && !/^\s*<(PageHeader|DoDont)\b/.test(raw);
 
-    if (!isExampleJsx)
+    if (!isExampleJsx) {
       for (const [re, rule, label] of BANNED) if (!skip.has(rule) && re.test(text)) report('error', n, `${rule} ${label}`, raw);
+      if (VIRTUE.test(text)) report('warn', n, 'A1 徳の言葉（値・手順に）', raw);
+      const c = (text.match(CONTRAST) ?? []).length;
+      if (c && contrasts <= CONTRAST_MAX && contrasts + c > CONTRAST_MAX)
+        report('warn', n, `A2 「ではなく」${CONTRAST_MAX + 1}回目（1ページ${CONTRAST_MAX}回まで）`, raw);
+      contrasts += c;
+    }
 
     const lead = raw.match(/lead="([^"]*)"/);
     if (lead && [...lead[1]].length > LEAD_MAX)

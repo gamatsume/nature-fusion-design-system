@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MotionPauseToggle, MotionPreference } from './MotionPreference';
 import { setMotionPaused } from './motionPause';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const meta = {
   title: 'Components/MotionPauseToggle',
@@ -32,3 +33,9 @@ export const InPreference: Story = {
     </MotionPreference>
   ),
 };
+
+/** Long labels. */
+export const Stress = stressStory({
+  states: ['default', 'disabled'],
+  cases: (a) => contentCases((t) => <MotionPauseToggle storageKey="nf-story-motion" pauseLabel={t} playLabel={t} disabled={a.__state === 'disabled'} />, ['short', 'ja', 'jaWord']),
+});

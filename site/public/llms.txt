@@ -1,0 +1,84 @@
+# Nature Fusion Design System
+
+> React + Base UI のデザインシステム。自然の情景（Theme）ごとのトークンと部品。パッケージ `@nature-fusion/design-system`。
+
+使う側の規則：トークンは `--nf-*`（semantic）だけ、Theme は `data-theme` / `<NatureTheme>`、Effect は本文の後ろ、hover は `@media (hover: hover)` の中。最後に `npx nfds-lint src`。
+
+## 入口
+
+- [AGENTS.md](https://github.com/gamatsume/nature-fusion-design-system/blob/main/AGENTS.md): 使う側のリポジトリに置く規則
+- [use-nfds スキル](https://github.com/gamatsume/nature-fusion-design-system/blob/main/skills/use-nfds/SKILL.md): `.claude/skills/use-nfds` に置く
+- [llms-full.txt](https://nature-fusion-design-system.ga-matsu-me.workers.dev/llms-full.txt): 規則・Theme・部品・DESIGN.md の全文
+- [Getting started](https://nature-fusion-design-system.ga-matsu-me.workers.dev/principles/getting-started): 入れ方・CSS
+- [AI で使う](https://nature-fusion-design-system.ga-matsu-me.workers.dev/guides/ai): このページの一覧
+
+## Theme
+
+- [Base](https://github.com/gamatsume/nature-fusion-design-system/blob/main/ai/DESIGN.base.md): 紺桔梗を基準色にした、既定の Theme。 向く：ウェブサイト・ドキュメント・フォームなど、ほかの Theme に当てはまらない画面
+- [Moss](https://github.com/gamatsume/nature-fusion-design-system/blob/main/ai/DESIGN.moss.md): 地面に近く、小さく、密度の高い苔。 向く：ダッシュボード・管理画面など情報量の多い画面
+- [Ocean](https://github.com/gamatsume/nature-fusion-design-system/blob/main/ai/DESIGN.ocean.md): クジラが泳ぐ、大きく冷たい海。 向く：夜・海・深さを主題にしたサイト・物語・展示のページ
+- [Theme の選び方](https://github.com/gamatsume/nature-fusion-design-system/blob/main/skills/use-nfds/references/themes.md)
+
+## トークン
+
+- [Color](https://nature-fusion-design-system.ga-matsu-me.workers.dev/styles/color): `--nf-color-*`
+- [Typography](https://nature-fusion-design-system.ga-matsu-me.workers.dev/styles/typography): `--nf-typescale-*`
+- [Dimension](https://nature-fusion-design-system.ga-matsu-me.workers.dev/styles/dimension): `--nf-space-*`・`--nf-size-*`
+- [Shape](https://nature-fusion-design-system.ga-matsu-me.workers.dev/styles/shape): `--nf-shape-*`
+- [Light](https://nature-fusion-design-system.ga-matsu-me.workers.dev/styles/light): `--nf-light-*`・`--nf-elevation-*`
+- [Motion](https://nature-fusion-design-system.ga-matsu-me.workers.dev/styles/motion): `--nf-motion-*`
+- [Grid](https://nature-fusion-design-system.ga-matsu-me.workers.dev/styles/grid): `--nf-grid-*`
+
+## 部品
+
+- [Button](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/button): 送信・確定などのアクション。
+- [Toggle Button](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/toggle-button): 押すたびにオン / オフ。
+- [Link](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/link): ページ遷移のテキストリンク。
+- [Text Field](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/text-field): 1行のテキスト入力。
+- [Textarea](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/textarea): 複数行のテキスト入力。
+- [Checkbox](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/checkbox): 複数選択・同意のオン / オフ。
+- [Switch](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/switch): すぐに反映する設定のオン / オフ。
+- [Radio Group](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/radio-group): 選択肢から1つを選ぶ。
+- [Select](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/select): ドロップダウンで1つを選ぶ。
+- [Calendar](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/calendar): 月の表から日・期間を選び、予定を見る。
+- [Accordion](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/accordion): 開閉できるセクションの縦並び。
+- [Tabs](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/tabs): 同じ階層の内容を切り替える。
+- [Dialog](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/dialog): 操作を中断して確認・入力を求めるモーダル。
+- [Sheet](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/sheet): 作業を続けながら詳細を見る、端から出る面。
+- [Tooltip](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/tooltip): ホバー・フォーカスで出る短い補足。
+- [Alert](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/alert): ページ・パネルの中に置く知らせ。
+- [Banner](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/banner): ページの上の全幅の、閉じられる知らせ。
+- [Toast](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/toast): 操作の結果を、画面の隅に短く知らせる。
+- [Header](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/header): サイト名とナビゲーション。
+- [Footer](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/footer): サイト全体のリンクと著作権表示。
+- [Hero](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/hero): ページ冒頭の見出し・リード・CTA。
+- [Section Heading](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/section-heading): 節の見出し。眉・見出し・リード・操作。
+- [Section](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/section): 1ページの節の枠。番号・見出し・余白の段。
+- [Anchor Nav](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/anchor-nav): ページ内の目次と、いまいる節。
+- [Media](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/media): 画像＋キャプションの figure。比率を固定。
+- [Card](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/card): 1件の内容の要約と詳細へのリンク。
+- [Carousel](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/carousel): 同列の内容を1枚ずつ切り替える。
+- [Reveal](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/reveal): スクロールで現れる。
+- [Motion Pause Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/motion-pause-toggle): ページの動きの一時停止と保存。
+- [App Header](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/app-header): タイトル・ナビ・ツール群の薄いヘッダー。
+- [Mode Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/mode-toggle): light / dark の切り替えと保存。
+- [Panel](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/panel): 見出し・操作・本文・脚のカード枠。
+- [Dashboard Grid](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/dashboard-grid): 幅 1〜6 の区画を高さを詰めて並べる。
+- [Pager](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/pager): 前 / 次 / 選ぶ / 最新へ の送り操作。
+- [Badge / Tag](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/badge): 件数・残り日数・状態の小片。
+- [Table](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/table): 数値と項目を行と列で比べる表。
+- [Date Grid](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/date-grid): 月のカレンダー格子。日ごとに3段＋なし。
+- [Activity Grid](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/activity-grid): 週×曜日のマス目。日ごとの量を塗りの高さで。
+- [Bar Chart / Sparkline](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/chart): 依存なしの最小のグラフ。
+- [Stat](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/stat): 数字と見出し。
+- [Empty State](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/empty-state): 「予定なし」など空の表示。
+- [Meta Line](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/meta-line): 出典・日付などメタ情報の1行。
+- [Checklist](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/checklist): チェック項目の行（表示のみ）。
+- [Prose](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/prose): Markdown を描いた本文の見た目。
+- [部品の選び方](https://github.com/gamatsume/nature-fusion-design-system/blob/main/skills/use-nfds/references/components.md)
+
+## Optional
+
+- [Effects](https://nature-fusion-design-system.ga-matsu-me.workers.dev/effects/overview): 装飾の層（本文の後ろ）
+- [Tailwind で使う](https://nature-fusion-design-system.ga-matsu-me.workers.dev/guides/tailwind)
+- [Accessibility](https://nature-fusion-design-system.ga-matsu-me.workers.dev/principles/accessibility)

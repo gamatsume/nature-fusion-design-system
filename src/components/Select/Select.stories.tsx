@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Select } from './Select';
 import { Button } from '../Button';
 import { Dialog } from '../Dialog';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const items = [
   { label: '北海道', value: 'hokkaido' },
@@ -26,3 +27,20 @@ export const InDialog: Story = {
   ),
 };
 export const WithDescription: Story = { args: { description: '記録を見せる相手の範囲' } };
+
+/** Long label / description / chosen item / error; 0 / 1 / 100 items. The list opens by click (Select has no open prop). */
+export const Stress = stressStory({
+  states: ['default', 'error', 'disabled'],
+  cases: (a) => {
+    const disabled = a.__state === 'disabled';
+    const error = a.__state === 'error';
+    return [
+      ...contentCases((t) => (
+        <Select label={t} description={t} items={[{ label: t, value: 'a' }, { label: '東京都', value: 'b' }]} defaultValue="a" disabled={disabled} error={error ? t : undefined} />
+      )),
+      ...countCases((n) => (
+        <Select label="都道府県" items={repeat(n, (i) => ({ label: `項目 ${i + 1}`, value: `v${i}` }))} disabled={disabled} error={error ? '選択する' : undefined} />
+      )),
+    ];
+  },
+});

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../Button';
 import { Hero } from './Hero';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const meta = {
   title: 'Components/Hero',
@@ -31,14 +32,27 @@ export const WithEffectSlot: Story = {
   },
   globals: { theme: 'ocean' },
 };
-export const Split: Story = {
-  args: {
-    variant: 'split',
-    media: (
-      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="400" height="300" fill="var(--nf-color-surface-container-high-fill)" />
-        <path d="M0 230q120-60 230-10t170-10v90H0z" fill="var(--nf-color-primary-fill)" />
-      </svg>
-    ),
-  },
-};
+/** Demo picture for the split variant (Split and Stress). */
+const media = (
+  <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="400" height="300" fill="var(--nf-color-surface-container-high-fill)" />
+    <path d="M0 230q120-60 230-10t170-10v90H0z" fill="var(--nf-color-primary-fill)" />
+  </svg>
+);
+export const Split: Story = { args: { variant: 'split', media } };
+
+/** Long eyebrow / title / lead / action; variant by arg. */
+export const Stress = stressStory({
+  args: { variant: 'standard' },
+  argTypes: { variant: { name: 'variant', control: 'inline-radio', options: ['standard', 'ocean', 'split'] } },
+  cases: (a) => contentCases((t) => (
+    <Hero
+      variant={a.variant as 'standard'}
+      eyebrow={t}
+      title={t}
+      lead={t}
+      actions={<Button>{orShort(t, 'はじめる')}</Button>}
+      media={a.variant === 'split' ? media : undefined}
+    />
+  ), ['short', 'ja', 'jaWord', 'url']),
+});

@@ -1,0 +1,4 @@
+{
+  "_comment": "Exceptions for check:a11y. page (route, or * for every page), rule (axe rule id), selector (matched with element.matches) and reason (24 chars or more). Keep it short: fix the page first.",
+  "exceptions": []
+}

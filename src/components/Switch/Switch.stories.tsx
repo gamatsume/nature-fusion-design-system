@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Switch } from './Switch';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const meta = { title: 'Components/Switch', component: Switch, args: { children: '通知を受け取る' } } satisfies Meta<typeof Switch>;
 export default meta;
@@ -20,3 +21,14 @@ const settings = (
 export const SettingsList: Story = { render: () => settings };
 export const Moss: Story = { render: () => settings, globals: { theme: 'moss' } };
 export const MossDark: Story = { render: () => settings, globals: { theme: 'moss', mode: 'dark' } };
+
+/** Long label / description, at the start and the end. */
+export const Stress = stressStory({
+  states: ['default', 'disabled'],
+  cases: (a) => contentCases((t) => (
+    <div style={{ display: 'grid', gap: 8 }}>
+      <Switch disabled={a.__state === 'disabled'} description={t}>{t}</Switch>
+      <Switch placement="end" defaultChecked disabled={a.__state === 'disabled'}>{t}</Switch>
+    </div>
+  )),
+});

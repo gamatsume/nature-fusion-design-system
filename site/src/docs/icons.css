@@ -58,7 +58,9 @@
   background: none; color: var(--site-text); font: inherit; cursor: pointer;
 }
 .doc-icon-grid button span { max-width: 100%; overflow-wrap: anywhere; color: var(--site-muted); font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height); }
-.doc-icon-grid button:hover { background: color-mix(in srgb, var(--site-text) 8%, transparent); }
+@media (hover: hover) {
+  .doc-icon-grid button:hover { background: color-mix(in srgb, var(--site-text) 8%, transparent); }
+}
 .doc-icon-grid button:active { background: color-mix(in srgb, var(--site-text) 12%, transparent); }
 .doc-icon-grid button:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .doc-icon-grid button[aria-pressed='true'] { border-color: var(--site-border); background: var(--site-accent-soft); }

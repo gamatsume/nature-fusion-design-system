@@ -5,6 +5,9 @@
 }
 .fr-section { display: grid; gap: var(--nf-space-2xs); }
 .fr .doc-table { margin: 0; }
+/* 320px: a long token name or cubic-bezier() breaks inside its cell instead of widening the page */
+.fr .doc-table td { overflow-wrap: anywhere; }
+.fr .doc-table td code { white-space: normal; }
 .fr-figure { margin: 0; display: grid; gap: var(--nf-space-2xs); }
 .fr-stage { padding: var(--nf-space-component-l); background: var(--nf-color-surface-fill); }
 .fr-lanes {

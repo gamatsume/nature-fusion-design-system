@@ -6,6 +6,7 @@ import { ToneAction } from './ToneAction';
 import { Button } from '../Button';
 import { Link } from '../Link';
 import { TextField } from '../TextField';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const meta = {
   title: 'Components/Alert',
@@ -47,3 +48,18 @@ function SummaryDemo() {
   );
 }
 export const ErrorSummaryStory: Story = { name: 'ErrorSummary', render: () => <SummaryDemo /> };
+
+/** Long title / body / action; ErrorSummary with 1 / 100 errors. */
+export const Stress = stressStory({
+  states: ['default', 'error'],
+  cases: (a) => {
+    const tone = a.__state === 'error' ? 'error' : 'info';
+    return [
+      ...contentCases((t) => <Alert tone={tone} title={t} action={<ToneAction>{orShort(t, '再試行')}</ToneAction>}>{t}</Alert>),
+      ...countCases(
+        (n, w) => <ErrorSummary autoFocus={false} errors={repeat(n, (i) => ({ id: `stress-${w}-${i}`, message: i === 0 ? S.ja : `項目 ${i + 1} を入力する` }))} />,
+        [1, 100],
+      ),
+    ];
+  },
+});

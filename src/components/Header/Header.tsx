@@ -4,6 +4,7 @@ import { Dialog } from '@base-ui/react/dialog';
 import { breakpoints } from '../../tokens';
 import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
+import { useOverflowTitle } from '../_shared/useOverflowTitle';
 import { usePortalScope } from '../_shared/usePortalScope';
 import { CloseIcon, MenuIcon } from '../../icons';
 import { NavigationPlacementContext, type NavigationProps } from '../Navigation';
@@ -71,6 +72,9 @@ export function Header({
 
   // always: the close button opens on the menu button's spot (in a preview frame or at the screen edge)
   const triggerRef = useRef<HTMLButtonElement>(null);
+  // a logo cut by the ellipsis: the full text in title
+  const [logoEl, setLogoEl] = useState<HTMLDivElement | null>(null);
+  useOverflowTitle(logoEl, (el) => el.firstElementChild, [logo]);
   const [spot, setSpot] = useState<{ top: number; left: number } | null>(null);
   // Only a spot inside the viewport: a spot outside it (the button scrolled away) would make the menu taller than the
   // screen, and focusing the close button would scroll the links out of view. Otherwise the close button stays in the head row.
@@ -129,7 +133,7 @@ export function Header({
         </a>
       )}
       <div className="nf-container nf-header__inner">
-        <div className="nf-header__logo">{logo}</div>
+        <div ref={setLogoEl} className="nf-header__logo">{logo}</div>
         {navigation && !always && (
           <NavigationPlacementContext.Provider value={{ placement: 'bar' }}>
             <div className="nf-header__nav">{navigation}</div>

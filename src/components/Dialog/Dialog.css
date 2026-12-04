@@ -21,7 +21,7 @@
   border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-l);
   background-image: var(--nf-material-grain);
   box-shadow: var(--nf-motion-swell-to);
-  font-family: var(--nf-font-family-base);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   /* swell: rises into place while its shadow grows; settle: sinks away */
   transition-property: opacity, transform, box-shadow;
   transition-duration: var(--nf-motion-swell-duration);
@@ -75,7 +75,9 @@
   border: 0; border-radius: var(--nf-shape-corner-full); background: none;
   color: var(--nf-color-on-surface-variant); cursor: pointer;
 }
-.nf-dialog__close:hover { background: color-mix(in srgb, var(--nf-color-surface-overlay-on-fill) 8%, transparent); }
+@media (hover: hover) {
+  .nf-dialog__close:hover { background: color-mix(in srgb, var(--nf-color-surface-overlay-on-fill) 8%, transparent); }
+}
 .nf-dialog__close:active { background: color-mix(in srgb, var(--nf-color-surface-overlay-on-fill) 12%, transparent); }
 .nf-dialog__close:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 /* closing: the fading layers no longer catch the next tap */
@@ -111,8 +113,10 @@
   background: var(--nf-color-error-fill);
   color: var(--nf-color-error-on-fill);
 }
-.nf-confirm-dialog[data-tone='destructive'] .nf-confirm-dialog__confirm:not([data-disabled]):hover {
-  background: color-mix(in srgb, var(--nf-color-error-fill), var(--nf-color-error-on-fill) 10%);
+@media (hover: hover) {
+  .nf-confirm-dialog[data-tone='destructive'] .nf-confirm-dialog__confirm:not([data-disabled]):hover {
+    background: color-mix(in srgb, var(--nf-color-error-fill), var(--nf-color-error-on-fill) 10%);
+  }
 }
 .nf-confirm-dialog[data-tone='destructive'] .nf-confirm-dialog__confirm:not([data-disabled]):active {
   background: color-mix(in srgb, var(--nf-color-error-fill), var(--nf-color-error-on-fill) 16%);

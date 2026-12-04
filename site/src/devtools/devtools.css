@@ -17,8 +17,10 @@
 .nf-devtools-panel :is(.nf-devtools-muted, .nf-devtools-tag) { color: var(--nf-color-surface-container-high-on-fill); }
 
 /* links: decided here, not by the page */
-.nf-devtools a:is(:link, :visited, :hover, :active) { color: var(--nf-color-primary-fill); text-decoration: underline; }
-.nf-devtools a:hover { text-decoration-thickness: 2px; }
+.nf-devtools a:is(:link, :visited, :active) { color: var(--nf-color-primary-fill); text-decoration: underline; }
+@media (hover: hover) {
+  .nf-devtools a:hover { text-decoration-thickness: 2px; }
+}
 
 /* categorical colours (no meaning): hue steps from primary, 9 colours */
 .nf-devtools [data-tone] {
@@ -69,7 +71,9 @@
   box-shadow: var(--nf-elevation-level1);
   cursor: pointer; pointer-events: auto;
 }
-.nf-devtools-badge:hover { background: color-mix(in srgb, var(--dt-on) 10%, var(--dt-fill)); }
+@media (hover: hover) {
+  .nf-devtools-badge:hover { background: color-mix(in srgb, var(--dt-on) 10%, var(--dt-fill)); }
+}
 .nf-devtools-badge:active { background: color-mix(in srgb, var(--dt-on) 14%, var(--dt-fill)); }
 .nf-devtools-badge[data-flash] { animation: nf-devtools-flash calc(var(--nf-motion-surface-duration) * 2) var(--nf-motion-surface-easing) 3; }
 @keyframes nf-devtools-flash { 50% { scale: 1.5; } }
@@ -132,9 +136,13 @@
 }
 /* off-screen / hidden: told apart by the dashed border, not by colour */
 .nf-devtools-chip[data-off] { border-style: dashed; }
-:is(.nf-devtools-toggle, .nf-devtools-icon-button, .nf-devtools-chip):hover { background-color: color-mix(in srgb, currentColor 8%, transparent); }
+@media (hover: hover) {
+  :is(.nf-devtools-toggle, .nf-devtools-icon-button, .nf-devtools-chip):hover { background-color: color-mix(in srgb, currentColor 8%, transparent); }
+}
 :is(.nf-devtools-toggle, .nf-devtools-icon-button, .nf-devtools-chip):active { background-color: color-mix(in srgb, currentColor 14%, transparent); }
-.nf-devtools-toggle[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--nf-color-primary-on-fill) 8%, var(--nf-color-primary-fill)); }
+@media (hover: hover) {
+  .nf-devtools-toggle[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--nf-color-primary-on-fill) 8%, var(--nf-color-primary-fill)); }
+}
 
 /* legend */
 .nf-devtools-legend {
@@ -202,7 +210,9 @@
   font: inherit; font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-typescale-label-md-weight);
   color: var(--nf-color-on-surface-variant); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer;
 }
-.nf-devtools-tabs__tab:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+@media (hover: hover) {
+  .nf-devtools-tabs__tab:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+}
 .nf-devtools-tabs__tab[data-active] { color: var(--nf-color-surface-overlay-on-fill); border-bottom-color: var(--nf-color-primary-fill); }
 .nf-devtools-tabs__tab:focus-visible { outline-offset: -2px; }
 .nf-devtools-tabs__panel { min-height: 0; overflow: auto; padding-top: var(--nf-space-component-m); }

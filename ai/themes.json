@@ -1,0 +1,69 @@
+{
+  "$description": "Theme の契約。AI が Theme を選び、その中で振れてよい幅を知るための情報。値（色・寸法・Mode・Effect）は tokens/themes/*.json と src/themes/*.ts から生成する（scripts/build-ai-docs.mjs）。ここには書かない。",
+  "themes": {
+    "base": {
+      "scene": "紺桔梗を基準色にした、既定の Theme。",
+      "northStar": "日なたの工房：斜め上からの光と、手に当たらない丸み。",
+      "keywords": ["紺桔梗", "日なた", "斜めの光", "升目", "手に当たらない丸み", "軽い空気"],
+      "bestFor": ["ウェブサイト・ドキュメント・フォームなど、ほかの Theme に当てはまらない画面", "読み物とフォームが混ざる画面"],
+      "avoidFor": ["ダッシュボード・管理画面など情報量の多い画面（→ Moss）", "夜の海・深さを主題にしたページ（→ Ocean）"],
+      "formality": "中",
+      "density": "標準（本文 16px / 1.7）",
+      "rules": [
+        { "name": "斜め上の光", "rule": "影は Elevation（`--nf-elevation-*`）だけ。光は左上から（27deg）、影は右下へ。手で box-shadow を書かない。" },
+        { "name": "ベタ組み", "rule": "見出しの字間 = `--nf-letter-spacing-heading`（0）、組み = `--nf-font-feature-heading`（normal）。字間を足さない。" },
+        { "name": "手に当たらない丸み", "rule": "角丸 = `--nf-shape-card`・`-control`・`-button`・`-inner`。Button は全丸。" },
+        { "name": "軽い空気", "rule": "動き = Motion トークン。落ちる動き（settle）= in、押された動き（surface・swell）= out。" }
+      ],
+      "dont": ["box-shadow を手で書く", "見出しに字間を足す", "Color のロールの外の色（生の値）を足す", "Button の角を四角にする"],
+      "range": [
+        { "item": "色", "range": "Color のロールの中。primary は fill と container の2段" },
+        { "item": "余白", "range": "`--nf-space-*`（レイアウト）と `--nf-space-component-*`（部品の中）の段" },
+        { "item": "Effect", "range": "Komorebi、またはなし" }
+      ]
+    },
+    "moss": {
+      "scene": "地面に近く、小さく、密度の高い苔。",
+      "northStar": "灰色の地に、苔の緑が一つ。低く、小さく、密に。",
+      "keywords": ["苔", "低い", "小さい", "密", "平ら", "無彩色の地", "緑1系統"],
+      "bestFor": ["ダッシュボード・管理画面など情報量の多い画面", "数値・表・グラフ・日付の格子を並べる画面"],
+      "avoidFor": ["Hero で始まるサイト・物語のページ（→ Base / Ocean）", "長い読み物だけの画面（→ Base）"],
+      "formality": "中",
+      "density": "高（本文 14px / 1.6）",
+      "rules": [
+        { "name": "緑は一つ", "rule": "アクセント = `--nf-color-primary-fill`（苔の緑）1系統。secondary・tertiary は gray。グラフ・メーター = `--nf-color-data-fill`。" },
+        { "name": "平らな面", "rule": "カードは平ら（level0）。浮くのはモーダル（level2）だけ。" },
+        { "name": "密度の下限", "rule": "本文の行間 1.5 以上、Panel の内側と Panel の間 12px。値は Moss の段（2・4・6・8・12・16）。" },
+        { "name": "短い動き", "rule": "動きは短く、移動量は小さく。横の動き（current）= 摩擦（out-friction）。" }
+      ],
+      "dont": ["2つ目のアクセント色を足す", "Panel・Card に影を付ける", "本文の行間を 1.5 未満にする", "light で Hotaru を描く"],
+      "range": [
+        { "item": "色", "range": "無彩色の地＋苔の緑。状態は error（錆の赤）・warning（黄土）だけ" },
+        { "item": "文字", "range": "11px（`body-xs`・`label-xs`）〜 `display-xl`。本文は `body-md`（14px）" },
+        { "item": "Effect", "range": "Hotaru（dark のみ）、またはなし" }
+      ]
+    },
+    "ocean": {
+      "scene": "クジラが泳ぐ、大きく冷たい海。",
+      "northStar": "深く静かな夜の海：真上からのにじむ光と、浮力で少し行き過ぎる動き。",
+      "keywords": ["深い", "静か", "冷たい", "大きい", "浮力", "水平線", "夜光虫"],
+      "bestFor": ["夜・海・深さを主題にしたサイト・物語・展示のページ", "Hero と大きな見出しで始まるページ"],
+      "avoidFor": ["light が要る画面・印刷（Ocean は dark のみ）", "情報量の多い画面（→ Moss）"],
+      "formality": "低〜中",
+      "density": "低（本文 18px。tablet 以上）",
+      "rules": [
+        { "name": "dark だけ", "rule": "Mode = dark のみ。`data-mode` は無視される。light の配色を足さない。" },
+        { "name": "真上の光", "rule": "光 = ほぼ真上（8deg）、柔らかさ 1.5。影は Elevation だけ。" },
+        { "name": "浮力", "rule": "surface = `spring-buoyant`（少し行き過ぎて戻る）、swell = 600ms・`out-gentle`。動きは Motion トークンから。" },
+        { "name": "静かな大きさ", "rule": "見出しは大きく（headline 40px。tablet 以上）、太さは 500。字間 0.04em・`\"palt\"`。" },
+        { "name": "大きな丸み", "rule": "`--nf-shape-card` = 24px、`corner-l` = 24px。角を立てない。" }
+      ],
+      "dont": ["light の画面を作る", "見出しを 700 に戻す（display を除く）", "Effect を本文の前に重ねる", "角の立った箱を置く"],
+      "range": [
+        { "item": "色", "range": "冷たい青の色相（235・250）。Effect の色は `--nf-color-effect-*` だけ" },
+        { "item": "幅", "range": "`--nf-grid-max-width`（1440px）まで" },
+        { "item": "Effect", "range": "Noctiluca、またはなし" }
+      ]
+    }
+  }
+}

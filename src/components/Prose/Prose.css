@@ -29,7 +29,9 @@
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
   border-radius: var(--nf-shape-corner-xs);
 }
-.nf-prose a:hover { text-decoration-thickness: 2px; }
+@media (hover: hover) {
+  .nf-prose a:hover { text-decoration-thickness: 2px; }
+}
 .nf-prose a:visited { color: var(--nf-color-link-visited); }
 .nf-prose a:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-prose strong { font-weight: var(--nf-font-weight-semibold); }

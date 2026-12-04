@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Calendar, type CalendarEvent, type CalendarProps, type CalendarRange, type CalendarSingleProps } from './Calendar';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 /* CalendarProps is a union (single / range): stories take loose args and cast once. */
 type Args = Partial<Record<keyof CalendarProps, unknown>> & { mode?: 'single' | 'range' };
@@ -61,3 +62,37 @@ export const Moss: Story = { args: { events, weekStart: 1 }, globals: { theme: '
 export const MossDark: Story = { args: { events, weekStart: 1 }, globals: { theme: 'moss', mode: 'dark' } };
 export const Ocean: Story = { args: { events }, globals: { theme: 'ocean' } };
 export const Dark: Story = { args: { events, defaultValue: new Date(2026, 10, 18) }, globals: { mode: 'dark' } };
+
+/** mode (single / range) and events per day (0 / 1 / 100) by arg; long legend; English; disabled = no day can be picked. */
+export const Stress = stressStory({
+  states: ['default', 'disabled'],
+  args: { mode: 'single', events: 1 },
+  argTypes: {
+    mode: { name: '選び方', control: 'inline-radio', options: ['single', 'range'] },
+    events: { name: '1日の予定の数', control: 'inline-radio', options: [0, 1, 100] },
+  },
+  cases: (a) => {
+    const n = Number(a.events);
+    const tones = ['primary', 'error', 'neutral'] as const;
+    const ev = n ? { '2026-11-18': repeat(n, (i) => ({ label: i === 0 ? S.ja : `予定 ${i + 1}`, tone: tones[i % 3] })) } : undefined;
+    const cal = (extra: Record<string, unknown>) => {
+      const props = {
+        today: new Date(2026, 10, 30),
+        'aria-label': '日付',
+        events: ev,
+        disabledDates: a.__state === 'disabled' ? () => true : undefined,
+        ...(a.mode === 'range'
+          ? { mode: 'range', defaultValue: { start: new Date(2026, 10, 16), end: new Date(2026, 10, 20) } }
+          : { defaultValue: new Date(2026, 10, 18) }),
+        ...extra,
+      };
+      return <Calendar key={`${a.mode}-${n}`} {...(props as CalendarProps)} />;
+    };
+    return [
+      { label: '点', render: () => cal({}) },
+      { label: '件数', render: () => cal({ eventDisplay: 'count' }) },
+      { label: '凡例が長い', render: () => cal({ legend: { primary: S.ja, error: S.jaWord, neutral: S.url } }) },
+      { label: '英語', render: () => cal({ locale: 'en', labels: { previousMonth: 'Previous month', nextMonth: 'Next month', today: 'Today', todayMark: 'today' } }) },
+    ];
+  },
+});

@@ -4,6 +4,8 @@
   gap: var(--nf-space-component-s);
   border: 1px solid transparent; border-radius: var(--nf-shape-button);
   font-family: var(--nf-font-family-base);
+  /* a label longer than the box wraps inside it; a shorter one keeps its width (no break inside a word) */
+  min-width: fit-content; max-width: 100%; overflow-wrap: anywhere;
   line-height: var(--nf-typescale-label-lg-line-height);
   font-weight: var(--nf-typescale-label-lg-weight);
   --nf-icon-weight: var(--nf-typescale-label-lg-weight);
@@ -14,12 +16,15 @@
 }
 .nf-button[data-size='m'] {
   min-height: var(--nf-size-control-m);
-  padding: 0 var(--nf-space-component-xl);
+  /* more than one line: padding above and below, the corners stay those of one line */
+  padding: clamp(0px, (var(--nf-size-control-m) - 1lh) / 2 - 1px, var(--nf-space-component-xs)) var(--nf-space-component-xl);
+  border-radius: min(var(--nf-shape-button), var(--nf-size-control-m) / 2);
   font-size: var(--nf-typescale-label-lg-size);
 }
 .nf-button[data-size='s'] {
   min-height: var(--nf-size-control-s);
-  padding: 0 var(--nf-space-component-l);
+  padding: clamp(0px, (var(--nf-size-control-s) - 1lh) / 2 - 1px, var(--nf-space-component-xs)) var(--nf-space-component-l);
+  border-radius: min(var(--nf-shape-button), var(--nf-size-control-s) / 2);
   font-size: var(--nf-typescale-label-md-size);
 }
 
@@ -28,8 +33,10 @@
   background: var(--nf-color-primary-fill);
   color: var(--nf-color-primary-on-fill);
 }
-.nf-button[data-variant='primary']:not([data-disabled]):hover {
-  background: color-mix(in srgb, var(--nf-color-primary-fill), var(--nf-color-primary-on-fill) 10%);
+@media (hover: hover) {
+  .nf-button[data-variant='primary']:not([data-disabled]):hover {
+    background: color-mix(in srgb, var(--nf-color-primary-fill), var(--nf-color-primary-on-fill) 10%);
+  }
 }
 .nf-button[data-variant='primary']:not([data-disabled]):active {
   background: color-mix(in srgb, var(--nf-color-primary-fill), var(--nf-color-primary-on-fill) 16%);
@@ -41,8 +48,10 @@
   color: var(--nf-color-primary-fill);
   border-color: var(--nf-color-outline);
 }
-.nf-button[data-variant='secondary']:not([data-disabled]):hover {
-  background: color-mix(in srgb, var(--nf-color-primary-fill) 8%, transparent);
+@media (hover: hover) {
+  .nf-button[data-variant='secondary']:not([data-disabled]):hover {
+    background: color-mix(in srgb, var(--nf-color-primary-fill) 8%, transparent);
+  }
 }
 .nf-button[data-variant='secondary']:not([data-disabled]):active {
   background: color-mix(in srgb, var(--nf-color-primary-fill) 12%, transparent);

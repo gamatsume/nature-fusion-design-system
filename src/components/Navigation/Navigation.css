@@ -1,12 +1,19 @@
-.nf-navigation { font-family: var(--nf-font-family-base); }
+.nf-navigation { font-family: var(--nf-font-family-base); overflow-wrap: anywhere; }
 .nf-navigation__list {
   display: flex; gap: var(--nf-space-component-xs);
   margin: 0; padding: 0; list-style: none;
 }
 .nf-navigation[data-placement='drawer'] .nf-navigation__list { flex-direction: column; }
+/* bar: items that do not fit scroll sideways (as Tabs); each item stays one line.
+   Track minmax(0, max-content): as wide as the items, but no minimum (the parent decides) */
+.nf-navigation[data-placement='bar'] { display: grid; grid-template-columns: minmax(0, max-content); }
+.nf-navigation[data-placement='bar'] .nf-navigation__list { overflow-x: auto; overscroll-behavior-x: contain; }
+.nf-navigation[data-placement='bar'] .nf-navigation__item { flex-shrink: 0; }
 .nf-navigation__link {
+  /* more than one line: room above and below (one line keeps 48px) */
+  --_pad: clamp(0px, (48px - 1lh) / 2 - 1px, var(--nf-space-component-xs));
   position: relative; box-sizing: border-box; display: flex; align-items: center; min-height: 48px;
-  padding: 0 var(--nf-space-component-l);
+  padding: var(--_pad) var(--nf-space-component-l);
   border-radius: var(--nf-shape-corner-s);
   color: inherit; text-decoration: none;
   font-size: var(--nf-typescale-label-lg-size);
@@ -15,9 +22,15 @@
   --nf-icon-weight: var(--nf-typescale-label-lg-weight);
   transition: background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
-.nf-navigation__link:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+@media (hover: hover) {
+  .nf-navigation__link:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+}
 .nf-navigation__link:active { background: color-mix(in srgb, currentColor 12%, transparent); }
 .nf-navigation__link:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+/* bar: the row scrolls (clips), so the ring sits inside the link (as Tabs) */
+.nf-navigation[data-placement='bar'] .nf-navigation__link:focus-visible { outline-offset: -2px; }
+/* bar: room for the current line under the text (the same above: one line stays centred in 48px) */
+.nf-navigation[data-placement='bar'] .nf-navigation__link { padding-block: calc(var(--_pad) + var(--nf-size-indicator) + var(--nf-space-component-xs)); }
 
 /* current page: bold + a primary line (indicator) (bar: bottom, drawer: left) */
 .nf-navigation__link:is([aria-current='page'], [aria-current='location']) {

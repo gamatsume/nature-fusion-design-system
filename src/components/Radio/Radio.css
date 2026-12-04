@@ -3,7 +3,7 @@
 .nf-radio {
   display: inline-flex; align-items: flex-start; gap: var(--nf-space-component-m);
   color: var(--nf-color-surface-on-fill);
-  font-family: var(--nf-font-family-base);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-label-lg-line-height);
   cursor: pointer;
@@ -16,7 +16,9 @@
   border: 2px solid var(--nf-color-outline); border-radius: var(--nf-shape-corner-full);
   background: var(--nf-color-surface-fill); cursor: inherit;
 }
-.nf-radio__circle:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
+@media (hover: hover) {
+  .nf-radio__circle:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
+}
 .nf-radio__circle[data-checked] { border-color: var(--nf-color-primary-fill); }
 .nf-radio__circle:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-radio__dot {

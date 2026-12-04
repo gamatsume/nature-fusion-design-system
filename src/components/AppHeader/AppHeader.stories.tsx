@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AppHeader, AppHeaderLink } from './AppHeader';
 import { ModeToggle } from '../ModeToggle';
 import { Button } from '../Button';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const meta = {
   title: 'Dashboard/AppHeader',
@@ -46,3 +47,24 @@ export const StickyMaterial: Story = {
     </div>
   ),
 };
+
+/** Long title / subtitle / links / tools; 0 / 1 / 100 links. */
+export const Stress = stressStory({
+  cases: () => [
+    ...contentCases((t) => (
+      <AppHeader
+        title={t}
+        subtitle={t}
+        nav={<><AppHeaderLink href="#a" current>{t}</AppHeaderLink><AppHeaderLink href="#b">ノート</AppHeaderLink></>}
+        tools={<Button variant="secondary">{orShort(t, '更新')}</Button>}
+      />
+    )),
+    ...countCases((n) => (
+      <AppHeader
+        title="苔庭の手帳"
+        nav={n ? <>{repeat(n, (i) => <AppHeaderLink key={i} href={`#l${i}`} current={i === 0}>リンク {i + 1}</AppHeaderLink>)}</> : undefined}
+        tools={<ModeToggle storageKey="nf-story-mode" />}
+      />
+    )),
+  ],
+});

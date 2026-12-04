@@ -1,6 +1,8 @@
 /* Sheet page: rows of the Moss sample open the sheet */
 .doc-sheet-row { cursor: pointer; }
-.doc-sheet-row:hover > * { background: color-mix(in srgb, var(--nf-color-on-surface) 6%, transparent); }
+@media (hover: hover) {
+  .doc-sheet-row:hover > * { background: color-mix(in srgb, var(--nf-color-on-surface) 6%, transparent); }
+}
 .doc-sheet-row__button {
   position: relative; padding: 0; border: 0; background: none;
   font: inherit; font-weight: inherit; color: var(--nf-color-primary-fill);

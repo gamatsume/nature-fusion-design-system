@@ -1,5 +1,5 @@
 .nf-app-header {
-  font-family: var(--nf-font-family-base);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   color: var(--nf-color-surface-on-fill);
   border-bottom: 1px solid var(--nf-color-outline-variant);
 }
@@ -61,7 +61,7 @@
   background: var(--nf-color-surface-container-fill);
 }
 .nf-app-header__link:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
-.nf-app-header__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-component-s); margin-left: auto; }
+.nf-app-header__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-component-s); margin-left: auto; min-width: 0; }
 
 /* SP (< tablet): title and tools on the first row, navigation on the second.
    Text marked .nf-tool-label inside tools is hidden visually (icon + accessible name). */

@@ -1,6 +1,8 @@
 .nf-badge,
 .nf-tag {
-  box-sizing: border-box; display: inline-flex; align-items: center; flex-shrink: 0;
+  /* tracks minmax(0, max-content): as wide as the text, but no minimum (the parent decides; longer = an ellipsis) */
+  box-sizing: border-box; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, max-content);
+  align-items: center; flex-shrink: 0;
   gap: var(--nf-space-component-xs);
   font-family: var(--nf-font-family-base);
   font-size: var(--nf-typescale-label-sm-size);
@@ -8,7 +10,10 @@
   font-weight: var(--nf-typescale-label-sm-weight);
   --nf-icon-weight: var(--nf-typescale-label-sm-weight);
   font-variant-numeric: tabular-nums; white-space: nowrap;
+  /* one line: longer than the box = an ellipsis (the full text in title) */
+  max-width: 100%;
 }
+.nf-badge__text, .nf-tag__label, .nf-tag__value { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .nf-badge {
   padding: var(--nf-space-4xs) var(--nf-space-component-s);
   border: 1px solid transparent; border-radius: var(--nf-shape-corner-full);

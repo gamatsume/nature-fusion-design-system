@@ -2,7 +2,7 @@
   /* cell = 12px (pickable: 24px), gap = 3px: nf-build exceptions (icon-size marks / target size) */
   --nf-activity-grid-cell: 12px;
   --nf-activity-grid-gap: 3px;
-  font-family: var(--nf-font-family-base);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   color: var(--nf-color-surface-on-fill);
   font-size: var(--nf-typescale-label-sm-size);
   line-height: var(--nf-typescale-label-sm-line-height);
@@ -62,7 +62,9 @@
 
 /* pickable day */
 .nf-activity-grid__pick { cursor: pointer; font: inherit; }
-.nf-activity-grid__pick:not([data-today], [data-selected]):hover { box-shadow: 0 0 0 2px var(--nf-color-outline); }
+@media (hover: hover) {
+  .nf-activity-grid__pick:not([data-today], [data-selected]):hover { box-shadow: 0 0 0 2px var(--nf-color-outline); }
+}
 /* selected: the step stays; a thick (3px) on-surface ring hugging the cell (today: its thin ring outside) */
 .nf-activity-grid__pick[data-selected] { box-shadow: 0 0 0 3px var(--nf-color-surface-on-fill); }
 .nf-activity-grid__pick[data-selected][data-today] {

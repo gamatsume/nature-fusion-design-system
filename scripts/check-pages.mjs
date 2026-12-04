@@ -6,7 +6,7 @@
 //   Docs pages: every h2 / h3 of the page text (outside live examples) has an id, no id repeats
 //   Links: every nav link (bar, sidebar, section indexes, redirects) reaches a page, and every internal link
 //          (href="/…" in the rendered pages outside live examples, and ](/…) in the .mdx sources) reaches a
-//          route or a redirect to one (nav.ts redirects / anchorRedirects); #id must exist on a docs page
+//          route, a file in site/public, or a redirect to one (nav.ts redirects / anchorRedirects); #id must exist on a docs page
 //   Old anchors: every h2 / h3 id of 0.1.0 (scripts/anchors-0.1.0.json) still resolves (in place or redirected)
 //   Component / Effect pages: aliases, revision, updated set in the frontmatter; component pages: a 根拠 section (a 参考 line only when it names a source)
 //   Inheritance: every page sets principles and from (frontmatter / routeMeta); from must name an existing page
@@ -54,8 +54,8 @@ try {
   // ---- links ----
   /** Routes of main.tsx that are not docs pages. Keep in sync: every literal `path: '…'` there must be here. */
   const STANDALONE = ['/', '/demos', '/playground', '/playground/bubble-net', '/playground/terminal', '/playground/friction', '/demos/kikyo', '/demos/whale-song', '/demos/whale-song/research', '/demos/whale-song/whales', '/demos/whale-song/tours', '/demos/whale-song/about', '/demos/kokeniwa', '/demos/hidamari'];
-  /** Files served next to the site (written by the build). */
-  const STATIC = ['/licenses.txt'];
+  /** Files served next to the site: written by the build, or copied as is from site/public (e.g. /llms.txt). */
+  const STATIC = ['/licenses.txt', ...readdirSync(join(root, 'site/public')).map((f) => `/${f}`)];
   const mainSrc = readFileSync(join(root, 'site/src/main.tsx'), 'utf8');
   for (const [, p] of mainSrc.matchAll(/\bpath: '([^'*]+)'/g)) {
     if (!STANDALONE.includes(`/${p}`)) failures.push({ path: 'site/src/main.tsx', error: new Error(`route /${p} missing from STANDALONE in check-pages.mjs`) });

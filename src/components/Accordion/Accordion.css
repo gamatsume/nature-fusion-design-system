@@ -1,5 +1,5 @@
 .nf-accordion {
-  font-family: var(--nf-font-family-base);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   color: var(--nf-color-surface-on-fill);
   border-top: 1px solid var(--nf-color-outline-variant);
 }
@@ -22,7 +22,9 @@
   font-weight: var(--nf-typescale-label-lg-weight);
   --nf-icon-weight: var(--nf-typescale-label-lg-weight);
 }
-.nf-accordion__trigger:not([data-disabled]):hover { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+@media (hover: hover) {
+  .nf-accordion__trigger:not([data-disabled]):hover { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+}
 .nf-accordion__trigger:not([data-disabled]):active { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 12%, transparent); }
 .nf-accordion__trigger:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }
 .nf-accordion__trigger[data-disabled] { color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed; }

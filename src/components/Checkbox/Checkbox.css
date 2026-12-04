@@ -1,7 +1,7 @@
 .nf-checkbox {
   display: inline-flex; align-items: flex-start; gap: var(--nf-space-component-m);
   color: var(--nf-color-surface-on-fill);
-  font-family: var(--nf-font-family-base);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-label-lg-line-height);
   cursor: pointer;
@@ -15,7 +15,9 @@
   background: var(--nf-color-surface-fill); color: var(--nf-color-primary-on-fill);
   cursor: inherit;
 }
-.nf-checkbox__box:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
+@media (hover: hover) {
+  .nf-checkbox__box:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
+}
 .nf-checkbox__box[data-checked],
 .nf-checkbox__box[data-indeterminate] { border-color: var(--nf-color-primary-fill); }
 /* checked: the fill (満ちる, _shared/fill.css) covers the box and its border; the mark sits on it */

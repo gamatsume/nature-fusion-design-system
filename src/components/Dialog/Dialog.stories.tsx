@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../Button';
 import { ConfirmDialog } from './ConfirmDialog';
 import { Dialog, DialogClose } from './Dialog';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const meta = {
   title: 'Components/Dialog',
@@ -59,3 +60,34 @@ export const Moss: Story = { args: { size: 's', trigger: <Button size="s">メモ
 export const MossDark: Story = { ...Moss, globals: { theme: 'moss', mode: 'dark' } };
 export const MossConfirm: Story = { render: () => mossConfirm, globals: { theme: 'moss' } };
 export const MossConfirmDark: Story = { render: () => mossConfirm, globals: { theme: 'moss', mode: 'dark' } };
+
+/** One open dialog: size, content and body lines (0 / 1 / 100) by arg. */
+export const Stress = stressStory({
+  args: { size: 'm', content: 'ja', lines: 1 },
+  argTypes: {
+    size: { name: 'size', control: 'inline-radio', options: ['s', 'm', 'l', 'full'] },
+    content: { name: '内容', control: 'inline-radio', options: ['short', 'ja', 'jaWord', 'url', 'id'] },
+    lines: { name: '本文の行', control: 'inline-radio', options: [0, 1, 100] },
+  },
+  render: (a) => {
+    const t = S[a.content as StressContent];
+    return (
+      <Dialog
+        key={`${a.size}-${a.content}-${a.lines}`}
+        defaultOpen
+        size={a.size as 's'}
+        trigger={<Button>開く</Button>}
+        title={t}
+        description={t}
+        footer={
+          <>
+            <DialogClose render={<Button variant="secondary" />}>{orShort(t, 'キャンセル')}</DialogClose>
+            <DialogClose render={<Button />}>確定する</DialogClose>
+          </>
+        }
+      >
+        {repeat(Number(a.lines), (i) => <p key={i}>{i === 0 ? t : `${i + 1}行目`}</p>)}
+      </Dialog>
+    );
+  },
+});

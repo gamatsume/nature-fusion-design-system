@@ -29,7 +29,7 @@ if (git(['status', '--porcelain'])) {
 }
 
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-const KEEP = ['name', 'version', 'description', 'license', 'type', 'main', 'module', 'types', 'exports', 'files', 'sideEffects', 'peerDependencies', 'dependencies'];
+const KEEP = ['name', 'version', 'description', 'license', 'type', 'main', 'module', 'types', 'exports', 'bin', 'files', 'sideEffects', 'peerDependencies', 'dependencies'];
 const distPkg = Object.fromEntries(KEEP.filter((k) => k in pkg).map((k) => [k, pkg[k]]));
 const contents = [...(pkg.files ?? []), 'LICENSE', 'README.md'];
 

@@ -1,4 +1,4 @@
-.nf-empty-state { font-family: var(--nf-font-family-base); color: var(--nf-color-on-surface-variant); }
+.nf-empty-state { font-family: var(--nf-font-family-base); overflow-wrap: anywhere; color: var(--nf-color-on-surface-variant); }
 .nf-empty-state > p { margin: 0; }
 .nf-empty-state__message {
   font-size: var(--nf-typescale-body-md-size);

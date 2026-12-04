@@ -1,0 +1,1822 @@
+# Nature Fusion Design System — full
+
+> @nature-fusion/design-system。生成元：AGENTS.md・tokens・ai/themes.json・部品のページ。
+
+## AGENTS.md — Nature Fusion Design System を使う側の規則
+
+対象：`@nature-fusion/design-system` を使うリポジトリ。このファイルをそのリポジトリの直下に写して使う。
+
+### 読み込み
+
+| 用途 | import |
+|---|---|
+| 部品とトークン | `import '@nature-fusion/design-system/styles.css'`（アプリの入口で1回） |
+| トークンだけ | `import '@nature-fusion/design-system/tokens.css'` |
+| Tailwind v4 | `@import "@nature-fusion/design-system/tailwind.css";`（クラスは `nf-` で始まる） |
+| 部品 | `import { Button } from '@nature-fusion/design-system'` |
+| サーバーコンポーネント | `@nature-fusion/design-system/server`（`modeScript`・`tokens`） |
+
+### トークン
+
+- 色・余白・角丸・文字・影・動きは `var(--nf-*)`（semantic）だけ。`--nf-ref-*`（primitive）は使わない。
+- 生の値を書かない：`#…`・`rgb()`・`hsl()`・`oklch()`、余白と角丸の px。
+- 例外：1px / 2px の線、`outline-offset`、`@media` の幅（breakpoint と同じ値：768px・1024px・1280px）。
+- 部品の中の余白 = `--nf-space-component-*`、レイアウトの余白 = `--nf-space-*`、操作部品の高さ = `--nf-size-control-*`（DESIGN.md の `size`）。
+- 半透明の色 = `color-mix(in srgb, var(--nf-color-…) 40%, transparent)`。
+- 部品の見た目を CSS で上書きしない。違う見た目が要るときは `variant`・`size` を探す。
+
+### Theme と Mode
+
+| 項目 | 指定 | 未指定 |
+|---|---|---|
+| Theme | `<NatureTheme theme="moss">` / `data-theme="moss"` | base |
+| Mode | `<NatureTheme mode="dark">` / `data-mode="dark"` | OS の設定 |
+
+- 入れ子 = `<NatureTheme theme="moss" scope="element">` か、`data-theme` を付けた要素。既定の `scope="document"` は `<html>` に付くので入れ子にならない。
+- 入れ子の Theme は外側の値を引き継がない。`data-theme="base"` = Base に戻す。
+- Mode が1つの Theme（Ocean = dark）は `data-mode` を無視する。
+- 選び方：`node_modules/@nature-fusion/design-system/skills/use-nfds/references/themes.md`。各 Theme の値と規則：`node_modules/@nature-fusion/design-system/ai/DESIGN.<theme>.md`。
+
+### Effect
+
+- Effect は装飾。本文の後ろに置く（`<Hero effect={<ThemeEffect />} />` の層）。本文と操作の前に重ねない。
+- `ThemeEffect` の import 先 = `@nature-fusion/design-system/effects`。
+- Effect と Hero の層は `aria-hidden="true"`・`pointer-events: none` を自分で持つ。外さない。意味を持たせない。
+- Effect を置くページに `MotionPauseToggle` を置く。
+
+### 状態と動き
+
+- `:hover` は `@media (hover: hover) { … }` の中に書く。
+- `:focus-visible` に 2px の outline（`--nf-color-focus-ring`）。
+- `transition: all` を書かない。プロパティを並べ、時間と緩急は `--nf-motion-<name>-duration` / `-easing`。
+- `prefers-reduced-motion: reduce` で移動を止める。
+
+### 部品の選び方
+
+| したいこと | 部品 |
+|---|---|
+| 送信・確定 | `Button` |
+| ページの移動 | `Link`（文中）・`Card`（一覧の1件） |
+| 1行・複数行の入力 | `TextField`・`Textarea` |
+| 1つを選ぶ | `RadioGroup`（少ない）・`Select`（多い） |
+| オン / オフ | `Switch`（すぐ反映）・`Checkbox`（送信で反映） |
+| 中断して確かめる | `Dialog` |
+| 作業を続けながら詳細を見る | `Sheet` |
+| 知らせ | `Alert`（ページの中）・`Banner`（ページの上）・`toast()` と `ToastProvider`（操作の結果） |
+| ダッシュボードの区画 | `Panel` を `DashboardGrid` に並べる（Theme = Moss） |
+| 数字 | `Stat`・`Badge`・`BarChart`・`Sparkline` |
+| 空の表示 | `EmptyState` |
+
+全部品：`node_modules/@nature-fusion/design-system/skills/use-nfds/references/components.md`。
+
+### 最後に
+
+```sh
+npx nfds-lint src
+```
+
+検出：生の色、余白・角丸の px、`--nf-ref-*`、`transition: all`、`@media (hover: hover)` の外の `:hover`（CSS）。例外は前の行に `nfds-lint-disable-next-line 理由`。当たり判定などで決まった px は `--allow-px 44,48` か `nfds-lint.json` の `allowPx` で許す。
+
+## 部品の選び方
+
+import = `import { … } from '@nature-fusion/design-system'`。CSS = `import '@nature-fusion/design-system/styles.css'`（1回）。
+
+### サイト用
+
+| 部品 | export | 定義 | 使う | 使わない |
+|---|---|---|---|---|
+| [Button](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/button) | `Button` | 送信・確定などのアクション。 | フォームの送信・保存・確定 / ダイアログの確定・キャンセル | ページ遷移（代わりに Link） / オン / オフ・選択の切り替え（代わりに Checkbox・Radio Group） |
+| [Toggle Button](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/toggle-button) | `ToggleButton`・`ToggleButtonGroup` | 押すたびにオン / オフ。 | 表示の絞り込み・切り替え（ラベルは同じまま） / お気に入り・ピン留め | 押すとラベルが変わる操作（代わりに Button） / フォームの同意（代わりに Checkbox） / 設定の即時切り替えで、オン / オフの名前が要るもの |
+| [Link](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/link) | `Link` | ページ遷移のテキストリンク。 | 別ページ・ページ内の別の場所への移動 / 外部サイトへの移動 | 送信・開閉などのアクション（代わりに Button） |
+| [Text Field](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/text-field) | `TextField` | 1行のテキスト入力。 | 氏名・メールアドレス・電話番号など1行の自由入力 | 決まった選択肢から選ぶ（代わりに Select・Radio Group） / 複数行の文章 |
+| [Textarea](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/textarea) | `Textarea` | 複数行のテキスト入力。 | お問い合わせ・コメント・メモなど複数行の自由入力 | 氏名・メールアドレスなど1行の入力（代わりに Text Field） |
+| [Checkbox](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/checkbox) | `Checkbox` | 複数選択・同意のオン / オフ。 | 選択肢から複数を選ぶ / 同意・設定など単独のオン / オフ | 選択肢から1つだけ選ぶ（代わりに Radio Group） |
+| [Switch](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/switch) | `Switch` | すぐに反映する設定のオン / オフ。 | 切り替えた時点で反映する設定（通知・表示・同期） | 送信ボタンで確定するフォームの項目（代わりに Checkbox） / 複数から選ぶ（代わりに Checkbox・Radio Group） / 画面の表示を切り替えるボタン（代わりに Toggle Button） |
+| [Radio Group](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/radio-group) | `RadioGroup`・`Radio` | 選択肢から1つを選ぶ。 | 2〜5個の選択肢から1つを選ぶ / 選択肢をすべて見せて比べる | 選択肢 6個以上（代わりに Select） / 複数を選ぶ（代わりに Checkbox） |
+| [Select](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/select) | `Select` | ドロップダウンで1つを選ぶ。 | 6個以上の選択肢から1つを選ぶ / 都道府県・年など、値の種類が決まっている選択 | 選択肢 5個以下（代わりに Radio Group） / 複数を選ぶ（代わりに Checkbox） |
+| [Calendar](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/calendar) | `Calendar` | 月の表から日・期間を選び、予定を見る。 | 日・期間を選ぶ / 月の予定（件数・種類）を見る | 記録の濃さ・達成を見る（代わりに Date Grid） / 数か月の続き具合（代わりに Activity Grid） / 日付を文字で入れる（代わりに Text Field） |
+| [Accordion](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/accordion) | `Accordion`・`AccordionItem` | 開閉できるセクションの縦並び。 | FAQ など、見出しから必要な項目だけ開く内容 / 長いページの補足情報 | 全員が読む内容（そのまま表示） / 同じ階層の内容の切り替え（代わりに Tabs） |
+| [Tabs](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/tabs) | `Tabs`・`TabsRoot`・`TabsList`・`TabsPanel` | 同じ階層の内容を切り替える。 | 同じ対象の別の側面を切り替える（概要・仕様・レビュー） / ダッシュボードのビューを切り替える（今日・週・月）。TabsList 単体 | ページ遷移（代わりに Link） / 内容を見比べる（並べて表示） / 値の設定（オン・オフ、選択肢。代わりに Toggle Button・Radio Group） |
+| [Dialog](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/dialog) | `DialogClose`・`Dialog`・`ConfirmDialog` | 操作を中断して確認・入力を求めるモーダル。 | 取り消せない操作の確認（削除・確定） / 今の画面を離れずに済む短い入力 | 操作を止めなくてよい通知（ページ内に表示） / 長い内容・複数ステップ（ページに分ける） |
+| [Sheet](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/sheet) | `SheetClose`・`Sheet` | 作業を続けながら詳細を見る、端から出る面。 | 一覧・表の1件の詳細（一覧に戻って次を見る） / 絞り込み・表示の設定など、今の画面に付く補助の操作 | 操作を中断する確認・取り消せない操作（代わりに Dialog） / サイトの移動のメニュー（代わりに Header のドロワー） / 長い入力・複数ステップ（ページに分ける） |
+| [Tooltip](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/tooltip) | `Tooltip`・`TooltipGroup` | ホバー・フォーカスで出る短い補足。 | アイコンだけのボタンの名前を目でも示す / 略語・記号の短い補足 | 操作に必須の情報・エラー・警告（代わりに本文・欄の下の説明・Alert） / リンク・ボタンなど操作できる中身 / タッチだけの画面で読ませたい説明（タッチでは出ない） |
+| [Alert](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/alert) | `Alert`・`ErrorSummary`・`ToneAction` | ページ・パネルの中に置く知らせ。 | 区画・フォームの上の知らせ（点検・期限・失敗） / 操作の結果（保存した・送れなかった） / フォームの送信時のエラーのまとめ（ErrorSummary） | ページ全体・サービス全体の知らせ（代わりに Banner） / 1つの欄のエラー（欄の error） / 読み込みの失敗で中身がない区画（Empty State の tone="error"） |
+| [Banner](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/banner) | `Banner` | ページの上の全幅の、閉じられる知らせ。 | サービス全体・ページ全体に関わる知らせ（点検・障害・同期の停止） / 画面を開いたときから出ている知らせ | 区画・フォームの中の知らせ（代わりに Alert） / 操作の結果をすぐ伝える（Alert の live="status"） / 1画面に2本以上 |
+| [Toast](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/toast) | `ToastProvider` | 操作の結果を、画面の隅に短く知らせる。 | 操作の結果（保存した・コピーした・送った） / 取り消せる操作の直後（取り消す） / 今の画面の外で起きたこと（新しいコメント） | 入力の誤り・区画に残るエラー（代わりに Alert・欄の error） / 読まないと進めない知らせ（代わりに Dialog） / ページ全体に続く状態（代わりに Banner） |
+| [Header](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/header) | `Header` | サイト名とナビゲーション。 | 全ページ共通の上部（サイト名・主要ページへのリンク） | ページ内の目次（代わりに Tabs・ページ内リンク） / pc で6個以上の項目を横に並べる |
+| [Footer](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/footer) | `Footer` | サイト全体のリンクと著作権表示。 | 全ページ共通の下部（会社情報・規約・お問い合わせ） | ページ固有の操作・CTA（本文に置く） |
+| [Hero](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/hero) | `Hero` | ページ冒頭の見出し・リード・CTA。 | トップページ・ランディングページの冒頭 | 下層ページの見出し / 1ページに2つ以上 |
+| [Section Heading](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/section-heading) | `SectionHeading` | 節の見出し。眉・見出し・リード・操作。 | ページ内の節の冒頭 / 一覧の見出しと「すべて見る」 | ページ冒頭（代わりに Hero） / カードの中の見出し |
+| [Section](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/section) | `Section` | 1ページの節の枠。番号・見出し・余白の段。 | 1ページのギャラリー・長いページの節 / Anchor Nav が指す節 | カード・パネルの中（代わりに各 title） / 見出しだけ欲しいとき（代わりに Section Heading） |
+| [Anchor Nav](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/anchor-nav) | `AnchorNav` | ページ内の目次と、いまいる節。 | 1ページのギャラリー・長い読み物の節へのリンク / 節が4つ以上の縦に長いページ | ページ間の移動（代わりに Header） / 内容の切り替え（代わりに Tabs） / 節が2つ以下のページ |
+| [Media](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/media) | `Media` | 画像＋キャプションの figure。比率を固定。 | 本文中の写真・図 / カード・Hero の画像の枠 / 画像が届く前の仮の絵（placeholder） | アイコン / 背景の模様（代わりに Hero の background） |
+| [Card](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/card) | `Card` | 1件の内容の要約と詳細へのリンク。 | 記事・事例・商品の一覧 | 1件だけの強調（代わりに Hero・本文） |
+| [Carousel](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/carousel) | `Carousel` | 同列の内容を1枚ずつ切り替える。 | 画像中心の事例・お知らせを少数（3〜6枚）見せる | すべて読ませたい内容（一覧・Card を並べる） / 重要な情報を2枚目以降に置く |
+| [Reveal](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/reveal) | `Reveal` | スクロールで現れる。 | 節・カードの最初の表示 | 操作の結果の表示（その場で出す） / ページ冒頭（最初から見えている内容） |
+| [Motion Pause Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/motion-pause-toggle) | `MotionPreference`・`MotionPauseToggle`・`MOTION_ATTRIBUTE`・`MOTION_PAUSED` | ページの動きの一時停止と保存。 | Effect・ループのアニメーションを置くページのヘッダー・表示の設定 | 動画・音声の再生（それぞれの再生ボタン） / Mode・Theme の切り替え |
+
+### ダッシュボード用（Moss と組む）
+
+| 部品 | export | 定義 | 使う | 使わない |
+|---|---|---|---|---|
+| [App Header](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/app-header) | `AppHeader`・`AppHeaderLink` | タイトル・ナビ・ツール群の薄いヘッダー。 | ダッシュボード・管理画面の全ページ共通のヘッダー | ウェブサイトのヘッダー（代わりに Header） |
+| [Mode Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/mode-toggle) | `ModeToggle` | light / dark の切り替えと保存。 | AppHeader の tools | Theme の選択（Theme 用の切り替えを隣に並べる） |
+| [Panel](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/panel) | `Panel` | 見出し・操作・本文・脚のカード枠。 | ダッシュボードの1区画（タスク・予定・フィード・表） | 一覧の1件とその詳細へのリンク（代わりに Card） |
+| [Dashboard Grid](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/dashboard-grid) | `DashboardGrid` | 幅 1〜6 の区画を高さを詰めて並べる。 | Panel を並べるダッシュボードの本体 | ページの段組み（代わりに Grid の .nf-grid） |
+| [Pager](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/pager) | `Pager` | 前 / 次 / 選ぶ / 最新へ の送り操作。 | 1枚ずつ見る記録（日・週・習慣）の切り替え / Panel の actions | 一覧のページ送り（件数の多い一覧） |
+| [Badge / Tag](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/badge) | `Badge`・`Tag` | 件数・残り日数・状態の小片。 | Badge：件数・残り日数・状態 / Tag：プロパティ（キー＋値）・分類 | 操作（代わりに Button） / 長い文 |
+| [Table](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/table) | `Table` | 数値と項目を行と列で比べる表。 | 同じ項目を持つ記録の比較（サブスク・支出・一覧） | レイアウト / 1件の詳細（代わりに Stat・説明リスト） |
+| [Date Grid](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/date-grid) | `DateGrid` | 月のカレンダー格子。日ごとに3段＋なし。 | 習慣・記録の月ごとの達成 | 日・期間を選ぶ（代わりに Calendar） / 予定を見る（代わりに Calendar） |
+| [Activity Grid](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/activity-grid) | `ActivityGrid` | 週×曜日のマス目。日ごとの量を塗りの高さで。 | 長い期間（数か月）の続き具合 / 日ごとの量（回数・割合） | 1か月を日付つきで読む（代わりに Date Grid） / 正確な値の比較（代わりに Bar Chart） |
+| [Bar Chart / Sparkline](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/chart) | `BarChart`・`Sparkline` | 依存なしの最小のグラフ。 | 日・月ごとの回数や達成の推移 / 数字の横の傾向（Sparkline） | 値が1つ（代わりに Stat） / 正確な値の比較・並べ替え（代わりに Table） / 負の値・割合の内訳・3系列以上（代わりに Table） / 軸・目盛りの読み取りが要る分析（代わりにグラフのライブラリ） |
+| [Stat](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/stat) | `StatGroup`・`Stat` | 数字と見出し。 | 達成率・件数・合計など一目で見る数字 | 数字の比較の一覧（代わりに Table） |
+| [Empty State](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/empty-state) | `EmptyState` | 「予定なし」など空の表示。 | 中身のない Panel・リスト・表 / 中身を読み込めなかった区画（tone="error"） | 読み込み中 / 中身がある区画の上の知らせ（代わりに Alert） / フォームのエラー |
+| [Meta Line](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/meta-line) | `MetaLine` | 出典・日付などメタ情報の1行。 | 出典・日付・作者・所要時間など、記事や項目のメタ情報 | 本文・要約（Prose） / 状態・分類の印（代わりに Badge） |
+| [Checklist](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/checklist) | `Checklist`・`ChecklistItem` | チェック項目の行（表示のみ）。 | 読み込んだタスクの表示（Markdown のチェックボックスなど） | チェックの入力（代わりに Checkbox） |
+| [Prose](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/prose) | `Prose` | Markdown を描いた本文の見た目。 | Panel の中のノート本文・説明 | ページの見出し・本文（サイトの記事） |
+
+### ページのない export
+
+- Navigation：`NavigationPlacementContext`・`Navigation`
+
+## Theme の選び方
+
+既定 = base。迷ったら base。Theme は `<NatureTheme theme="…">` か `data-theme` で指定し、要素ごとに入れ子にできる。
+
+| Theme | 情景 | 向く | 向かない | 密度 | Mode |
+|---|---|---|---|---|---|
+| [Base](../../../ai/DESIGN.base.md) | 紺桔梗を基準色にした、既定の Theme。 | ウェブサイト・ドキュメント・フォームなど、ほかの Theme に当てはまらない画面 / 読み物とフォームが混ざる画面 | ダッシュボード・管理画面など情報量の多い画面（→ Moss） / 夜の海・深さを主題にしたページ（→ Ocean） | 標準（本文 16px / 1.7） | light / dark |
+| [Moss](../../../ai/DESIGN.moss.md) | 地面に近く、小さく、密度の高い苔。 | ダッシュボード・管理画面など情報量の多い画面 / 数値・表・グラフ・日付の格子を並べる画面 | Hero で始まるサイト・物語のページ（→ Base / Ocean） / 長い読み物だけの画面（→ Base） | 高（本文 14px / 1.6） | light / dark |
+| [Ocean](../../../ai/DESIGN.ocean.md) | クジラが泳ぐ、大きく冷たい海。 | 夜・海・深さを主題にしたサイト・物語・展示のページ / Hero と大きな見出しで始まるページ | light が要る画面・印刷（Ocean は dark のみ） / 情報量の多い画面（→ Moss） | 低（本文 18px。tablet 以上） | dark |
+
+### Base
+
+北極星：日なたの工房：斜め上からの光と、手に当たらない丸み。
+
+- keywords：紺桔梗・日なた・斜めの光・升目・手に当たらない丸み・軽い空気
+- 硬さ：中
+- **斜め上の光** — 影は Elevation（`--nf-elevation-*`）だけ。光は左上から（27deg）、影は右下へ。手で box-shadow を書かない。
+- **ベタ組み** — 見出しの字間 = `--nf-letter-spacing-heading`（0）、組み = `--nf-font-feature-heading`（normal）。字間を足さない。
+- **手に当たらない丸み** — 角丸 = `--nf-shape-card`・`-control`・`-button`・`-inner`。Button は全丸。
+- **軽い空気** — 動き = Motion トークン。落ちる動き（settle）= in、押された動き（surface・swell）= out。
+- やらないこと：box-shadow を手で書く／見出しに字間を足す／Color のロールの外の色（生の値）を足す／Button の角を四角にする
+
+### Moss
+
+北極星：灰色の地に、苔の緑が一つ。低く、小さく、密に。
+
+- keywords：苔・低い・小さい・密・平ら・無彩色の地・緑1系統
+- 硬さ：中
+- **緑は一つ** — アクセント = `--nf-color-primary-fill`（苔の緑）1系統。secondary・tertiary は gray。グラフ・メーター = `--nf-color-data-fill`。
+- **平らな面** — カードは平ら（level0）。浮くのはモーダル（level2）だけ。
+- **密度の下限** — 本文の行間 1.5 以上、Panel の内側と Panel の間 12px。値は Moss の段（2・4・6・8・12・16）。
+- **短い動き** — 動きは短く、移動量は小さく。横の動き（current）= 摩擦（out-friction）。
+- やらないこと：2つ目のアクセント色を足す／Panel・Card に影を付ける／本文の行間を 1.5 未満にする／light で Hotaru を描く
+
+### Ocean
+
+北極星：深く静かな夜の海：真上からのにじむ光と、浮力で少し行き過ぎる動き。
+
+- keywords：深い・静か・冷たい・大きい・浮力・水平線・夜光虫
+- 硬さ：低〜中
+- **dark だけ** — Mode = dark のみ。`data-mode` は無視される。light の配色を足さない。
+- **真上の光** — 光 = ほぼ真上（8deg）、柔らかさ 1.5。影は Elevation だけ。
+- **浮力** — surface = `spring-buoyant`（少し行き過ぎて戻る）、swell = 600ms・`out-gentle`。動きは Motion トークンから。
+- **静かな大きさ** — 見出しは大きく（headline 40px。tablet 以上）、太さは 500。字間 0.04em・`"palt"`。
+- **大きな丸み** — `--nf-shape-card` = 24px、`corner-l` = 24px。角を立てない。
+- やらないこと：light の画面を作る／見出しを 700 に戻す（display を除く）／Effect を本文の前に重ねる／角の立った箱を置く
+
+## DESIGN.base.md
+
+````markdown
+---
+name: "Nature Fusion — Base"
+description: "日なたの工房：斜め上からの光と、手に当たらない丸み。"
+theme: "base"
+modes: "light / dark"
+colors:
+  primary:
+    var: "--nf-color-primary-fill"
+    light: "#211E55"
+    dark: "#DBCEFF"
+  on-primary:
+    var: "--nf-color-primary-on-fill"
+    light: "#F9F8FF"
+    dark: "#211E55"
+  primary-container:
+    var: "--nf-color-primary-container-fill"
+    light: "#F3EDFF"
+    dark: "#3A326E"
+  on-primary-container:
+    var: "--nf-color-primary-container-on-fill"
+    light: "#211E55"
+    dark: "#F3EDFF"
+  secondary:
+    var: "--nf-color-secondary-fill"
+    light: "#3A5477"
+    dark: "#BCD6FD"
+  on-secondary:
+    var: "--nf-color-secondary-on-fill"
+    light: "#F8F9FF"
+    dark: "#002645"
+  secondary-container:
+    var: "--nf-color-secondary-container-fill"
+    light: "#E8F1FF"
+    dark: "#1E3D5E"
+  on-secondary-container:
+    var: "--nf-color-secondary-container-on-fill"
+    light: "#002645"
+    dark: "#E8F1FF"
+  tertiary:
+    var: "--nf-color-tertiary-fill"
+    light: "#3A5A2F"
+    dark: "#B9DFAC"
+  on-tertiary:
+    var: "--nf-color-tertiary-on-fill"
+    light: "#EBFFE1"
+    dark: "#0E2C00"
+  tertiary-container:
+    var: "--nf-color-tertiary-container-fill"
+    light: "#D5FBC8"
+    dark: "#234318"
+  on-tertiary-container:
+    var: "--nf-color-tertiary-container-on-fill"
+    light: "#0E2C00"
+    dark: "#D5FBC8"
+  error:
+    var: "--nf-color-error-fill"
+    light: "#893749"
+    dark: "#FFC7CE"
+  on-error:
+    var: "--nf-color-error-on-fill"
+    light: "#FEF7F7"
+    dark: "#52001E"
+  error-container:
+    var: "--nf-color-error-container-fill"
+    light: "#FFECEE"
+    dark: "#6E1D34"
+  on-error-container:
+    var: "--nf-color-error-container-on-fill"
+    light: "#52001E"
+    dark: "#FFECEE"
+  success:
+    var: "--nf-color-success-fill"
+    light: "#315B46"
+    dark: "#B0DFC6"
+  on-success:
+    var: "--nf-color-success-on-fill"
+    light: "#E6FFF0"
+    dark: "#002C1B"
+  success-container:
+    var: "--nf-color-success-container-fill"
+    light: "#CCFBE2"
+    dark: "#184430"
+  on-success-container:
+    var: "--nf-color-success-container-on-fill"
+    light: "#002C1B"
+    dark: "#CCFBE2"
+  warning:
+    var: "--nf-color-warning-fill"
+    light: "#6B4B2F"
+    dark: "#F7CCAB"
+  on-warning:
+    var: "--nf-color-warning-on-fill"
+    light: "#FFF9F4"
+    dark: "#3A2000"
+  warning-container:
+    var: "--nf-color-warning-container-fill"
+    light: "#FFEDDF"
+    dark: "#53351B"
+  on-warning-container:
+    var: "--nf-color-warning-container-on-fill"
+    light: "#3A2000"
+    dark: "#FFEDDF"
+  data:
+    var: "--nf-color-data-fill"
+    light: "#524A88"
+    dark: "#A297DA"
+  on-data:
+    var: "--nf-color-data-on-fill"
+    light: "#F9F8FF"
+    dark: "#06093E"
+  surface:
+    var: "--nf-color-surface-fill"
+    light: "#FFFFFF"
+    dark: "#151011"
+  on-surface:
+    var: "--nf-color-surface-on-fill"
+    light: "#262626"
+    dark: "#F1F1F1"
+  surface-container-low:
+    var: "--nf-color-surface-container-low-fill"
+    light: "#F9F9F9"
+    dark: "#262626"
+  on-surface-container-low:
+    var: "--nf-color-surface-container-low-on-fill"
+    light: "#262626"
+    dark: "#F1F1F1"
+  surface-container:
+    var: "--nf-color-surface-container-fill"
+    light: "#F1F1F1"
+    dark: "#3B3B3B"
+  on-surface-container:
+    var: "--nf-color-surface-container-on-fill"
+    light: "#262626"
+    dark: "#F1F1F1"
+  surface-container-high:
+    var: "--nf-color-surface-container-high-fill"
+    light: "#D4D4D4"
+    dark: "#525152"
+  on-surface-container-high:
+    var: "--nf-color-surface-container-high-on-fill"
+    light: "#262626"
+    dark: "#F9F9F9"
+  surface-overlay:
+    var: "--nf-color-surface-overlay-fill"
+    light: "#FFFFFF"
+    dark: "#3B3B3B"
+  on-surface-overlay:
+    var: "--nf-color-surface-overlay-on-fill"
+    light: "#262626"
+    dark: "#F1F1F1"
+  inverse-surface:
+    var: "--nf-color-inverse-surface-fill"
+    light: "#262626"
+    dark: "#F1F1F1"
+  on-inverse-surface:
+    var: "--nf-color-inverse-surface-on-fill"
+    light: "#F1F1F1"
+    dark: "#262626"
+  on-surface-variant:
+    var: "--nf-color-on-surface-variant"
+    light: "#525152"
+    dark: "#B9B9B9"
+  outline:
+    var: "--nf-color-outline"
+    light: "#848484"
+    dark: "#9E9E9E"
+  outline-variant:
+    var: "--nf-color-outline-variant"
+    light: "#D4D4D4"
+    dark: "#525152"
+  table-stripe:
+    var: "--nf-color-table-stripe"
+    light: "#F9F9F9"
+    dark: "#262626"
+  inverse-primary:
+    var: "--nf-color-inverse-primary"
+    light: "#DBCEFF"
+    dark: "#211E55"
+  link-visited:
+    var: "--nf-color-link-visited"
+    light: "#3A5477"
+    dark: "#A0BAE3"
+  scrim:
+    var: "--nf-color-scrim"
+    light: "#000000"
+    dark: "#000000"
+  focus-ring:
+    var: "--nf-color-focus-ring"
+    light: "#211E55"
+    dark: "#DBCEFF"
+typography:
+  display-xl:
+    var: "--nf-typescale-display-xl-*"
+    class: ".nf-typescale-display-xl"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "64px"
+      tablet: "96px"
+      pc: "192px"
+    lineHeight: 1.2
+    fontWeight: 700
+  display-lg:
+    var: "--nf-typescale-display-lg-*"
+    class: ".nf-typescale-display-lg"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "64px"
+      tablet: "96px"
+      pc: "192px"
+    lineHeight: 1.2
+    fontWeight: 700
+  display-md:
+    var: "--nf-typescale-display-md-*"
+    class: ".nf-typescale-display-md"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "32px"
+      tablet: "64px"
+      pc: "96px"
+    lineHeight: 1.2
+    fontWeight: 700
+  display-sm:
+    var: "--nf-typescale-display-sm-*"
+    class: ".nf-typescale-display-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "32px"
+      pc: "64px"
+    lineHeight: 1.2
+    fontWeight: 700
+  headline:
+    var: "--nf-typescale-headline-*"
+    class: ".nf-typescale-headline"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "24px"
+      tablet: "32px"
+    lineHeight: 1.4
+    fontWeight: 700
+  headline-sm:
+    var: "--nf-typescale-headline-sm-*"
+    class: ".nf-typescale-headline-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "24px"
+      tablet: "32px"
+    lineHeight: 1.4
+    fontWeight: 700
+  title-xl:
+    var: "--nf-typescale-title-xl-*"
+    class: ".nf-typescale-title-xl"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "21px"
+      tablet: "24px"
+    lineHeight: 1.5
+    fontWeight: 700
+  title-lg:
+    var: "--nf-typescale-title-lg-*"
+    class: ".nf-typescale-title-lg"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "21px"
+      tablet: "24px"
+    lineHeight: 1.5
+    fontWeight: 700
+  title-md:
+    var: "--nf-typescale-title-md-*"
+    class: ".nf-typescale-title-md"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "21px"
+    lineHeight: 1.5
+    fontWeight: 700
+  title-sm:
+    var: "--nf-typescale-title-sm-*"
+    class: ".nf-typescale-title-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "21px"
+    lineHeight: 1.5
+    fontWeight: 700
+  body-lg:
+    var: "--nf-typescale-body-lg-*"
+    class: ".nf-typescale-body-lg"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "21px"
+    lineHeight: 1.7
+    fontWeight: 400
+  body-md:
+    var: "--nf-typescale-body-md-*"
+    class: ".nf-typescale-body-md"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "16px"
+    lineHeight: 1.7
+    fontWeight: 400
+  body-sm:
+    var: "--nf-typescale-body-sm-*"
+    class: ".nf-typescale-body-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "14px"
+    lineHeight: 1.7
+    fontWeight: 400
+  body-xs:
+    var: "--nf-typescale-body-xs-*"
+    class: ".nf-typescale-body-xs"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "14px"
+    lineHeight: 1.7
+    fontWeight: 400
+  label-lg:
+    var: "--nf-typescale-label-lg-*"
+    class: ".nf-typescale-label-lg"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "16px"
+    lineHeight: 1.4
+    fontWeight: 500
+  label-md:
+    var: "--nf-typescale-label-md-*"
+    class: ".nf-typescale-label-md"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "14px"
+    lineHeight: 1.4
+    fontWeight: 500
+  label-sm:
+    var: "--nf-typescale-label-sm-*"
+    class: ".nf-typescale-label-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "12px"
+    lineHeight: 1.4
+    fontWeight: 500
+  label-xs:
+    var: "--nf-typescale-label-xs-*"
+    class: ".nf-typescale-label-xs"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "12px"
+    lineHeight: 1.4
+    fontWeight: 500
+rounded:
+  corner-none:
+    var: "--nf-shape-corner-none"
+    value: "0px"
+  corner-xs:
+    var: "--nf-shape-corner-xs"
+    value: "4px"
+  corner-s:
+    var: "--nf-shape-corner-s"
+    value: "8px"
+  corner-m:
+    var: "--nf-shape-corner-m"
+    value: "12px"
+  corner-l:
+    var: "--nf-shape-corner-l"
+    value: "16px"
+  corner-full:
+    var: "--nf-shape-corner-full"
+    value: "9999px"
+  card:
+    var: "--nf-shape-card"
+    value: "12px"
+  control:
+    var: "--nf-shape-control"
+    value: "8px"
+  button:
+    var: "--nf-shape-button"
+    value: "9999px"
+  inner:
+    var: "--nf-shape-inner"
+    value: "4px"
+  drawer:
+    var: "--nf-shape-drawer"
+    value: "16px"
+spacing:
+  4xs:
+    var: "--nf-space-4xs"
+    value: "4px"
+  3xs:
+    var: "--nf-space-3xs"
+    value: "8px"
+  2xs:
+    var: "--nf-space-2xs"
+    sp: "12px"
+    tablet: "16px"
+  xs:
+    var: "--nf-space-xs"
+    sp: "20px"
+    tablet: "24px"
+  s:
+    var: "--nf-space-s"
+    sp: "32px"
+    pc: "40px"
+  m:
+    var: "--nf-space-m"
+    sp: "52px"
+    pc: "64px"
+  l:
+    var: "--nf-space-l"
+    sp: "64px"
+    tablet: "84px"
+  xl:
+    var: "--nf-space-xl"
+    sp: "84px"
+    tablet: "104px"
+  2xl:
+    var: "--nf-space-2xl"
+    sp: "104px"
+    tablet: "136px"
+  3xl:
+    var: "--nf-space-3xl"
+    sp: "136px"
+    tablet: "168px"
+  4xl:
+    var: "--nf-space-4xl"
+    sp: "212px"
+    pc: "220px"
+  component-xs:
+    var: "--nf-space-component-xs"
+    value: "4px"
+  component-s:
+    var: "--nf-space-component-s"
+    value: "8px"
+  component-m:
+    var: "--nf-space-component-m"
+    value: "12px"
+  component-l:
+    var: "--nf-space-component-l"
+    value: "16px"
+  component-xl:
+    var: "--nf-space-component-xl"
+    value: "24px"
+size:
+  control-s:
+    var: "--nf-size-control-s"
+    value: "36px"
+  control-m:
+    var: "--nf-size-control-m"
+    value: "48px"
+  control-item:
+    var: "--nf-size-control-item"
+    value: "44px"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.button}"
+    height: "{size.control-m}"
+    padding: "0 {spacing.component-xl}"
+  text-field:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    border: "1px {colors.outline}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.control}"
+    height: "{size.control-m}"
+    padding: "0 {spacing.component-l}"
+  card:
+    backgroundColor: "{colors.surface}"
+    border: "1px {colors.outline-variant}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.component-xl}"
+  panel:
+    backgroundColor: "{colors.surface}"
+    border: "1px {colors.outline-variant}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.component-l} {spacing.component-xl} {spacing.component-xl}"
+  dialog:
+    backgroundColor: "{colors.surface-overlay}"
+    border: "1px {colors.outline-variant}"
+    rounded: "{rounded.corner-l}"
+    padding: "{spacing.component-xl}"
+  badge:
+    backgroundColor: "{colors.surface-container}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.corner-full}"
+    padding: "{spacing.4xs} {spacing.component-s}"
+---
+
+<!-- Generated by scripts/build-ai-docs.mjs from tokens and ai/themes.json — do not edit by hand. -->
+
+# Nature Fusion — Base
+
+**北極星：日なたの工房：斜め上からの光と、手に当たらない丸み。**
+
+紺桔梗を基準色にした、既定の Theme。
+
+| 項目 | 値 |
+|---|---|
+| 指定 | 属性なし / `<NatureTheme theme="base">` |
+| Mode | light / dark |
+| 密度 | 標準（本文 16px / 1.7） |
+| 硬さ（formality） | 中 |
+| keywords | 紺桔梗・日なた・斜めの光・升目・手に当たらない丸み・軽い空気 |
+| 向く | ウェブサイト・ドキュメント・フォームなど、ほかの Theme に当てはまらない画面 / 読み物とフォームが混ざる画面 |
+| 向かない | ダッシュボード・管理画面など情報量の多い画面（→ Moss） / 夜の海・深さを主題にしたページ（→ Ocean） |
+| Effect | [Komorebi](https://nature-fusion-design-system.ga-matsu-me.workers.dev/effects/komorebi) |
+| 既定のバリアント | すべて `standard` |
+| ページ | https://nature-fusion-design-system.ga-matsu-me.workers.dev/themes/base |
+
+## 名前つきのルール
+
+- **斜め上の光** — 影は Elevation（`--nf-elevation-*`）だけ。光は左上から（27deg）、影は右下へ。手で box-shadow を書かない。
+- **ベタ組み** — 見出しの字間 = `--nf-letter-spacing-heading`（0）、組み = `--nf-font-feature-heading`（normal）。字間を足さない。
+- **手に当たらない丸み** — 角丸 = `--nf-shape-card`・`-control`・`-button`・`-inner`。Button は全丸。
+- **軽い空気** — 動き = Motion トークン。落ちる動き（settle）= in、押された動き（surface・swell）= out。
+
+## やらないこと
+
+- box-shadow を手で書く
+- 見出しに字間を足す
+- Color のロールの外の色（生の値）を足す
+- Button の角を四角にする
+
+## 幅
+
+| 項目 | どこまで振れてよいか |
+|---|---|
+| 色 | Color のロールの中。primary は fill と container の2段 |
+| 余白 | `--nf-space-*`（レイアウト）と `--nf-space-component-*`（部品の中）の段 |
+| Effect | Komorebi、またはなし |
+
+## 色
+
+値 = 上の `colors`。名前 = ロール（`X` = `--nf-color-X-fill`、`on-X` = `--nf-color-X-on-fill`）。CSS では変数名だけを書く。
+
+## 文字
+
+書体 = `--nf-font-family-base`（Montserrat, Noto Sans JP, sans-serif）。段 = 上の `typography`（`--nf-typescale-<role>-size` / `-line-height` / `-weight`、クラス `.nf-typescale-<role>`）。値が sp / tablet / pc で分かれるものはモバイルファースト。
+
+## 光・影
+
+| 項目 | 値 |
+|---|---|
+| `--nf-light-angle` | 27deg |
+| `--nf-light-intensity` | light 0.35 / dark 1 |
+| `--nf-light-softness` | 1 |
+| 影 | `--nf-elevation-level0` / `-level1` / `-level2`（光から生成） |
+
+## 動き
+
+| motion | duration | easing | distance |
+|---|---|---|---|
+| `shimmer` | 150ms | `cubic-bezier(0.2, 0, 0, 1)` | 0px |
+| `surface` | 200ms | `cubic-bezier(0.2, 0, 0, 1)` | 4px |
+| `swell` | 250ms | `cubic-bezier(0.2, 0, 0, 1)` | 16px |
+| `settle` | 150ms | `cubic-bezier(0.4, 0, 1, 1)` | 4px |
+| `current` | 200ms | `cubic-bezier(0.4, 0, 0.2, 1)` | 0px |
+
+変数 = `--nf-motion-<name>-duration` / `-easing` / `-distance`。
+
+## 配置
+
+| 項目 | 値 |
+|---|---|
+| `--nf-grid-columns` | sp 4 / tablet 8 / pc 12 |
+| `--nf-grid-gutter` | sp 16px / tablet 24px |
+| `--nf-grid-margin` | sp 20px / tablet 32px / pc 40px |
+| `--nf-grid-max-width` | 1200px |
+| ブレイクポイント | sp 0px / tablet 768px / pc 1024px / wide 1280px |
+
+## 生成のメモ
+
+- 色・余白・角丸・大きさは上の `var` を `var(--nf-…)` で書く。文字は `class` か `--nf-typescale-<role>-size` / `-line-height` / `-weight`。値（`#…`・px）を直接書かない。`--nf-ref-*` は使わない。
+- 部品を先に探す（[部品の選び方](../skills/use-nfds/references/components.md)）。部品の見た目を上書きしない。
+- 規則の全文：[AGENTS.md](../AGENTS.md)。最後に `npx nfds-lint src`。
+````
+
+## DESIGN.moss.md
+
+````markdown
+---
+name: "Nature Fusion — Moss"
+description: "灰色の地に、苔の緑が一つ。低く、小さく、密に。"
+theme: "moss"
+modes: "light / dark"
+colors:
+  primary:
+    var: "--nf-color-primary-fill"
+    light: "#3A5A2F"
+    dark: "#9FC390"
+  on-primary:
+    var: "--nf-color-primary-on-fill"
+    light: "#EBFFE1"
+    dark: "#0E2C00"
+  primary-container:
+    var: "--nf-color-primary-container-fill"
+    light: "#D5FBC8"
+    dark: "#234318"
+  on-primary-container:
+    var: "--nf-color-primary-container-on-fill"
+    light: "#0E2C00"
+    dark: "#D5FBC8"
+  secondary:
+    var: "--nf-color-secondary-fill"
+    light: "#525152"
+    dark: "#B9B9B9"
+  on-secondary:
+    var: "--nf-color-secondary-on-fill"
+    light: "#F9F9F9"
+    dark: "#262626"
+  secondary-container:
+    var: "--nf-color-secondary-container-fill"
+    light: "#F1F1F1"
+    dark: "#383C39"
+  on-secondary-container:
+    var: "--nf-color-secondary-container-on-fill"
+    light: "#262626"
+    dark: "#F1F1F1"
+  tertiary:
+    var: "--nf-color-tertiary-fill"
+    light: "#3B3B3B"
+    dark: "#D4D4D4"
+  on-tertiary:
+    var: "--nf-color-tertiary-on-fill"
+    light: "#F9F9F9"
+    dark: "#262626"
+  tertiary-container:
+    var: "--nf-color-tertiary-container-fill"
+    light: "#D4D4D4"
+    dark: "#4F5350"
+  on-tertiary-container:
+    var: "--nf-color-tertiary-container-on-fill"
+    light: "#262626"
+    dark: "#F9F9F9"
+  error:
+    var: "--nf-color-error-fill"
+    light: "#853E31"
+    dark: "#F7A392"
+  on-error:
+    var: "--nf-color-error-on-fill"
+    light: "#FFF9F6"
+    dark: "#4E0D05"
+  error-container:
+    var: "--nf-color-error-container-fill"
+    light: "#FFEDEA"
+    dark: "#69241C"
+  on-error-container:
+    var: "--nf-color-error-container-on-fill"
+    light: "#4E0D05"
+    dark: "#FFEDEA"
+  success:
+    var: "--nf-color-success-fill"
+    light: "#3A5A2F"
+    dark: "#9FC390"
+  on-success:
+    var: "--nf-color-success-on-fill"
+    light: "#EBFFE1"
+    dark: "#0E2C00"
+  success-container:
+    var: "--nf-color-success-container-fill"
+    light: "#D5FBC8"
+    dark: "#234318"
+  on-success-container:
+    var: "--nf-color-success-container-on-fill"
+    light: "#0E2C00"
+    dark: "#D5FBC8"
+  warning:
+    var: "--nf-color-warning-fill"
+    light: "#57542E"
+    dark: "#DCD5AC"
+  on-warning:
+    var: "--nf-color-warning-on-fill"
+    light: "#FFFADA"
+    dark: "#292601"
+  warning-container:
+    var: "--nf-color-warning-container-fill"
+    light: "#F8F2C6"
+    dark: "#3E3D19"
+  on-warning-container:
+    var: "--nf-color-warning-container-on-fill"
+    light: "#292601"
+    dark: "#F8F2C6"
+  data:
+    var: "--nf-color-data-fill"
+    light: "#537346"
+    dark: "#84A777"
+  on-data:
+    var: "--nf-color-data-on-fill"
+    light: "#EBFFE1"
+    dark: "#021501"
+  surface:
+    var: "--nf-color-surface-fill"
+    light: "#FFFFFF"
+    dark: "#232724"
+  on-surface:
+    var: "--nf-color-surface-on-fill"
+    light: "#262626"
+    dark: "#F1F1F1"
+  surface-container-low:
+    var: "--nf-color-surface-container-low-fill"
+    light: "#F9F9F9"
+    dark: "#141614"
+  on-surface-container-low:
+    var: "--nf-color-surface-container-low-on-fill"
+    light: "#262626"
+    dark: "#F1F1F1"
+  surface-container:
+    var: "--nf-color-surface-container-fill"
+    light: "#F1F1F1"
+    dark: "#383C39"
+  on-surface-container:
+    var: "--nf-color-surface-container-on-fill"
+    light: "#262626"
+    dark: "#F1F1F1"
+  surface-container-high:
+    var: "--nf-color-surface-container-high-fill"
+    light: "#D4D4D4"
+    dark: "#4F5350"
+  on-surface-container-high:
+    var: "--nf-color-surface-container-high-on-fill"
+    light: "#262626"
+    dark: "#F9F9F9"
+  surface-overlay:
+    var: "--nf-color-surface-overlay-fill"
+    light: "#FFFFFF"
+    dark: "#383C39"
+  on-surface-overlay:
+    var: "--nf-color-surface-overlay-on-fill"
+    light: "#262626"
+    dark: "#F1F1F1"
+  inverse-surface:
+    var: "--nf-color-inverse-surface-fill"
+    light: "#262626"
+    dark: "#F1F1F1"
+  on-inverse-surface:
+    var: "--nf-color-inverse-surface-on-fill"
+    light: "#F1F1F1"
+    dark: "#232724"
+  on-surface-variant:
+    var: "--nf-color-on-surface-variant"
+    light: "#6A6A6A"
+    dark: "#B9B9B9"
+  outline:
+    var: "--nf-color-outline"
+    light: "#848484"
+    dark: "#9E9E9E"
+  outline-variant:
+    var: "--nf-color-outline-variant"
+    light: "#D4D4D4"
+    dark: "#4F5350"
+  table-stripe:
+    var: "--nf-color-table-stripe"
+    light: "#F9F9F9"
+    dark: "#2D312E"
+  inverse-primary:
+    var: "--nf-color-inverse-primary"
+    light: "#B9DFAC"
+    dark: "#3A5A2F"
+  link-visited:
+    var: "--nf-color-link-visited"
+    light: "#234318"
+    dark: "#B9DFAC"
+  scrim:
+    var: "--nf-color-scrim"
+    light: "#000000"
+    dark: "#000000"
+  focus-ring:
+    var: "--nf-color-focus-ring"
+    light: "#3A5A2F"
+    dark: "#9FC390"
+typography:
+  display-xl:
+    var: "--nf-typescale-display-xl-*"
+    class: ".nf-typescale-display-xl"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "48px"
+      pc: "64px"
+    lineHeight: 1.2
+    fontWeight: 700
+  display-lg:
+    var: "--nf-typescale-display-lg-*"
+    class: ".nf-typescale-display-lg"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "32px"
+    lineHeight: 1.2
+    fontWeight: 700
+  display-md:
+    var: "--nf-typescale-display-md-*"
+    class: ".nf-typescale-display-md"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "24px"
+    lineHeight: 1.3
+    fontWeight: 700
+  display-sm:
+    var: "--nf-typescale-display-sm-*"
+    class: ".nf-typescale-display-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "24px"
+    lineHeight: 1.3
+    fontWeight: 700
+  headline:
+    var: "--nf-typescale-headline-*"
+    class: ".nf-typescale-headline"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "24px"
+    lineHeight: 1.3
+    fontWeight: 600
+  headline-sm:
+    var: "--nf-typescale-headline-sm-*"
+    class: ".nf-typescale-headline-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "20px"
+    lineHeight: 1.3
+    fontWeight: 600
+  title-xl:
+    var: "--nf-typescale-title-xl-*"
+    class: ".nf-typescale-title-xl"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "18px"
+    lineHeight: 1.3
+    fontWeight: 700
+  title-lg:
+    var: "--nf-typescale-title-lg-*"
+    class: ".nf-typescale-title-lg"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "16px"
+    lineHeight: 1.4
+    fontWeight: 700
+  title-md:
+    var: "--nf-typescale-title-md-*"
+    class: ".nf-typescale-title-md"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "16px"
+    lineHeight: 1.4
+    fontWeight: 600
+  title-sm:
+    var: "--nf-typescale-title-sm-*"
+    class: ".nf-typescale-title-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "15px"
+    lineHeight: 1.45
+    fontWeight: 600
+  body-lg:
+    var: "--nf-typescale-body-lg-*"
+    class: ".nf-typescale-body-lg"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "16px"
+    lineHeight: 1.6
+    fontWeight: 400
+  body-md:
+    var: "--nf-typescale-body-md-*"
+    class: ".nf-typescale-body-md"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "14px"
+    lineHeight: 1.6
+    fontWeight: 400
+  body-sm:
+    var: "--nf-typescale-body-sm-*"
+    class: ".nf-typescale-body-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "12px"
+    lineHeight: 1.5
+    fontWeight: 400
+  body-xs:
+    var: "--nf-typescale-body-xs-*"
+    class: ".nf-typescale-body-xs"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "11px"
+    lineHeight: 1.5
+    fontWeight: 400
+  label-lg:
+    var: "--nf-typescale-label-lg-*"
+    class: ".nf-typescale-label-lg"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "14px"
+    lineHeight: 1.4
+    fontWeight: 500
+  label-md:
+    var: "--nf-typescale-label-md-*"
+    class: ".nf-typescale-label-md"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "13px"
+    lineHeight: 1.4
+    fontWeight: 500
+  label-sm:
+    var: "--nf-typescale-label-sm-*"
+    class: ".nf-typescale-label-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "12px"
+    lineHeight: 1.3
+    fontWeight: 500
+  label-xs:
+    var: "--nf-typescale-label-xs-*"
+    class: ".nf-typescale-label-xs"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "11px"
+    lineHeight: 1.3
+    fontWeight: 500
+rounded:
+  corner-none:
+    var: "--nf-shape-corner-none"
+    value: "0px"
+  corner-xs:
+    var: "--nf-shape-corner-xs"
+    value: "4px"
+  corner-s:
+    var: "--nf-shape-corner-s"
+    value: "4px"
+  corner-m:
+    var: "--nf-shape-corner-m"
+    value: "6px"
+  corner-l:
+    var: "--nf-shape-corner-l"
+    value: "8px"
+  corner-full:
+    var: "--nf-shape-corner-full"
+    value: "9999px"
+  card:
+    var: "--nf-shape-card"
+    value: "8px"
+  control:
+    var: "--nf-shape-control"
+    value: "6px"
+  button:
+    var: "--nf-shape-button"
+    value: "6px"
+  inner:
+    var: "--nf-shape-inner"
+    value: "4px"
+  drawer:
+    var: "--nf-shape-drawer"
+    value: "8px"
+spacing:
+  4xs:
+    var: "--nf-space-4xs"
+    value: "2px"
+  3xs:
+    var: "--nf-space-3xs"
+    value: "4px"
+  2xs:
+    var: "--nf-space-2xs"
+    value: "8px"
+  xs:
+    var: "--nf-space-xs"
+    value: "12px"
+  s:
+    var: "--nf-space-s"
+    value: "16px"
+  m:
+    var: "--nf-space-m"
+    value: "24px"
+  l:
+    var: "--nf-space-l"
+    value: "32px"
+  xl:
+    var: "--nf-space-xl"
+    value: "40px"
+  2xl:
+    var: "--nf-space-2xl"
+    value: "52px"
+  3xl:
+    var: "--nf-space-3xl"
+    value: "64px"
+  4xl:
+    var: "--nf-space-4xl"
+    value: "84px"
+  component-xs:
+    var: "--nf-space-component-xs"
+    value: "4px"
+  component-s:
+    var: "--nf-space-component-s"
+    value: "6px"
+  component-m:
+    var: "--nf-space-component-m"
+    value: "8px"
+  component-l:
+    var: "--nf-space-component-l"
+    value: "12px"
+  component-xl:
+    var: "--nf-space-component-xl"
+    value: "16px"
+size:
+  control-s:
+    var: "--nf-size-control-s"
+    value: "28px"
+  control-m:
+    var: "--nf-size-control-m"
+    value: "32px"
+  control-item:
+    var: "--nf-size-control-item"
+    value: "32px"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.button}"
+    height: "{size.control-m}"
+    padding: "0 {spacing.component-xl}"
+  text-field:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    border: "1px {colors.outline}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.control}"
+    height: "{size.control-m}"
+    padding: "0 {spacing.component-l}"
+  card:
+    backgroundColor: "{colors.surface}"
+    border: "1px {colors.outline-variant}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.component-xl}"
+  panel:
+    backgroundColor: "{colors.surface}"
+    border: "1px {colors.outline-variant}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.component-l} {spacing.component-xl} {spacing.component-xl}"
+  dialog:
+    backgroundColor: "{colors.surface-overlay}"
+    border: "1px {colors.outline-variant}"
+    rounded: "{rounded.corner-l}"
+    padding: "{spacing.component-xl}"
+  badge:
+    backgroundColor: "{colors.surface-container}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.corner-full}"
+    padding: "{spacing.4xs} {spacing.component-s}"
+---
+
+<!-- Generated by scripts/build-ai-docs.mjs from tokens and ai/themes.json — do not edit by hand. -->
+
+# Nature Fusion — Moss
+
+**北極星：灰色の地に、苔の緑が一つ。低く、小さく、密に。**
+
+地面に近く、小さく、密度の高い苔。
+
+| 項目 | 値 |
+|---|---|
+| 指定 | `<html data-theme="moss">` / `<NatureTheme theme="moss">` |
+| Mode | light / dark |
+| 密度 | 高（本文 14px / 1.6） |
+| 硬さ（formality） | 中 |
+| keywords | 苔・低い・小さい・密・平ら・無彩色の地・緑1系統 |
+| 向く | ダッシュボード・管理画面など情報量の多い画面 / 数値・表・グラフ・日付の格子を並べる画面 |
+| 向かない | Hero で始まるサイト・物語のページ（→ Base / Ocean） / 長い読み物だけの画面（→ Base） |
+| Effect | [Hotaru](https://nature-fusion-design-system.ga-matsu-me.workers.dev/effects/hotaru)（dark のみ） |
+| 既定のバリアント | Button = `s` |
+| ページ | https://nature-fusion-design-system.ga-matsu-me.workers.dev/themes/moss |
+
+## 名前つきのルール
+
+- **緑は一つ** — アクセント = `--nf-color-primary-fill`（苔の緑）1系統。secondary・tertiary は gray。グラフ・メーター = `--nf-color-data-fill`。
+- **平らな面** — カードは平ら（level0）。浮くのはモーダル（level2）だけ。
+- **密度の下限** — 本文の行間 1.5 以上、Panel の内側と Panel の間 12px。値は Moss の段（2・4・6・8・12・16）。
+- **短い動き** — 動きは短く、移動量は小さく。横の動き（current）= 摩擦（out-friction）。
+
+## やらないこと
+
+- 2つ目のアクセント色を足す
+- Panel・Card に影を付ける
+- 本文の行間を 1.5 未満にする
+- light で Hotaru を描く
+
+## 幅
+
+| 項目 | どこまで振れてよいか |
+|---|---|
+| 色 | 無彩色の地＋苔の緑。状態は error（錆の赤）・warning（黄土）だけ |
+| 文字 | 11px（`body-xs`・`label-xs`）〜 `display-xl`。本文は `body-md`（14px） |
+| Effect | Hotaru（dark のみ）、またはなし |
+
+## 色
+
+値 = 上の `colors`。名前 = ロール（`X` = `--nf-color-X-fill`、`on-X` = `--nf-color-X-on-fill`）。CSS では変数名だけを書く。
+
+## 文字
+
+書体 = `--nf-font-family-base`（Montserrat, Noto Sans JP, sans-serif）。段 = 上の `typography`（`--nf-typescale-<role>-size` / `-line-height` / `-weight`、クラス `.nf-typescale-<role>`）。値が sp / tablet / pc で分かれるものはモバイルファースト。
+
+## 光・影
+
+| 項目 | 値 |
+|---|---|
+| `--nf-light-angle` | 27deg |
+| `--nf-light-intensity` | light 0.25 / dark 0.8 |
+| `--nf-light-softness` | 1 |
+| 影 | `--nf-elevation-level0` / `-level1` / `-level2`（光から生成） |
+
+## 動き
+
+| motion | duration | easing | distance |
+|---|---|---|---|
+| `shimmer` | 100ms | `cubic-bezier(0.2, 0, 0, 1)` | 0px |
+| `surface` | 150ms | `cubic-bezier(0.2, 0, 0, 1)` | 2px |
+| `swell` | 200ms | `cubic-bezier(0.2, 0, 0, 1)` | 8px |
+| `settle` | 100ms | `cubic-bezier(0.4, 0, 1, 1)` | 2px |
+| `current` | 150ms | `cubic-bezier(0.33, 0.67, 0.67, 1)` | 0px |
+
+変数 = `--nf-motion-<name>-duration` / `-easing` / `-distance`。
+
+## 配置
+
+| 項目 | 値 |
+|---|---|
+| `--nf-grid-columns` | sp 1 / tablet 2 / pc 3 / wide 6 |
+| `--nf-grid-gutter` | 12px |
+| `--nf-grid-margin` | sp 12px / tablet 16px / pc 24px |
+| `--nf-grid-max-width` | 1600px |
+| ブレイクポイント | sp 0px / tablet 768px / pc 1024px / wide 1280px |
+
+## 生成のメモ
+
+- 色・余白・角丸・大きさは上の `var` を `var(--nf-…)` で書く。文字は `class` か `--nf-typescale-<role>-size` / `-line-height` / `-weight`。値（`#…`・px）を直接書かない。`--nf-ref-*` は使わない。
+- 部品を先に探す（[部品の選び方](../skills/use-nfds/references/components.md)）。部品の見た目を上書きしない。
+- 規則の全文：[AGENTS.md](../AGENTS.md)。最後に `npx nfds-lint src`。
+````
+
+## DESIGN.ocean.md
+
+````markdown
+---
+name: "Nature Fusion — Ocean"
+description: "深く静かな夜の海：真上からのにじむ光と、浮力で少し行き過ぎる動き。"
+theme: "ocean"
+modes: "dark"
+colors:
+  primary:
+    var: "--nf-color-primary-fill"
+    dark: "#B3DAEC"
+  on-primary:
+    var: "--nf-color-primary-on-fill"
+    dark: "#022A36"
+  primary-container:
+    var: "--nf-color-primary-container-fill"
+    dark: "#19404E"
+  on-primary-container:
+    var: "--nf-color-primary-container-on-fill"
+    dark: "#DEF4FF"
+  secondary:
+    var: "--nf-color-secondary-fill"
+    dark: "#9CBDD4"
+  on-secondary:
+    var: "--nf-color-secondary-on-fill"
+    dark: "#01293C"
+  secondary-container:
+    var: "--nf-color-secondary-container-fill"
+    dark: "#365769"
+  on-secondary-container:
+    var: "--nf-color-secondary-container-on-fill"
+    dark: "#F4FAFF"
+  tertiary:
+    var: "--nf-color-tertiary-fill"
+    dark: "#B1DDD9"
+  on-tertiary:
+    var: "--nf-color-tertiary-on-fill"
+    dark: "#022B28"
+  tertiary-container:
+    var: "--nf-color-tertiary-container-fill"
+    dark: "#1A4140"
+  on-tertiary-container:
+    var: "--nf-color-tertiary-container-on-fill"
+    dark: "#CDF9F5"
+  error:
+    var: "--nf-color-error-fill"
+    dark: "#FFC7CE"
+  on-error:
+    var: "--nf-color-error-on-fill"
+    dark: "#52001E"
+  error-container:
+    var: "--nf-color-error-container-fill"
+    dark: "#6E1D34"
+  on-error-container:
+    var: "--nf-color-error-container-on-fill"
+    dark: "#FFECEE"
+  success:
+    var: "--nf-color-success-fill"
+    dark: "#B0DFC6"
+  on-success:
+    var: "--nf-color-success-on-fill"
+    dark: "#002C1B"
+  success-container:
+    var: "--nf-color-success-container-fill"
+    dark: "#184430"
+  on-success-container:
+    var: "--nf-color-success-container-on-fill"
+    dark: "#CCFBE2"
+  warning:
+    var: "--nf-color-warning-fill"
+    dark: "#F7CCAB"
+  on-warning:
+    var: "--nf-color-warning-on-fill"
+    dark: "#3A2000"
+  warning-container:
+    var: "--nf-color-warning-container-fill"
+    dark: "#53351B"
+  on-warning-container:
+    var: "--nf-color-warning-container-on-fill"
+    dark: "#FFEDDF"
+  data:
+    var: "--nf-color-data-fill"
+    dark: "#7EA3B4"
+  on-data:
+    var: "--nf-color-data-on-fill"
+    dark: "#011319"
+  surface:
+    var: "--nf-color-surface-fill"
+    dark: "#011321"
+  on-surface:
+    var: "--nf-color-surface-on-fill"
+    dark: "#E3F4FE"
+  surface-container-low:
+    var: "--nf-color-surface-container-low-fill"
+    dark: "#01293C"
+  on-surface-container-low:
+    var: "--nf-color-surface-container-low-on-fill"
+    dark: "#E3F4FE"
+  surface-container:
+    var: "--nf-color-surface-container-fill"
+    dark: "#1C3F53"
+  on-surface-container:
+    var: "--nf-color-surface-container-on-fill"
+    dark: "#E3F4FE"
+  surface-container-high:
+    var: "--nf-color-surface-container-high-fill"
+    dark: "#365769"
+  on-surface-container-high:
+    var: "--nf-color-surface-container-high-on-fill"
+    dark: "#F4FAFF"
+  surface-overlay:
+    var: "--nf-color-surface-overlay-fill"
+    dark: "#1C3F53"
+  on-surface-overlay:
+    var: "--nf-color-surface-overlay-on-fill"
+    dark: "#E3F4FE"
+  inverse-surface:
+    var: "--nf-color-inverse-surface-fill"
+    dark: "#E3F4FE"
+  on-inverse-surface:
+    var: "--nf-color-inverse-surface-on-fill"
+    dark: "#01293C"
+  on-surface-variant:
+    var: "--nf-color-on-surface-variant"
+    dark: "#9CBDD4"
+  outline:
+    var: "--nf-color-outline"
+    dark: "#81A2B9"
+  outline-variant:
+    var: "--nf-color-outline-variant"
+    dark: "#365769"
+  table-stripe:
+    var: "--nf-color-table-stripe"
+    dark: "#01293C"
+  inverse-primary:
+    var: "--nf-color-inverse-primary"
+    dark: "#345765"
+  link-visited:
+    var: "--nf-color-link-visited"
+    dark: "#A0BAE3"
+  scrim:
+    var: "--nf-color-scrim"
+    dark: "#000000"
+  focus-ring:
+    var: "--nf-color-focus-ring"
+    dark: "#B3DAEC"
+typography:
+  display-xl:
+    var: "--nf-typescale-display-xl-*"
+    class: ".nf-typescale-display-xl"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "64px"
+      tablet: "96px"
+      pc: "192px"
+    lineHeight: 1.2
+    fontWeight: 700
+  display-lg:
+    var: "--nf-typescale-display-lg-*"
+    class: ".nf-typescale-display-lg"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "64px"
+      tablet: "96px"
+      pc: "192px"
+    lineHeight: 1.2
+    fontWeight: 700
+  display-md:
+    var: "--nf-typescale-display-md-*"
+    class: ".nf-typescale-display-md"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "32px"
+      tablet: "64px"
+      pc: "96px"
+    lineHeight: 1.2
+    fontWeight: 700
+  display-sm:
+    var: "--nf-typescale-display-sm-*"
+    class: ".nf-typescale-display-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "32px"
+      pc: "64px"
+    lineHeight: 1.2
+    fontWeight: 700
+  headline:
+    var: "--nf-typescale-headline-*"
+    class: ".nf-typescale-headline"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "24px"
+      tablet: "40px"
+    lineHeight: 1.4
+    fontWeight: 500
+  headline-sm:
+    var: "--nf-typescale-headline-sm-*"
+    class: ".nf-typescale-headline-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "24px"
+      tablet: "40px"
+    lineHeight: 1.4
+    fontWeight: 500
+  title-xl:
+    var: "--nf-typescale-title-xl-*"
+    class: ".nf-typescale-title-xl"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "21px"
+      tablet: "24px"
+    lineHeight: 1.5
+    fontWeight: 500
+  title-lg:
+    var: "--nf-typescale-title-lg-*"
+    class: ".nf-typescale-title-lg"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "21px"
+      tablet: "24px"
+    lineHeight: 1.5
+    fontWeight: 500
+  title-md:
+    var: "--nf-typescale-title-md-*"
+    class: ".nf-typescale-title-md"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "21px"
+    lineHeight: 1.5
+    fontWeight: 500
+  title-sm:
+    var: "--nf-typescale-title-sm-*"
+    class: ".nf-typescale-title-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "21px"
+    lineHeight: 1.5
+    fontWeight: 500
+  body-lg:
+    var: "--nf-typescale-body-lg-*"
+    class: ".nf-typescale-body-lg"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "21px"
+    lineHeight: 1.7
+    fontWeight: 400
+  body-md:
+    var: "--nf-typescale-body-md-*"
+    class: ".nf-typescale-body-md"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize:
+      sp: "16px"
+      tablet: "18px"
+    lineHeight: 1.7
+    fontWeight: 400
+  body-sm:
+    var: "--nf-typescale-body-sm-*"
+    class: ".nf-typescale-body-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "14px"
+    lineHeight: 1.7
+    fontWeight: 400
+  body-xs:
+    var: "--nf-typescale-body-xs-*"
+    class: ".nf-typescale-body-xs"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "14px"
+    lineHeight: 1.7
+    fontWeight: 400
+  label-lg:
+    var: "--nf-typescale-label-lg-*"
+    class: ".nf-typescale-label-lg"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "16px"
+    lineHeight: 1.4
+    fontWeight: 500
+  label-md:
+    var: "--nf-typescale-label-md-*"
+    class: ".nf-typescale-label-md"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "14px"
+    lineHeight: 1.4
+    fontWeight: 500
+  label-sm:
+    var: "--nf-typescale-label-sm-*"
+    class: ".nf-typescale-label-sm"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "12px"
+    lineHeight: 1.4
+    fontWeight: 500
+  label-xs:
+    var: "--nf-typescale-label-xs-*"
+    class: ".nf-typescale-label-xs"
+    fontFamily: "Montserrat, Noto Sans JP, sans-serif"
+    fontSize: "12px"
+    lineHeight: 1.4
+    fontWeight: 500
+rounded:
+  corner-none:
+    var: "--nf-shape-corner-none"
+    value: "0px"
+  corner-xs:
+    var: "--nf-shape-corner-xs"
+    value: "4px"
+  corner-s:
+    var: "--nf-shape-corner-s"
+    value: "8px"
+  corner-m:
+    var: "--nf-shape-corner-m"
+    value: "16px"
+  corner-l:
+    var: "--nf-shape-corner-l"
+    value: "24px"
+  corner-full:
+    var: "--nf-shape-corner-full"
+    value: "9999px"
+  card:
+    var: "--nf-shape-card"
+    value: "24px"
+  control:
+    var: "--nf-shape-control"
+    value: "8px"
+  button:
+    var: "--nf-shape-button"
+    value: "9999px"
+  inner:
+    var: "--nf-shape-inner"
+    value: "4px"
+  drawer:
+    var: "--nf-shape-drawer"
+    value: "24px"
+spacing:
+  4xs:
+    var: "--nf-space-4xs"
+    value: "4px"
+  3xs:
+    var: "--nf-space-3xs"
+    value: "8px"
+  2xs:
+    var: "--nf-space-2xs"
+    sp: "12px"
+    tablet: "16px"
+  xs:
+    var: "--nf-space-xs"
+    sp: "20px"
+    tablet: "24px"
+  s:
+    var: "--nf-space-s"
+    sp: "32px"
+    pc: "40px"
+  m:
+    var: "--nf-space-m"
+    sp: "52px"
+    pc: "64px"
+  l:
+    var: "--nf-space-l"
+    sp: "64px"
+    tablet: "84px"
+  xl:
+    var: "--nf-space-xl"
+    sp: "84px"
+    tablet: "104px"
+  2xl:
+    var: "--nf-space-2xl"
+    sp: "104px"
+    tablet: "136px"
+  3xl:
+    var: "--nf-space-3xl"
+    sp: "136px"
+    tablet: "168px"
+  4xl:
+    var: "--nf-space-4xl"
+    sp: "212px"
+    pc: "220px"
+  component-xs:
+    var: "--nf-space-component-xs"
+    value: "4px"
+  component-s:
+    var: "--nf-space-component-s"
+    value: "8px"
+  component-m:
+    var: "--nf-space-component-m"
+    value: "12px"
+  component-l:
+    var: "--nf-space-component-l"
+    value: "16px"
+  component-xl:
+    var: "--nf-space-component-xl"
+    value: "24px"
+size:
+  control-s:
+    var: "--nf-size-control-s"
+    value: "36px"
+  control-m:
+    var: "--nf-size-control-m"
+    value: "48px"
+  control-item:
+    var: "--nf-size-control-item"
+    value: "44px"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.button}"
+    height: "{size.control-m}"
+    padding: "0 {spacing.component-xl}"
+  text-field:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    border: "1px {colors.outline}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.control}"
+    height: "{size.control-m}"
+    padding: "0 {spacing.component-l}"
+  card:
+    backgroundColor: "{colors.surface}"
+    border: "1px {colors.outline-variant}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.component-xl}"
+  panel:
+    backgroundColor: "{colors.surface}"
+    border: "1px {colors.outline-variant}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.component-l} {spacing.component-xl} {spacing.component-xl}"
+  dialog:
+    backgroundColor: "{colors.surface-overlay}"
+    border: "1px {colors.outline-variant}"
+    rounded: "{rounded.corner-l}"
+    padding: "{spacing.component-xl}"
+  badge:
+    backgroundColor: "{colors.surface-container}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.corner-full}"
+    padding: "{spacing.4xs} {spacing.component-s}"
+---
+
+<!-- Generated by scripts/build-ai-docs.mjs from tokens and ai/themes.json — do not edit by hand. -->
+
+# Nature Fusion — Ocean
+
+**北極星：深く静かな夜の海：真上からのにじむ光と、浮力で少し行き過ぎる動き。**
+
+クジラが泳ぐ、大きく冷たい海。
+
+| 項目 | 値 |
+|---|---|
+| 指定 | `<html data-theme="ocean">` / `<NatureTheme theme="ocean">` |
+| Mode | dark（`data-mode` を無視） |
+| 密度 | 低（本文 18px。tablet 以上） |
+| 硬さ（formality） | 低〜中 |
+| keywords | 深い・静か・冷たい・大きい・浮力・水平線・夜光虫 |
+| 向く | 夜・海・深さを主題にしたサイト・物語・展示のページ / Hero と大きな見出しで始まるページ |
+| 向かない | light が要る画面・印刷（Ocean は dark のみ） / 情報量の多い画面（→ Moss） |
+| Effect | [Noctiluca](https://nature-fusion-design-system.ga-matsu-me.workers.dev/effects/noctiluca) |
+| 既定のバリアント | Header = `ocean`・Footer = `ocean`・Hero = `ocean` |
+| ページ | https://nature-fusion-design-system.ga-matsu-me.workers.dev/themes/ocean |
+
+## 名前つきのルール
+
+- **dark だけ** — Mode = dark のみ。`data-mode` は無視される。light の配色を足さない。
+- **真上の光** — 光 = ほぼ真上（8deg）、柔らかさ 1.5。影は Elevation だけ。
+- **浮力** — surface = `spring-buoyant`（少し行き過ぎて戻る）、swell = 600ms・`out-gentle`。動きは Motion トークンから。
+- **静かな大きさ** — 見出しは大きく（headline 40px。tablet 以上）、太さは 500。字間 0.04em・`"palt"`。
+- **大きな丸み** — `--nf-shape-card` = 24px、`corner-l` = 24px。角を立てない。
+
+## やらないこと
+
+- light の画面を作る
+- 見出しを 700 に戻す（display を除く）
+- Effect を本文の前に重ねる
+- 角の立った箱を置く
+
+## 幅
+
+| 項目 | どこまで振れてよいか |
+|---|---|
+| 色 | 冷たい青の色相（235・250）。Effect の色は `--nf-color-effect-*` だけ |
+| 幅 | `--nf-grid-max-width`（1440px）まで |
+| Effect | Noctiluca、またはなし |
+
+## 色
+
+値 = 上の `colors`。名前 = ロール（`X` = `--nf-color-X-fill`、`on-X` = `--nf-color-X-on-fill`）。CSS では変数名だけを書く。
+
+## 文字
+
+書体 = `--nf-font-family-base`（Montserrat, Noto Sans JP, sans-serif）。段 = 上の `typography`（`--nf-typescale-<role>-size` / `-line-height` / `-weight`、クラス `.nf-typescale-<role>`）。値が sp / tablet / pc で分かれるものはモバイルファースト。
+
+## 光・影
+
+| 項目 | 値 |
+|---|---|
+| `--nf-light-angle` | 8deg |
+| `--nf-light-intensity` | dark 0.7 |
+| `--nf-light-softness` | 1.5 |
+| 影 | `--nf-elevation-level0` / `-level1` / `-level2`（光から生成） |
+
+## 動き
+
+| motion | duration | easing | distance |
+|---|---|---|---|
+| `shimmer` | 200ms | `cubic-bezier(0.2, 0, 0, 1)` | 0px |
+| `surface` | 400ms | `linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)` | 8px |
+| `swell` | 600ms | `cubic-bezier(0.05, 0.7, 0.1, 1)` | 24px |
+| `settle` | 300ms | `cubic-bezier(0.16, 0, 0.42, 0.32)` | 8px |
+| `current` | 400ms | `cubic-bezier(0.45, 0, 0.25, 1)` | 0px |
+
+変数 = `--nf-motion-<name>-duration` / `-easing` / `-distance`。
+
+## 配置
+
+| 項目 | 値 |
+|---|---|
+| `--nf-grid-columns` | sp 4 / tablet 8 / pc 12 |
+| `--nf-grid-gutter` | sp 16px / tablet 32px / pc 40px |
+| `--nf-grid-margin` | sp 24px / tablet 52px / pc 84px |
+| `--nf-grid-max-width` | 1440px |
+| ブレイクポイント | sp 0px / tablet 768px / pc 1024px / wide 1280px |
+
+## 生成のメモ
+
+- 色・余白・角丸・大きさは上の `var` を `var(--nf-…)` で書く。文字は `class` か `--nf-typescale-<role>-size` / `-line-height` / `-weight`。値（`#…`・px）を直接書かない。`--nf-ref-*` は使わない。
+- 部品を先に探す（[部品の選び方](../skills/use-nfds/references/components.md)）。部品の見た目を上書きしない。
+- 規則の全文：[AGENTS.md](../AGENTS.md)。最後に `npx nfds-lint src`。
+````

@@ -26,7 +26,7 @@
   background-image: var(--nf-material-grain);
   border: 1px solid var(--nf-color-outline-variant);
   box-shadow: var(--nf-motion-swell-to);
-  font-family: var(--nf-font-family-base);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   outline: 0; touch-action: none;
   /* opening = swell */
   transition-property: transform, box-shadow, opacity;
@@ -108,8 +108,10 @@
 .nf-sheet[data-side='bottom'] .nf-sheet__header {
   padding-top: max(0px, (var(--nf-size-control-m) - var(--nf-typescale-title-lg-size) * var(--nf-typescale-title-lg-line-height)) / 2);
 }
+/* at most 3 lines (the full text in title and in the sheet's name) */
 .nf-sheet__title {
   flex: 1 1 auto; min-width: 0; margin: 0;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
   font-size: var(--nf-typescale-title-lg-size);
   line-height: var(--nf-typescale-title-lg-line-height);
   font-weight: var(--nf-typescale-title-lg-weight);
@@ -128,7 +130,9 @@
   color: var(--nf-color-on-surface-variant); cursor: pointer;
   transition: background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
-.nf-sheet__tool:hover { background: color-mix(in srgb, var(--nf-color-surface-overlay-on-fill) 8%, transparent); }
+@media (hover: hover) {
+  .nf-sheet__tool:hover { background: color-mix(in srgb, var(--nf-color-surface-overlay-on-fill) 8%, transparent); }
+}
 .nf-sheet__tool:active { background: color-mix(in srgb, var(--nf-color-surface-overlay-on-fill) 12%, transparent); }
 .nf-sheet__tool:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 

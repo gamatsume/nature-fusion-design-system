@@ -1,0 +1,62 @@
+---
+principles: [2]
+from: [/themes/overview, /principles/getting-started, /guides/tailwind]
+aliases: [AI, LLM, llms.txt, DESIGN.md, AGENTS.md, nfds-lint]
+---
+import { PageHeader } from '../../docs';
+import { AiThemeTable, AiRuleTable } from '../../docs/aiContract';
+
+<PageHeader title="AI で使う" status="beta" lead="使う側の AI に渡す規則・Theme・部品の一覧。" />
+
+## 原則
+
+- AI にも人と同じ名前を渡す。値は `--nf-*` の名前と実値の組で渡し、生の値で書かせない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
+- 渡す文書はトークンと Theme の契約から生成する。手で書くのは契約と短い規則だけ。
+
+### 問い
+
+- AI が書いた CSS に、`--nf-*` 以外の値が残っていないか（`nfds-lint`）。
+
+## 配布物
+
+| ファイル | 中身 | 置き場所 |
+|---|---|---|
+| [`llms.txt`](/llms.txt) | 入口・トークン・部品・Theme へのリンク | サイト直下 |
+| [`llms-full.txt`](/llms-full.txt) | 規則・部品の選び方・Theme・DESIGN.md の全文 | サイト直下 |
+| `AGENTS.md` | 使う側の規則（読み込み・トークン・Theme・Effect・hover・部品の選び方・lint） | 使う側のリポジトリの直下に写す |
+| `ai/DESIGN.<theme>.md` | YAML の頭（colors・typography・rounded・spacing・size・components。CSS 変数名と実値）＋北極星・名前つきのルール・やらないこと・幅 | パッケージの中 |
+| `skills/use-nfds/` | スキル（手順・部品の選び方・Theme の選び方・やってはいけないこと） | 使う側の `.claude/skills/use-nfds/` に写す |
+| `nfds-lint` | 使う側の CSS・TSX の検査（`npx nfds-lint src`） | パッケージの bin |
+
+## Theme の選び方
+
+<AiThemeTable />
+
+### 名前つきのルール
+
+<AiRuleTable />
+
+## nfds-lint
+
+| ルール | 検出 | 代わり |
+|---|---|---|
+| `raw-color` | `#…`・`rgb()`・`hsl()`・`oklch()`・`lab()`・`lch()`・`hwb()`（`mask`・`mask-image` を除く） | `var(--nf-color-*)` |
+| `px-space` | margin・padding・gap・border-radius の px（0〜2px・`allowPx` の値、`var()`・`lh`・`em` と組んだ計算の中を除く） | `--nf-space-*`・`--nf-shape-*` |
+| `ref-token` | `--nf-ref-*` | semantic の `--nf-*` |
+| `transition-all` | `transition: all` | プロパティを並べる |
+| `hover-media` | `@media (hover: hover)` の外の `:hover`（CSS） | `@media (hover: hover) { … }` |
+| `disable-reason` | 理由のない例外 | 理由を書く |
+
+| 項目 | 値 |
+|---|---|
+| 対象 | `.css`・`.scss`・`.tsx`・`.jsx`（既定 `src`） |
+| 除外 | `node_modules`・`dist`・`build`、1行目に `do not edit` / `@generated` のあるファイル |
+| 例外 | 前の行に `nfds-lint-disable-next-line 理由` |
+| 許す px | `--allow-px 44,48` / `nfds-lint.json` の `{ "allowPx": [44, 48] }`（絶対値。負の margin も同じ値で許す） |
+| 使い方 | `npx nfds-lint --help`。知らない旗 = エラー |
+| 終了コード | 検出あり = 1、使い方の誤り・パスが見つからない = 2 |
+
+```css
+/* nfds-lint-disable-next-line ロゴの色（ブランドの指定） */
+.logo { color: #1a1a1a; }
+```

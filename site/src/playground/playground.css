@@ -194,7 +194,9 @@
   text-decoration: underline;
 }
 .pg-pane__remove-mark { display: none; }
-.pg-pane__remove:hover { color: var(--nf-color-surface-on-fill); }
+@media (hover: hover) {
+  .pg-pane__remove:hover { color: var(--nf-color-surface-on-fill); }
+}
 .pg-pane__remove:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
 /* a fixed line: messages never move the buttons */
 .pg-actions__status {
@@ -234,7 +236,9 @@
   padding: var(--nf-space-4xs) var(--nf-space-component-s); margin-inline-start: calc(var(--nf-space-component-s) * -1);
   border-radius: var(--nf-shape-corner-full);
 }
-.pg-pane__select:hover { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+@media (hover: hover) {
+  .pg-pane__select:hover { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+}
 .pg-pane__select[aria-pressed='true'] { background: var(--nf-color-primary-container-fill); color: var(--nf-color-primary-container-on-fill); }
 .pg-pane__select:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
 .pg-stage__grid:not([data-count='1']) .pg-pane[data-active] { outline: 2px solid var(--nf-color-primary-fill); outline-offset: -2px; position: relative; z-index: 1; }
@@ -276,7 +280,9 @@
   border: 1px solid var(--nf-color-outline); background: transparent; color: var(--site-text);
   font-size: var(--nf-typescale-label-lg-size);
 }
-.pg-chip:hover { background: color-mix(in srgb, var(--site-text) 8%, transparent); }
+@media (hover: hover) {
+  .pg-chip:hover { background: color-mix(in srgb, var(--site-text) 8%, transparent); }
+}
 .pg-chip[aria-pressed='true'] { background: var(--nf-color-primary-fill); border-color: var(--nf-color-primary-fill); color: var(--nf-color-primary-on-fill); }
 .pg-chip:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
 
@@ -505,8 +511,10 @@
 @media (max-width: 1023px) {
   /* over the stage's top right corner (the text column leaves it clear); folded: a row of its own */
   .pg-stage-toggle { display: inline-flex; position: absolute; z-index: 1; top: var(--nf-space-2xs); right: var(--nf-space-xs); margin: var(--nf-space-3xs); }
-  .pg-workbench__stage .pg-stage-toggle.nf-button[data-variant='secondary'],
-  .pg-workbench__stage .pg-stage-toggle.nf-button[data-variant='secondary']:hover { background: var(--site-surface); color: var(--site-text); border-color: var(--nf-color-outline); }
+  .pg-workbench__stage .pg-stage-toggle.nf-button[data-variant='secondary'] { background: var(--site-surface); color: var(--site-text); border-color: var(--nf-color-outline); }
+  @media (hover: hover) {
+    .pg-workbench__stage .pg-stage-toggle.nf-button[data-variant='secondary']:hover { background: var(--site-surface); color: var(--site-text); border-color: var(--nf-color-outline); }
+  }
   .pg-workbench__stage[data-collapsed] > .pg-stage-toggle { position: static; margin: 0; }
   .pg-workbench__stage[data-collapsed] > :not(.pg-stage-toggle) { display: none; }
   /* a chosen effect's heading lands under the sticky stage, not behind it */

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ToggleButton, ToggleButtonGroup } from './ToggleButton';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const meta = {
   title: 'Components/ToggleButton',
@@ -36,3 +37,26 @@ export const GroupMultiple: Story = {
     </ToggleButtonGroup>
   ),
 };
+
+/** Long labels alone and in a group; 1 / 12 buttons in a group. */
+export const Stress = stressStory({
+  states: ['default', 'disabled'],
+  cases: (a) => {
+    const disabled = a.__state === 'disabled';
+    return [
+      ...contentCases((t) => (
+        <div style={{ display: 'grid', gap: 8 }}>
+          <ToggleButton defaultPressed disabled={disabled}>{t}</ToggleButton>
+          <ToggleButtonGroup aria-label="時間帯" defaultValue={['a']}>
+            <ToggleButton value="a" size="s" disabled={disabled}>{t}</ToggleButton>
+            <ToggleButton value="b" size="s" disabled={disabled}>昼</ToggleButton>
+          </ToggleButtonGroup>
+        </div>
+      )),
+      ...countCases(
+        (n) => <ToggleButtonGroup aria-label="多い" defaultValue={['v0']}>{repeat(n, (i) => <ToggleButton key={i} value={`v${i}`} size="s" disabled={disabled}>選択 {i + 1}</ToggleButton>)}</ToggleButtonGroup>,
+        [1, 12],
+      ),
+    ];
+  },
+});

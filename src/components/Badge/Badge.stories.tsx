@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge, Tag } from './Badge';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const meta = {
   title: 'Dashboard/Badge',
@@ -24,3 +25,17 @@ export const Tags: Story = {
     </div>
   ),
 };
+
+/** Long text in Badge and Tag; a large number. */
+export const Stress = stressStory({
+  cases: () => [
+    ...contentCases((t) => (
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+        <Badge>{t}</Badge>
+        <Badge tone="error" variant="outline">{t}</Badge>
+        <Tag label={t}>{t}</Tag>
+      </div>
+    )),
+    { label: '大きな数', render: () => <Badge variant="outline">{S.number}</Badge> },
+  ],
+});

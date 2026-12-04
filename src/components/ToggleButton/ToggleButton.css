@@ -1,6 +1,6 @@
 /* On state: .nf-button[data-variant='secondary'][aria-pressed='true'] (Button.css): its colours and border.
    The tint itself is the fill (満ちる, _shared/fill.css) under the label. */
-.nf-toggle-button { flex-shrink: 0; position: relative; isolation: isolate; }
+.nf-toggle-button { flex-shrink: 0; max-width: 100%; position: relative; isolation: isolate; }
 .nf-toggle-button::after {
   content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
   background: var(--_fill, var(--nf-color-primary-container-fill));
@@ -8,8 +8,10 @@
 }
 .nf-button.nf-toggle-button[aria-pressed='true'] { background: transparent; }
 .nf-toggle-button[data-pressed]::after { clip-path: var(--_clip-full); }
-.nf-toggle-button[data-pressed]:not([data-disabled]):hover {
-  --_fill: color-mix(in srgb, var(--nf-color-primary-container-fill), var(--nf-color-primary-container-on-fill) 8%);
+@media (hover: hover) {
+  .nf-toggle-button[data-pressed]:not([data-disabled]):hover {
+    --_fill: color-mix(in srgb, var(--nf-color-primary-container-fill), var(--nf-color-primary-container-on-fill) 8%);
+  }
 }
 .nf-toggle-button[data-pressed]:not([data-disabled]):active {
   --_fill: color-mix(in srgb, var(--nf-color-primary-container-fill), var(--nf-color-primary-container-on-fill) 12%);
@@ -29,7 +31,7 @@
 }
 
 /* group: joined, one outline around the row */
-.nf-toggle-button-group { display: inline-flex; flex-wrap: wrap; }
+.nf-toggle-button-group { display: inline-flex; flex-wrap: wrap; max-width: 100%; }
 .nf-toggle-button-group[data-orientation='vertical'] { flex-direction: column; }
 .nf-toggle-button-group > .nf-toggle-button:not(:first-child) { margin-inline-start: -1px; }
 .nf-toggle-button-group[data-orientation='vertical'] > .nf-toggle-button:not(:first-child) { margin-inline-start: 0; margin-block-start: -1px; }

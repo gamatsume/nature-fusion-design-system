@@ -194,7 +194,7 @@ export const sections: Section[] = [
     id: 'guidelines',
     label: 'Guidelines',
     description: '導入・他のツールとの連携',
-    groups: [{ pages: [{ path: '/guides/tailwind', title: 'Tailwind で使う', load: () => import('./pages/guides/tailwind.mdx') }, { path: '/guides/forms', title: 'フォームのエラー', load: () => import('./pages/guides/forms.mdx') }] }],
+    groups: [{ pages: [{ path: '/guides/tailwind', title: 'Tailwind で使う', load: () => import('./pages/guides/tailwind.mdx') }, { path: '/guides/forms', title: 'フォームのエラー', load: () => import('./pages/guides/forms.mdx') }, { path: '/guides/ai', title: 'AI で使う', load: () => import('./pages/guides/ai.mdx') }] }],
   },
 ];
 

@@ -9,7 +9,7 @@
   font-family: var(--nf-font-family-base);
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
-  word-break: auto-phrase;
+  word-break: auto-phrase; overflow-wrap: anywhere;
 }
 .nf-alert:focus { outline: none; }
 .nf-alert:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
@@ -54,7 +54,9 @@
   color: inherit; text-decoration: underline; text-underline-offset: 0.2em;
   border-radius: var(--nf-shape-inner);
 }
-.nf-error-summary__link:hover { text-decoration-thickness: 2px; }
+@media (hover: hover) {
+  .nf-error-summary__link:hover { text-decoration-thickness: 2px; }
+}
 .nf-error-summary__link:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 
 /* touch: a one-line link is 44px tall; the padding (not min-height) keeps the gaps even */

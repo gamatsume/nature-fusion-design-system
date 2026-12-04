@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Banner } from './Banner';
 import { Link } from '../Link';
 import { ToneAction } from '../Alert/ToneAction';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const meta = {
   title: 'Components/Banner',
@@ -29,3 +30,13 @@ const all = (
 export const AllTones: Story = { render: () => all };
 export const Moss: Story = { render: () => all, globals: { theme: 'moss' } };
 export const MossDark: Story = { render: () => all, globals: { theme: 'moss', mode: 'dark' } };
+
+/** Long title / message / action. */
+export const Stress = stressStory({
+  states: ['default', 'error'],
+  cases: (a) => contentCases((t) => (
+    <Banner tone={a.__state === 'error' ? 'error' : 'info'} title={t} action={<Link href="#">{orShort(t, '詳しく')}</Link>}>
+      {t}
+    </Banner>
+  )),
+});

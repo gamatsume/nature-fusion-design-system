@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Section } from '../Section';
 import { AnchorNav, type AnchorNavProps } from './AnchorNav';
+import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 const sections = [
   { id: 'observe', label: '観察', title: '桔梗の青紫', text: '朝の庭で、桔梗の花は深く沈んだ青紫に見える。' },
@@ -13,9 +14,10 @@ const sections = [
 function Gallery(props: Partial<AnchorNavProps>) {
   const vertical = props.orientation === 'vertical';
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: vertical ? 'auto minmax(0, 1fr)' : undefined, columnGap: 'var(--nf-space-m)', alignItems: 'start' }}>
+    // vertical: nav beside the content; a box under about 600px stacks them (nav on top)
+    <div style={vertical ? { display: 'flex', flexWrap: 'wrap', gap: 'var(--nf-space-m)', alignItems: 'start' } : undefined}>
       <AnchorNav items={sections.map(({ id, label }) => ({ id, label }))} title="Kikyo" label="Kikyo の目次" {...props} />
-      <div>
+      <div style={vertical ? { flex: '1 1 360px', minWidth: 0 } : undefined}>
         {sections.map((s, i) => (
           <Section key={s.id} id={s.id} number={String(i + 1).padStart(2, '0')} eyebrow={s.label} title={s.title}>
             <p style={{ margin: 0, minHeight: '50vh' }}>{s.text}</p>
@@ -43,3 +45,18 @@ export const Dark: Story = { args: { orientation: 'vertical' }, globals: { mode:
 export const Moss: Story = { args: { orientation: 'horizontal' }, globals: { theme: 'moss' } };
 export const MossDark: Story = { args: { orientation: 'horizontal' }, globals: { theme: 'moss', mode: 'dark' } };
 export const Ocean: Story = { args: { orientation: 'vertical' }, globals: { theme: 'ocean' } };
+
+/** Long labels, 0 / 1 / 100 items; orientation by arg. */
+export const Stress = stressStory({
+  args: { orientation: 'vertical' },
+  argTypes: { orientation: { name: '向き', control: 'inline-radio', options: ['vertical', 'horizontal', 'auto'] } },
+  cases: (a) => {
+    const nav = (items: AnchorNavProps['items'], title: string) => (
+      <AnchorNav items={items} orientation={a.orientation as AnchorNavProps['orientation']} sticky={false} title={title} />
+    );
+    return [
+      ...contentCases((t, k, w) => nav([{ id: `s-${k}-${w}-a`, label: t }, { id: `s-${k}-${w}-b`, label: '観察' }, { id: `s-${k}-${w}-c`, label: t, level: 3 }], t)),
+      ...countCases((n, w) => nav(repeat(n, (i) => ({ id: `s-${n}-${w}-${i}`, label: `節 ${i + 1}` })), '目次')),
+    ];
+  },
+});

@@ -8,7 +8,7 @@
 /* Form field: label / description / error */
 .nf-field {
   display: flex; flex-direction: column; gap: var(--nf-space-component-xs);
-  font-family: var(--nf-font-family-base);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
 }
 .nf-field__label {
   color: var(--nf-color-surface-on-fill);
@@ -38,7 +38,9 @@
   font-weight: var(--nf-typescale-body-md-weight);
 }
 .nf-control::placeholder { color: var(--nf-color-on-surface-variant); opacity: 1; }
-.nf-control:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
+@media (hover: hover) {
+  .nf-control:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
+}
 .nf-control:focus-visible {
   outline: 2px solid var(--nf-color-focus-ring); outline-offset: -1px;
   border-color: var(--nf-color-focus-ring);

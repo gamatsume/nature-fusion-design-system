@@ -1,6 +1,6 @@
 .nf-footer {
   position: relative;
-  font-family: var(--nf-font-family-base);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   font-size: var(--nf-typescale-body-sm-size);
   line-height: var(--nf-typescale-body-sm-line-height);
 }
@@ -37,7 +37,7 @@
 .nf-footer__description { margin: var(--nf-space-component-s) 0 0; color: var(--nf-color-on-surface-variant); max-width: 40ch; }
 .nf-footer__nav {
   display: grid; gap: var(--nf-space-xs);
-  grid-template-columns: repeat(auto-fit, minmax(var(--nf-size-footer-column-min), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--nf-size-footer-column-min), 100%), 1fr));
 }
 /* column title: smaller, spaced and muted, so it reads apart from the links */
 .nf-footer__group-title {
@@ -56,7 +56,9 @@
   font-size: var(--nf-typescale-body-md-size); line-height: var(--nf-typescale-body-md-line-height);
   color: inherit; text-decoration: none; border-radius: var(--nf-shape-corner-xs);
 }
-.nf-footer__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (hover: hover) {
+  .nf-footer__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+}
 .nf-footer__link:focus-visible,
 .nf-footer__logo a:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-footer__copyright {

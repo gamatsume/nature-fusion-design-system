@@ -1,7 +1,7 @@
 .nf-switch {
   display: inline-flex; align-items: flex-start; gap: var(--nf-space-component-m);
   color: var(--nf-color-surface-on-fill);
-  font-family: var(--nf-font-family-base);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-label-lg-line-height);
   cursor: pointer;
@@ -48,17 +48,24 @@
   transition: translate var(--nf-motion-current-duration) var(--nf-motion-current-easing),
     background-color var(--nf-motion-current-duration) var(--nf-motion-current-easing);
 }
-.nf-switch__track:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
-.nf-switch__track:not([data-disabled]):hover .nf-switch__thumb { background: var(--nf-color-surface-on-fill); }
+@media (hover: hover) {
+  .nf-switch__track:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
+  .nf-switch__track:not([data-disabled]):hover .nf-switch__thumb { background: var(--nf-color-surface-on-fill); }
+}
 .nf-switch__track[data-checked] { border-color: var(--nf-color-primary-fill); }
-.nf-switch__track[data-checked] .nf-switch__thumb,
-.nf-switch__track[data-checked]:not([data-disabled]):hover .nf-switch__thumb {
+.nf-switch__track[data-checked] .nf-switch__thumb {
   background: var(--nf-color-primary-on-fill);
   translate: var(--nf-switch-travel) 0;
 }
-.nf-switch__track[data-checked]:not([data-disabled]):hover {
-  border-color: var(--nf-color-primary-fill);
-  --_fill: color-mix(in srgb, var(--nf-color-primary-on-fill) 10%, var(--nf-color-primary-fill));
+@media (hover: hover) {
+  .nf-switch__track[data-checked]:not([data-disabled]):hover .nf-switch__thumb {
+    background: var(--nf-color-primary-on-fill);
+    translate: var(--nf-switch-travel) 0;
+  }
+  .nf-switch__track[data-checked]:not([data-disabled]):hover {
+    border-color: var(--nf-color-primary-fill);
+    --_fill: color-mix(in srgb, var(--nf-color-primary-on-fill) 10%, var(--nf-color-primary-fill));
+  }
 }
 .nf-switch__track:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-switch__track[data-invalid] { border-color: var(--nf-color-error-fill); }

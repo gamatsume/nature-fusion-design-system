@@ -5,7 +5,7 @@
  */
 .nf-anchor-nav {
   box-sizing: border-box; min-width: 0;
-  font-family: var(--nf-font-family-base);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   font-size: var(--nf-typescale-label-lg-size); line-height: var(--nf-typescale-label-lg-line-height);
   color: var(--nf-color-on-surface-variant);
 }
@@ -21,7 +21,9 @@
   color: inherit; text-decoration: none;
   transition: color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
-.nf-anchor-nav__link:hover { color: var(--nf-color-surface-on-fill); }
+@media (hover: hover) {
+  .nf-anchor-nav__link:hover { color: var(--nf-color-surface-on-fill); }
+}
 .nf-anchor-nav__link[aria-current] { color: var(--nf-color-surface-on-fill); font-weight: var(--nf-font-weight-bold); }
 /* the current mark: a bar on the track (bottom = horizontal, start = vertical) */
 .nf-anchor-nav__link::after {

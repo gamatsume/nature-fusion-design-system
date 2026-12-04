@@ -2,8 +2,8 @@
 principles: [2]
 from: [/styles/color, /styles/typography]
 aliases: [グラフ, 棒グラフ, 折れ線]
-revision: 1
-updated: 2026-12-01
+revision: 2
+updated: 2026-12-04
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { BarChart, Sparkline } from '@nf/components/Chart';
@@ -37,7 +37,7 @@ export const sparkCode = `
 
 ### 使いどころ
 
-<Usage use={['日・月ごとの回数や達成の推移', '数字の横の傾向（Sparkline）']} avoid={['軸・目盛りの読み取りが要る分析（代わりにグラフのライブラリ）']} />
+<Usage use={['日・月ごとの回数や達成の推移', '数字の横の傾向（Sparkline）']} avoid={['値が1つ（代わりに Stat）', '正確な値の比較・並べ替え（代わりに Table）', '負の値・割合の内訳・3系列以上（代わりに Table）', '軸・目盛りの読み取りが要る分析（代わりにグラフのライブラリ）']} />
 
 ### 関連
 
@@ -83,6 +83,25 @@ export const sparkCode = `
 | `format` | `(v) => ReactNode` | 数値 | 値の表示 |
 | `height` | `string` | `'4rem'` | 縦の棒の高さ |
 | `edgeLabels` | `boolean` | `true` | 縦：両端のラベル |
+
+### 種類と件数の目安
+
+| 種類 | 件数の目安 | 使わない場合 | 代わり |
+|---|---|---|---|
+| BarChart `orientation="vertical"` | 2〜31本（日ごと）。幅 320px で 54本まで（1本 2px 以上） | 32本以上・1本だけ | 数か月の日ごと → [Activity Grid](/dashboard/activity-grid)、1か月の日ごとの段階 → [Date Grid](/dashboard/date-grid)、1本 → [Stat](/dashboard/stat) |
+| BarChart `orientation="horizontal"` | 2〜12行 | 13行以上・ラベルが長い（ラベルは折り返さない） | [Table](/dashboard/table) |
+| `secondary` | 1組（2つの値） | 3つ以上の値 | [Table](/dashboard/table)、または値ごとに BarChart を分ける |
+| Sparkline | 4点〜`width` の数（既定 96点） | 3点以下・値の読み取りが要る | 3点以下 → [Stat](/dashboard/stat)、値 → [Table](/dashboard/table) |
+
+BarChart は負の値を 0 として描く（棒は伸びない）。Sparkline は最小値を下端として、負の値も描く。
+
+### 読み上げと色の代わり
+
+| 種類 | 読み上げ | 色だけに頼らない |
+|---|---|---|
+| BarChart | 見えない表（自動）。行 = `label`、列 = 値・`secondary` | `secondary` と値の差は明るさだけ。何の値かを `label` か近くの文字で書く（「淡い棒 = 記録した日」） |
+| BarChart `orientation="vertical"` | 同上 | 値の文字は出ない。要る値（合計・最新）は [Stat](/dashboard/stat) で並べる |
+| Sparkline | 名前に要約（最初・最後・最小・最大）。点ごとの値は読まない | 線は1本・1色。点ごとの値が要るときは [Table](/dashboard/table) を並べる |
 
 ### Sparkline
 

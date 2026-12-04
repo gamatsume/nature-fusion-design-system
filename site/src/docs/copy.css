@@ -8,10 +8,17 @@
 }
 .doc-copy-name { border-radius: var(--nf-shape-corner-xs); }
 /* cue: a tint behind the name and a solid underline on hover and keyboard focus (the title says what a click and Shift + click copy; a tooltip box would be clipped by the table's scroll area) */
-.doc-copy-name:hover, .doc-copy-name:focus-visible {
+.doc-copy-name:focus-visible {
   text-decoration-style: solid; text-decoration-color: currentColor;
   background: color-mix(in srgb, var(--nf-color-primary-fill) 16%, transparent); color: inherit;
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--nf-color-primary-fill) 16%, transparent);
+}
+@media (hover: hover) {
+  .doc-copy-name:hover {
+    text-decoration-style: solid; text-decoration-color: currentColor;
+    background: color-mix(in srgb, var(--nf-color-primary-fill) 16%, transparent); color: inherit;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--nf-color-primary-fill) 16%, transparent);
+  }
 }
 .doc-copy-name:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .doc-copy-name[data-copied] { text-decoration-color: var(--nf-color-primary-fill); }
@@ -34,7 +41,10 @@
   background: var(--site-code-bg); color: var(--site-code-text);
   opacity: 0.72; font-size: 18px;
 }
-.doc-code__copy:hover, .doc-code__copy:focus-visible, .doc-code__copy[data-copied] { opacity: 1; }
+.doc-code__copy:focus-visible, .doc-code__copy[data-copied] { opacity: 1; }
+@media (hover: hover) {
+  .doc-code__copy:hover { opacity: 1; }
+}
 .doc-code__copy:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: 2px; }
 .doc-code__copy svg { inline-size: 1em; block-size: 1em; }
 

@@ -1,6 +1,6 @@
 .nf-hero {
   position: relative; isolation: isolate; overflow: hidden;
-  font-family: var(--nf-font-family-base);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   color: var(--nf-color-surface-on-fill);
 }
 .nf-hero__background,

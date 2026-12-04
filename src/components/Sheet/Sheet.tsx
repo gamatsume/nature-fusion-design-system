@@ -3,6 +3,7 @@ import { useCallback, useEffect, useId, useState, useSyncExternalStore, type Rea
 import { Drawer } from '@base-ui/react/drawer';
 import { CloseIcon, CollapseIcon, ExpandIcon } from '../../icons';
 import { breakpoints } from '../../tokens';
+import { useOverflowTitle } from '../_shared/useOverflowTitle';
 import { usePortalScope } from '../_shared/usePortalScope';
 import { TOAST_AVOID_ATTRIBUTE } from '../Toast/toastAvoid';
 import './Sheet.css';
@@ -103,6 +104,9 @@ export function Sheet({
   const titleId = useId();
   const [content, setContent] = useState<HTMLDivElement | null>(null);
   const [scrolls, setScrolls] = useState(false);
+  // a title cut at 3 lines: the full text in title
+  const [titleEl, setTitleEl] = useState<HTMLElement | null>(null);
+  useOverflowTitle(titleEl, undefined, [title]);
   useEffect(() => {
     if (!content) return;
     const update = () => setScrolls(content.scrollHeight > content.clientHeight + 1);
@@ -154,7 +158,7 @@ export function Sheet({
               </div>
             )}
             <div className="nf-sheet__header">
-              <Drawer.Title id={titleId} className="nf-sheet__title">{title}</Drawer.Title>
+              <Drawer.Title ref={setTitleEl} id={titleId} className="nf-sheet__title">{title}</Drawer.Title>
               <div className="nf-sheet__tools">
                 {bottom && (
                   <button

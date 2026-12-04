@@ -1,4 +1,4 @@
-.nf-carousel { display: flex; flex-direction: column; font-family: var(--nf-font-family-base); color: var(--nf-color-surface-on-fill); }
+.nf-carousel { display: flex; flex-direction: column; font-family: var(--nf-font-family-base); overflow-wrap: anywhere; color: var(--nf-color-surface-on-fill); }
 .nf-carousel__viewport {
   overflow: hidden;
   border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-m);
@@ -15,7 +15,8 @@
   margin-top: var(--nf-space-component-l);
 }
 .nf-carousel__position {
-  margin: 0; min-width: 4em; text-align: center;
+  /* 4em, less when the row is narrower than the two 48px buttons and the gaps */
+  margin: 0; min-width: min(4em, 100% - 96px - 2 * var(--nf-space-component-l)); text-align: center;
   font-size: var(--nf-typescale-label-lg-size);
   line-height: var(--nf-typescale-label-lg-line-height);
   font-weight: var(--nf-typescale-label-lg-weight);
@@ -29,6 +30,8 @@
   background: transparent; color: var(--nf-color-primary-fill); cursor: pointer;
   transition: background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
-.nf-carousel__button:hover { background: color-mix(in srgb, var(--nf-color-primary-fill) 8%, transparent); }
+@media (hover: hover) {
+  .nf-carousel__button:hover { background: color-mix(in srgb, var(--nf-color-primary-fill) 8%, transparent); }
+}
 .nf-carousel__button:active { background: color-mix(in srgb, var(--nf-color-primary-fill) 12%, transparent); }
 .nf-carousel__button:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }

@@ -58,7 +58,7 @@ export function BarChart({ data, label, showLabel, orientation = 'vertical', max
         <ul className="nf-bar-chart__rows" aria-hidden="true">
           {data.map((d, i) => (
             <li key={i}>
-              <span className="nf-bar-chart__row-label">{d.label}</span>
+              <span className="nf-bar-chart__row-label" title={d.label}>{d.label}</span>
               <span className="nf-bar-chart__track">
                 {d.secondary !== undefined && <span className="nf-bar-chart__bar" data-secondary style={{ width: pct(d.secondary) }} />}
                 <span className="nf-bar-chart__bar" style={{ width: pct(d.value) }} />
