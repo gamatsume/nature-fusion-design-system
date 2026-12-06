@@ -857,6 +857,7 @@ const componentSizeUse: Record<string, string> = {
   'hero-height': '全幅 Hero（ocean）の最小の高さ',
   'hero-max-height': '`hero-height` の上限',
   'footer-column-min': 'Footer のリンク列の最小幅（SP）',
+  'card-plain-row-gap': 'Card（`plain`）を並べる行の間（Moss = `space-m`）',
   'effect-glow': 'Effect：ポインター周りの光の半径',
   'effect-afterglow': 'Effect：残光の半径',
   'effect-reveal': 'Effect：ポインター周りで模様が見える範囲',
@@ -888,13 +889,15 @@ export function ComponentSizeTable() {
       className="doc-spacing-table"
       head={['見本', 'トークン', '用途', '値', '参照元']}
       rows={Object.entries(tokens.size).map(([name, v]) => {
-        const value = String(v);
+        // responsive (follows a space-* token): SP value, the larger widths after it
+        const steps = typeof v === 'object' ? [...new Set(Object.values(v as Record<string, string>))] : [String(v)];
+        const value = steps[0];
         const src = componentSizeSrc[name].$value as string;
         return [
           value.endsWith('px') ? <SizeBar px={parseFloat(value)} /> : <span className="doc-muted">—</span>,
           <code className="doc-name">{breakable(`--nf-size-${name}`)}</code>,
           <Use>{withCode(componentSizeUse[name])}</Use>,
-          px(value),
+          steps.map(px).join(' / '),
           src.startsWith('{') ? <Ref>{refName(src)}</Ref> : <span className="doc-muted">—</span>,
         ];
       })}

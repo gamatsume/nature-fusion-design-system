@@ -826,7 +826,13 @@ export const tokens = {
     "effect-glow": "280px",
     "effect-afterglow": "200px",
     "effect-reveal": "170px",
-    "effect-reveal-trail": "120px"
+    "effect-reveal-trail": "120px",
+    "card-plain-row-gap": {
+      "sp": "32px",
+      "tablet": "32px",
+      "pc": "40px",
+      "wide": "40px"
+    }
   },
   "space": {
     "4xs": "4px",
@@ -1049,7 +1055,8 @@ export const tokens = {
   "header": {
     "height": "64px",
     "drawer-edge": "48px",
-    "menu-button-min-width": "8.5em"
+    "menu-button-min-width": "8.5em",
+    "menu-button-icon-size": "48px"
   },
   "sheet": {
     "width": "400px",
@@ -1480,7 +1487,8 @@ export const themeTokens = {
       "icon-xs": "12px",
       "icon-s": "14px",
       "icon-m": "16px",
-      "icon-l": "20px"
+      "icon-l": "20px",
+      "card-plain-row-gap": "24px"
     },
     "space": {
       "4xs": "2px",
@@ -2027,7 +2035,8 @@ export const vars = {
     "effect-glow": "var(--nf-size-effect-glow)",
     "effect-afterglow": "var(--nf-size-effect-afterglow)",
     "effect-reveal": "var(--nf-size-effect-reveal)",
-    "effect-reveal-trail": "var(--nf-size-effect-reveal-trail)"
+    "effect-reveal-trail": "var(--nf-size-effect-reveal-trail)",
+    "card-plain-row-gap": "var(--nf-size-card-plain-row-gap)"
   },
   "space": {
     "4xs": "var(--nf-space-4xs)",
@@ -2165,7 +2174,8 @@ export const vars = {
   "header": {
     "height": "var(--nf-header-height)",
     "drawer-edge": "var(--nf-header-drawer-edge)",
-    "menu-button-min-width": "var(--nf-header-menu-button-min-width)"
+    "menu-button-min-width": "var(--nf-header-menu-button-min-width)",
+    "menu-button-icon-size": "var(--nf-header-menu-button-icon-size)"
   },
   "sheet": {
     "width": "var(--nf-sheet-width)",

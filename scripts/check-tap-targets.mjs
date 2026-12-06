@@ -64,6 +64,9 @@ const OPEN = [
   { page: '/components/sheet', name: 'Sheet with footer', trigger: '.site-main .nf-button', text: 'フッターつき' },
   { page: '/components/sheet', name: 'Sheet from a row', trigger: '.doc-sheet-row__button', text: 'スナゴケ' },
   { page: '/components/header', name: 'Header menu', trigger: '.nf-header__menu-button', text: 'メニュー' },
+  // menuButton="icon": the trigger has no text, matched by aria-label (the drawer, then the full-screen menu)
+  { page: '/components/header', name: 'Header icon menu (drawer)', trigger: '.nf-header:not([data-menu]) .nf-header__menu-button[data-icon]', text: 'メニュー' },
+  { page: '/components/header', name: 'Header icon menu (always)', trigger: ".nf-header[data-menu='always'] .nf-header__menu-button[data-icon]", text: 'メニュー' },
   { page: '/components/select', name: 'Select list', trigger: '.site-main .nf-select__trigger, .site-main button.nf-control', text: '' },
   { page: '/components/tooltip', name: 'Tooltip', trigger: '.site-main .nf-button', text: 'コピー', focus: true },
   { page: '/components/toast', name: 'Toast', trigger: '.doc-toast-buttons .nf-button', text: 'info' },

@@ -18,7 +18,8 @@ const meta = {
     media,
     children: <p>深海から海面までの青を、パレットの組合せで表す。</p>,
   },
-  decorators: [(Story) => <div style={{ maxWidth: 360 }}><Story /></div>],
+  argTypes: { variant: { control: 'inline-radio', options: [undefined, 'standard', 'plain'] } },
+  decorators: [(Story, ctx) => (ctx.parameters.grid ? <Story /> : <div style={{ maxWidth: 360 }}><Story /></div>)],
 } satisfies Meta<typeof Card>;
 export default meta;
 
@@ -26,3 +27,41 @@ type Story = StoryObj<typeof meta>;
 export const Linked: Story = {};
 export const Static: Story = { args: { href: undefined } };
 export const WithoutMedia: Story = { args: { media: undefined } };
+
+/** plain: no border, fill or shadow; grouped by spacing. */
+export const Plain: Story = { args: { variant: 'plain' } };
+export const PlainWithoutMedia: Story = { args: { variant: 'plain', media: undefined } };
+export const PlainWithoutMeta: Story = { args: { variant: 'plain', meta: undefined } };
+export const PlainStatic: Story = { args: { variant: 'plain', href: undefined } };
+
+const items = [
+  { title: '海の色をトークンにする', meta: '制作中', text: '深海から海面までの青を、パレットの組合せで表す。' },
+  { title: 'クジラの青灰', meta: '2026', text: '補助の色を体色から取る。' },
+  { title: '深さで影が変わる', meta: '2026', text: '高さと光から影を決める。' },
+  { title: '苔の密度', meta: '2025', text: '小さな角と詰めた余白。' },
+  { title: '波の周期', meta: '2025', text: 'swell と settle の時間。' },
+  { title: '砂の粒', meta: '2024', text: '素材の面に細かな粒を重ねる。' },
+];
+/** Six plain cards in a grid: columns --nf-space-xs apart, rows --nf-size-card-plain-row-gap apart. */
+export const PlainGrid: Story = {
+  args: { variant: 'plain' },
+  parameters: { grid: true },
+  render: (args) => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))',
+        columnGap: 'var(--nf-space-xs)',
+        rowGap: 'var(--nf-size-card-plain-row-gap)',
+        width: 'min(960px, 90vw)',
+      }}
+    >
+      {items.map((it, i) => (
+        <Card key={it.title} {...args} title={it.title} meta={it.meta} href={`#plain-${i + 1}`} media={args.media}>
+          <p>{it.text}</p>
+        </Card>
+      ))}
+    </div>
+  ),
+};
+export const PlainGridWithoutMedia: Story = { ...PlainGrid, args: { variant: 'plain', media: undefined } };

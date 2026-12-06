@@ -2,8 +2,8 @@
 principles: [2]
 from: [/styles/motion, /styles/dimension, /assets/icons]
 aliases: [ヘッダー, グローバルナビ, ハンバーガーメニュー]
-revision: 2
-updated: 2026-12-01
+revision: 3
+updated: 2026-12-06
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { SampleHeader, SampleHero, navItems } from '../../docs/samples';
@@ -63,6 +63,28 @@ export const alwaysCode = `
     drawerActions={<Button>ツアーを予約</Button>}
   />
 </NatureTheme>
+`;
+
+export const iconCode = `
+<Header
+  menuButton="icon"
+  logo={<a href="/">Whale Song</a>}
+  navigation={<Navigation items={…} />}
+  actions={
+    <Button variant="secondary" size="s" lang="en">
+      EN
+    </Button>
+  }
+/>
+`;
+
+export const iconAlwaysCode = `
+<Header
+  menu="always"
+  menuButton="icon"
+  logo={<a href="/">Whale Song</a>}
+  navigation={<Navigation items={…} />}
+/>
 `;
 
 export const navIconCode = `
@@ -153,6 +175,36 @@ const row = {
   <Header menu="always" logo={<a href="#sample-home">Nature Fusion</a>} navigation={<Navigation items={navItems} />} />
 </Preview>
 
+### メニューボタン
+
+| `menuButton` | 見た目 | 名前（読み上げ） |
+|---|---|---|
+| `label` | アイコン＋`menuLabel`。角 = `--nf-shape-corner-full` | 表示の文字 |
+| `icon` | アイコンだけの円（`--nf-header-menu-button-icon-size` = 48 × 48px） | `aria-label` = `menuLabel` |
+
+`icon` の閉じるボタン = 48 × 48 の円に CloseIcon。名前 = `closeLabel`（ドロワー・全画面のメニュー）。
+
+<Preview flush code={iconCode}>
+  <Header
+    menuButton="icon"
+    logo={<a href="#ws-top">Whale Song</a>}
+    navigation={<Navigation items={whaleItems} aria-label="メイン（アイコンの見本）" />}
+    actions={<Button variant="secondary" size="s" lang="en">EN</Button>}
+  />
+  <SampleHero />
+</Preview>
+
+<Preview flush code={iconAlwaysCode}>
+  <Header
+    menu="always"
+    menuButton="icon"
+    logo={<a href="#ws-top">Whale Song</a>}
+    navigation={<Navigation items={whaleItems} />}
+    drawerActions={<Button>ツアーを予約</Button>}
+  />
+  <SampleHero />
+</Preview>
+
 ### レイアウト
 
 <div className="doc-tables">
@@ -195,12 +247,13 @@ const row = {
 | `logo` | `ReactNode` | — | サイト名。トップページへのリンク |
 | `navigation` | `ReactElement<NavigationProps>` | — | `<Navigation>` |
 | `menu` | `'responsive' \| 'always'` | `responsive` | ナビの置き場所（[メニュー](#メニュー)） |
+| `menuButton` | `'label' \| 'icon'` | `label` | メニュー・閉じるボタンの見た目（[メニューボタン](#メニューボタン)） |
 | `actions` | `ReactNode` | — | バーの右端（検索・言語） |
 | `drawerActions` | `ReactNode` | — | ドロワー・全画面のメニューの末尾。操作するとメニューが閉じる |
 | `skipTo` | `string` | — | スキップリンクの飛び先（`#main`） |
 | `skipLabel` | `string` | `本文へスキップ` | スキップリンクの文言 |
-| `menuLabel` | `string` | `メニュー` | メニューボタン・ドロワーの見出し |
-| `closeLabel` | `string` | `閉じる` | 閉じるボタンの文言（ドロワー・全画面のメニュー） |
+| `menuLabel` | `string` | `メニュー` | メニューボタン・ドロワーの見出し。`icon` = メニューボタンの `aria-label` |
+| `closeLabel` | `string` | `閉じる` | 閉じるボタンの文言（ドロワー・全画面のメニュー）。`icon` = `aria-label` |
 
 ### Navigation
 
@@ -233,9 +286,9 @@ const row = {
 | 現在の位置 | 現在のページのリンクに `aria-current="page"`。1ページのサイトで表示中のセクションは `aria-current="location"`。太字＋ 3px の線も併用 | 4.1.2・1.4.1 |
 | スキップリンク | `skipTo` 指定時、先頭に置く。フォーカス時だけ表示 | 2.4.1 |
 | ドロワー・全画面のメニュー | Dialog（modal）。フォーカスを閉じ込める。背景のスクロールを止める。Esc・閉じるボタン・リンク選択で閉じ、メニューボタンへ戻る。ドロワーは pc 幅になると閉じる | 2.4.3・2.1.2 |
-| メニューボタン | `aria-expanded`・`aria-haspopup="dialog"` | 4.1.2 |
+| メニューボタン | `aria-expanded`・`aria-haspopup="dialog"`。`menuButton="icon"` = `aria-label`（`menuLabel`・`closeLabel`）、アイコンは `aria-hidden` | 4.1.2 |
 | 固定 | ルートに `scroll-padding-top`（バーの高さ + 余白） | 2.4.11 |
-| 大きさ | リンク・メニューボタン・閉じるボタン 48px 以上。スキップリンク 44px。`pointer: coarse` はロゴのリンクの高さ 44px | 2.5.8 |
+| 大きさ | リンク・メニューボタン・閉じるボタン 48px 以上（`icon` = 48 × 48px）。スキップリンク 44px。`pointer: coarse` はロゴのリンクの高さ 44px | 2.5.8 |
 | フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
 
 | 使う側 | 定義 |

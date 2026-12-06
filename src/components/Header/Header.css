@@ -76,8 +76,15 @@
 .nf-header__close:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 
 /* menu="always": the menu and close buttons share a width, the icon stays in place */
-.nf-header[data-menu='always'] .nf-header__menu-button,
-.nf-header__menu .nf-header__menu-button { min-width: var(--nf-header-menu-button-min-width); justify-content: flex-start; }
+.nf-header[data-menu='always'] .nf-header__menu-button:not([data-icon]),
+.nf-header__menu .nf-header__menu-button:not([data-icon]) { min-width: var(--nf-header-menu-button-min-width); justify-content: flex-start; }
+
+/* menuButton="icon": a circle of the same height, the icon only (menu and close buttons alike) */
+:is(.nf-header__menu-button, .nf-header__close)[data-icon] {
+  box-sizing: border-box; padding: 0;
+  width: var(--nf-header-menu-button-icon-size);
+  min-height: var(--nf-header-menu-button-icon-size);
+}
 
 @media (min-width: 1024px) {
   .nf-header__nav { display: block; }

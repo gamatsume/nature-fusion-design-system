@@ -76,6 +76,10 @@
     "effect-reveal-trail": {
       "$value": "120px",
       "$description": "Radius of the pattern area around the trail (Noctiluca)."
+    },
+    "card-plain-row-gap": {
+      "$value": "{space.s}",
+      "$description": "Row gap between plain Cards in a list. Moss: space.m."
     }
   }
 }

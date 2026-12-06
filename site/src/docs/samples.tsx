@@ -1,7 +1,7 @@
 import { Children, cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { ThemeEffect, usePointerFollow } from '@nf/effects';
 import { Button } from '@nf/components/Button';
-import { Card } from '@nf/components/Card';
+import { Card, type CardVariant } from '@nf/components/Card';
 import { Carousel } from '@nf/components/Carousel';
 import { Footer, type FooterVariant } from '@nf/components/Footer';
 import { Header, type HeaderVariant } from '@nf/components/Header';
@@ -128,13 +128,35 @@ const cards: { title: string; meta: string; text: string; scene: Scene; href: st
   { title: '海面の光をトークンにする', meta: 'Color', text: '冷たい光を primary に。', scene: 'surface', href: '#sample-card-1' },
   { title: 'クジラの青灰', meta: 'Color', text: '補助の色を体色から取る。', scene: 'whale', href: '#sample-card-2' },
   { title: '深さで影が変わる', meta: 'Motion', text: '高さと光から影を決める。', scene: 'deep', href: '#sample-card-3' },
+  { title: '苔の密度', meta: '制作中', text: '小さな角と詰めた余白。', scene: 'surface', href: '#sample-card-4' },
+  { title: '波の周期', meta: '2026', text: 'swell と settle の時間。', scene: 'whale', href: '#sample-card-5' },
+  { title: '砂の粒', meta: '2025', text: '素材の面に細かな粒を重ねる。', scene: 'deep', href: '#sample-card-6' },
 ];
 
-export function SampleCards({ count = 3, headingLevel }: { count?: number; headingLevel?: 2 | 3 | 4 }) {
+export function SampleCards({
+  count = 3,
+  headingLevel,
+  variant,
+  media = true,
+}: {
+  count?: number;
+  headingLevel?: 2 | 3 | 4;
+  variant?: CardVariant;
+  /** false = cards without an image. */
+  media?: boolean;
+}) {
   return (
-    <div className="doc-card-grid">
+    <div className="doc-card-grid" data-variant={variant}>
       {cards.slice(0, count).map((c) => (
-        <Card key={c.href} title={c.title} href={c.href} meta={c.meta} media={<SampleMedia scene={c.scene} />} headingLevel={headingLevel}>
+        <Card
+          key={c.href}
+          variant={variant}
+          title={c.title}
+          href={c.href}
+          meta={c.meta}
+          media={media ? <SampleMedia scene={c.scene} /> : undefined}
+          headingLevel={headingLevel}
+        >
           <p>{c.text}</p>
         </Card>
       ))}

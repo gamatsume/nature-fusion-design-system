@@ -16,6 +16,9 @@ export type HeaderVariant = 'standard' | 'ocean';
 /** responsive = navigation in the bar from pc, in a drawer below it. always = menu button at every width, full-screen menu. */
 export type HeaderMenu = 'responsive' | 'always';
 
+/** label = icon + menuLabel. icon = the icon only (48 × 48px circle, named by menuLabel / closeLabel). */
+export type HeaderMenuButton = 'label' | 'icon';
+
 declare module '../../themes/defineTheme' {
   interface ThemeComponentVariants {
     Header: HeaderVariant;
@@ -33,6 +36,8 @@ export interface HeaderProps {
   navigation?: ReactElement<NavigationProps>;
   /** Where the navigation goes. Default: responsive. */
   menu?: HeaderMenu;
+  /** Menu and close buttons: icon + label, or the icon only. Default: label. */
+  menuButton?: HeaderMenuButton;
   /** Extra controls at the end of the bar (search, language). */
   actions?: ReactNode;
   /** Controls at the end of the drawer / full-screen menu, e.g. a CTA button. Activating one closes the menu. */
@@ -55,6 +60,7 @@ export function Header({
   logo,
   navigation,
   menu = 'responsive',
+  menuButton = 'label',
   actions,
   drawerActions,
   skipTo,
@@ -65,6 +71,10 @@ export function Header({
 }: HeaderProps) {
   const resolved = useThemeVariant('Header', variant, 'standard');
   const always = menu === 'always';
+  const iconOnly = menuButton === 'icon';
+  // icon only: the label becomes the accessible name
+  const menuButtonProps = iconOnly ? { 'data-icon': '', 'aria-label': menuLabel } : {};
+  const closeButtonProps = iconOnly ? { 'data-icon': '', 'aria-label': closeLabel } : {};
   const [open, setOpen] = useState(false);
   // the portal leaves a scoped theme (<NatureTheme scope="element">): carry its theme / mode over
   const { anchor, read, portalProps } = usePortalScope(open);
@@ -138,9 +148,9 @@ export function Header({
         {actions && <div className="nf-header__actions">{actions}</div>}
         {navigation && (
           <Dialog.Root open={open} onOpenChange={onOpenChange}>
-            <Dialog.Trigger ref={triggerRef} className="nf-header__menu-button">
+            <Dialog.Trigger ref={triggerRef} className="nf-header__menu-button" {...menuButtonProps}>
               <MenuIcon size={20} />
-              <span>{menuLabel}</span>
+              {!iconOnly && <span>{menuLabel}</span>}
             </Dialog.Trigger>
             {anchor}
             <Dialog.Portal {...portalProps}>
@@ -150,11 +160,12 @@ export function Header({
                     <Dialog.Title className="nf-header__menu-title">{menuLabel}</Dialog.Title>
                     <Dialog.Close
                       className="nf-header__menu-button"
+                      {...closeButtonProps}
                       data-spot={spot ? '' : undefined}
                       style={spot ? ({ '--_spot-top': `${spot.top}px`, '--_spot-left': `${spot.left}px` } as CSSProperties) : undefined}
                     >
                       <CloseIcon size={20} />
-                      <span>{closeLabel}</span>
+                      {!iconOnly && <span>{closeLabel}</span>}
                     </Dialog.Close>
                   </div>
                   <div className="nf-container nf-header__menu-body">
@@ -168,9 +179,9 @@ export function Header({
                   <Dialog.Popup className="nf-header__drawer" data-variant={resolved}>
                     <div className="nf-header__drawer-head">
                       <Dialog.Title className="nf-header__drawer-title">{menuLabel}</Dialog.Title>
-                      <Dialog.Close className="nf-header__close">
+                      <Dialog.Close className="nf-header__close" {...closeButtonProps}>
                         <CloseIcon size={20} />
-                        <span>{closeLabel}</span>
+                        {!iconOnly && <span>{closeLabel}</span>}
                       </Dialog.Close>
                     </div>
                     <NavigationPlacementContext.Provider value={placement}>{navigation}</NavigationPlacementContext.Provider>

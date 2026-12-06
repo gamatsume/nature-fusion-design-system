@@ -2,8 +2,8 @@
 principles: [2]
 from: [/styles/typography, /styles/shape, /styles/motion]
 aliases: [カード]
-revision: 1
-updated: 2026-12-01
+revision: 2
+updated: 2026-12-06
 ---
 import { PageHeader, Preview, Usage, DoDont } from '../../docs';
 import { Card } from '@nf/components/Card';
@@ -40,6 +40,36 @@ const row = {
 >
   <p>平日 10:00〜18:00</p>
 </Card>
+`;
+
+export const plainCode = `
+<div className="grid">
+  <Card
+    variant="plain"
+    title="苔の密度"
+    href="/articles/moss"
+    meta="制作中"
+    media={<img src="/moss.jpg" alt="" />}
+  >
+    <p>小さな角と詰めた余白。</p>
+  </Card>
+  …
+</div>
+`;
+
+export const plainNoMediaCode = `
+<Card variant="plain" title="苔の密度" href="/articles/moss" meta="制作中">
+  <p>小さな角と詰めた余白。</p>
+</Card>
+`;
+
+export const plainGridCode = `
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  column-gap: var(--nf-space-xs);
+  row-gap: var(--nf-size-card-plain-row-gap);
+}
 `;
 
 export const staticCode = `
@@ -82,19 +112,52 @@ export const staticCode = `
 
 ### バリアント
 
-| バリアント | 見た目 |
+| バリアント | 見た目 | 使う |
+|---|---|---|
+| `standard` | 面＋境界線。全 Theme 共通 | 色・柄のある地の上、1枚ずつの重み、件数が少ない一覧 |
+| `plain` | 枠線・面・影なし。余白と並びでまとめる | 件数の多い一覧（記事・事例・作品）、画像が主役の一覧 |
+
+`variant` 未指定 = Theme の既定（`standard`）。
+
+### plain
+
+| 項目 | 値 |
 |---|---|
-| `standard` | 面＋境界線。全 Theme 共通 |
+| 並び（画面） | 画像 → 分類 → 見出し → 本文（`standard` と同じ。DOM は見出しが先） |
+| 画像 | 16:9、角 = `--nf-shape-card`（Base 12px・Moss 8px・Ocean 24px） |
+| 画像 → 分類 | `--nf-space-component-m` |
+| 分類 → 見出し | `--nf-space-component-xs` |
+| 見出し → 本文 | `--nf-space-component-xs` × 2 |
+| 文字の色 | 地の色を継ぐ（`color: inherit`）。分類 = `on-surface-variant` |
+| 並べる余白 | 列 `--nf-space-xs`・行 `--nf-size-card-plain-row-gap`（Base・Ocean = `--nf-space-s`、Moss = `--nf-space-m`）。画像の有無で同じ |
+
+<Preview code={plainCode + plainGridCode}>
+  <SampleCards variant="plain" count={6} />
+</Preview>
+
+画像なし
+
+<Preview code={plainNoMediaCode}>
+  <SampleCards variant="plain" count={6} media={false} />
+</Preview>
+
+<DoDont
+  do="plain の一覧は、カードの間をカードの中より広く空ける。"
+  dont="plain のカードの間を、見出しと本文の間と同じ狭さで並べる。"
+/>
 
 ### 状態
 
-| 状態 | 表示 | Motion |
-|---|---|---|
-| 通常 | 高さ level0 | — |
-| hover（リンク付き） | 浮上して level1、見出しに下線 | `surface` |
-| hover の解除 | level0 に戻る | `settle` |
-| フォーカス | カード全体に 2px の outline | — |
-| リンクなし | 動かない | — |
+| 状態 | `standard` | `plain` | Motion |
+|---|---|---|---|
+| 通常 | 高さ level0 | 面・影なし | — |
+| hover（リンク付き） | 浮上して level1、見出しに下線 | 見出しに下線、画像に `surface-on-fill` 8% を重ねる。動かない | `surface` |
+| hover の解除 | level0 に戻る | 重ねた色を消す | `settle` |
+| フォーカス | カード全体に 2px の outline | 画像と文字を囲む 2px の outline（offset = `--nf-space-component-s`、角 = `--nf-shape-card`） | — |
+| リンクなし | 動かない | 動かない | — |
+| `prefers-reduced-motion` | 移動距離 0、100ms | 100ms（移動なし） | — |
+
+`plain` の hover = `@media (hover: hover)` の中だけ。
 
 <Preview code={staticCode}>
   <div style={{ maxWidth: 320 }}>
@@ -125,7 +188,7 @@ export const staticCode = `
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'standard'` | Theme の既定 | 見た目 |
+| `variant` | `'standard' \| 'plain'` | Theme の既定 | 見た目（[バリアント](#バリアント)） |
 | `title` | `ReactNode` | — | 見出し |
 | `href` | `string` | — | リンク先。指定でカード全体がリンク |
 | `linkRender` | `ReactElement` | — | ルーターのリンク（`<RouterLink to="…" />`） |
@@ -140,7 +203,7 @@ export const staticCode = `
 |---|---|---|
 | リンク | 見出しの中の `<a>` 1つ。`::after` でカード全体に広げる。名前 = 見出し | 2.4.4・4.1.2 |
 | 読み上げ順 | 見出し → 分類 → 本文 → 画像（DOM 順）。画面上は画像 → 分類 → 見出し → 本文 | 1.3.2 |
-| フォーカスの表示 | リンクにフォーカスがあるとき、カード全体に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
+| フォーカスの表示 | リンクにフォーカスがあるとき、カード全体に 2px の outline（`--nf-color-focus-ring`、offset 2px）。`plain` = 画像と文字の外形、offset `--nf-space-component-s` | 2.4.7 |
 | 文字と面 | 見出し・本文 = `surface-on-fill` × `surface-fill` 7:1 以上。分類 = `on-surface-variant` 4.5:1 以上 | 1.4.3 |
 
 | 使う側 | 定義 |
@@ -148,3 +211,5 @@ export const staticCode = `
 | 画像 | 装飾は `alt=""` |
 | 見出しのレベル | ページの階層に合わせて `headingLevel` を指定 |
 | リンク付きカードの中身 | 別のリンク・ボタンを置かない |
+| `plain` の地 | `surface` 系の地に置く |
+| `plain` の並べる余白 | 列 `--nf-space-xs`・行 `--nf-size-card-plain-row-gap` 以上 |
