@@ -11,8 +11,12 @@
       "$description": "Viewport width left beside the drawer (drawer width = min(size.drawer-width, 100vw - drawer-edge))."
     },
     "menu-button-min-width": {
-      "$value": "8.5em",
-      "$description": "Minimum width of the menu / close button with menu=\"always\" (em = the label's font size). Both buttons share it so the icon stays in place."
+      "$value": "7.75em",
+      "$description": "Minimum width of the menu / close button with menu=\"always\" (em = the label's font size). Both buttons share it so the icon stays in place. Just under the natural width of the closed button (icon + メニュー): closed, the content sits in the middle (it shows in a round shape such as Ocean's ellipse)."
+    },
+    "menu-button-icon-size": {
+      "$value": "{dimension.48}",
+      "$description": "Width and height of the menu / close button with menuButton=\"icon\" (48 × 48, the icon only). Same as the label button's height."
     }
   }
 }

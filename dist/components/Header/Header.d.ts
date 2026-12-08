@@ -4,6 +4,8 @@ import { NavigationProps } from '../Navigation';
 export type HeaderVariant = 'standard' | 'ocean';
 /** responsive = navigation in the bar from pc, in a drawer below it. always = menu button at every width, full-screen menu. */
 export type HeaderMenu = 'responsive' | 'always';
+/** label = icon + menuLabel. icon = the icon only (48 × 48px, corners from shape.menu-button, named by menuLabel / closeLabel). */
+export type HeaderMenuButton = 'label' | 'icon';
 declare module '../../themes/defineTheme' {
     interface ThemeComponentVariants {
         Header: HeaderVariant;
@@ -20,6 +22,8 @@ export interface HeaderProps {
     navigation?: ReactElement<NavigationProps>;
     /** Where the navigation goes. Default: responsive. */
     menu?: HeaderMenu;
+    /** Menu and close buttons: icon + label, or the icon only. Default: label. */
+    menuButton?: HeaderMenuButton;
     /** Extra controls at the end of the bar (search, language). */
     actions?: ReactNode;
     /** Controls at the end of the drawer / full-screen menu, e.g. a CTA button. Activating one closes the menu. */
@@ -33,4 +37,4 @@ export interface HeaderProps {
     className?: string;
 }
 /** Site header: logo + navigation. The navigation moves into a drawer below pc, or into a full-screen menu (menu="always"). */
-export declare function Header({ variant, material, logo, navigation, menu, actions, drawerActions, skipTo, skipLabel, menuLabel, closeLabel, className, }: HeaderProps): import('react').JSX.Element;
+export declare function Header({ variant, material, logo, navigation, menu, menuButton, actions, drawerActions, skipTo, skipLabel, menuLabel, closeLabel, className, }: HeaderProps): import('react').JSX.Element;

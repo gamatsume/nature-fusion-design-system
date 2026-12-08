@@ -838,6 +838,7 @@ export declare const tokens: {
         readonly button: "9999px";
         readonly inner: "4px";
         readonly drawer: "16px";
+        readonly "menu-button": "9999px";
     };
     readonly size: {
         readonly indicator: "3px";
@@ -859,6 +860,12 @@ export declare const tokens: {
         readonly "effect-afterglow": "200px";
         readonly "effect-reveal": "170px";
         readonly "effect-reveal-trail": "120px";
+        readonly "card-plain-row-gap": {
+            readonly sp: "32px";
+            readonly tablet: "32px";
+            readonly pc: "40px";
+            readonly wide: "40px";
+        };
     };
     readonly space: {
         readonly "4xs": "4px";
@@ -1081,7 +1088,8 @@ export declare const tokens: {
     readonly header: {
         readonly height: "64px";
         readonly "drawer-edge": "48px";
-        readonly "menu-button-min-width": "8.5em";
+        readonly "menu-button-min-width": "7.75em";
+        readonly "menu-button-icon-size": "48px";
     };
     readonly sheet: {
         readonly width: "400px";
@@ -1501,6 +1509,7 @@ export declare const themeTokens: {
             readonly control: "6px";
             readonly button: "6px";
             readonly drawer: "8px";
+            readonly "menu-button": "6px";
         };
         readonly size: {
             readonly "control-xs": "24px";
@@ -1512,6 +1521,7 @@ export declare const themeTokens: {
             readonly "icon-s": "14px";
             readonly "icon-m": "16px";
             readonly "icon-l": "20px";
+            readonly "card-plain-row-gap": "24px";
         };
         readonly space: {
             readonly "4xs": "2px";
@@ -1778,6 +1788,7 @@ export declare const themeTokens: {
             readonly "corner-l": "24px";
             readonly card: "24px";
             readonly drawer: "24px";
+            readonly "menu-button": "50%";
         };
         readonly typescale: {
             readonly headline: {
@@ -2037,6 +2048,7 @@ export declare const vars: {
         readonly button: "var(--nf-shape-button)";
         readonly inner: "var(--nf-shape-inner)";
         readonly drawer: "var(--nf-shape-drawer)";
+        readonly "menu-button": "var(--nf-shape-menu-button)";
     };
     readonly size: {
         readonly indicator: "var(--nf-size-indicator)";
@@ -2058,6 +2070,7 @@ export declare const vars: {
         readonly "effect-afterglow": "var(--nf-size-effect-afterglow)";
         readonly "effect-reveal": "var(--nf-size-effect-reveal)";
         readonly "effect-reveal-trail": "var(--nf-size-effect-reveal-trail)";
+        readonly "card-plain-row-gap": "var(--nf-size-card-plain-row-gap)";
     };
     readonly space: {
         readonly "4xs": "var(--nf-space-4xs)";
@@ -2196,6 +2209,7 @@ export declare const vars: {
         readonly height: "var(--nf-header-height)";
         readonly "drawer-edge": "var(--nf-header-drawer-edge)";
         readonly "menu-button-min-width": "var(--nf-header-menu-button-min-width)";
+        readonly "menu-button-icon-size": "var(--nf-header-menu-button-icon-size)";
     };
     readonly sheet: {
         readonly width: "var(--nf-sheet-width)";
@@ -4024,6 +4038,15 @@ export declare const tailwindTokens: readonly [{
         readonly base: "16px";
         readonly moss: "8px";
         readonly ocean: "24px";
+    };
+}, {
+    readonly name: "--radius-nf-menu-button";
+    readonly source: "--nf-shape-menu-button";
+    readonly token: "shape.menu-button";
+    readonly values: {
+        readonly base: "9999px";
+        readonly moss: "6px";
+        readonly ocean: "50%";
     };
 }, {
     readonly name: "--shadow-nf-level0";

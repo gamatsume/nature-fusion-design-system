@@ -372,6 +372,7 @@
   --nf-shape-button: var(--nf-ref-radius-9999);
   --nf-shape-inner: var(--nf-ref-radius-4);
   --nf-shape-drawer: var(--nf-ref-radius-16);
+  --nf-shape-menu-button: var(--nf-ref-radius-9999);
   --nf-size-indicator: 3px;
   --nf-component-indicator: 3px;
   --nf-size-control-xs: var(--nf-ref-dimension-36);
@@ -403,6 +404,7 @@
   --nf-component-effect-reveal: 170px;
   --nf-size-effect-reveal-trail: 120px;
   --nf-component-effect-reveal-trail: 120px;
+  --nf-size-card-plain-row-gap: var(--nf-ref-dimension-32);
   --nf-space-4xs: var(--nf-ref-dimension-4);
   --nf-spacing-4xs: var(--nf-ref-dimension-4);
   --nf-space-3xs: var(--nf-ref-dimension-8);
@@ -502,7 +504,8 @@
   --nf-dialog-width-l: var(--nf-ref-dimension-800);
   --nf-header-height: var(--nf-ref-dimension-64);
   --nf-header-drawer-edge: var(--nf-ref-dimension-48);
-  --nf-header-menu-button-min-width: 8.5em;
+  --nf-header-menu-button-min-width: 7.75em;
+  --nf-header-menu-button-icon-size: var(--nf-ref-dimension-48);
   --nf-sheet-width: var(--nf-ref-dimension-400);
   --nf-sheet-edge: var(--nf-ref-dimension-48);
   --nf-sheet-bottom-max-width: var(--nf-ref-dimension-800);
@@ -766,6 +769,7 @@
   :root {
     --nf-grid-columns: 12;
     --nf-grid-margin: var(--nf-ref-dimension-40);
+    --nf-size-card-plain-row-gap: var(--nf-ref-dimension-40);
     --nf-space-s: var(--nf-ref-dimension-40);
     --nf-spacing-s: var(--nf-ref-dimension-40);
     --nf-space-m: var(--nf-ref-dimension-64);
@@ -879,6 +883,7 @@
   --nf-shape-control: var(--nf-ref-radius-8);
   --nf-shape-button: var(--nf-ref-radius-9999);
   --nf-shape-drawer: var(--nf-ref-radius-16);
+  --nf-shape-menu-button: var(--nf-ref-radius-9999);
   --nf-size-control-xs: var(--nf-ref-dimension-36);
   --nf-size-control-s: var(--nf-ref-dimension-36);
   --nf-component-control-s: var(--nf-ref-dimension-36);
@@ -891,6 +896,7 @@
   --nf-size-icon-s: var(--nf-ref-dimension-16);
   --nf-size-icon-m: var(--nf-ref-dimension-20);
   --nf-size-icon-l: var(--nf-ref-dimension-24);
+  --nf-size-card-plain-row-gap: var(--nf-ref-dimension-32);
   --nf-space-4xs: var(--nf-ref-dimension-4);
   --nf-spacing-4xs: var(--nf-ref-dimension-4);
   --nf-space-3xs: var(--nf-ref-dimension-8);
@@ -991,6 +997,7 @@
   [data-theme="base"] {
     --nf-grid-columns: 12;
     --nf-grid-margin: var(--nf-ref-dimension-40);
+    --nf-size-card-plain-row-gap: var(--nf-ref-dimension-40);
     --nf-space-s: var(--nf-ref-dimension-40);
     --nf-spacing-s: var(--nf-ref-dimension-40);
     --nf-space-m: var(--nf-ref-dimension-64);
@@ -1467,6 +1474,7 @@
   --nf-shape-control: var(--nf-ref-radius-6);
   --nf-shape-button: var(--nf-ref-radius-6);
   --nf-shape-drawer: var(--nf-ref-radius-8);
+  --nf-shape-menu-button: var(--nf-ref-radius-6);
   --nf-size-control-xs: var(--nf-ref-dimension-24);
   --nf-size-control-s: var(--nf-ref-dimension-28);
   --nf-component-control-s: var(--nf-ref-dimension-28);
@@ -1479,6 +1487,7 @@
   --nf-size-icon-s: var(--nf-ref-dimension-14);
   --nf-size-icon-m: var(--nf-ref-dimension-16);
   --nf-size-icon-l: var(--nf-ref-dimension-20);
+  --nf-size-card-plain-row-gap: var(--nf-ref-dimension-24);
   --nf-space-4xs: var(--nf-ref-dimension-2);
   --nf-spacing-4xs: var(--nf-ref-dimension-2);
   --nf-space-3xs: var(--nf-ref-dimension-4);
@@ -2032,6 +2041,7 @@
   --nf-shape-control: var(--nf-ref-radius-8);
   --nf-shape-button: var(--nf-ref-radius-9999);
   --nf-shape-drawer: var(--nf-ref-radius-24);
+  --nf-shape-menu-button: 50%;
   --nf-size-control-xs: var(--nf-ref-dimension-36);
   --nf-size-control-s: var(--nf-ref-dimension-36);
   --nf-component-control-s: var(--nf-ref-dimension-36);
@@ -2044,6 +2054,7 @@
   --nf-size-icon-s: var(--nf-ref-dimension-16);
   --nf-size-icon-m: var(--nf-ref-dimension-20);
   --nf-size-icon-l: var(--nf-ref-dimension-24);
+  --nf-size-card-plain-row-gap: var(--nf-ref-dimension-32);
   --nf-space-4xs: var(--nf-ref-dimension-4);
   --nf-spacing-4xs: var(--nf-ref-dimension-4);
   --nf-space-3xs: var(--nf-ref-dimension-8);
@@ -2146,6 +2157,7 @@
     --nf-grid-columns: 12;
     --nf-grid-gutter: var(--nf-ref-dimension-40);
     --nf-grid-margin: var(--nf-ref-dimension-84);
+    --nf-size-card-plain-row-gap: var(--nf-ref-dimension-40);
     --nf-space-s: var(--nf-ref-dimension-40);
     --nf-spacing-s: var(--nf-ref-dimension-40);
     --nf-space-m: var(--nf-ref-dimension-64);

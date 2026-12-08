@@ -163,6 +163,7 @@
   --radius-nf-button: var(--nf-shape-button);
   --radius-nf-inner: var(--nf-shape-inner);
   --radius-nf-drawer: var(--nf-shape-drawer);
+  --radius-nf-menu-button: var(--nf-shape-menu-button);
 
   /* shadow */
   --shadow-nf-level0: var(--nf-elevation-level0);

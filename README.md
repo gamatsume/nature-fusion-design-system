@@ -101,6 +101,18 @@ import { Button, TextField, vars } from '@nature-fusion/design-system';
 
 Tailwind CSS v4：`@import "@nature-fusion/design-system/tailwind.css";`（名前はすべて `nf-`。サイトの Guides → Tailwind で使う）
 
+## AI で使う
+
+| 配布物 | 中身 |
+|---|---|
+| `AGENTS.md` | 使う側のリポジトリの規則（直下に写す） |
+| `skills/use-nfds/` | 使う側の `.claude/skills/use-nfds/` に写すスキル |
+| `ai/DESIGN.<theme>.md` | Theme ごとの YAML の頭（CSS 変数名と実値）と規則 |
+| `npx nfds-lint src` | 生の色・余白と角丸の px・`--nf-ref-*`・`transition: all`・囲いのない `:hover` の検出 |
+| サイトの `/llms.txt`・`/llms-full.txt` | 入口の一覧・全文（https://nature-fusion-design-system.ga-matsu-me.workers.dev/llms.txt） |
+
+生成：`npm run ai:docs`（tokens・`ai/themes.json`・部品のページ・`src/index.ts` から）。確認：`npm run check:ai-docs`。
+
 ## リリース
 
 1. main にコミット（未コミットの変更があると `release:dist` は止まる）

@@ -24,9 +24,16 @@
     "./tailwind.css": "./dist/tailwind.css",
     "./styles.css": "./dist/index.css"
   },
+  "bin": {
+    "nfds-lint": "./bin/nfds-lint.mjs"
+  },
   "files": [
     "dist",
-    "tokens"
+    "tokens",
+    "ai",
+    "skills",
+    "bin",
+    "AGENTS.md"
   ],
   "sideEffects": [
     "**/*.css"

@@ -848,7 +848,8 @@ var e = {
 		control: "8px",
 		button: "9999px",
 		inner: "4px",
-		drawer: "16px"
+		drawer: "16px",
+		"menu-button": "9999px"
 	},
 	size: {
 		indicator: "3px",
@@ -869,7 +870,13 @@ var e = {
 		"effect-glow": "280px",
 		"effect-afterglow": "200px",
 		"effect-reveal": "170px",
-		"effect-reveal-trail": "120px"
+		"effect-reveal-trail": "120px",
+		"card-plain-row-gap": {
+			sp: "32px",
+			tablet: "32px",
+			pc: "40px",
+			wide: "40px"
+		}
 	},
 	space: {
 		"4xs": "4px",
@@ -1088,7 +1095,8 @@ var e = {
 	header: {
 		height: "64px",
 		"drawer-edge": "48px",
-		"menu-button-min-width": "8.5em"
+		"menu-button-min-width": "7.75em",
+		"menu-button-icon-size": "48px"
 	},
 	sheet: {
 		width: "400px",
@@ -1483,7 +1491,8 @@ var e = {
 			card: "8px",
 			control: "6px",
 			button: "6px",
-			drawer: "8px"
+			drawer: "8px",
+			"menu-button": "6px"
 		},
 		size: {
 			"control-xs": "24px",
@@ -1494,7 +1503,8 @@ var e = {
 			"icon-xs": "12px",
 			"icon-s": "14px",
 			"icon-m": "16px",
-			"icon-l": "20px"
+			"icon-l": "20px",
+			"card-plain-row-gap": "24px"
 		},
 		space: {
 			"4xs": "2px",
@@ -1742,7 +1752,8 @@ var e = {
 			"corner-m": "16px",
 			"corner-l": "24px",
 			card: "24px",
-			drawer: "24px"
+			drawer: "24px",
+			"menu-button": "50%"
 		},
 		typescale: {
 			headline: {
@@ -1976,7 +1987,8 @@ var e = {
 		control: "var(--nf-shape-control)",
 		button: "var(--nf-shape-button)",
 		inner: "var(--nf-shape-inner)",
-		drawer: "var(--nf-shape-drawer)"
+		drawer: "var(--nf-shape-drawer)",
+		"menu-button": "var(--nf-shape-menu-button)"
 	},
 	size: {
 		indicator: "var(--nf-size-indicator)",
@@ -1997,7 +2009,8 @@ var e = {
 		"effect-glow": "var(--nf-size-effect-glow)",
 		"effect-afterglow": "var(--nf-size-effect-afterglow)",
 		"effect-reveal": "var(--nf-size-effect-reveal)",
-		"effect-reveal-trail": "var(--nf-size-effect-reveal-trail)"
+		"effect-reveal-trail": "var(--nf-size-effect-reveal-trail)",
+		"card-plain-row-gap": "var(--nf-size-card-plain-row-gap)"
 	},
 	space: {
 		"4xs": "var(--nf-space-4xs)",
@@ -2131,7 +2144,8 @@ var e = {
 	header: {
 		height: "var(--nf-header-height)",
 		"drawer-edge": "var(--nf-header-drawer-edge)",
-		"menu-button-min-width": "var(--nf-header-menu-button-min-width)"
+		"menu-button-min-width": "var(--nf-header-menu-button-min-width)",
+		"menu-button-icon-size": "var(--nf-header-menu-button-icon-size)"
 	},
 	sheet: {
 		width: "var(--nf-sheet-width)",
@@ -4098,6 +4112,16 @@ var e = {
 			base: "16px",
 			moss: "8px",
 			ocean: "24px"
+		}
+	},
+	{
+		name: "--radius-nf-menu-button",
+		source: "--nf-shape-menu-button",
+		token: "shape.menu-button",
+		values: {
+			base: "9999px",
+			moss: "6px",
+			ocean: "50%"
 		}
 	},
 	{
