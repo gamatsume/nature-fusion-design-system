@@ -14,6 +14,13 @@
 ## Unreleased
 
 ### 追加
+- Header の `menuButton`：`'icon'` = メニュー・閉じるボタンをアイコンだけの正方形に（48 × 48px、`--nf-header-menu-button-icon-size`。角 = `--nf-shape-menu-button`、Base・Ocean = 円）
+  - 名前 = `aria-label`（`menuLabel`・`closeLabel`）。`menu="always"` の閉じるボタンはメニューボタンと同じ位置・同じ大きさ
+  - 既定 = `'label'`（今までの「≡ メニュー」）。見た目の変更なし
+- Card の `variant="plain"`：枠線・面・影なし。余白と並び（画像 → 分類 → 見出し → 本文）でまとめる
+  - 画像の角 = `--nf-shape-card`。リンク付きの hover = 見出しの下線＋画像に `surface-on-fill` 8%（`@media (hover: hover)` の中だけ）。カードは動かない
+  - フォーカスの outline = 画像と文字の外形（offset `--nf-space-component-s`）。並べる余白 = 列 `--nf-space-xs`・行 `--nf-size-card-plain-row-gap`（新しいトークン。Base・Ocean = `space-s`、Moss = `space-m`）
+  - 既定 = `standard`。見た目の変更なし
 - サイトのトップの情景に写真の層（Ocean から。H-03 のザトウクジラ）
   - Theme のページの Ocean のカードにも同じ写真
   - PC：文字の側を `--nf-color-scene-sky` で沈める。タブレット・SP：写真は上の帯、文字はその下

@@ -632,6 +632,9 @@
     },
     "icon-l": {
       "$value": "{dimension.20}"
+    },
+    "card-plain-row-gap": {
+      "$value": "{space.m}"
     }
   },
   "light": {

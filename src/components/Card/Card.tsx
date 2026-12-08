@@ -3,7 +3,8 @@ import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
 import './Card.css';
 
-export type CardVariant = 'standard';
+/** standard = surface + border. plain = no border, fill or shadow; grouped by spacing. */
+export type CardVariant = 'standard' | 'plain';
 
 declare module '../../themes/defineTheme' {
   interface ThemeComponentVariants {

@@ -41,14 +41,47 @@
 .nf-card__link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 .nf-card[data-linked] { cursor: pointer; }
 @media (hover: hover) {
-  .nf-card[data-linked]:hover {
+  .nf-card[data-linked]:not([data-variant='plain']):hover {
     translate: 0 calc(-1 * var(--nf-motion-surface-distance));
     box-shadow: var(--nf-motion-surface-to);
     transition-duration: var(--nf-motion-surface-duration);
     transition-timing-function: var(--nf-motion-surface-easing);
   }
-  .nf-card[data-linked]:hover .nf-card__link { text-decoration: underline; text-underline-offset: 0.2em; }
+  .nf-card[data-linked]:not([data-variant='plain']):hover .nf-card__link { text-decoration: underline; text-underline-offset: 0.2em; }
 }
 .nf-card[data-linked]:has(.nf-card__link:focus-visible) {
   outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px;
+}
+
+/* plain: no border, fill or shadow. Grouped by spacing: media → meta → title → text, nearer than the next card */
+.nf-card[data-variant='plain'] {
+  overflow: visible; gap: var(--nf-space-component-m);
+  background: none; color: inherit;
+  border: 0; box-shadow: none;
+  /* the focus ring follows the media's corners */
+  border-radius: var(--nf-shape-card);
+}
+.nf-card[data-variant='plain'] .nf-card__media {
+  position: relative; border-radius: var(--nf-shape-card);
+}
+.nf-card[data-variant='plain'] .nf-card__body { gap: var(--nf-space-component-xs); padding: 0; }
+/* meta and title close together, the text a step further */
+.nf-card[data-variant='plain'] .nf-card__text { margin-top: var(--nf-space-component-xs); }
+/* focus: the ring stands off the image and the text (no surface to hug); stays inside the column gap */
+.nf-card[data-variant='plain'][data-linked]:has(.nf-card__link:focus-visible) { outline-offset: var(--nf-space-component-s); }
+.nf-card[data-variant='plain'] .nf-card__link { text-underline-offset: 0.2em; }
+/* hover (pointer devices only): no lift or shadow. The title underlined, a state layer (on-fill 8%) over the media */
+@media (hover: hover) {
+  .nf-card[data-variant='plain'][data-linked]:hover .nf-card__link { text-decoration: underline; }
+  .nf-card[data-variant='plain'] .nf-card__media::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent);
+    opacity: 0;
+    transition: opacity var(--nf-motion-settle-duration) var(--nf-motion-settle-easing);
+  }
+  .nf-card[data-variant='plain'][data-linked]:hover .nf-card__media::after {
+    opacity: 1;
+    transition-duration: var(--nf-motion-surface-duration);
+    transition-timing-function: var(--nf-motion-surface-easing);
+  }
 }

@@ -24,6 +24,7 @@ const meta = {
   argTypes: {
     variant: { control: 'inline-radio', options: [undefined, 'standard', 'ocean'] },
     menu: { control: 'inline-radio', options: ['responsive', 'always'] },
+    menuButton: { control: 'inline-radio', options: ['label', 'icon'] },
   },
 } satisfies Meta<typeof Header>;
 export default meta;
@@ -79,3 +80,15 @@ export const Stress = stressStory({
     ),
   ],
 });
+
+/** menuButton="icon": the menu and close buttons show the icon only (named by menuLabel / closeLabel). */
+export const MenuButtonIcon: Story = { args: { menuButton: 'icon' }, globals: { viewport: { value: 'sp' } } };
+export const MenuButtonIconOcean: Story = {
+  args: { variant: 'ocean', menuButton: 'icon' },
+  globals: { theme: 'ocean', viewport: { value: 'sp' } },
+};
+export const MenuButtonIconAlways: Story = { args: { ...MenuAlways.args, menuButton: 'icon' }, globals: { theme: 'ocean' } };
+export const MenuButtonIconAlwaysMoss: Story = {
+  args: { ...MenuAlways.args, variant: 'standard', menuButton: 'icon' },
+  globals: { theme: 'moss' },
+};
