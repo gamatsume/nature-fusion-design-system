@@ -9,12 +9,8 @@ import { TailwindTokenTable } from '../../docs/tailwind';
 
 ## 原則
 
-- ほかの道具からも、同じ名前で使う。Tailwind には `nf-` で始まる名前を足すだけで、既定のクラスは変えない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
-- 値はトークンから生成する（`src/tokens/tailwind.css`）。手で書いた値を混ぜない。
-
-### 問い
-
-- このクラスは、CSS 変数と同じ名前の値を指しているか。
+- ほかの道具からもトークンを[同じ名前](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)で使う。
+- 値はトークンから生成し、手で書いた値を混ぜない。
 
 | 項目 | 値 |
 |---|---|
@@ -206,7 +202,7 @@ Spacing と Size を [Dimension](/styles/dimension) にまとめた。CSS 変数
 | Moss | 12px → 8px |
 | Ocean | 12px → 20px |
 
-## 注意
+## 使うときに気をつけること
 
 | 項目 | 定義 |
 |---|---|

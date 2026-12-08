@@ -176,7 +176,7 @@ export function TopPage() {
       {/* numbers */}
       <section className="demo-section ws-numbers" aria-labelledby="ws-numbers-title">
         <div className="nf-container">
-          <Heading id="ws-numbers-title" label="Since 1998">数字で見る、28年の観測。</Heading>
+          <Heading id="ws-numbers-title">数字で見る、28年の観測。</Heading>
           <dl className="nf-grid ws-numbers__list">
             {[
               { n: '1,000', unit: 'km', label: '鯨の歌が届く距離' },
@@ -198,7 +198,7 @@ export function TopPage() {
       {/* listen: the signature section — a full-width spectrogram */}
       <section id="listen" className="demo-section ws-listen" aria-labelledby="ws-listen-title">
         <div className="nf-container">
-          <Heading id="ws-listen-title" label="Listen">千キロ先へ届く、低い歌。</Heading>
+          <Heading id="ws-listen-title">千キロ先へ届く、低い歌。</Heading>
           <p className="demo-lead ws-listen__lead nf-reveal">
             ザトウクジラの雄は、同じ旋律を何時間も繰り返して歌います。低いうなりから、一気に<span className="ws-nowrap">駆け上がり</span>、短く鳴いて、また沈む。
           </p>
@@ -257,7 +257,7 @@ export function TopPage() {
       <section id="whales" className="demo-section ws-whales" aria-labelledby="ws-whales-title">
         <div className="nf-container nf-grid">
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 ws-whales__text nf-reveal">
-            <SectionHeading className="demo-heading-inline" eyebrow="Whales this season" id="ws-whales-title" title={<>尾びれの模様で、<br /><span className="ws-nobr">一頭ずつ</span><span className="ws-nobr">名前を呼ぶ。</span></>} />
+            <SectionHeading className="demo-heading-inline" id="ws-whales-title" title={<>尾びれの模様で、<br /><span className="ws-nobr">一頭ずつ</span><span className="ws-nobr">名前を呼ぶ。</span></>} />
             <p>今シーズン、観測船が再会した鯨たち。</p>
             <p className="ws-more"><Link href={wsHref('whales')}>尾びれの図鑑</Link></p>
           </div>
@@ -323,7 +323,7 @@ export function TopPage() {
       <section id="letter" className="demo-section ws-letter" aria-labelledby="ws-letter-title">
         <div className="nf-container nf-grid">
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-5 nf-reveal">
-            <SectionHeading className="demo-heading-inline" eyebrow="Letter" id="ws-letter-title" title="海からの便り" />
+            <SectionHeading className="demo-heading-inline" id="ws-letter-title" title="海からの便り" />
             <p>鯨の目撃情報と、録れたての歌を月に一度。</p>
           </div>
           <LetterForm className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-7 ws-letter__form" />

@@ -19,7 +19,7 @@
 ### A 思想と一貫性（追跡可能性）
 - 何を見る：原則があるか。原則 → Style → アイコン → Effect → コンポーネント → Theme → デモ・アセットの各層に「どの原則から来たか」が書かれているか。
 - 3 点：原則が本文で書かれている（命題＋行動指針）。各分野の冒頭が上位の原則を参照している。
-- 4 点：各分野が原則 ID を参照している。分野ごとの原則がある。原則に自問の問い（IBM・Uber の型）が添えてある。
+- 4 点：各分野が原則 ID を参照している（ページの frontmatter `principles:`）。分野ごとの原則がある。原則は3つまでの短い規則で、値は表に1回だけ書かれている（問いの見出しは置かない：WRITING_RULES の R11）。
 - 5 点：原則 → 観察 → 言葉 → トークン → 部品の「翻訳の連鎖」が全層で実際に追える。
 - 根拠：[Apple 原則](https://developer.apple.com/jp/design/human-interface-guidelines/design-principles) / [Uber Motion](https://base.uber.com/6d2425e9f/p/116184-motion) / [Carbon Motion](https://carbondesignsystem.com/elements/motion/overview/)
 

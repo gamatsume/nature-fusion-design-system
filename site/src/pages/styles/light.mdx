@@ -8,14 +8,9 @@ import { PageHeader, LightTable, LightDirectionSample, ElevationTable } from '..
 
 ## 原則
 
-- Light は 光 → 影 → 動き の起点。向き・強さ・柔らかさは Theme の情景から決める（[原則 1](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)）。
-- 光の向きは Theme ごとに1つ。影・Effect・情景の絵（サイト）は、同じ向きの光を受ける。
-- 影は描かず、高さ × 光から計算する。部品は Elevation の段だけを指定し、影の色や向きを個別に書かない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
-
-### 問い
-
-- この影は、Elevation の段と光から計算したものか。色や向きを個別に書いていないか。
-- 光を描くもの（Effect・情景の絵）は、`--nf-light-angle` と同じ向きか。
+- Light は 光 → 影 → 動き の起点。向き・強さ・柔らかさは Theme の[情景の観察](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)から決める。
+- 光の向きは Theme ごとに1つ。影・Effect・情景の絵は同じ向きの光を受ける。
+- 影は描かず、高さと光から計算する。部品は Elevation の段だけをどの Theme でも[同じ名前](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)で指定する。
 
 ## Light
 

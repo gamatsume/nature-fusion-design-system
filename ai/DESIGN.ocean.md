@@ -324,6 +324,9 @@ rounded:
   drawer:
     var: "--nf-shape-drawer"
     value: "24px"
+  menu-button:
+    var: "--nf-shape-menu-button"
+    value: "50%"
 spacing:
   4xs:
     var: "--nf-space-4xs"

@@ -227,6 +227,7 @@ export const redirects: Record<string, string> = {
 /** Headings that moved or were renamed: `old path#id` → `new path#id` (or a page). Search is kept. */
 export const anchorRedirects: Record<string, string> = {
   '/styles/motion#light': '/styles/light#light',
+  '/guides/tailwind#注意': '/guides/tailwind#使うときに気をつけること',
   '/styles/motion#elevation': '/styles/light#elevation',
   '/styles/motion#prefers-reduced-motion': '/styles/motion#prefers-reduced-motion-と一時停止',
   // headings of Spacing and Size, now on Dimension (V2-01). A redirect keeps the hash, so the new path has the keys too.

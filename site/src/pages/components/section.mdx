@@ -24,9 +24,7 @@ export const spacingCode = `
 <Section
   id="visit"
   spacing="l"
-  eyebrow="見学"
   title="工房見学"
-  lead="月に二度、土曜の午後。"
   actions={<Link href="/visit">すべて見る</Link>}
 >
   …
@@ -38,9 +36,7 @@ export const mossCode = `
   id="care"
   number="02"
   spacing="l"
-  eyebrow="手入れ"
   title="苔の手入れ"
-  lead="朝の霧吹きと、半日の日差し。"
 >
   …
 </Section>
@@ -99,13 +95,13 @@ export const mossCode = `
 節が続くとき、節と節の間 = 上下の余白の和。値は画面幅で広がる（[Dimension](/styles/dimension#layout-space)）。
 
 <Preview code={spacingCode}>
-  <SectionSample sample="visit" spacing="l" number={false} actions />
+  <SectionSample sample="visit" spacing="l" number={false} actions titleOnly />
 </Preview>
 
 ### Moss の密度
 
 <Preview theme="moss" code={mossCode}>
-  <SectionSample sample="moss" spacing="l" />
+  <SectionSample sample="moss" spacing="l" titleOnly />
 </Preview>
 
 ### Props

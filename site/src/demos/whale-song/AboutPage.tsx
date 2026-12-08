@@ -102,7 +102,7 @@ export function AboutPage() {
       <section id="mission" className="demo-section ws-mission" aria-labelledby="ws-mission-title">
         <div className="nf-container nf-grid">
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
-            <Heading id="ws-mission-title" label="Mission">聴く、記す、返す。</Heading>
+            <Heading id="ws-mission-title">聴く、記す、返す。</Heading>
           </div>
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-mission__body nf-reveal">
             <p className="demo-lead">海の中の変化は、目に見えない。けれど、耳には届く。</p>
@@ -114,7 +114,7 @@ export function AboutPage() {
       <section id="history" className="demo-section ws-history" aria-labelledby="ws-history-title">
         <div className="nf-container nf-grid">
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
-            <Heading id="ws-history-title" label="History">28年の歩み</Heading>
+            <Heading id="ws-history-title">28年の歩み</Heading>
           </div>
           <ol className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-history__list nf-reveal">
             {history.map(([year, text]) => (
@@ -135,7 +135,6 @@ export function AboutPage() {
         </svg>
         <div className="nf-container nf-grid">
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-support__cta nf-reveal">
-            <p className="nf-section-heading__eyebrow">Support</p>
             <h2 id="ws-support-title" className="ws-support__title">一頭の歌を、<br />百年後の海へ。</h2>
             <p>月500円から、音響ブイ1基の1日分の観測を支えられます。</p>
             <div className="ws-support__actions">

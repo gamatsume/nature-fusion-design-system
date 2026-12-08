@@ -8,24 +8,9 @@ import { PageHeader, SpacingTable, ComponentSpacingTable, ComponentSizeTable, Co
 
 ## 原則
 
-- トークンは3層：primitive（`--nf-ref-*`）→ semantic（`--nf-*`）→ component（`--nf-<部品>-*`）。
-- 使う側（ページ・アプリ）は semantic を使う。component は、その部品の CSS の中だけで使う。
-- 例外：`--nf-header-height` は、sticky の Header の下に来るもの（ほかの部品・ページ）も参照してよい。
-- component に置くのは1つの部品だけの寸法。値 = Primitive（`{dimension.*}`）か生の値（em・端数・線と細部の px）。
-- 部品の動きの値（easing）も component に置いてよい。Theme ごとの使い分けは部品の CSS で行う。
-- component は semantic を参照しない。semantic は Theme が上書きし、部品の寸法は Theme で変えない。
-- Theme に合わせて変えたい寸法は、component ではなく `size-*` に置く。
-- トークンではない部品内の変数：`--nf-activity-grid-cell`・`--nf-media-fit` など。部品の CSS の中で状態ごとに切り替える。
-- 生の値は1本の段（`--nf-ref-dimension-*`）にまとめる。使うのは意味の名前（`space`・`size`、部品の CSS では component も）で、生の値は直接使わない。
-- 余白は段の名前で指定する（`4xs`〜`4xl`）。値は画面幅で広がり、名前は変わらない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
-- ページの余白（`space-*`）と部品の中の余白（`space-component-*`）を混ぜない。部品の中は画面幅で変えない。
-- 部品どうしで共有する寸法と、Theme が上書きする寸法は `size-*` にする。生の値は下の例外の表と component に限る。
-
-### 問い
-
-- この値は、余白か、寸法か。
-- この余白は、ページの余白か、部品の中の余白か。
-- この寸法は、ほかの部品と共有するか（しない → component）。Theme が上書きするか。
+- トークンは3層（primitive → semantic → component）。ページとアプリは semantic を使い、生の値は[例外](#例外)と component に限る。
+- 余白は[段の名前](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)で指定する。ページの余白と部品の中の余白を混ぜない。
+- 部品どうしで共有する寸法は Size、1つの部品だけの寸法は Component に置く。
 
 ## Primitive
 
@@ -37,9 +22,13 @@ import { PageHeader, SpacingTable, ComponentSpacingTable, ComponentSizeTable, Co
 
 ## Layout space
 
+ページの余白。値は画面幅で広がり、名前（`4xs`〜`4xl`）は変わらない。
+
 <SpacingTable />
 
 ## Component space
+
+部品の中の余白。画面幅で変えない。
 
 <ComponentSpacingTable />
 
@@ -52,6 +41,14 @@ import { PageHeader, SpacingTable, ComponentSpacingTable, ComponentSizeTable, Co
 ## Component
 
 <ComponentTokenTable />
+
+| 項目 | 規則 |
+|---|---|
+| 置くもの | 1つの部品だけの寸法と動きの値（easing）。Theme ごとの使い分けは部品の CSS |
+| 値 | Primitive（`{dimension.*}`）か生の値（em・端数・線と細部の px）。semantic は参照しない |
+| 使う場所 | その部品の CSS の中だけ。例外：`--nf-header-height` は sticky の Header の下に来るもの（ほかの部品・ページ）も参照してよい |
+| Theme で変えたい寸法 | component ではなく `size-*` |
+| トークンにしない変数 | `--nf-activity-grid-cell`・`--nf-media-fit` など。部品の CSS の中で状態ごとに切り替える |
 
 ## 例外
 

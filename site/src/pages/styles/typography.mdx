@@ -8,15 +8,8 @@ import { PageHeader, TypescaleSamples, TypescaleTable, ThemeTypescaleSamples, Th
 
 ## 原則
 
-- 文字は役割の段で選ぶ（display・headline・title・body・label）。サイズを px で指定しない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
-- 書体は Montserrat と Noto Sans JP の1組。段の値は Theme が上書きし、段の名前は変えない。
-- Theme にしかない段（Moss の `display-xl`・`headline-sm`・`title-xl`・`title-sm`・`body-xs`・`label-xs`）は、ほかの Theme では隣の段と同じ値。
-- 太さは 400・500・600・700 の4段。既定は本文 400・ラベル 500・見出し 700。
-- 600 = Moss の headline・headline-sm・title-md・title-sm。部品の中の強調にも使う（Panel・Stat・Table・Prose）。
-
-### 問い
-
-- この文字は、どの役割の段か。段にない大きさや太さを作っていないか。
+- 文字は[役割の段](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)で選び、サイズを px で指定しない。
+- 書体は1組。段の値は Theme が上書きし、段の名前は変えない。
 
 ## Font family
 
@@ -40,6 +33,8 @@ import { PageHeader, TypescaleSamples, TypescaleTable, ThemeTypescaleSamples, Th
 
 ### Moss の段
 
+Moss にしかない段（`display-xl`・`headline-sm`・`title-xl`・`title-sm`・`body-xs`・`label-xs`）は、ほかの Theme では隣の段と同じ値。
+
 <ThemeTypescaleSamples theme="moss" />
 
 <ThemeTypescaleTable theme="moss" />
@@ -50,7 +45,7 @@ import { PageHeader, TypescaleSamples, TypescaleTable, ThemeTypescaleSamples, Th
 |---|---|---|
 | `--nf-font-weight-regular` | 400 | 本文 |
 | `--nf-font-weight-medium` | 500 | ラベル |
-| `--nf-font-weight-semibold` | 600 | 小見出し |
+| `--nf-font-weight-semibold` | 600 | 小見出し・Moss の headline・headline-sm・title-md・title-sm・部品の中の強調（Panel・Stat・Table・Prose） |
 | `--nf-font-weight-bold` | 700 | 見出し・現在のページ（Navigation）・Footer の列見出し |
 
 ## Letter spacing

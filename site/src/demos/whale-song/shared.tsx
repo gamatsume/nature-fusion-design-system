@@ -31,13 +31,13 @@ export const pages: { page: WsPage; slug: string; label: string; title: string }
 /** Page of a router path (unknown sub-paths fall back to the top). */
 export const pageOf = (path: string): WsPage => pages.find((p) => p.slug && path === `${WS_ROOT}/${p.slug}`)?.page ?? 'top';
 
-/** Section heading: small English label + Japanese title. */
-export function Heading({ id, label, children, more, lead }: { id: string; label: string; children: ReactNode; more?: ReactNode; lead?: ReactNode }) {
+/** Section heading: Japanese title, with a small English label only when the title does not name the topic. */
+export function Heading({ id, label, children, more, lead }: { id: string; label?: string; children: ReactNode; more?: ReactNode; lead?: ReactNode }) {
   return <SectionHeading className="demo-heading nf-reveal" id={id} eyebrow={label} title={children} actions={more} lead={lead} />;
 }
 
 /** Top of a sub-page: the deep sea of the top page's Hero (light shafts, a fainter Effect), then a wide placeholder image (21:9, SP 4:3). */
-export function PageIntro({ label, title, lead, scene, seed, caption }: { label: string; title: ReactNode; lead: ReactNode; scene: DemoScene; seed?: number; caption: string }) {
+export function PageIntro({ label, title, lead, scene, seed, caption }: { label?: string; title: ReactNode; lead: ReactNode; scene: DemoScene; seed?: number; caption: string }) {
   return (
     <>
       <Hero className="ws-intro" variant="ocean" eyebrow={label} title={title} lead={lead} effect={<ThemeEffect />} />

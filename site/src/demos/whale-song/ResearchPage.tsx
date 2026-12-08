@@ -42,7 +42,7 @@ export function ResearchPage() {
       <PageIntro
         label="Research"
         title="聴いて、見分けて、追いかける。"
-        lead="耳で聴き、尾びれで見分け、海の上で追いかける。三つの研究で、鯨の暮らしと海の変化を記録しています。"
+        lead="三つの研究で、鯨の暮らしと海の変化を記録しています。"
         scene="buoy"
         caption="仮の図：夜明け前の調査船から、水中マイクを海へ下ろす"
       />
@@ -74,7 +74,7 @@ export function ResearchPage() {
       <section id="papers" className="demo-section ws-papers" aria-labelledby="ws-papers-title">
         <div className="nf-container nf-grid">
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
-            <Heading id="ws-papers-title" label="Papers">論文と報告</Heading>
+            <Heading id="ws-papers-title">論文と報告</Heading>
           </div>
           <ul className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 demo-news ws-papers__list nf-reveal">
             {papers.map((p) => (

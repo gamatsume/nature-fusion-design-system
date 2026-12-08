@@ -805,7 +805,8 @@ export const tokens = {
     "control": "8px",
     "button": "9999px",
     "inner": "4px",
-    "drawer": "16px"
+    "drawer": "16px",
+    "menu-button": "9999px"
   },
   "size": {
     "indicator": "3px",
@@ -1049,7 +1050,7 @@ export const tokens = {
   "header": {
     "height": "64px",
     "drawer-edge": "48px",
-    "menu-button-min-width": "8.5em"
+    "menu-button-min-width": "7.75em"
   },
   "sheet": {
     "width": "400px",
@@ -1469,7 +1470,8 @@ export const themeTokens = {
       "card": "8px",
       "control": "6px",
       "button": "6px",
-      "drawer": "8px"
+      "drawer": "8px",
+      "menu-button": "6px"
     },
     "size": {
       "control-xs": "24px",
@@ -1746,7 +1748,8 @@ export const themeTokens = {
       "corner-m": "16px",
       "corner-l": "24px",
       "card": "24px",
-      "drawer": "24px"
+      "drawer": "24px",
+      "menu-button": "50%"
     },
     "typescale": {
       "headline": {
@@ -2006,7 +2009,8 @@ export const vars = {
     "control": "var(--nf-shape-control)",
     "button": "var(--nf-shape-button)",
     "inner": "var(--nf-shape-inner)",
-    "drawer": "var(--nf-shape-drawer)"
+    "drawer": "var(--nf-shape-drawer)",
+    "menu-button": "var(--nf-shape-menu-button)"
   },
   "size": {
     "indicator": "var(--nf-size-indicator)",
@@ -4141,6 +4145,16 @@ export const tailwindTokens = [
       "base": "16px",
       "moss": "8px",
       "ocean": "24px"
+    }
+  },
+  {
+    "name": "--radius-nf-menu-button",
+    "source": "--nf-shape-menu-button",
+    "token": "shape.menu-button",
+    "values": {
+      "base": "9999px",
+      "moss": "6px",
+      "ocean": "50%"
     }
   },
   {

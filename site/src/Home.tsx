@@ -102,9 +102,6 @@ export function Home() {
       <section className="home-scene" aria-labelledby="home-thesis">
         <ThemeScene theme={theme.name} />
         <div className="home-container home-scene__text">
-          <p className="home-scene__en" lang="en">
-            Nature, fused into design
-          </p>
           <h1 id="home-thesis" className="home-scene__title">
             <span>自然を、</span>
             <span>Designに</span>

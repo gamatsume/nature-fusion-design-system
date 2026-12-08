@@ -38,7 +38,6 @@ export function WhalesPage() {
   return (
     <>
       <PageIntro
-        label="Fluke catalog"
         title="尾びれの図鑑"
         lead="尾びれの裏の模様は、一頭ごとに違い、一生変わらない。観測船が再会した鯨を、名前で紹介します。"
         scene="fluke"
@@ -48,7 +47,7 @@ export function WhalesPage() {
 
       <section id="catalog" className="demo-section ws-catalog" aria-labelledby="ws-catalog-title">
         <div className="nf-container">
-          <Heading id="ws-catalog-title" label="By sea" lead={`登録 1,240頭のうち、今季に再会した${whales.length}頭`}>
+          <Heading id="ws-catalog-title" lead={`登録 1,240頭のうち、今季に再会した${whales.length}頭`}>
             海域で探す
           </Heading>
           <Tabs

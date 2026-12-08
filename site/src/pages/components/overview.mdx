@@ -9,13 +9,8 @@ import { PageHeader, StatusBadge } from '../../docs';
 ## 原則
 
 - 振る舞いとアクセシビリティは [Base UI](https://base-ui.com) に任せる。独自の ARIA は Base UI が持たないものだけ。
-- 見た目はセマンティックトークン（`--nf-*`）と、その部品だけの寸法（[component](/styles/dimension#component)：`--nf-<部品>-*`）で描く。生の値とプリミティブ（`--nf-ref-*`）は使わない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
-- 状態は Base UI の `data-*` 属性で書く。hover・pressed は面に文字の色（`on-fill`）を重ねる（state layer）。
-
-### 問い
-
-- この部品は、Theme と Mode を変えても、トークンの名前だけで正しく見えるか。
-- Base UI がすでに持つ振る舞いを、作り直していないか。
+- 見た目はどの Theme でも[同じ名前](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)のセマンティックトークンと、[部品だけの寸法](/styles/dimension#component)（`--nf-<部品>-*`）で描く。生の値とプリミティブ（`--nf-ref-*`）は使わない。
+- 状態は Base UI の `data-*` 属性で書く。hover・pressed = state layer（面に重ねる半透明の層、値は各部品のページ）。
 
 ## インストール
 

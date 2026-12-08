@@ -95,12 +95,12 @@ const motions: { name: MotionName; ja: string; use: string }[] = [
   { name: 'current', ja: '潮流', use: 'つなぐ（位置）' },
 ];
 
-function Block({ id, title, lead, children }: { id: string; title: string; lead: string; children: ReactNode }) {
+function Block({ id, title, lead, children }: { id: string; title: string; lead?: string; children: ReactNode }) {
   return (
     <section className="hd-block nf-reveal" id={id} aria-labelledby={`${id}-title`}>
       <div className="hd-block__head">
         <h3 className="hd-block__title" id={`${id}-title`}>{title}</h3>
-        <p className="hd-block__lead">{lead}</p>
+        {lead && <p className="hd-block__lead">{lead}</p>}
       </div>
       {children}
     </section>
@@ -380,7 +380,7 @@ export default function Hidamari() {
           <div className="hd-body" style={{ '--nf-anchor-nav-top': 'var(--nf-header-height)' } as CSSProperties}>
             <AnchorNav items={toc} title="見本帖" label="見本帖の目次" className="hd-toc" />
             <div className="hd-sections">
-              <Section id="observe" number="01" eyebrow="観察" title="見たものから、はじめる。" lead="情景を1〜2文で書き、そこから言葉を取り出す。">
+              <Section id="observe" number="01" eyebrow="観察" title="見たものから、はじめる。">
                 <ol className="hd-observe">
                   {observations.map((o, i) => (
                     <li key={o.scene} className="hd-observe__item nf-reveal" style={{ '--hd-i': i } as CSSProperties}>
@@ -398,7 +398,7 @@ export default function Hidamari() {
                 </ol>
               </Section>
 
-              <Section id="words" number="02" eyebrow="言葉（Style）" title="言葉は、値になる。" lead="色・文字・Dimension・光・動き。値は Theme と Mode で変わり、名前は変わらない。">
+              <Section id="words" number="02" eyebrow="言葉（Style）" title="言葉は、値になる。">
                 <div className="hd-words">
                   <Block id="color" title="色" lead="紺桔梗を基準に、役割で名付ける。面と文字は組で使う。">
                     <ul className="hd-swatches">
@@ -410,7 +410,7 @@ export default function Hidamari() {
                       ))}
                     </ul>
                   </Block>
-                  <Block id="type" title="文字" lead="大きな見出しと小さなラベルの差で、静けさをつくる。">
+                  <Block id="type" title="文字">
                     <ul className="hd-type">
                       {typeScale.map((t) => (
                         <li key={t.token} className="hd-type__row" style={{ '--hd-size': `var(--nf-typescale-${t.token}-size)`, '--hd-lh': `var(--nf-typescale-${t.token}-line-height)` } as CSSProperties}>
@@ -447,7 +447,7 @@ export default function Hidamari() {
                       </p>
                     </div>
                   </Block>
-                  <Block id="motion" title="動き" lead="水と空気の振る舞いから、5つの名前。">
+                  <Block id="motion" title="動き">
                     <MotionLanes />
                   </Block>
                 </div>
@@ -458,7 +458,6 @@ export default function Hidamari() {
                 number="03"
                 eyebrow="Effect"
                 title="光が、指先を追う。"
-                lead="光と動きの値で、情景の現象を本文の後ろに足す。"
                 actions={
                   <ToggleButtonGroup aria-label="Effect の時間帯" value={effectMode} onValueChange={(v) => v.length && setEffectMode(v)}>
                     <ToggleButton value="light" size="s">昼</ToggleButton>
@@ -469,11 +468,11 @@ export default function Hidamari() {
                 <EffectStage mode={effectMode[0] === 'dark' ? 'dark' : 'light'} />
               </Section>
 
-              <Section id="parts" number="04" eyebrow="部品" title="名前だけで、組む。" lead="Style と Effect の名前だけで組んだ部品。">
+              <Section id="parts" number="04" eyebrow="部品" title="名前だけで、組む。">
                 <PartsGallery />
               </Section>
 
-              <Section id="themes" number="05" eyebrow="Theme" title="同じ名前、ちがう情景。" lead="情景ごとに値を差し替える。部品とトークンの名前は共通。">
+              <Section id="themes" number="05" eyebrow="Theme" title="同じ名前、ちがう情景。">
                 <div className="nf-reveal">
                   <Tabs
                     aria-label="Theme"
@@ -483,7 +482,7 @@ export default function Hidamari() {
                 </div>
               </Section>
 
-              <Section id="demos" number="06" eyebrow="デモ" title="情景を、サイトで。" lead="Theme ごとに1つのサイト。">
+              <Section id="demos" number="06" eyebrow="デモ" title="情景を、サイトで。">
                 <ul className="hd-demos">
                   {demoLinks.map((d) => (
                     <li key={d.slug} className="nf-reveal">

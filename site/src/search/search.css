@@ -28,13 +28,22 @@
 @media (min-width: 1024px) and (pointer: coarse) {
   .site-search__trigger::before { content: ''; position: absolute; inset: -4px; }
 }
-/* SP / tablet: 44px, before the menu button */
+/* SP / tablet: 44px, right next to the menu button (both at the right edge, same height).
+   ~ not +: the Dialog's hidden portal anchor sits between the two buttons.
+   The menu button's pull cancels the header gap (site.css .site-header: space-s; 320–359: space-component-l) down to space-component-s. */
 @media (max-width: 1023px) {
   .site-search__trigger {
     width: 44px; height: 44px; margin-left: auto;
-    border: 1px solid var(--site-border);
+    border: 1px solid var(--site-border); border-radius: var(--nf-shape-menu-button);
   }
-  .site-search__trigger + .site-menu-button { margin-left: 0; }
+  .site-search__trigger ~ .site-menu-button {
+    --site-search-pull: var(--nf-space-s);
+    display: inline-flex; align-items: center; min-height: 44px;
+    margin-left: calc(var(--nf-space-component-s) - var(--site-search-pull));
+  }
+}
+@media (max-width: 359px) {
+  .site-search__trigger ~ .site-menu-button { --site-search-pull: var(--nf-space-component-l); }
 }
 
 /* dialog: fixed to the upper part of the screen and grows downward only (the field stays under the finger) */

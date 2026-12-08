@@ -455,7 +455,7 @@ const colorGroups: Record<string, ColorRow[]> = {
     { role: 'focus-ring', use: '`:focus-visible` の outline' },
   ],
   action: [
-    { role: 'primary', use: 'Primary ボタン・選択中の状態' },
+    { role: 'primary', use: 'Primary ボタン・選択中の状態。Base = 紺桔梗 #211E55' },
     { role: 'primary-container', use: '弱い強調の面（お知らせ・バッジ）' },
     { role: 'secondary', use: 'primary に次ぐ強調・イラストの補助色' },
     { role: 'secondary-container', use: 'タグ（分類・状態）' },
@@ -1004,6 +1004,7 @@ const shapeUse: Record<string, string> = {
   card: 'カード状の枠（Card・Panel）',
   control: '入力欄・セレクト・Pager・AppHeader のリンク',
   button: 'Button',
+  'menu-button': 'サイトの帯（Header・このサイトのヘッダー）のメニュー・閉じるボタン、pc 未満の検索ボタン。値は button と同じ（Ocean は 50%：楕円）',
   inner: '枠の中の小片（Tag・チェックボックス・表・棒）',
   drawer: '画面の端から出る面（Header のドロワー・Sheet）の、ページ側の角。= corner-l',
 };

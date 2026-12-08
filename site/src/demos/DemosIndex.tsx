@@ -301,7 +301,7 @@ export function DemosIndex() {
   return (
     <>
       <PageHeader title="Demos" lead="Theme ごとのサイト・ダッシュボードのサンプル。" meta={routeMeta['/demos']} />
-      {/* field principles: same block as the .mdx pages (h2「原則」+ list, h3「問い」+ list) */}
+      {/* field principles: same block as the .mdx pages (h2「原則」+ list) */}
       <div className="doc-heading-row" data-level="h2">
         <h2 id="原則" className="doc-heading">
           原則
@@ -309,19 +309,11 @@ export function DemosIndex() {
       </div>
       <ul>
         <li>
-          デモは、1つの Theme の情景を1つのサイトで通して見せる（<RouterLink to={principleLinks[1]}>原則 1</RouterLink>）。
+          デモは1つの Theme の<RouterLink to={principleLinks[1]}>情景</RouterLink>を1つのサイトで通して見せる。
         </li>
         <li>
-          部品と Effect はライブラリのものを使う。デモの CSS に許すのは、装飾とレイアウトの例外だけ（<RouterLink to={principleLinks[2]}>原則 2</RouterLink>）。
+          部品と Effect はライブラリのものを<RouterLink to={principleLinks[2]}>同じ名前</RouterLink>のまま使う。デモの CSS に許すのは装飾とレイアウトの例外だけ。
         </li>
-      </ul>
-      <div className="doc-heading-row" data-level="h3">
-        <h3 id="問い" className="doc-heading">
-          問い
-        </h3>
-      </div>
-      <ul>
-        <li>このデモから、Theme の情景が伝わるか。</li>
       </ul>
       <ul className="demo-index">
         {demos.map((d) => (

@@ -8,19 +8,17 @@ import { PageHeader, ShapeTable, PrimitiveTable, PrimitiveNote } from '../../doc
 
 ## 原則
 
-- 角丸は役割で選ぶ（card・control・button・inner）。数値で選ばない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
-- 外側ほど角を大きく、内側ほど小さく：card 12 > control 8 > inner 4（Base の値）。button は全丸で、この順の例外。
-- Moss は card 8 > control 6 > inner 4、button 6。
-- Ocean は card 24 > control 8 > inner 4。
-- 画面の端から出る面（Header のドロワー・Sheet）のページ側の角 = drawer = corner-l。
-
-### 問い
-
-- この角丸は、外側の面から内側の部品へ小さくなる順に合っているか。
+- 角丸は[役割の名前](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)で選び、数値で選ばない。
+- 外側の面ほど角を大きく、内側ほど小さくする。button は全丸で、この順の例外。
 
 ## Corner
 
 <ShapeTable />
+
+| Theme | 上の表（Base）と違う値 |
+|---|---|
+| Ocean | corner-m 16・corner-l 24・card 24・menu-button 50%（楕円） |
+| Moss | corner-s 4・corner-m 6・corner-l 8・card 8・control 6・button 6 |
 
 影は [Light](/styles/light#elevation) の Elevation。
 

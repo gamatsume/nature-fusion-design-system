@@ -202,7 +202,7 @@ export function ToursPage({ hash }: { hash: string }) {
           <span key={t.value} id={t.value} className="ws-anchor" />
         ))}
         <div className="nf-container">
-          <Heading id="ws-watching-title" label="Seas">三つの海</Heading>
+          <Heading id="ws-watching-title">三つの海</Heading>
           <div className="nf-reveal">
             <Tabs
               aria-label="海域"
@@ -242,7 +242,7 @@ export function ToursPage({ hash }: { hash: string }) {
       <section id="reserve" className="demo-section ws-reserve" aria-labelledby="ws-reserve-title">
         <div className="nf-container nf-grid">
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
-            <SectionHeading className="demo-heading-inline" eyebrow="Booking" id="ws-reserve-title" title="乗船を予約" />
+            <SectionHeading className="demo-heading-inline" id="ws-reserve-title" title="乗船を予約" />
             <p>乗船の詳細は、出航の7日前までにメールでお送りします。</p>
           </div>
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-reserve__col">

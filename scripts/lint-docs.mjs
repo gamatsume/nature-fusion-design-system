@@ -1,10 +1,11 @@
-// Mechanical checks for WRITING_RULES.md. Judgement calls (R1–R10) are left to the doc-checker agent.
+// Mechanical checks for WRITING_RULES.md. Judgement calls (R1–R11) are left to the doc-checker agent.
 //
 // Exception areas (WRITING_RULES.md「例外の場所」):
 //   narrative  frontmatter `voice: narrative` (only NARRATIVE_PAGES) → R2 / R5 / R6 not flagged
 //   rationale  on Theme・Effect・Motion・Material pages: inside <ObservationNote>…</ObservationNote> or the section under a「由来」heading;
 //              the section under a「原則」heading on a Style page or a field overview;
 //              the section under a「根拠」heading on a component page → R2 not flagged
+// Headings: no「問い」and no question headings (R11), everywhere.
 // AI-ish copy (A1 virtue words, A2 more than two「ではなく」per page) is a warning everywhere.
 // Outside them every rule applies. The cases in lint-docs-cases.mjs run first (inside / outside each area).
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -95,6 +96,7 @@ export function lintSource(file, src) {
         const depth = h[1].length;
         if (rationaleDepth && depth <= rationaleDepth) rationaleDepth = 0;
         if ((isOrigin && h[2] === '由来') || (isStyle && h[2] === '原則') || (isComponent && h[2] === '根拠')) rationaleDepth = depth;
+        if (h[2] === '問い' || /[？?]$/.test(h[2])) report('error', n, 'R11 問いの見出し（使う人に向けた名前に）', raw);
       }
     }
     const rationale = (isOrigin && inNote) || rationaleDepth > 0;

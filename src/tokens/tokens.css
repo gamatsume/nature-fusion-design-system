@@ -372,6 +372,7 @@
   --nf-shape-button: var(--nf-ref-radius-9999);
   --nf-shape-inner: var(--nf-ref-radius-4);
   --nf-shape-drawer: var(--nf-ref-radius-16);
+  --nf-shape-menu-button: var(--nf-ref-radius-9999);
   --nf-size-indicator: 3px;
   --nf-component-indicator: 3px;
   --nf-size-control-xs: var(--nf-ref-dimension-36);
@@ -502,7 +503,7 @@
   --nf-dialog-width-l: var(--nf-ref-dimension-800);
   --nf-header-height: var(--nf-ref-dimension-64);
   --nf-header-drawer-edge: var(--nf-ref-dimension-48);
-  --nf-header-menu-button-min-width: 8.5em;
+  --nf-header-menu-button-min-width: 7.75em;
   --nf-sheet-width: var(--nf-ref-dimension-400);
   --nf-sheet-edge: var(--nf-ref-dimension-48);
   --nf-sheet-bottom-max-width: var(--nf-ref-dimension-800);
@@ -879,6 +880,7 @@
   --nf-shape-control: var(--nf-ref-radius-8);
   --nf-shape-button: var(--nf-ref-radius-9999);
   --nf-shape-drawer: var(--nf-ref-radius-16);
+  --nf-shape-menu-button: var(--nf-ref-radius-9999);
   --nf-size-control-xs: var(--nf-ref-dimension-36);
   --nf-size-control-s: var(--nf-ref-dimension-36);
   --nf-component-control-s: var(--nf-ref-dimension-36);
@@ -1467,6 +1469,7 @@
   --nf-shape-control: var(--nf-ref-radius-6);
   --nf-shape-button: var(--nf-ref-radius-6);
   --nf-shape-drawer: var(--nf-ref-radius-8);
+  --nf-shape-menu-button: var(--nf-ref-radius-6);
   --nf-size-control-xs: var(--nf-ref-dimension-24);
   --nf-size-control-s: var(--nf-ref-dimension-28);
   --nf-component-control-s: var(--nf-ref-dimension-28);
@@ -2032,6 +2035,7 @@
   --nf-shape-control: var(--nf-ref-radius-8);
   --nf-shape-button: var(--nf-ref-radius-9999);
   --nf-shape-drawer: var(--nf-ref-radius-24);
+  --nf-shape-menu-button: 50%;
   --nf-size-control-xs: var(--nf-ref-dimension-36);
   --nf-size-control-s: var(--nf-ref-dimension-36);
   --nf-component-control-s: var(--nf-ref-dimension-36);

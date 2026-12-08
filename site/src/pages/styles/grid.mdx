@@ -8,20 +8,20 @@ import { PageHeader, GridTable, GridDemo, PrimitiveTable, PrimitiveNote } from '
 
 ## 原則
 
-- 配置は列の数（`nf-col-span-*`）で指定し、px の幅で指定しない（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
-- 列・溝・余白・最大幅は Theme が決める。Base は 4 / 8 / 12 列・最大 1200px（[原則 1](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)）。
-- Ocean は Base と同じ列で最大 1440px。Moss は 1 / 2 / 3 / 6 列・最大 1600px。
-
-### 問い
-
-- この配置は、列の数で書けるか。
-- この Theme の列と最大幅は、情景から説明できるか。
+- 配置はどの Theme でも[同じ名前](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)の列のクラスで指定し、px の幅で指定しない。
+- 列・溝・余白・最大幅は、Theme が[情景の観察](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)から決める。
 
 <GridDemo />
 
 ## トークン
 
 <GridTable />
+
+| Theme | 列（SP / tablet / pc） | 最大幅 |
+|---|---|---|
+| Base | 4 / 8 / 12 | 1200px |
+| Ocean | 4 / 8 / 12 | 1440px |
+| Moss | 1 / 2 / 3（wide 6） | 1600px |
 
 ## クラス
 

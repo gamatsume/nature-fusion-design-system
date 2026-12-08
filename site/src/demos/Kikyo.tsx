@@ -43,8 +43,8 @@ function Mark({ className }: { className?: string }) {
 }
 
 
-/** Section heading: small Japanese label + title. */
-function Heading({ id, label, children, more }: { id: string; label: string; children: ReactNode; more?: ReactNode }) {
+/** Section heading: title, with a small Japanese label only when the title does not name the topic. */
+function Heading({ id, label, children, more }: { id: string; label?: string; children: ReactNode; more?: ReactNode }) {
   return (
     <SectionHeading className="demo-heading nf-reveal" id={id} eyebrow={label} title={children} actions={more} />
   );
@@ -342,7 +342,6 @@ export default function Kikyo() {
           <section className="demo-section kikyo-intro" aria-labelledby="kikyo-intro-title">
             <div className="nf-container nf-grid">
               <div className="kikyo-intro__head nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-3 nf-reveal">
-                <p className="nf-section-heading__eyebrow">はじめに</p>
                 <h2 id="kikyo-intro-title" className="kikyo-intro__title">
                   道具は、<br />季節とともに育つ。
                 </h2>
@@ -397,7 +396,7 @@ export default function Kikyo() {
             <span id="tools-nuno" className="kikyo-anchor" />
             <span id="tools-ki" className="kikyo-anchor" />
             <div className="nf-container">
-              <Heading id="kikyo-tools-title" label="道具" more={<Link href="#tools">すべての道具（128）</Link>}>
+              <Heading id="kikyo-tools-title" more={<Link href="#tools">すべての道具（128）</Link>}>
                 定番の道具
               </Heading>
               <div className="nf-reveal">
@@ -420,7 +419,7 @@ export default function Kikyo() {
           {/* promise */}
           <section className="demo-section kikyo-promise" aria-labelledby="kikyo-promise-title">
             <div className="nf-container">
-              <Heading id="kikyo-promise-title" label="約束">桔梗の約束</Heading>
+              <Heading id="kikyo-promise-title">桔梗の約束</Heading>
               <ul className="nf-grid kikyo-promise__list">
                 {[
                   { n: '37', unit: 'の工房', text: '産地の工房と直接つくる。顔の見える分だけ、ていねいに。' },
@@ -443,8 +442,7 @@ export default function Kikyo() {
           <section id="seasons" className="demo-section kikyo-seasons" data-season={season} aria-labelledby="kikyo-seasons-title">
             <div className="nf-container nf-grid">
               <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 kikyo-seasons__text nf-reveal">
-                <SectionHeading className="demo-heading-inline" eyebrow="工房の四季" id="kikyo-seasons-title" title={<>窯の火も、藍の甕も、<br />季節で表情を変える。</>} />
-                <p>工房の一年を、季節ごとに。</p>
+                <SectionHeading className="demo-heading-inline" id="kikyo-seasons-title" title={<>窯の火も、藍の甕も、<br />季節で表情を変える。</>} />
               </div>
               <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 nf-reveal">
                 <Carousel label="工房の四季" index={season} onIndexChange={setSeason}>
@@ -507,7 +505,7 @@ export default function Kikyo() {
             </div>
             <div className="nf-container kikyo-visit__inner">
               <div className="kikyo-visit__panel nf-reveal">
-                <SectionHeading className="demo-heading-inline" eyebrow="工房見学" id="kikyo-visit-title" title="つくる場所を、訪ねる。" />
+                <SectionHeading className="demo-heading-inline" id="kikyo-visit-title" title="つくる場所を、訪ねる。" />
                 <p>信楽・徳島・飛騨の3つの工房で、毎週土曜に見学を受け付けています。ろくろ体験つきの回もあります。</p>
                 <Button aria-haspopup="dialog" onClick={() => setVisitOpen(true)}>見学を予約する</Button>
               </div>
@@ -544,7 +542,7 @@ export default function Kikyo() {
             <div className="nf-container nf-grid">
               <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-6 nf-reveal">
                 <Mark className="kikyo-letter__mark" />
-                <SectionHeading className="demo-heading-inline" eyebrow="季節のたより" id="kikyo-letter-title" title="月に一度、工房から。" />
+                <SectionHeading className="demo-heading-inline" id="kikyo-letter-title" title="月に一度、工房から。" />
                 <p>新しい道具と、工房の便りをお届けします。</p>
                 <p className="kikyo-letter__past">
                   <Link href="#journal">これまでのたより</Link>

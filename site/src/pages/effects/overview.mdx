@@ -8,16 +8,9 @@ import { PageHeader } from '../../docs';
 
 ## 原則
 
-- Effect は2層。機能のプリミティブ（`pointerFollow` など）と、自然の名前を付けた表現（`Noctiluca` など）を分ける（[原則 1](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)）。
-- Effect は装飾。状態の意味を持たせず、本文と操作を妨げない（[共通ルール](#共通ルール)）。
-- 動きを減らす設定・タッチ端末・一時停止では出さない（無効）。
-- 色と Motion は名前で受け取る（色のロール・Motion の名前）（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
-- 光を描く Effect は、向きと強さを [Light](/styles/light#向き) から受け取る。
-
-### 問い
-
-- この表現は、どの自然の現象から来たか。観察ノートに書けるか。
-- Effect を消しても、ページの意味と操作は変わらないか。
+- Effect は2層：機能のプリミティブと、[観察した現象](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)の名前を付けた表現。
+- Effect は装飾。状態の意味を持たせず、消してもページの意味と操作は変わらない。
+- 色・Motion・光はトークンと[同じ名前](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)で受け取る。
 
 ## 構成
 
@@ -79,6 +72,7 @@ import { ThemeEffect } from '@nature-fusion/design-system/effects';
 | 停止 | 止まっているときと画面外では描画しない |
 | 動き | Motion トークンの duration で追従の遅れ・寿命を決める |
 | 色 | セマンティックカラーのロール名で指定（`effectColorRoles`）。生の色は受け取らない |
+| 光 | 光を描く Effect は、向き・強さを `--nf-light-angle`・`--nf-light-intensity` から受け取る（[Light](/styles/light#向き)） |
 | 光 | 点滅は1秒に3回まで（WCAG 2.3.1） |
 | 見本 | `demo` = 仮のポインタが動く。`still` = 静止した1フレーム（動きを減らす設定でも表示） |
 | コントラストの計算 | 各層の最大の不透明度を重ねた色で計算。半径 3px 未満の点は数えない |

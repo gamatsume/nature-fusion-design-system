@@ -9,14 +9,8 @@ import { SceneColorTable } from '../../docs/material';
 
 ## 原則
 
-- 色は役割で呼ぶ。面の `fill` と文字の `on-fill` を同じロールの対で使い、対のコントラストは 7:1 以上（`data` は 4.5:1）（[原則 2](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)）。
-- 値は情景から決める。基準色は紺桔梗 #211E55、パレットの段は明度 L\*（[原則 1](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)）。
-- Effect の色は装飾専用。状態の意味を持たせない。
-
-### 問い
-
-- この色は、役割の名前で呼べるか。`fill` と `on-fill` は同じロールの対か。
-- Effect の色に、状態の意味を持たせていないか。
+- 色は[役割の名前](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)で呼び、面と文字は同じロールの対で使う。
+- 値は[情景の観察](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)から決める。
 
 ## Semantic colors
 
@@ -92,6 +86,6 @@ Theme ごとの上書きは [Themes](/themes/overview)。
 
 <PrimitiveNote />
 
-`--nf-ref-color-{palette}-{tone}`。右上の点 = セマンティックカラーで使用中のトーン。
+`--nf-ref-color-{palette}-{tone}`（tone = 明度 L\*）。右上の点 = セマンティックカラーで使用中のトーン。
 
 <ColorPaletteGrid />

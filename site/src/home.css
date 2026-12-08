@@ -54,14 +54,9 @@
 
 /* ---------- thesis ---------- */
 .home-scene__text p { margin: 0; }
-.home-scene__en {
-  color: var(--site-muted);
-  font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-font-weight-medium);
-  letter-spacing: var(--nf-letter-spacing-wider);
-}
 .site-main .home-scene__title {
   max-width: 7em;
-  margin: var(--nf-space-xs) 0 0;
+  margin: 0;
   font-size: var(--home-title-size);
   font-weight: var(--nf-font-weight-regular);
   line-height: var(--nf-typescale-display-md-line-height);

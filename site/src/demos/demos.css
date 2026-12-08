@@ -256,7 +256,6 @@
 /* promise: the brand color as a band (dark: the indigo stays deep) */
 .kikyo-promise { --kikyo-band: var(--nf-color-primary-fill); --kikyo-on-band: var(--nf-color-primary-on-fill); background: var(--kikyo-band); color: var(--kikyo-on-band); }
 [data-mode='dark'] .kikyo-promise { --kikyo-band: var(--nf-color-primary-container-fill); --kikyo-on-band: var(--nf-color-primary-container-on-fill); }
-.kikyo-promise .nf-section-heading__eyebrow { color: inherit; opacity: 0.8; }
 .kikyo-promise .demo-heading { margin-bottom: var(--nf-space-m); }
 .kikyo-promise__list { row-gap: var(--nf-space-s); }
 .kikyo-promise__item { padding-top: var(--nf-space-2xs); border-top: 1px solid color-mix(in srgb, var(--kikyo-on-band) 32%, transparent); }

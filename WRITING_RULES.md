@@ -27,10 +27,11 @@ R2 の補足：用途（いつ・どこで使うか）は理由ではなく定�
 | R8 | 準備中は「準備中」だけ。予定の説明を書かない | カラーパレットとセマンティックカラーを定義予定です。 | 準備中 |
 | R9 | 内部メモを書かない — 出典（M3 等）・算出方法・内部データ形式・制作上の都合 | M3 のカラーロール。値は `{ light, dark }`（Figma Variables のモードと 1:1）。 | （削除） |
 | R10 | 使う人・見る人に要らないことを書かない — 制作の体制（担当・AI の役割・レビューの手順）、画像の作り方、リンクも中身もない出典の言及。例外の場所でも外さない（R9 の外れる例外の場所でも、リンクのない出典の括弧は書かない） | 制作は役割ごとに別の AI が担当する。 | （削除） |
+| R11 | 見出しは、NFDS を使う人に向けた名前にする。問いを見出しにしない（lint エラー） | ### 問い／どの観察から来たか？ | 作るときにすること／部品を使うとき |
 
 ## 声
 
-画面に出る一行（見出し・空の状態・エラー・404）の声。規則は R1〜R10 のまま、声だけを足す。
+画面に出る一行（見出し・空の状態・エラー・404）の声。規則は R1〜R11 のまま、声だけを足す。
 
 | 声 | 定義 | NG | OK |
 |---|---|---|---|
@@ -81,7 +82,7 @@ R2 の補足：用途（いつ・どこで使うか）は理由ではなく定�
 |---|---|---|---|
 | About・原則のページ | MDX の frontmatter `voice: narrative`。置けるページ = `principles/about.mdx`・`principles/overview.mdx`（`scripts/lint-docs.mjs` の `NARRATIVE_PAGES`）。ほかのページに置くと lint のエラー | R2・R9（根拠・出典を書いてよい）、R5（です・ます可）、R6 | R1・R3・R4・R7・R8・R10 |
 | 観察ノート（由来） | Theme・Effect・Motion・Material のページ（`themes/*.mdx`・`effects/*.mdx`・`styles/motion.mdx`・`styles/material.mdx`）の `<ObservationNote>` の中、または見出し「由来」の節（次の同じ階層以上の見出しまで） | R2・R9（由来・根拠・出典を書いてよい） | R5（常体）・R6・R10 ほか |
-| 分野の原則 | Style・アイコンのページ（`styles/*.mdx`・`icons.mdx`）と、Effects・Components・Dashboard・Themes の overview、Assets（`assets/logo.mdx`）、Guidelines（`guides/*.mdx`）の見出し「原則」の節（中の「問い」を含む）。Demos の原則は `site/src/demos/DemosIndex.tsx`（lint の対象外） | R2・R9 | R5・R6・R10 ほか |
+| 分野の原則 | Style・アイコンのページ（`styles/*.mdx`・`icons.mdx`）と、Effects・Components・Dashboard・Themes の overview、Assets（`assets/logo.mdx`）、Guidelines（`guides/*.mdx`）の見出し「原則」の節。Demos の原則は `site/src/demos/DemosIndex.tsx`（lint の対象外） | R2・R9 | R5・R6・R10 ほか |
 | 部品ページの根拠 | 部品ページ（`components/*.mdx`・`dashboard/*.mdx`。overview を除く）の見出し「根拠」の節。「由来：」の行 = `` 値 ← [出典「言葉」](/…#obs-…) → `--nf-…` ``（1〜2項目。既定の Theme（components = Base、dashboard = Moss）と違う値は前に Theme 名。`check:pages` で検査） | R2・R9（根拠・参考にした DS の URL を書いてよい） | R5・R6・R10 ほか |
 
 ```mdx
@@ -127,9 +128,33 @@ voice: narrative
 | 参照のページ | 既定（Style・部品・Effect・Theme・ガイドなど） | 区切り：上に線と余白、小さい字のラベル（概要／使い方／アクセシビリティなど） | ブロックの題 |
 | 読み物のページ | `<div className="doc-prose">` で包むページ：原則・About・Accessibility・変更履歴 | 題：上に線と余白 xl、大きい見出し | 小見出し |
 
+## 見出しの組
+
+眉（見出しの上の小さいラベル）・見出し・リード（見出しの下の1文）の組。デモ（`site/src/demos`）も同じ。
+
+| 場所 | 置くもの |
+|---|---|
+| ページの頭（PageHeader・Hero） | 眉・見出し・リードの組は1ページに1つまで |
+| 節（h2・h3・Section・Section Heading） | 見出しだけ。リードは見出しと本文で分からないときだけ |
+| 眉 | 見出しにない情報（節の主題の名前・番号・シリーズ名）があるときだけ。見出しの訳・飾りにしない |
+| リード・サブコピー | 見出しと本文の1文目を繰り返さない。要る事実は本文へ |
+
+## 原則の節
+
+「分野の原則」と同じ場所（Style・アイコンのページ、Effects・Components・Dashboard・Themes の overview、Assets、Guidelines、Demos）の見出し「原則」。
+
+| 項目 | 規則 |
+|---|---|
+| 数 | 箇条書き3つまで |
+| 1項目 | 規則を短い1文で。値・トークン名は原則に書かず、表のある節に1回だけ書く。回数そのものが規則のもの（例：1ページに1回）は原則に書いてよい |
+| 原則へのリンク | 原則の考えを指す語（「同じ名前」「観察から」など）に付ける。ほかのもの（トークン・表・部品）を名指す語には付けない。「（原則 2）」の括弧にしない |
+| 続く見出し | 置かない（「問い」は R11） |
+
 ## 禁止表現（`npm run lint:docs` で検出）
 
 `クリックすると` `できます` `しやすく` `なっています` `ことができ` `しましょう` `してください` `〜です。` `〜ます。` `予定です` `ここにまとめ`
+
+見出し：「問い」と、「？」「?」で終わる見出し（R11。例外の場所でも検出）。
 
 警告（エラーにしない）：徳の言葉（A1）、1ページ3回以上の「ではなく」「というより」（A2）。
 
@@ -137,5 +162,5 @@ voice: narrative
 
 ## チェック
 
-1. `npm run lint:docs` — 機械チェック（禁止表現、リード文の長さ、文の長さ、`voice: narrative` の置き場所）。最初に例外の内外の検出を自己テスト
-2. `doc-checker` エージェント — R1〜R10 の判定（機械で拾えないもの）。例外の場所は同じ判定で外す
+1. `npm run lint:docs` — 機械チェック（禁止表現、問いの見出し、リード文の長さ、文の長さ、`voice: narrative` の置き場所）。最初に例外の内外の検出を自己テスト
+2. `doc-checker` エージェント — R1〜R11 の判定（機械で拾えないもの）。例外の場所は同じ判定で外す

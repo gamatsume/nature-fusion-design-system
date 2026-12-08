@@ -48,6 +48,12 @@ export const cases = [
   { name: 'Style の原則の内：根拠', file: 'site/src/pages/styles/color.mdx', src: '## 原則\n\n明度をそろえると対比を予測しやすくなる。\n', expect: [] },
   { name: 'Style 以外の「原則」：根拠', file: 'site/src/pages/components/button.mdx', src: '## 原則\n\n明度をそろえると対比を予測しやすくなる。\n', expect: ['R2'] },
 
+  // headings for the reader (R11): no「問い」, no question headings — also inside the exception areas
+  { name: '見出し「問い」', file: 'site/src/pages/styles/color.mdx', src: '## 原則\n\n- 色は役割で呼ぶ。\n\n### 問い\n\n- 役割で呼べるか。\n', expect: ['R11'] },
+  { name: '問いの見出し（narrative の内）', file: 'site/src/pages/principles/overview.mdx', src: '---\nvoice: narrative\n---\n\n### どの観察から来たか？\n', expect: ['R11'] },
+  { name: '見出しでない問いの文', file: 'site/src/pages/components/dialog.mdx', src: '表の題は「削除しますか？」。\n', expect: [] },
+  { name: '使う人に向けた見出し', file: 'site/src/pages/principles/accessibility.mdx', src: '### 部品を使うとき\n', expect: [] },
+
   // AI-ish copy (WRITING_RULES.md「AIっぽさ（文）」): warnings
   { name: '徳の言葉', file: 'site/src/pages/components/button.mdx', src: 'シームレスな操作。\n', expect: ['A1'] },
   { name: '徳の言葉：引用の UI 文は対象外', file: 'site/src/pages/components/button.mdx', src: '「シームレス」と書かない。\n', expect: [] },

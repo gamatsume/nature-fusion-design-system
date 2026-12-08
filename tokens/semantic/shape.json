@@ -38,6 +38,10 @@
     "drawer": {
       "$value": "{shape.corner-l}",
       "$description": "Corners of a surface coming in from a screen edge, on the page side (Header drawer, Sheet). = corner-l."
+    },
+    "menu-button": {
+      "$value": "{shape.button}",
+      "$description": "Menu / close buttons of a site bar (Header, the docs site header) and the search button beside them below pc. = button; a Theme may give the bar its own shape."
     }
   }
 }
