@@ -14,6 +14,19 @@
 ## Unreleased
 
 ### 追加
+- Theme `stone`（[Stone](/themes/stone)：乾いた庭の灰色の石。light / dark）
+  - 色 = 無彩色の gray・white・black だけ。状態 = アイコンの形・文字・濃さで区別
+  - 余白 = 全段で、ほかの Theme のいちばん広い値以上。角 4px、Effect なし
+  - `outline-variant` = 地とのコントラスト比が light・dark とも約 1.4（light 85・dark 15）
+  - 新しいトークン。既定 = 今の値で、Base・Moss・Ocean の見た目は変わらない
+    - 線：`--nf-size-line-surface`・`--nf-size-line-rule`（1px。Stone = 0）
+    - 面：`--nf-color-card-fill`・`--nf-color-outline-disabled`・`--nf-color-*-container-icon`
+    - 入力欄：`--nf-size-field-error-icon`（エラー文の記号）・`--nf-size-control-focus-offset`
+    - Header・Footer：`--nf-size-header-*`・`--nf-size-footer-link-column-min`
+    - Card：`--nf-size-card-padding`（Stone = 24px）。primitive に `--nf-ref-dimension-96`
+    - Banner：`--nf-size-banner-stack-gap`（縦に並べた間。既定 0、Stone = `space-4xs`）
+    - Calendar：`--nf-size-calendar-error-dot-hole`（error の点の穴。既定 0% = 塗り、Stone = 45% = 輪）
+  - Footer の上と著作権表示の上の線も `--nf-size-line-rule`（Stone = 0）
 - Header の `menuButton`：`'icon'` = メニュー・閉じるボタンをアイコンだけの正方形に（48 × 48px、`--nf-header-menu-button-icon-size`。角 = `--nf-shape-menu-button`、Base・Ocean = 円）
   - 名前 = `aria-label`（`menuLabel`・`closeLabel`）。`menu="always"` の閉じるボタンはメニューボタンと同じ位置・同じ大きさ
   - 既定 = `'label'`（今までの「≡ メニュー」）。見た目の変更なし
@@ -202,9 +215,68 @@
 - Header：`material`（`standard` のバーを素材に）。AppHeader：`material`（`sticky` のときだけ。既定 `false` = 今までどおり不透明）
 - Material のページ（Style。Beta）：原則・使ってよい場所・見本・由来（観察ノート3件）。Color のページに「情景」の表
 - `npm run check:contrast`：情景の上の文字（トークンにする前の値以上）と、素材の帯の上の文字（背後が最も濃いとき。本文 7:1・補足とリンク 4.5:1）
+- Calendar のラベル `labels.eventsByTone`
 - トークンの値の中の参照：`color-mix(in oklab, {color.surface.fill} 72%, transparent)` のように、CSS の値の中に `{参照}` を書ける
 
 ### 変更
+- サイトのトップの「構造」の整列（題・線・ラベル・説明・見本・矢印を左右の2本の線に）
+  - 1023px 以下 = SP の組み方。1280px から、トップのヘッダーを構造の列に揃える
+  - 題・リード・注・ロゴ・ラベルの頭の字の左の余白を打ち消す
+  - 大きな文字（200% など）：行が入らないときは見本を隠し、2段の組み方に。SP のロゴは語の区切りで省略し、メニューボタンはアイコンだけに
+- サイトのヘッダー：入らない項目は「その他」へ（Principles・Playground も）。「その他」の一覧は中でスクロールし、続きがあると分かる高さで切る
+  - タッチ端末で、中身のない「その他」が出ていたのを修正。SP のメニューの Playground の上の線をほかの線に揃えた
+- サイト全体を Beta に
+  - トップの Hero の注の下と About の冒頭に、Beta の印と一文
+    - 一文 = 版（0.2.0）と、変わりうるもの（部品・トークンの名前・値・見た目）。About は変更履歴へのリンクつき
+  - Beta の印の形を1つに：ヘッダー・題・カード・表とも、角 4px・1px の線だけ（`currentColor`）・太さ 500。`StatusBadge` の塗りのピルと、stable・draft・planned の塗りの CSS を削除
+  - ステータスをすべて Beta に
+    - Logo のページ = planned → beta
+    - Playground の段階の印（`LabStageBadge`）= いまの状態は Beta
+    - 経緯の表と「段階」の表 = 当時の段階名（`history`）
+    - 経緯の表の段階の印：試作 = 破線、Theme の既定 = 線＋薄い地
+- サイトのページの整理
+  - 題の下の「受け継ぐ原則」「上の層」の表示と `Lineage` を削除（frontmatter の `principles`・`from` は残す）
+  - Components の概要：冒頭の「原則」の節とインストールの節を削除し、リードの一文に。インストールは Getting started の「入れ方」（旧アンカーは転送）
+  - About・Logo にリード。About の免責は冒頭の Beta の段落を指す
+  - リード（`.doc-lead`）と About の Beta の段落を文節で折り返す（`word-break: auto-phrase`。リードは `text-wrap: balance`）
+- 見た目の変更（全 Theme）
+  - Header：pc で、ロゴ・ナビ・操作が1行に入らないとき、ナビをメニューに畳む（1行に入るときは今までどおり）
+  - Card：見出しと本文を文節で折り返す（`word-break: auto-phrase`）
+    - 見出し = `text-wrap: pretty`、本文 = `balance`（文末の1〜2字を残さない）
+  - Themes の「並べて見る」：40rem 以上は 2 × 2。各見本の上に Theme の名前
+    - 本文の見本は文節で折り返し、行の長さを揃える。Effect のない Stone の情景は、石が一つと札
+  - サイト：Banner の tone の見本の順 = error・warning・info・success
+  - サイト：Header の見本の本文を `--nf-grid-margin` に揃えた（全 Theme）
+  - サイト：トップの Demos の見本は狭い行（16.9em 以下）で3枚
+    - Ocean の 1280px は Stone を足す前と同じ3枚
+  - Field.Error：エラー文の頭に記号の要素（`--nf-size-field-error-icon`）
+    - 対象 = TextField・Textarea・Select・Checkbox
+    - Base・Moss・Ocean = 幅 0 で、見た目は同じ
+  - Playground の「動きを減らす」の帯の Button：帯の文字色と枠（ToneAction と同じ見た目）
+  - Playground の操作の帯：ボタンの言葉を折らず、入らないときはボタンごと次の行へ
+    - SP（360px 未満）は「ランダム」を1行目に
+  - Do / Don't：見出しの前に ✓ と ✕ のアイコン（色だけで分けない）
+  - サイト：メニュー（ドロワー）の Theme の切り替えを 2 × 2 に（4つが画面に入る）
+  - サイト：ヘッダーの余白と本文の横の余白（`--site-main-pad`）に Base の値の上限。Base・Moss・Ocean の値は同じ
+  - サイト：Themes の概要の表の順を、「並べて見る」と同じ Base・Ocean・Moss・Stone に
+  - サイト：トップの SP（767px 以下）の横の余白は 24px まで。360px 未満は Footer の余白も 24px
+  - サイト：メニューの Theme の 2 × 2 の外の角 = ボタンの半径＋内側の余白＋線（モードの切り替えと同じ）
+  - サイト：Logo の「準備中」の箱の角 = `--nf-shape-card`（Moss・Ocean の角も変わる）
+  - サイト：部品のページの「使いどころ」の「使わない」の頭を ✕ のアイコンに
+  - サイト：ヘッダーのバーで、いま見ている節を「その他」へ送らずに残す
+  - サイト：表示の切り替えの「動き」のラベルを、テーマ・モードと同じく切り替えの行の中央に
+- サイトの Stone の見た目
+  - ヘッダーの検索・メニューのボタンを線の代わりに地（`surface-container`）で示す
+  - Theme のページの見本（Hero の言葉、6枚のカード、カードごとに違う6つの絵）
+  - トップの線をなくし、地の濃さで分ける（行の高さは同じ）
+    - 対象 = 段の区切り、Demos と Assets の間、Guidelines と Playground の間
+  - 次の線をなくし、地を1段濃くする
+    - 表示の切り替え（Theme・モード）、Playground の「ランダム」の組
+  - トップの最初の段の上端の明るい縁（内側の 1px）を出さない（`line-rule` の太さで描く）
+- Calendar：`legend` を渡すと、日の名前に凡例の名前ごとの件数（例「予定1件、期限1件：…」）
+  - 凡例に名前のない tone の予定がある日は、今までどおり `events`（tone を分けない件数）
+- AI 向けの `ai/DESIGN.*.md`：card の地・内側の余白・枠を、Theme の実際の値（`card-fill`・`card-padding`・`line-surface`）に
+- Header：1行に入る幅に戻ってドロワーが閉じたとき、フォーカスはバーのナビの現在地のリンク（なければ先頭）へ
 - 見た目の変更（Calendar）
   - 予定の点のある日の数字を上げない（点のない日とそろう）。`eventDisplay="count"` は今までどおり
   - 月の送り：日が押した側から横に入る（次 = 右から）。reduced motion・一時停止では動かない

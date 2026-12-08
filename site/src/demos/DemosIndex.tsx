@@ -5,7 +5,7 @@ import { motionAllowed } from '@nf/motion';
 import { PageHeader } from '../docs';
 import { demos, type DemoEntry } from './list';
 import { demoStartMode } from './DemoLoading';
-import { principleLinks, routeMeta } from '../nav';
+import { principleLinks } from '../nav';
 import { INDEX_PATH, demoFocus, demoSlugOf, onLeaveDemos, pathOf } from './demoFocus';
 import './demosIndex.css';
 
@@ -300,7 +300,7 @@ export function DemosIndex() {
   }, []);
   return (
     <>
-      <PageHeader title="Demos" lead="Theme ごとのサイト・ダッシュボードのサンプル。" meta={routeMeta['/demos']} />
+      <PageHeader title="Demos" lead="Theme ごとのサイト・ダッシュボードのサンプル。" />
       {/* field principles: same block as the .mdx pages (h2「原則」+ list) */}
       <div className="doc-heading-row" data-level="h2">
         <h2 id="原則" className="doc-heading">

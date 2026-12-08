@@ -180,6 +180,7 @@ export const sections: Section[] = [
           { path: '/themes/base', title: 'Base', load: () => import('./pages/themes/base.mdx') },
           { path: '/themes/ocean', title: 'Ocean', load: () => import('./pages/themes/ocean.mdx') },
           { path: '/themes/moss', title: 'Moss', load: () => import('./pages/themes/moss.mdx') },
+          { path: '/themes/stone', title: 'Stone', load: () => import('./pages/themes/stone.mdx') },
         ],
       },
     ],
@@ -226,6 +227,9 @@ export const redirects: Record<string, string> = {
 
 /** Headings that moved or were renamed: `old path#id` → `new path#id` (or a page). Search is kept. */
 export const anchorRedirects: Record<string, string> = {
+  '/assets/icons#3つの-theme': '/assets/icons#4つの-theme',
+  '/components/overview#インストール': '/principles/getting-started#入れ方',
+  '/components/overview#原則': '/components/overview',
   '/styles/motion#light': '/styles/light#light',
   '/guides/tailwind#注意': '/guides/tailwind#使うときに気をつけること',
   '/styles/motion#elevation': '/styles/light#elevation',

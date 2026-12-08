@@ -39,6 +39,8 @@
   background: var(--nf-color-warning-container-fill); color: var(--nf-color-warning-container-on-fill);
 }
 .pg-motion-note p { margin: 0; }
+/* the button on the warning surface: the tone's text color, outlined like ToneAction */
+.pg-motion-note > .nf-button[data-variant='secondary'] { color: inherit; border-color: color-mix(in srgb, currentColor 48%, transparent); }
 
 /* ---------- gallery: pc = a low 4-column grid (all cards); below pc = one row that scrolls ---------- */
 .pg-gallery-wrap { position: relative; }
@@ -61,7 +63,8 @@
   position: relative; height: var(--pg-card-preview); overflow: hidden; isolation: isolate;
   background: var(--nf-color-surface-container-low-fill); color: var(--nf-color-surface-on-fill);
 }
-.pg-card__body { padding: var(--nf-space-4xs) var(--nf-space-component-s) var(--nf-space-3xs); min-width: 0; }
+/* the Beta mark at the foot: the same room below it as beside it (component-s), in every card of a row */
+.pg-card__body { flex: 1; display: flex; flex-direction: column; padding: var(--nf-space-4xs) var(--nf-space-component-s) var(--nf-space-component-s); min-width: 0; }
 .pg-card__button {
   all: unset; cursor: pointer;
   display: flex; align-items: baseline; gap: var(--nf-space-4xs);
@@ -95,7 +98,8 @@
 }
 
 /* ---------- workbench: stage + panel ---------- */
-.pg-workbench { display: grid; gap: var(--nf-space-s); }
+/* one column below pc: minmax(0, 1fr), so no item's min-content widens the page (wide Theme spacing, e.g. Stone at 320px) */
+.pg-workbench { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--nf-space-s); }
 .pg-workbench__main { display: flex; flex-direction: column; gap: var(--nf-space-xs); min-width: 0; }
 .pg-workbench__stage {
   display: grid; gap: var(--nf-space-3xs); min-width: 0;
@@ -260,7 +264,7 @@
 
 /* ---------- panel ---------- */
 .pg-panel {
-  display: grid; gap: var(--nf-space-xs);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--nf-space-xs);
   /* no bottom padding: the sticky actions sit on the edge */
   padding: var(--nf-space-component-m) var(--nf-space-component-m) 0;
   overflow-x: clip;
@@ -326,21 +330,35 @@
 .pg-actions__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-3xs); }
 .pg-actions__row .nf-button { gap: var(--nf-space-4xs); }
 .pg-icon { flex-shrink: 0; }
-/* one row: icon + a short word (the full name is the aria-label / title) */
-.pg-actions__row { flex-wrap: nowrap; align-items: end; }
-.pg-actions__row > * { flex: 1 1 0; min-width: 0; }
+/* icon + a short word (the full name is the aria-label / title). Words never break:
+   one row when the panel holds it; else the row wraps (共有 goes under, full width) — wide Theme spacing (Stone) or a wide font */
+.pg-actions__row { flex-wrap: wrap; align-items: end; }
+.pg-actions__row > * { flex: 1 1 auto; }
+.pg-actions__row .nf-button { white-space: nowrap; }
 /* ランダム: one labelled group of two */
 .pg-actions__row > .pg-actions__group {
-  flex-grow: 2; display: grid; grid-template-columns: 1fr 1fr; gap: var(--nf-space-4xs);
-  /* framed apart from 既定 / 共有 */
-  margin-inline: var(--nf-space-3xs); padding: var(--nf-space-4xs);
+  flex-grow: 2; display: grid; grid-template-columns: repeat(2, auto); gap: var(--nf-space-4xs);
+  /* framed apart from 既定 / 共有 (the row's gap keeps it apart) */
+  padding: var(--nf-space-4xs);
   border: 1px solid var(--site-border); border-radius: var(--nf-shape-corner-m);
+  /* a Theme without outlines (Stone, line-surface 0): no frame around the framed buttons; the group is one step off the band
+     (container-low; 1px line = no fill) */
+  border-width: var(--nf-size-line-surface);
+  background-image: linear-gradient(var(--nf-color-surface-container-low-fill) 0 0); background-repeat: no-repeat;
+  background-size: var(--site-no-surface-line) 100%;
 }
 .pg-actions__group-label {
   grid-column: 1 / -1; text-align: start; padding-inline: var(--nf-space-4xs);
   font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height); color: var(--site-muted);
 }
-.pg-actions__row .nf-button { width: 100%; padding-inline: var(--nf-space-4xs); }
+.pg-actions__row .nf-button { padding-inline: var(--nf-space-4xs); }
+.pg-actions__group .nf-button { width: 100%; }
+.pg-actions__row .pg-copy > .nf-button { flex: 1 1 auto; }
+/* below 360px (320px with wide Theme spacing, e.g. Stone): ランダム on its own row, 既定 / 共有 under it */
+@media (max-width: 359px) {
+  .pg-actions__row { flex-wrap: wrap; }
+  .pg-actions__row > .pg-actions__group { flex-basis: 100%; order: -1; margin-inline: 0; }
+}
 .pg-copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-4xs) var(--nf-space-3xs); }
 .pg-copy__status { font-size: var(--nf-typescale-label-md-size); color: var(--site-muted); }
 .pg-copy__status:empty { display: none; }
@@ -365,7 +383,9 @@
   .pg-panel { order: 3; }
   .pg-workbench__stage {
     position: sticky; top: var(--site-header-h); z-index: 5; align-self: start;
-    margin-inline: calc(var(--nf-space-xs) * -1); padding: var(--nf-space-3xs) var(--nf-space-xs);
+    /* out to the edges of .site-main: its side padding (--site-main-pad) */
+    margin-inline: calc(var(--site-main-pad) * -1);
+    padding: var(--nf-space-3xs) var(--site-main-pad);
     background: var(--site-bg);
   }
   .pg-stage__grid { height: var(--pg-stage-sticky); grid-auto-rows: minmax(0, 1fr); }
@@ -460,7 +480,10 @@
 :where(.site-main) .pg-works__title { margin: 0; }
 .pg-card__preview--image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
 /* lab stage: its own row under the one-line text (every card) */
-.pg-card__stage { margin: var(--nf-space-4xs) 0 0; line-height: 1; }
+/* the mark's own box (no line box around it): its line is the bottom of the body */
+.pg-card__stage { display: flex; margin: auto 0 0; padding-block-start: var(--nf-space-4xs); }
+/* the Beta mark: line-height 1.25, the height of the inline marks in the header and the titles */
+.pg-card__stage > .doc-badge { line-height: 1.25; }
 /* Terminal's card: a still of the three dots half way (top = progress at t = 0.5) */
 .pg-terminal-thumb { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--nf-color-surface-fill); }
 .pg-terminal-thumb > span { position: relative; border-inline: 1px solid var(--nf-color-outline-variant); margin-inline: auto; width: var(--pg-terminal-dot); margin-block: var(--nf-space-component-s); }

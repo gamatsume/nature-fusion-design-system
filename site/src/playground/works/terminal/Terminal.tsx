@@ -5,7 +5,6 @@ import { Button } from '@nf/components/Button';
 import { useMotionPaused } from '@nf/components/MotionPreference';
 import { LabFacts, LabStageBadge, PageHeader } from '../../../docs';
 import { ref } from '@nf/tokens';
-import { routeMeta } from '../../../nav';
 import { labEntry } from '../../lab';
 import '../../playground.css';
 import './terminal.css';
@@ -71,7 +70,6 @@ export function Terminal() {
         title="Terminal"
         lab="terminal"
         lead="水の中で、すぐ一定になる速さ。"
-        meta={routeMeta['/playground/terminal']}
       />
       <LabFacts name="terminal" stage={false} />
 
@@ -176,7 +174,7 @@ export function Terminal() {
             {entry.history.map((h) => (
               <tr key={h.stage}>
                 <td>
-                  <LabStageBadge stage={h.stage} />
+                  <LabStageBadge stage={h.stage} history />
                 </td>
                 <td className="pg-date">
                   <time dateTime={h.date}>{h.date}</time>

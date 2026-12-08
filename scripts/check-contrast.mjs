@@ -40,10 +40,12 @@ const SINGLES = [
   // field error text / required mark (V3-03)
   ['error-fill (field error)', ['error', 'fill'], SURFACES, 4.5],
   // Alert / Banner: the tone's icon on its container (info = secondary)
-  ['secondary-fill (info icon)', ['secondary', 'fill'], ['secondary-container'], 3],
-  ['success-fill (icon)', ['success', 'fill'], ['success-container'], 3],
-  ['warning-fill (icon)', ['warning', 'fill'], ['warning-container'], 3],
-  ['error-fill (icon)', ['error', 'fill'], ['error-container'], 3],
+  ['info icon (secondary-container-icon)', ['secondary-container-icon'], ['secondary-container'], 3],
+  ['success icon (success-container-icon)', ['success-container-icon'], ['success-container'], 3],
+  ['warning icon (warning-container-icon)', ['warning-container-icon'], ['warning-container'], 3],
+  ['error icon (error-container-icon)', ['error-container-icon'], ['error-container'], 3],
+  // a disabled box (Checkbox, Radio, Switch): exempt from 1.4.11, but never the surface itself
+  ['outline-disabled (disabled box)', ['outline-disabled'], ['surface'], 1.3],
 ];
 
 const primitive = readJson('primitive/color.json').color;
@@ -61,18 +63,22 @@ const merge = (baseNode, overNode) => {
   return Object.fromEntries(Object.entries(baseNode).map(([k, v]) => [k, typeof v === 'object' ? merge(v, overNode[k]) : v]));
 };
 
-const hexOf = (refValue) => {
+/** The theme's semantic colors while its checks run: a {color.<role>} reference resolves through them (e.g. a container's icon = {color.error.fill}). */
+let currentColors = {};
+const hexOf = (refValue, mode) => {
   const m = typeof refValue === 'string' && refValue.match(/^\{color\.(.+)\}$/);
   if (!m) throw new Error(`Not a color reference: ${JSON.stringify(refValue)}`);
   const node = m[1].split('.').reduce((o, k) => o?.[k], primitive);
-  if (!node?.$value) throw new Error(`Unknown reference ${refValue}`);
-  return node.$value;
+  if (node?.$value) return node.$value;
+  const sem = m[1].split('.').reduce((o, k) => o?.[k], currentColors);
+  if (sem?.$value !== undefined) return valueIn(sem, mode);
+  throw new Error(`Unknown reference ${refValue}`);
 };
 const valueIn = (token, mode) => {
   const v = token.$value;
-  if (typeof v === 'string') return hexOf(v);
+  if (typeof v === 'string') return hexOf(v, mode);
   if (!v || typeof v !== 'object' || !(mode in v)) throw new Error(`Missing "${mode}" value: ${JSON.stringify(v)}`);
-  return hexOf(v[mode]);
+  return hexOf(v[mode], mode);
 };
 
 const luminance = (hex) => {
@@ -106,6 +112,7 @@ const report = (context, label, a, b, min) => {
 for (const theme of themeFiles) {
   const src = readJson(`themes/${theme}.json`);
   const colors = merge(semantic, src.color);
+  currentColors = colors;
   for (const mode of src.$modes ?? modes) {
     const context = `${theme}/${mode}`;
     for (const [role, token] of Object.entries(colors)) {
@@ -153,6 +160,8 @@ const SCENE_FLOOR = {
   'moss/light': { sky: [13.7, 4.9, 7.08], ground: [14.33, 5.12, 7.41] },
   'moss/dark': { sky: [12.47, 7.18, 7.16], ground: [13.28, 7.64, 7.63] },
   'ocean/dark': { sky: [12.01, 6.86, 9.12], ground: [15.76, 9.0, 11.97] },
+  'stone/light': { sky: [13.4, 4.79, 13.4], ground: [14.37, 5.14, 14.37] },
+  'stone/dark': { sky: [13.4, 7.71, 13.4], ground: [18.59, 10.7, 18.59] },
 };
 const rgbContrast = (a, b) => contrast(toHex(a), toHex(b));
 const reportRgb = (context, label, a, b, min) => {

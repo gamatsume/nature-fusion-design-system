@@ -5,9 +5,9 @@
   background: none; color: var(--site-text); cursor: pointer; font: inherit;
 }
 @media (hover: hover) {
-  .site-search__trigger:hover { background: color-mix(in srgb, var(--site-text) 8%, transparent); }
+  .site-search__trigger:hover { background-color: color-mix(in srgb, var(--site-text) 8%, transparent); }
 }
-.site-search__trigger:active { background: color-mix(in srgb, var(--site-text) 12%, transparent); }
+.site-search__trigger:active { background-color: color-mix(in srgb, var(--site-text) 12%, transparent); }
 .site-search__trigger:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .site-search__label {
   position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
@@ -16,34 +16,37 @@
    The pull cancels the header gap (site.css .site-header: space-s; 1024–1279: space-component-l). */
 @media (min-width: 1024px) {
   .site-search__trigger {
-    --site-search-pull: var(--nf-space-s);
+    --site-search-pull: min(var(--nf-space-s), calc(var(--nf-size-control-s) * 10 / 9));
     width: 36px; height: 36px; margin-inline-start: calc(4px - var(--site-search-pull));
     border: 0;
   }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .site-search__trigger { --site-search-pull: var(--nf-space-component-l); }
+  .site-search__trigger { --site-search-pull: min(var(--nf-space-component-l), calc(var(--nf-size-control-s) * 4 / 9)); }
 }
 /* touch: hit area 44px (invisible) */
 @media (min-width: 1024px) and (pointer: coarse) {
   .site-search__trigger::before { content: ''; position: absolute; inset: -4px; }
 }
 /* SP / tablet: 44px, right next to the menu button (both at the right edge, same height).
-   ~ not +: the Dialog's hidden portal anchor sits between the two buttons.
+   The search sits in .site-header__brand (Layout.tsx): the menu button follows that group (~: other nodes may sit between).
    The menu button's pull cancels the header gap (site.css .site-header: space-s; 320–359: space-component-l) down to space-component-s. */
 @media (max-width: 1023px) {
   .site-search__trigger {
     width: 44px; height: 44px; margin-left: auto;
-    border: 1px solid var(--site-border); border-radius: var(--nf-shape-menu-button);
+    border: var(--nf-size-line-surface) solid var(--site-border); border-radius: var(--nf-shape-menu-button);
+    /* no line (Stone): a ground one step darker instead. The fill is sized by the line: 1px line = 0 wide (none), 0 = full */
+    background-image: linear-gradient(var(--nf-color-surface-container-fill) 0 0); background-repeat: no-repeat;
+    background-size: var(--site-no-surface-line) 100%;
   }
-  .site-search__trigger ~ .site-menu-button {
-    --site-search-pull: var(--nf-space-s);
+  .site-header__brand ~ .site-menu-button {
+    --site-search-pull: min(var(--nf-space-s), calc(var(--nf-size-control-s) * 10 / 9));
     display: inline-flex; align-items: center; min-height: 44px;
     margin-left: calc(var(--nf-space-component-s) - var(--site-search-pull));
   }
 }
 @media (max-width: 359px) {
-  .site-search__trigger ~ .site-menu-button { --site-search-pull: var(--nf-space-component-l); }
+  .site-header__brand ~ .site-menu-button { --site-search-pull: min(var(--nf-space-component-l), calc(var(--nf-size-control-s) * 4 / 9)); }
 }
 
 /* dialog: fixed to the upper part of the screen and grows downward only (the field stays under the finger) */

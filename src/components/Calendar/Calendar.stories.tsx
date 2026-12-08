@@ -50,6 +50,8 @@ export const Range: Story = {
 };
 export const RangeUncontrolled: Story = { args: { mode: 'range' } };
 export const EventDots: Story = { args: { events, legend: { primary: '予定', error: '期限', neutral: '小さな予定' } } };
+/** A legend that names only error: the 9th has a primary and an error event, so it is read as 予定2件 (no event drops out of the count). */
+export const LegendPartial: Story = { args: { events, legend: { error: '期限' } } };
 export const EventCount: Story = { args: { events, eventDisplay: 'count' } };
 export const Limits: Story = {
   args: { min: new Date(2026, 10, 10), max: new Date(2026, 11, 20), disabledDates: (d: Date) => d.getDay() === 0 },

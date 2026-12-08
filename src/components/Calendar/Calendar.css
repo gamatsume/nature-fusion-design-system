@@ -126,11 +126,14 @@
 @supports (color: oklch(from red l c h)) {
   .nf-calendar__dot { background: light-dark(var(--nf-color-primary-fill), oklch(from var(--nf-color-data-fill) l calc(c * 2) h)); }
 }
-.nf-calendar__dot[data-tone='error'] { background: var(--nf-color-error-fill); }
+/* error: a ring when the Theme makes a hole (calendar-error-dot-hole; Stone 45%), so it is told from primary by shape too.
+   0% (default) = the filled dot */
+.nf-calendar__dot[data-tone='error'] { background: radial-gradient(closest-side, transparent var(--nf-size-calendar-error-dot-hole), var(--nf-color-error-fill) var(--nf-size-calendar-error-dot-hole)); }
 /* dark: neutral between outline and outline-variant (about tone 50), under the primary dots (tone 65) */
 .nf-calendar__dot[data-tone='neutral'] { background: light-dark(var(--nf-color-on-surface-variant), color-mix(in oklab, var(--nf-color-outline), var(--nf-color-outline-variant))); }
 /* on a filled circle: dots take the digits' color */
 .nf-calendar__day[data-selected] .nf-calendar__dot { background: currentColor; }
+.nf-calendar__day[data-selected] .nf-calendar__dot[data-tone='error'] { background: radial-gradient(closest-side, transparent var(--nf-size-calendar-error-dot-hole), currentColor var(--nf-size-calendar-error-dot-hole)); }
 /* on a filled circle: dots away from its edge, the number 0.1em up to keep the space above them */
 .nf-calendar__day[data-selected] .nf-calendar__dots { bottom: 11%; }
 .nf-calendar__day[data-selected] .nf-calendar__mark:has(.nf-calendar__dots) .nf-calendar__number { translate: 0 -0.1em; }

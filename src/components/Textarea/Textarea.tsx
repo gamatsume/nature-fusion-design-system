@@ -2,6 +2,7 @@
 import { useCallback, useLayoutEffect, useRef, useState, type ChangeEvent, type CSSProperties, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Field } from '@base-ui/react/field';
 import { cx } from '../_shared/cx';
+import { ErrorIcon } from '../../icons';
 import '../_shared/shared.css';
 import './Textarea.css';
 
@@ -102,9 +103,9 @@ export function Textarea({
         <div className="nf-textarea__messages">
           {description && <Field.Description className="nf-field__description">{description}</Field.Description>}
           {error ? (
-            <Field.Error className="nf-field__error" match>{error}</Field.Error>
+            <Field.Error className="nf-field__error" match><ErrorIcon size={16} filled className="nf-field__error-icon" />{error}</Field.Error>
           ) : (
-            required && <Field.Error className="nf-field__error" match="valueMissing">入力してください</Field.Error>
+            required && <Field.Error className="nf-field__error" match="valueMissing"><ErrorIcon size={16} filled className="nf-field__error-icon" />入力してください</Field.Error>
           )}
         </div>
         {count && <Field.Description className="nf-field__description nf-textarea__count">{count}</Field.Description>}

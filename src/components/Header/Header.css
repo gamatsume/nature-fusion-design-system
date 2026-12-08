@@ -7,7 +7,7 @@
 }
 .nf-header[data-variant='standard'] {
   background: var(--nf-color-surface-fill);
-  border-bottom: 1px solid var(--nf-color-outline-variant);
+  border-bottom: var(--nf-size-line-rule) solid var(--nf-color-outline-variant);
 }
 /* ocean: the material (always), overlapping the Hero below it */
 .nf-header[data-variant='ocean'] { margin-bottom: calc(-1 * var(--nf-header-height)); }
@@ -25,7 +25,7 @@
   .nf-header[data-material] { background-image: none; }
 }
 .nf-header__inner {
-  display: flex; align-items: center; gap: var(--nf-space-component-l);
+  display: flex; align-items: center; gap: var(--nf-size-header-gap);
   height: var(--nf-header-height);
 }
 .nf-header__logo {
@@ -39,7 +39,7 @@
 .nf-header__logo a { color: inherit; text-decoration: none; border-radius: var(--nf-shape-corner-xs); }
 .nf-header__logo a:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-header__nav { display: none; min-width: 0; }
-.nf-header__actions { display: flex; align-items: center; gap: var(--nf-space-component-s); }
+.nf-header__actions { display: flex; align-items: center; gap: var(--nf-size-header-actions-gap); }
 /* a label too long for the bar wraps (Button keeps its width otherwise) */
 .nf-header__actions > * { min-width: 0; }
 
@@ -60,7 +60,7 @@
 .nf-header__menu-button,
 .nf-header__close {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--nf-space-component-s);
-  min-height: 48px; padding: 0 var(--nf-space-component-l);
+  min-height: 48px; padding: 0 var(--nf-size-header-button-padding);
   /* shape by Theme (base: pill, moss: the Button's corners, ocean: an ellipse) */
   border: 1px solid var(--nf-color-outline); border-radius: var(--nf-shape-menu-button);
   flex-shrink: 0; white-space: nowrap;
@@ -94,7 +94,14 @@
 
 @media (min-width: 1024px) {
   .nf-header__nav { display: block; }
-  .nf-header:not([data-menu='always']) .nf-header__menu-button { display: none; }
+  .nf-header:not([data-menu='always']):not([data-folded]) .nf-header__menu-button { display: none; }
+  /* folded (Header.tsx): logo + navigation + actions do not fit the bar, so the navigation goes into the drawer */
+  .nf-header[data-folded] .nf-header__nav { display: none; }
+  /* measuring the full width (Header.tsx, never painted): every part at max-content, the navigation in, the menu button out */
+  .nf-header__inner[data-measure] { width: max-content; max-width: none; }
+  .nf-header__inner[data-measure] .nf-header__nav { display: block; }
+  .nf-header__inner[data-measure] .nf-header__menu-button { display: none; }
+  .nf-header__inner[data-measure] .nf-header__actions > * { min-width: max-content; }
 }
 
 /* drawer (below pc): swell in from the right, settle out */

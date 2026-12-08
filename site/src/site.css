@@ -13,6 +13,13 @@
   --site-code-bg: var(--nf-color-inverse-surface-fill);
   --site-code-text: var(--nf-color-inverse-surface-on-fill);
   --site-header-h: 64px;
+  /* the body's side padding (.site-main, the footer, the Playground's bleed): space-xs, stopping at Base's (control-s × 2/3 = 24px; Moss / Ocean stay under it) */
+  --site-main-pad: min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 2 / 3));
+  /* "no line" switches: a length that is 0 while the Theme draws the line and very large when it draws none (Stone: line-* = 0).
+     They assume line-surface / line-rule is 0 or at least 1px (as in every Theme's tokens): a line between 0 and 1px would read as "none".
+     Used as background-size (a fill in place of the line), and inside min() for a radius or padding that only the fill needs */
+  --site-no-surface-line: max(0px, (1px - var(--nf-size-line-surface)) * 10000);
+  --site-no-rule-line: max(0px, (1px - var(--nf-size-line-rule)) * 10000);
   --site-sidebar-w: 240px;
   --site-toc-w: 200px;
   /* doc tables and quiet lists (not samples): 14px, or one step under the body (Ocean tablet+: body-md 18px → 16px).
@@ -65,9 +72,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .site-header {
   /* above sticky component headers inside previews (z-index 40) */
   position: sticky; top: 0; z-index: 60;
-  display: flex; align-items: center; gap: var(--nf-space-s);
+  /* gap and side padding stop at Base's (control-s × 10/9 = 40px, × 2/3 = 24px; Moss / Ocean stay under them):
+     a wide Theme (Stone) keeps Base's room for the section links */
+  display: flex; align-items: center; gap: min(var(--nf-space-s), calc(var(--nf-size-control-s) * 10 / 9));
   height: var(--site-header-h);
-  padding: 0 var(--nf-space-xs);
+  padding: 0 min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 2 / 3));
   /* material (operation layer): translucent, blurred, lit edge */
   background: color-mix(in srgb, var(--site-surface) var(--nf-material-opacity), transparent);
   backdrop-filter: blur(var(--nf-material-blur));
@@ -76,6 +85,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   border-bottom: 1px solid var(--site-border);
 }
 @media (prefers-reduced-transparency: reduce), print { .site-header { background-image: none; } }
+/* the logo and search: one group only on the top page (home.css); here their own flex items */
+.site-header__brand { display: contents; }
 .site-logo {
   flex-shrink: 0;
   color: var(--site-text); text-decoration: none; font-weight: 700;
@@ -85,7 +96,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .site-sections {
   /* takes the room between logo and appearance; links that do not fit go into その他 (Layout.tsx) */
   position: relative; flex: 1 1 auto; min-width: 0;
-  display: flex; align-items: center; justify-content: flex-end; gap: var(--nf-space-component-s);
+  /* safe: when even その他 does not fit (large text), the links run off to the right, never left over the logo and search */
+  display: flex; align-items: center; justify-content: safe flex-end; gap: min(var(--nf-space-component-s), calc(var(--nf-size-control-s) * 2 / 9));
 }
 .site-sections > .site-sections__link { flex-shrink: 0; white-space: nowrap; }
 .site-sections__measure {
@@ -97,16 +109,41 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .site-sections__more[data-active] { color: var(--site-accent); background: var(--site-accent-soft); }
 .site-more {
   min-width: 10rem; padding: var(--nf-space-component-s);
-  background: var(--site-surface); color: var(--site-text);
+  color: var(--site-text);
   border: 1px solid var(--site-border); border-radius: var(--nf-shape-corner-m);
   box-shadow: var(--nf-motion-surface-to);
+  /* large text on a low window: no taller than the room below the button (Base UI Positioner), the rest scrolls inside */
+  /* …cut through the middle of a link, so the next one shows (the half above the fade): the room rounded down to whole
+     links (pitch: a link + the gap; 1lh = the links' line, font-size below) plus half a link */
+  font-size: var(--nf-typescale-body-sm-size);
+  --site-more-pitch: calc(1lh + 2 * var(--nf-space-3xs) + var(--nf-space-4xs));
+  max-height: calc(
+    round(down, var(--available-height) - var(--nf-space-component-s) - var(--site-more-pitch) / 2, var(--site-more-pitch))
+      + var(--site-more-pitch) / 2 + var(--nf-space-component-s)
+  );
+  overflow-y: auto; overscroll-behavior: contain;
+  /* keep the focus ring (2px + 2px offset) inside the scroll edge; at the bottom, also clear of the fade below */
+  scroll-padding-block: var(--nf-space-component-s) calc(var(--nf-space-component-s) + var(--nf-space-xs));
+  background: var(--site-surface);
+  /* more below: the list fades out at the bottom edge (::after). It follows the list's own scroll (1 at the top, 0 at
+     the end); a list that does not scroll has no scroll timeline, so no fade at all */
+  animation: site-more-fade linear both;
+  animation-timeline: scroll(self);
 }
+.site-more::after {
+  content: ''; display: block; position: sticky; bottom: calc(-1 * var(--nf-space-component-s));
+  height: var(--nf-space-xs); margin-block-start: calc(-1 * var(--nf-space-xs));
+  background: linear-gradient(transparent, var(--site-surface));
+  opacity: var(--site-more-fade); pointer-events: none;
+}
+@property --site-more-fade { syntax: '<number>'; inherits: true; initial-value: 0; }
+@keyframes site-more-fade { from { --site-more-fade: 1; } to { --site-more-fade: 0; } }
 .site-more ul { display: flex; flex-direction: column; gap: var(--nf-space-4xs); margin: 0; padding: 0; list-style: none; }
 .site-more .site-sections__link { display: block; }
 .site-more:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 2px; }
 .site-sections__link {
   color: var(--site-muted); text-decoration: none; font-size: var(--nf-typescale-body-sm-size);
-  font-weight: 600; padding: var(--nf-space-3xs) var(--nf-space-2xs); border-radius: 999px;
+  font-weight: 600; padding: min(var(--nf-space-3xs), calc(var(--nf-size-control-s) * 2 / 9)) min(var(--nf-space-2xs), calc(var(--nf-size-control-s) * 4 / 9)); border-radius: 999px;
 }
 @media (hover: hover) {
   .site-sections__link:hover { color: var(--site-text); }
@@ -116,7 +153,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 /* Playground: apart from the sections (pc: right of the bar, before the appearance switch) */
 .site-sections__playground { flex-shrink: 0; white-space: nowrap; }
 .site-sections__playground[data-sp] { display: none; }
+/* pc, large text: even その他 alone does not fit, so Playground goes into その他 (Layout.tsx) */
+.site-sections__playground[data-pc][data-out] { display: none; }
 .site-menu-button { display: none; }
+.site-menu-button__icon { display: none; }
 .site-menu-scrim { display: none; }
 
 /* theme switch */
@@ -128,6 +168,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   display: flex; flex-shrink: 0; gap: var(--nf-space-component-xs);
   padding: var(--nf-space-component-xs);
   border: 1px solid var(--site-border); border-radius: var(--nf-shape-corner-full);
+  /* a Theme without outlines (Stone, line-surface 0): no line; the group is one step off the surface it sits on (container-low:
+     between the surface and the selected fill in light and dark; 1px line = no fill) */
+  border-width: var(--nf-size-line-surface);
+  background-image: linear-gradient(var(--nf-color-surface-container-low-fill) 0 0); background-repeat: no-repeat;
+  background-size: var(--site-no-surface-line) 100%;
 }
 .site-theme button {
   display: flex; align-items: center; justify-content: center;
@@ -176,8 +221,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .site-appearance[data-starting-style], .site-appearance[data-ending-style] { opacity: 0; translate: 0 calc(-1 * var(--nf-motion-surface-distance)); }
 .site-appearance:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 2px; }
 .site-appearance__row { display: contents; }
-.site-motion { min-width: 0; }
-.site-motion__note { margin: var(--nf-space-component-xs) 0 0; color: var(--site-muted); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }
+/* the switch is the row's grid item, so the label 動き centres on it (as テーマ / モード); the OS note goes under it, as the mode's note */
+.site-motion { display: contents; }
+.site-motion__note { grid-column: 2; margin: calc(-1 * var(--nf-space-component-s)) 0 0; color: var(--site-muted); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }
 /* both rows: same width, equal cells */
 .site-appearance .site-theme { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .site-appearance .site-theme button,
@@ -225,7 +271,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 .site-main {
   flex: 1; min-width: 0;
-  padding: var(--nf-space-s) var(--nf-space-xs) var(--nf-space-xl);
+  /* the side padding stops at Base's (control-s × 2/3 = 24px; Moss / Ocean stay under it): the docs column keeps Base's width in a wide Theme (Stone) */
+  padding: var(--nf-space-s) var(--site-main-pad) var(--nf-space-xl);
 }
 .site-main:focus { outline: none; }
 .site-body[data-has-sidebar='true'] .site-main { max-width: 960px; }
@@ -273,12 +320,17 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .site-sections__beta {
   margin-inline-start: var(--nf-space-4xs); padding: 0 var(--nf-space-4xs); border-radius: var(--nf-shape-corner-xs);
   font-size: var(--nf-typescale-label-sm-size); font-weight: var(--nf-font-weight-medium);
-  /* line only, like the lab stage Beta (green fill = Theme の既定) */
+  /* line only, in the text's colour: the one shape of the Beta mark (.doc-badge beside the titles too) */
   border: 1px solid currentColor;
 }
+/* the mark at the head of a line of text (the status on the top page and About): its line on the left line */
+.site-sections__beta[data-lead] { margin-inline-start: 0; white-space: nowrap; }
+/* About: the Beta paragraph breaks between phrases, never leaving one character on its last line */
+.doc-prose .doc-status { word-break: auto-phrase; text-wrap: pretty; }
 .site-footer {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-3xs) var(--nf-space-xs);
-  padding: var(--nf-space-xs); border-top: 1px solid var(--site-border);
+  /* the side padding stops where .site-main's does (Base's 24px), so the footer's text starts on the body's line in a wide Theme (Stone) */
+  padding: var(--nf-space-xs) var(--site-main-pad); border-top: 1px solid var(--site-border);
   color: var(--site-muted); font-size: var(--nf-typescale-label-sm-size);
 }
 .site-footer__link { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; border-radius: 4px; }
@@ -301,10 +353,10 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
    at 1280 that left 9px to spare, and at 1439 -> 1440 it cut the bar from 9 links to 5. 8px keeps Icons, Themes and Demos at 1280
    with room to spare (Layout.tsx NAV_SLACK) and the count of links changes by one at a time as the width grows. */
 @media (min-width: 1024px) {
-  .site-sections__link { padding-inline: var(--nf-space-component-s); }
+  .site-sections__link { padding-inline: min(var(--nf-space-component-s), calc(var(--nf-size-control-s) * 2 / 9)); }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .site-header { gap: var(--nf-space-component-l); }
+  .site-header { gap: min(var(--nf-space-component-l), calc(var(--nf-size-control-s) * 4 / 9)); }
 }
 
 /* SP / tablet: sections, theme and mode go into a toggle menu */
@@ -322,16 +374,27 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   .site-sections__quick a.active { color: var(--site-accent); font-weight: 600; }
   .site-sections__playground[data-sp] {
     display: block; margin-top: var(--nf-space-3xs); padding-top: var(--nf-space-3xs);
-    border-top: 1px solid var(--site-border); border-radius: 0;
+    border-top: 1px solid transparent; border-radius: 0; background-clip: padding-box;
+    position: relative;
   }
+  /* the rule on the menu's lines like the one under the quick links (the link itself reaches past them: margin-inline above) */
+  .site-sections__playground[data-sp]::before {
+    content: ''; position: absolute; inset-block-start: -1px; inset-inline: var(--nf-space-2xs);
+    border-top: 1px solid var(--site-border);
+  }
+  /* large text: the logo gives way (ends in …) so the search and the menu button stay on the screen */
+  .site-logo { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .site-menu-button {
     display: block; flex-shrink: 0; margin-left: auto; font: inherit; font-size: var(--nf-typescale-body-sm-size);
-    padding: var(--nf-space-4xs) var(--nf-space-2xs); border: 1px solid var(--site-border);
+    padding: var(--nf-space-4xs) var(--nf-space-2xs); border: var(--nf-size-line-surface) solid var(--site-border);
     border-radius: var(--nf-shape-menu-button); background: var(--site-surface); color: var(--site-text);
+    /* no line (Stone): the button is told by a ground one step darker (search.css: the same) */
+    background-image: linear-gradient(var(--nf-color-surface-container-fill) 0 0); background-repeat: no-repeat;
+    background-size: var(--site-no-surface-line) 100%;
   }
   .site-sections {
     display: none; position: absolute; top: var(--site-header-h); left: 0; right: 0;
-    flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: var(--nf-space-2xs) var(--nf-space-xs);
+    flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: var(--nf-space-2xs) var(--site-main-pad); /* the sides: the header's and the body's line (Stone: Base's 24px, 20px under 360) */
     background: var(--site-surface); border-bottom: 1px solid var(--site-border);
     max-height: calc(100vh - var(--site-header-h)); overflow-y: auto;
   }
@@ -354,14 +417,29 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   }
   .site-sections__row { display: contents; }
   .site-sections__theme .site-theme { justify-self: start; }
+  /* the four Themes: two by two, so all stay on the screen at 320 (each button 44px tall) */
+  .site-sections__theme .site-theme[data-switch='theme'] {
+    /* the corners as the mode's: the buttons' radius (22px) + the padding + the line, so each round button sits concentric in its corner */
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: calc(22px + var(--nf-space-component-xs) + var(--nf-size-line-surface));
+  }
   .site-sections__theme .site-theme__note { grid-column: 2; margin-top: calc(-1 * var(--nf-space-component-s)); }
   .site-theme button { width: 44px; height: 44px; }
   .site-theme[data-text] button { width: auto; }
   .site-logo { font-size: var(--nf-typescale-body-md-size); }
 }
-/* 320–359: logo, search and menu fit on one line without a sideways scroll */
+/* 320–359: logo, search and menu fit on one line without a sideways scroll. The steps stop at Base's
+   (control-s × 5/9 = 20px, × 4/9 = 16px, × 1/3 = 12px, × 1/9 = 4px; Moss / Ocean stay under them): a wide Theme (Stone) keeps the whole logo */
 @media (max-width: 359px) {
-  .site-header { gap: var(--nf-space-component-l); }
+  .site-header {
+    gap: min(var(--nf-space-component-l), calc(var(--nf-size-control-s) * 4 / 9));
+    padding-inline: min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 5 / 9));
+  }
+  /* the body and the footer follow the header's side padding, so the logo and the text start on one line */
+  :root { --site-main-pad: min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 5 / 9)); }
+  .site-menu-button {
+    padding: min(var(--nf-space-4xs), calc(var(--nf-size-control-s) / 9)) min(var(--nf-space-2xs), calc(var(--nf-size-control-s) / 3));
+  }
 }
 /* SP: the page list of the section is in the menu too */
 @media (max-width: 767px) {
@@ -414,8 +492,10 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 
 .doc-header { margin-bottom: var(--nf-space-s); }
 .doc-header h1 { display: flex; align-items: center; gap: var(--nf-space-2xs); flex-wrap: wrap; }
-.doc-lead { font-size: var(--nf-typescale-title-md-size); color: var(--site-muted); margin: var(--nf-space-3xs) 0 0; }
-/* inheritance: 受け継ぐ原則 ／ 上の層 (frontmatter principles / from) */
+.doc-lead { font-size: var(--nf-typescale-title-md-size); color: var(--site-muted); margin: var(--nf-space-3xs) 0 0;
+  /* break between phrases; lines of even length (a lead is one or two lines) */
+  word-break: auto-phrase; text-wrap: balance; }
+/* a row of labelled facts (dl): the Lab's stage and links (LabFacts) */
 .doc-lineage {
   display: flex; flex-wrap: wrap; gap: var(--nf-space-3xs) var(--nf-space-xs);
   margin: var(--nf-space-2xs) 0 0;
@@ -509,29 +589,37 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 /* 11・12. 原則 (Style pages): a quiet block with a line on the left, like the observation note */
 .doc-heading-row:has(> h2#原則) + ul {
   margin: var(--nf-space-2xs) 0; padding: var(--nf-space-3xs) 0 var(--nf-space-3xs) calc(var(--nf-space-xs) + 1.2em);
-  border-left: 1px solid var(--site-border); color: var(--site-muted);
+  border-left: var(--nf-size-line-rule) solid var(--site-border); color: var(--site-muted);
   font-size: max(var(--nf-typescale-body-sm-size), var(--site-doc-step-down)); line-height: var(--nf-typescale-body-sm-line-height);
+}
+/* a Theme without rules (Stone, line-rule 0): the block is one step of the ground instead of the line (1px rule = no fill) */
+:is(.doc-heading-row:has(> h2#原則) + ul, .doc-observation) {
+  background-image: linear-gradient(var(--nf-color-surface-container-fill) 0 0); background-repeat: no-repeat;
+  background-size: var(--site-no-rule-line) 100%;
+  /* rounded and with room on the right only with the fill (min(…, 0) = 0 with a rule) */
+  border-radius: min(var(--nf-shape-corner-s), var(--site-no-rule-line));
+  padding-right: min(var(--nf-space-3xs), var(--site-no-rule-line));
 }
 .doc-heading-row:has(> h2#原則) + ul li + li { margin-top: var(--nf-space-4xs); }
 /* 14. lists: same spacing for tight and loose items */
 .doc-prose li > p { margin: 0; }
 
+/* the status mark beside a title (StatusBadge, LabStageBadge): the shape of the Beta mark (.site-sections__beta) */
 .doc-badge {
-  display: inline-block; font-size: var(--nf-typescale-label-sm-size); font-weight: 600; line-height: 1;
-  padding: 0.4em 0.8em; border-radius: 999px; vertical-align: middle;
-  background: var(--site-accent-soft); color: var(--site-accent);
+  padding: 0 var(--nf-space-4xs); border: 1px solid currentColor; border-radius: var(--nf-shape-corner-xs);
+  font-size: var(--nf-typescale-label-sm-size); font-weight: var(--nf-font-weight-medium); white-space: nowrap;
 }
-.doc-badge[data-status='draft'] { background: var(--nf-color-warning-container-fill); color: var(--nf-color-warning-container-on-fill); }
-.doc-badge[data-status='planned'] { background: var(--nf-color-surface-container-fill); color: var(--nf-color-on-surface-variant); }
-.doc-badge[data-status='stable'] { background: var(--nf-color-success-container-fill); color: var(--nf-color-success-container-on-fill); }
-/* lab stages (LabStageBadge): shape too — 試作 = dashed line + fill, Beta = line only, Theme の既定 = fill */
-.doc-badge[data-lab] { border: 1px solid transparent; }
-.doc-badge[data-lab='trial'] { border-style: dashed; border-color: currentColor; }
-.doc-badge[data-lab='beta'] { background: none; border-color: currentColor; }
+/* the stages named in the lab's tables (LabStageBadge named): the same shape. 試作 = dashed line (not handed out yet),
+   Theme の既定 = the line on a fill (a Theme carries it) */
+.doc-badge[data-lab='trial'] { border-style: dashed; }
+.doc-badge[data-lab='default'] { background: var(--nf-color-surface-container-high-fill); }
 
 .doc-coming-soon {
-  border: 1px dashed var(--site-border); border-radius: 12px;
+  border: var(--nf-size-line-rule) dashed var(--site-border); border-radius: var(--nf-shape-card);
   padding: var(--nf-space-xs); background: var(--site-surface); color: var(--site-muted);
+  /* a Theme without rules (Stone): no dashed edge; the box is one step of the ground (1px rule = no fill) */
+  background-image: linear-gradient(var(--nf-color-surface-container-fill) 0 0); background-repeat: no-repeat;
+  background-size: var(--site-no-rule-line) 100%;
 }
 .doc-coming-soon strong { color: var(--site-text); }
 .doc-coming-soon p { margin: var(--nf-space-4xs) 0 0; }
@@ -542,13 +630,22 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 /* samples 12px apart or more (Moss space-2xs = 8: Panels stacked in a sample stay apart, density floor D1) */
 .doc-preview__stage {
   display: flex; flex-wrap: wrap; align-items: center; gap: max(var(--nf-space-2xs), 12px);
-  padding: var(--nf-space-s); background: var(--site-surface);
+  /* the padding stops at Base's (control-s × 10/9 = 40px; Moss stays under it): a wide Theme (Stone) keeps Base's sample width */
+  padding: min(var(--nf-space-s), calc(var(--nf-size-control-s) * 10 / 9)); background: var(--site-surface);
+}
+/* SP: a Theme with wider control padding than Base's 16px (Stone 20px) gives the stage's sides back twice the excess, so a field's text keeps
+   Base's width. Base / Moss / Ocean: max(0, …) = 0 */
+@media (max-width: 479px) {
+  .doc-preview__stage:not([data-flush]) {
+    padding-inline: calc(min(var(--nf-space-s), calc(var(--nf-size-control-s) * 10 / 9)) - 2 * max(0px, var(--nf-space-component-l) - 16px));
+  }
 }
 .site-main .doc-preview__code { margin: 0; border-radius: 0; }
 
 .doc-dodont { display: grid; gap: var(--nf-space-2xs); grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
 .doc-dodont > div { padding: var(--nf-space-2xs); border-radius: 8px; border-top: 4px solid; background: var(--site-surface); }
-.doc-dodont strong { display: block; }
+.doc-dodont strong { display: flex; align-items: center; gap: var(--nf-space-4xs); }
+.doc-dodont__mark { display: inline-flex; }
 .doc-dodont [data-kind='do'] { border-color: var(--nf-color-success-fill); }
 .doc-dodont [data-kind='dont'] { border-color: var(--nf-color-error-fill); }
 
@@ -559,7 +656,8 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   line-height: max(var(--nf-typescale-body-sm-line-height), 1.6);
 }
 .doc-table th, .doc-table td {
-  text-align: left; padding: max(var(--nf-space-3xs), var(--site-doc-table-pad)) max(var(--nf-space-component-m), var(--site-doc-table-pad));
+  /* the inline padding stops at Base's (control-s / 3 = 12px; Moss stays under it): a wide Theme (Stone) keeps its tables in the column */
+  text-align: left; padding: max(var(--nf-space-3xs), var(--site-doc-table-pad)) max(min(var(--nf-space-component-m), calc(var(--nf-size-control-s) / 3)), var(--site-doc-table-pad));
   border-bottom: 1px solid var(--site-border); white-space: nowrap;
 }
 /* cells wrap at spaces / between Japanese characters; code (names, values) stays on one line */
@@ -753,7 +851,7 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 
 /* ---------- usage / details / swatch demo ---------- */
 /* Observation note (由来): one step quieter than body text */
-.doc-observation { margin: var(--nf-space-2xs) 0; padding-left: var(--nf-space-xs); border-left: 1px solid var(--site-border); color: var(--site-muted); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }
+.doc-observation { margin: var(--nf-space-2xs) 0; padding-left: var(--nf-space-xs); padding-block: min(var(--nf-space-3xs), var(--site-no-rule-line)); border-left: var(--nf-size-line-rule) solid var(--site-border); color: var(--site-muted); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }
 .doc-observation__step { display: grid; grid-template-columns: 3em 1fr; gap: var(--nf-space-xs); padding: var(--nf-space-3xs) 0; }
 .doc-observation dt { font-size: var(--nf-typescale-label-sm-size); font-weight: var(--nf-typescale-label-sm-weight); line-height: inherit; letter-spacing: var(--nf-letter-spacing-wide); }
 .doc-observation dd { margin: 0; min-width: 0; }
@@ -814,7 +912,7 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 }
 
 /* ---------- motion samples ---------- */
-.doc-motion { display: inline-flex; align-items: center; gap: var(--nf-space-component-l); }
+.doc-motion { display: inline-flex; align-items: center; gap: min(var(--nf-space-component-l), calc(var(--nf-size-control-s) * 4 / 9)); }
 .doc-motion__stage {
   position: relative; display: block; flex-shrink: 0; width: 96px; height: 72px;
   border-radius: var(--nf-shape-corner-s); background: var(--nf-color-surface-container-low-fill);
@@ -914,12 +1012,15 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 }
 
 /* ---------- component samples ---------- */
+/* a sample card's title with <wbr> (samples.tsx, |) breaks only there, so 「する」 is never left alone on a line */
+.doc-card-grid .nf-card__title:has(wbr) { word-break: keep-all; overflow-wrap: anywhere; }
 .doc-card-grid {
-  display: grid; gap: var(--nf-space-2xs); width: 100%;
+  /* gaps stop at Base's (control-s × 4/9 = 16px, × 2/3 = 24px): three 220px columns from 1280 in a wide Theme (Stone) too */
+  display: grid; gap: min(var(--nf-space-2xs), calc(var(--nf-size-control-s) * 4 / 9)); width: 100%;
   grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
 }
 /* plain cards: the space between cards is wider than the space inside one */
-.doc-card-grid[data-variant='plain'] { column-gap: var(--nf-space-xs); row-gap: var(--nf-size-card-plain-row-gap); }
+.doc-card-grid[data-variant='plain'] { column-gap: min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 2 / 3)); row-gap: var(--nf-size-card-plain-row-gap); }
 .doc-carousel-slide { position: relative; aspect-ratio: 16 / 9; }
 .doc-carousel-slide > svg { display: block; width: 100%; height: 100%; }
 .doc-carousel-slide__caption {
@@ -962,7 +1063,8 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 @media (min-width: 768px) {
   .doc-tables .doc-table :is(th, td):first-child { width: 14em; }
 }
-.doc-sample-main { padding: var(--nf-space-component-xl); color: var(--nf-color-on-surface-variant); }
+/* on the Header's lines: the inline padding = the grid margin (.nf-container) */
+.doc-sample-main { padding: var(--nf-space-component-xl) var(--nf-grid-margin); color: var(--nf-color-on-surface-variant); }
 .doc-sample-main:focus-visible { outline: 2px solid var(--nf-color-primary-fill); outline-offset: -2px; }
 
 /* Dashboard samples (docs) */
@@ -1121,7 +1223,8 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   /* the frame: logo, menu, footer, lineage */
   .site-logo, .site-footer__link { display: inline-flex; align-items: center; min-height: 44px; }
   .site-menu-button { min-height: 44px; }
-  .site-sections .site-sections__link, .site-sections__pages a { display: flex; align-items: center; min-height: 44px; }
+  /* :not([data-hidden]): その他 with nothing in it stays hidden */
+  .site-sections .site-sections__link:not([data-hidden]), .site-sections__pages a { display: flex; align-items: center; min-height: 44px; }
   .site-sections__quick a { min-width: 44px; }
   .site-footer { row-gap: 0; }
   .doc-lineage a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
@@ -1140,4 +1243,25 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   .doc-cell:has(> a) { line-height: max(1lh, 28px); }
   /* a cell with one link and no other text: the link is a 44px target */
   .site-main .doc-cell[data-link] > a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0; margin: 0; }
+}
+/* SP, touch: the logo as a block, so it can end in … (site.css SP); the line in the middle of the 44px target */
+@media (pointer: coarse) and (max-width: 1023px) {
+  .site-header .site-logo { display: block; padding-block: max(0px, (44px - 1lh) / 2); }
+}
+/*
+ * SP with large text (narrower than 19.5em: 624px at 200%, never at 100% — 320px is 20em): the menu button shows its icon
+ * only (the label stays its name, visually hidden) and the room goes to the logo, which keeps whole words: it wraps
+ * at the spaces and shows its first line ("Nature Fusion", or "Nature…"), never a cut word
+ */
+@media (max-width: 1023px) and (max-width: 19.5em) {
+  .site-menu-button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; }
+  .site-menu-button__icon { display: block; }
+  .site-menu-button__label {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .site-header .site-logo {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1;
+    white-space: normal; overflow: hidden;
+  }
 }

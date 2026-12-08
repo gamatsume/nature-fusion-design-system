@@ -12,10 +12,16 @@ const motionJa: Record<MotionName, string> = { shimmer: 'きらめき', surface:
 const join = (items: ReactNode[]): ReactNode => items.flatMap((el, i) => (i ? ['・', el] : [el]));
 
 /** Stage badge (試作 / Beta / Theme の既定). */
-export function LabStageBadge({ stage }: { stage: LabStage }) {
+/**
+ * The status shown now: Beta for every stage (the whole system is in beta).
+ * `history`: a table that names the stage (a row of a work's history, the stage rules on the Playground):
+ * 試作・Beta・Theme の既定 as they are.
+ */
+export function LabStageBadge({ stage, history }: { stage: LabStage; history?: boolean }) {
+  const shown = history ? stage : 'beta';
   return (
-    <span className="doc-badge" data-status={labStages[stage].status} data-lab={stage}>
-      {labStages[stage].label}
+    <span className="doc-badge" data-status={labStages[shown].status} data-lab={shown}>
+      {labStages[shown].label}
     </span>
   );
 }

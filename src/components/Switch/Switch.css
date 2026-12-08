@@ -74,7 +74,7 @@
   color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed;
 }
 .nf-switch:has([data-disabled]) .nf-switch__description { color: inherit; }
-.nf-switch__track[data-disabled] { border-color: var(--nf-color-outline-variant); background: var(--nf-color-surface-container-fill); }
+.nf-switch__track[data-disabled] { border-color: var(--nf-color-outline-disabled); background: var(--nf-color-surface-container-fill); }
 .nf-switch__track[data-disabled] .nf-switch__thumb { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 38%, transparent); }
 .nf-switch__track[data-disabled][data-checked] { border-color: transparent; }
 .nf-switch__track[data-disabled][data-checked]::before {

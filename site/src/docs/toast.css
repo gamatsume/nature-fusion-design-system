@@ -2,6 +2,8 @@
 .doc-toast-buttons { display: flex; flex-wrap: wrap; gap: var(--nf-space-component-s); }
 .doc-toast-dash-row { max-width: calc(480px + 2 * var(--nf-grid-margin)); }
 .doc-toast-table :is(th, td) { white-space: nowrap; }
+/* the badge 「3日前」 keeps its whole text (Badge alone may shrink to an ellipsis) */
+.doc-toast-table .nf-badge { min-width: max-content; }
 .doc-toast-ops { display: flex; flex-wrap: nowrap; justify-content: flex-end; align-items: center; gap: var(--nf-space-component-s); }
 .doc-toast-ops .nf-button { position: relative; white-space: nowrap; }
 /* sp: the row's undo is a text button (no outline, small side padding); the row stays one line */

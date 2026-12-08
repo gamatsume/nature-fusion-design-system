@@ -1,8 +1,8 @@
 .nf-card {
   position: relative; display: flex; flex-direction: column; overflow: hidden;
   font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
-  background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
-  border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-card);
+  background: var(--nf-color-card-fill); color: var(--nf-color-surface-on-fill);
+  border: var(--nf-size-line-surface) solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-card);
   /* rest: level0. Leaving hover = settle */
   box-shadow: var(--nf-motion-settle-to);
   transition-property: translate, box-shadow;
@@ -14,7 +14,7 @@
 .nf-card__media > :is(img, svg, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
 .nf-card__body {
   display: flex; flex-direction: column; gap: var(--nf-space-component-s);
-  padding: var(--nf-space-component-xl);
+  padding: var(--nf-size-card-padding);
 }
 .nf-card__title {
   margin: 0;
@@ -24,6 +24,11 @@
   --nf-icon-weight: var(--nf-typescale-title-md-weight);
   letter-spacing: var(--nf-letter-spacing-heading); font-feature-settings: var(--nf-font-feature-heading);
 }
+/* Japanese: break between phrases, never inside a word (トーク／ン). The title: no single phrase alone on the last line
+   (pretty). The text (a short summary): lines of even length, so a phrase after a long Latin word is not left alone
+   (balance; Chrome balances up to 6 lines, longer text wraps as usual) */
+.nf-card__title { word-break: auto-phrase; text-wrap: pretty; }
+.nf-card__text { word-break: auto-phrase; text-wrap: balance; }
 .nf-card__meta {
   /* shown above the title (eyebrow); read after it */
   order: -1; margin: 0; color: var(--nf-color-on-surface-variant);

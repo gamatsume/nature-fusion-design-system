@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { breakpoints } from '../../tokens';
 import { useThemeVariant } from '../../themes/NatureTheme';
@@ -14,7 +14,7 @@ import './Header.css';
 /** standard = surface bar. ocean = translucent bar overlapping the Hero below it. */
 export type HeaderVariant = 'standard' | 'ocean';
 
-/** responsive = navigation in the bar from pc, in a drawer below it. always = menu button at every width, full-screen menu. */
+/** responsive = navigation in the bar from pc (in the drawer when logo + navigation + actions do not fit one line), in a drawer below pc. always = menu button at every width, full-screen menu. */
 export type HeaderMenu = 'responsive' | 'always';
 
 /** label = icon + menuLabel. icon = the icon only (48 × 48px, corners from shape.menu-button, named by menuLabel / closeLabel). */
@@ -33,7 +33,7 @@ export interface HeaderProps {
   material?: boolean;
   /** Site logo / name, usually a link to the top page. */
   logo: ReactNode;
-  /** `<Navigation items={…} />`. responsive: in the bar from pc, in the drawer below it. always: in the full-screen menu. */
+  /** `<Navigation items={…} />`. responsive: in the bar from pc, in the drawer below pc or when the bar has no room for it. always: in the full-screen menu. */
   navigation?: ReactElement<NavigationProps>;
   /** Where the navigation goes. Default: responsive. */
   menu?: HeaderMenu;
@@ -53,8 +53,9 @@ export interface HeaderProps {
 }
 
 const PC_QUERY = `(min-width: ${breakpoints.pc})`;
+const useIsoLayoutEffect = typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
-/** Site header: logo + navigation. The navigation moves into a drawer below pc, or into a full-screen menu (menu="always"). */
+/** Site header: logo + navigation. The navigation moves into a drawer below pc or when it does not fit the bar, or into a full-screen menu (menu="always"). */
 export function Header({
   variant,
   material,
@@ -112,15 +113,60 @@ export function Header({
     return () => window.removeEventListener('resize', measure);
   }, [open, always]);
 
-  // responsive: the drawer only exists below pc, so close it when the viewport grows.
+  // responsive, pc: the navigation folds into the menu when logo + navigation + actions (each at its full width) do not fit
+  // the bar. Measured, not a fixed width: the room depends on the labels and the Theme's spacing. A bar that fits is unchanged.
+  const headerRef = useRef<HTMLElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [folded, setFolded] = useState(false);
+  const foldedRef = useRef(false);
+  foldedRef.current = folded;
+  // closed because the bar took the navigation back: focus its current link (or the first one)
+  const backToBarRef = useRef(false);
+  const finalFocus = () => {
+    if (!backToBarRef.current) return true;
+    backToBarRef.current = false;
+    const nav = headerRef.current?.querySelector<HTMLElement>('.nf-header__nav');
+    return nav?.querySelector<HTMLElement>('[aria-current]') ?? nav?.querySelector<HTMLElement>('a[href], button') ?? true;
+  };
+  useIsoLayoutEffect(() => {
+    const header = headerRef.current;
+    const inner = innerRef.current;
+    if (always || !navigation || !header || !inner) return;
+    const mq = window.matchMedia(PC_QUERY);
+    const check = () => {
+      if (!mq.matches) return setFolded(false);
+      const room = inner.getBoundingClientRect().width;
+      // every part at its max-content width (CSS: [data-measure]); synchronous, never painted
+      inner.setAttribute('data-measure', '');
+      const need = inner.getBoundingClientRect().width;
+      inner.removeAttribute('data-measure');
+      setFolded(need > room + 0.5);
+    };
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(header);
+    mq.addEventListener('change', check);
+    document.fonts?.ready.then(check);
+    return () => {
+      ro.disconnect();
+      mq.removeEventListener('change', check);
+    };
+  }, [always, navigation, logo, actions]);
+
+  // responsive: the drawer only exists below pc (or in a folded bar), so close it when the bar takes the navigation back.
   useEffect(() => {
     if (!open || always) return;
     const mq = window.matchMedia(PC_QUERY);
-    const close = () => mq.matches && setOpen(false);
+    const close = () => {
+      if (!mq.matches || foldedRef.current) return;
+      // the menu button is gone with the drawer: focus goes to the bar's navigation (finalFocus below), not to the body
+      backToBarRef.current = true;
+      setOpen(false);
+    };
     close();
     mq.addEventListener('change', close);
     return () => mq.removeEventListener('change', close);
-  }, [open, always]);
+  }, [open, always, folded]);
 
   const placement = { placement: 'drawer' as const, onNavigate: () => setOpen(false) };
   // click (mouse, touch, Enter / Space on a button) on an action closes the menu
@@ -132,17 +178,19 @@ export function Header({
 
   return (
     <header
+      ref={headerRef}
       className={cx('nf-header', className)}
       data-variant={resolved}
       data-material={material || undefined}
       data-menu={always ? 'always' : undefined}
+      data-folded={folded || undefined}
     >
       {skipTo && (
         <a className="nf-header__skip" href={skipTo}>
           {skipLabel}
         </a>
       )}
-      <div className="nf-container nf-header__inner">
+      <div ref={innerRef} className="nf-container nf-header__inner">
         <div ref={setLogoEl} className="nf-header__logo">{logo}</div>
         {navigation && !always && (
           <NavigationPlacementContext.Provider value={{ placement: 'bar' }}>
@@ -180,7 +228,7 @@ export function Header({
               ) : (
                 <>
                   <Dialog.Backdrop className="nf-header__backdrop" />
-                  <Dialog.Popup className="nf-header__drawer" data-variant={resolved}>
+                  <Dialog.Popup className="nf-header__drawer" data-variant={resolved} finalFocus={finalFocus}>
                     <div className="nf-header__drawer-head">
                       <Dialog.Title className="nf-header__drawer-title">{menuLabel}</Dialog.Title>
                       <Dialog.Close className="nf-header__close" {...closeButtonProps}>

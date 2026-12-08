@@ -32,6 +32,8 @@ export interface CalendarLabels {
   unavailable: string;
   /** Added to the name of a day with events, e.g. 予定2件：水やり、剪定. */
   events: (count: number, labels: string[]) => string;
+  /** With a legend: in place of events, the count per legend name, e.g. 予定1件、期限1件：見積もり、道具の手入れ. A day with an event whose tone has no legend name uses events. */
+  eventsByTone: (counts: { name: string; count: number }[], labels: string[]) => string;
   /** Range: names of the two ends. */
   rangeStart: string;
   rangeEnd: string;
@@ -46,10 +48,14 @@ const JA_LABELS: CalendarLabels = {
   todayMark: '今日',
   unavailable: '選べない日',
   events: (n, labels) => `予定${n}件：${labels.join('、')}`,
+  eventsByTone: (counts, labels) => `${counts.map((c) => `${c.name}${c.count}件`).join('、')}：${labels.join('、')}`,
   rangeStart: '開始日',
   rangeEnd: '終了日',
   pickEnd: '終了日を選ぶ（Esc で取り消し）',
 };
+
+/** Order of the tones in the legend and in a day's name. */
+const legendTones = ['primary', 'error', 'neutral'] as const;
 
 export interface CalendarDayInfo {
   today: boolean;
@@ -392,7 +398,19 @@ export function Calendar(props: CalendarProps) {
                 if (mode === 'range' && selected && isStart) parts.push(labels.rangeStart);
                 if (mode === 'range' && selected && isEnd && !isStart) parts.push(labels.rangeEnd);
                 if (isAnchor) parts.push(labels.rangeStart);
-                if (dayEvents.length) parts.push(labels.events(dayEvents.length, dayEvents.map((ev) => ev.label)));
+                if (dayEvents.length) {
+                  const eventLabels = dayEvents.map((ev) => ev.label);
+                  // a legend names the tones: the day says them too, so the kind is not told by the dot alone (1.4.1).
+                  // If any event's tone has no name in the legend, the day falls back to `events` (the plain count), so no event drops out of the count
+                  const allNamed = !!legend && dayEvents.every((ev) => !!legend[ev.tone ?? 'primary']);
+                  const counts = allNamed
+                    ? legendTones
+                        .filter((t) => legend[t])
+                        .map((t) => ({ name: legend[t] as string, count: dayEvents.filter((ev) => (ev.tone ?? 'primary') === t).length }))
+                        .filter((c) => c.count > 0)
+                    : [];
+                  parts.push(counts.length ? labels.eventsByTone(counts, eventLabels) : labels.events(dayEvents.length, eventLabels));
+                }
                 if (off) parts.push(labels.unavailable);
                 const name = dayLabel ? dayLabel(d, info) : parts.join('、');
                 const isStop = !!tabStop && cmp(d, tabStop) === 0;
@@ -457,7 +475,7 @@ export function Calendar(props: CalendarProps) {
       </table>
       {legend && (
         <ul className="nf-calendar__legend" aria-label="凡例">
-          {(['primary', 'error', 'neutral'] as const)
+          {legendTones
             .filter((t) => legend[t])
             .map((t) => (
               <li key={t}>

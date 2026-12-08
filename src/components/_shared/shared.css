@@ -25,6 +25,12 @@
 }
 .nf-field__description { color: var(--nf-color-on-surface-variant); }
 .nf-field__error { color: var(--nf-color-error-fill); }
+/* the error icon before the text: 0 = none (Base, Moss, Ocean); Stone 16px — the error reads apart from the focus ring by its shape */
+.nf-field__error-icon {
+  display: inline-block; width: var(--nf-size-field-error-icon); height: var(--nf-size-field-error-icon);
+  margin-inline-end: calc(var(--nf-size-field-error-icon) / 4);
+  vertical-align: calc((1em - var(--nf-size-field-error-icon)) / 2 - 0.1em);
+}
 
 /* Box used by text field and select trigger */
 .nf-control {
@@ -42,7 +48,7 @@
   .nf-control:not([data-disabled]):hover { border-color: var(--nf-color-surface-on-fill); }
 }
 .nf-control:focus-visible {
-  outline: 2px solid var(--nf-color-focus-ring); outline-offset: -1px;
+  outline: 2px solid var(--nf-color-focus-ring); outline-offset: var(--nf-size-control-focus-offset);
   border-color: var(--nf-color-focus-ring);
 }
 .nf-control[data-invalid] { border-color: var(--nf-color-error-fill); box-shadow: inset 0 0 0 1px var(--nf-color-error-fill); }
@@ -50,7 +56,7 @@
 .nf-control[data-disabled] {
   background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent);
   color: color-mix(in srgb, var(--nf-color-surface-on-fill) 50%, transparent);
-  border-color: var(--nf-color-outline-variant); cursor: not-allowed;
+  border-color: var(--nf-color-outline-disabled); cursor: not-allowed;
 }
 .nf-control[data-disabled]::placeholder { color: inherit; }
 /* touch: a text field or select box is at least 44px tall (an input cannot carry an invisible area) */

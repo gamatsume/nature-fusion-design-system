@@ -156,15 +156,18 @@ const designDoc = (name) => {
     else spacing[k] = entry(`--nf-space-${k}`, at(v, modes[0]));
   }
   const size = Object.fromEntries(
-    ['control-s', 'control-m', 'control-item'].map((k) => [k, entry(`--nf-size-${k}`, at(all.size[k], modes[0]))]),
+    ['control-s', 'control-m', 'control-item', 'card-padding', 'line-surface'].map((k) => [k, entry(`--nf-size-${k}`, at(all.size[k], modes[0]))]),
   );
+  // the outline of Card / Dialog is line-surface wide: none where the Theme sets it to 0 (Stone)
+  const surfaceLine = at(all.size['line-surface'], modes[0]);
+  const surfaceBorder = parseFloat(surfaceLine) ? { border: '{size.line-surface} {colors.outline-variant}' } : {};
   // Components: the token each part of the shipped component uses (src/components/*/ *.css).
   const components = {
     'button-primary': { backgroundColor: '{colors.primary}', textColor: '{colors.on-primary}', typography: '{typography.label-lg}', rounded: '{rounded.button}', height: '{size.control-m}', padding: '0 {spacing.component-xl}' },
     'text-field': { backgroundColor: '{colors.surface}', textColor: '{colors.on-surface}', border: '1px {colors.outline}', typography: '{typography.body-md}', rounded: '{rounded.control}', height: '{size.control-m}', padding: '0 {spacing.component-l}' },
-    card: { backgroundColor: '{colors.surface}', border: '1px {colors.outline-variant}', rounded: '{rounded.card}', padding: '{spacing.component-xl}' },
+    card: { backgroundColor: '{colors.card-fill}', ...surfaceBorder, rounded: '{rounded.card}', padding: '{size.card-padding}' },
     panel: { backgroundColor: '{colors.surface}', border: '1px {colors.outline-variant}', rounded: '{rounded.card}', padding: '{spacing.component-l} {spacing.component-xl} {spacing.component-xl}' },
-    dialog: { backgroundColor: '{colors.surface-overlay}', border: '1px {colors.outline-variant}', rounded: '{rounded.corner-l}', padding: '{spacing.component-xl}' },
+    dialog: { backgroundColor: '{colors.surface-overlay}', ...surfaceBorder, rounded: '{rounded.corner-l}', padding: '{spacing.component-xl}' },
     badge: { backgroundColor: '{colors.surface-container}', typography: '{typography.label-sm}', rounded: '{rounded.corner-full}', padding: '{spacing.4xs} {spacing.component-s}' },
   };
   const groups = { colors, typography, rounded, spacing, size };

@@ -40,7 +40,7 @@
   box-sizing: border-box; position: absolute; right: 0; bottom: 0; width: 100%;
   z-index: calc(10 - var(--toast-index));
   height: var(--_height);
-  border: 1px solid color-mix(in srgb, var(--_tone) 32%, transparent);
+  border: var(--nf-size-line-surface) solid color-mix(in srgb, var(--_tone) 32%, transparent);
   border-radius: var(--nf-shape-control);
   background: var(--_tone-bg); color: var(--_tone-fg);
   box-shadow: var(--nf-motion-surface-to);
@@ -104,7 +104,7 @@
 .nf-toast__icon {
   flex: none; width: var(--nf-size-icon-m); height: var(--nf-size-icon-m);
   margin-top: calc((1lh - var(--nf-size-icon-m)) / 2);
-  color: var(--_tone);
+  color: var(--_tone-icon);
 }
 .nf-toast__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--nf-space-component-xs); }
 .nf-toast__title { margin: 0; font-size: inherit; line-height: inherit; letter-spacing: normal; font-weight: var(--nf-typescale-label-lg-weight); color: inherit; }

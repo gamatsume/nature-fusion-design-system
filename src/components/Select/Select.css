@@ -17,7 +17,7 @@
   box-sizing: border-box; min-width: var(--anchor-width); max-width: var(--available-width); overflow-wrap: anywhere;
   padding: var(--nf-space-component-xs) 0;
   background: var(--nf-color-surface-overlay-fill); color: var(--nf-color-surface-overlay-on-fill);
-  border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-control);
+  border: var(--nf-size-line-surface) solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-control);
   box-shadow: var(--nf-motion-surface-to);
   font-family: var(--nf-font-family-base);
   /* surface: rises into place while its shadow grows; settle: sinks away */

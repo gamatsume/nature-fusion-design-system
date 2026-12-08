@@ -5,7 +5,7 @@ from: [/principles/overview]
 ---
 import { PageHeader } from '../../docs';
 
-<PageHeader title="About" />
+<PageHeader title="About" lead="このデザインシステムの作者・ライセンス・版。" />
 
 <div className="doc-prose">
 
@@ -14,6 +14,8 @@ import { PageHeader } from '../../docs';
 自然を、Designに溶け合わせて｜Nature, fused into design
 
 自然の観察から取り出した言葉を、トークン・部品・Effect・Theme として形にしたデザインシステムです。React と [Base UI](https://base-ui.com) で作り、同じ名前のトークンを CSS・TypeScript・Tailwind から使えます。考え方は[原則](/principles/overview)に書いています。
+
+<p className="doc-status"><span className="site-sections__beta" data-lead="">Beta</span> いまの版は 0.2.0 です。部品・トークンの名前・値・見た目は、版ごとに変わることがあります。変えたものは[変更履歴](/principles/changelog)に書きます。</p>
 
 ## 作っている人
 
@@ -35,7 +37,7 @@ Koon Katakuri（GitHub: gamatsume）の個人プロジェクトです。企業�
 
 アクセシビリティの検査は通していますが、組み合わせ方や環境によらず適合することを保証するものではありません（[Accessibility](/principles/accessibility)）。
 
-状態が Beta の部品・Effect は、予告なく名前・見た目・振る舞いが変わる場合があります。
+部品・トークンの名前・値・見た目は、予告なく変わる場合があります（[冒頭](#nature-fusion-design-system)の Beta の段落）。
 
 この説明と LICENSE の条文が食い違う場合は、LICENSE の条文が優先します。
 

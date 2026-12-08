@@ -4,26 +4,7 @@ from: [/styles/color, /styles/typography, /styles/dimension, /styles/motion, /as
 ---
 import { PageHeader, StatusBadge } from '../../docs';
 
-<PageHeader title="Components" />
-
-## 原則
-
-- 振る舞いとアクセシビリティは [Base UI](https://base-ui.com) に任せる。独自の ARIA は Base UI が持たないものだけ。
-- 見た目はどの Theme でも[同じ名前](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)のセマンティックトークンと、[部品だけの寸法](/styles/dimension#component)（`--nf-<部品>-*`）で描く。生の値とプリミティブ（`--nf-ref-*`）は使わない。
-- 状態は Base UI の `data-*` 属性で書く。hover・pressed = state layer（面に重ねる半透明の層、値は各部品のページ）。
-
-## インストール
-
-React 19 以上。振る舞い・アクセシビリティは [Base UI](https://base-ui.com)。
-
-```bash
-npm install @nature-fusion/design-system
-```
-
-```tsx
-import '@nature-fusion/design-system/styles.css';
-import { Button } from '@nature-fusion/design-system';
-```
+<PageHeader title="Components" lead="見た目は Theme ごとに変わり、使い方は同じ部品。" />
 
 ## 一覧
 

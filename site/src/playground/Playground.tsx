@@ -9,7 +9,6 @@ import { useMotionPaused } from '@nf/components/MotionPreference';
 import { DiceIcon, DownloadIcon, LinkIcon, ResetIcon, ShuffleIcon } from '@nf/icons';
 import { tokens, type Mode, type ThemeName } from '@nf/tokens';
 import { LabStageBadge, LabTable, PageHeader } from '../docs';
-import { routeMeta } from '../nav';
 import { colorValue, effectTextContrast, fmt, TEXT_COLUMN_DIM, type ContrastResult } from '../docs/effectContrast';
 import {
   backdrops,
@@ -661,7 +660,7 @@ export function Playground() {
 
   return (
     <div className="pg">
-      <PageHeader title="Playground" status="beta" lead="Effect の調整と比較。" meta={routeMeta['/playground']} />
+      <PageHeader title="Playground" status="beta" lead="Effect の調整と比較。" />
 
       {reduced && !paused && (
         <div className="pg-motion-note">
@@ -966,7 +965,7 @@ function LabSection() {
           {stageRules.map(([stage, rule, check]) => (
             <tr key={stage}>
               <td>
-                <LabStageBadge stage={stage} />
+                <LabStageBadge stage={stage} history />
               </td>
               <td>
                 {rule}

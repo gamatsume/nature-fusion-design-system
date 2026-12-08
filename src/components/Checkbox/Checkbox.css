@@ -29,7 +29,7 @@
 }
 .nf-checkbox__box[data-checked]::after,
 .nf-checkbox__box[data-indeterminate]::after { clip-path: var(--_clip-full); }
-.nf-checkbox__box[data-disabled]::after { background: var(--nf-color-outline-variant); }
+.nf-checkbox__box[data-disabled]::after { background: var(--nf-color-outline-disabled); }
 .nf-checkbox__indicator { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: no-preference) {
   :where(:root:not([data-motion='paused'])) .nf-checkbox__box::after {
@@ -51,7 +51,7 @@
   color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed;
 }
 .nf-checkbox__box[data-disabled] {
-  border-color: var(--nf-color-outline-variant); background: var(--nf-color-surface-container-fill);
+  border-color: var(--nf-color-outline-disabled); background: var(--nf-color-surface-container-fill);
 }
 
 /* with description / error: the text lines up with the label */

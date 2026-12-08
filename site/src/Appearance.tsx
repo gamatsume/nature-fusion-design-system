@@ -95,7 +95,7 @@ export function ModeSwitch({ mode, theme, onChange }: { mode: ModeChoice; theme:
 /** Base / Ocean … */
 export function ThemeSwitch({ theme, onChange }: { theme: ThemeName; onChange: (t: ThemeName) => void }) {
   return (
-    <div className="site-theme" data-text role="group" aria-label="テーマ">
+    <div className="site-theme" data-text data-switch="theme" role="group" aria-label="テーマ">
       {themeNames.map((name) => (
         <button key={name} type="button" aria-pressed={theme === name} onClick={() => onChange(name)}>
           {themeDefinitions[name].label}

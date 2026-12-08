@@ -28,6 +28,9 @@ colors:
   on-secondary-container:
     var: "--nf-color-secondary-container-on-fill"
     dark: "#F4FAFF"
+  secondary-container-icon:
+    var: "--nf-color-secondary-container-icon"
+    dark: "#9CBDD4"
   tertiary:
     var: "--nf-color-tertiary-fill"
     dark: "#B1DDD9"
@@ -52,6 +55,9 @@ colors:
   on-error-container:
     var: "--nf-color-error-container-on-fill"
     dark: "#FFECEE"
+  error-container-icon:
+    var: "--nf-color-error-container-icon"
+    dark: "#FFC7CE"
   success:
     var: "--nf-color-success-fill"
     dark: "#B0DFC6"
@@ -64,6 +70,9 @@ colors:
   on-success-container:
     var: "--nf-color-success-container-on-fill"
     dark: "#CCFBE2"
+  success-container-icon:
+    var: "--nf-color-success-container-icon"
+    dark: "#B0DFC6"
   warning:
     var: "--nf-color-warning-fill"
     dark: "#F7CCAB"
@@ -76,6 +85,9 @@ colors:
   on-warning-container:
     var: "--nf-color-warning-container-on-fill"
     dark: "#FFEDDF"
+  warning-container-icon:
+    var: "--nf-color-warning-container-icon"
+    dark: "#F7CCAB"
   data:
     var: "--nf-color-data-fill"
     dark: "#7EA3B4"
@@ -112,6 +124,9 @@ colors:
   on-surface-overlay:
     var: "--nf-color-surface-overlay-on-fill"
     dark: "#E3F4FE"
+  card-fill:
+    var: "--nf-color-card-fill"
+    dark: "#011321"
   inverse-surface:
     var: "--nf-color-inverse-surface-fill"
     dark: "#E3F4FE"
@@ -126,6 +141,9 @@ colors:
     dark: "#81A2B9"
   outline-variant:
     var: "--nf-color-outline-variant"
+    dark: "#365769"
+  outline-disabled:
+    var: "--nf-color-outline-disabled"
     dark: "#365769"
   table-stripe:
     var: "--nf-color-table-stripe"
@@ -395,6 +413,12 @@ size:
   control-item:
     var: "--nf-size-control-item"
     value: "44px"
+  card-padding:
+    var: "--nf-size-card-padding"
+    value: "24px"
+  line-surface:
+    var: "--nf-size-line-surface"
+    value: "1px"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -412,10 +436,10 @@ components:
     height: "{size.control-m}"
     padding: "0 {spacing.component-l}"
   card:
-    backgroundColor: "{colors.surface}"
-    border: "1px {colors.outline-variant}"
+    backgroundColor: "{colors.card-fill}"
+    border: "{size.line-surface} {colors.outline-variant}"
     rounded: "{rounded.card}"
-    padding: "{spacing.component-xl}"
+    padding: "{size.card-padding}"
   panel:
     backgroundColor: "{colors.surface}"
     border: "1px {colors.outline-variant}"
@@ -423,7 +447,7 @@ components:
     padding: "{spacing.component-l} {spacing.component-xl} {spacing.component-xl}"
   dialog:
     backgroundColor: "{colors.surface-overlay}"
-    border: "1px {colors.outline-variant}"
+    border: "{size.line-surface} {colors.outline-variant}"
     rounded: "{rounded.corner-l}"
     padding: "{spacing.component-xl}"
   badge:

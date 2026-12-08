@@ -129,7 +129,8 @@ const row = {
 ### 根拠
 
 - pc より狭い幅ではナビをドロワーに入れる。ドロワーは Base UI の Dialog で、フォーカスの閉じ込めと Esc をそのまま使う。
-- pc の幅に広がるとドロワーを閉じる。開いたまま見えなくなる状態を作らない。
+- pc でも、ロゴ・ナビ・操作が1行に入らなければドロワーに畳む。重ねたり、語の途中で折ったりしない。
+- 1行に入る幅に戻るとドロワーを閉じる。開いたまま見えなくなる状態を作らない。
 - `menu="always"` の閉じるボタンは、メニューボタンと同じ位置。開くときと閉じるときで、押す位置が変わらない。
 
 由来：12px ← [Material Base「薄い・輪郭だけ」](/styles/material#obs-material-base) → `--nf-material-blur`、16px ← [swell「大きく・遠くから・高く」](/styles/motion#obs-swell) → `--nf-motion-swell-distance`
@@ -156,7 +157,7 @@ const row = {
 
 | `menu` | ナビの置き場所 | 用途 |
 |---|---|---|
-| `responsive` | pc：バー、pc 未満：右端のドロワー | 項目が5個まで |
+| `responsive` | pc：バー（1行に入らなければドロワー）、pc 未満：右端のドロワー | 項目が5個まで |
 | `always` | 全幅でメニューボタン → 全画面のメニュー | 項目が6個以上のとき・ナビより情景を見せるとき |
 
 <Preview flush code={alwaysCode} theme="ocean">
@@ -212,7 +213,7 @@ const row = {
 | 項目 | 値 |
 |---|---|
 | SP・tablet（〜1023px） | メニューボタン → 右端のドロワー（Dialog） |
-| pc（1024px〜） | 横並び |
+| pc（1024px〜） | 横並び。ロゴ・ナビ・操作が1行に入らなければ、メニューボタン → ドロワー |
 | `menu="always"` | 全画面のメニュー（Dialog）。閉じるボタン = 開いたときのメニューボタンと同じ位置・同じ最小幅（`--nf-header-menu-button-min-width`） |
 | 高さ | バー = `--nf-header-height`（64px）、リンク・メニューボタン 48px |
 | メニューボタンの形 | `--nf-shape-menu-button`（閉じるボタンも同じ）。Base = 全丸、Moss = Button と同じ 6px、Ocean = 楕円 |
@@ -286,7 +287,7 @@ const row = {
 | ランドマーク | `<header>` の中に `<nav aria-label="メイン">`（`aria-label`） | 1.3.1・4.1.2 |
 | 現在の位置 | 現在のページのリンクに `aria-current="page"`。1ページのサイトで表示中のセクションは `aria-current="location"`。太字＋ 3px の線も併用 | 4.1.2・1.4.1 |
 | スキップリンク | `skipTo` 指定時、先頭に置く。フォーカス時だけ表示 | 2.4.1 |
-| ドロワー・全画面のメニュー | Dialog（modal）。フォーカスを閉じ込める。背景のスクロールを止める。Esc・閉じるボタン・リンク選択で閉じ、メニューボタンへ戻る。ドロワーは pc 幅になると閉じる | 2.4.3・2.1.2 |
+| ドロワー・全画面のメニュー | Dialog（modal）。フォーカスを閉じ込める。背景のスクロールを止める。Esc・閉じるボタン・リンク選択で閉じ、メニューボタンへ戻る。ドロワーは、ナビが1行に入る幅に戻ると閉じ、バーのナビの現在地のリンク（なければ先頭）へフォーカスを移す | 2.4.3・2.1.2 |
 | メニューボタン | `aria-expanded`・`aria-haspopup="dialog"`。`menuButton="icon"` = `aria-label`（`menuLabel`・`closeLabel`）、アイコンは `aria-hidden` | 4.1.2 |
 | 固定 | ルートに `scroll-padding-top`（バーの高さ + 余白） | 2.4.11 |
 | 大きさ | リンク・メニューボタン・閉じるボタン 48px 以上（`icon` = 48 × 48px）。スキップリンク 44px。`pointer: coarse` はロゴのリンクの高さ 44px | 2.5.8 |

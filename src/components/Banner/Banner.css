@@ -16,6 +16,8 @@
 @starting-style {
   .nf-banner[data-entering] { opacity: 0; translate: 0 calc(-1 * var(--nf-motion-surface-distance)); grid-template-rows: 0fr; }
 }
+/* stacked: apart by banner-stack-gap (0 by default: the line-rule parts them; Stone has no line, so a gap) */
+.nf-banner + .nf-banner { margin-block-start: var(--nf-size-banner-stack-gap); }
 .nf-banner[data-ending-style] {
   opacity: 0; translate: 0 calc(-1 * var(--nf-motion-settle-distance)); grid-template-rows: 0fr;
   transition-duration: var(--nf-motion-settle-duration);
@@ -30,7 +32,7 @@
 .nf-banner__inner {
   display: flex; align-items: flex-start; gap: var(--nf-space-component-m);
   padding: var(--nf-space-component-m) var(--nf-space-component-l);
-  border-bottom: 1px solid color-mix(in srgb, var(--_tone) 32%, transparent);
+  border-bottom: var(--nf-size-line-rule) solid color-mix(in srgb, var(--_tone) 32%, transparent);
 }
 .nf-banner__content {
   flex: 1 1 auto; min-width: 0;

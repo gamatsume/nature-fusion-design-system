@@ -1,24 +1,28 @@
 /*
- * Tones shared by Alert, Banner and Toast (data-tone): --_tone (icon, edge) / --_tone-bg / --_tone-fg.
+ * Tones shared by Alert, Banner and Toast (data-tone): --_tone (edge) / --_tone-icon (icon on --_tone-bg; = --_tone except Stone's error) / --_tone-bg / --_tone-fg.
  * info = secondary (no own role).
  */
 :is(.nf-alert, .nf-banner, .nf-toast) {
   --_tone: var(--nf-color-secondary-fill);
+  --_tone-icon: var(--nf-color-secondary-container-icon);
   --_tone-bg: var(--nf-color-secondary-container-fill);
   --_tone-fg: var(--nf-color-secondary-container-on-fill);
 }
 :is(.nf-alert, .nf-banner, .nf-toast)[data-tone='success'] {
   --_tone: var(--nf-color-success-fill);
+  --_tone-icon: var(--nf-color-success-container-icon);
   --_tone-bg: var(--nf-color-success-container-fill);
   --_tone-fg: var(--nf-color-success-container-on-fill);
 }
 :is(.nf-alert, .nf-banner, .nf-toast)[data-tone='warning'] {
   --_tone: var(--nf-color-warning-fill);
+  --_tone-icon: var(--nf-color-warning-container-icon);
   --_tone-bg: var(--nf-color-warning-container-fill);
   --_tone-fg: var(--nf-color-warning-container-on-fill);
 }
 :is(.nf-alert, .nf-banner, .nf-toast)[data-tone='error'] {
   --_tone: var(--nf-color-error-fill);
+  --_tone-icon: var(--nf-color-error-container-icon);
   --_tone-bg: var(--nf-color-error-container-fill);
   --_tone-fg: var(--nf-color-error-container-on-fill);
 }

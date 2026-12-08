@@ -3,7 +3,7 @@
   box-sizing: border-box; width: 100%;
   display: flex; align-items: flex-start; gap: var(--nf-space-component-m);
   padding: var(--nf-space-component-m) var(--nf-space-component-l);
-  border: 1px solid color-mix(in srgb, var(--_tone) 32%, transparent);
+  border: var(--nf-size-line-surface) solid color-mix(in srgb, var(--_tone) 32%, transparent);
   border-radius: var(--nf-shape-control);
   background: var(--_tone-bg); color: var(--_tone-fg);
   font-family: var(--nf-font-family-base);
@@ -17,7 +17,7 @@
 .nf-banner__icon {
   flex: none; width: var(--nf-size-icon-m); height: var(--nf-size-icon-m);
   margin-top: calc((1lh - var(--nf-size-icon-m)) / 2); /* centre on the first text line */
-  color: var(--_tone);
+  color: var(--_tone-icon);
 }
 .nf-alert__content { display: flex; flex-direction: column; gap: var(--nf-space-component-xs); min-width: 0; flex: 1 1 auto; }
 .nf-alert__title {

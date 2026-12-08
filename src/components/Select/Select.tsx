@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Field } from '@base-ui/react/field';
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { cx } from '../_shared/cx';
-import { CheckIcon, ChevronDownIcon } from '../../icons';
+import { CheckIcon, ChevronDownIcon, ErrorIcon } from '../../icons';
 import { usePortalScope } from '../_shared/usePortalScope';
 import '../_shared/shared.css';
 import './Select.css';
@@ -58,9 +58,9 @@ export function Select({ label, items, placeholder = '選択してください',
         </BaseSelect.Trigger>
         {description && <Field.Description className="nf-field__description">{description}</Field.Description>}
         {error ? (
-          <Field.Error className="nf-field__error" match>{error}</Field.Error>
+          <Field.Error className="nf-field__error" match><ErrorIcon size={16} filled className="nf-field__error-icon" />{error}</Field.Error>
         ) : (
-          rootProps.required && <Field.Error className="nf-field__error" match="valueMissing">選択してください</Field.Error>
+          rootProps.required && <Field.Error className="nf-field__error" match="valueMissing"><ErrorIcon size={16} filled className="nf-field__error-icon" />選択してください</Field.Error>
         )}
         {anchor}
         <BaseSelect.Portal {...portalProps}>

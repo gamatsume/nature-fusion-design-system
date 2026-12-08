@@ -23,7 +23,7 @@ tokens/                   ← 唯一の正（Single Source of Truth）。W3C Des
     elevation.json        ← 高さ（level0〜2）。影は light から生成
     motion.json           ← 動きのセット（shimmer / surface / swell / settle / current）
     grid.json             ← 列・溝・余白・最大幅
-  themes/                 ← Theme ごとのセマンティックの上書き（base / moss / ocean）
+  themes/                 ← Theme ごとのセマンティックの上書き（base / moss / ocean / stone）
   breakpoint.json         ← sp / tablet / pc（= Figma Variables のモード）
   mode.json               ← light / dark（= Figma Variables のモード）
 scripts/build-tokens.mjs  ← tokens → src/tokens/tokens.css, tokens.ts, tailwind.css を生成
@@ -77,7 +77,7 @@ site/                     ← ドキュメントサイト（Principles / Styles 
 
 - ブレイクポイント：SP `< 768px` / tablet `≥ 768px` / pc `≥ 1024px`（モバイルファースト）
 - Mode：既定は OS 設定（`prefers-color-scheme`）。固定は `<html data-mode="light">` / `"dark"`。定義は `tokens/mode.json`
-- Theme：既定は base。`<html data-theme="moss">` または `<NatureTheme theme="moss">`（base / moss / ocean）。定義は `tokens/themes/<name>.json` + `src/themes/<name>.ts`
+- Theme：既定は base。`<html data-theme="moss">` または `<NatureTheme theme="moss">`（base / moss / ocean / stone）。定義は `tokens/themes/<name>.json` + `src/themes/<name>.ts`
 - プリミティブカラーはパレット画像から読み取った値。Figma の値と差がある場合は `tokens/primitive/color.json` を更新する
 - フォントの読み込み（Google Fonts）は利用側で行う
 

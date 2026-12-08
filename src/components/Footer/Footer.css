@@ -6,7 +6,7 @@
 }
 .nf-footer[data-variant='standard'] {
   background: var(--nf-color-surface-container-low-fill); color: var(--nf-color-surface-container-low-on-fill);
-  border-top: 1px solid var(--nf-color-outline-variant);
+  border-top: var(--nf-size-line-rule) solid var(--nf-color-outline-variant);
 }
 /* ocean: the seabed — starts at the page surface and sinks into the scrim; a darker wave line on top */
 .nf-footer[data-variant='ocean'] {
@@ -29,6 +29,8 @@
   padding-block: var(--nf-space-m) var(--nf-space-s);
 }
 .nf-footer__logo {
+  /* the site name on one line (it wrapped in a narrow first column) */
+  white-space: nowrap;
   font-size: var(--nf-typescale-title-md-size);
   line-height: var(--nf-typescale-title-md-line-height);
   font-weight: var(--nf-typescale-title-md-weight);
@@ -63,12 +65,17 @@
 .nf-footer__logo a:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-footer__copyright {
   margin: 0; padding-top: var(--nf-space-xs);
-  border-top: 1px solid var(--nf-color-outline-variant);
+  border-top: var(--nf-size-line-rule) solid var(--nf-color-outline-variant);
   color: var(--nf-color-on-surface-variant);
   font-size: var(--nf-typescale-label-sm-size);
 }
+/* three columns; a column narrower than footer-link-column-min (Stone 96px; 0 elsewhere) goes to the next row.
+   With the min at 0 the track is exactly a third (after two gaps), so auto-fit makes three tracks, as repeat(3, 1fr) did.
+   - 0.01px (allowed raw value): a third in subpixels can sum to a hair over 100%, and auto-fit would then drop to two */
 @media (min-width: 768px) {
-  .nf-footer__nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nf-footer__nav {
+    grid-template-columns: repeat(auto-fit, minmax(max(var(--nf-size-footer-link-column-min), (100% - 2 * var(--nf-space-xs)) / 3 - 0.01px), 1fr));
+  }
 }
 @media (min-width: 1024px) {
   .nf-footer__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }

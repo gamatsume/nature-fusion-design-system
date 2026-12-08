@@ -78,7 +78,8 @@ function LayerLink({ id }: { id: string }) {
   const sample = samples[id];
   return (
     <Link to={to} className="home-layer__link">
-      <span className="home-layer__label">
+      {/* data-initial: the first letter's bearing taken back (home.css) */}
+      <span className="home-layer__label" data-initial={label[0]}>
         {label}
         {beta && <span className="site-sections__beta">Beta</span>}
       </span>
@@ -107,14 +108,24 @@ export function Home() {
             <span>Designに</span>
             <span>溶け合わせて</span>
           </h1>
-          <p className="home-scene__lead">自然の観察から取り出した言葉を、トークン・部品・Effect・Theme として形にしたデザインシステム。</p>
+          {/* line breaks: only between phrases (word-break: keep-all in home.css; <wbr> and the spaces are the places) */}
+          <p className="home-scene__lead">
+            自然の<wbr />観察から<wbr />取り出した<wbr />言葉を、<wbr />トークン・<wbr />部品・<wbr />Effect・<wbr />Theme{'\u00a0'}として<wbr />形にした<wbr />デザインシステム。
+          </p>
           <div className="home-scene__actions">
             <Button nativeButton={false} render={<Link to="/principles/getting-started" />}>
               Getting started
             </Button>
             <NfLink render={<Link to="/principles/overview" />}>原則を読む</NfLink>
           </div>
-          <p className="home-scene__note">React と Base UI で作り、トークンを CSS・TypeScript・Tailwind から使う。</p>
+          <p className="home-scene__note">
+            React{'\u00a0'}と Base{'\u00a0'}UI{'\u00a0'}で作り、<wbr />トークンを CSS・<wbr />TypeScript・<wbr />Tailwind{'\u00a0'}から使う。
+          </p>
+          {/* the status: the Beta mark of Playground, then the sentence (read as one line of text) */}
+          <p className="home-scene__note home-scene__status">
+            <span className="site-sections__beta" data-lead="">Beta</span>
+            {'\u00a0'}0.2.0。<wbr />部品・<wbr />トークンの<wbr />名前・<wbr />値・<wbr />見た目は、<wbr />版ごとに<wbr />変わることがある。
+          </p>
         </div>
       </section>
       <section className="home-structure" aria-labelledby="home-structure">

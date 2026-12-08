@@ -6,6 +6,7 @@ import { ThemeEffect, getEffectDefinition } from '@nf/effects';
 import { Badge } from '@nf/components/Badge';
 import { Button } from '@nf/components/Button';
 import { Card } from '@nf/components/Card';
+import { Media } from '@nf/components/Media';
 import { TabsList } from '@nf/components/Tabs';
 import { ToggleButton, ToggleButtonGroup } from '@nf/components/ToggleButton';
 import { DemoImage } from '../demos/DemoImage';
@@ -13,12 +14,12 @@ import motionSrc from '../../../tokens/semantic/motion.json';
 import './themeCompare.css';
 
 /*
- * Themes overview「並べて見る」: the same content in the three themes, side by side or one at a time.
+ * Themes overview「並べて見る」: the same content in every theme, side by side or one at a time.
  * Every value comes from the tokens (tokens / themeTokens, easing names from tokens/*.json) and defineTheme.
  * The image is a DemoImage placeholder (swap it for the photo; same ratio, same caption).
  */
 
-const order = ['base', 'ocean', 'moss'] as const satisfies readonly ThemeName[];
+const order = ['base', 'ocean', 'moss', 'stone'] as const satisfies readonly ThemeName[];
 
 type Tree = { [k: string]: unknown };
 const at = (o: unknown, path: string[]) => path.reduce<unknown>((x, k) => (x as Tree | undefined)?.[k], o);
@@ -84,7 +85,7 @@ const rows: Row[] = [
       { label: '光の向き', get: tok('light', 'angle') },
       { label: '光の強さ', get: tok('light', 'intensity') },
     ],
-    sample: () => <SceneSample />,
+    sample: (t) => <SceneSample bare={!themeDefinitions[t].effect} />,
   },
   {
     id: 'type',
@@ -162,8 +163,8 @@ const rows: Row[] = [
 /** The facts of a row: which differ between the themes. */
 const differs = (f: Fact) => new Set(order.map((t) => f.get(t))).size > 1;
 
-/** Image + the theme's Effect. The Effect is paused while the frame is out of view. */
-function SceneSample() {
+/** Image + the theme's Effect. The Effect is paused while the frame is out of view. bare: a theme without an Effect (Stone) = the ground only. */
+function SceneSample({ bare = false }: { bare?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
   useEffect(() => {
@@ -174,8 +175,18 @@ function SceneSample() {
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} className="theme-compare__scene" data-in-view={inView || undefined}>
-      <DemoImage scene="mossBed" seed={1} fill caption="仮の図：雨上がりの庭" />
+    <div ref={ref} className="theme-compare__scene" data-in-view={inView || undefined} data-bare={bare || undefined}>
+      {bare ? (
+        // no Effect: one small stone on the ground (as the Theme's scene), and a caption that says so
+        <Media className="demo-image" fill decorative captionPlacement="overlay" caption="Effect なし：石が一つ">
+          <div className="theme-compare__stone-scene" aria-hidden="true">
+            <span className="theme-compare__stone-shade" />
+            <span className="theme-compare__stone" />
+          </div>
+        </Media>
+      ) : (
+        <DemoImage scene="mossBed" seed={1} fill caption="仮の図：雨上がりの庭" />
+      )}
       <div className="theme-compare__effect">
         <ThemeEffect />
       </div>
@@ -287,14 +298,19 @@ export function ThemeCompare() {
                 className="theme-compare__cells"
                 style={
                   {
-                    '--tc-rows': `auto repeat(${row.facts.length}, auto)`,
-                    '--tc-slot-span': `span ${row.facts.length + 1}`,
+                    // name (2 × 2 only; an empty track otherwise) + sample + one row per value
+                    '--tc-rows': `auto auto repeat(${row.facts.length}, auto)`,
+                    '--tc-slot-span': `span ${row.facts.length + 2}`,
                     '--tc-facts-span': `span ${row.facts.length}`,
                   } as CSSProperties
                 }
               >
                 {order.map((t) => (
                   <div key={t} className="theme-compare__slot" data-selected={t === current || undefined}>
+                    <p className="theme-compare__head theme-compare__slot-name" aria-hidden="true">
+                      {themeDefinitions[t].label}
+                      <span>{themeModes[t].length === 1 ? `${themeModes[t][0]} のみ` : themeModes[t].join(' / ')}</span>
+                    </p>
                     <NatureTheme theme={t} mode={mode} scope="element" className="theme-compare__sample">
                       {row.sample(t)}
                     </NatureTheme>

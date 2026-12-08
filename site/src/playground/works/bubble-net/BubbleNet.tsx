@@ -9,7 +9,6 @@ import { Button } from "@nf/components/Button";
 import { useMotionPaused } from "@nf/components/MotionPreference";
 import { LabFacts, PageHeader } from "../../../docs";
 import { colorValue } from "../../../docs/effectContrast";
-import { routeMeta } from "../../../nav";
 import { Control } from "../../Playground";
 import type { Value, Values } from "../../state";
 import type { WebglFieldStatus } from "../../webgl/webglField";
@@ -83,7 +82,6 @@ export function BubbleNet() {
         title="Bubble Net"
         lab="bubble-net"
         lead="バブルネットの内側から見上げる水面。"
-        meta={routeMeta["/playground/bubble-net"]}
       />
       <LabFacts name="bubble-net" only="pc" />
 

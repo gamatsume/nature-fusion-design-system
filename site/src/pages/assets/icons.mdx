@@ -17,19 +17,19 @@ import { ChevronRightIcon, CloseIcon, SortIcon } from '@nf/icons';
 - 線の太さは横の文字の太さに、角と線の端は [Shape](/styles/shape) に合わせる。
 - 状態は線から塗りへの変化で表し、動かすのは向きと塗りだけ。
 
-## 3つの Theme
+## 4つの Theme
 
 同じアイコンを、各 Theme の文字の横に置く。線と角はこのページの表示から読んだ値、塗りの時間はトークンの値。
 
 <IconThemeCompare />
 
-| 連動 | 規則 | Base | Ocean | Moss |
-|---|---|---|---|---|
-| 文字（太さ） | 囲む文字の太さ → 線。[線の太さ](#線の太さ) | 見出し 700 → semibold | 見出し 500 → regular | 見出し 600 → semibold |
-| Shape（角・端） | `--nf-shape-inner` が 0 より大きい → 端と角は丸。[角と線の端](#角と線の端) | 4 → 丸 | 4 → 丸 | 4 → 丸 |
-| Motion（塗り） | 塗りの変化 = Theme の `shimmer`。動きを減らす設定では3 Theme とも 100ms。[動き](#動き) | 150ms | 200ms | 100ms |
+| 連動 | 規則 | Base | Ocean | Moss | Stone |
+|---|---|---|---|---|---|
+| 文字（太さ） | 囲む文字の太さ → 線。[線の太さ](#線の太さ) | 見出し 700 → semibold | 見出し 500 → regular | 見出し 600 → semibold | 見出し 700 → semibold |
+| Shape（角・端） | `--nf-shape-inner` が 0 より大きい → 端と角は丸。[角と線の端](#角と線の端) | 4 → 丸 | 4 → 丸 | 4 → 丸 | 4 → 丸 |
+| Motion（塗り） | 塗りの変化 = Theme の `shimmer`。動きを減らす設定では4 Theme とも 100ms。[動き](#動き) | 150ms | 200ms | 100ms | 150ms |
 
-本文とラベルは3 Theme とも 400〜500 なので regular。差が出るのは見出しの横。
+本文とラベルは4 Theme とも 400〜500 なので regular。差が出るのは見出しの横。
 
 ## グリッド
 

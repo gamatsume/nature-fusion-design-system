@@ -5,7 +5,6 @@ import { Button } from '@nf/components/Button';
 import { useMotionPaused } from '@nf/components/MotionPreference';
 import { LabFacts, LabStageBadge, PageHeader } from '../../../docs';
 import { ref, type ThemeName } from '@nf/tokens';
-import { routeMeta } from '../../../nav';
 import { labEntry } from '../../lab';
 import '../../playground.css';
 import './friction.css';
@@ -67,7 +66,7 @@ export function Friction() {
 
   return (
     <div className="pg fr">
-      <PageHeader title="Friction" lab="friction" lead="地面の上で、摩擦で止まる滑り。" meta={routeMeta['/playground/friction']} />
+      <PageHeader title="Friction" lab="friction" lead="地面の上で、摩擦で止まる滑り。" />
       <LabFacts name="friction" stage={false} />
 
       <section className="fr-section" aria-labelledby="fr-stage">
@@ -161,7 +160,7 @@ export function Friction() {
             {entry.history.map((h) => (
               <tr key={h.stage}>
                 <td>
-                  <LabStageBadge stage={h.stage} />
+                  <LabStageBadge stage={h.stage} history />
                 </td>
                 <td className="pg-date">
                   <time dateTime={h.date}>{h.date}</time>

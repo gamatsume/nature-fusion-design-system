@@ -18,7 +18,7 @@
   translate: -50% -50%;
   padding: var(--nf-space-component-xl);
   background: var(--nf-color-surface-overlay-fill); color: var(--nf-color-surface-overlay-on-fill);
-  border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-l);
+  border: var(--nf-size-line-surface) solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-corner-l);
   background-image: var(--nf-material-grain);
   box-shadow: var(--nf-motion-swell-to);
   font-family: var(--nf-font-family-base); overflow-wrap: anywhere;

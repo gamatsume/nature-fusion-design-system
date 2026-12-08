@@ -1,7 +1,7 @@
 .nf-tabs { font-family: var(--nf-font-family-base); overflow-wrap: anywhere; color: var(--nf-color-surface-on-fill); }
 .nf-tabs__list {
   position: relative; display: flex; overflow-x: auto;
-  border-bottom: 1px solid var(--nf-color-outline-variant);
+  border-bottom: var(--nf-size-line-rule) solid var(--nf-color-outline-variant);
 }
 .nf-tabs__tab {
   flex-shrink: 0; min-height: var(--nf-size-control-m);

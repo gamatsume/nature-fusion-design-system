@@ -1,0 +1,118 @@
+---
+principles: [1, 2]
+from: [/styles/color, /styles/dimension, /styles/grid, /components/alert]
+---
+import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable, ObservationNote, NoteObservation, NoteItem, NoteWords, NoteValues } from '../../docs';
+import { ThemeSceneCard } from '../../ThemeScene';
+import { SampleSite, stoneSampleCards } from '../../docs/samples';
+import { Alert } from '@nf/components/Alert';
+
+<PageHeader title="Stone" status="beta" lead="乾いた庭に置かれた、灰色の石。" />
+
+<ThemeSceneCard theme="stone" />
+
+| 項目 | 値 |
+|---|---|
+| 指定 | `<html data-theme="stone">` / `<NatureTheme theme="stone">` |
+| Mode | light / dark（既定 light。`data-mode` / OS 設定で切り替え） |
+| 用途 | 写真・作品・文章を主役にするページ、色を持ち込まない画面 |
+
+<Preview flush theme="stone">
+  <SampleSite cards={stoneSampleCards} words="stone" />
+</Preview>
+
+## 由来
+
+<ObservationNote>
+  <NoteObservation>
+    <NoteItem id="obs-stone-color">乾いた庭の石は、白から黒までの灰色だけでできている。</NoteItem>
+
+    <NoteItem id="obs-stone-space">石は少なく、間に何もない地が広く残る。</NoteItem>
+
+    <NoteItem id="obs-stone-edge">石と地の境に線はない。濃さの違いだけで形が分かる。</NoteItem>
+
+    <NoteItem id="obs-stone-still">石はほとんど動かない。光が当たれば、庭のほかのものと同じように影が落ちる。</NoteItem>
+  </NoteObservation>
+  <NoteWords>
+    灰色・少ない・広い間・線のない境・ほとんど動かない。
+
+    色 = 無彩色だけ（彩度 0）、区別 = 形と濃さ。余白 = 全 Theme でいちばん広く。
+  </NoteWords>
+  <NoteValues>
+    - [Color](#color) = gray の段と white・black だけ。gray 35・5 は使わない（わずかに色を持つ）
+    - [`--nf-color-outline-variant`](#color) = light gray 85 / dark gray 15（Base gray 85 / 35）。白・黒の地とのコントラスト比 = light・dark とも約1.4
+    - [Spacing](#spacing)：全段で Base 以上（例：`--nf-space-m` = 64 / 64 / 84px。Base 52 / 52 / 64px）
+    - [`--nf-grid-margin`](#grid) = 28 / 56 / 104px（Ocean 24 / 52 / 84px）
+    - [`--nf-shape-card`](#shape)・`control`・`button` = 4px（Base 12px・8px・全丸）
+    - [`--nf-size-line-surface`](#spacing)・`line-rule` = 0px（Alert・Card・Tabs・Header などの線を消す。Base 1px）
+    - [`--nf-color-card-fill`](#color) = light gray 95 / dark gray 15（Card は線でなく地で分ける）。[`--nf-size-card-padding`](#spacing) = 24px
+    - [Elevation・Light](#light-elevation) = Base と同じ。浮く面（Dialog・Select・Toast）は線でなく影で分ける
+    - [`--nf-size-field-error-icon`](#spacing) = 16px（入力欄のエラー文の頭に記号）。[`--nf-size-control-focus-offset`](#spacing) = 2px（フォーカスの輪を欄から離す）
+    - [`surface`](#motion)・[`settle`](#motion) の移動 = 2px、[`swell`](#motion) = 8px（Base 4px・16px）
+    - [`--nf-material-edge-color`](/styles/material) = `transparent`、`grain` = `none`（光の縁と粒なし）。`opacity` = light 94% / dark 80%
+  </NoteValues>
+</ObservationNote>
+
+## Color
+
+<ThemeTokenTable theme="stone" group="color" />
+
+### 状態
+
+色相を持たない。区別 = アイコンの形・見出しの文字・濃さ。
+
+| 状態 | アイコン | 濃さ（light） | 濃さ（dark） |
+|---|---|---|---|
+| error | 八角形 | 記号 white・地 gray 15（反転。いちばん強い） | 記号 black・地 gray 95（反転。いちばん強い） |
+| warning | 三角 | 記号 gray 25・地 gray 75 | 記号 gray 15・地 gray 65・文字 black |
+| info | 丸の i | 記号 gray 25・地 gray 85 | 記号 gray 75・地 gray 25 |
+| success | 丸のチェック | 記号 gray 15・地 gray 85 | 記号 gray 95・地 gray 25 |
+
+状態の地 = Card の地（light gray 95 / dark gray 15）から1段以上。
+
+info と success は同じ段。区別 = アイコンの形と見出し。
+
+| 規則 | 定義 |
+|---|---|
+| 見出し | `Alert`・`Banner`・`Toast` に `title` を付ける（例：「保存できなかった」） |
+| 入力欄のエラー | 記号つきのエラーの文 ＋ 欄の `aria-invalid`。色だけで示さない |
+| リンク | 下線。訪問済み = light gray 45 / dark gray 75 |
+
+<Preview column theme="stone">
+  <Alert tone="error" title="保存できなかった">通信が切れた。もう一度送る。</Alert>
+  <Alert tone="warning" title="期限が近い">残り2日。</Alert>
+  <Alert tone="info" title="お知らせ">12月10日に点検がある。</Alert>
+  <Alert tone="success" title="保存した">3件を送った。</Alert>
+</Preview>
+
+## Spacing
+
+<ThemeTokenTable theme="stone" group="space" />
+
+<ThemeTokenTable theme="stone" group="size" />
+
+## Shape
+
+<ThemeTokenTable theme="stone" group="shape" />
+
+## Light・Elevation
+
+<ThemeTokenTable theme="stone" group="light" />
+
+<ThemeTokenTable theme="stone" group="elevation" />
+
+## Motion
+
+<MotionTable theme="stone" />
+
+## Grid
+
+<GridTable theme="stone" />
+
+## 既定コンポーネント
+
+すべて `standard`。
+
+## Effect
+
+なし。

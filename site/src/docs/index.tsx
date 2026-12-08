@@ -4,12 +4,11 @@ import { Link as RouterLink } from 'react-router';
 import { breakpoints, colorPalettes, colorTones, ref, modes, themeModes, themeNames, themeTokens, tokens, type Mode, type ThemeName } from '@nf/tokens';
 import { NatureTheme, themeDefinitions } from '@nf/themes';
 import { Button } from '@nf/components/Button';
-import { CheckIcon } from '@nf/icons';
+import { CheckIcon, CloseIcon } from '@nf/icons';
 import { getEffectDefinition, type ParamSpec } from '@nf/effects';
 import { useHashTarget } from './useHashTarget';
 import { CodeCopy, CopyHint, CopyName, copyText } from './copy';
-import { Lineage, PageFacts } from './lineage';
-import type { PageMeta } from '../nav';
+import { PageFacts } from './lineage';
 import { effectTextContrast, fmt, layersOf, modesOf } from './effectContrast';
 // Token sources: used only to show which primitive each semantic token refers to.
 import colorSrc from '../../../tokens/semantic/color.json';
@@ -57,7 +56,6 @@ export function PageHeader({
   status,
   statusLabel: badgeLabel,
   lab,
-  meta,
   eyebrow,
 }: {
   title: string;
@@ -66,7 +64,6 @@ export function PageHeader({
   statusLabel?: string;
   /** Effect / playground work: the lab stage (lab.ts) beside the title, in place of `status`. */
   lab?: string;
-  meta?: Partial<PageMeta>;
   /** Title set small, above content that carries the page (Principles: the thesis). Still the page's h1. */
   eyebrow?: boolean;
 }) {
@@ -77,7 +74,6 @@ export function PageHeader({
       </h1>
       {lead && <p className="doc-lead">{lead}</p>}
       <PageFacts />
-      <Lineage meta={meta} />
     </header>
   );
 }
@@ -132,17 +128,17 @@ export function Preview({
   );
 }
 
-/** Do / Don't guidance pair. */
+/** Do / Don't guidance pair. A check and a cross before the words: the two read apart by shape too, not by the band's colour alone. */
 export function DoDont({ do: good, dont }: { do: ReactNode; dont: ReactNode }) {
   return (
     <div className="doc-dodont">
-      <div data-kind="do"><strong>Do</strong>{good}</div>
-      <div data-kind="dont"><strong>Don't</strong>{dont}</div>
+      <div data-kind="do"><strong><span className="doc-dodont__mark" aria-hidden="true"><CheckIcon /></span>Do</strong>{good}</div>
+      <div data-kind="dont"><strong><span className="doc-dodont__mark" aria-hidden="true"><CloseIcon /></span>Don't</strong>{dont}</div>
     </div>
   );
 }
 
-/** When to use / when not to use. */
+/** When to use / when not to use. A check and a cross head the items (the pair of Do / Don't). */
 export function Usage({ use, avoid }: { use: ReactNode[]; avoid: ReactNode[] }) {
   return (
     <div className="doc-usage">
@@ -152,7 +148,7 @@ export function Usage({ use, avoid }: { use: ReactNode[]; avoid: ReactNode[] }) 
       </div>
       <div data-kind="avoid">
         <strong>使わない</strong>
-        <ul>{avoid.map((u, i) => <li key={i}><span className="doc-usage__mark" aria-hidden="true">–</span>{u}</li>)}</ul>
+        <ul>{avoid.map((u, i) => <li key={i}><span className="doc-usage__mark" aria-hidden="true"><CloseIcon /></span>{u}</li>)}</ul>
       </div>
     </div>
   );
@@ -858,6 +854,17 @@ const componentSizeUse: Record<string, string> = {
   'hero-max-height': '`hero-height` の上限',
   'footer-column-min': 'Footer のリンク列の最小幅（SP）',
   'card-plain-row-gap': 'Card（`plain`）を並べる行の間（Moss = `space-m`）',
+  'card-padding': 'Card（`standard`）の本文の内側（Stone = 24px）',
+  'banner-stack-gap': '縦に並べた Banner の間（0 = 線で分ける。Stone = `space-4xs`）',
+  'calendar-error-dot-hole': 'Calendar の error の点の穴（半径に対する割合。0% = 塗りの点。Stone = 45% の輪）',
+  'line-surface': '面の枠線の太さ（Alert・Card・Dialog・Select の一覧・Toast。Stone = 0）',
+  'line-rule': '区切り線の太さ（Banner・Tabs・Header の下、Footer の上と著作権表示の上。Stone = 0）',
+  'control-focus-offset': '入力欄のフォーカスの輪と欄の間（Stone = 2px）',
+  'field-error-icon': '入力欄のエラー文の頭の記号（0 = なし。Stone = 16px）',
+  'header-gap': 'Header のロゴ・ナビ・操作の間',
+  'header-actions-gap': 'Header の操作どうしの間',
+  'header-button-padding': 'Header のメニュー・閉じるボタンの横の内側',
+  'footer-link-column-min': 'Footer のリンク列の最小幅（768px 以上。0 = なし。Stone = 96px）',
   'effect-glow': 'Effect：ポインター周りの光の半径',
   'effect-afterglow': 'Effect：残光の半径',
   'effect-reveal': 'Effect：ポインター周りで模様が見える範囲',
@@ -1218,20 +1225,21 @@ export function MotionThemeTable() {
 
 /* ---------- motion: the physics of each Theme's medium (words here, values from the tokens) ---------- */
 
-const mediumThemes = ['base', 'ocean', 'moss'] as const;
+const mediumThemes = ['base', 'ocean', 'moss', 'stone'] as const;
 const medium: Record<(typeof mediumThemes)[number], { label: string; what: string }> = {
   base: { label: '空気', what: '軽く、抵抗が小さい。落ちるものは速くなり続ける' },
   ocean: { label: '水', what: '重く、粘る。浮力で行き過ぎ、すぐ一定の速さになる' },
   moss: { label: '地面', what: '支えがあり、摩擦がある。高さはわずかで、すぐ止まる' },
+  stone: { label: '石', what: '重く、置かれた場所からほとんど動かない。動くのはわずかな高さと、光と影' },
 };
 const mediumPhysics: Record<MotionName, Record<(typeof mediumThemes)[number], string>> = {
-  shimmer: { base: '光が一瞬だけ照り返す', ocean: '揺れる水面で、光が長く残る', moss: '湿った葉が、短く照る' },
-  surface: { base: '持ち上がり、空気の抵抗で止まる', ocean: '浮力で行き過ぎ、沈み戻る', moss: '支えから少し離れるだけ' },
-  swell: { base: '風に押された面が、寄って止まる', ocean: '大きな水の塊が、ゆっくり持ち上がる', moss: '低い起伏が、短く寄る' },
-  settle: { base: '落ちるほど速くなる（重力）', ocean: 'すぐ一定の速さになる（終端速度）', moss: '地面の上で、わずかに沈む' },
-  current: { base: '風に運ばれ、始めと終わりが緩やか', ocean: '潮に運ばれ、長く緩やか', moss: '滑り出し、摩擦で一定に遅くなって止まる' },
+  shimmer: { base: '光が一瞬だけ照り返す', ocean: '揺れる水面で、光が長く残る', moss: '湿った葉が、短く照る', stone: '乾いた石の面で、光が一度返る' },
+  surface: { base: '持ち上がり、空気の抵抗で止まる', ocean: '浮力で行き過ぎ、沈み戻る', moss: '支えから少し離れるだけ', stone: '2px だけ持ち上がり、影がわずかに濃くなる' },
+  swell: { base: '風に押された面が、寄って止まる', ocean: '大きな水の塊が、ゆっくり持ち上がる', moss: '低い起伏が、短く寄る', stone: '面がわずかに寄って止まる' },
+  settle: { base: '落ちるほど速くなる（重力）', ocean: 'すぐ一定の速さになる（終端速度）', moss: '地面の上で、わずかに沈む', stone: '置かれたまま、わずかに沈む' },
+  current: { base: '風に運ばれ、始めと終わりが緩やか', ocean: '潮に運ばれ、長く緩やか', moss: '滑り出し、摩擦で一定に遅くなって止まる', stone: '石は流れない。時間と緩急は空気（Base）と同じ' },
 };
-/** 5 motion names × 3 Themes, as the physics of each Theme's medium (air, water, ground). */
+/** 5 motion names × the Themes, as the physics of each Theme's medium (air, water, ground, stone). */
 export function MediumTable() {
   const value = (t: ThemeName, name: MotionName, k: MotionField) =>
     motionRef(((themeSrc[t]?.motion ?? {}) as Partial<MotionSrc>)[name]?.[k], motionSrcEntries[name][k]);
@@ -1340,14 +1348,16 @@ const themeScene: Record<ThemeName, string> = {
   base: '—',
   moss: '地面に近く、小さく、密度の高い苔',
   ocean: 'クジラが泳ぐ、大きく冷たい海',
+  stone: '乾いた庭に置かれた、灰色の石',
 };
 
+/** Themes overview: the order of the left list (Base · Ocean · Moss · Stone), so the table, 「並べて見る」 and 「6分野の比較」 read in one order. */
 export function ThemeTable() {
   return (
     <DocTable
       stack
       head={['Theme', '情景', '対応 Mode', '指定']}
-      rows={themeNames.map((name) => [
+      rows={compareOrder.map((name) => [
         <span className="doc-lines">
           <code className="doc-name">{name}</code>
           <span>{themeDefinitions[name].label}</span>
@@ -1362,7 +1372,8 @@ export function ThemeTable() {
 
 /* ---------- Themes: the six fields side by side (values from the tokens and defineTheme) ---------- */
 
-const compareOrder = ['base', 'ocean', 'moss'] as const;
+/** Theme pages' order: the left list's (Base, then Ocean — the first Theme with its own scene — Moss, Stone). */
+const compareOrder = ['base', 'ocean', 'moss', 'stone'] as const satisfies readonly ThemeName[];
 /** A theme's resolved value at `path` (its override, else the semantic token). */
 const themeValue = (t: ThemeName, path: string[]) => at(themeTokens[t], path) ?? at(tokens, path);
 /** One value as text: by mode ("light 86% / dark 80%") when the theme has both and they differ; pc for responsive. */

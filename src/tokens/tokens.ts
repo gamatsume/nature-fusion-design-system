@@ -11,10 +11,10 @@ export const breakpoints = {
 export const modes = ["light","dark"] as const;
 
 /** Themes; the first is the default. Switch with <html data-theme="…">. */
-export const themeNames = ["base","moss","ocean"] as const;
+export const themeNames = ["base","moss","ocean","stone"] as const;
 
 /** Modes each theme supports (a theme with one mode is fixed to it). */
-export const themeModes = {"base":["light","dark"],"moss":["light","dark"],"ocean":["dark"]} as const;
+export const themeModes = {"base":["light","dark"],"moss":["light","dark"],"ocean":["dark"],"stone":["light","dark"]} as const;
 
 /** Primitive palettes in display order (hue = CIELCh D65 hue, null for gray). */
 export const colorPalettes = [{"name":"350","hue":350},{"name":"330","hue":330},{"name":"300","hue":300.6},{"name":"270","hue":270},{"name":"250","hue":250},{"name":"235","hue":235},{"name":"220","hue":220},{"name":"190","hue":190},{"name":"160","hue":160},{"name":"130","hue":130},{"name":"100","hue":100},{"name":"70","hue":70},{"name":"40","hue":40},{"name":"10","hue":10},{"name":"gray","hue":null}] as const;
@@ -250,6 +250,7 @@ export const ref = {
     "56": "56px",
     "64": "64px",
     "84": "84px",
+    "96": "96px",
     "104": "104px",
     "136": "136px",
     "140": "140px",
@@ -423,6 +424,10 @@ export const tokens = {
         "dark": "#E8F1FF"
       }
     },
+    "secondary-container-icon": {
+      "light": "#3A5477",
+      "dark": "#BCD6FD"
+    },
     "tertiary": {
       "fill": {
         "light": "#3A5A2F",
@@ -463,6 +468,10 @@ export const tokens = {
         "dark": "#FFECEE"
       }
     },
+    "error-container-icon": {
+      "light": "#893749",
+      "dark": "#FFC7CE"
+    },
     "success": {
       "fill": {
         "light": "#315B46",
@@ -483,6 +492,10 @@ export const tokens = {
         "dark": "#CCFBE2"
       }
     },
+    "success-container-icon": {
+      "light": "#315B46",
+      "dark": "#B0DFC6"
+    },
     "warning": {
       "fill": {
         "light": "#6B4B2F",
@@ -502,6 +515,10 @@ export const tokens = {
         "light": "#3A2000",
         "dark": "#FFEDDF"
       }
+    },
+    "warning-container-icon": {
+      "light": "#6B4B2F",
+      "dark": "#F7CCAB"
     },
     "data": {
       "fill": {
@@ -563,6 +580,10 @@ export const tokens = {
         "dark": "#F1F1F1"
       }
     },
+    "card-fill": {
+      "light": "#FFFFFF",
+      "dark": "#151011"
+    },
     "inverse-surface": {
       "fill": {
         "light": "#262626",
@@ -582,6 +603,10 @@ export const tokens = {
       "dark": "#9E9E9E"
     },
     "outline-variant": {
+      "light": "#D4D4D4",
+      "dark": "#525152"
+    },
+    "outline-disabled": {
       "light": "#D4D4D4",
       "dark": "#525152"
     },
@@ -833,7 +858,18 @@ export const tokens = {
       "tablet": "32px",
       "pc": "40px",
       "wide": "40px"
-    }
+    },
+    "line-surface": "1px",
+    "line-rule": "1px",
+    "control-focus-offset": "-1px",
+    "field-error-icon": "0px",
+    "header-gap": "16px",
+    "header-actions-gap": "8px",
+    "header-button-padding": "16px",
+    "footer-link-column-min": "0px",
+    "card-padding": "24px",
+    "banner-stack-gap": "0px",
+    "calendar-error-dot-hole": "0%"
   },
   "space": {
     "4xs": "4px",
@@ -1213,6 +1249,10 @@ export const themeTokens = {
           "dark": "#F1F1F1"
         }
       },
+      "secondary-container-icon": {
+        "light": "#525152",
+        "dark": "#B9B9B9"
+      },
       "tertiary": {
         "fill": {
           "light": "#3B3B3B",
@@ -1253,6 +1293,10 @@ export const themeTokens = {
           "dark": "#FFEDEA"
         }
       },
+      "error-container-icon": {
+        "light": "#853E31",
+        "dark": "#F7A392"
+      },
       "success": {
         "fill": {
           "light": "#3A5A2F",
@@ -1273,6 +1317,10 @@ export const themeTokens = {
           "dark": "#D5FBC8"
         }
       },
+      "success-container-icon": {
+        "light": "#3A5A2F",
+        "dark": "#9FC390"
+      },
       "warning": {
         "fill": {
           "light": "#57542E",
@@ -1292,6 +1340,10 @@ export const themeTokens = {
           "light": "#292601",
           "dark": "#F8F2C6"
         }
+      },
+      "warning-container-icon": {
+        "light": "#57542E",
+        "dark": "#DCD5AC"
       },
       "data": {
         "fill": {
@@ -1333,6 +1385,10 @@ export const themeTokens = {
           "dark": "#383C39"
         }
       },
+      "card-fill": {
+        "light": "#FFFFFF",
+        "dark": "#232724"
+      },
       "inverse-surface": {
         "on-fill": {
           "light": "#F1F1F1",
@@ -1344,6 +1400,10 @@ export const themeTokens = {
         "dark": "#B9B9B9"
       },
       "outline-variant": {
+        "light": "#D4D4D4",
+        "dark": "#4F5350"
+      },
+      "outline-disabled": {
         "light": "#D4D4D4",
         "dark": "#4F5350"
       },
@@ -1490,7 +1550,11 @@ export const themeTokens = {
       "icon-s": "14px",
       "icon-m": "16px",
       "icon-l": "20px",
-      "card-plain-row-gap": "24px"
+      "card-plain-row-gap": "24px",
+      "header-gap": "12px",
+      "header-actions-gap": "6px",
+      "header-button-padding": "12px",
+      "card-padding": "16px"
     },
     "space": {
       "4xs": "2px",
@@ -1635,6 +1699,7 @@ export const themeTokens = {
         "fill": "#365769",
         "on-fill": "#F4FAFF"
       },
+      "secondary-container-icon": "#9CBDD4",
       "tertiary": {
         "fill": "#B1DDD9",
         "on-fill": "#022B28"
@@ -1667,6 +1732,7 @@ export const themeTokens = {
         "fill": "#1C3F53",
         "on-fill": "#E3F4FE"
       },
+      "card-fill": "#011321",
       "inverse-surface": {
         "fill": "#E3F4FE",
         "on-fill": "#01293C"
@@ -1674,6 +1740,7 @@ export const themeTokens = {
       "on-surface-variant": "#9CBDD4",
       "outline": "#81A2B9",
       "outline-variant": "#365769",
+      "outline-disabled": "#365769",
       "table-stripe": "#01293C",
       "inverse-primary": "#345765",
       "effect-blossom": "#FEC2F6",
@@ -1803,6 +1870,409 @@ export const themeTokens = {
     "component": {
       "header-blur": "20px"
     }
+  },
+  "stone": {
+    "color": {
+      "primary": {
+        "fill": {
+          "light": "#262626",
+          "dark": "#F1F1F1"
+        },
+        "on-fill": {
+          "light": "#FFFFFF",
+          "dark": "#262626"
+        }
+      },
+      "primary-container": {
+        "fill": {
+          "light": "#D4D4D4",
+          "dark": "#3B3B3B"
+        },
+        "on-fill": {
+          "light": "#262626",
+          "dark": "#F1F1F1"
+        }
+      },
+      "secondary": {
+        "fill": {
+          "light": "#3B3B3B",
+          "dark": "#B9B9B9"
+        },
+        "on-fill": {
+          "light": "#FFFFFF",
+          "dark": "#262626"
+        }
+      },
+      "secondary-container": {
+        "fill": {
+          "light": "#D4D4D4",
+          "dark": "#3B3B3B"
+        },
+        "on-fill": {
+          "light": "#262626",
+          "dark": "#F1F1F1"
+        }
+      },
+      "secondary-container-icon": {
+        "light": "#3B3B3B",
+        "dark": "#B9B9B9"
+      },
+      "tertiary": {
+        "fill": {
+          "light": "#3B3B3B",
+          "dark": "#D4D4D4"
+        },
+        "on-fill": {
+          "light": "#F9F9F9",
+          "dark": "#262626"
+        }
+      },
+      "tertiary-container": {
+        "fill": {
+          "light": "#D4D4D4",
+          "dark": "#3B3B3B"
+        },
+        "on-fill": {
+          "light": "#262626",
+          "dark": "#F9F9F9"
+        }
+      },
+      "error": {
+        "fill": {
+          "light": "#000000",
+          "dark": "#FFFFFF"
+        },
+        "on-fill": {
+          "light": "#FFFFFF",
+          "dark": "#000000"
+        }
+      },
+      "error-container": {
+        "fill": {
+          "light": "#262626",
+          "dark": "#F1F1F1"
+        },
+        "on-fill": {
+          "light": "#FFFFFF",
+          "dark": "#000000"
+        }
+      },
+      "error-container-icon": {
+        "light": "#FFFFFF",
+        "dark": "#000000"
+      },
+      "success": {
+        "fill": {
+          "light": "#262626",
+          "dark": "#F1F1F1"
+        },
+        "on-fill": {
+          "light": "#FFFFFF",
+          "dark": "#262626"
+        }
+      },
+      "success-container": {
+        "fill": {
+          "light": "#D4D4D4",
+          "dark": "#3B3B3B"
+        },
+        "on-fill": {
+          "light": "#262626",
+          "dark": "#F1F1F1"
+        }
+      },
+      "success-container-icon": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      },
+      "warning": {
+        "fill": {
+          "light": "#3B3B3B",
+          "dark": "#D4D4D4"
+        },
+        "on-fill": {
+          "light": "#FFFFFF",
+          "dark": "#262626"
+        }
+      },
+      "warning-container": {
+        "fill": {
+          "light": "#B9B9B9",
+          "dark": "#9E9E9E"
+        },
+        "on-fill": {
+          "light": "#262626",
+          "dark": "#000000"
+        }
+      },
+      "warning-container-icon": {
+        "light": "#3B3B3B",
+        "dark": "#262626"
+      },
+      "data": {
+        "fill": {
+          "light": "#6A6A6A",
+          "dark": "#9E9E9E"
+        },
+        "on-fill": {
+          "light": "#FFFFFF",
+          "dark": "#000000"
+        }
+      },
+      "surface": {
+        "fill": {
+          "light": "#FFFFFF",
+          "dark": "#000000"
+        }
+      },
+      "surface-container-high": {
+        "fill": {
+          "light": "#D4D4D4",
+          "dark": "#3B3B3B"
+        }
+      },
+      "card-fill": {
+        "light": "#F1F1F1",
+        "dark": "#262626"
+      },
+      "on-surface-variant": {
+        "light": "#6A6A6A",
+        "dark": "#B9B9B9"
+      },
+      "outline-variant": {
+        "light": "#D4D4D4",
+        "dark": "#262626"
+      },
+      "outline-disabled": {
+        "light": "#D4D4D4",
+        "dark": "#3B3B3B"
+      },
+      "inverse-primary": {
+        "light": "#D4D4D4",
+        "dark": "#3B3B3B"
+      },
+      "link-visited": {
+        "light": "#6A6A6A",
+        "dark": "#B9B9B9"
+      },
+      "effect-blossom": {
+        "light": "#9E9E9E",
+        "dark": "#D4D4D4"
+      },
+      "effect-ember": {
+        "light": "#848484",
+        "dark": "#B9B9B9"
+      },
+      "effect-sunlight": "#D4D4D4",
+      "focus-ring": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      },
+      "scene-light": {
+        "light": "#FFFFFF",
+        "dark": "#D4D4D4"
+      },
+      "scene-sky": {
+        "light": "#F1F1F1",
+        "dark": "#262626"
+      },
+      "scene-beam": {
+        "light": "color-mix(in oklab, #FFFFFF 40%, transparent)",
+        "dark": "color-mix(in oklab, #D4D4D4 40%, transparent)"
+      },
+      "scene-dust": {
+        "light": "color-mix(in oklab, #6A6A6A 40%, transparent)",
+        "dark": "color-mix(in oklab, #B9B9B9 40%, transparent)"
+      },
+      "scene-leaf": {
+        "light": "color-mix(in oklab, #262626 10%, transparent)",
+        "dark": "color-mix(in oklab, #F1F1F1 10%, transparent)"
+      },
+      "scene-earth": {
+        "light": "#F1F1F1",
+        "dark": "#3B3B3B"
+      }
+    },
+    "grid": {
+      "gutter": {
+        "sp": "20px",
+        "tablet": "36px",
+        "pc": "48px",
+        "wide": "48px"
+      },
+      "margin": {
+        "sp": "28px",
+        "tablet": "56px",
+        "pc": "104px",
+        "wide": "104px"
+      }
+    },
+    "material": {
+      "opacity": {
+        "light": "94%",
+        "dark": "80%"
+      },
+      "edge-color": "transparent",
+      "edge": "inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 transparent",
+      "grain": "none"
+    },
+    "motion": {
+      "surface": {
+        "distance": "2px"
+      },
+      "swell": {
+        "distance": "8px"
+      },
+      "settle": {
+        "distance": "2px"
+      }
+    },
+    "shape": {
+      "corner-s": "4px",
+      "corner-m": "4px",
+      "corner-l": "8px",
+      "card": "4px",
+      "control": "4px",
+      "button": "4px",
+      "drawer": "8px",
+      "menu-button": "4px"
+    },
+    "size": {
+      "card-plain-row-gap": {
+        "sp": "64px",
+        "tablet": "64px",
+        "pc": "84px",
+        "wide": "84px"
+      },
+      "line-surface": "0px",
+      "line-rule": "0px",
+      "control-focus-offset": "2px",
+      "field-error-icon": "16px",
+      "footer-link-column-min": "96px",
+      "banner-stack-gap": "6px",
+      "calendar-error-dot-hole": "45%"
+    },
+    "space": {
+      "4xs": "6px",
+      "3xs": "12px",
+      "2xs": {
+        "sp": "16px",
+        "tablet": "20px",
+        "pc": "20px",
+        "wide": "20px"
+      },
+      "xs": {
+        "sp": "24px",
+        "tablet": "28px",
+        "pc": "32px",
+        "wide": "32px"
+      },
+      "s": {
+        "sp": "40px",
+        "tablet": "40px",
+        "pc": "52px",
+        "wide": "52px"
+      },
+      "m": {
+        "sp": "64px",
+        "tablet": "64px",
+        "pc": "84px",
+        "wide": "84px"
+      },
+      "l": {
+        "sp": "84px",
+        "tablet": "104px",
+        "pc": "104px",
+        "wide": "104px"
+      },
+      "xl": {
+        "sp": "104px",
+        "tablet": "136px",
+        "pc": "136px",
+        "wide": "136px"
+      },
+      "2xl": {
+        "sp": "136px",
+        "tablet": "168px",
+        "pc": "168px",
+        "wide": "168px"
+      },
+      "3xl": {
+        "sp": "168px",
+        "tablet": "212px",
+        "pc": "212px",
+        "wide": "212px"
+      },
+      "4xl": "220px",
+      "component": {
+        "xs": "6px",
+        "s": "12px",
+        "m": "16px",
+        "l": "20px",
+        "xl": "28px"
+      }
+    },
+    /** @deprecated V1 alias of `themeTokens.stone.space`. Removed in V2. */
+    "spacing": {
+      "4xs": "6px",
+      "3xs": "12px",
+      "2xs": {
+        "sp": "16px",
+        "tablet": "20px",
+        "pc": "20px",
+        "wide": "20px"
+      },
+      "xs": {
+        "sp": "24px",
+        "tablet": "28px",
+        "pc": "32px",
+        "wide": "32px"
+      },
+      "s": {
+        "sp": "40px",
+        "tablet": "40px",
+        "pc": "52px",
+        "wide": "52px"
+      },
+      "m": {
+        "sp": "64px",
+        "tablet": "64px",
+        "pc": "84px",
+        "wide": "84px"
+      },
+      "l": {
+        "sp": "84px",
+        "tablet": "104px",
+        "pc": "104px",
+        "wide": "104px"
+      },
+      "xl": {
+        "sp": "104px",
+        "tablet": "136px",
+        "pc": "136px",
+        "wide": "136px"
+      },
+      "2xl": {
+        "sp": "136px",
+        "tablet": "168px",
+        "pc": "168px",
+        "wide": "168px"
+      },
+      "3xl": {
+        "sp": "168px",
+        "tablet": "212px",
+        "pc": "212px",
+        "wide": "212px"
+      },
+      "4xl": "220px",
+      "component": {
+        "xs": "6px",
+        "s": "12px",
+        "m": "16px",
+        "l": "20px",
+        "xl": "28px"
+      }
+    }
   }
 } as const;
 
@@ -1825,6 +2295,7 @@ export const vars = {
       "fill": "var(--nf-color-secondary-container-fill)",
       "on-fill": "var(--nf-color-secondary-container-on-fill)"
     },
+    "secondary-container-icon": "var(--nf-color-secondary-container-icon)",
     "tertiary": {
       "fill": "var(--nf-color-tertiary-fill)",
       "on-fill": "var(--nf-color-tertiary-on-fill)"
@@ -1841,6 +2312,7 @@ export const vars = {
       "fill": "var(--nf-color-error-container-fill)",
       "on-fill": "var(--nf-color-error-container-on-fill)"
     },
+    "error-container-icon": "var(--nf-color-error-container-icon)",
     "success": {
       "fill": "var(--nf-color-success-fill)",
       "on-fill": "var(--nf-color-success-on-fill)"
@@ -1849,6 +2321,7 @@ export const vars = {
       "fill": "var(--nf-color-success-container-fill)",
       "on-fill": "var(--nf-color-success-container-on-fill)"
     },
+    "success-container-icon": "var(--nf-color-success-container-icon)",
     "warning": {
       "fill": "var(--nf-color-warning-fill)",
       "on-fill": "var(--nf-color-warning-on-fill)"
@@ -1857,6 +2330,7 @@ export const vars = {
       "fill": "var(--nf-color-warning-container-fill)",
       "on-fill": "var(--nf-color-warning-container-on-fill)"
     },
+    "warning-container-icon": "var(--nf-color-warning-container-icon)",
     "data": {
       "fill": "var(--nf-color-data-fill)",
       "on-fill": "var(--nf-color-data-on-fill)"
@@ -1881,6 +2355,7 @@ export const vars = {
       "fill": "var(--nf-color-surface-overlay-fill)",
       "on-fill": "var(--nf-color-surface-overlay-on-fill)"
     },
+    "card-fill": "var(--nf-color-card-fill)",
     "inverse-surface": {
       "fill": "var(--nf-color-inverse-surface-fill)",
       "on-fill": "var(--nf-color-inverse-surface-on-fill)"
@@ -1888,6 +2363,7 @@ export const vars = {
     "on-surface-variant": "var(--nf-color-on-surface-variant)",
     "outline": "var(--nf-color-outline)",
     "outline-variant": "var(--nf-color-outline-variant)",
+    "outline-disabled": "var(--nf-color-outline-disabled)",
     "table-stripe": "var(--nf-color-table-stripe)",
     "inverse-primary": "var(--nf-color-inverse-primary)",
     "link-visited": "var(--nf-color-link-visited)",
@@ -2040,7 +2516,18 @@ export const vars = {
     "effect-afterglow": "var(--nf-size-effect-afterglow)",
     "effect-reveal": "var(--nf-size-effect-reveal)",
     "effect-reveal-trail": "var(--nf-size-effect-reveal-trail)",
-    "card-plain-row-gap": "var(--nf-size-card-plain-row-gap)"
+    "card-plain-row-gap": "var(--nf-size-card-plain-row-gap)",
+    "line-surface": "var(--nf-size-line-surface)",
+    "line-rule": "var(--nf-size-line-rule)",
+    "control-focus-offset": "var(--nf-size-control-focus-offset)",
+    "field-error-icon": "var(--nf-size-field-error-icon)",
+    "header-gap": "var(--nf-size-header-gap)",
+    "header-actions-gap": "var(--nf-size-header-actions-gap)",
+    "header-button-padding": "var(--nf-size-header-button-padding)",
+    "footer-link-column-min": "var(--nf-size-footer-link-column-min)",
+    "card-padding": "var(--nf-size-card-padding)",
+    "banner-stack-gap": "var(--nf-size-banner-stack-gap)",
+    "calendar-error-dot-hole": "var(--nf-size-calendar-error-dot-hole)"
   },
   "space": {
     "4xs": "var(--nf-space-4xs)",
@@ -2260,7 +2747,11 @@ export const tailwindTokens = [
         "light": "#3A5A2F",
         "dark": "#9FC390"
       },
-      "ocean": "#B3DAEC"
+      "ocean": "#B3DAEC",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     }
   },
   {
@@ -2276,7 +2767,11 @@ export const tailwindTokens = [
         "light": "#EBFFE1",
         "dark": "#0E2C00"
       },
-      "ocean": "#022A36"
+      "ocean": "#022A36",
+      "stone": {
+        "light": "#FFFFFF",
+        "dark": "#262626"
+      }
     }
   },
   {
@@ -2292,7 +2787,11 @@ export const tailwindTokens = [
         "light": "#D5FBC8",
         "dark": "#234318"
       },
-      "ocean": "#19404E"
+      "ocean": "#19404E",
+      "stone": {
+        "light": "#D4D4D4",
+        "dark": "#3B3B3B"
+      }
     }
   },
   {
@@ -2308,7 +2807,11 @@ export const tailwindTokens = [
         "light": "#0E2C00",
         "dark": "#D5FBC8"
       },
-      "ocean": "#DEF4FF"
+      "ocean": "#DEF4FF",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     }
   },
   {
@@ -2324,7 +2827,11 @@ export const tailwindTokens = [
         "light": "#525152",
         "dark": "#B9B9B9"
       },
-      "ocean": "#9CBDD4"
+      "ocean": "#9CBDD4",
+      "stone": {
+        "light": "#3B3B3B",
+        "dark": "#B9B9B9"
+      }
     }
   },
   {
@@ -2340,7 +2847,11 @@ export const tailwindTokens = [
         "light": "#F9F9F9",
         "dark": "#262626"
       },
-      "ocean": "#01293C"
+      "ocean": "#01293C",
+      "stone": {
+        "light": "#FFFFFF",
+        "dark": "#262626"
+      }
     }
   },
   {
@@ -2356,7 +2867,11 @@ export const tailwindTokens = [
         "light": "#F1F1F1",
         "dark": "#383C39"
       },
-      "ocean": "#365769"
+      "ocean": "#365769",
+      "stone": {
+        "light": "#D4D4D4",
+        "dark": "#3B3B3B"
+      }
     }
   },
   {
@@ -2372,7 +2887,31 @@ export const tailwindTokens = [
         "light": "#262626",
         "dark": "#F1F1F1"
       },
-      "ocean": "#F4FAFF"
+      "ocean": "#F4FAFF",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
+    }
+  },
+  {
+    "name": "--color-nf-secondary-container-icon",
+    "source": "--nf-color-secondary-container-icon",
+    "token": "color.secondary-container-icon",
+    "values": {
+      "base": {
+        "light": "#3A5477",
+        "dark": "#BCD6FD"
+      },
+      "moss": {
+        "light": "#525152",
+        "dark": "#B9B9B9"
+      },
+      "ocean": "#9CBDD4",
+      "stone": {
+        "light": "#3B3B3B",
+        "dark": "#B9B9B9"
+      }
     }
   },
   {
@@ -2388,7 +2927,11 @@ export const tailwindTokens = [
         "light": "#3B3B3B",
         "dark": "#D4D4D4"
       },
-      "ocean": "#B1DDD9"
+      "ocean": "#B1DDD9",
+      "stone": {
+        "light": "#3B3B3B",
+        "dark": "#D4D4D4"
+      }
     }
   },
   {
@@ -2404,7 +2947,11 @@ export const tailwindTokens = [
         "light": "#F9F9F9",
         "dark": "#262626"
       },
-      "ocean": "#022B28"
+      "ocean": "#022B28",
+      "stone": {
+        "light": "#F9F9F9",
+        "dark": "#262626"
+      }
     }
   },
   {
@@ -2420,7 +2967,11 @@ export const tailwindTokens = [
         "light": "#D4D4D4",
         "dark": "#4F5350"
       },
-      "ocean": "#1A4140"
+      "ocean": "#1A4140",
+      "stone": {
+        "light": "#D4D4D4",
+        "dark": "#3B3B3B"
+      }
     }
   },
   {
@@ -2436,7 +2987,11 @@ export const tailwindTokens = [
         "light": "#262626",
         "dark": "#F9F9F9"
       },
-      "ocean": "#CDF9F5"
+      "ocean": "#CDF9F5",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F9F9F9"
+      }
     }
   },
   {
@@ -2452,7 +3007,11 @@ export const tailwindTokens = [
         "light": "#853E31",
         "dark": "#F7A392"
       },
-      "ocean": "#FFC7CE"
+      "ocean": "#FFC7CE",
+      "stone": {
+        "light": "#000000",
+        "dark": "#FFFFFF"
+      }
     }
   },
   {
@@ -2468,7 +3027,11 @@ export const tailwindTokens = [
         "light": "#FFF9F6",
         "dark": "#4E0D05"
       },
-      "ocean": "#52001E"
+      "ocean": "#52001E",
+      "stone": {
+        "light": "#FFFFFF",
+        "dark": "#000000"
+      }
     }
   },
   {
@@ -2484,7 +3047,11 @@ export const tailwindTokens = [
         "light": "#FFEDEA",
         "dark": "#69241C"
       },
-      "ocean": "#6E1D34"
+      "ocean": "#6E1D34",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     }
   },
   {
@@ -2500,7 +3067,31 @@ export const tailwindTokens = [
         "light": "#4E0D05",
         "dark": "#FFEDEA"
       },
-      "ocean": "#FFECEE"
+      "ocean": "#FFECEE",
+      "stone": {
+        "light": "#FFFFFF",
+        "dark": "#000000"
+      }
+    }
+  },
+  {
+    "name": "--color-nf-error-container-icon",
+    "source": "--nf-color-error-container-icon",
+    "token": "color.error-container-icon",
+    "values": {
+      "base": {
+        "light": "#893749",
+        "dark": "#FFC7CE"
+      },
+      "moss": {
+        "light": "#853E31",
+        "dark": "#F7A392"
+      },
+      "ocean": "#FFC7CE",
+      "stone": {
+        "light": "#FFFFFF",
+        "dark": "#000000"
+      }
     }
   },
   {
@@ -2516,7 +3107,11 @@ export const tailwindTokens = [
         "light": "#3A5A2F",
         "dark": "#9FC390"
       },
-      "ocean": "#B0DFC6"
+      "ocean": "#B0DFC6",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     }
   },
   {
@@ -2532,7 +3127,11 @@ export const tailwindTokens = [
         "light": "#EBFFE1",
         "dark": "#0E2C00"
       },
-      "ocean": "#002C1B"
+      "ocean": "#002C1B",
+      "stone": {
+        "light": "#FFFFFF",
+        "dark": "#262626"
+      }
     }
   },
   {
@@ -2548,7 +3147,11 @@ export const tailwindTokens = [
         "light": "#D5FBC8",
         "dark": "#234318"
       },
-      "ocean": "#184430"
+      "ocean": "#184430",
+      "stone": {
+        "light": "#D4D4D4",
+        "dark": "#3B3B3B"
+      }
     }
   },
   {
@@ -2564,7 +3167,31 @@ export const tailwindTokens = [
         "light": "#0E2C00",
         "dark": "#D5FBC8"
       },
-      "ocean": "#CCFBE2"
+      "ocean": "#CCFBE2",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
+    }
+  },
+  {
+    "name": "--color-nf-success-container-icon",
+    "source": "--nf-color-success-container-icon",
+    "token": "color.success-container-icon",
+    "values": {
+      "base": {
+        "light": "#315B46",
+        "dark": "#B0DFC6"
+      },
+      "moss": {
+        "light": "#3A5A2F",
+        "dark": "#9FC390"
+      },
+      "ocean": "#B0DFC6",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     }
   },
   {
@@ -2580,7 +3207,11 @@ export const tailwindTokens = [
         "light": "#57542E",
         "dark": "#DCD5AC"
       },
-      "ocean": "#F7CCAB"
+      "ocean": "#F7CCAB",
+      "stone": {
+        "light": "#3B3B3B",
+        "dark": "#D4D4D4"
+      }
     }
   },
   {
@@ -2596,7 +3227,11 @@ export const tailwindTokens = [
         "light": "#FFFADA",
         "dark": "#292601"
       },
-      "ocean": "#3A2000"
+      "ocean": "#3A2000",
+      "stone": {
+        "light": "#FFFFFF",
+        "dark": "#262626"
+      }
     }
   },
   {
@@ -2612,7 +3247,11 @@ export const tailwindTokens = [
         "light": "#F8F2C6",
         "dark": "#3E3D19"
       },
-      "ocean": "#53351B"
+      "ocean": "#53351B",
+      "stone": {
+        "light": "#B9B9B9",
+        "dark": "#9E9E9E"
+      }
     }
   },
   {
@@ -2628,7 +3267,31 @@ export const tailwindTokens = [
         "light": "#292601",
         "dark": "#F8F2C6"
       },
-      "ocean": "#FFEDDF"
+      "ocean": "#FFEDDF",
+      "stone": {
+        "light": "#262626",
+        "dark": "#000000"
+      }
+    }
+  },
+  {
+    "name": "--color-nf-warning-container-icon",
+    "source": "--nf-color-warning-container-icon",
+    "token": "color.warning-container-icon",
+    "values": {
+      "base": {
+        "light": "#6B4B2F",
+        "dark": "#F7CCAB"
+      },
+      "moss": {
+        "light": "#57542E",
+        "dark": "#DCD5AC"
+      },
+      "ocean": "#F7CCAB",
+      "stone": {
+        "light": "#3B3B3B",
+        "dark": "#262626"
+      }
     }
   },
   {
@@ -2644,7 +3307,11 @@ export const tailwindTokens = [
         "light": "#537346",
         "dark": "#84A777"
       },
-      "ocean": "#7EA3B4"
+      "ocean": "#7EA3B4",
+      "stone": {
+        "light": "#6A6A6A",
+        "dark": "#9E9E9E"
+      }
     }
   },
   {
@@ -2660,7 +3327,11 @@ export const tailwindTokens = [
         "light": "#EBFFE1",
         "dark": "#021501"
       },
-      "ocean": "#011319"
+      "ocean": "#011319",
+      "stone": {
+        "light": "#FFFFFF",
+        "dark": "#000000"
+      }
     }
   },
   {
@@ -2676,7 +3347,11 @@ export const tailwindTokens = [
         "light": "#FFFFFF",
         "dark": "#232724"
       },
-      "ocean": "#011321"
+      "ocean": "#011321",
+      "stone": {
+        "light": "#FFFFFF",
+        "dark": "#000000"
+      }
     }
   },
   {
@@ -2692,7 +3367,11 @@ export const tailwindTokens = [
         "light": "#262626",
         "dark": "#F1F1F1"
       },
-      "ocean": "#E3F4FE"
+      "ocean": "#E3F4FE",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     }
   },
   {
@@ -2708,7 +3387,11 @@ export const tailwindTokens = [
         "light": "#F9F9F9",
         "dark": "#141614"
       },
-      "ocean": "#01293C"
+      "ocean": "#01293C",
+      "stone": {
+        "light": "#F9F9F9",
+        "dark": "#262626"
+      }
     }
   },
   {
@@ -2724,7 +3407,11 @@ export const tailwindTokens = [
         "light": "#262626",
         "dark": "#F1F1F1"
       },
-      "ocean": "#E3F4FE"
+      "ocean": "#E3F4FE",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     }
   },
   {
@@ -2740,7 +3427,11 @@ export const tailwindTokens = [
         "light": "#F1F1F1",
         "dark": "#383C39"
       },
-      "ocean": "#1C3F53"
+      "ocean": "#1C3F53",
+      "stone": {
+        "light": "#F1F1F1",
+        "dark": "#3B3B3B"
+      }
     }
   },
   {
@@ -2756,7 +3447,11 @@ export const tailwindTokens = [
         "light": "#262626",
         "dark": "#F1F1F1"
       },
-      "ocean": "#E3F4FE"
+      "ocean": "#E3F4FE",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     }
   },
   {
@@ -2772,7 +3467,11 @@ export const tailwindTokens = [
         "light": "#D4D4D4",
         "dark": "#4F5350"
       },
-      "ocean": "#365769"
+      "ocean": "#365769",
+      "stone": {
+        "light": "#D4D4D4",
+        "dark": "#3B3B3B"
+      }
     }
   },
   {
@@ -2788,7 +3487,11 @@ export const tailwindTokens = [
         "light": "#262626",
         "dark": "#F9F9F9"
       },
-      "ocean": "#F4FAFF"
+      "ocean": "#F4FAFF",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F9F9F9"
+      }
     }
   },
   {
@@ -2804,7 +3507,11 @@ export const tailwindTokens = [
         "light": "#FFFFFF",
         "dark": "#383C39"
       },
-      "ocean": "#1C3F53"
+      "ocean": "#1C3F53",
+      "stone": {
+        "light": "#FFFFFF",
+        "dark": "#3B3B3B"
+      }
     }
   },
   {
@@ -2820,7 +3527,31 @@ export const tailwindTokens = [
         "light": "#262626",
         "dark": "#F1F1F1"
       },
-      "ocean": "#E3F4FE"
+      "ocean": "#E3F4FE",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
+    }
+  },
+  {
+    "name": "--color-nf-card-fill",
+    "source": "--nf-color-card-fill",
+    "token": "color.card-fill",
+    "values": {
+      "base": {
+        "light": "#FFFFFF",
+        "dark": "#151011"
+      },
+      "moss": {
+        "light": "#FFFFFF",
+        "dark": "#232724"
+      },
+      "ocean": "#011321",
+      "stone": {
+        "light": "#F1F1F1",
+        "dark": "#262626"
+      }
     }
   },
   {
@@ -2836,7 +3567,11 @@ export const tailwindTokens = [
         "light": "#262626",
         "dark": "#F1F1F1"
       },
-      "ocean": "#E3F4FE"
+      "ocean": "#E3F4FE",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     }
   },
   {
@@ -2852,7 +3587,11 @@ export const tailwindTokens = [
         "light": "#F1F1F1",
         "dark": "#232724"
       },
-      "ocean": "#01293C"
+      "ocean": "#01293C",
+      "stone": {
+        "light": "#F1F1F1",
+        "dark": "#262626"
+      }
     }
   },
   {
@@ -2868,7 +3607,11 @@ export const tailwindTokens = [
         "light": "#6A6A6A",
         "dark": "#B9B9B9"
       },
-      "ocean": "#9CBDD4"
+      "ocean": "#9CBDD4",
+      "stone": {
+        "light": "#6A6A6A",
+        "dark": "#B9B9B9"
+      }
     }
   },
   {
@@ -2884,7 +3627,11 @@ export const tailwindTokens = [
         "light": "#848484",
         "dark": "#9E9E9E"
       },
-      "ocean": "#81A2B9"
+      "ocean": "#81A2B9",
+      "stone": {
+        "light": "#848484",
+        "dark": "#9E9E9E"
+      }
     }
   },
   {
@@ -2900,7 +3647,31 @@ export const tailwindTokens = [
         "light": "#D4D4D4",
         "dark": "#4F5350"
       },
-      "ocean": "#365769"
+      "ocean": "#365769",
+      "stone": {
+        "light": "#D4D4D4",
+        "dark": "#262626"
+      }
+    }
+  },
+  {
+    "name": "--color-nf-outline-disabled",
+    "source": "--nf-color-outline-disabled",
+    "token": "color.outline-disabled",
+    "values": {
+      "base": {
+        "light": "#D4D4D4",
+        "dark": "#525152"
+      },
+      "moss": {
+        "light": "#D4D4D4",
+        "dark": "#4F5350"
+      },
+      "ocean": "#365769",
+      "stone": {
+        "light": "#D4D4D4",
+        "dark": "#3B3B3B"
+      }
     }
   },
   {
@@ -2916,7 +3687,11 @@ export const tailwindTokens = [
         "light": "#F9F9F9",
         "dark": "#2D312E"
       },
-      "ocean": "#01293C"
+      "ocean": "#01293C",
+      "stone": {
+        "light": "#F9F9F9",
+        "dark": "#262626"
+      }
     }
   },
   {
@@ -2932,7 +3707,11 @@ export const tailwindTokens = [
         "light": "#B9DFAC",
         "dark": "#3A5A2F"
       },
-      "ocean": "#345765"
+      "ocean": "#345765",
+      "stone": {
+        "light": "#D4D4D4",
+        "dark": "#3B3B3B"
+      }
     }
   },
   {
@@ -2948,7 +3727,11 @@ export const tailwindTokens = [
         "light": "#234318",
         "dark": "#B9DFAC"
       },
-      "ocean": "#A0BAE3"
+      "ocean": "#A0BAE3",
+      "stone": {
+        "light": "#6A6A6A",
+        "dark": "#B9B9B9"
+      }
     }
   },
   {
@@ -2958,7 +3741,8 @@ export const tailwindTokens = [
     "values": {
       "base": "#000000",
       "moss": "#000000",
-      "ocean": "#000000"
+      "ocean": "#000000",
+      "stone": "#000000"
     }
   },
   {
@@ -2974,7 +3758,11 @@ export const tailwindTokens = [
         "light": "#3A5A2F",
         "dark": "#9FC390"
       },
-      "ocean": "#B3DAEC"
+      "ocean": "#B3DAEC",
+      "stone": {
+        "light": "#262626",
+        "dark": "#F1F1F1"
+      }
     }
   },
   {
@@ -2999,6 +3787,12 @@ export const tailwindTokens = [
         "tablet": "96px",
         "pc": "192px",
         "wide": "192px"
+      },
+      "stone": {
+        "sp": "64px",
+        "tablet": "96px",
+        "pc": "192px",
+        "wide": "192px"
       }
     }
   },
@@ -3009,7 +3803,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.2,
       "moss": 1.2,
-      "ocean": 1.2
+      "ocean": 1.2,
+      "stone": 1.2
     }
   },
   {
@@ -3019,7 +3814,8 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 700,
-      "ocean": 700
+      "ocean": 700,
+      "stone": 700
     }
   },
   {
@@ -3039,6 +3835,12 @@ export const tailwindTokens = [
         "tablet": "96px",
         "pc": "192px",
         "wide": "192px"
+      },
+      "stone": {
+        "sp": "64px",
+        "tablet": "96px",
+        "pc": "192px",
+        "wide": "192px"
       }
     }
   },
@@ -3049,7 +3851,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.2,
       "moss": 1.2,
-      "ocean": 1.2
+      "ocean": 1.2,
+      "stone": 1.2
     }
   },
   {
@@ -3059,7 +3862,8 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 700,
-      "ocean": 700
+      "ocean": 700,
+      "stone": 700
     }
   },
   {
@@ -3079,6 +3883,12 @@ export const tailwindTokens = [
         "tablet": "64px",
         "pc": "96px",
         "wide": "96px"
+      },
+      "stone": {
+        "sp": "32px",
+        "tablet": "64px",
+        "pc": "96px",
+        "wide": "96px"
       }
     }
   },
@@ -3089,7 +3899,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.2,
       "moss": 1.3,
-      "ocean": 1.2
+      "ocean": 1.2,
+      "stone": 1.2
     }
   },
   {
@@ -3099,7 +3910,8 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 700,
-      "ocean": 700
+      "ocean": 700,
+      "stone": 700
     }
   },
   {
@@ -3119,6 +3931,12 @@ export const tailwindTokens = [
         "tablet": "32px",
         "pc": "64px",
         "wide": "64px"
+      },
+      "stone": {
+        "sp": "32px",
+        "tablet": "32px",
+        "pc": "64px",
+        "wide": "64px"
       }
     }
   },
@@ -3129,7 +3947,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.2,
       "moss": 1.3,
-      "ocean": 1.2
+      "ocean": 1.2,
+      "stone": 1.2
     }
   },
   {
@@ -3139,7 +3958,8 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 700,
-      "ocean": 700
+      "ocean": 700,
+      "stone": 700
     }
   },
   {
@@ -3159,6 +3979,12 @@ export const tailwindTokens = [
         "tablet": "40px",
         "pc": "40px",
         "wide": "40px"
+      },
+      "stone": {
+        "sp": "24px",
+        "tablet": "32px",
+        "pc": "32px",
+        "wide": "32px"
       }
     }
   },
@@ -3169,7 +3995,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.4,
       "moss": 1.3,
-      "ocean": 1.4
+      "ocean": 1.4,
+      "stone": 1.4
     }
   },
   {
@@ -3179,7 +4006,8 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 600,
-      "ocean": 500
+      "ocean": 500,
+      "stone": 700
     }
   },
   {
@@ -3199,6 +4027,12 @@ export const tailwindTokens = [
         "tablet": "40px",
         "pc": "40px",
         "wide": "40px"
+      },
+      "stone": {
+        "sp": "24px",
+        "tablet": "32px",
+        "pc": "32px",
+        "wide": "32px"
       }
     }
   },
@@ -3209,7 +4043,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.4,
       "moss": 1.3,
-      "ocean": 1.4
+      "ocean": 1.4,
+      "stone": 1.4
     }
   },
   {
@@ -3219,7 +4054,8 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 600,
-      "ocean": 500
+      "ocean": 500,
+      "stone": 700
     }
   },
   {
@@ -3239,6 +4075,12 @@ export const tailwindTokens = [
         "tablet": "24px",
         "pc": "24px",
         "wide": "24px"
+      },
+      "stone": {
+        "sp": "21px",
+        "tablet": "24px",
+        "pc": "24px",
+        "wide": "24px"
       }
     }
   },
@@ -3249,7 +4091,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.5,
       "moss": 1.3,
-      "ocean": 1.5
+      "ocean": 1.5,
+      "stone": 1.5
     }
   },
   {
@@ -3259,7 +4102,8 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 700,
-      "ocean": 500
+      "ocean": 500,
+      "stone": 700
     }
   },
   {
@@ -3279,6 +4123,12 @@ export const tailwindTokens = [
         "tablet": "24px",
         "pc": "24px",
         "wide": "24px"
+      },
+      "stone": {
+        "sp": "21px",
+        "tablet": "24px",
+        "pc": "24px",
+        "wide": "24px"
       }
     }
   },
@@ -3289,7 +4139,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.5,
       "moss": 1.4,
-      "ocean": 1.5
+      "ocean": 1.5,
+      "stone": 1.5
     }
   },
   {
@@ -3299,7 +4150,8 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 700,
-      "ocean": 500
+      "ocean": 500,
+      "stone": 700
     }
   },
   {
@@ -3309,7 +4161,8 @@ export const tailwindTokens = [
     "values": {
       "base": "21px",
       "moss": "16px",
-      "ocean": "21px"
+      "ocean": "21px",
+      "stone": "21px"
     }
   },
   {
@@ -3319,7 +4172,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.5,
       "moss": 1.4,
-      "ocean": 1.5
+      "ocean": 1.5,
+      "stone": 1.5
     }
   },
   {
@@ -3329,7 +4183,8 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 600,
-      "ocean": 500
+      "ocean": 500,
+      "stone": 700
     }
   },
   {
@@ -3339,7 +4194,8 @@ export const tailwindTokens = [
     "values": {
       "base": "21px",
       "moss": "15px",
-      "ocean": "21px"
+      "ocean": "21px",
+      "stone": "21px"
     }
   },
   {
@@ -3349,7 +4205,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.5,
       "moss": 1.45,
-      "ocean": 1.5
+      "ocean": 1.5,
+      "stone": 1.5
     }
   },
   {
@@ -3359,7 +4216,8 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 600,
-      "ocean": 500
+      "ocean": 500,
+      "stone": 700
     }
   },
   {
@@ -3369,7 +4227,8 @@ export const tailwindTokens = [
     "values": {
       "base": "21px",
       "moss": "16px",
-      "ocean": "21px"
+      "ocean": "21px",
+      "stone": "21px"
     }
   },
   {
@@ -3379,7 +4238,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.7,
       "moss": 1.6,
-      "ocean": 1.7
+      "ocean": 1.7,
+      "stone": 1.7
     }
   },
   {
@@ -3389,7 +4249,8 @@ export const tailwindTokens = [
     "values": {
       "base": 400,
       "moss": 400,
-      "ocean": 400
+      "ocean": 400,
+      "stone": 400
     }
   },
   {
@@ -3404,7 +4265,8 @@ export const tailwindTokens = [
         "tablet": "18px",
         "pc": "18px",
         "wide": "18px"
-      }
+      },
+      "stone": "16px"
     }
   },
   {
@@ -3414,7 +4276,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.7,
       "moss": 1.6,
-      "ocean": 1.7
+      "ocean": 1.7,
+      "stone": 1.7
     }
   },
   {
@@ -3424,7 +4287,8 @@ export const tailwindTokens = [
     "values": {
       "base": 400,
       "moss": 400,
-      "ocean": 400
+      "ocean": 400,
+      "stone": 400
     }
   },
   {
@@ -3434,7 +4298,8 @@ export const tailwindTokens = [
     "values": {
       "base": "14px",
       "moss": "12px",
-      "ocean": "14px"
+      "ocean": "14px",
+      "stone": "14px"
     }
   },
   {
@@ -3444,7 +4309,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.7,
       "moss": 1.5,
-      "ocean": 1.7
+      "ocean": 1.7,
+      "stone": 1.7
     }
   },
   {
@@ -3454,7 +4320,8 @@ export const tailwindTokens = [
     "values": {
       "base": 400,
       "moss": 400,
-      "ocean": 400
+      "ocean": 400,
+      "stone": 400
     }
   },
   {
@@ -3464,7 +4331,8 @@ export const tailwindTokens = [
     "values": {
       "base": "14px",
       "moss": "11px",
-      "ocean": "14px"
+      "ocean": "14px",
+      "stone": "14px"
     }
   },
   {
@@ -3474,7 +4342,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.7,
       "moss": 1.5,
-      "ocean": 1.7
+      "ocean": 1.7,
+      "stone": 1.7
     }
   },
   {
@@ -3484,7 +4353,8 @@ export const tailwindTokens = [
     "values": {
       "base": 400,
       "moss": 400,
-      "ocean": 400
+      "ocean": 400,
+      "stone": 400
     }
   },
   {
@@ -3494,7 +4364,8 @@ export const tailwindTokens = [
     "values": {
       "base": "16px",
       "moss": "14px",
-      "ocean": "16px"
+      "ocean": "16px",
+      "stone": "16px"
     }
   },
   {
@@ -3504,7 +4375,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.4,
       "moss": 1.4,
-      "ocean": 1.4
+      "ocean": 1.4,
+      "stone": 1.4
     }
   },
   {
@@ -3514,7 +4386,8 @@ export const tailwindTokens = [
     "values": {
       "base": 500,
       "moss": 500,
-      "ocean": 500
+      "ocean": 500,
+      "stone": 500
     }
   },
   {
@@ -3524,7 +4397,8 @@ export const tailwindTokens = [
     "values": {
       "base": "14px",
       "moss": "13px",
-      "ocean": "14px"
+      "ocean": "14px",
+      "stone": "14px"
     }
   },
   {
@@ -3534,7 +4408,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.4,
       "moss": 1.4,
-      "ocean": 1.4
+      "ocean": 1.4,
+      "stone": 1.4
     }
   },
   {
@@ -3544,7 +4419,8 @@ export const tailwindTokens = [
     "values": {
       "base": 500,
       "moss": 500,
-      "ocean": 500
+      "ocean": 500,
+      "stone": 500
     }
   },
   {
@@ -3554,7 +4430,8 @@ export const tailwindTokens = [
     "values": {
       "base": "12px",
       "moss": "12px",
-      "ocean": "12px"
+      "ocean": "12px",
+      "stone": "12px"
     }
   },
   {
@@ -3564,7 +4441,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.4,
       "moss": 1.3,
-      "ocean": 1.4
+      "ocean": 1.4,
+      "stone": 1.4
     }
   },
   {
@@ -3574,7 +4452,8 @@ export const tailwindTokens = [
     "values": {
       "base": 500,
       "moss": 500,
-      "ocean": 500
+      "ocean": 500,
+      "stone": 500
     }
   },
   {
@@ -3584,7 +4463,8 @@ export const tailwindTokens = [
     "values": {
       "base": "12px",
       "moss": "11px",
-      "ocean": "12px"
+      "ocean": "12px",
+      "stone": "12px"
     }
   },
   {
@@ -3594,7 +4474,8 @@ export const tailwindTokens = [
     "values": {
       "base": 1.4,
       "moss": 1.3,
-      "ocean": 1.4
+      "ocean": 1.4,
+      "stone": 1.4
     }
   },
   {
@@ -3604,7 +4485,8 @@ export const tailwindTokens = [
     "values": {
       "base": 500,
       "moss": 500,
-      "ocean": 500
+      "ocean": 500,
+      "stone": 500
     }
   },
   {
@@ -3614,7 +4496,8 @@ export const tailwindTokens = [
     "values": {
       "base": 400,
       "moss": 400,
-      "ocean": 400
+      "ocean": 400,
+      "stone": 400
     }
   },
   {
@@ -3624,7 +4507,8 @@ export const tailwindTokens = [
     "values": {
       "base": 500,
       "moss": 500,
-      "ocean": 500
+      "ocean": 500,
+      "stone": 500
     }
   },
   {
@@ -3634,7 +4518,8 @@ export const tailwindTokens = [
     "values": {
       "base": 600,
       "moss": 600,
-      "ocean": 600
+      "ocean": 600,
+      "stone": 600
     }
   },
   {
@@ -3644,7 +4529,8 @@ export const tailwindTokens = [
     "values": {
       "base": 700,
       "moss": 700,
-      "ocean": 700
+      "ocean": 700,
+      "stone": 700
     }
   },
   {
@@ -3654,7 +4540,8 @@ export const tailwindTokens = [
     "values": {
       "base": "-0.02em",
       "moss": "-0.02em",
-      "ocean": "-0.02em"
+      "ocean": "-0.02em",
+      "stone": "-0.02em"
     }
   },
   {
@@ -3664,7 +4551,8 @@ export const tailwindTokens = [
     "values": {
       "base": "0em",
       "moss": "0em",
-      "ocean": "0em"
+      "ocean": "0em",
+      "stone": "0em"
     }
   },
   {
@@ -3674,7 +4562,8 @@ export const tailwindTokens = [
     "values": {
       "base": "0.04em",
       "moss": "0.04em",
-      "ocean": "0.04em"
+      "ocean": "0.04em",
+      "stone": "0.04em"
     }
   },
   {
@@ -3684,7 +4573,8 @@ export const tailwindTokens = [
     "values": {
       "base": "0.12em",
       "moss": "0.12em",
-      "ocean": "0.12em"
+      "ocean": "0.12em",
+      "stone": "0.12em"
     }
   },
   {
@@ -3694,7 +4584,8 @@ export const tailwindTokens = [
     "values": {
       "base": "0.2em",
       "moss": "0.2em",
-      "ocean": "0.2em"
+      "ocean": "0.2em",
+      "stone": "0.2em"
     }
   },
   {
@@ -3704,7 +4595,8 @@ export const tailwindTokens = [
     "values": {
       "base": "0em",
       "moss": "0em",
-      "ocean": "0.04em"
+      "ocean": "0.04em",
+      "stone": "0em"
     }
   },
   {
@@ -3714,7 +4606,8 @@ export const tailwindTokens = [
     "values": {
       "base": "36px",
       "moss": "24px",
-      "ocean": "36px"
+      "ocean": "36px",
+      "stone": "36px"
     }
   },
   {
@@ -3724,7 +4617,8 @@ export const tailwindTokens = [
     "values": {
       "base": "36px",
       "moss": "28px",
-      "ocean": "36px"
+      "ocean": "36px",
+      "stone": "36px"
     }
   },
   {
@@ -3734,7 +4628,8 @@ export const tailwindTokens = [
     "values": {
       "base": "48px",
       "moss": "32px",
-      "ocean": "48px"
+      "ocean": "48px",
+      "stone": "48px"
     }
   },
   {
@@ -3744,7 +4639,8 @@ export const tailwindTokens = [
     "values": {
       "base": "48px",
       "moss": "40px",
-      "ocean": "48px"
+      "ocean": "48px",
+      "stone": "48px"
     }
   },
   {
@@ -3754,7 +4650,8 @@ export const tailwindTokens = [
     "values": {
       "base": "44px",
       "moss": "32px",
-      "ocean": "44px"
+      "ocean": "44px",
+      "stone": "44px"
     }
   },
   {
@@ -3764,7 +4661,8 @@ export const tailwindTokens = [
     "values": {
       "base": "16px",
       "moss": "12px",
-      "ocean": "16px"
+      "ocean": "16px",
+      "stone": "16px"
     }
   },
   {
@@ -3774,7 +4672,8 @@ export const tailwindTokens = [
     "values": {
       "base": "16px",
       "moss": "14px",
-      "ocean": "16px"
+      "ocean": "16px",
+      "stone": "16px"
     }
   },
   {
@@ -3784,7 +4683,8 @@ export const tailwindTokens = [
     "values": {
       "base": "20px",
       "moss": "16px",
-      "ocean": "20px"
+      "ocean": "20px",
+      "stone": "20px"
     }
   },
   {
@@ -3794,7 +4694,19 @@ export const tailwindTokens = [
     "values": {
       "base": "24px",
       "moss": "20px",
-      "ocean": "24px"
+      "ocean": "24px",
+      "stone": "24px"
+    }
+  },
+  {
+    "name": "--spacing-nf-control-focus-offset",
+    "source": "--nf-size-control-focus-offset",
+    "token": "size.control-focus-offset",
+    "values": {
+      "base": "-1px",
+      "moss": "-1px",
+      "ocean": "-1px",
+      "stone": "2px"
     }
   },
   {
@@ -3804,7 +4716,8 @@ export const tailwindTokens = [
     "values": {
       "base": "4px",
       "moss": "2px",
-      "ocean": "4px"
+      "ocean": "4px",
+      "stone": "6px"
     }
   },
   {
@@ -3814,7 +4727,8 @@ export const tailwindTokens = [
     "values": {
       "base": "8px",
       "moss": "4px",
-      "ocean": "8px"
+      "ocean": "8px",
+      "stone": "12px"
     }
   },
   {
@@ -3834,6 +4748,12 @@ export const tailwindTokens = [
         "tablet": "16px",
         "pc": "16px",
         "wide": "16px"
+      },
+      "stone": {
+        "sp": "16px",
+        "tablet": "20px",
+        "pc": "20px",
+        "wide": "20px"
       }
     }
   },
@@ -3854,6 +4774,12 @@ export const tailwindTokens = [
         "tablet": "24px",
         "pc": "24px",
         "wide": "24px"
+      },
+      "stone": {
+        "sp": "24px",
+        "tablet": "28px",
+        "pc": "32px",
+        "wide": "32px"
       }
     }
   },
@@ -3874,6 +4800,12 @@ export const tailwindTokens = [
         "tablet": "32px",
         "pc": "40px",
         "wide": "40px"
+      },
+      "stone": {
+        "sp": "40px",
+        "tablet": "40px",
+        "pc": "52px",
+        "wide": "52px"
       }
     }
   },
@@ -3894,6 +4826,12 @@ export const tailwindTokens = [
         "tablet": "52px",
         "pc": "64px",
         "wide": "64px"
+      },
+      "stone": {
+        "sp": "64px",
+        "tablet": "64px",
+        "pc": "84px",
+        "wide": "84px"
       }
     }
   },
@@ -3914,6 +4852,12 @@ export const tailwindTokens = [
         "tablet": "84px",
         "pc": "84px",
         "wide": "84px"
+      },
+      "stone": {
+        "sp": "84px",
+        "tablet": "104px",
+        "pc": "104px",
+        "wide": "104px"
       }
     }
   },
@@ -3934,6 +4878,12 @@ export const tailwindTokens = [
         "tablet": "104px",
         "pc": "104px",
         "wide": "104px"
+      },
+      "stone": {
+        "sp": "104px",
+        "tablet": "136px",
+        "pc": "136px",
+        "wide": "136px"
       }
     }
   },
@@ -3954,6 +4904,12 @@ export const tailwindTokens = [
         "tablet": "136px",
         "pc": "136px",
         "wide": "136px"
+      },
+      "stone": {
+        "sp": "136px",
+        "tablet": "168px",
+        "pc": "168px",
+        "wide": "168px"
       }
     }
   },
@@ -3974,6 +4930,12 @@ export const tailwindTokens = [
         "tablet": "168px",
         "pc": "168px",
         "wide": "168px"
+      },
+      "stone": {
+        "sp": "168px",
+        "tablet": "212px",
+        "pc": "212px",
+        "wide": "212px"
       }
     }
   },
@@ -3994,7 +4956,8 @@ export const tailwindTokens = [
         "tablet": "212px",
         "pc": "220px",
         "wide": "220px"
-      }
+      },
+      "stone": "220px"
     }
   },
   {
@@ -4004,7 +4967,8 @@ export const tailwindTokens = [
     "values": {
       "base": "4px",
       "moss": "4px",
-      "ocean": "4px"
+      "ocean": "4px",
+      "stone": "6px"
     }
   },
   {
@@ -4014,7 +4978,8 @@ export const tailwindTokens = [
     "values": {
       "base": "8px",
       "moss": "6px",
-      "ocean": "8px"
+      "ocean": "8px",
+      "stone": "12px"
     }
   },
   {
@@ -4024,7 +4989,8 @@ export const tailwindTokens = [
     "values": {
       "base": "12px",
       "moss": "8px",
-      "ocean": "12px"
+      "ocean": "12px",
+      "stone": "16px"
     }
   },
   {
@@ -4034,7 +5000,8 @@ export const tailwindTokens = [
     "values": {
       "base": "16px",
       "moss": "12px",
-      "ocean": "16px"
+      "ocean": "16px",
+      "stone": "20px"
     }
   },
   {
@@ -4044,7 +5011,8 @@ export const tailwindTokens = [
     "values": {
       "base": "24px",
       "moss": "16px",
-      "ocean": "24px"
+      "ocean": "24px",
+      "stone": "28px"
     }
   },
   {
@@ -4054,7 +5022,8 @@ export const tailwindTokens = [
     "values": {
       "base": "0px",
       "moss": "0px",
-      "ocean": "0px"
+      "ocean": "0px",
+      "stone": "0px"
     }
   },
   {
@@ -4064,7 +5033,8 @@ export const tailwindTokens = [
     "values": {
       "base": "4px",
       "moss": "4px",
-      "ocean": "4px"
+      "ocean": "4px",
+      "stone": "4px"
     }
   },
   {
@@ -4074,7 +5044,8 @@ export const tailwindTokens = [
     "values": {
       "base": "8px",
       "moss": "4px",
-      "ocean": "8px"
+      "ocean": "8px",
+      "stone": "4px"
     }
   },
   {
@@ -4084,7 +5055,8 @@ export const tailwindTokens = [
     "values": {
       "base": "12px",
       "moss": "6px",
-      "ocean": "16px"
+      "ocean": "16px",
+      "stone": "4px"
     }
   },
   {
@@ -4094,7 +5066,8 @@ export const tailwindTokens = [
     "values": {
       "base": "16px",
       "moss": "8px",
-      "ocean": "24px"
+      "ocean": "24px",
+      "stone": "8px"
     }
   },
   {
@@ -4104,7 +5077,8 @@ export const tailwindTokens = [
     "values": {
       "base": "9999px",
       "moss": "9999px",
-      "ocean": "9999px"
+      "ocean": "9999px",
+      "stone": "9999px"
     }
   },
   {
@@ -4114,7 +5088,8 @@ export const tailwindTokens = [
     "values": {
       "base": "12px",
       "moss": "8px",
-      "ocean": "24px"
+      "ocean": "24px",
+      "stone": "4px"
     }
   },
   {
@@ -4124,7 +5099,8 @@ export const tailwindTokens = [
     "values": {
       "base": "8px",
       "moss": "6px",
-      "ocean": "8px"
+      "ocean": "8px",
+      "stone": "4px"
     }
   },
   {
@@ -4134,7 +5110,8 @@ export const tailwindTokens = [
     "values": {
       "base": "9999px",
       "moss": "6px",
-      "ocean": "9999px"
+      "ocean": "9999px",
+      "stone": "4px"
     }
   },
   {
@@ -4144,7 +5121,8 @@ export const tailwindTokens = [
     "values": {
       "base": "4px",
       "moss": "4px",
-      "ocean": "4px"
+      "ocean": "4px",
+      "stone": "4px"
     }
   },
   {
@@ -4154,7 +5132,8 @@ export const tailwindTokens = [
     "values": {
       "base": "16px",
       "moss": "8px",
-      "ocean": "24px"
+      "ocean": "24px",
+      "stone": "8px"
     }
   },
   {
@@ -4164,7 +5143,8 @@ export const tailwindTokens = [
     "values": {
       "base": "9999px",
       "moss": "6px",
-      "ocean": "50%"
+      "ocean": "50%",
+      "stone": "4px"
     }
   },
   {
@@ -4174,7 +5154,8 @@ export const tailwindTokens = [
     "values": {
       "base": "0px 0px 0px rgb(0 0 0 / 0)",
       "moss": "0px 0px 0px rgb(0 0 0 / 0)",
-      "ocean": "0px 0px 0px rgb(0 0 0 / 0)"
+      "ocean": "0px 0px 0px rgb(0 0 0 / 0)",
+      "stone": "0px 0px 0px rgb(0 0 0 / 0)"
     }
   },
   {
@@ -4190,7 +5171,11 @@ export const tailwindTokens = [
         "light": "1px 2px 8px rgb(0 0 0 / 0.09)",
         "dark": "1px 2px 8px rgb(0 0 0 / 0.288)"
       },
-      "ocean": "1px 4px 24px rgb(0 0 0 / 0.28)"
+      "ocean": "1px 4px 24px rgb(0 0 0 / 0.28)",
+      "stone": {
+        "light": "2px 4px 16px rgb(0 0 0 / 0.14)",
+        "dark": "2px 4px 16px rgb(0 0 0 / 0.4)"
+      }
     }
   },
   {
@@ -4206,7 +5191,11 @@ export const tailwindTokens = [
         "light": "4px 7px 32px rgb(0 0 0 / 0.12)",
         "dark": "4px 7px 32px rgb(0 0 0 / 0.384)"
       },
-      "ocean": "1px 10px 60px rgb(0 0 0 / 0.364)"
+      "ocean": "1px 10px 60px rgb(0 0 0 / 0.364)",
+      "stone": {
+        "light": "5px 9px 40px rgb(0 0 0 / 0.182)",
+        "dark": "5px 9px 40px rgb(0 0 0 / 0.52)"
+      }
     }
   },
   {
@@ -4216,7 +5205,8 @@ export const tailwindTokens = [
     "values": {
       "base": "cubic-bezier(0.2, 0, 0, 1)",
       "moss": "cubic-bezier(0.2, 0, 0, 1)",
-      "ocean": "cubic-bezier(0.2, 0, 0, 1)"
+      "ocean": "cubic-bezier(0.2, 0, 0, 1)",
+      "stone": "cubic-bezier(0.2, 0, 0, 1)"
     }
   },
   {
@@ -4226,7 +5216,8 @@ export const tailwindTokens = [
     "values": {
       "base": "cubic-bezier(0.2, 0, 0, 1)",
       "moss": "cubic-bezier(0.2, 0, 0, 1)",
-      "ocean": "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)"
+      "ocean": "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)",
+      "stone": "cubic-bezier(0.2, 0, 0, 1)"
     }
   },
   {
@@ -4236,7 +5227,8 @@ export const tailwindTokens = [
     "values": {
       "base": "cubic-bezier(0.2, 0, 0, 1)",
       "moss": "cubic-bezier(0.2, 0, 0, 1)",
-      "ocean": "cubic-bezier(0.05, 0.7, 0.1, 1)"
+      "ocean": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+      "stone": "cubic-bezier(0.2, 0, 0, 1)"
     }
   },
   {
@@ -4246,7 +5238,8 @@ export const tailwindTokens = [
     "values": {
       "base": "cubic-bezier(0.4, 0, 1, 1)",
       "moss": "cubic-bezier(0.4, 0, 1, 1)",
-      "ocean": "cubic-bezier(0.16, 0, 0.42, 0.32)"
+      "ocean": "cubic-bezier(0.16, 0, 0.42, 0.32)",
+      "stone": "cubic-bezier(0.4, 0, 1, 1)"
     }
   },
   {
@@ -4256,7 +5249,8 @@ export const tailwindTokens = [
     "values": {
       "base": "cubic-bezier(0.4, 0, 0.2, 1)",
       "moss": "cubic-bezier(0.33, 0.67, 0.67, 1)",
-      "ocean": "cubic-bezier(0.45, 0, 0.25, 1)"
+      "ocean": "cubic-bezier(0.45, 0, 0.25, 1)",
+      "stone": "cubic-bezier(0.4, 0, 0.2, 1)"
     }
   },
   {
@@ -4266,7 +5260,8 @@ export const tailwindTokens = [
     "values": {
       "base": "1200px",
       "moss": "1600px",
-      "ocean": "1440px"
+      "ocean": "1440px",
+      "stone": "1200px"
     }
   },
   {
@@ -4276,7 +5271,8 @@ export const tailwindTokens = [
     "values": {
       "base": 40,
       "moss": 40,
-      "ocean": 40
+      "ocean": 40,
+      "stone": 40
     }
   },
   {
@@ -4286,7 +5282,8 @@ export const tailwindTokens = [
     "values": {
       "base": 50,
       "moss": 50,
-      "ocean": 50
+      "ocean": 50,
+      "stone": 50
     }
   },
   {
@@ -4296,7 +5293,8 @@ export const tailwindTokens = [
     "values": {
       "base": 100,
       "moss": 100,
-      "ocean": 100
+      "ocean": 100,
+      "stone": 100
     }
   },
   {
@@ -4306,7 +5304,8 @@ export const tailwindTokens = [
     "values": {
       "base": 101,
       "moss": 101,
-      "ocean": 101
+      "ocean": 101,
+      "stone": 101
     }
   },
   {
@@ -4316,7 +5315,8 @@ export const tailwindTokens = [
     "values": {
       "base": 110,
       "moss": 110,
-      "ocean": 110
+      "ocean": 110,
+      "stone": 110
     }
   }
 ] as const;

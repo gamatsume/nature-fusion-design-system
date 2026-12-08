@@ -47,15 +47,21 @@ export function SampleScene() {
   );
 }
 
-export function SampleHero({ variant, effect }: { variant?: HeroVariant; effect?: ReactNode }) {
+/** Hero words: the shared (Ocean) ones, or Stone's for the Stone Theme page. */
+const heroWords = {
+  ocean: { title: '大きく、静かな海へ', lead: '自然の情景をウェブサイトに溶け込ませる。' },
+  stone: { title: '乾いた庭に、石を一つ', lead: '灰色の濃さと広い間だけで、ページを組む。' },
+};
+
+export function SampleHero({ variant, effect, words = 'ocean' }: { variant?: HeroVariant; effect?: ReactNode; words?: keyof typeof heroWords }) {
   return (
     <Hero
       variant={variant}
       media={variant === 'split' ? <Media decorative ratio="auto"><SampleScene /></Media> : undefined}
       headingLevel={2}
       eyebrow="Nature Fusion"
-      title="大きく、静かな海へ"
-      lead="自然の情景をウェブサイトに溶け込ませる。"
+      title={heroWords[words].title}
+      lead={heroWords[words].lead}
       effect={effect}
       actions={
         <>
@@ -112,6 +118,51 @@ const scenes = (id: string) => ({
       <path d="M120 0h30l40 180h-110zM210 0h14l30 180h-50z" fill="var(--nf-color-primary-fill)" opacity="0.12" />
     </>
   ),
+  /* Stone's pictures: a dry garden in grays. Raked sand, one stone, three stones. */
+  raked: (
+    <>
+      <rect width="320" height="180" fill="var(--nf-color-surface-container-low-fill)" />
+      <path d="M0 51h320v2H0zM0 75h320v2H0zM0 99h320v2H0zM0 123h320v2H0zM0 147h320v2H0z" fill="var(--nf-color-on-surface-variant)" opacity="0.28" />
+    </>
+  ),
+  stone: (
+    <>
+      <rect width="320" height="180" fill="var(--nf-color-surface-container-low-fill)" />
+      <ellipse cx="166" cy="130" rx="64" ry="8" fill="var(--nf-color-on-surface-variant)" opacity="0.25" />
+      <ellipse cx="160" cy="98" rx="56" ry="33" fill="var(--nf-color-on-surface-variant)" />
+    </>
+  ),
+  stones: (
+    <>
+      <rect width="320" height="180" fill="var(--nf-color-surface-container-low-fill)" />
+      <ellipse cx="92" cy="104" rx="40" ry="24" fill="var(--nf-color-on-surface-variant)" />
+      <ellipse cx="196" cy="114" rx="24" ry="14" fill="var(--nf-color-on-surface-variant)" opacity="0.7" />
+      <ellipse cx="254" cy="118" rx="14" ry="9" fill="var(--nf-color-on-surface-variant)" opacity="0.5" />
+    </>
+  ),
+  /* two grounds one step apart, no line between them */
+  edge: (
+    <>
+      <rect width="320" height="180" fill="var(--nf-color-surface-container-low-fill)" />
+      <rect x="160" width="160" height="180" fill="var(--nf-color-surface-container-fill)" />
+    </>
+  ),
+  /* three steps of gray, light to dark */
+  steps: (
+    <>
+      <rect width="320" height="180" fill="var(--nf-color-surface-container-low-fill)" />
+      <rect y="60" width="320" height="120" fill="var(--nf-color-surface-container-fill)" />
+      <rect y="120" width="320" height="60" fill="var(--nf-color-surface-container-high-fill)" />
+    </>
+  ),
+  /* one small stone in a wide ground */
+  space: (
+    <>
+      <rect width="320" height="180" fill="var(--nf-color-surface-container-low-fill)" />
+      <ellipse cx="252" cy="138" rx="18" ry="4" fill="var(--nf-color-on-surface-variant)" opacity="0.25" />
+      <ellipse cx="250" cy="128" rx="16" ry="10" fill="var(--nf-color-on-surface-variant)" />
+    </>
+  ),
 });
 export type Scene = keyof ReturnType<typeof scenes>;
 
@@ -124,8 +175,10 @@ export function SampleMedia({ scene }: { scene: Scene }) {
   );
 }
 
-const cards: { title: string; meta: string; text: string; scene: Scene; href: string }[] = [
-  { title: '海面の光をトークンにする', meta: 'Color', text: '冷たい光を primary に。', scene: 'surface', href: '#sample-card-1' },
+/** title: | marks where the line may break (<wbr>); the sample cards' titles break only there (keep-all, site.css) */
+type SampleCard = { title: string; meta: string; text: string; scene: Scene; href: string };
+const cards: SampleCard[] = [
+  { title: '海面の光を|トークンにする', meta: 'Color', text: '冷たい光を primary に。', scene: 'surface', href: '#sample-card-1' },
   { title: 'クジラの青灰', meta: 'Color', text: '補助の色を体色から取る。', scene: 'whale', href: '#sample-card-2' },
   { title: '深さで影が変わる', meta: 'Motion', text: '高さと光から影を決める。', scene: 'deep', href: '#sample-card-3' },
   { title: '苔の密度', meta: '制作中', text: '小さな角と詰めた余白。', scene: 'surface', href: '#sample-card-4' },
@@ -133,12 +186,25 @@ const cards: { title: string; meta: string; text: string; scene: Scene; href: st
   { title: '砂の粒', meta: '2025', text: '素材の面に細かな粒を重ねる。', scene: 'deep', href: '#sample-card-6' },
 ];
 
+/** Stone's Theme page: six cards about stone, garden and space, each with its own picture (six fill every row of 1, 2 or 3 columns). */
+export const stoneSampleCards: SampleCard[] = [
+  { title: '石の灰色を|トークンにする', meta: 'Color', text: '白から黒までの灰色だけで組む。', scene: 'stone', href: '#sample-card-1' },
+  { title: '砂紋の間隔', meta: 'Grid', text: '同じ間を空けて並べ、揃いを見せる。', scene: 'raked', href: '#sample-card-2' },
+  { title: '動かない石', meta: 'Motion', text: '影は短く、動きは小さく。', scene: 'stones', href: '#sample-card-3' },
+  { title: '灰色の段で分ける', meta: '制作中', text: '面の違いを濃さだけで示す。', scene: 'steps', href: '#sample-card-4' },
+  { title: '線のない境', meta: '2026', text: '枠の代わりに、地の濃さを1段変える。', scene: 'edge', href: '#sample-card-5' },
+  { title: '広い余白', meta: '2025', text: '少ない部品を、間を空けて置く。', scene: 'space', href: '#sample-card-6' },
+];
+
 export function SampleCards({
+  items = cards,
   count = 3,
   headingLevel,
   variant,
   media = true,
 }: {
+  /** Default: the shared six (Ocean's words first). */
+  items?: SampleCard[];
   count?: number;
   headingLevel?: 2 | 3 | 4;
   variant?: CardVariant;
@@ -147,11 +213,11 @@ export function SampleCards({
 }) {
   return (
     <div className="doc-card-grid" data-variant={variant}>
-      {cards.slice(0, count).map((c) => (
+      {items.slice(0, count).map((c) => (
         <Card
           key={c.href}
           variant={variant}
-          title={c.title}
+          title={c.title.split('|').flatMap((p, i) => (i ? [<wbr key={i} />, p] : [p]))}
           href={c.href}
           meta={c.meta}
           media={media ? <SampleMedia scene={c.scene} /> : undefined}
@@ -170,7 +236,7 @@ export function SampleCarousel() {
       {cards.map((c) => (
         <div key={c.href} className="doc-carousel-slide">
           <SampleMedia scene={c.scene} />
-          <p className="doc-carousel-slide__caption">{c.title}</p>
+          <p className="doc-carousel-slide__caption">{c.title.replace('|', '')}</p>
         </div>
       ))}
     </Carousel>
@@ -178,15 +244,17 @@ export function SampleCarousel() {
 }
 
 /** Header + Hero + Cards + Footer, variants from the current theme. */
-export function SampleSite() {
+/** cards: the sample cards (default: the first three shared ones). Six fill every row whether the grid holds 1, 2 or 3 columns. */
+/** words: the Hero's words ('stone' on Stone's Theme page). */
+export function SampleSite({ cards: items = cards.slice(0, 3), words }: { cards?: SampleCard[]; words?: 'ocean' | 'stone' } = {}) {
   return (
     <div className="doc-sample-site">
       <SampleHeader />
       <div id="sample-main" tabIndex={-1}>
-        <SampleHero effect={<ThemeEffect />} />
+        <SampleHero effect={<ThemeEffect />} words={words} />
       </div>
       <div className="nf-container doc-sample-site__section">
-        <SampleCards />
+        <SampleCards items={items} count={items.length} />
       </div>
       <SampleFooter />
     </div>

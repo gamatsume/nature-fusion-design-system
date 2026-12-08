@@ -16,10 +16,10 @@ export const exampleCode = `
 `;
 
 export const tonesCode = `
+<Banner tone="error" title="同期の停止" closable={false}>サーバーにつながらない。</Banner>
+<Banner tone="warning" title="容量">保存の容量が残り10%。</Banner>
 <Banner tone="info" title="点検">12月3日 9時〜10時は記録できない。</Banner>
 <Banner tone="success">新しい版に更新した。</Banner>
-<Banner tone="warning" title="容量">保存の容量が残り10%。</Banner>
-<Banner tone="error" title="同期の停止" closable={false}>サーバーにつながらない。</Banner>
 `;
 
 export const mossCode = `
@@ -74,10 +74,10 @@ export const mossCode = `
 
 <Preview flush column code={tonesCode}>
   <div style={{ width: '100%' }}>
+    <Banner tone="error" title="同期の停止" closable={false}>サーバーにつながらない。</Banner>
+    <Banner tone="warning" title="容量">保存の容量が残り10%。</Banner>
     <Banner tone="info" title="点検">12月3日 9時〜10時は記録できない。</Banner>
     <Banner tone="success">新しい版に更新した。</Banner>
-    <Banner tone="warning" title="容量">保存の容量が残り10%。</Banner>
-    <Banner tone="error" title="同期の停止" closable={false}>サーバーにつながらない。</Banner>
   </div>
 </Preview>
 

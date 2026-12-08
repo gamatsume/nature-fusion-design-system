@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } f
 import { Popover } from '@base-ui/react/popover';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { anchorRedirects, DEMOS_AFTER, sectionHome, sectionOf, sections, type Section } from './nav';
+import { CloseIcon, MenuIcon } from '@nf/icons';
 import { NatureTheme } from '@nf/themes';
 import { useAnchorLanding, VIEW_TRANSITION_ATTRIBUTE } from '@nf/motion';
 import { PageToc } from './PageToc';
@@ -24,10 +25,10 @@ const playgroundLabel = (
  * Links not listed follow from the end of the bar, so new sections never push the bar wider.
  */
 const OVERFLOW_ORDER = ['guidelines', 'assets', 'demos', 'icons', 'themes', 'effects'];
-/** Never sent to "その他": the top of the hierarchy. */
-const ALWAYS_SHOWN = ['principles'];
+/** Sent to "その他" last, only when nothing else is left to send (large text): the top of the hierarchy. */
+const SENT_LAST = ['principles'];
 const overflowOrder = [...OVERFLOW_ORDER, ...barLinks.map((l) => l.key).filter((k) => !OVERFLOW_ORDER.includes(k)).reverse()].filter(
-  (k) => !ALWAYS_SHOWN.includes(k),
+  (k) => !SENT_LAST.includes(k),
 );
 
 /**
@@ -39,41 +40,72 @@ const overflowOrder = [...OVERFLOW_ORDER, ...barLinks.map((l) => l.key).filter((
  */
 const NAV_SLACK = 24;
 
-/** Keys of bar links that do not fit the nav (pc only; SP / tablet use the toggle menu). */
-function useOverflow(nav: React.RefObject<HTMLElement | null>, measure: React.RefObject<HTMLElement | null>) {
+/**
+ * Keys of bar links that do not fit the nav (pc only; SP / tablet use the toggle menu).
+ * `active`: the section being read stays in the bar; the others go to "その他" first (it goes last, before the top of the hierarchy).
+ * `playgroundOut`: even "その他" alone does not fit (large text on a narrow bar), so Playground goes into "その他" too.
+ */
+function useOverflow(nav: React.RefObject<HTMLElement | null>, measure: React.RefObject<HTMLElement | null>, active?: string) {
   const [hidden, setHidden] = useState<string[]>([]);
+  const [playgroundOut, setPlaygroundOut] = useState(false);
+  const playgroundOutRef = useRef(false);
   useLayoutEffect(() => {
     const navEl = nav.current;
     const measureEl = measure.current;
     if (!navEl || !measureEl) return;
     const pc = window.matchMedia('(min-width: 1024px)');
     const update = () => {
-      if (!pc.matches) return setHidden((h) => (h.length ? [] : h));
+      if (!pc.matches) {
+        playgroundOutRef.current = false;
+        setPlaygroundOut(false);
+        return setHidden((h) => (h.length ? [] : h));
+      }
       const gap = parseFloat(getComputedStyle(navEl).columnGap) || 0;
       const widths = new Map([...measureEl.children].map((el) => [(el as HTMLElement).dataset.key!, (el as HTMLElement).offsetWidth]));
-      const available = navEl.clientWidth - NAV_SLACK;
+      // the room as if Playground were in the bar: adding back its width when it is out, so the choice does not flip back and forth
+      const headerGap = parseFloat(getComputedStyle(navEl.parentElement ?? navEl).columnGap) || 0;
+      const playgroundRoom = playgroundOutRef.current ? (widths.get('__playground') ?? 0) + headerGap : 0;
+      const available = navEl.clientWidth - playgroundRoom - NAV_SLACK;
       const moreWidth = (widths.get('__more') ?? 0) + gap;
       const total = (keys: string[]) => keys.reduce((sum, k) => sum + (widths.get(k) ?? 0) + gap, -gap);
       const shown = barLinks.map((l) => l.key);
       const out: string[] = [];
-      for (const k of overflowOrder) {
+      const order = active && overflowOrder.includes(active) ? [...overflowOrder.filter((k) => k !== active), active] : overflowOrder;
+      for (const k of order) {
         if (total(shown) + (out.length ? moreWidth : 0) <= available) break;
         shown.splice(shown.indexOf(k), 1);
         out.push(k);
         if (total(shown) + moreWidth <= available) break;
       }
+      // last resort (large text on a narrow bar): the top of the hierarchy goes too, "その他" alone stays in the bar
+      for (const k of SENT_LAST) {
+        if (total(shown) + (out.length ? moreWidth : 0) <= available) break;
+        shown.splice(shown.indexOf(k), 1);
+        out.push(k);
+      }
+      // a wide link sent late can leave room for a narrower one sent before it: put back, from the last sent, what fits
+      for (const k of [...out].reverse()) {
+        const back = barLinks.map((l) => l.key).filter((x) => shown.includes(x) || x === k);
+        if (total(back) + (out.length > 1 ? moreWidth : 0) > available) continue;
+        shown.splice(0, shown.length, ...back);
+        out.splice(out.indexOf(k), 1);
+      }
+      playgroundOutRef.current = !shown.length && moreWidth - gap > available;
+      setPlaygroundOut(playgroundOutRef.current);
       setHidden((h) => (h.join() === out.join() ? h : out));
     };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(navEl.parentElement ?? navEl);
+    // the links' own widths (text size, font load): the header's size may stay the same
+    ro.observe(measureEl);
     pc.addEventListener('change', update);
     return () => {
       ro.disconnect();
       pc.removeEventListener('change', update);
     };
-  }, [nav, measure]);
-  return hidden;
+  }, [nav, measure, active]);
+  return { hidden, playgroundOut };
 }
 
 const barClass = (active: boolean) => `site-sections__link${active ? ' active' : ''}`;
@@ -139,9 +171,15 @@ export function Layout() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [menuOpen]);
-  const hidden = useOverflow(navRef, measureRef);
+  const { hidden, playgroundOut } = useOverflow(navRef, measureRef, activeKey);
   const [moreOpen, setMoreOpen] = useState(false);
-  const moreActive = !!activeKey && hidden.includes(activeKey);
+  const playgroundActive = pathname.startsWith('/playground');
+  // Playground counts only when it is in その他 (large text on a narrow bar, e.g. 1024 at 200%)
+  const moreActive = (!!activeKey && hidden.includes(activeKey)) || (playgroundOut && playgroundActive);
+  // everything fits again (window widened while open): close, so no empty box is left
+  useEffect(() => {
+    if (!hidden.length && !playgroundOut) setMoreOpen(false);
+  }, [hidden.length, playgroundOut]);
 
   // headings that moved to another page (nav.ts anchorRedirects)
   useLayoutEffect(() => {
@@ -178,10 +216,13 @@ export function Layout() {
           <a className="site-skip" href="#main">本文へスキップ</a>
 
           <header className="site-header">
-            <Link to="/" className="site-logo">
-              Nature Fusion <span>Design System</span>
-            </Link>
-            <SiteSearch />
+            {/* the logo and search: one group on the top page (home.css); elsewhere display: contents */}
+            <div className="site-header__brand">
+              <Link to="/" className="site-logo">
+                Nature Fusion <span>Design System</span>
+              </Link>
+              <SiteSearch />
+            </div>
             <button
               ref={menuButtonRef}
               type="button"
@@ -190,7 +231,9 @@ export function Layout() {
               aria-controls="site-nav"
               onClick={() => setMenuOpen((o) => !o)}
             >
-              {menuOpen ? '閉じる' : 'メニュー'}
+              {/* large text on a narrow screen: the icon only (site.css), the label stays the button's name */}
+              {menuOpen ? <CloseIcon size={20} className="site-menu-button__icon" /> : <MenuIcon size={20} className="site-menu-button__icon" />}
+              <span className="site-menu-button__label">{menuOpen ? '閉じる' : 'メニュー'}</span>
             </button>
             <nav ref={navRef} id="site-nav" className="site-sections" data-open={menuOpen} aria-label="セクション">
               {/* widths of every link, for the pc overflow (not shown, not read) */}
@@ -201,6 +244,9 @@ export function Layout() {
                   </span>
                 ))}
                 <span data-key="__more" className="site-sections__link">その他</span>
+                <span data-key="__playground" className="site-sections__link site-sections__playground">
+                  {playgroundLabel}
+                </span>
               </div>
               {/* SP / tablet: the entry pages first */}
               <div className="site-sections__quick">
@@ -220,7 +266,14 @@ export function Layout() {
                   その他
                 </Popover.Trigger>
                 <Popover.Portal>
-                  <Popover.Positioner side="bottom" align="end" sideOffset={8} className="site-appearance__positioner">
+                  {/* always below the button, never beside it over the bar: a long list (large text, low window) scrolls inside (site.css .site-more) */}
+                  <Popover.Positioner
+                    side="bottom"
+                    align="end"
+                    sideOffset={8}
+                    collisionAvoidance={{ side: 'none', fallbackAxisSide: 'none' }}
+                    className="site-appearance__positioner"
+                  >
                     <Popover.Popup className="site-more">
                       <Popover.Title className="site-visually-hidden">その他のセクション</Popover.Title>
                       <ul>
@@ -233,6 +286,20 @@ export function Layout() {
                               </Link>
                             </li>
                           ))}
+                        {playgroundOut && (
+                          <li>
+                            {/* the same current mark as the section links above (aria-current="true" + .active) */}
+                            <Link
+                              to="/playground"
+                              viewTransition
+                              className={`${barClass(playgroundActive)} site-sections__playground`}
+                              aria-current={playgroundActive ? 'true' : undefined}
+                              onClick={() => setMoreOpen(false)}
+                            >
+                              {playgroundLabel}
+                            </Link>
+                          </li>
+                        )}
                       </ul>
                     </Popover.Popup>
                   </Popover.Positioner>
@@ -266,7 +333,7 @@ export function Layout() {
               )}
             </nav>
             {/* pc: Playground apart from the sections */}
-            <NavLink to="/playground" className="site-sections__link site-sections__playground" data-pc>
+            <NavLink to="/playground" className="site-sections__link site-sections__playground" data-pc data-out={playgroundOut || undefined}>
               {playgroundLabel}
             </NavLink>
             {/* pc: switches in a popover */}

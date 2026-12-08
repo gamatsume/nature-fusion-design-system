@@ -36,6 +36,10 @@ colors:
     var: "--nf-color-secondary-container-on-fill"
     light: "#262626"
     dark: "#F1F1F1"
+  secondary-container-icon:
+    var: "--nf-color-secondary-container-icon"
+    light: "#525152"
+    dark: "#B9B9B9"
   tertiary:
     var: "--nf-color-tertiary-fill"
     light: "#3B3B3B"
@@ -68,6 +72,10 @@ colors:
     var: "--nf-color-error-container-on-fill"
     light: "#4E0D05"
     dark: "#FFEDEA"
+  error-container-icon:
+    var: "--nf-color-error-container-icon"
+    light: "#853E31"
+    dark: "#F7A392"
   success:
     var: "--nf-color-success-fill"
     light: "#3A5A2F"
@@ -84,6 +92,10 @@ colors:
     var: "--nf-color-success-container-on-fill"
     light: "#0E2C00"
     dark: "#D5FBC8"
+  success-container-icon:
+    var: "--nf-color-success-container-icon"
+    light: "#3A5A2F"
+    dark: "#9FC390"
   warning:
     var: "--nf-color-warning-fill"
     light: "#57542E"
@@ -100,6 +112,10 @@ colors:
     var: "--nf-color-warning-container-on-fill"
     light: "#292601"
     dark: "#F8F2C6"
+  warning-container-icon:
+    var: "--nf-color-warning-container-icon"
+    light: "#57542E"
+    dark: "#DCD5AC"
   data:
     var: "--nf-color-data-fill"
     light: "#537346"
@@ -148,6 +164,10 @@ colors:
     var: "--nf-color-surface-overlay-on-fill"
     light: "#262626"
     dark: "#F1F1F1"
+  card-fill:
+    var: "--nf-color-card-fill"
+    light: "#FFFFFF"
+    dark: "#232724"
   inverse-surface:
     var: "--nf-color-inverse-surface-fill"
     light: "#262626"
@@ -166,6 +186,10 @@ colors:
     dark: "#9E9E9E"
   outline-variant:
     var: "--nf-color-outline-variant"
+    light: "#D4D4D4"
+    dark: "#4F5350"
+  outline-disabled:
+    var: "--nf-color-outline-disabled"
     light: "#D4D4D4"
     dark: "#4F5350"
   table-stripe:
@@ -413,6 +437,12 @@ size:
   control-item:
     var: "--nf-size-control-item"
     value: "32px"
+  card-padding:
+    var: "--nf-size-card-padding"
+    value: "16px"
+  line-surface:
+    var: "--nf-size-line-surface"
+    value: "1px"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -430,10 +460,10 @@ components:
     height: "{size.control-m}"
     padding: "0 {spacing.component-l}"
   card:
-    backgroundColor: "{colors.surface}"
-    border: "1px {colors.outline-variant}"
+    backgroundColor: "{colors.card-fill}"
+    border: "{size.line-surface} {colors.outline-variant}"
     rounded: "{rounded.card}"
-    padding: "{spacing.component-xl}"
+    padding: "{size.card-padding}"
   panel:
     backgroundColor: "{colors.surface}"
     border: "1px {colors.outline-variant}"
@@ -441,7 +471,7 @@ components:
     padding: "{spacing.component-l} {spacing.component-xl} {spacing.component-xl}"
   dialog:
     backgroundColor: "{colors.surface-overlay}"
-    border: "1px {colors.outline-variant}"
+    border: "{size.line-surface} {colors.outline-variant}"
     rounded: "{rounded.corner-l}"
     padding: "{spacing.component-xl}"
   badge:

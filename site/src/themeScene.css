@@ -11,6 +11,8 @@
  *   - 葉と雫（Moss）の寸法：葉 60 × 96cqmin（SP 56 × 84cqmin）、雫 9cqmin（SP 11cqmin）
  *   - 地面の帯（Moss）の波：アーチ 31・19・23・13cqw、ずれ 7・3cqw
  *   - 点の模様のタイル：241・467・293・409・197・157px
+ *   - 石（Stone）：幅 24cqmin（SP 30cqmin）・縦横比 1.7、影 = 石の幅の 1.15 倍・高さ 4cqmin・blur 6px、位置 left 64%・top 52%（SP left 60%・top 12%）。Theme ページのカードでは 幅 48cqmin・影の高さ 7cqmin、位置 left min(58%, 92% − 48cqmin)・top 30%
+ *   - 石の濃淡（Stone）：color-mix の混合率（芯 30%・縁 62%）
  *   - Theme のページのカードの高さ 320px、航跡（Ocean）の縁の線を消す clip-path: inset(2px)
  *   - 濃淡：color-mix の混合率（下地 4%、光の芯 16%・航跡 20%、苔の粒 70・50%、葉先 18%、雫 30・40%、霧の帯 30%）
  *   - 写真の層（Ocean：H-03）
@@ -219,4 +221,41 @@
 @container (min-aspect-ratio: 2/1) {
   [data-scene='moss'] .theme-scene__shade::before { right: 6%; top: -8%; }
   [data-scene='moss'] .theme-scene__subject { left: 80%; top: 30%; }
+}
+
+
+/* Stone: one grey stone on a plain ground, its soft shadow below; nothing else */
+[data-scene='stone'] .theme-scene__subject {
+  left: 64%; top: 52%;
+  width: 24cqmin; aspect-ratio: 1.7;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 80% 90% at 38% 30%, color-mix(in oklab, var(--nf-color-surface-on-fill) 30%, var(--nf-color-scene-light)), color-mix(in oklab, var(--nf-color-surface-on-fill) 62%, var(--nf-color-scene-sky)) 90%);
+}
+[data-scene='stone'] .theme-scene__shade::before {
+  content: ''; position: absolute;
+  left: calc(64% - 1.5cqmin); top: calc(52% + 24cqmin / 1.7 - 2cqmin);
+  width: calc(24cqmin * 1.15); height: 4cqmin;
+  border-radius: 50%;
+  background: var(--nf-color-scene-leaf);
+  filter: blur(6px);
+}
+@container (max-width: 767px) {
+  [data-scene='stone'] .theme-scene__subject { left: 60%; top: 12%; width: 30cqmin; }
+  [data-scene='stone'] .theme-scene__shade::before { left: calc(60% - 2cqmin); top: calc(12% + 30cqmin / 1.7 - 2cqmin); width: calc(30cqmin * 1.15); }
+}
+/* Home hero, 1024–1279: the title's last line reaches ~700px, so the stone moves right to keep ≥ space-xs (32px) from it */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .home [data-scene='stone'] .theme-scene__subject { left: 72%; }
+  .home [data-scene='stone'] .theme-scene__shade::before { left: calc(72% - 1.5cqmin); }
+}
+/* Stone's Theme page card (320px tall): the stone as large as on the home hero (about half the card's height), with its shadow; right of centre, inside the card at any width */
+.theme-scene-card [data-scene='stone'] .theme-scene__subject { left: min(58%, calc(92% - 48cqmin)); top: 30%; width: 48cqmin; }
+.theme-scene-card [data-scene='stone'] .theme-scene__shade::before {
+  left: calc(min(58%, calc(92% - 48cqmin)) - 3cqmin); top: calc(30% + 48cqmin / 1.7 - 4cqmin);
+  width: calc(48cqmin * 1.15); height: 7cqmin;
+}
+/* Home hero from 1024, large text (the screen 60em or narrower): the title runs under the stone, so the stone and its shadow
+   fade to a trace behind the text */
+@media (min-width: 1024px) and (max-width: 60em) {
+  .home [data-scene='stone'] :is(.theme-scene__light, .theme-scene__shade) { opacity: 0.25; }
 }

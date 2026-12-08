@@ -19,7 +19,7 @@
 
 .theme-compare__grid { display: flex; flex-direction: column; gap: var(--nf-space-xs); }
 .theme-compare__heads,
-.theme-compare__cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--nf-space-2xs); }
+.theme-compare__cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--nf-space-2xs); }
 .theme-compare__heads { padding-block: var(--nf-space-4xs); }
 
 /* side by side: each column = sample + one row per value on the row's subgrid, so every sample starts at the top
@@ -30,6 +30,21 @@
   display: grid; grid-row: var(--tc-slot-span); grid-template-rows: subgrid; min-width: 0;
   border: 1px solid var(--site-border); border-radius: var(--nf-shape-corner-m); overflow: hidden;
   background: var(--site-surface);
+}
+
+/* side by side, from 40rem (1024 and wider at 100%): 2 × 2, so the headline and each value beside its name stay on one line.
+   The column heads go; each sample carries its name (aria-hidden: the heads above say the same) */
+.theme-compare__slot > .theme-compare__slot-name { display: none; }
+@container theme-compare (min-width: 40.01rem) {
+  .theme-compare:not([data-layout='single']) .theme-compare__heads { display: none; }
+  .theme-compare:not([data-layout='single']) .theme-compare__cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: var(--tc-rows) var(--tc-rows); row-gap: var(--nf-space-2xs);
+  }
+  .theme-compare:not([data-layout='single']) .theme-compare__slot { row-gap: 0; }
+  .theme-compare:not([data-layout='single']) .theme-compare__slot > .theme-compare__slot-name {
+    display: flex; padding: var(--nf-space-3xs) var(--theme-compare-pad);
+    border-bottom: 1px solid var(--site-border);
+  }
 }
 
 /* one at a time */
@@ -90,6 +105,20 @@
   aspect-ratio: 4 / 3; border-radius: var(--nf-shape-corner-l);
 }
 .theme-compare__scene .demo-image { position: absolute; inset: 0; }
+/* no Effect (Stone): the ground only */
+.theme-compare__scene[data-bare] { background: var(--nf-color-surface-container-fill); }
+/* one stone (27% of the width, 1.7 : 1) and its soft shadow, a little below the middle */
+.theme-compare__stone-scene { position: absolute; inset: 0; }
+.theme-compare__stone,
+.theme-compare__stone-shade { position: absolute; left: 50%; border-radius: 50%; translate: -50% 0; }
+.theme-compare__stone {
+  top: 43%; width: 27%; aspect-ratio: 1.7;
+  background: color-mix(in oklab, var(--nf-color-surface-on-fill) 45%, var(--nf-color-surface-container-fill));
+}
+.theme-compare__stone-shade {
+  top: calc(43% + 27% * 4 / 3 / 1.7 - 3%); width: 31%; height: 6%; margin-left: 1.5%;
+  background: color-mix(in oklab, var(--nf-color-surface-on-fill) 18%, var(--nf-color-surface-container-fill)); filter: blur(3px);
+}
 .theme-compare .demo-image > .nf-media__frame > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .theme-compare__effect { position: absolute; inset: 0; pointer-events: none; }
 /* out of view: the Effect's CSS animations stop, pseudo-elements included (canvas Effects stop on their own) */
@@ -105,7 +134,8 @@
   letter-spacing: var(--nf-letter-spacing-heading); font-feature-settings: var(--nf-font-feature-heading);
 }
 .theme-compare__body {
-  margin: 0;
+  /* break between phrases; no one or two letters left alone on the last line */
+  margin: 0; word-break: auto-phrase; text-wrap: balance;
   font-size: var(--nf-typescale-body-md-size); line-height: var(--nf-typescale-body-md-line-height);
   font-weight: var(--nf-typescale-body-md-weight);
 }

@@ -15,6 +15,7 @@
   --color-nf-on-secondary: var(--nf-color-secondary-on-fill);
   --color-nf-secondary-container: var(--nf-color-secondary-container-fill);
   --color-nf-on-secondary-container: var(--nf-color-secondary-container-on-fill);
+  --color-nf-secondary-container-icon: var(--nf-color-secondary-container-icon);
   --color-nf-tertiary: var(--nf-color-tertiary-fill);
   --color-nf-on-tertiary: var(--nf-color-tertiary-on-fill);
   --color-nf-tertiary-container: var(--nf-color-tertiary-container-fill);
@@ -23,14 +24,17 @@
   --color-nf-on-error: var(--nf-color-error-on-fill);
   --color-nf-error-container: var(--nf-color-error-container-fill);
   --color-nf-on-error-container: var(--nf-color-error-container-on-fill);
+  --color-nf-error-container-icon: var(--nf-color-error-container-icon);
   --color-nf-success: var(--nf-color-success-fill);
   --color-nf-on-success: var(--nf-color-success-on-fill);
   --color-nf-success-container: var(--nf-color-success-container-fill);
   --color-nf-on-success-container: var(--nf-color-success-container-on-fill);
+  --color-nf-success-container-icon: var(--nf-color-success-container-icon);
   --color-nf-warning: var(--nf-color-warning-fill);
   --color-nf-on-warning: var(--nf-color-warning-on-fill);
   --color-nf-warning-container: var(--nf-color-warning-container-fill);
   --color-nf-on-warning-container: var(--nf-color-warning-container-on-fill);
+  --color-nf-warning-container-icon: var(--nf-color-warning-container-icon);
   --color-nf-data: var(--nf-color-data-fill);
   --color-nf-on-data: var(--nf-color-data-on-fill);
   --color-nf-surface: var(--nf-color-surface-fill);
@@ -43,11 +47,13 @@
   --color-nf-on-surface-container-high: var(--nf-color-surface-container-high-on-fill);
   --color-nf-surface-overlay: var(--nf-color-surface-overlay-fill);
   --color-nf-on-surface-overlay: var(--nf-color-surface-overlay-on-fill);
+  --color-nf-card-fill: var(--nf-color-card-fill);
   --color-nf-inverse-surface: var(--nf-color-inverse-surface-fill);
   --color-nf-on-inverse-surface: var(--nf-color-inverse-surface-on-fill);
   --color-nf-on-surface-variant: var(--nf-color-on-surface-variant);
   --color-nf-outline: var(--nf-color-outline);
   --color-nf-outline-variant: var(--nf-color-outline-variant);
+  --color-nf-outline-disabled: var(--nf-color-outline-disabled);
   --color-nf-table-stripe: var(--nf-color-table-stripe);
   --color-nf-inverse-primary: var(--nf-color-inverse-primary);
   --color-nf-link-visited: var(--nf-color-link-visited);
@@ -134,6 +140,7 @@
   --spacing-nf-icon-s: var(--nf-size-icon-s);
   --spacing-nf-icon-m: var(--nf-size-icon-m);
   --spacing-nf-icon-l: var(--nf-size-icon-l);
+  --spacing-nf-control-focus-offset: var(--nf-size-control-focus-offset);
   --spacing-nf-4xs: var(--nf-space-4xs);
   --spacing-nf-3xs: var(--nf-space-3xs);
   --spacing-nf-2xs: var(--nf-space-2xs);

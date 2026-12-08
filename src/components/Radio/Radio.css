@@ -36,8 +36,8 @@
 .nf-radio:has([data-disabled]) {
   color: color-mix(in srgb, var(--nf-color-surface-on-fill) 45%, transparent); cursor: not-allowed;
 }
-.nf-radio__circle[data-disabled] { border-color: var(--nf-color-outline-variant); background: var(--nf-color-surface-container-fill); }
-.nf-radio__circle[data-disabled] .nf-radio__dot { background: var(--nf-color-outline-variant); }
+.nf-radio__circle[data-disabled] { border-color: var(--nf-color-outline-disabled); background: var(--nf-color-surface-container-fill); }
+.nf-radio__circle[data-disabled] .nf-radio__dot { background: var(--nf-color-outline-disabled); }
 
 /* touch: a 44px target — the label row is 44px tall and an invisible 44 × 44px area sits on the circle
    (it reaches 12px left of the label); the rows touch, so the space between items comes from the 44px rows */

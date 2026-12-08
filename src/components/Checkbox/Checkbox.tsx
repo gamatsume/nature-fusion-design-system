@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import { Field } from '@base-ui/react/field';
 import { cx } from '../_shared/cx';
-import { CheckIcon, MinusIcon } from '../../icons';
+import { CheckIcon, ErrorIcon, MinusIcon } from '../../icons';
 import '../_shared/shared.css';
 import '../_shared/fill.css';
 import './Checkbox.css';
@@ -51,7 +51,7 @@ export function Checkbox(allProps: CheckboxProps) {
     <Field.Root className={cx('nf-field', 'nf-checkbox-field', fieldClassName)} invalid={error ? true : undefined} disabled={props.disabled}>
       {box}
       {description && <Field.Description className="nf-field__description nf-checkbox-field__text">{description}</Field.Description>}
-      {error && <Field.Error className="nf-field__error nf-checkbox-field__text" match>{error}</Field.Error>}
+      {error && <Field.Error className="nf-field__error nf-checkbox-field__text" match><ErrorIcon size={16} filled className="nf-field__error-icon" />{error}</Field.Error>}
     </Field.Root>
   );
 }
