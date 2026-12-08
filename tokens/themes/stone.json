@@ -1,0 +1,595 @@
+{
+  "$description": "Theme: stone — a grey stone in a dry garden. Grayscale only (no hue, saturation 0: neutral gray primitives, white, black). States (error / warning / success) by icon shape, text and darkness, not hue. Lines and boxes kept to a minimum (outline-variant: the same contrast with the ground in light and dark). The widest spacing of all themes. Light / dark. Metadata: src/themes/stone.ts.",
+  "$modes": [
+    "light",
+    "dark"
+  ],
+  "color": {
+    "primary": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.white}",
+          "dark": "{color.gray.15}"
+        }
+      }
+    },
+    "primary-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.85}",
+          "dark": "{color.gray.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      }
+    },
+    "secondary": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.25}",
+          "dark": "{color.gray.75}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.white}",
+          "dark": "{color.gray.15}"
+        }
+      }
+    },
+    "secondary-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.85}",
+          "dark": "{color.gray.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      }
+    },
+    "tertiary": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.25}",
+          "dark": "{color.gray.85}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.98}",
+          "dark": "{color.gray.15}"
+        }
+      }
+    },
+    "tertiary-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.85}",
+          "dark": "{color.gray.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.98}"
+        }
+      }
+    },
+    "error": {
+      "fill": {
+        "$value": {
+          "light": "{color.black}",
+          "dark": "{color.white}"
+        },
+        "$description": "Stone: no hue for states. error = the darkest fill (light black / dark white) and the darkest container; the shape of the icon and the text tell the states apart."
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.white}",
+          "dark": "{color.black}"
+        }
+      }
+    },
+    "error-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.white}",
+          "dark": "{color.black}"
+        }
+      }
+    },
+    "error-container-icon": {
+      "$value": {
+        "light": "{color.white}",
+        "dark": "{color.black}"
+      }
+    },
+    "success": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.white}",
+          "dark": "{color.gray.15}"
+        }
+      }
+    },
+    "success-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.85}",
+          "dark": "{color.gray.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      }
+    },
+    "warning": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.25}",
+          "dark": "{color.gray.85}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.white}",
+          "dark": "{color.gray.15}"
+        }
+      }
+    },
+    "warning-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.75}",
+          "dark": "{color.gray.65}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.black}"
+        }
+      }
+    },
+    "data": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.45}",
+          "dark": "{color.gray.65}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.white}",
+          "dark": "{color.black}"
+        }
+      }
+    },
+    "surface": {
+      "fill": {
+        "$value": {
+          "light": "{color.white}",
+          "dark": "{color.black}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      }
+    },
+    "surface-container-low": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.98}",
+          "dark": "{color.gray.15}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      }
+    },
+    "surface-container": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.95}",
+          "dark": "{color.gray.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      }
+    },
+    "surface-container-high": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.85}",
+          "dark": "{color.gray.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.98}"
+        }
+      }
+    },
+    "surface-overlay": {
+      "fill": {
+        "$value": {
+          "light": "{color.white}",
+          "dark": "{color.gray.25}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      }
+    },
+    "card-fill": {
+      "$value": {
+        "light": "{color.surface-container.fill}",
+        "dark": "{color.surface-container-low.fill}"
+      }
+    },
+    "inverse-surface": {
+      "fill": {
+        "$value": {
+          "light": "{color.gray.15}",
+          "dark": "{color.gray.95}"
+        }
+      },
+      "on-fill": {
+        "$value": {
+          "light": "{color.gray.95}",
+          "dark": "{color.gray.15}"
+        }
+      }
+    },
+    "on-surface-variant": {
+      "$value": {
+        "light": "{color.gray.45}",
+        "dark": "{color.gray.75}"
+      }
+    },
+    "outline": {
+      "$value": {
+        "light": "{color.gray.55}",
+        "dark": "{color.gray.65}"
+      }
+    },
+    "outline-variant": {
+      "$value": {
+        "light": "{color.gray.85}",
+        "dark": "{color.gray.15}"
+      },
+      "$description": "The lines that remain (tables, sample frames): as visible in light as in dark (contrast with the ground about 1.4 in both)."
+    },
+    "outline-disabled": {
+      "$value": {
+        "light": "{color.gray.85}",
+        "dark": "{color.gray.25}"
+      }
+    },
+    "table-stripe": {
+      "$value": {
+        "light": "{color.gray.98}",
+        "dark": "{color.gray.15}"
+      }
+    },
+    "inverse-primary": {
+      "$value": {
+        "light": "{color.gray.85}",
+        "dark": "{color.gray.25}"
+      }
+    },
+    "link-visited": {
+      "$value": {
+        "light": "{color.gray.45}",
+        "dark": "{color.gray.75}"
+      }
+    },
+    "focus-ring": {
+      "$value": {
+        "light": "{color.gray.15}",
+        "dark": "{color.gray.95}"
+      }
+    },
+    "effect-blossom": {
+      "$value": {
+        "light": "{color.gray.65}",
+        "dark": "{color.gray.85}"
+      }
+    },
+    "effect-ember": {
+      "$value": {
+        "light": "{color.gray.55}",
+        "dark": "{color.gray.75}"
+      }
+    },
+    "effect-sunlight": {
+      "$value": {
+        "light": "{color.gray.85}",
+        "dark": "{color.gray.85}"
+      }
+    },
+    "scene-light": {
+      "$value": {
+        "light": "{color.white}",
+        "dark": "{color.gray.85}"
+      }
+    },
+    "scene-sky": {
+      "$value": {
+        "light": "{color.gray.95}",
+        "dark": "{color.gray.15}"
+      }
+    },
+    "scene-beam": {
+      "$value": "color-mix(in oklab, {color.scene-light} 40%, transparent)"
+    },
+    "scene-dust": {
+      "$value": "color-mix(in oklab, {color.on-surface-variant} 40%, transparent)"
+    },
+    "scene-leaf": {
+      "$value": "color-mix(in oklab, {color.surface.on-fill} 10%, transparent)"
+    },
+    "scene-earth": {
+      "$value": "{color.surface-container.fill}"
+    },
+    "scene-glint": {
+      "$value": {
+        "light": "{color.white}",
+        "dark": "{color.gray.95}"
+      }
+    },
+    "warning-container-icon": {
+      "$value": {
+        "light": "{color.gray.25}",
+        "dark": "{color.gray.15}"
+      }
+    }
+  },
+  "space": {
+    "4xs": {
+      "$value": {
+        "sp": "{dimension.6}",
+        "tablet": "{dimension.6}",
+        "pc": "{dimension.6}"
+      }
+    },
+    "3xs": {
+      "$value": {
+        "sp": "{dimension.12}",
+        "tablet": "{dimension.12}",
+        "pc": "{dimension.12}"
+      }
+    },
+    "2xs": {
+      "$value": {
+        "sp": "{dimension.16}",
+        "tablet": "{dimension.20}",
+        "pc": "{dimension.20}"
+      }
+    },
+    "xs": {
+      "$value": {
+        "sp": "{dimension.24}",
+        "tablet": "{dimension.28}",
+        "pc": "{dimension.32}"
+      }
+    },
+    "s": {
+      "$value": {
+        "sp": "{dimension.40}",
+        "tablet": "{dimension.40}",
+        "pc": "{dimension.52}"
+      }
+    },
+    "m": {
+      "$value": {
+        "sp": "{dimension.64}",
+        "tablet": "{dimension.64}",
+        "pc": "{dimension.84}"
+      }
+    },
+    "l": {
+      "$value": {
+        "sp": "{dimension.84}",
+        "tablet": "{dimension.104}",
+        "pc": "{dimension.104}"
+      }
+    },
+    "xl": {
+      "$value": {
+        "sp": "{dimension.104}",
+        "tablet": "{dimension.136}",
+        "pc": "{dimension.136}"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "sp": "{dimension.136}",
+        "tablet": "{dimension.168}",
+        "pc": "{dimension.168}"
+      }
+    },
+    "3xl": {
+      "$value": {
+        "sp": "{dimension.168}",
+        "tablet": "{dimension.212}",
+        "pc": "{dimension.212}"
+      }
+    },
+    "4xl": {
+      "$value": {
+        "sp": "{dimension.220}",
+        "tablet": "{dimension.220}",
+        "pc": "{dimension.220}"
+      }
+    },
+    "component": {
+      "xs": {
+        "$value": "{dimension.6}"
+      },
+      "s": {
+        "$value": "{dimension.12}"
+      },
+      "m": {
+        "$value": "{dimension.16}"
+      },
+      "l": {
+        "$value": "{dimension.20}"
+      },
+      "xl": {
+        "$value": "{dimension.28}"
+      }
+    }
+  },
+  "shape": {
+    "corner-s": {
+      "$value": "{radius.4}"
+    },
+    "corner-m": {
+      "$value": "{radius.4}"
+    },
+    "corner-l": {
+      "$value": "{radius.8}"
+    },
+    "card": {
+      "$value": "{radius.4}"
+    },
+    "control": {
+      "$value": "{radius.4}"
+    },
+    "button": {
+      "$value": "{radius.4}"
+    },
+    "inner": {
+      "$value": "{radius.4}"
+    }
+  },
+  "size": {
+    "card-plain-row-gap": {
+      "$value": "{space.m}"
+    },
+    "line-surface": {
+      "$value": "0px"
+    },
+    "line-rule": {
+      "$value": "0px"
+    },
+    "control-focus-offset": {
+      "$value": "2px"
+    },
+    "field-error-icon": {
+      "$value": "{dimension.16}"
+    },
+    "header-gap": {
+      "$value": "{dimension.16}"
+    },
+    "header-actions-gap": {
+      "$value": "{dimension.8}"
+    },
+    "header-button-padding": {
+      "$value": "{dimension.16}"
+    },
+    "footer-link-column-min": {
+      "$value": "{dimension.96}"
+    },
+    "card-padding": {
+      "$value": "{dimension.24}"
+    },
+    "banner-stack-gap": {
+      "$value": "{space.4xs}"
+    },
+    "calendar-error-dot-hole": {
+      "$value": "45%"
+    }
+  },
+  "motion": {
+    "surface": {
+      "distance": {
+        "$value": "{dimension.2}"
+      }
+    },
+    "swell": {
+      "distance": {
+        "$value": "{dimension.8}"
+      }
+    },
+    "settle": {
+      "distance": {
+        "$value": "{dimension.2}"
+      }
+    }
+  },
+  "grid": {
+    "gutter": {
+      "$value": {
+        "sp": "{dimension.20}",
+        "tablet": "{dimension.36}",
+        "pc": "{dimension.48}"
+      }
+    },
+    "margin": {
+      "$value": {
+        "sp": "{dimension.28}",
+        "tablet": "{dimension.56}",
+        "pc": "{dimension.104}"
+      }
+    }
+  },
+  "material": {
+    "opacity": {
+      "$value": {
+        "light": "94%",
+        "dark": "80%"
+      }
+    },
+    "edge-color": {
+      "$value": "transparent"
+    },
+    "grain": {
+      "$value": "none"
+    }
+  }
+}

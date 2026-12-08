@@ -21,6 +21,11 @@ export interface CalendarLabels {
     unavailable: string;
     /** Added to the name of a day with events, e.g. 予定2件：水やり、剪定. */
     events: (count: number, labels: string[]) => string;
+    /** With a legend: in place of events, the count per legend name, e.g. 予定1件、期限1件：見積もり、道具の手入れ. A day with an event whose tone has no legend name uses events. */
+    eventsByTone: (counts: {
+        name: string;
+        count: number;
+    }[], labels: string[]) => string;
     /** Range: names of the two ends. */
     rangeStart: string;
     rangeEnd: string;

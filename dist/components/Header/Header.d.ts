@@ -2,7 +2,7 @@ import { ReactElement, ReactNode } from 'react';
 import { NavigationProps } from '../Navigation';
 /** standard = surface bar. ocean = translucent bar overlapping the Hero below it. */
 export type HeaderVariant = 'standard' | 'ocean';
-/** responsive = navigation in the bar from pc, in a drawer below it. always = menu button at every width, full-screen menu. */
+/** responsive = navigation in the bar from pc (in the drawer when logo + navigation + actions do not fit one line), in a drawer below pc. always = menu button at every width, full-screen menu. */
 export type HeaderMenu = 'responsive' | 'always';
 /** label = icon + menuLabel. icon = the icon only (48 × 48px, corners from shape.menu-button, named by menuLabel / closeLabel). */
 export type HeaderMenuButton = 'label' | 'icon';
@@ -18,7 +18,7 @@ export interface HeaderProps {
     material?: boolean;
     /** Site logo / name, usually a link to the top page. */
     logo: ReactNode;
-    /** `<Navigation items={…} />`. responsive: in the bar from pc, in the drawer below it. always: in the full-screen menu. */
+    /** `<Navigation items={…} />`. responsive: in the bar from pc, in the drawer below pc or when the bar has no room for it. always: in the full-screen menu. */
     navigation?: ReactElement<NavigationProps>;
     /** Where the navigation goes. Default: responsive. */
     menu?: HeaderMenu;
@@ -36,5 +36,5 @@ export interface HeaderProps {
     closeLabel?: string;
     className?: string;
 }
-/** Site header: logo + navigation. The navigation moves into a drawer below pc, or into a full-screen menu (menu="always"). */
+/** Site header: logo + navigation. The navigation moves into a drawer below pc or when it does not fit the bar, or into a full-screen menu (menu="always"). */
 export declare function Header({ variant, material, logo, navigation, menu, menuButton, actions, drawerActions, skipTo, skipLabel, menuLabel, closeLabel, className, }: HeaderProps): import('react').JSX.Element;

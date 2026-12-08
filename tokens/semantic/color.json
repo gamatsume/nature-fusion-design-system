@@ -57,6 +57,10 @@
         }
       }
     },
+    "secondary-container-icon": {
+      "$value": "{color.secondary.fill}",
+      "$description": "The tone's icon on its container (Alert, Banner, Toast). = secondary-fill."
+    },
     "tertiary": {
       "fill": {
         "$value": {
@@ -113,6 +117,10 @@
         }
       }
     },
+    "error-container-icon": {
+      "$value": "{color.error.fill}",
+      "$description": "The tone's icon on its container (Alert, Banner, Toast). = error-fill."
+    },
     "success": {
       "fill": {
         "$value": {
@@ -141,6 +149,10 @@
         }
       }
     },
+    "success-container-icon": {
+      "$value": "{color.success.fill}",
+      "$description": "The tone's icon on its container (Alert, Banner, Toast). = success-fill."
+    },
     "warning": {
       "fill": {
         "$value": {
@@ -168,6 +180,10 @@
           "dark": "{color.70.95}"
         }
       }
+    },
+    "warning-container-icon": {
+      "$value": "{color.warning.fill}",
+      "$description": "The tone's icon on its container (Alert, Banner, Toast). = warning-fill."
     },
     "data": {
       "fill": {
@@ -254,6 +270,10 @@
         }
       }
     },
+    "card-fill": {
+      "$value": "{color.surface.fill}",
+      "$description": "Card's surface. = surface-fill; Stone: a container step (no outline)."
+    },
     "inverse-surface": {
       "fill": {
         "$value": {
@@ -285,6 +305,10 @@
         "light": "{color.gray.85}",
         "dark": "{color.gray.35}"
       }
+    },
+    "outline-disabled": {
+      "$value": "{color.outline-variant}",
+      "$description": "Box of a disabled control (Checkbox, Radio, Switch, text field). = outline-variant; Stone: a visible step."
     },
     "table-stripe": {
       "$description": "Even rows of a zebra table: one step above surface.",

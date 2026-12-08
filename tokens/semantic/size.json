@@ -80,6 +80,50 @@
     "card-plain-row-gap": {
       "$value": "{space.s}",
       "$description": "Row gap between plain Cards in a list. Moss: space.m."
+    },
+    "line-surface": {
+      "$value": "1px",
+      "$description": "Outline width of a surface: Card, Alert, Dialog, Select popup, Toast. Stone: 0 (no outline; Card = card-fill, floating surfaces = elevation)."
+    },
+    "line-rule": {
+      "$value": "1px",
+      "$description": "Width of a rule between a bar and the page: Tabs list, Header (standard), Banner, Footer (standard; also above the copyright). Stone: 0."
+    },
+    "control-focus-offset": {
+      "$value": "-1px",
+      "$description": "outline-offset of the focus ring on a text field / select box (-1px = on the border). Stone: 2px (apart from the box, unlike the invalid border)."
+    },
+    "field-error-icon": {
+      "$value": "0px",
+      "$description": "Size of the error icon before a field's error text (0 = no icon). Stone: 16px."
+    },
+    "header-gap": {
+      "$value": "{space.component.l}",
+      "$description": "Gap between the logo, the navigation and the actions in Header. Stone: 16px (the logo keeps its room at 320)."
+    },
+    "header-actions-gap": {
+      "$value": "{space.component.s}",
+      "$description": "Gap between Header actions. Stone: 8px."
+    },
+    "header-button-padding": {
+      "$value": "{space.component.l}",
+      "$description": "Inline padding of Header's menu / close button. Stone: 16px."
+    },
+    "footer-link-column-min": {
+      "$value": "0px",
+      "$description": "Min width of a Footer link column from 768 (0 = three equal columns). Stone: 96px (a column too narrow for its longest link goes to the next row)."
+    },
+    "card-padding": {
+      "$value": "{space.component.xl}",
+      "$description": "Card (standard): the body padding. Stone stops it at 24px, so three cards keep their titles whole."
+    },
+    "banner-stack-gap": {
+      "$value": "0px",
+      "$description": "Between Banners stacked one after another. 0 = touching (their line-rule parts them). Stone (no lines): space-4xs, so two of the same step do not read as one band."
+    },
+    "calendar-error-dot-hole": {
+      "$value": "0%",
+      "$description": "Calendar: the hole in the error dot, as a share of its radius. 0% = a filled dot. Stone: 45% (a ring), so error is told from primary by shape when the two grays are close."
     }
   }
 }
