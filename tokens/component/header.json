@@ -14,9 +14,17 @@
       "$value": "7.75em",
       "$description": "Minimum width of the menu / close button with menu=\"always\" (em = the label's font size). Both buttons share it so the icon stays in place. Just under the natural width of the closed button (icon + メニュー): closed, the content sits in the middle (it shows in a round shape such as Ocean's ellipse)."
     },
+    "mist-menu-button-min-width": {
+      "$value": "8.5em",
+      "$description": "variant=\"mist\": minimum width of the menu / close button with no line (menu-button-min-width + 0.75em, room for the icon placed after the label). Both buttons share it so the icon stays in place."
+    },
     "menu-button-icon-size": {
       "$value": "{dimension.48}",
       "$description": "Width and height of the menu / close button with menuButton=\"icon\" (48 × 48, the icon only). Same as the label button's height."
+    },
+    "ocean-height": {
+      "$value": "{dimension.56}",
+      "$description": "Height of the Ocean bar (Header.ocean)."
     }
   }
 }

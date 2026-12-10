@@ -1,9 +1,10 @@
 import { ReactNode } from 'react';
 /**
- * standard = container surface. ocean = full-bleed deep sea with light from the surface.
+ * standard = container surface. ocean = the water's surface: one full screen, the title at the bottom, a link to dive (Hero.ocean.tsx).
  * split = text + media (media): media on top below pc, on the right half (to the edge) from pc.
+ * mist = words only (no background, effect or media) in one narrow column (--nf-hero-mist-text-width).
  */
-export type HeroVariant = 'standard' | 'ocean' | 'split';
+export type HeroVariant = 'standard' | 'ocean' | 'split' | 'mist';
 declare module '../../themes/defineTheme' {
     interface ThemeComponentVariants {
         Hero: HeroVariant;
@@ -26,7 +27,13 @@ export interface HeroProps {
     media?: ReactNode;
     /** Heading level of the title. Default: 1. */
     headingLevel?: 1 | 2;
+    /** id of the section, e.g. a DepthGauge target. */
+    id?: string;
+    /** ocean: the link to the next band ("dive"), e.g. "#surface-layer". None = no link. Ignored by other variants. */
+    diveHref?: string;
+    /** ocean: text of the dive link. Default: 潜る. */
+    diveLabel?: ReactNode;
     className?: string;
 }
-/** Top-of-page section: heading, lead, CTAs over a background. */
-export declare function Hero({ variant, title, lead, actions, eyebrow, background, effect, media, headingLevel, className }: HeroProps): import('react').JSX.Element;
+/** Top-of-page section: heading, lead, CTAs over a background. ocean: Hero.ocean.tsx. */
+export declare function Hero(props: HeroProps): import('react').JSX.Element;

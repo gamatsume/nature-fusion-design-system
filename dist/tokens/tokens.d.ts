@@ -1152,6 +1152,13 @@ export declare const tokens: {
         readonly "ring-width": "1.5px";
         readonly "row-coarse": "44px";
     };
+    readonly "depth-gauge": {
+        readonly tick: "12px";
+    };
+    readonly "depth-section": {
+        readonly "min-height": "100svh";
+        readonly "gauge-room": "48px";
+    };
     readonly dialog: {
         readonly edge: "32px";
         readonly "width-s": "400px";
@@ -1161,7 +1168,25 @@ export declare const tokens: {
         readonly height: "64px";
         readonly "drawer-edge": "48px";
         readonly "menu-button-min-width": "7.75em";
+        readonly "mist-menu-button-min-width": "8.5em";
         readonly "menu-button-icon-size": "48px";
+        readonly "ocean-height": "56px";
+    };
+    readonly hero: {
+        readonly "ocean-height": "100svh";
+        readonly "ocean-min-height": "560px";
+        readonly "mist-text-width": "32rem";
+        readonly "mist-title-compact-size": "40px";
+    };
+    readonly kasumi: {
+        readonly "text-width": "32rem";
+        readonly "media-width": "48rem";
+        readonly "layer-min-height": "88svh";
+        readonly "layer-short-min-height": "56svh";
+    };
+    readonly "nav-rail": {
+        readonly width: "168px";
+        readonly "compact-width": "84px";
     };
     readonly prose: {
         readonly measure: "40rem";
@@ -2877,6 +2902,13 @@ export declare const vars: {
         readonly "ring-width": "var(--nf-date-grid-ring-width)";
         readonly "row-coarse": "var(--nf-date-grid-row-coarse)";
     };
+    readonly "depth-gauge": {
+        readonly tick: "var(--nf-depth-gauge-tick)";
+    };
+    readonly "depth-section": {
+        readonly "min-height": "var(--nf-depth-section-min-height)";
+        readonly "gauge-room": "var(--nf-depth-section-gauge-room)";
+    };
     readonly dialog: {
         readonly edge: "var(--nf-dialog-edge)";
         readonly "width-s": "var(--nf-dialog-width-s)";
@@ -2886,7 +2918,25 @@ export declare const vars: {
         readonly height: "var(--nf-header-height)";
         readonly "drawer-edge": "var(--nf-header-drawer-edge)";
         readonly "menu-button-min-width": "var(--nf-header-menu-button-min-width)";
+        readonly "mist-menu-button-min-width": "var(--nf-header-mist-menu-button-min-width)";
         readonly "menu-button-icon-size": "var(--nf-header-menu-button-icon-size)";
+        readonly "ocean-height": "var(--nf-header-ocean-height)";
+    };
+    readonly hero: {
+        readonly "ocean-height": "var(--nf-hero-ocean-height)";
+        readonly "ocean-min-height": "var(--nf-hero-ocean-min-height)";
+        readonly "mist-text-width": "var(--nf-hero-mist-text-width)";
+        readonly "mist-title-compact-size": "var(--nf-hero-mist-title-compact-size)";
+    };
+    readonly kasumi: {
+        readonly "text-width": "var(--nf-kasumi-text-width)";
+        readonly "media-width": "var(--nf-kasumi-media-width)";
+        readonly "layer-min-height": "var(--nf-kasumi-layer-min-height)";
+        readonly "layer-short-min-height": "var(--nf-kasumi-layer-short-min-height)";
+    };
+    readonly "nav-rail": {
+        readonly width: "var(--nf-nav-rail-width)";
+        readonly "compact-width": "var(--nf-nav-rail-compact-width)";
     };
     readonly prose: {
         readonly measure: "var(--nf-prose-measure)";

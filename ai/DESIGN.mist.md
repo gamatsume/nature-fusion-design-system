@@ -523,7 +523,7 @@ components:
 | 向く | 写真・作品・文章を主役にするページ（ポートフォリオ・展示・読み物） / 色を持ち込まない画面（モノクロの印刷・ほかのブランドの中に置く画面） |
 | 向かない | 情報量の多い画面（→ Moss） / 状態の色（赤・緑）で即座に見分けたい画面（→ Base） |
 | Effect | なし |
-| 既定のバリアント | すべて `standard` |
+| 既定のバリアント | Header = `mist`・Footer = `mist`・Hero = `mist` |
 | ページ | https://nature-fusion-design-system.ga-matsu-me.workers.dev/themes/mist |
 
 ## 名前つきのルール

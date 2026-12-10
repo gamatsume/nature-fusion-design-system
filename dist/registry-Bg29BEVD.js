@@ -1158,6 +1158,11 @@ var e = {
 		"ring-width": "1.5px",
 		"row-coarse": "44px"
 	},
+	"depth-gauge": { tick: "12px" },
+	"depth-section": {
+		"min-height": "100svh",
+		"gauge-room": "48px"
+	},
 	dialog: {
 		edge: "32px",
 		"width-s": "400px",
@@ -1167,7 +1172,25 @@ var e = {
 		height: "64px",
 		"drawer-edge": "48px",
 		"menu-button-min-width": "7.75em",
-		"menu-button-icon-size": "48px"
+		"mist-menu-button-min-width": "8.5em",
+		"menu-button-icon-size": "48px",
+		"ocean-height": "56px"
+	},
+	hero: {
+		"ocean-height": "100svh",
+		"ocean-min-height": "560px",
+		"mist-text-width": "32rem",
+		"mist-title-compact-size": "40px"
+	},
+	kasumi: {
+		"text-width": "32rem",
+		"media-width": "48rem",
+		"layer-min-height": "88svh",
+		"layer-short-min-height": "56svh"
+	},
+	"nav-rail": {
+		width: "168px",
+		"compact-width": "84px"
 	},
 	prose: { measure: "40rem" },
 	sheet: {
@@ -2792,6 +2815,11 @@ var e = {
 		"ring-width": "var(--nf-date-grid-ring-width)",
 		"row-coarse": "var(--nf-date-grid-row-coarse)"
 	},
+	"depth-gauge": { tick: "var(--nf-depth-gauge-tick)" },
+	"depth-section": {
+		"min-height": "var(--nf-depth-section-min-height)",
+		"gauge-room": "var(--nf-depth-section-gauge-room)"
+	},
 	dialog: {
 		edge: "var(--nf-dialog-edge)",
 		"width-s": "var(--nf-dialog-width-s)",
@@ -2801,7 +2829,25 @@ var e = {
 		height: "var(--nf-header-height)",
 		"drawer-edge": "var(--nf-header-drawer-edge)",
 		"menu-button-min-width": "var(--nf-header-menu-button-min-width)",
-		"menu-button-icon-size": "var(--nf-header-menu-button-icon-size)"
+		"mist-menu-button-min-width": "var(--nf-header-mist-menu-button-min-width)",
+		"menu-button-icon-size": "var(--nf-header-menu-button-icon-size)",
+		"ocean-height": "var(--nf-header-ocean-height)"
+	},
+	hero: {
+		"ocean-height": "var(--nf-hero-ocean-height)",
+		"ocean-min-height": "var(--nf-hero-ocean-min-height)",
+		"mist-text-width": "var(--nf-hero-mist-text-width)",
+		"mist-title-compact-size": "var(--nf-hero-mist-title-compact-size)"
+	},
+	kasumi: {
+		"text-width": "var(--nf-kasumi-text-width)",
+		"media-width": "var(--nf-kasumi-media-width)",
+		"layer-min-height": "var(--nf-kasumi-layer-min-height)",
+		"layer-short-min-height": "var(--nf-kasumi-layer-short-min-height)"
+	},
+	"nav-rail": {
+		width: "var(--nf-nav-rail-width)",
+		"compact-width": "var(--nf-nav-rail-compact-width)"
 	},
 	prose: { measure: "var(--nf-prose-measure)" },
 	sheet: {
@@ -5692,7 +5738,11 @@ var m = f({
 }), h = f({
 	name: "moss",
 	label: "Moss",
-	components: { Button: "s" },
+	components: {
+		Button: "s",
+		Header: "moss",
+		Footer: "moss"
+	},
 	effect: "hotaru",
 	effectProps: {
 		color: "primary",
@@ -5713,7 +5763,12 @@ var m = f({
 	effect: "noctiluca"
 }), _ = f({
 	name: "mist",
-	label: "Mist"
+	label: "Mist",
+	components: {
+		Header: "mist",
+		Footer: "mist",
+		Hero: "mist"
+	}
 }), v = {
 	base: m,
 	moss: h,
