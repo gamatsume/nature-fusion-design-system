@@ -1,6 +1,6 @@
 # Production Flow
 
-コンポーネント・トークン・スタイルを作る／直すときの進め方。
+コンポーネント・トークン・スタイルを作る／直すときの進め方。Theme の作り分けは [THEME_STRUCTURE.md](THEME_STRUCTURE.md) の方針に従う。
 
 ## 役割
 

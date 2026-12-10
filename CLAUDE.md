@@ -21,3 +21,5 @@ React + Base UI のデザインシステム。Nature, fused into design.
 - 指揮官（メイン）→ 制作役 `nf-producer` → アートディレクター `nf-art-director` → 検査役 `nf-inspector`
 - ページ・デモでは続けて ユーザー `nf-user` → 審査員 `nf-judge`
 - FB ラリーは各5回まで。積み残しは [ISSUES.md](ISSUES.md)。
+
+Theme を作る・直すときは、先に [THEME_STRUCTURE.md](THEME_STRUCTURE.md)（Theme を構造で分ける方針）を読む。
