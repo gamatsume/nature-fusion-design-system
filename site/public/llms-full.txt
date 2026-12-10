@@ -142,11 +142,16 @@ import = `import { … } from '@nature-fusion/design-system'`。CSS = `import '@
 | [Checklist](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/checklist) | `Checklist`・`ChecklistItem` | チェック項目の行（表示のみ）。 | 読み込んだタスクの表示（Markdown のチェックボックスなど） | チェックの入力（代わりに Checkbox） |
 | [Prose](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/prose) | `Prose` | Markdown を描いた本文の見た目。 | Panel の中のノート本文・説明 / サイトの記事・作品の本文（Markdown から作った HTML） | ページの見出し（代わりに .nf-page-title） |
 
+### Ocean 用（Theme ocean と組む）
+
+| 部品 | export | 定義 | 使う | 使わない |
+|---|---|---|---|---|
+| [Depth Section](https://nature-fusion-design-system.ga-matsu-me.workers.dev/ocean/depth-section) | `DepthSection` | 深さの順に並ぶ全画面の区画。 | Ocean のページの本文を、深さの順の区画に分ける / Depth Gauge の行き先 | Ocean 以外の Theme / ページの中の小さな区切り（代わりに Section） |
+| [Depth Gauge](https://nature-fusion-design-system.ga-matsu-me.workers.dev/ocean/depth-gauge) | `DepthGauge` | 区画への移動と、いまの深さ。 | Depth Section を並べた Ocean のページ（1ページに1つ） | Ocean 以外の Theme / 区画が1つのページ / ページの間の移動（Header） |
+
 ### ページのない export
 
 - Navigation：`NavigationPlacementContext`・`Navigation`
-- DepthSection：`DepthSection`
-- DepthGauge：`DepthGauge`
 
 ## Theme の選び方
 

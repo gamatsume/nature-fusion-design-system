@@ -170,7 +170,7 @@ try {
       }
     }
     // component pages: a「根拠」section. A「参考：」line is optional and must name a source (no「参考：なし」)
-    if (/^\/(components|dashboard)\/(?!overview$)/.test(path)) {
+    if (/^\/(components|dashboard|ocean)\/(?!overview$)/.test(path)) {
       const page = pages.find((p) => p.path === path);
       const src = page ? readFileSync(join(root, 'site/src/pages', `${path.slice(1)}.mdx`), 'utf8') : '';
       const section = src.match(/^### 根拠\n([\s\S]*?)(?=^## )/m)?.[1];
@@ -186,7 +186,7 @@ try {
       }
     }
     // component and Effect pages: 別名・改訂 (frontmatter aliases / revision / updated)
-    if (/^\/(components|dashboard|effects)\/(?!overview$)/.test(path)) {
+    if (/^\/(components|dashboard|ocean|effects)\/(?!overview$)/.test(path)) {
       if (!Array.isArray(meta?.aliases) || !meta.aliases.length) problems.push(`${where}: aliases not set`);
       if (typeof meta?.revision !== 'number') problems.push(`${where}: revision not set`);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(String(meta?.updated ?? ''))) problems.push(`${where}: updated not set (YYYY-MM-DD)`);

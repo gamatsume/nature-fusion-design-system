@@ -26,7 +26,7 @@ const STYLE_PAGES = [
   /(^|\/)guides\/[^/]+\.mdx$/,
 ];
 /** Component pages: the「根拠」section is a rationale area. */
-const COMPONENT_PAGES = [/(^|\/)(components|dashboard)\/(?!overview\.mdx$)[^/]+\.mdx$/];
+const COMPONENT_PAGES = [/(^|\/)(components|dashboard|ocean)\/(?!overview\.mdx$)[^/]+\.mdx$/];
 /** Pages where an observation note /「由来」section is a rationale area (Theme・Effect・Motion・Material). Elsewhere it is not. */
 const ORIGIN_PAGES = [/(^|\/)themes\/[^/]+\.mdx$/, /(^|\/)effects\/[^/]+\.mdx$/, /(^|\/)styles\/(motion|material)\.mdx$/];
 

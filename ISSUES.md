@@ -37,10 +37,8 @@ FB ラリーの積み残し（上限打ち切り・未対応の提案）。解�
 | H-MENU-01 | サイトのヘッダーの検索ボタンとメニューボタンの面 | 検査役（#5 の確認） | 角はそろえたが、検索は地が透明、メニューは `surface` で塗る（site.css:390・search.css:37）。Ocean dark で隣り合う2つの面の差が目立つ | 今回の依頼は形だけ。面もそろえるかはオーナーに聞く |
 | H-MENU-02 | Header 部品のメニュー・閉じるボタンの枠（Mist） | 検査役（前から） | Header.css:65 の枠が `1px` 固定で、Mist でも 1px の線が出る（サイトのヘッダーは `line-surface` で枠なし） | 今回の範囲の外。`line-surface` に乗せるかを次に決める |
 | OC-01 | Ocean の Header・Footer の幅の境目 | 検査役（仕上げ） | `Footer.ocean.css`・`Header.ocean.css` のメディアクエリに `1023px`・`1024px`・`1280px` を直書き | 共通の Header.css・Footer.css の書き方と比べ、ブレークポイントの記法にそろえる |
-| OC-02 | 共通 CSS に残る Ocean の旧い作り | 制作役・検査役（仕上げ） | 使われなくなった行：`Header.css` の `.nf-header[data-variant='ocean']`（margin・面）と `.nf-header__drawer[data-variant='ocean']`、`Hero.css` の `[data-variant='ocean']` のまとまり、`Footer.css` の `.nf-footer[data-variant='ocean']`・`.nf-footer__wave`、`Footer.tsx` の波の SVG | Moss・Mist のチームと同じファイルなので消していない。3チームのマージのあとで消す |
 | OC-03 | DepthGauge の区画の名前（pc） | 検査役（仕上げ） | pc では名前が hover・focus のときだけ見える。hover のない pc 幅（タブレットの横向き）では名前が見えない（読み上げでは読まれる） | 現在の区画の名前だけ常に出すかを決める |
 | OC-04 | Whale Song の下層ページの Hero | ユーザー役（仕上げ） | 1440 で上の約 500px が水だけで、題が下に寄る。初めての人は題が見えるまで少し迷う | 下層ページだけ Hero の高さを下げるか、題の位置を上げるかを決める |
-| OC-05 | Ocean 用の部品のページ（`/ocean/*`） | 制作役（範囲外） | `build-ai-docs` は `/components`・`/dashboard` だけを見るので、DepthSection・DepthGauge は「ページのない export」に入る。`check:pages`・lint の部品ページの規則も `/ocean` を対象にしない | スクリプトの対象に `/ocean` を足す（共通のスクリプトなので指揮官に相談） |
 | OC-06 | `check:overflow` の SP の条件 | 制作役（ユーザー役 #1 の原因） | `page.resize` が mobile: false でタッチを模さないので、`(pointer: coarse)` のときだけ足す余白が効かない。/themes/ocean の 375 のはみ出し（388px）を拾えなかった | 幅 375・390 はタッチと mobile を模して開く（共通のスクリプトなので指揮官に相談） |
 | OC-07 | DepthGauge の現在の項目（pc） | ユーザー役（仕上げ） | 二重の数字を消すため、一覧の現在の項目は点だけにした。目盛りの並びに穴が空いて見える | OC-03 と合わせて、現在の項目に名前を小さく残すかを決める |
 | OC-08 | Footer ocean の泡（1440） | ユーザー役（仕上げ） | 著作権の行の右に閉じた泡が、撮った瞬間によっては小さな灰色の丸1つに見え、ボタンかどうか分からない | 泡の数・大きさ・薄さを見直すか、Whale Song では `ambient="none"` にする |

@@ -55,6 +55,8 @@
   - Footer `ocean`：ロゴ・リンク1行（`groups` を平らに）・著作権表示。`description`・`compactLayout`・`density` を使わない
   - Hero `ocean`：高さ 100svh（床 560px。`--nf-hero-ocean-height`・`--nf-hero-ocean-min-height`）、題は下寄せ。追加の props：`id`・`diveHref`・`diveLabel`
   - Ocean 用の部品：[Depth Section](/ocean/depth-section)・[Depth Gauge](/ocean/depth-gauge)。トークン `--nf-depth-section-min-height`・`--nf-depth-section-gauge-room`・`--nf-depth-gauge-tick`
+  - 共通の Header.css・Hero.css・Footer.css から、使わなくなった Ocean の古い作り（素材のバー、ドロワーの塗り、深海の Hero、波線の Footer）を消した
+  - AI 用ドキュメント・`check:pages`・`lint:docs` が `/ocean/*` のページも見る
 - Ocean の地の文字色を、青みのない白（gray-98）にした（[Ocean「波頭の泡」](/themes/ocean#obs-ocean-whitecap)）
   - `--nf-color-surface-on-fill`・`surface-container-low`・`surface-container`・`surface-container-high`・`surface-overlay` の `on-fill`：250-95（`surface-container-high` は 250-98）→ gray-98
   - `on-surface-variant` は 250-75 のまま。強い文字は白、弱い文字は海の青

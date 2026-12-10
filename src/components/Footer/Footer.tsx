@@ -112,11 +112,6 @@ function FooterStandard({
       data-density={density === 'airy' ? 'airy' : undefined}
       data-wordmark={mark ? '' : undefined}
     >
-      {resolved === 'ocean' && (
-        <svg className="nf-footer__wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path d="M0 24C180 4 360 4 540 22S900 44 1080 26 1350 6 1440 18" vectorEffect="non-scaling-stroke" />
-        </svg>
-      )}
       <div className="nf-container nf-footer__inner">
         {(logo || description) && (
           <div className="nf-footer__brand">
