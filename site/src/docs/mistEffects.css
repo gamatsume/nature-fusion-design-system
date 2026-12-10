@@ -26,3 +26,5 @@
 /* photographs in Mist: grays only (on the frame, so the clearing's own filter stays on the image) */
 .doc-mist-photo .nf-media__frame,
 .doc-mist-gray { filter: grayscale(1); }
+/* the hint under the sample breaks between phrases (no 1–2 characters left at a line end) */
+.doc-mist-media .nf-media__caption { word-break: auto-phrase; }

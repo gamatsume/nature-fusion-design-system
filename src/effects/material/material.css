@@ -18,14 +18,15 @@
 /* a layer over an image: fills the positioned parent, never in the way */
 .nf-material-layer { position: absolute; inset: 0; pointer-events: none; }
 
-/* ---------- Asamoya 朝靄: a wide band of mist drifts over large text (strongest light 22% / dark 45%). The band is much wider than
+/* ---------- Asamoya 朝靄: a wide band of mist drifts over large text (strongest light 26% / dark 45%). The band is much wider than
    a glyph and its patches are large, so no light-to-dark ramp stays inside one letter ---------- */
 .nf-asamoya { position: relative; display: inline-block; isolation: isolate; }
 .nf-asamoya::after {
   content: ''; position: absolute; inset: -45% -35%; pointer-events: none;
-  /* ASAMOYA_FOG (Asamoya.tsx): light 22% / dark 45% (on dark the pale veil shows less) */
+  /* ASAMOYA_VEIL / ASAMOYA_FOG (Asamoya.tsx): light = surface-container-high 26% (a step darker than the ground: the band
+     shows beside the text too) / dark = effect-veil 45% */
   background: light-dark(
-    color-mix(in srgb, var(--nf-color-effect-veil) 22%, transparent),
+    color-mix(in srgb, var(--nf-color-surface-container-high-fill) 26%, transparent),
     color-mix(in srgb, var(--nf-color-effect-veil) 45%, transparent)
   );
   /* the band of noise, faded out at its four edges (no box) */
@@ -54,10 +55,14 @@
     color-mix(in srgb, currentColor 18%, transparent)
   );
   --nf-nijimi-glow: color-mix(in srgb, var(--nf-nijimi-halo) calc(var(--nf-nijimi-breath) * 100%), transparent);
+  /* dark: the bleed leans toward where the light travels. light: no shift, it spreads evenly around the strokes
+     (a shifted gray halo on white reads as a drop shadow). Two halos at most in either mode (check:effects) */
   text-shadow:
-    calc(var(--nf-material-light-x) * 0.05em) calc(var(--nf-material-light-y) * 0.05em) 0.3em var(--nf-nijimi-halo),
-    calc(var(--nf-material-light-x) * 0.12em) calc(var(--nf-material-light-y) * 0.12em) 0.5em var(--nf-nijimi-glow),
-    0 0 1em var(--nf-nijimi-glow);
+    calc(var(--nf-material-light-x) * 0.05em) calc(var(--nf-material-light-y) * 0.05em) 0.3em light-dark(transparent, var(--nf-nijimi-halo)),
+    calc(var(--nf-material-light-x) * 0.12em) calc(var(--nf-material-light-y) * 0.12em) 0.5em light-dark(transparent, var(--nf-nijimi-glow)),
+    0 0 1em light-dark(transparent, var(--nf-nijimi-glow)),
+    0 0 0.25em light-dark(var(--nf-nijimi-halo), transparent),
+    0 0 0.7em light-dark(var(--nf-nijimi-glow), transparent);
   /* 8s with drift-s 36s, back and forth */
   animation: nf-nijimi calc(var(--nf-motion-drift-s-duration) / 4.5) var(--nf-motion-current-easing) infinite alternate;
 }

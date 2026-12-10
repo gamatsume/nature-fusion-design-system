@@ -125,8 +125,8 @@ info と success は同じ段。区別 = アイコンの形と見出し。
 
 | 構造の向き | 効く値 |
 |---|---|
-| 近づくと見えてくる | 見出し = [Utakata](/components/utakata#一度だけ晴れる) の `play="once"`（1.8s、遅れ最大 0.6s）。画像 = [Media](/components/media) の `effect="kiribare"`（2.6s） |
-| 情報を段階的に出す | Hero：情景（霞・光）→ 晴れる見出し → リード・CTA の順に、上から下へ置く |
+| 近づくと<span className="doc-keep">見えてくる</span> | 見出し = [Utakata](/components/utakata#一度だけ晴れる) の `play="once"`（1.8s、遅れ最大 0.6s）。画像 = [Media](/components/media) の `effect="kiribare"`（2.6s） |
+| 情報を<span className="doc-keep">段階的に出す</span> | Hero：情景（霞・光）→ 晴れる見出し → リード・CTA の順に、上から下へ置く |
 | 輪郭の薄い区切り | 情景の下端を地に溶かす（24% = `surface`、74% まで）。区切りの線 = 0px |
 | 広い余白 | 情景の高さのうち、文字の上 = 70% − `--nf-space-xl` |
 | 少ない部品 | Hero の層 = 背景・遠霞・光芒（塵 16）・文字だけ。`effect`（背景の Effect）を置かない |

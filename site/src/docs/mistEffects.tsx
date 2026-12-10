@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { Asamoya, Nijimi, type ImageEffectName } from '@nf/effects';
+import { Asamoya, Nijimi, useMotionStill, type ImageEffectName } from '@nf/effects';
 import { Utakata } from '@nf/components/Utakata';
 import { Media } from '@nf/components/Media';
 import { Hero } from '@nf/components/Hero';
@@ -9,7 +9,7 @@ import './mistEffects.css';
 
 /* ---------- placeholder scenes in mist (drawn here; colors from the theme's tokens at the element) ---------- */
 
-type SceneKind = 'ridges' | 'lake' | 'forest';
+type SceneKind = 'ridges' | 'lake' | 'forest' | 'window';
 type Rgb = [number, number, number];
 
 const W = 1600;
@@ -97,27 +97,70 @@ function scene(kind: SceneKind, seed: number, P: ReturnType<typeof palette>): st
     }
   }
   if (kind === 'forest') {
-    // depth: far trunks blur more and sink into the mist; every trunk is round (lit on the side of the light),
-    // and the mist thickens toward the ground
+    // depth: far trunks blur more and sink into the mist. Each trunk tapers toward the top, flares at the root and is round
+    // (lit on the side of the light); the top darkens under the canopy, the foot melts into the ground mist
     const BLUR = [7, 5, 3.2, 1.8, 0.9];
-    g += `<rect y='760' width='${W}' height='240' fill='${P.L[2]}'/>`;
+    g +=
+      `<defs><linearGradient id='cs' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${P.T[4]}' stop-opacity='.7'/>` +
+      `<stop offset='.4' stop-color='${P.T[4]}' stop-opacity='0'/></linearGradient>` +
+      `<filter id='cb' x='-10%' y='-50%' width='120%' height='200%'><feGaussianBlur stdDeviation='40'/></filter></defs>` +
+      `<rect y='760' width='${W}' height='240' fill='${P.L[2]}'/>`;
     for (let j = 0; j < 5; j++) {
-      const n = 16 - j * 2.4;
-      const w = 8 + j * 12;
+      const n = Math.round(16 - j * 2.4);
+      const w0 = 10 + j * 13;
       g +=
         `<defs><filter id='fb${j}' x='-30%' y='-5%' width='160%' height='110%'><feGaussianBlur stdDeviation='${BLUR[j]}'/></filter>` +
         `<linearGradient id='tr${j}' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='${mixRgb(P.T[j], P.sky[1], 0.45)}'/>` +
         `<stop offset='.3' stop-color='${mixRgb(P.T[j], P.sky[1], 0.2)}'/><stop offset='.7' stop-color='${P.T[j]}'/><stop offset='1' stop-color='${mixRgb(P.T[j], P.sky[1], 0.15)}'/></linearGradient>` +
-        `<linearGradient id='gm${j}' x1='0' y1='0' x2='0' y2='1'><stop offset='.35' stop-color='${P.sky[1]}' stop-opacity='0'/>` +
-        `<stop offset='1' stop-color='${P.sky[1]}' stop-opacity='${(0.5 - j * 0.07).toFixed(2)}'/></linearGradient></defs><g filter='url(#fb${j})'>`;
+        `<linearGradient id='gm${j}' x1='0' y1='0' x2='0' y2='1'><stop offset='.5' stop-color='${P.sky[1]}' stop-opacity='0'/>` +
+        `<stop offset='.92' stop-color='${P.sky[1]}' stop-opacity='${(0.72 - j * 0.08).toFixed(2)}'/></linearGradient></defs><g filter='url(#fb${j})'>`;
       for (let k = 0; k < n; k++) {
         const x = r() * W;
+        const bw = w0 * (0.7 + r() * 0.6);
+        const tw = bw * 0.36;
         const b = 780 + j * 50;
-        g += `<path d='M${(x - w / 2).toFixed(0)} ${b} L${(x - w * 0.36).toFixed(0)} -10 L${(x + w * 0.36).toFixed(0)} -10 L${(x + w / 2).toFixed(0)} ${b}Z' fill='url(#tr${j})'/>`;
+        const f = (v: number) => v.toFixed(0);
+        const d =
+          `M${f(x - bw / 2)} ${b} Q${f(x - bw * 0.27)} ${b - 50} ${f(x - bw * 0.3)} ${b - 150} L${f(x - tw / 2)} -10 ` +
+          `L${f(x + tw / 2)} -10 L${f(x + bw * 0.3)} ${b - 150} Q${f(x + bw * 0.27)} ${b - 50} ${f(x + bw / 2)} ${b}Z`;
+        g += `<path d='${d}' fill='url(#tr${j})'/><path d='${d}' fill='url(#cs)'/>`;
       }
       g += `</g><rect width='${W}' height='${H}' fill='url(#gm${j})'/>`;
       g += `<rect width='${W}' height='${H}' fill='${P.sky[1]}' opacity='${j < 4 ? 0.26 : 0.1}'/>`;
     }
+    // the canopy: a soft dark band of leaves at the top, open where the light comes in
+    let leaves = '';
+    for (let i = 0; i < 14; i++) {
+      const x = (i / 13) * W + (r() - 0.5) * 120;
+      if (x > W * 0.22 && x < W * 0.42) continue;
+      leaves += `<ellipse cx='${x.toFixed(0)}' cy='${(-30 + r() * 60).toFixed(0)}' rx='${(110 + r() * 90).toFixed(0)}' ry='${(60 + r() * 50).toFixed(0)}'/>`;
+    }
+    // dark: the band would show its 8-bit steps as contours on the near-black sky; the trunk tops darken alone
+    if (lum(parse(P.sky[0])) >= 0.4) g += `<g fill='${P.T[4]}' opacity='.45' filter='url(#cb)'>${leaves}</g>`;
+  }
+  if (kind === 'window') {
+    // a view through a fogged window: far hills and a few lights, a branch outside (out of focus), the frame's shadow
+    g += ridge(560, 60, P.L[1], null) + ridge(660, 50, P.L[2], [24, 50]);
+    g += `<rect y='700' width='${W}' height='300' fill='${P.L[2]}'/>`;
+    let lights = '';
+    for (let i = 0; i < 7; i++) {
+      const x = W * (0.48 + r() * 0.42);
+      const y = 640 + r() * 90;
+      lights += `<circle cx='${x.toFixed(0)}' cy='${y.toFixed(0)}' r='${(26 + r() * 22).toFixed(0)}' fill='url(#orb)' opacity='.8'/>` +
+        `<circle cx='${x.toFixed(0)}' cy='${y.toFixed(0)}' r='4' fill='${P.orb}'/>`;
+    }
+    g += lights;
+    // a branch from the upper right, blurred (outside the glass)
+    let br = `<path d='M${W + 20} 120 C 1300 170 1160 150 980 250' stroke-width='22'/>`;
+    br += `<path d='M1230 160 C 1180 90 1120 70 1040 60' stroke-width='12'/><path d='M1120 205 C 1060 260 1000 300 920 330' stroke-width='10'/>`;
+    br += `<path d='M1040 225 C 1000 190 960 180 900 185' stroke-width='7'/><path d='M${W + 20} 320 C 1480 330 1420 360 1360 410' stroke-width='14'/>`;
+    g += `<defs><filter id='wb' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='5'/></filter>` +
+      `<filter id='fs' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='10'/></filter>` +
+      `<radialGradient id='vg' cx='.5' cy='.5' r='.75'><stop offset='.6' stop-color='${P.L[5]}' stop-opacity='0'/><stop offset='1' stop-color='${P.L[5]}' stop-opacity='.5'/></radialGradient></defs>`;
+    g += `<g fill='none' stroke='${P.L[4]}' stroke-linecap='round' filter='url(#wb)' opacity='.85'>${br}</g>`;
+    // the window frame's shadow: a cross of bars, soft-edged, and the frame's dim edge
+    g += `<g fill='${P.L[5]}' opacity='.5' filter='url(#fs)'><rect x='${W * 0.6}' y='-20' width='30' height='${H + 40}'/><rect x='-20' y='${H * 0.4}' width='${W + 40}' height='24'/></g>`;
+    g += `<rect width='${W}' height='${H}' fill='url(#vg)'/>`;
   }
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
     `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}' viewBox='0 0 ${W} ${H}' preserveAspectRatio='xMidYMid slice'>${g}</svg>`,
@@ -146,15 +189,18 @@ export function useMistScene(ref: RefObject<Element | null>, kind: SceneKind, se
 
 /* ---------- samples ---------- */
 
-/** Replays a one-time sample (remounts it). */
+/** Replays a one-time sample (remounts it). Motion stopped (reduced motion / the page's pause): the clear form only, no button. */
 function Replay({ children, label }: { children: (key: number) => ReactNode; label: string }) {
   const [n, setN] = useState(0);
+  const still = useMotionStill();
   return (
     <div className="doc-mist-replay">
       {children(n)}
-      <Button size="s" variant="secondary" onClick={() => setN((v) => v + 1)}>
-        もう一度<span className="site-visually-hidden">：{label}</span>
-      </Button>
+      {!still && (
+        <Button size="s" variant="secondary" onClick={() => setN((v) => v + 1)}>
+          もう一度<span className="site-visually-hidden">：{label}</span>
+        </Button>
+      )}
     </div>
   );
 }
@@ -195,7 +241,7 @@ export function NijimiSample() {
 const imageSamples: Record<ImageEffectName, { kind: SceneKind; seed: number; alt: string }> = {
   kiribare: { kind: 'lake', seed: 11, alt: '霧の晴れた湖と山（仮の図）' },
   // decorative images only (cleared by pointer alone)
-  kumorigarasu: { kind: 'lake', seed: 3, alt: '' },
+  kumorigarasu: { kind: 'window', seed: 3, alt: '' },
   togasumi: { kind: 'ridges', seed: 21, alt: '霞む山並み（仮の図）' },
   kobo: { kind: 'forest', seed: 5, alt: '霧の森（仮の図）' },
 };
@@ -205,7 +251,9 @@ export function MediaEffectSample({ effect }: { effect: ImageEffectName }) {
   const ref = useRef<HTMLDivElement>(null);
   const { kind, seed, alt } = imageSamples[effect];
   const src = useMistScene(ref, kind, seed);
-  const caption = effect === 'kumorigarasu' ? '画像の上をなぞると晴れる（スマホは指で）' : undefined;
+  const still = useMotionStill();
+  // motion stopped: no fog, so nothing to trace
+  const caption = effect === 'kumorigarasu' && !still ? '画像をなぞると晴れる。スマホは指で' : undefined;
   const media = (k?: number) => <Media key={k} src={src} alt={alt} ratio="16 / 10" effect={effect} caption={caption} loading="eager" />;
   return (
     <div ref={ref} className="doc-mist-media">

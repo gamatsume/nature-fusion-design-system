@@ -80,7 +80,7 @@ try {
           let bg = c.colorValue(surface, t.name, mode);
           const text = fg;
           for (const l of def.textFog) {
-            const fog = l.role === 'text' ? text : c.colorValue(effectColorRoles[l.role], t.name, mode);
+            const fog = l.role === 'text' ? text : c.colorValue(typeof l.role === 'object' ? l.role[mode] : effectColorRoles[l.role], t.name, mode);
             const a = l.alpha[mode];
             bg = c.over(bg, fog, a);
             if (l.place === 'over') fg = c.over(fg, fog, a);

@@ -9,7 +9,7 @@
     "softness": { "$type": "number", "$value": 1 },
     "ray-strength": {
       "$type": "number",
-      "$value": { "light": 0.35, "dark": 0.6 },
+      "$value": { "light": 0.45, "dark": 0.6 },
       "$description": "Rays of light drawn over a scene (Kobo): × the brightness of the rays. Light mode: the rays hardly show on a pale sky, so the shade below makes them."
     },
     "ray-shade": {

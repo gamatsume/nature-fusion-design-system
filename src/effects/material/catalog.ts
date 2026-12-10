@@ -1,5 +1,5 @@
 import type { EffectColorRole } from '../params';
-import { ASAMOYA_FOG } from './Asamoya';
+import { ASAMOYA_FOG, ASAMOYA_VEIL } from './Asamoya';
 import { NIJIMI_HALO } from './Nijimi';
 
 /** Effects that go on an image (Media `effect`). */
@@ -13,8 +13,8 @@ export type DriftName = (typeof driftNames)[number];
 /** A layer of fog over text at its strongest: where it lies (over the text, or behind its strokes), color role and alpha per mode. */
 export interface TextFogLayer {
   place: 'over' | 'behind';
-  /** Role of the fog; 'text' = the text's own color. */
-  role: EffectColorRole | 'text';
+  /** Role of the fog; 'text' = the text's own color; or a color variable per mode. */
+  role: EffectColorRole | 'text' | { light: string; dark: string };
   alpha: { light: number; dark: number };
 }
 
@@ -38,7 +38,7 @@ export const materialEffectCatalog = [
     nameJa: '朝靄',
     target: 'text',
     description: '雲状の霧の帯が文字の上を流れる。',
-    textFog: [{ place: 'over', role: 'effect-veil', alpha: ASAMOYA_FOG }],
+    textFog: [{ place: 'over', role: ASAMOYA_VEIL, alpha: ASAMOYA_FOG }],
   },
   {
     title: 'Nijimi',

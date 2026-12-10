@@ -21,17 +21,20 @@ const DROPS = 220;
 /** Dark mode: fewer, dimmer drops (bright dots on a dark veil read as snow or stars). */
 const DROPS_DARK = 70;
 const DROP_ALPHA = { light: [0.08, 0.3], dark: [0.04, 0.12] } as const;
-/** Every step (ms) the wiped trail fogs again by this alpha: half fogged in about 3 s. */
+/** The trail stays clear this long after the last stroke (ms). */
+const REFOG_HOLD_MS = 1800;
+/** Then every step (ms) it fogs again by this alpha: half fogged about 5.5 s after the stroke (1.8 s + 37 steps). */
 const REFOG_STEP_MS = 100;
-const REFOG_ALPHA = 0.032;
-/** Steps until the trail is gone (then no more frames). */
-const REFOG_STEPS = 160;
+const REFOG_ALPHA = 0.0186;
+/** Steps until the trail is gone (then no more frames): about 14 s after the stroke. By then 8-bit alpha stops shrinking
+ * (about 10% left), so the last step clears the rest. */
+const REFOG_STEPS = 120;
 /** The first stroke (ms). */
 const HINT_MS = 1400;
 
 /**
  * 曇り硝子 (Kumorigarasu): a window fogged by breath over an image. The trail of the pointer (or a finger) clears,
- * then fogs again (about half in 3 s). Canvas: the image shrunk and stretched back (blur) + `--nf-color-effect-veil` 50%
+ * stays clear 1.8 s, then fogs again slowly (about half 5.5 s after the stroke). Canvas: the image shrunk and stretched back (blur) + `--nf-color-effect-veil` 50%
  * + drops (`--nf-color-scene-glint`). Decorative images only: it is cleared by a pointer alone (not by keyboard).
  * The canvas takes no pointer events; the trail is read on the closest `.nf-media` (else the positioned parent),
  * so links and controls under it stay reachable. Reduced motion / the page's motion pause: no fog (the clear image).
@@ -56,6 +59,7 @@ export function Kumorigarasu({ src, hint = true, className }: KumorigarasuProps)
     let visible = false;
     let refogLeft = 0;
     let refogAt = 0;
+    let wipedAt = 0;
     let hintStart = -1;
     let hintDone = !hint;
     let last: [number, number] | null = null;
@@ -133,6 +137,8 @@ export function Kumorigarasu({ src, hint = true, className }: KumorigarasuProps)
     };
 
     const wipe = (x0: number, y0: number, x1: number, y1: number) => {
+      // the soft edge (shadow) is for the stroke only: left on, it would also fall on every refog step and double it
+      wc.save();
       wc.lineCap = 'round';
       wc.strokeStyle = '#000';
       wc.shadowColor = '#000';
@@ -142,7 +148,9 @@ export function Kumorigarasu({ src, hint = true, className }: KumorigarasuProps)
       wc.moveTo(x0 * dpr, y0 * dpr);
       wc.lineTo(x1 * dpr, y1 * dpr);
       wc.stroke();
+      wc.restore();
       refogLeft = REFOG_STEPS;
+      wipedAt = performance.now();
     };
 
     // the first stroke: a slow arc across the lower middle
@@ -162,7 +170,7 @@ export function Kumorigarasu({ src, hint = true, className }: KumorigarasuProps)
       if (!visible || document.hidden) return;
       runHint(now);
       // fogs again, unless motion is stopped
-      if (refogLeft > 0 && !isMotionStill() && now - refogAt >= REFOG_STEP_MS) {
+      if (refogLeft > 0 && !isMotionStill() && now - wipedAt >= REFOG_HOLD_MS && now - refogAt >= REFOG_STEP_MS) {
         refogAt = now;
         refogLeft--;
         wc.globalCompositeOperation = 'destination-out';

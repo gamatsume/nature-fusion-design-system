@@ -299,6 +299,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   display: block; padding: var(--nf-space-4xs) var(--nf-space-3xs);
   border-inline-start: 2px solid var(--site-border);
   color: var(--site-muted); text-decoration: none;
+  /* breaks between phrases (no 1–2 characters left at a line end: 曇り硝子 stays whole) */
+  word-break: auto-phrase;
   transition: color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing),
     border-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
@@ -660,8 +662,8 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   text-align: left; padding: max(var(--nf-space-3xs), var(--site-doc-table-pad)) max(min(var(--nf-space-component-m), calc(var(--nf-size-control-s) / 3)), var(--site-doc-table-pad));
   border-bottom: 1px solid var(--site-border); white-space: nowrap;
 }
-/* cells wrap at spaces / between Japanese characters; code (names, values) stays on one line */
-.doc-table td { white-space: normal; }
+/* cells wrap at spaces / between Japanese phrases (no 1–2 characters left alone); code (names, values) stays on one line */
+.doc-table td { white-space: normal; word-break: auto-phrase; }
 .doc-table th { color: var(--site-muted); font-weight: 600; }
 .doc-size-bar {
   display: inline-block; height: 12px; vertical-align: middle;
@@ -866,6 +868,8 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 /* 由来：below 768px one item per line; the「value ←」is not broken, the「→」stays after the link.
    A token moves to the next line whole, and breaks inside only when it is wider than the line */
 .doc-origin__keep { white-space: nowrap; }
+/* a phrase kept on one line (a short label in a table: no 1–2 characters left at a line end, in any browser) */
+.doc-keep { white-space: nowrap; }
 .doc-origin__src { white-space: normal; }
 .doc-origin code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; text-indent: 0; }
 @media (max-width: 767px) {

@@ -754,7 +754,7 @@ export const tokens = {
     },
     "softness": 1,
     "ray-strength": {
-      "light": 0.35,
+      "light": 0.45,
       "dark": 0.6
     },
     "ray-shade": {

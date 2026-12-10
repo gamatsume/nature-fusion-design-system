@@ -1,5 +1,5 @@
 // Material effects: fog, haze and light on text and images. Exported from @nature-fusion/design-system/effects.
-export { Asamoya, ASAMOYA_FOG } from './Asamoya';
+export { Asamoya, ASAMOYA_FOG, ASAMOYA_VEIL } from './Asamoya';
 export type { AsamoyaProps } from './Asamoya';
 export { Nijimi, NIJIMI_HALO } from './Nijimi';
 export type { NijimiProps } from './Nijimi';
