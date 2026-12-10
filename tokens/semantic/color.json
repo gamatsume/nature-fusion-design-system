@@ -360,7 +360,7 @@
       "$description": "Effect: fog and haze over text and images (material effects: Asamoya, Togasumi, Kumorigarasu, Kiribare on images). A pale step of the ground.",
       "$value": {
         "light": "{color.gray.98}",
-        "dark": "{color.gray.25}"
+        "dark": "color-mix(in oklab, {color.gray.25}, {color.gray.45} 45%)"
       }
     },
     "focus-ring": {

@@ -1044,6 +1044,8 @@ const lightDef: Record<keyof typeof tokens.light, string> = {
   angle: '光の向き = 画面の上方向から左への回転（方位）。負 = 右へ。光の高さは全 Theme 共通',
   intensity: '光の強さ（0〜1）= 影の濃さ',
   softness: '光の柔らかさ = 影のぼかし',
+  'ray-strength': '光の筋（Kobo）の明るさの倍率',
+  'ray-shade': '光の筋（Kobo）の外に重ねる陰の濃さ（surface on-fill の不透明度）。0 = なし',
 };
 
 /** Value of a token that may differ by mode: "L 0.35 / D 1" or one value. */

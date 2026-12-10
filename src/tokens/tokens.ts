@@ -637,7 +637,7 @@ export const tokens = {
     "effect-sunlight": "#F7CCAB",
     "effect-veil": {
       "light": "#F9F9F9",
-      "dark": "#3B3B3B"
+      "dark": "color-mix(in oklab, #3B3B3B, #6A6A6A 45%)"
     },
     "focus-ring": {
       "light": "#211E55",
@@ -752,7 +752,15 @@ export const tokens = {
       "light": 0.35,
       "dark": 1
     },
-    "softness": 1
+    "softness": 1,
+    "ray-strength": {
+      "light": 0.35,
+      "dark": 0.6
+    },
+    "ray-shade": {
+      "light": 0.12,
+      "dark": 0
+    }
   },
   "material": {
     "blur": "12px",
@@ -2632,7 +2640,9 @@ export const vars = {
   "light": {
     "angle": "var(--nf-light-angle)",
     "intensity": "var(--nf-light-intensity)",
-    "softness": "var(--nf-light-softness)"
+    "softness": "var(--nf-light-softness)",
+    "ray-strength": "var(--nf-light-ray-strength)",
+    "ray-shade": "var(--nf-light-ray-shade)"
   },
   "material": {
     "blur": "var(--nf-material-blur)",

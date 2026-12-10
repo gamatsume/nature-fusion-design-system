@@ -18,23 +18,25 @@
 /* a layer over an image: fills the positioned parent, never in the way */
 .nf-material-layer { position: absolute; inset: 0; pointer-events: none; }
 
-/* ---------- Asamoya 朝靄: a band of mist drifts over large text (strongest 40%) ---------- */
+/* ---------- Asamoya 朝靄: a wide band of mist drifts over large text (strongest 22%). The band is much wider than
+   a glyph and its patches are large, so no light-to-dark ramp stays inside one letter ---------- */
 .nf-asamoya { position: relative; display: inline-block; isolation: isolate; }
 .nf-asamoya::after {
-  content: ''; position: absolute; inset: -20% -10%; pointer-events: none;
+  content: ''; position: absolute; inset: -45% -35%; pointer-events: none;
   background: var(--nf-color-effect-veil);
-  opacity: 0.4; /* ASAMOYA_FOG (Asamoya.tsx) */
+  opacity: 0.22; /* ASAMOYA_FOG (Asamoya.tsx) */
   /* the band of noise, faded out at its four edges (no box) */
   mask-image:
     var(--nf-asamoya-fog),
-    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
-    linear-gradient(transparent, #000 22%, #000 78%, transparent);
-  mask-size: 640px 220px, 100% 100%, 100% 100%;
+    linear-gradient(to right, transparent, #000 22%, #000 78%, transparent),
+    linear-gradient(transparent, #000 25%, #000 75%, transparent);
+  mask-size: 1600px 550px, 100% 100%, 100% 100%;
   mask-repeat: repeat, no-repeat, no-repeat;
   mask-composite: intersect;
   animation: nf-asamoya var(--nf-motion-drift-s-duration) var(--nf-motion-drift-easing) infinite;
 }
-@keyframes nf-asamoya { to { mask-position: 640px 0, 0 0, 0 0; } }
+/* 1600px in 36s (drift-s): about 44px a second, seen to flow */
+@keyframes nf-asamoya { to { mask-position: 1600px 0, 0 0, 0 0; } }
 
 /* ---------- Nijimi 滲み: the edges bleed toward where the light travels, and breathe ---------- */
 @property --nf-nijimi-breath {

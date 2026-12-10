@@ -32,12 +32,18 @@ interface Ray {
 }
 
 const RAY_COUNT = 7;
+/** Brightest ray (alpha of scene-light before lightGain and --nf-light-ray-strength). */
+const RAY_ALPHA_MAX = 0.24;
+/** Color stops of the fan of rays (across ±0.42 rad). */
+const FAN_STOPS = 96;
 /** Time of the still frame (s): rays at a settled sway. */
 const STILL_TIME = 14;
 
 /**
  * 光芒 (Kobo): rays of light from `--nf-light-angle` sway slowly; dust glows only inside them.
- * Colors: rays `--nf-color-scene-light`, motes `--nf-color-scene-glint`; brightness × lightGain(`--nf-light-intensity`).
+ * Colors: rays `--nf-color-scene-light`, motes `--nf-color-scene-glint`; brightness × lightGain(`--nf-light-intensity`)
+ * × `--nf-light-ray-strength` (per mode). `--nf-light-ray-shade` > 0 (light mode): a shade of on-surface outside the rays.
+ * Rays have soft edges (a conic gradient of gaussians) and widen and fade with distance.
  * A canvas layer (particleField; absolute, fills its positioned parent). Decorative.
  * Reduced motion / the page's motion pause: one still frame. Runs on touch devices (no pointer).
  */
@@ -47,9 +53,11 @@ export function Kobo({ strength = 1, motes = 90, seed = 5, className }: KoboProp
   const rays = useRef<Ray[]>([]);
   const lit = useRef<{ c: number; w: number; a: number }[]>([]);
   const source = useRef({ x: 0, y: 0 });
+  const fanCanvas = useRef<HTMLCanvasElement | null>(null);
+  const rayTokens = useRef({ mode: '', at: -10, strength: 1, shade: 0 });
   if (!rays.current.length) {
     const r = seeded(seed);
-    rays.current = Array.from({ length: RAY_COUNT }, () => ({ offset: (r() - 0.5) * 0.42, width: 0.012 + r() * 0.04, alpha: 0.1 + r() * 0.14, phase: r() * 6 }));
+    rays.current = Array.from({ length: RAY_COUNT }, () => ({ offset: (r() - 0.5) * 0.42, width: 0.012 + r() * 0.04, alpha: 0.1 + r() * (RAY_ALPHA_MAX - 0.1), phase: r() * 6 }));
   }
   const rand = useRef(seeded(seed * 7 + 1));
   const t = (f: FieldState) => (f.still ? STILL_TIME : f.time);
@@ -66,6 +74,7 @@ export function Kobo({ strength = 1, motes = 90, seed = 5, className }: KoboProp
     update: () => true,
     before: (ctx, f) => {
       const { width: w, height: h } = f;
+      if (!w || !h) return;
       const time = t(f);
       const dx = Math.sin(f.light.angle);
       const dy = Math.cos(f.light.angle);
@@ -74,28 +83,79 @@ export function Kobo({ strength = 1, motes = 90, seed = 5, className }: KoboProp
       const sy = h / 2 - dy * reach;
       source.current = { x: sx, y: sy };
       const base = Math.atan2(dy, dx);
+      // the mode's strength of the rays and of the shade outside them (--nf-light-ray-strength / -shade)
+      const tk = rayTokens.current;
+      if (ref.current && (tk.mode !== f.mode || f.time - tk.at > 1)) {
+        const css = getComputedStyle(ref.current);
+        const num = (name: string, fallback: number) => {
+          const v = parseFloat(css.getPropertyValue(name));
+          return Number.isFinite(v) ? v : fallback;
+        };
+        rayTokens.current = { mode: f.mode, at: f.time, strength: num('--nf-light-ray-strength', 1), shade: num('--nf-light-ray-shade', 0) };
+      }
+      const { strength: rayStrength, shade } = rayTokens.current;
       const gain = lightGain(f.light) * strength;
+      // relative strength of each ray (its own brightness, breathing)
+      const rel = rays.current.map((q, i) => (q.alpha / RAY_ALPHA_MAX) * (0.72 + 0.28 * Math.sin(time * 0.23 + i * 2.3)));
       lit.current = rays.current.map((q, i) => ({
         c: base + q.offset + 0.014 * Math.sin(time * 0.15 + q.phase),
         w: q.width,
-        a: q.alpha * gain * (0.72 + 0.28 * Math.sin(time * 0.23 + i * 2.3)),
+        a: RAY_ALPHA_MAX * rel[i] * gain * rayStrength,
       }));
-      const rgb = toRgb(ctx, f.color('scene-light'));
-      const far = reach * 2.2;
-      for (const q of lit.current) {
-        // clear near the source, strongest mid-way, faint far away
-        const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, reach * 2);
-        g.addColorStop(0, `rgb(${rgb} / 0)`);
-        g.addColorStop(0.3, `rgb(${rgb} / 0)`);
-        g.addColorStop(0.55, `rgb(${rgb} / ${q.a})`);
-        g.addColorStop(1, `rgb(${rgb} / ${q.a * 0.15})`);
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.moveTo(sx, sy);
-        ctx.lineTo(sx + Math.cos(q.c - q.w / 2) * far, sy + Math.sin(q.c - q.w / 2) * far);
-        ctx.lineTo(sx + Math.cos(q.c + q.w / 2) * far, sy + Math.sin(q.c + q.w / 2) * far);
-        ctx.fill();
+
+      // the rays as one soft fan around the source: a conic gradient of gaussians (soft edges; wider far away),
+      // then a radial fade (clear near the source, strongest mid-way, faint far away)
+      const fan = (fanCanvas.current ??= document.createElement('canvas'));
+      const scale = Math.min(1, 640 / Math.max(w, h));
+      fan.width = Math.max(1, Math.round(w * scale));
+      fan.height = Math.max(1, Math.round(h * scale));
+      const fc = fan.getContext('2d');
+      if (!fc) return;
+      fc.setTransform(scale, 0, 0, scale, 0, 0);
+      fc.clearRect(0, 0, w, h);
+      const span = 0.42;
+      const start = base - Math.PI;
+      const cg = fc.createConicGradient(start, sx, sy);
+      cg.addColorStop(0, 'rgb(255 255 255 / 0)');
+      for (let k = 0; k <= FAN_STOPS; k++) {
+        const ang = base - span + (2 * span * k) / FAN_STOPS;
+        let v = 0;
+        for (let i = 0; i < lit.current.length; i++) {
+          const q = lit.current[i];
+          const d = (ang - q.c) / (q.w * 0.8);
+          v += Math.exp(-d * d) * rel[i];
+        }
+        cg.addColorStop((ang - start) / (2 * Math.PI), `rgb(255 255 255 / ${Math.min(1, v).toFixed(3)})`);
       }
+      cg.addColorStop(1, 'rgb(255 255 255 / 0)');
+      fc.fillStyle = cg;
+      fc.fillRect(0, 0, w, h);
+      fc.globalCompositeOperation = 'destination-in';
+      const rg = fc.createRadialGradient(sx, sy, 0, sx, sy, reach * 2);
+      rg.addColorStop(0, 'rgb(0 0 0 / 0)');
+      rg.addColorStop(0.3, 'rgb(0 0 0 / 0)');
+      rg.addColorStop(0.55, 'rgb(0 0 0 / 1)');
+      rg.addColorStop(1, 'rgb(0 0 0 / 0.05)');
+      fc.fillStyle = rg;
+      fc.fillRect(0, 0, w, h);
+      fc.globalCompositeOperation = 'source-in';
+      fc.fillStyle = f.color('scene-light');
+      fc.fillRect(0, 0, w, h);
+      fc.globalCompositeOperation = 'source-over';
+
+      // light mode: a shade outside the rays (the rays are cut out of it)
+      if (shade > 0) {
+        ctx.globalAlpha = shade * strength;
+        ctx.fillStyle = f.color('on-surface');
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.drawImage(fan, 0, 0, w, h);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      ctx.globalAlpha = Math.min(1, RAY_ALPHA_MAX * gain * rayStrength);
+      ctx.drawImage(fan, 0, 0, w, h);
+      ctx.globalAlpha = 1;
     },
     draw: (ctx, m, f) => {
       const time = t(f);
@@ -107,7 +167,7 @@ export function Kobo({ strength = 1, motes = 90, seed = 5, className }: KoboProp
         const d = (a - q.c) / (q.w * 0.6);
         b += Math.exp(-d * d) * q.a;
       }
-      if (b < 0.01) return;
+      if (b < 0.005) return;
       ctx.globalAlpha = Math.min(1, b * 5);
       ctx.fillStyle = f.color('scene-glint');
       ctx.beginPath();
@@ -117,18 +177,4 @@ export function Kobo({ strength = 1, motes = 90, seed = 5, className }: KoboProp
   });
 
   return <div ref={ref} className={['nf-material-layer', 'nf-kobo', className].filter(Boolean).join(' ')} aria-hidden="true" />;
-}
-
-/** "r g b" of any CSS color (normalized by the canvas: #rrggbb). */
-export function toRgb(ctx: CanvasRenderingContext2D, color: string): string {
-  ctx.fillStyle = '#fff';
-  ctx.fillStyle = color;
-  const hex = String(ctx.fillStyle);
-  const m = /^#([0-9a-f]{6})$/i.exec(hex);
-  if (m) {
-    const n = parseInt(m[1], 16);
-    return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
-  }
-  const v = hex.match(/[\d.]+/g);
-  return v ? v.slice(0, 3).join(' ') : '255 255 255';
 }

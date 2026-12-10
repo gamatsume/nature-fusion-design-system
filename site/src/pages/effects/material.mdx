@@ -46,8 +46,8 @@ import { UtakataOnceSample, AsamoyaSample, NijimiSample, MediaEffectSample, Mist
     晴れる・まだら・層・逆向き・筋の中だけ・跡が残る。霧の色 = 地の色の淡い段。
   </NoteWords>
   <NoteValues>
-    - 霧の色 = [`--nf-color-effect-veil`](/styles/color#effect)：Mist light gray 98 / dark gray 25
-    - 霧の模様 = 雲状のノイズ（SVG の fractal noise）を mask に使う。タイル 640 × 220・900 × 300・1400 × 420px
+    - 霧の色 = [`--nf-color-effect-veil`](/styles/color#effect)：Mist light gray 98 / dark gray 25 ＋ 45（45%）
+    - 霧の模様 = 雲状のノイズ（SVG の fractal noise）を mask に使う。タイル 640 × 220（朝靄は 1600 × 550 に広げる）・900 × 300・1400 × 420px
     - 霧晴れの遅れ（文字 = Utakata の `play="once"`）= 文字ごとに最大 0.6s（読む順 30% ＋ ばらつき 70%）
     - 霞の流れ = [`drift-m`](/styles/motion#drift-霧の流れ)（72s）と `drift-l`（108s、逆向き）
     - 光芒の向き = [`--nf-light-angle`](/styles/light#向き)（Mist 27deg）、筋 7本、塵 = 筋の中でだけ光る
@@ -89,8 +89,8 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
 | 項目 | 定義 |
 |---|---|
-| 霧 | `effect-veil` の帯を文字の上に重ねる。最も濃い所 40% |
-| 動き | 36s で一巡（`drift-s`、`linear`）、繰り返す |
+| 霧 | `effect-veil` の帯を文字の上に重ねる。最も濃い所 22%。帯 = 文字より上下 45%・左右 35% 広い、模様のタイル 1600 × 550px |
+| 動き | 36s で 1600px 流れる（`drift-s`、`linear`）、繰り返す |
 | 文字 | 24px 以上、色 = `--nf-color-surface-on-fill` |
 
 | Prop | Type | Default | Description |
@@ -148,8 +148,10 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
 | 項目 | 定義 |
 |---|---|
-| 筋 | 7本。色 = `--nf-color-scene-light`、不透明度 10〜24% × `lightGain`。向き = `--nf-light-angle`、揺れ ±0.014rad |
-| 塵 | 90個（Hero 60個）。色 = `--nf-color-scene-glint`。筋の中でだけ光る |
+| 筋 | 7本。色 = `--nf-color-scene-light`、不透明度 10〜24% × `lightGain` × [`--nf-light-ray-strength`](/styles/light#light)（light 0.35 / dark 0.6）。向き = `--nf-light-angle`、揺れ ±0.014rad |
+| 筋の形 | 縁はぼかす（筋の幅に対するガウス分布）。始点から遠いほど広く、薄い（中ほどで最も明るく、端で 5%） |
+| 筋の外の陰 | `--nf-color-surface-on-fill` × [`--nf-light-ray-shade`](/styles/light#light)（light 12% / dark 0）。筋の形に抜く |
+| 塵 | 90個（Hero 16個）。色 = `--nf-color-scene-glint`。筋の中でだけ光る |
 | 描画 | Canvas（[`particleField`](/effects/particle-field)）。解像度 = devicePixelRatio（上限 2）。タッチ端末でも動く |
 
 ### Media の effect

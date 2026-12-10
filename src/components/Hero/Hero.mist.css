@@ -13,7 +13,7 @@
 /* the bottom of the scene melts into the ground */
 .nf-hero[data-variant='mist'] .nf-hero__background::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(to top, var(--nf-color-surface-fill), var(--nf-color-surface-fill) 12%, transparent 58%);
+  background: linear-gradient(to top, var(--nf-color-surface-fill), var(--nf-color-surface-fill) 24%, transparent 74%);
 }
 /* the text stands on the ground (no picture, haze or rays behind it) */
 .nf-hero[data-variant='mist'] .nf-hero__content::before {
@@ -24,7 +24,11 @@
   pointer-events: none;
 }
 .nf-hero[data-variant='mist'] .nf-hero__title {
-  font-size: var(--nf-typescale-display-md-size);
-  line-height: var(--nf-typescale-display-md-line-height);
-  font-weight: var(--nf-typescale-display-md-weight);
+  font-size: var(--nf-typescale-display-sm-size);
+  line-height: var(--nf-typescale-display-sm-line-height);
+  font-weight: var(--nf-typescale-display-sm-weight);
 }
+/* the title's lines break evenly (Utakata wraps words in flex, so text-wrap: balance does not apply):
+   text without spaces (Japanese) up to 6.5em a line, spaced text up to 12em */
+.nf-hero[data-variant='mist'] .nf-hero__title .nf-utakata__words[data-split='word'] { max-width: 6.5em; }
+.nf-hero[data-variant='mist'] .nf-hero__title .nf-utakata__words[data-split='space'] { max-width: 12em; }

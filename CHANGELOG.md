@@ -35,8 +35,11 @@
 - Hero の `variant="mist"`：背景に遠霞と光芒、見出し（`title` が文字列）は Utakata の `play="once"`。`background` なしでも霞と光だけで成り立つ
 - トークン
   - 霧の色 `--nf-color-effect-veil`
-    - Base・Mist = light gray 98 / dark gray 25
+    - Base・Mist = light gray 98 / dark gray 25 ＋ 45（45%）
     - Moss = dark moss-gray 25、Ocean = 250-25
+  - 光の筋（Kobo）
+    - Mode ごとの強さ `--nf-light-ray-strength`：light 0.35 / dark 0.6
+    - 筋の外の陰 `--nf-light-ray-shade`：light 0.12 / dark 0
   - 長い流れ `--nf-motion-drift-s-duration`（36s）・`-m-`（72s）・`-l-`（108s）・`--nf-motion-drift-easing`（linear）。primitive に `--nf-ref-duration-36000`・`-72000`・`-108000`
     - 使い分け：背景の Effect・部品の飾りの繰り返し = `--nf-motion-ambient-duration`、霧・霞・滲みの流れ = `drift`
 - `effectColorRoles` に `effect-veil`・`scene-light`・`scene-glint`

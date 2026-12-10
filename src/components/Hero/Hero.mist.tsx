@@ -10,7 +10,7 @@ export function HeroMistLayers() {
   return (
     <>
       <Togasumi ground={false} />
-      <Kobo strength={0.8} motes={60} seed={11} />
+      <Kobo strength={0.8} motes={16} seed={11} />
     </>
   );
 }

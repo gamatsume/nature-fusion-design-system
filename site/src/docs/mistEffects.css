@@ -13,11 +13,12 @@
   font-size: var(--nf-typescale-display-md-size); line-height: var(--nf-typescale-display-md-line-height);
 }
 .doc-mist-replay {
-  display: flex; flex-direction: column; align-items: center; gap: var(--nf-space-s);
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--nf-space-s);
   width: 100%;
 }
+/* the replay button: bottom-left of every sample */
+.doc-mist-replay > .nf-button { align-self: flex-start; }
 .doc-mist-media { width: 100%; }
-.doc-mist-media .doc-mist-replay { align-items: flex-start; }
 .doc-mist-media .doc-mist-replay > .nf-media { width: 100%; }
 .doc-mist-hero { width: 100%; }
 .doc-mist-text .nf-utakata__words { justify-content: center; }

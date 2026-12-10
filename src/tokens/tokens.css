@@ -620,6 +620,8 @@
   --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
   --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
   --nf-light-intensity: 0.35;
+  --nf-light-ray-strength: 0.35;
+  --nf-light-ray-shade: 0.12;
   --nf-material-opacity: 86%;
   --nf-material-edge-color: var(--nf-ref-color-white);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 var(--nf-ref-color-white);
@@ -685,7 +687,7 @@
   --nf-color-link-visited: var(--nf-ref-color-270-75);
   --nf-color-effect-blossom: var(--nf-ref-color-350-85);
   --nf-color-effect-ember: var(--nf-ref-color-40-75);
-  --nf-color-effect-veil: var(--nf-ref-color-gray-25);
+  --nf-color-effect-veil: color-mix(in oklab, var(--nf-ref-color-gray-25), var(--nf-ref-color-gray-45) 45%);
   --nf-color-focus-ring: var(--nf-ref-color-300-85);
   --nf-color-scene-light: color-mix(in oklab, var(--nf-ref-color-gray-95), var(--nf-ref-color-70-85) 12%);
   --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-300-25) 55%, var(--nf-ref-color-gray-5));
@@ -697,6 +699,8 @@
   --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
   --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
   --nf-light-intensity: 1;
+  --nf-light-ray-strength: 0.6;
+  --nf-light-ray-shade: 0;
   --nf-material-opacity: 80%;
   --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
@@ -763,7 +767,7 @@
     --nf-color-link-visited: var(--nf-ref-color-270-75);
     --nf-color-effect-blossom: var(--nf-ref-color-350-85);
     --nf-color-effect-ember: var(--nf-ref-color-40-75);
-    --nf-color-effect-veil: var(--nf-ref-color-gray-25);
+    --nf-color-effect-veil: color-mix(in oklab, var(--nf-ref-color-gray-25), var(--nf-ref-color-gray-45) 45%);
     --nf-color-focus-ring: var(--nf-ref-color-300-85);
     --nf-color-scene-light: color-mix(in oklab, var(--nf-ref-color-gray-95), var(--nf-ref-color-70-85) 12%);
     --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-300-25) 55%, var(--nf-ref-color-gray-5));
@@ -775,6 +779,8 @@
     --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
     --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
     --nf-light-intensity: 1;
+    --nf-light-ray-strength: 0.6;
+    --nf-light-ray-shade: 0;
     --nf-material-opacity: 80%;
     --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
@@ -917,6 +923,8 @@
   --nf-light-angle: 27deg;
   --nf-light-intensity: 0.35;
   --nf-light-softness: 1;
+  --nf-light-ray-strength: 0.35;
+  --nf-light-ray-shade: 0.12;
   --nf-material-blur: 12px;
   --nf-component-header-blur: 12px;
   --nf-material-opacity: 86%;
@@ -1169,6 +1177,8 @@
   --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
   --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
   --nf-light-intensity: 0.35;
+  --nf-light-ray-strength: 0.35;
+  --nf-light-ray-shade: 0.12;
   --nf-material-opacity: 86%;
   --nf-material-edge-color: var(--nf-ref-color-white);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 var(--nf-ref-color-white);
@@ -1237,7 +1247,7 @@
   --nf-color-link-visited: var(--nf-ref-color-270-75);
   --nf-color-effect-blossom: var(--nf-ref-color-350-85);
   --nf-color-effect-ember: var(--nf-ref-color-40-75);
-  --nf-color-effect-veil: var(--nf-ref-color-gray-25);
+  --nf-color-effect-veil: color-mix(in oklab, var(--nf-ref-color-gray-25), var(--nf-ref-color-gray-45) 45%);
   --nf-color-focus-ring: var(--nf-ref-color-300-85);
   --nf-color-scene-light: color-mix(in oklab, var(--nf-ref-color-gray-95), var(--nf-ref-color-70-85) 12%);
   --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-300-25) 55%, var(--nf-ref-color-gray-5));
@@ -1249,6 +1259,8 @@
   --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
   --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
   --nf-light-intensity: 1;
+  --nf-light-ray-strength: 0.6;
+  --nf-light-ray-shade: 0;
   --nf-material-opacity: 80%;
   --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
@@ -1327,6 +1339,8 @@
     --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
     --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
     --nf-light-intensity: 0.35;
+    --nf-light-ray-strength: 0.35;
+    --nf-light-ray-shade: 0.12;
     --nf-material-opacity: 86%;
     --nf-material-edge-color: var(--nf-ref-color-white);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 var(--nf-ref-color-white);
@@ -1394,7 +1408,7 @@
     --nf-color-link-visited: var(--nf-ref-color-270-75);
     --nf-color-effect-blossom: var(--nf-ref-color-350-85);
     --nf-color-effect-ember: var(--nf-ref-color-40-75);
-    --nf-color-effect-veil: var(--nf-ref-color-gray-25);
+    --nf-color-effect-veil: color-mix(in oklab, var(--nf-ref-color-gray-25), var(--nf-ref-color-gray-45) 45%);
     --nf-color-focus-ring: var(--nf-ref-color-300-85);
     --nf-color-scene-light: color-mix(in oklab, var(--nf-ref-color-gray-95), var(--nf-ref-color-70-85) 12%);
     --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-300-25) 55%, var(--nf-ref-color-gray-5));
@@ -1406,6 +1420,8 @@
     --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
     --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
     --nf-light-intensity: 1;
+    --nf-light-ray-strength: 0.6;
+    --nf-light-ray-shade: 0;
     --nf-material-opacity: 80%;
     --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
@@ -1474,7 +1490,7 @@
     --nf-color-link-visited: var(--nf-ref-color-270-75);
     --nf-color-effect-blossom: var(--nf-ref-color-350-85);
     --nf-color-effect-ember: var(--nf-ref-color-40-75);
-    --nf-color-effect-veil: var(--nf-ref-color-gray-25);
+    --nf-color-effect-veil: color-mix(in oklab, var(--nf-ref-color-gray-25), var(--nf-ref-color-gray-45) 45%);
     --nf-color-focus-ring: var(--nf-ref-color-300-85);
     --nf-color-scene-light: color-mix(in oklab, var(--nf-ref-color-gray-95), var(--nf-ref-color-70-85) 12%);
     --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-300-25) 55%, var(--nf-ref-color-gray-5));
@@ -1486,6 +1502,8 @@
     --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
     --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
     --nf-light-intensity: 1;
+    --nf-light-ray-strength: 0.6;
+    --nf-light-ray-shade: 0;
     --nf-material-opacity: 80%;
     --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 22%, transparent);
@@ -1575,6 +1593,8 @@
   --nf-light-angle: 27deg;
   --nf-light-intensity: 0.35;
   --nf-light-softness: 1;
+  --nf-light-ray-strength: 0.35;
+  --nf-light-ray-shade: 0.12;
   --nf-material-blur: 12px;
   --nf-component-header-blur: 12px;
   --nf-material-opacity: 94%;
@@ -1828,6 +1848,8 @@
   --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
   --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
   --nf-light-intensity: 0.35;
+  --nf-light-ray-strength: 0.35;
+  --nf-light-ray-shade: 0.12;
   --nf-material-opacity: 94%;
   --nf-material-edge-color: transparent;
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 transparent;
@@ -1896,7 +1918,7 @@
   --nf-color-link-visited: var(--nf-ref-color-gray-75);
   --nf-color-effect-blossom: var(--nf-ref-color-gray-85);
   --nf-color-effect-ember: var(--nf-ref-color-gray-75);
-  --nf-color-effect-veil: var(--nf-ref-color-gray-25);
+  --nf-color-effect-veil: color-mix(in oklab, var(--nf-ref-color-gray-25), var(--nf-ref-color-gray-45) 45%);
   --nf-color-focus-ring: var(--nf-ref-color-gray-95);
   --nf-color-scene-light: var(--nf-ref-color-gray-85);
   --nf-color-scene-sky: var(--nf-ref-color-gray-15);
@@ -1908,6 +1930,8 @@
   --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
   --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
   --nf-light-intensity: 1;
+  --nf-light-ray-strength: 0.6;
+  --nf-light-ray-shade: 0;
   --nf-material-opacity: 80%;
   --nf-material-edge-color: transparent;
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 transparent;
@@ -1986,6 +2010,8 @@
     --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
     --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 18.2%, transparent);
     --nf-light-intensity: 0.35;
+    --nf-light-ray-strength: 0.35;
+    --nf-light-ray-shade: 0.12;
     --nf-material-opacity: 94%;
     --nf-material-edge-color: transparent;
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 transparent;
@@ -2053,7 +2079,7 @@
     --nf-color-link-visited: var(--nf-ref-color-gray-75);
     --nf-color-effect-blossom: var(--nf-ref-color-gray-85);
     --nf-color-effect-ember: var(--nf-ref-color-gray-75);
-    --nf-color-effect-veil: var(--nf-ref-color-gray-25);
+    --nf-color-effect-veil: color-mix(in oklab, var(--nf-ref-color-gray-25), var(--nf-ref-color-gray-45) 45%);
     --nf-color-focus-ring: var(--nf-ref-color-gray-95);
     --nf-color-scene-light: var(--nf-ref-color-gray-85);
     --nf-color-scene-sky: var(--nf-ref-color-gray-15);
@@ -2065,6 +2091,8 @@
     --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
     --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
     --nf-light-intensity: 1;
+    --nf-light-ray-strength: 0.6;
+    --nf-light-ray-shade: 0;
     --nf-material-opacity: 80%;
     --nf-material-edge-color: transparent;
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 transparent;
@@ -2133,7 +2161,7 @@
     --nf-color-link-visited: var(--nf-ref-color-gray-75);
     --nf-color-effect-blossom: var(--nf-ref-color-gray-85);
     --nf-color-effect-ember: var(--nf-ref-color-gray-75);
-    --nf-color-effect-veil: var(--nf-ref-color-gray-25);
+    --nf-color-effect-veil: color-mix(in oklab, var(--nf-ref-color-gray-25), var(--nf-ref-color-gray-45) 45%);
     --nf-color-focus-ring: var(--nf-ref-color-gray-95);
     --nf-color-scene-light: var(--nf-ref-color-gray-85);
     --nf-color-scene-sky: var(--nf-ref-color-gray-15);
@@ -2145,6 +2173,8 @@
     --nf-elevation-level1: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 40%, transparent);
     --nf-elevation-level2: 5px 9px 40px color-mix(in srgb, var(--nf-ref-color-black) 52%, transparent);
     --nf-light-intensity: 1;
+    --nf-light-ray-strength: 0.6;
+    --nf-light-ray-shade: 0;
     --nf-material-opacity: 80%;
     --nf-material-edge-color: transparent;
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 transparent;
@@ -2234,6 +2264,8 @@
   --nf-light-angle: 27deg;
   --nf-light-intensity: 0.25;
   --nf-light-softness: 1;
+  --nf-light-ray-strength: 0.35;
+  --nf-light-ray-shade: 0.12;
   --nf-material-blur: 8px;
   --nf-component-header-blur: 8px;
   --nf-material-opacity: 92%;
@@ -2458,6 +2490,8 @@
   --nf-elevation-level1: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
   --nf-elevation-level2: 4px 7px 32px color-mix(in srgb, var(--nf-ref-color-black) 12%, transparent);
   --nf-light-intensity: 0.25;
+  --nf-light-ray-strength: 0.35;
+  --nf-light-ray-shade: 0.12;
   --nf-material-opacity: 92%;
   --nf-material-edge-color: var(--nf-ref-color-white);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 var(--nf-ref-color-white);
@@ -2538,6 +2572,8 @@
   --nf-elevation-level1: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 28.8%, transparent);
   --nf-elevation-level2: 4px 7px 32px color-mix(in srgb, var(--nf-ref-color-black) 38.4%, transparent);
   --nf-light-intensity: 0.8;
+  --nf-light-ray-strength: 0.6;
+  --nf-light-ray-shade: 0;
   --nf-material-opacity: 92%;
   --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 14%, transparent);
   --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 14%, transparent);
@@ -2616,6 +2652,8 @@
     --nf-elevation-level1: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
     --nf-elevation-level2: 4px 7px 32px color-mix(in srgb, var(--nf-ref-color-black) 12%, transparent);
     --nf-light-intensity: 0.25;
+    --nf-light-ray-strength: 0.35;
+    --nf-light-ray-shade: 0.12;
     --nf-material-opacity: 92%;
     --nf-material-edge-color: var(--nf-ref-color-white);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 var(--nf-ref-color-white);
@@ -2695,6 +2733,8 @@
     --nf-elevation-level1: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 28.8%, transparent);
     --nf-elevation-level2: 4px 7px 32px color-mix(in srgb, var(--nf-ref-color-black) 38.4%, transparent);
     --nf-light-intensity: 0.8;
+    --nf-light-ray-strength: 0.6;
+    --nf-light-ray-shade: 0;
     --nf-material-opacity: 92%;
     --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 14%, transparent);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 14%, transparent);
@@ -2775,6 +2815,8 @@
     --nf-elevation-level1: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 28.8%, transparent);
     --nf-elevation-level2: 4px 7px 32px color-mix(in srgb, var(--nf-ref-color-black) 38.4%, transparent);
     --nf-light-intensity: 0.8;
+    --nf-light-ray-strength: 0.6;
+    --nf-light-ray-shade: 0;
     --nf-material-opacity: 92%;
     --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-gray-95) 14%, transparent);
     --nf-material-edge: inset calc(sin(27deg) * 1px) calc(cos(27deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-gray-95) 14%, transparent);
@@ -2864,6 +2906,8 @@
   --nf-light-angle: 8deg;
   --nf-light-intensity: 0.7;
   --nf-light-softness: 1.5;
+  --nf-light-ray-strength: 0.6;
+  --nf-light-ray-shade: 0;
   --nf-material-blur: 20px;
   --nf-component-header-blur: 20px;
   --nf-material-opacity: 78%;
@@ -3118,6 +3162,8 @@
     --nf-elevation-level1: 1px 4px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
     --nf-elevation-level2: 1px 10px 60px color-mix(in srgb, var(--nf-ref-color-black) 36.4%, transparent);
     --nf-light-intensity: 0.7;
+    --nf-light-ray-strength: 0.6;
+    --nf-light-ray-shade: 0;
     --nf-material-opacity: 78%;
     --nf-material-edge-color: color-mix(in oklab, var(--nf-ref-color-190-85) 36%, transparent);
     --nf-material-edge: inset calc(sin(8deg) * 1px) calc(cos(8deg) * 1px) 0 color-mix(in oklab, var(--nf-ref-color-190-85) 36%, transparent);
