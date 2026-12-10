@@ -1,3 +1,4 @@
+import { Link as RouterLink } from 'react-router';
 import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Alert, ToneAction } from '@nf/components/Alert';
 import { AppHeader } from '@nf/components/AppHeader';
@@ -11,6 +12,7 @@ import { DashboardGrid, type DashboardGridItem } from '@nf/components/DashboardG
 import { DateGrid, type DateLevel } from '@nf/components/DateGrid';
 import { ActivityGrid, activityDateKey, activityRange } from '@nf/components/ActivityGrid';
 import { Link } from '@nf/components/Link';
+import { MotionPauseToggle } from '@nf/components/MotionPreference';
 import { MetaLine } from '@nf/components/MetaLine';
 import { ModeToggle } from '@nf/components/ModeToggle';
 import { NavRail } from '@nf/components/NavRail';
@@ -265,8 +267,11 @@ function useSectionInView(ids: string[]) {
   const key = ids.join(' ');
   useEffect(() => {
     let frame = 0;
+    // a rail item that was pressed stays current until the reader scrolls by hand (wheel, touch, keys)
+    let pinned: string | null | undefined;
     const update = () => {
       frame = 0;
+      if (pinned !== undefined) return setCurrent(pinned);
       if (window.scrollY < 8) return setCurrent(null);
       const line = document.querySelector('.kokeniwa .nf-app-header')?.getBoundingClientRect().bottom ?? 0;
       let hit: string | null = null;
@@ -287,13 +292,30 @@ function useSectionInView(ids: string[]) {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest?.('.kokeniwa .nf-nav-rail a[href^="#"]');
+      if (!link) return;
+      const id = link.getAttribute('href')!.slice(1);
+      pinned = key.split(' ').includes(id) ? id : null;
+      setCurrent(pinned);
+    };
+    const release = (e: Event) => {
+      if (e instanceof KeyboardEvent && !['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) return;
+      if (pinned === undefined) return;
+      pinned = undefined;
+      onScroll();
+    };
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    document.addEventListener('click', onClick);
+    for (const type of ['wheel', 'touchstart', 'keydown']) window.addEventListener(type, release, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      document.removeEventListener('click', onClick);
+      for (const type of ['wheel', 'touchstart', 'keydown']) window.removeEventListener(type, release);
     };
   }, [key]);
   return current;
@@ -762,12 +784,26 @@ export default function Kokeniwa() {
             />
           }
           status={
-            <StatusBar label="手帳の状態" end={<span className="kk-note kk-note--status">{NOTE}</span>}>
+            <StatusBar
+              label="手帳の状態"
+              end={
+                <>
+                  <span className="kk-note kk-note--status">{NOTE}</span>
+                  {/* デモ一覧へ: in the row instead of floating over the panels (the shell's floating link is hidden for this demo) */}
+                  <span className="kk-back">
+                    {mode === 'dark' && <MotionPauseToggle size="s" />}
+                    <Link className="kk-back__link" render={<RouterLink to="/demos" viewTransition />}>
+                      デモ一覧へ
+                    </Link>
+                  </span>
+                </>
+              }
+            >
               <StatusItem label="フィード" tone={sync === 'failed' ? 'warning' : 'success'}>
                 {sync === 'now' ? '今更新した' : sync === 'failed' ? '更新できなかった（昨日 21:40 の時点）' : '昨日 21:40'}
               </StatusItem>
               <StatusItem label="パネル">{items.length}</StatusItem>
-              <StatusItem label="週">月曜始まり</StatusItem>
+              <StatusItem label="週" className="kk-status-week">月曜始まり</StatusItem>
               <StatusItem label="並び順">このブラウザに保存</StatusItem>
             </StatusBar>
           }

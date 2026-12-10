@@ -154,8 +154,13 @@
 .kk-garden__picture .nf-effect { inset: 0 0 auto; aspect-ratio: 16 / 7; height: auto; border-radius: var(--nf-shape-corner-s); }
 .kk-garden__words { margin: 0; word-break: auto-phrase; text-wrap: pretty; }
 
-/* デモ一覧へ: above what sticks to the bottom (the rail's bar on SP, the status row from 768px; height: AppShell) */
-.demo:has(.kokeniwa) .demo-back { bottom: calc(var(--nf-app-shell-bottom, 0px) + var(--nf-space-2xs)); }
+/* デモ一覧へ: at the end of the status row (and the motion pause in dark mode); the floating link of the shell is not shown */
+.demo:has(.kokeniwa) .demo-back { display: none; }
+.kk-back { display: inline-flex; align-items: center; gap: var(--nf-space-component-s); white-space: nowrap; }
+.kk-back__link { display: inline-flex; align-items: center; min-height: var(--nf-size-control-s); }
+@media (pointer: coarse) { .kk-back__link { min-height: 44px; } }
+/* 768–1023px: the row keeps one line with デモ一覧へ and the motion pause (dark); 週 is also in the calendar */
+@media (min-width: 768px) and (max-width: 1023px) { .kk-status-week { display: none; } }
 
 
 /* the note on the data: in the status row from 1280px, under the panels below it (the row stays one line) */
@@ -165,10 +170,10 @@
   font-size: var(--nf-typescale-body-sm-size);
   line-height: var(--nf-typescale-body-sm-line-height);
 }
-.nf-status-bar__end:has(.kk-note--status) { display: none; }
+.kk-note--status { display: none; }
 @media (min-width: 1280px) {
   .kk-note--main { display: none; }
-  .nf-status-bar__end:has(.kk-note--status) { display: flex; }
+  .kk-note--status { display: inline; }
 }
 
 /* サブスク「次の請求」: the badge keeps its words (its column grows to them; the name column gives way) */

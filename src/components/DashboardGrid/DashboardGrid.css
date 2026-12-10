@@ -49,18 +49,18 @@
   .nf-dashboard-grid__handle:hover { color: var(--nf-color-surface-on-fill); background: var(--nf-color-surface-container-fill); }
 }
 .nf-dashboard-grid__handle:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
-/* reordering mode: a dashed frame per item (offset 2px < gutter / 2: frames stay apart); the bar covers the card
-   with a scrim and holds the handle and ‹ / › at its centre. Nothing is added to the height: the layout stays put */
+/* reordering mode: a dashed frame per item (offset 2px < gutter / 2: frames stay apart); the bar sits on the card's
+   top edge at its end (half above the frame), so the title and body stay readable. Nothing is added to the height */
 .nf-dashboard-grid[data-editing] .nf-dashboard-grid__handle { opacity: 1; }
 .nf-dashboard-grid[data-editing] .nf-dashboard-grid__content {
   position: relative;
   outline: 1px dashed var(--nf-color-outline); outline-offset: 2px; border-radius: var(--nf-shape-card);
 }
 .nf-dashboard-grid[data-editing] .nf-dashboard-grid__bar {
-  inset: 0; translate: none; justify-content: center;
-  border-radius: var(--nf-shape-card);
-  background: color-mix(in srgb, var(--nf-color-surface-fill) 60%, transparent);
+  left: auto; right: var(--nf-space-component-l); translate: 0 -50%;
 }
+/* an in-page link lands with the bar (half above the item) in view */
+.nf-dashboard-grid[data-editing] .nf-dashboard-grid__content > [id] { scroll-margin-top: calc(var(--nf-size-control-s) / 2); }
 /* touch (no hover): handles only while editing */
 @media (hover: none) {
   .nf-dashboard-grid:not([data-editing]) .nf-dashboard-grid__handle { display: none; }

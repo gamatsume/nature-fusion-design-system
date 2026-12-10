@@ -253,7 +253,7 @@ export function DashboardGrid({
             onDragEnd={endDrag}
           >
             <div ref={register(item.id)} className="nf-dashboard-grid__content">
-              {/* hover: on the item's top edge. Editing: over the card (the layout does not move) */}
+              {/* hover: on the item's top edge (centre). Editing: on the top edge at the end (the layout does not move) */}
               {showBar && (
                 <div className="nf-dashboard-grid__bar">
                 {editing && (

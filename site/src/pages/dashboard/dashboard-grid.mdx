@@ -2,8 +2,8 @@
 principles: [2]
 from: [/styles/grid, /styles/motion, /styles/color]
 aliases: [ダッシュボードグリッド, 並び替え, Masonry]
-revision: 1
-updated: 2026-12-01
+revision: 2
+updated: 2026-12-10
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { GridSample } from '../../docs/dashboard';
@@ -74,7 +74,7 @@ export const code = `
 
 | 操作 | 定義 |
 |---|---|
-| 取っ手 | `editing` を渡すとき = 並び替え中だけ、カードの中央（カードに薄い面を重ねる）。渡さないとき = hover・フォーカスで区画の上端の中央（タッチでは出さない） |
+| 取っ手 | `editing` を渡すとき = 並び替え中だけ、区画の上端の右寄り（枠に半分かかる。題と本文を隠さない）。渡さないとき = hover・フォーカスで区画の上端の中央（タッチでは出さない） |
 | ドラッグ | 取っ手を押してから区画をドラッグ |
 | キー | 下の表 |
 | 保存 | `storageKey` があれば localStorage（JSON の id の配列）。なければメモリのみ |
