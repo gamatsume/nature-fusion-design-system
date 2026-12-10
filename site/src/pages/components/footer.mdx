@@ -70,6 +70,7 @@ export const quietCode = `
 |---|---|---|
 | `standard` | 弱い区分の面。上に境界線 | base |
 | `ocean` | 深い海底。下ほど暗い。上端に暗い波線 | ocean |
+| `moss` | 細い状態の行（1段、Moss 36px）。ロゴ・リンク・著作権表示を1行に並べ、入りきらなければ折り返す。グループの題は読み上げだけ。`description`・`wordmark`・`ambient` は描かない | moss |
 
 `variant` 未指定 = Theme の既定。
 
@@ -121,7 +122,7 @@ export const quietCode = `
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'standard' \| 'ocean'` | Theme の既定 | 見た目 |
+| `variant` | `'standard' \| 'ocean' \| 'moss'` | Theme の既定 | 見た目 |
 | `logo` | `ReactNode` | — | サイト名 |
 | `description` | `ReactNode` | — | ロゴの下の短い文 |
 | `groups` | `FooterGroup[]` | — | `title`・`links`（`label`・`href`・`render?`） |

@@ -1,0 +1,10 @@
+{
+  "$description": "NavRail dimensions (Moss).",
+  "nav-rail": {
+    "$type": "dimension",
+    "width": {
+      "$value": "{dimension.168}",
+      "$description": "Width of the vertical rail (768px and up)."
+    }
+  }
+}

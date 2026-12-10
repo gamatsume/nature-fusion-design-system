@@ -6,6 +6,8 @@ export const mossTheme = defineTheme({
   label: 'Moss',
   components: {
     Button: 's',
+    Header: 'moss',
+    Footer: 'moss',
   },
   /** Fireflies close to the moss at dusk and night: few, small, slow, moss-green and dim. Dark only (no fireflies in the morning garden). */
   effect: 'hotaru',

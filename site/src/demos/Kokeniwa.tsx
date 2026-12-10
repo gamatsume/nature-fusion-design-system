@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Alert, ToneAction } from '@nf/components/Alert';
-import { AppHeader, AppHeaderLink } from '@nf/components/AppHeader';
+import { AppHeader } from '@nf/components/AppHeader';
+import { AppShell } from '@nf/components/AppShell';
 import { Badge, Tag } from '@nf/components/Badge';
 import { Button } from '@nf/components/Button';
 import { Calendar, calendarDateKey, type CalendarEvent } from '@nf/components/Calendar';
@@ -12,19 +13,21 @@ import { ActivityGrid, activityDateKey, activityRange } from '@nf/components/Act
 import { Link } from '@nf/components/Link';
 import { MetaLine } from '@nf/components/MetaLine';
 import { ModeToggle } from '@nf/components/ModeToggle';
+import { NavRail } from '@nf/components/NavRail';
 import { Pager } from '@nf/components/Pager';
 import { Panel } from '@nf/components/Panel';
 import { Prose } from '@nf/components/Prose';
 import { Stat, StatGroup } from '@nf/components/Stat';
+import { StatusBar, StatusItem } from '@nf/components/StatusBar';
 import { Table } from '@nf/components/Table';
 import { Tabs, TabsList } from '@nf/components/Tabs';
 import { ToastProvider, createToaster } from '@nf/components/Toast';
 import { Tooltip } from '@nf/components/Tooltip';
 import { storage } from '@nf/components/_shared/storage';
 import { ThemeEffect } from '@nf/effects';
-import { SortIcon } from '@nf/icons';
+import { CalendarIcon, CheckIcon, EditIcon, HomeIcon, RefreshIcon, SortIcon } from '@nf/icons';
 import type { Mode } from '@nf/tokens';
-import { DemoShell, useMediaQuery, useSectionSpy } from './DemoShell';
+import { DemoShell, useMediaQuery } from './DemoShell';
 import { DEMO_MODE_KEYS, demoStartMode } from './DemoLoading';
 import { DemoImage } from './DemoImage';
 import { BedsPanel, MemoPanel, initialBeds, initialMemos, type Bed, type Memo } from './kokeniwaGarden';
@@ -231,6 +234,71 @@ function QuotePanel() {
   );
 }
 
+/** 今朝の庭 / 夕暮れの庭: the garden at this hour as one panel of the grid (light = morning, dark = dusk); the Theme's Effect over the picture. */
+function GardenPanel({ mode }: { mode: Mode }) {
+  const dusk = mode === 'dark';
+  return (
+    <Panel title={dusk ? '夕暮れの庭' : '今朝の庭'} emphasis="quiet" id="garden">
+      <div className="kk-garden">
+        <div className="kk-garden__picture">
+          <DemoImage
+            scene="mossGarden"
+            ratio="16 / 7"
+            caption={dusk ? '仮の図：日没後の苔庭。苔の葉先で露だけが光る' : '仮の図：雨上がりの苔庭。飛び石のあいだの苔に露が残る'}
+            captionPlacement="below"
+          />
+          {/* the Theme's default Effect (values from the Theme), only over the picture */}
+          <ThemeEffect />
+        </div>
+        <p className="kk-garden__words">{dusk ? '日が落ち、蛍が低く苔を渡る。' : '雨上がり。葉が開き、先に露が残る。'}</p>
+      </div>
+    </Panel>
+  );
+}
+
+/**
+ * The panel in view: of the panels on screen, the one whose top is nearest the bottom edge of the sticky header (the
+ * grid packs panels in lanes, so page order does not say which one is in view). null at the top of the page.
+ */
+function useSectionInView(ids: string[]) {
+  const [current, setCurrent] = useState<string | null>(null);
+  const key = ids.join(' ');
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (window.scrollY < 8) return setCurrent(null);
+      const line = document.querySelector('.kokeniwa .nf-app-header')?.getBoundingClientRect().bottom ?? 0;
+      let hit: string | null = null;
+      let best = Infinity;
+      for (const id of key.split(' ')) {
+        const r = document.getElementById(id)?.getBoundingClientRect();
+        if (!r || r.bottom <= line || r.top >= window.innerHeight) continue;
+        const d = Math.abs(r.top - line);
+        if (d < best) [hit, best] = [id, d];
+      }
+      // at the bottom of the page a panel low in its lane cannot reach the line: the one the URL points to, while it is on screen
+      const target = window.location.hash.slice(1);
+      const r = key.split(' ').includes(target) ? document.getElementById(target)?.getBoundingClientRect() : undefined;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom && r && r.bottom > line && r.top < window.innerHeight) hit = target;
+      setCurrent(hit);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [key]);
+  return current;
+}
+
 const feeds = {
   sns: [
     { title: '朝露の杉苔、今朝がいちばんきれいだった', source: '@moss_walker_demo', time: '6:52', summary: '日の出から30分だけ、葉先の露が光る。撮るなら東側から低い角度で。' },
@@ -279,7 +347,7 @@ const SYNC_TIME = 1200;
  * フィード: 更新 fetches new items. The first try fails (the line dropped): a warning Alert with 再試行 stays
  * until a try succeeds; yesterday's items stay readable meanwhile.
  */
-function FeedPanel({ tab, onTab }: { tab: string; onTab: (tab: string) => void }) {
+function FeedPanel({ tab, onTab, onSync }: { tab: string; onTab: (tab: string) => void; /** Result of an update (the status row shows it). */ onSync: (ok: boolean) => void }) {
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
   const [updated, setUpdated] = useState(false);
@@ -299,6 +367,7 @@ function FeedPanel({ tab, onTab }: { tab: string; onTab: (tab: string) => void }
       const ok = tries.current++ > 0;
       setLoading(false);
       setFailed(!ok);
+      onSync(ok);
       if (!ok) return setStatus('フィードを更新できなかった');
       setStatus(updated ? 'フィードを更新した。新着なし' : `フィードを更新した。新着${fresh.sns.length + fresh.news.length + fresh.mail.length}件`);
       setUpdated(true);
@@ -405,7 +474,7 @@ function HabitPanel({ today, habit, onHabit }: { today: Date; habit: number; onH
   const shown = focused ?? picked;
   const { year, month, values, rate, streak } = useHabit(today, habit);
   return (
-    <Panel title="習慣" actions={<Pager order="list" labels={habits} index={habit} onIndexChange={(i) => { onHabit(i); setPicked(null); setFocused(null); }} unit="習慣" />}>
+    <Panel title="習慣" id="habit" actions={<Pager order="list" labels={habits} index={habit} onIndexChange={(i) => { onHabit(i); setPicked(null); setFocused(null); }} unit="習慣" />}>
       <div className="kk-habit">
         <StatGroup>
           <Stat label="今月の達成率（できた日）" value={Math.round(rate * 100)} unit="%" meter={rate} />
@@ -581,8 +650,10 @@ export default function Kokeniwa() {
       },
     });
   };
-  // the nav marks the part of the page in view (subs / memo; above them = ホーム)
-  const section = useSectionSpy(['subs', 'memo']) ?? 'top';
+  // the rail marks the part of the page in view (above the panels it points to = ホーム)
+  const section = useSectionInView(['schedule', 'habit', 'subs', 'memo']) ?? 'top';
+  // the feed's last update, shown in the status row
+  const [sync, setSync] = useState<'yesterday' | 'now' | 'failed'>('yesterday');
   // the "メール" link in 今日のマスト opens the mail tab of フィード
   const [feedTab, setFeedTab] = useState('sns');
   // fixed base date of the demo (late in the month: the calendar and the streak have records)
@@ -623,11 +694,13 @@ export default function Kokeniwa() {
           </div>
         ),
       },
-      { id: 'feed', label: 'フィード', span: 2, node: <FeedPanel tab={feedTab} onTab={setFeedTab} /> },
+      { id: 'feed', label: 'フィード', span: 2, node: <FeedPanel tab={feedTab} onTab={setFeedTab} onSync={(ok) => setSync(ok ? 'now' : 'failed')} /> },
       { id: 'week', label: '今週', span: 2, node: <WeekPanel /> },
       { id: 'memo', label: '気になるメモ', span: 2, node: <MemoPanel memos={memos} onChange={setMemos} toaster={kkToaster} /> },
       { id: 'subs', label: 'サブスク', span: 2, node: <SubsPanel /> },
       { id: 'body', label: 'からだ', span: 2, node: <BodyPanel /> },
+      // the garden at this hour: a panel like the others (Moss has no decorative Hero)
+      { id: 'garden', label: mode === 'dark' ? '夕暮れの庭' : '今朝の庭', span: 2, node: <GardenPanel mode={mode} /> },
       // closing line: quiet, full width, under the three lanes
       { id: 'quote', label: '今日の格言', span: 6, node: <QuotePanel /> },
     ];
@@ -645,75 +718,75 @@ export default function Kokeniwa() {
     const rest = sorted.filter((i) => i !== tasks);
     rest.splice(rest.findIndex((i) => i.id === 'schedule') + 1, 0, tasks);
     return rest;
-  }, [today, feedTab, habit, day, beds, memos, oneColumn, savedOrder]);
+  }, [today, feedTab, habit, day, beds, memos, oneColumn, savedOrder, mode]);
 
+  const at = (id: string) => (section === id ? ('location' as const) : undefined);
   return (
     <DemoShell theme="moss" mode={mode} motion={mode === 'dark'} title="苔庭の手帳 — Moss のダッシュボード">
       <ToastProvider toaster={kkToaster} label="苔庭の手帳の通知">
-      <div className="kokeniwa">
-        <AppHeader
-          sticky
-          title="苔庭の手帳"
-          subtitle={`${today.getFullYear()}年${md(today)}（${WEEKDAYS[today.getDay()]}）`}
+        <AppShell
+          className="kokeniwa"
+          mainId="top"
           nav={
-            <>
-              <AppHeaderLink href="#top" current={section === 'top' && 'location'}>
-                ホーム
-              </AppHeaderLink>
-              <AppHeaderLink href="#subs" current={section === 'subs' && 'location'}>サブスク</AppHeaderLink>
-              <AppHeaderLink href="#memo" current={section === 'memo' && 'location'}>ノート</AppHeaderLink>
-            </>
-          }
-          tools={
-            <>
-              {/* the label says what a press does (並び替え ⇄ 完了); no aria-pressed */}
-              <Tooltip content={editing ? '並び順を保存して終える' : 'パネルの並び順を変える'} side="bottom">
-                <Button variant="secondary" className="kk-sort" data-on={editing || undefined} onClick={toggleEditing}>
-                  <SortIcon />
-                  {/* shown at every width (no Tooltip on touch) */}
-                  <span className="kk-sort__label">{editing ? '完了' : '並び替え'}</span>
-                </Button>
-              </Tooltip>
-              <ModeToggle storageKey={MODE_KEY} onModeChange={setMode} />
-            </>
-          }
-        />
-        <main className="kokeniwa__main" id="top">
-          {/* the garden at this hour (light = morning, dark = dusk): a strip above the panels; the Theme's Effect over the garden */}
-          <div className="kk-scene">
-            <p className="kk-scene__words">
-              <span className="kk-scene__label">{mode === 'dark' ? '夕暮れの庭' : '今朝の庭'}</span>
-              {mode === 'dark' ? '日が落ち、蛍が低く苔を渡る。' : '雨上がり。葉が開き、先に露が残る。'}
-            </p>
-            <DemoImage
-              scene="mossGarden"
-              fill
-              caption={mode === 'dark' ? '仮の図：日没後の苔庭。苔の葉先で露だけが光る' : '仮の図：雨上がりの苔庭。飛び石のあいだの苔に露が残る'}
-              captionPlacement={oneColumn ? 'below' : 'overlay'}
-              captionPosition="bottom-end"
-              className="kk-scene__image"
+            <NavRail
+              items={[
+                { label: 'ホーム', href: '#top', icon: <HomeIcon />, current: at('top') },
+                { label: '予定', href: '#schedule', icon: <CalendarIcon />, current: at('schedule') },
+                { label: '習慣', href: '#habit', icon: <CheckIcon />, current: at('habit') },
+                { label: 'サブスク', href: '#subs', icon: <RefreshIcon />, badge: subs.length, badgeLabel: `${subs.length}件`, current: at('subs') },
+                { label: 'ノート', href: '#memo', icon: <EditIcon />, badge: memos.length, badgeLabel: `${memos.length}件`, current: at('memo') },
+              ]}
             />
-            {/* the Theme's default Effect (values from the Theme), only over the garden */}
-            <ThemeEffect />
+          }
+          header={
+            <AppHeader
+              sticky
+              title="苔庭の手帳"
+              subtitle={`${today.getFullYear()}年${md(today)}（${WEEKDAYS[today.getDay()]}）`}
+              tools={
+                <>
+                  {/* the label says what a press does (並び替え ⇄ 完了); no aria-pressed */}
+                  <Tooltip content={editing ? '並び順を保存して終える' : 'パネルの並び順を変える'} side="bottom">
+                    <Button variant="secondary" className="kk-sort" data-on={editing || undefined} onClick={toggleEditing}>
+                      <SortIcon />
+                      {/* shown at every width (no Tooltip on touch) */}
+                      <span className="kk-sort__label">{editing ? '完了' : '並び替え'}</span>
+                    </Button>
+                  </Tooltip>
+                  <ModeToggle storageKey={MODE_KEY} onModeChange={setMode} />
+                </>
+              }
+            />
+          }
+          status={
+            <StatusBar label="手帳の状態" end={<span>データと、団体・人物の名前はすべて架空。Nature Fusion Design System のデモ</span>}>
+              <StatusItem label="フィード" tone={sync === 'failed' ? 'warning' : 'success'}>
+                {sync === 'now' ? '今更新した' : sync === 'failed' ? '更新できなかった（昨日 21:40 の時点）' : '昨日 21:40'}
+              </StatusItem>
+              <StatusItem label="パネル">{items.length}</StatusItem>
+              <StatusItem label="週">月曜始まり</StatusItem>
+              <StatusItem label="並び順">このブラウザに保存</StatusItem>
+            </StatusBar>
+          }
+        >
+          <div className="kokeniwa__main">
+            <DashboardGrid
+              key={oneColumn ? gridKey : 'wide'}
+              items={items}
+              // SP: the order comes in through items; a move is saved by onOrderChange
+              storageKey={oneColumn ? undefined : ORDER_KEY}
+              onOrderChange={
+                oneColumn
+                  ? (ids) => {
+                      written.current = JSON.stringify(ids);
+                      storage.set(ORDER_KEY, written.current);
+                    }
+                  : undefined
+              }
+              editing={editing}
+            />
           </div>
-          <DashboardGrid
-            key={oneColumn ? gridKey : 'wide'}
-            items={items}
-            // SP: the order comes in through items; a move is saved by onOrderChange
-            storageKey={oneColumn ? undefined : ORDER_KEY}
-            onOrderChange={
-              oneColumn
-                ? (ids) => {
-                    written.current = JSON.stringify(ids);
-                    storage.set(ORDER_KEY, written.current);
-                  }
-                : undefined
-            }
-            editing={editing}
-          />
-          <p className="kokeniwa__note">データと、団体・人物の名前はすべて架空です。週は月曜始まり（手帳の週の区切り）。並び順はこのブラウザに保存。Nature Fusion Design System のデモ。</p>
-        </main>
-      </div>
+        </AppShell>
       </ToastProvider>
     </DemoShell>
   );

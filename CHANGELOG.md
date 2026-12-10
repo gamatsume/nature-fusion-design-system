@@ -14,6 +14,10 @@
 ## Unreleased
 
 ### 追加
+- Moss 用の部品（ほかの Theme での見た目は保証しない）
+  - [App Shell](/dashboard/app-shell)：ナビ・ヘッダー・本文・状態の行の骨組み
+  - [Nav Rail](/dashboard/nav-rail)：左の縦の帯 / 画面の下の帯のナビ。トークン `--nf-nav-rail-width`（168px）
+  - [Status Bar](/dashboard/status-bar)（`StatusItem`）：細い状態の行
 - Utakata：スクロールに合わせて、語がぼけた塊から結び、上へ溶けて消える一文（[Utakata](/components/utakata)）
   - `blur`・`drift`（既定 = トークン `--nf-utakata-blur` 0.18em・`--nf-utakata-drift` 0.25em）、`appear`・`vanish`（`false` = 消えない）・`stagger`
   - 動きを減らす設定・ページの動きを止める操作・JavaScript なし：くっきり表示のまま止まる
@@ -27,6 +31,8 @@
   - `.nf-page-title`：ページの h1。一覧・人 = pc で display-xl、作品（`data-kind="detail"`）= pc で display-md
 
 ### 変更
+- Moss：Header の既定 = `variant="moss"`（1段の低い帯、44px。ドロワー・全画面メニューなし）、Footer の既定 = `variant="moss"`（細い1行、36px）。`variant="standard"` で今までの作りに戻る
+- Moss：デモ[苔庭の手帳](/demos/kokeniwa)を App Shell・Nav Rail・Status Bar で組み直した。「今朝の庭」の帯は格子の中の Panel に、ページ末の注記は状態の行に移した
 - Section Heading の眉（`eyebrow`）と Anchor Nav の題：大文字と広い字間（`--nf-letter-spacing-wider`）をやめた（オーナーの決定 O-01）
 - Ocean の地の文字色を、青みのない白（gray-98）にした（[Ocean「波頭の泡」](/themes/ocean#obs-ocean-whitecap)）
   - `--nf-color-surface-on-fill`・`surface-container-low`・`surface-container`・`surface-container-high`・`surface-overlay` の `on-fill`：250-95（`surface-container-high` は 250-98）→ gray-98

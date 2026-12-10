@@ -1,0 +1,35 @@
+/* AppShell (Moss only). The slot wrappers are display: contents; their element takes the grid area, so a sticky
+   Header / AppHeader / StatusBar sticks across the whole shell.
+   below 768px: header / main / status / nav (the nav sticks to the bottom of the screen).
+   768px and up: nav on the left (as tall as the screen, sticky); header / main / status on the right (status sticks to the bottom). */
+.nf-app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-areas: 'header' 'main' 'status' 'nav';
+  font-family: var(--nf-font-family-base);
+}
+.nf-app-shell[data-height='viewport'] { min-height: 100dvh; }
+/* in-page links and focused elements stay clear of what sticks to the bottom (2.4.11). Height: AppShell.tsx */
+:root:has(.nf-app-shell[data-height='viewport']) { scroll-padding-bottom: calc(var(--nf-app-shell-bottom, 0px) + var(--nf-space-component-m)); }
+.nf-app-shell__nav,
+.nf-app-shell__header,
+.nf-app-shell__status { display: contents; }
+.nf-app-shell > .nf-app-shell__nav > * { grid-area: nav; position: sticky; bottom: 0; z-index: var(--nf-layer-sticky); }
+.nf-app-shell > .nf-app-shell__header > * { grid-area: header; }
+.nf-app-shell > .nf-app-shell__status > * { grid-area: status; }
+.nf-app-shell__main { grid-area: main; min-width: 0; }
+.nf-app-shell__main:focus { outline: none; }
+
+@media (min-width: 768px) {
+  .nf-app-shell {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 'nav header' 'nav main' 'nav status';
+  }
+  .nf-app-shell > .nf-app-shell__nav > * { top: 0; bottom: auto; align-self: start; height: 100dvh; }
+  .nf-app-shell > .nf-app-shell__status > * { position: sticky; bottom: 0; z-index: var(--nf-layer-sticky); }
+  .nf-app-shell[data-height='auto'] > .nf-app-shell__nav > * { align-self: stretch; height: auto; }
+}
+/* height="auto" (a preview inside a page): nothing sticks to the screen */
+.nf-app-shell[data-height='auto'] > :is(.nf-app-shell__nav, .nf-app-shell__status) > * { position: static; }

@@ -64,6 +64,9 @@
 - [Utakata](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/utakata): スクロールで語が結び、上へ溶けて消える一文。
 - [Motion Pause Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/motion-pause-toggle): ページの動きの一時停止と保存。
 - [App Header](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/app-header): タイトル・ナビ・ツール群の薄いヘッダー。
+- [App Shell](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/app-shell): ナビ・ヘッダー・本文・状態の行の骨組み。
+- [Nav Rail](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/nav-rail): アプリのナビ。左の縦の帯か、画面の下の帯。
+- [Status Bar](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/status-bar): 最終更新・同期・件数を並べる細い行。
 - [Mode Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/mode-toggle): light / dark の切り替えと保存。
 - [Panel](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/panel): 見出し・操作・本文・脚のカード枠。
 - [Dashboard Grid](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/dashboard-grid): 幅 1〜6 の区画を高さを詰めて並べる。

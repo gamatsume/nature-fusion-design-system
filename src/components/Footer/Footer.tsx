@@ -2,9 +2,10 @@ import { cloneElement, useLayoutEffect, useEffect, useRef, useState, type ReactE
 import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
 import './Footer.css';
+import { FooterMoss } from './Footer.moss';
 
-/** standard = container surface. ocean = deep seabed with a wave edge. */
-export type FooterVariant = 'standard' | 'ocean';
+/** standard = container surface. ocean = deep seabed with a wave edge. moss = one thin status row (logo, links, copyright). */
+export type FooterVariant = 'standard' | 'ocean' | 'moss';
 
 /** Below 768px: columns = the link groups side by side as they fit (two at 390px). stack = one column. */
 export type FooterCompactLayout = 'columns' | 'stack';
@@ -72,7 +73,12 @@ const FooterAnchor = ({ link }: { link: FooterLink }) => {
 };
 
 /** Site footer: logo, link groups, copyright. */
-export function Footer({
+export function Footer(props: FooterProps) {
+  const resolved = useThemeVariant('Footer', props.variant, 'standard');
+  return resolved === 'moss' ? <FooterMoss {...props} /> : <FooterSite {...props} />;
+}
+
+function FooterSite({
   variant,
   logo,
   description,

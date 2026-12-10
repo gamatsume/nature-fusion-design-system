@@ -10,9 +10,10 @@ import { CloseIcon, MenuIcon } from '../../icons';
 import { NavigationPlacementContext, type NavigationProps } from '../Navigation';
 import '../_shared/shared.css';
 import './Header.css';
+import { HeaderMoss } from './Header.moss';
 
-/** standard = surface bar. ocean = translucent bar overlapping the Hero below it. */
-export type HeaderVariant = 'standard' | 'ocean';
+/** standard = surface bar. ocean = translucent bar overlapping the Hero below it. moss = one low row (logo, navigation, actions; no drawer or menu). */
+export type HeaderVariant = 'standard' | 'ocean' | 'moss';
 
 /** responsive = navigation in the bar from pc (in the drawer when logo + navigation + actions do not fit one line), in a drawer below pc. always = menu button at every width, full-screen menu. */
 export type HeaderMenu = 'responsive' | 'always';
@@ -63,7 +64,12 @@ const PC_QUERY = `(min-width: ${breakpoints.pc})`;
 const useIsoLayoutEffect = typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
 /** Site header: logo + navigation. The navigation moves into a drawer below pc or when it does not fit the bar, or into a full-screen menu (menu="always"). */
-export function Header({
+export function Header(props: HeaderProps) {
+  const resolved = useThemeVariant('Header', props.variant, 'standard');
+  return resolved === 'moss' ? <HeaderMoss {...props} /> : <HeaderSite {...props} />;
+}
+
+function HeaderSite({
   variant,
   material,
   logo,

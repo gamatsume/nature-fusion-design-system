@@ -1130,6 +1130,9 @@ export const tokens = {
     "menu-button-min-width": "7.75em",
     "menu-button-icon-size": "48px"
   },
+  "nav-rail": {
+    "width": "168px"
+  },
   "prose": {
     "measure": "40rem"
   },
@@ -2856,6 +2859,9 @@ export const vars = {
     "drawer-edge": "var(--nf-header-drawer-edge)",
     "menu-button-min-width": "var(--nf-header-menu-button-min-width)",
     "menu-button-icon-size": "var(--nf-header-menu-button-icon-size)"
+  },
+  "nav-rail": {
+    "width": "var(--nf-nav-rail-width)"
   },
   "prose": {
     "measure": "var(--nf-prose-measure)"

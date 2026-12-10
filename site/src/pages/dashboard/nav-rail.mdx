@@ -1,0 +1,95 @@
+---
+principles: [1, 2]
+from: [/themes/moss, /styles/dimension, /assets/icons]
+aliases: [ナビゲーションレール, サイドナビ, ボトムナビ, タブバー]
+revision: 1
+updated: 2026-12-10
+---
+import { PageHeader, Preview, Usage } from '../../docs';
+import { NavRailSample } from '../../docs/dashboard';
+
+export const code = `
+<NavRail
+  items={[
+    { label: 'ホーム', href: '/', icon: <HomeIcon />, current: true },
+    { label: '予定', href: '/schedule', icon: <CalendarIcon />, badge: 2, badgeLabel: '今日の予定2件' },
+    { label: '習慣', href: '/habit', icon: <CheckIcon /> },
+    { label: 'サブスク', href: '/subs', icon: <RefreshIcon /> },
+    { label: 'ノート', href: '/memo', icon: <EditIcon /> },
+  ]}
+/>
+`;
+
+<PageHeader title="Nav Rail" status="beta" lead="アプリのナビ。左の縦の帯か、画面の下の帯。" />
+
+使える Theme：[Moss](/themes/moss)。ほかの Theme での見た目は保証しない。
+
+<Preview theme="moss" code={code}>
+  <NavRailSample />
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage use={['ダッシュボード・管理画面のページの切り替え（App Shell の `nav`）', '1ページのアプリの節への移動（`current="location"`）']} avoid={['ウェブサイトのナビ（代わりに Header の Navigation）', '6つ以上の行き先（768px 未満の帯に入らない）']} />
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [App Shell](/dashboard/app-shell) | Nav Rail を置く骨組み |
+| [App Header](/dashboard/app-header) | ヘッダーの中の横並びのリンク |
+| [Header](/components/header) | ウェブサイトのナビ |
+
+### 根拠
+
+- 768px 未満の項目は 44 × 44px 以上（WCAG 2.5.8 の 24px より大きい、指で押す帯）。
+
+由来：168px ← [Moss「手元・順に見て回る」](/themes/moss#obs-moss-work) → `--nf-nav-rail-width`
+
+## 使い方
+
+### 置き方
+
+| 幅 | 形 | 項目 |
+|---|---|---|
+| 768px 以上 | 左の縦の帯。幅 `--nf-nav-rail-width`（168px） | 1行 = アイコン・ラベル・件数。高さ `--nf-size-control-m`（タッチ 44px） |
+| 768px 未満 | 画面の下の横の帯。項目で幅を等分 | アイコンの下にラベル、件数はアイコンの右上。高さ 44px。最大5 |
+
+- 現在の項目：本文の色・太字・`--nf-color-primary-fill` の線（縦の帯 = 左端、下の帯 = 上端）。縦の帯は面 `surface-container` も敷く。
+- 固定（縦の帯 = 画面の高さ、下の帯 = 画面の下）は [App Shell](/dashboard/app-shell) が持つ。
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `NavRailItem[]` | — | 項目。768px 未満は5つまで |
+| `aria-label` | `string` | `'メイン'` | `<nav>` の名前 |
+
+### NavRailItem
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | — | ラベル |
+| `href` | `string` | — | リンク先 |
+| `icon` | `ReactNode` | — | ラベルの前（下の帯では上）のアイコン。読み上げない |
+| `badge` | `ReactNode` | — | 件数 |
+| `badgeLabel` | `string` | — | 件数の読み上げ（例：`'未読3件'`）。指定すると `badge` は読み上げない |
+| `current` | `boolean \| 'page' \| 'location'` | — | 現在のページ（`true` = `aria-current="page"`）。1ページの中の節は `'location'` |
+| `render` | `ReactElement` | — | ルーターのリンク（`<RouterLink to="…" />`） |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| ランドマーク | `<nav aria-label>` の中に `<ul>` のリンク | 1.3.1・4.1.2 |
+| 現在の位置 | `aria-current`。線と太字も併用 | 4.1.2・1.4.1 |
+| フォーカスの表示 | 2px の outline（`--nf-color-focus-ring`、内側） | 2.4.7 |
+| 大きさ | 768px 未満 = 44px。768px 以上 = `--nf-size-control-m`（32px）、タッチ 44px | 2.5.8 |
+| アイコン | `aria-hidden`。名前はラベル | 1.1.1 |
+
+| 使う側 | 定義 |
+|---|---|
+| `badgeLabel` | 数字だけでは意味が分からない件数に付ける |
+| `aria-label` | ページにほかの `<nav>` があるときは名前を分ける |
