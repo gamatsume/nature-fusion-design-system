@@ -30,3 +30,9 @@
 @media (prefers-reduced-motion: reduce) {
   .nf-utakata[data-reveal] .nf-utakata__char { animation: none; opacity: 1; filter: none; transform: none; }
 }
+/* print: sharp and still, whatever the screen showed (scroll: the per-word inline styles; once: waiting or clearing) */
+@media print {
+  .nf-utakata { filter: none !important; }
+  .nf-utakata__word,
+  .nf-utakata__char { animation: none !important; opacity: 1 !important; filter: none !important; transform: none !important; }
+}

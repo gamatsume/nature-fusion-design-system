@@ -21,7 +21,7 @@ import { UtakataOnceSample, AsamoyaSample, NijimiSample, MediaEffectSample, Mist
 | [`Kiribare`](#kiribare-霧晴れ) 霧晴れ | 画像（文字 = [Utakata](/components/utakata#一度だけ晴れる) の `play="once"`） | 一度だけ。ぼかしが晴れる | 晴れた姿 |
 | [`Asamoya`](#asamoya-朝靄) 朝靄 | 24px 以上の文字 | 霧の帯が流れ続ける | 帯が止まる |
 | [`Nijimi`](#nijimi-滲み) 滲み | 見出し | 縁の滲みが満ち引きする | 滲みが残り、止まる |
-| [`Kumorigarasu`](#kumorigarasu-曇り硝子) 曇り硝子 | 画像 | なぞった跡が晴れ、また曇る | 曇り直さない。なぞると晴れる |
+| [`Kumorigarasu`](#kumorigarasu-曇り硝子) 曇り硝子 | 装飾の画像だけ | なぞった跡が晴れ、また曇る | 霧なし（晴れた姿） |
 | [`Togasumi`](#togasumi-遠霞) 遠霞 | 画像・Hero | 霞2枚が逆向きに流れる | 霞が止まる |
 | [`Kobo`](#kobo-光芒) 光芒 | 画像・Hero | 光の筋が揺れ、塵が漂う | 静止した1枚 |
 
@@ -77,7 +77,7 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
 | 項目 | 定義 |
 |---|---|
-| 画像（`Media effect="kiribare"`） | 見えたときに一度だけ。ぼかし 22px と霧の層が横へ抜ける。2.6s（`drift-s` ÷ 14）、`swell` の easing |
+| 画像（`Media effect="kiribare"`） | 見えたときに一度だけ。霧の姿（`--nf-kiribare-blur` 22px・`-contrast` 0.6・`-brightness` 1.15・`-scale` 1.05）から晴れ、霧の層が横へ抜ける。2.6s（`drift-s` ÷ 14）、`swell` の easing |
 | 文字 | [Utakata](/components/utakata#一度だけ晴れる) の `play="once"`。1字ずつ、1.8s（`--nf-utakata-once-duration`）、遅れは最大 0.6s |
 | 本文 | 使わない |
 
@@ -123,8 +123,9 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
 | 項目 | 定義 |
 |---|---|
+| 使う画像 | 装飾の画像だけ（Media の `decorative`、または `alt=""` で `label` なし）。ほかの画像では付かない（開発時に警告） |
 | 曇り | Canvas。画像を 1/16 に縮めて戻したぼかし ＋ `effect-veil` 50% ＋ 水滴 220（`scene-glint`、不透明度 8〜30%） |
-| 晴れる | ポインタ・指でなぞった跡。最初に見えたとき、一筆だけ自動で晴れる |
+| 晴れる | ポインタ・指でなぞった跡（Media の root で受ける。Canvas はポインタを受けない）。最初に見えたとき、一筆だけ自動で晴れる |
 | 曇り直す | 約3秒で半分曇る（100ms ごとに 3.2%）。16s で元に戻る |
 | 画像のないとき | ぼかしなし、`effect-veil` 75% ＋ 水滴 |
 | 文字 | 重ねない |
@@ -150,7 +151,7 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 |---|---|
 | 筋 | 7本。色 = `--nf-color-scene-light`、不透明度 10〜24% × `lightGain` × [`--nf-light-ray-strength`](/styles/light#light)（light 0.35 / dark 0.6）。向き = `--nf-light-angle`、揺れ ±0.014rad |
 | 筋の形 | 縁はぼかす（筋の幅に対するガウス分布）。始点から遠いほど広く、薄い（中ほどで最も明るく、端で 5%） |
-| 筋の外の陰 | `--nf-color-surface-on-fill` × [`--nf-light-ray-shade`](/styles/light#light)（light 12% / dark 0）。筋の形に抜く |
+| 筋の外の陰 | `--nf-color-surface-on-fill` × [`--nf-light-ray-shade`](/styles/light#light)（light 12% / dark 0）。上端で 0、高さの 60% から下で最大。筋の形に抜く |
 | 塵 | 90個（Hero 16個）。色 = `--nf-color-scene-glint`。筋の中でだけ光る |
 | 描画 | Canvas（[`particleField`](/effects/particle-field)）。解像度 = devicePixelRatio（上限 2）。タッチ端末でも動く |
 
@@ -172,9 +173,10 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
 | 条件 | 姿 |
 |---|---|
-| `prefers-reduced-motion: reduce` | 霧晴れ = 晴れた姿、朝靄・遠霞 = 止まった霧、滲み = 滲みだけ、光芒 = 静止した1枚、曇り硝子 = 曇り直さない |
+| `prefers-reduced-motion: reduce` | 霧晴れ = 晴れた姿、朝靄・遠霞 = 止まった霧、滲み = 滲みだけ、光芒 = 静止した1枚、曇り硝子 = 霧なし |
 | `<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)） | 同じ。流れはその位置で止まる |
 | スクリプトの前・サーバー | 晴れた姿 |
+| 印刷 | 晴れた姿。霧・霞・光芒・曇り硝子の層と朝靄の帯は出さない |
 
 ## アクセシビリティ
 
@@ -183,12 +185,13 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 | 文字 | 本物の文字のまま（選べる・読み上げられる）。文字の霧晴れ（Utakata）は元の文を読み上げ、分けた文字は `aria-hidden` | 1.3.1 |
 | 霧の濃さ | 朝靄・滲みの最も濃い所で、大きい文字 3:1 以上（全 Theme・Mode × surface の3段。`check:effects`） | 1.4.3 |
 | 画像の層 | 霞・光・曇りは `aria-hidden`。画像の代替テキストはそのまま読まれる | 1.1.1 |
+| 曇り硝子 | 装飾の画像にだけ付く。層はポインタを受けず、下のリンク・操作に届く | 2.1.1 |
 | 動き | 動きを減らす設定で止まる | 2.3.3（AAA） |
 | 一時停止 | `<html data-motion="paused">` で止まる | 2.2.2 |
 | 点滅 | なし | 2.3.1 |
 
 | 使う側 | 定義 |
 |---|---|
-| 曇り硝子 | 意味を持つ画像には使わない（キーボードでは晴らせない） |
+| 曇り硝子 | 装飾の画像だけ（キーボードでは晴らせない） |
 | 文字の大きさ | 朝靄は 24px 以上、滲みは見出しだけ |
 | 一時停止 | 流れ続ける Effect（朝靄・滲み・遠霞・光芒）を置くページに Motion Pause Toggle を置く |

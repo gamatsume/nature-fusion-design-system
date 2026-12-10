@@ -36,7 +36,8 @@ export const ImageEffects: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--nf-space-m)', gridTemplateColumns: 'repeat(auto-fit, minmax(18rem, 1fr))' }}>
       {images.map((e) => (
-        <Media key={e} ratio="16 / 10" effect={e} caption={e} label={`丘の絵（${e}）`}>
+        // kumorigarasu: decorative images only
+        <Media key={e} ratio="16 / 10" effect={e} caption={e} {...(e === 'kumorigarasu' ? { decorative: true } : { label: `丘の絵（${e}）` })}>
           {scene}
         </Media>
       ))}

@@ -32,7 +32,7 @@ export function useMotionStill(): boolean {
  *   'static' = the final look (server, no script, motion stopped, or `enabled` false)
  *   'wait'   = hidden in the fog until it comes into view
  *   'play'   = clearing (CSS animation)
- * Written to `data-reveal` by the caller. Motion stopped while waiting = 'static' at once.
+ * Written to `data-reveal` by the caller. Motion stopped while waiting, or printing (beforeprint) = 'static' at once.
  */
 export function useReveal(ref: RefObject<HTMLElement | null>, enabled = true): 'static' | 'wait' | 'play' {
   const still = useMotionStill();
@@ -50,11 +50,22 @@ export function useReveal(ref: RefObject<HTMLElement | null>, enabled = true): '
     const io = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       io.disconnect();
+      window.removeEventListener('beforeprint', print);
       settled.current = true;
       setState('play');
     });
+    // printing: the final look (the print CSS does the same before React renders)
+    const print = () => {
+      io.disconnect();
+      settled.current = true;
+      setState('static');
+    };
     io.observe(el);
-    return () => io.disconnect();
+    window.addEventListener('beforeprint', print);
+    return () => {
+      io.disconnect();
+      window.removeEventListener('beforeprint', print);
+    };
   }, [ref, enabled, still]);
   return still ? 'static' : state;
 }

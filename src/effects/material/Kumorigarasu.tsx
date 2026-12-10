@@ -28,7 +28,9 @@ const HINT_MS = 1400;
 /**
  * 曇り硝子 (Kumorigarasu): a window fogged by breath over an image. The trail of the pointer (or a finger) clears,
  * then fogs again (about half in 3 s). Canvas: the image shrunk and stretched back (blur) + `--nf-color-effect-veil` 50%
- * + drops (`--nf-color-scene-glint`). Reduced motion / the page's motion pause: no fogging again (the wipe still answers).
+ * + drops (`--nf-color-scene-glint`). Decorative images only: it is cleared by a pointer alone (not by keyboard).
+ * The canvas takes no pointer events; the trail is read on the closest `.nf-media` (else the positioned parent),
+ * so links and controls under it stay reachable. Reduced motion / the page's motion pause: no fog (the clear image).
  * A layer (absolute, fills its positioned parent). The image under it keeps its alternative text.
  */
 export function Kumorigarasu({ src, hint = true, className }: KumorigarasuProps) {
@@ -116,6 +118,8 @@ export function Kumorigarasu({ src, hint = true, className }: KumorigarasuProps)
     const render = () => {
       if (!fog.width) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // motion stopped: no fog at all (the clear image)
+      if (isMotionStill()) return;
       ctx.drawImage(fog, 0, 0);
       ctx.globalCompositeOperation = 'destination-out';
       ctx.drawImage(wipes, 0, 0);
@@ -138,17 +142,7 @@ export function Kumorigarasu({ src, hint = true, className }: KumorigarasuProps)
     // the first stroke: a slow arc across the lower middle
     const hintAt = (u: number): [number, number] => [w * (0.18 + 0.5 * u), h * (0.58 - 0.14 * Math.sin(u * Math.PI))];
     const runHint = (now: number) => {
-      if (hintDone) return;
-      if (isMotionStill()) {
-        let p = hintAt(0);
-        for (let k = 1; k <= 40; k++) {
-          const q = hintAt(k / 40);
-          wipe(p[0], p[1], q[0], q[1]);
-          p = q;
-        }
-        hintDone = true;
-        return;
-      }
+      if (hintDone || isMotionStill()) return;
       if (hintStart < 0) hintStart = now;
       const u = Math.min(1, (now - hintStart) / HINT_MS);
       const q = hintAt(u);
@@ -171,13 +165,16 @@ export function Kumorigarasu({ src, hint = true, className }: KumorigarasuProps)
         wc.globalCompositeOperation = 'source-over';
       }
       render();
-      if (!hintDone || (refogLeft > 0 && !isMotionStill())) frame = requestAnimationFrame(tick);
+      if (!isMotionStill() && (!hintDone || refogLeft > 0)) frame = requestAnimationFrame(tick);
     };
     const wake = () => {
       if (!frame && visible && !document.hidden) frame = requestAnimationFrame(tick);
     };
 
+    // the pointer is read on the Media root (or the parent): the canvas itself takes no pointer events
+    const target: HTMLElement = canvas.closest<HTMLElement>('.nf-media') ?? box;
     const onMove = (e: PointerEvent) => {
+      if (isMotionStill()) return;
       const r = canvas.getBoundingClientRect();
       const x = e.clientX - r.left;
       const y = e.clientY - r.top;
@@ -188,10 +185,10 @@ export function Kumorigarasu({ src, hint = true, className }: KumorigarasuProps)
       wake();
     };
     const onEnd = () => (last = null);
-    canvas.addEventListener('pointermove', onMove);
-    canvas.addEventListener('pointerleave', onEnd);
-    canvas.addEventListener('pointerup', onEnd);
-    canvas.addEventListener('pointercancel', onEnd);
+    target.addEventListener('pointermove', onMove);
+    target.addEventListener('pointerleave', onEnd);
+    target.addEventListener('pointerup', onEnd);
+    target.addEventListener('pointercancel', onEnd);
 
     const ro = new ResizeObserver(() => build());
     ro.observe(box);
@@ -208,7 +205,10 @@ export function Kumorigarasu({ src, hint = true, className }: KumorigarasuProps)
     images.observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
     const scheme = window.matchMedia('(prefers-color-scheme: dark)');
     scheme.addEventListener('change', build);
-    const offStill = subscribeStill(wake);
+    const offStill = subscribeStill(() => {
+      render();
+      wake();
+    });
     document.addEventListener('visibilitychange', wake);
     build();
     wake();
@@ -222,10 +222,10 @@ export function Kumorigarasu({ src, hint = true, className }: KumorigarasuProps)
       offStill();
       document.removeEventListener('visibilitychange', wake);
       img?.removeEventListener('load', build);
-      canvas.removeEventListener('pointermove', onMove);
-      canvas.removeEventListener('pointerleave', onEnd);
-      canvas.removeEventListener('pointerup', onEnd);
-      canvas.removeEventListener('pointercancel', onEnd);
+      target.removeEventListener('pointermove', onMove);
+      target.removeEventListener('pointerleave', onEnd);
+      target.removeEventListener('pointerup', onEnd);
+      target.removeEventListener('pointercancel', onEnd);
     };
   }, [src, hint]);
   return <canvas ref={ref} className={['nf-material-layer', 'nf-kumorigarasu', className].filter(Boolean).join(' ')} aria-hidden="true" />;

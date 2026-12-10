@@ -531,6 +531,10 @@
   --nf-header-drawer-edge: var(--nf-ref-dimension-48);
   --nf-header-menu-button-min-width: 7.75em;
   --nf-header-menu-button-icon-size: var(--nf-ref-dimension-48);
+  --nf-kiribare-blur: 22px;
+  --nf-kiribare-contrast: 0.6;
+  --nf-kiribare-brightness: 1.15;
+  --nf-kiribare-scale: 1.05;
   --nf-prose-measure: 40rem;
   --nf-sheet-width: var(--nf-ref-dimension-400);
   --nf-sheet-edge: var(--nf-ref-dimension-48);

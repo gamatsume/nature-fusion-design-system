@@ -30,6 +30,9 @@
 - 素材の Effect（[素材の Effect](/effects/material)：文字・画像にかける霧・光）。入口 = `@nature-fusion/design-system/effects`
   - 文字：`Asamoya`（朝靄：24px 以上）・`Nijimi`（滲み：見出し）。`as` で要素
   - 画像：`Media` の `effect`（`'kiribare'`・`'kumorigarasu'`・`'togasumi'`・`'kobo'`）。層だけの `Togasumi`・`Kobo`・`Kumorigarasu`
+  - `'kumorigarasu'` は装飾の画像だけ（`decorative`、または `alt=""` で `label` なし）。ほかの画像では付かない
+  - 画像の霧晴れの霧の姿：トークン `--nf-kiribare-blur`（22px）・`-contrast`（0.6）・`-brightness`（1.15）・`-scale`（1.05）
+  - 印刷 = 晴れた姿。霧・霞・光の層は出さない
   - 背景の Effect（`effectCatalog`・`ThemeEffect`・Playground）には入らない
   - 止めたとき（`prefers-reduced-motion`・`<html data-motion="paused">`）= 静止した最後の姿
 - Hero の `variant="mist"`：背景に遠霞と光芒、見出し（`title` が文字列）は Utakata の `play="once"`。`background` なしでも霞と光だけで成り立つ

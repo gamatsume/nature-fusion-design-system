@@ -150,7 +150,7 @@ export function UtakataOnceSample({ text = '霧が晴れて、輪郭が戻る' }
   return (
     <Replay label="一度だけ晴れる文">
       {(k) => (
-        <div key={k} className="doc-mist-text" data-size="l">
+        <div key={k} className="doc-mist-text" data-size="l" data-align="start">
           <Utakata text={text} play="once" style={{ margin: 0 }} />
         </div>
       )}
@@ -180,7 +180,8 @@ export function NijimiSample() {
 
 const imageSamples: Record<ImageEffectName, { kind: SceneKind; seed: number; alt: string }> = {
   kiribare: { kind: 'lake', seed: 11, alt: '霧の晴れた湖と山（仮の図）' },
-  kumorigarasu: { kind: 'lake', seed: 3, alt: '湖と遠い山（仮の図）' },
+  // decorative images only (cleared by pointer alone)
+  kumorigarasu: { kind: 'lake', seed: 3, alt: '' },
   togasumi: { kind: 'ridges', seed: 21, alt: '霞む山並み（仮の図）' },
   kobo: { kind: 'forest', seed: 5, alt: '霧の森（仮の図）' },
 };

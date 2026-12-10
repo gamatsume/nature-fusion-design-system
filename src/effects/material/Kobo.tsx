@@ -34,6 +34,8 @@ interface Ray {
 const RAY_COUNT = 7;
 /** Brightest ray (alpha of scene-light before lightGain and --nf-light-ray-strength). */
 const RAY_ALPHA_MAX = 0.24;
+/** The shade outside the rays (light mode) grows from none at the top to full at this share of the height. */
+const SHADE_FULL = 0.6;
 /** Color stops of the fan of rays (across ±0.42 rad). */
 const FAN_STOPS = 96;
 /** Time of the still frame (s): rays at a settled sway. */
@@ -143,10 +145,14 @@ export function Kobo({ strength = 1, motes = 90, seed = 5, className }: KoboProp
       fc.fillRect(0, 0, w, h);
       fc.globalCompositeOperation = 'source-over';
 
-      // light mode: a shade outside the rays (the rays are cut out of it)
+      // light mode: a shade outside the rays (the rays are cut out of it). None at the top (the sky stays bright),
+      // full from SHADE_FULL of the height down, among the shapes below
       if (shade > 0) {
         ctx.globalAlpha = shade * strength;
-        ctx.fillStyle = f.color('on-surface');
+        const sg = ctx.createLinearGradient(0, 0, 0, h * SHADE_FULL);
+        sg.addColorStop(0, 'rgb(0 0 0 / 0)');
+        sg.addColorStop(1, f.color('on-surface'));
+        ctx.fillStyle = sg;
         ctx.fillRect(0, 0, w, h);
         ctx.globalAlpha = 1;
         ctx.globalCompositeOperation = 'destination-out';

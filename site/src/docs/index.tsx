@@ -955,6 +955,11 @@ const componentTokenUse: Record<string, string> = {
   'sheet-sink-easing': 'Sheet の段の切り替え（半分へ）の緩急。Ocean だけ。ほかの Theme は `surface`',
   'sheet-rise-easing': 'Sheet の段の切り替え（全体へ）の緩急。Ocean だけ。ほかの Theme は `surface`',
   'anchor-nav-width': 'Anchor Nav の縦の目次の幅（pc）',
+  'utakata-once-duration': 'Utakata の `play="once"`：1字が晴れる時間（字ごとの遅れ 最大 0.6s は別）',
+  'kiribare-blur': '画像の霧晴れ（Media の `effect="kiribare"`）：霧の中の画像のぼかし',
+  'kiribare-contrast': '画像の霧晴れ：霧の中の画像のコントラスト',
+  'kiribare-brightness': '画像の霧晴れ：霧の中の画像の明るさ',
+  'kiribare-scale': '画像の霧晴れ：霧の中の画像の拡大。晴れると 1',
 };
 
 /** Component tokens (--nf-<component>-*): sample, token, use, value, source. */
@@ -973,7 +978,7 @@ export function ComponentTokenTable() {
           <code className="doc-name">{breakable(`--nf-${key}`)}</code>,
           <Use>{withCode(componentTokenUse[key] ?? '—')}</Use>,
           px(value),
-          src.startsWith('{') ? <Ref>{refName(src)}</Ref> : <span className="doc-muted">—</span>,
+          String(src).startsWith('{') ? <Ref>{refName(String(src))}</Ref> : <span className="doc-muted">—</span>,
         ];
       })}
     />

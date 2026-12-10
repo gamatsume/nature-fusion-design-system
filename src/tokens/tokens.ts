@@ -1157,6 +1157,12 @@ export const tokens = {
     "menu-button-min-width": "7.75em",
     "menu-button-icon-size": "48px"
   },
+  "kiribare": {
+    "blur": "22px",
+    "contrast": 0.6,
+    "brightness": 1.15,
+    "scale": 1.05
+  },
   "prose": {
     "measure": "40rem"
   },
@@ -2904,6 +2910,12 @@ export const vars = {
     "drawer-edge": "var(--nf-header-drawer-edge)",
     "menu-button-min-width": "var(--nf-header-menu-button-min-width)",
     "menu-button-icon-size": "var(--nf-header-menu-button-icon-size)"
+  },
+  "kiribare": {
+    "blur": "var(--nf-kiribare-blur)",
+    "contrast": "var(--nf-kiribare-contrast)",
+    "brightness": "var(--nf-kiribare-brightness)",
+    "scale": "var(--nf-kiribare-scale)"
   },
   "prose": {
     "measure": "var(--nf-prose-measure)"

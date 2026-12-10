@@ -21,4 +21,5 @@
 .doc-mist-media { width: 100%; }
 .doc-mist-media .doc-mist-replay > .nf-media { width: 100%; }
 .doc-mist-hero { width: 100%; }
-.doc-mist-text .nf-utakata__words { justify-content: center; }
+.doc-mist-text[data-align='start'] { text-align: start; }
+.doc-mist-text[data-align='start'] .nf-utakata__words { justify-content: flex-start; }

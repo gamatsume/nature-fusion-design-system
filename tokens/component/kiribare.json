@@ -1,0 +1,25 @@
+{
+  "$description": "Kiribare on an image (Media effect=\"kiribare\"): the fogged look before the picture clears. Effect strengths (raw values).",
+  "kiribare": {
+    "blur": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$description": "Blur of the picture in the fog."
+    },
+    "contrast": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "Contrast of the picture in the fog (CSS contrast())."
+    },
+    "brightness": {
+      "$type": "number",
+      "$value": 1.15,
+      "$description": "Brightness of the picture in the fog (CSS brightness())."
+    },
+    "scale": {
+      "$type": "number",
+      "$value": 1.05,
+      "$description": "Scale of the picture in the fog: it settles to 1 as it clears."
+    }
+  }
+}
