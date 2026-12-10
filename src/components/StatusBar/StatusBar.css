@@ -37,3 +37,7 @@
 @media (max-width: 767px) {
   .nf-status-bar__item + .nf-status-bar__item { padding-inline-start: 0; border-inline-start: 0; }
 }
+/* forced colors: the dot is a background (forced away); keep it as a filled CanvasText dot */
+@media (forced-colors: active) {
+  .nf-status-bar__item[data-tone] .nf-status-bar__dot { forced-color-adjust: none; background: CanvasText; border: 1px solid CanvasText; box-sizing: border-box; }
+}

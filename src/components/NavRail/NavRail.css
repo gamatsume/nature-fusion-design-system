@@ -104,3 +104,9 @@
     .nf-nav-rail__link { min-height: 44px; }
   }
 }
+
+/* forced colors: the current line and surface are backgrounds (forced away); keep the line in Highlight and frame the item */
+@media (forced-colors: active) {
+  .nf-nav-rail__link[aria-current] { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .nf-nav-rail__link[aria-current]::after { forced-color-adjust: none; background: Highlight; }
+}

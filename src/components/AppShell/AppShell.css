@@ -9,7 +9,20 @@
   grid-template-areas: 'header' 'main' 'status' 'nav';
   font-family: var(--nf-font-family-base);
 }
+.nf-app-shell { position: relative; }
 .nf-app-shell[data-height='viewport'] { min-height: 100dvh; }
+/* skip link: the first stop of the Tab order, shown on focus (the look of Header's skip link), a 44px target */
+.nf-app-shell__skip {
+  position: absolute; left: var(--nf-space-component-l); top: var(--nf-space-component-s); z-index: var(--nf-layer-overlay);
+  box-sizing: border-box; display: inline-flex; align-items: center; min-height: 44px;
+  padding: var(--nf-space-component-s) var(--nf-space-component-l);
+  border-radius: var(--nf-shape-corner-s);
+  background: var(--nf-color-primary-fill); color: var(--nf-color-primary-on-fill);
+  font-size: var(--nf-typescale-label-lg-size); font-weight: var(--nf-typescale-label-lg-weight);
+  translate: 0 -200%;
+}
+.nf-app-shell__skip:focus { translate: 0 0; outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+.nf-app-shell[data-height='viewport'] > .nf-app-shell__skip { position: fixed; }
 /* in-page links and focused elements stay clear of what sticks to the bottom (2.4.11). Height: AppShell.tsx */
 :root:has(.nf-app-shell[data-height='viewport']) { scroll-padding-bottom: calc(var(--nf-app-shell-bottom, 0px) + var(--nf-space-component-m)); }
 .nf-app-shell__nav,
