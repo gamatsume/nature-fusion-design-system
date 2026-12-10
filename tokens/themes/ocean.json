@@ -295,10 +295,6 @@
     },
     "card": {
       "$value": "{radius.24}"
-    },
-    "menu-button": {
-      "$value": "50%",
-      "$description": "An ellipse (a bubble): no corner at all (no sharp boxes in Ocean)."
     }
   }
 }

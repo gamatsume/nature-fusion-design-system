@@ -1,5 +1,5 @@
 /*
- * Tones shared by Alert, Banner and Toast (data-tone): --_tone (edge) / --_tone-icon (icon on --_tone-bg; = --_tone except Stone's error) / --_tone-bg / --_tone-fg.
+ * Tones shared by Alert, Banner and Toast (data-tone): --_tone (edge) / --_tone-icon (icon on --_tone-bg; = --_tone except Mist's error) / --_tone-bg / --_tone-fg.
  * info = secondary (no own role).
  */
 :is(.nf-alert, .nf-banner, .nf-toast) {

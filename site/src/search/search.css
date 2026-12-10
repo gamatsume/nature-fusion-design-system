@@ -35,7 +35,7 @@
   .site-search__trigger {
     width: 44px; height: 44px; margin-left: auto;
     border: var(--nf-size-line-surface) solid var(--site-border); border-radius: var(--nf-shape-menu-button);
-    /* no line (Stone): a ground one step darker instead. The fill is sized by the line: 1px line = 0 wide (none), 0 = full */
+    /* no line (Mist): a ground one step darker instead. The fill is sized by the line: 1px line = 0 wide (none), 0 = full */
     background-image: linear-gradient(var(--nf-color-surface-container-fill) 0 0); background-repeat: no-repeat;
     background-size: var(--site-no-surface-line) 100%;
   }

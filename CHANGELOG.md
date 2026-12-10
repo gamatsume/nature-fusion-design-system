@@ -14,20 +14,20 @@
 ## Unreleased
 
 ### 追加
-- Theme `stone`（[Stone](/themes/stone)：乾いた庭の灰色の石。light / dark）
+- Theme `mist`（[Mist](/themes/mist)：霧に包まれた灰色の庭。light / dark）
   - 色 = 無彩色の gray・white・black だけ。状態 = アイコンの形・文字・濃さで区別
   - 余白 = 全段で、ほかの Theme のいちばん広い値以上。角 4px、Effect なし
   - `outline-variant` = 地とのコントラスト比が light・dark とも約 1.4（light 85・dark 15）
   - 新しいトークン。既定 = 今の値で、Base・Moss・Ocean の見た目は変わらない
-    - 線：`--nf-size-line-surface`・`--nf-size-line-rule`（1px。Stone = 0）
+    - 線：`--nf-size-line-surface`・`--nf-size-line-rule`（1px。Mist = 0）
     - 面：`--nf-color-card-fill`・`--nf-color-outline-disabled`・`--nf-color-*-container-icon`
     - 入力欄：`--nf-size-field-error-icon`（エラー文の記号）・`--nf-size-control-focus-offset`
     - Header・Footer：`--nf-size-header-*`・`--nf-size-footer-link-column-min`
-    - Card：`--nf-size-card-padding`（Stone = 24px）。primitive に `--nf-ref-dimension-96`
-    - Banner：`--nf-size-banner-stack-gap`（縦に並べた間。既定 0、Stone = `space-4xs`）
-    - Calendar：`--nf-size-calendar-error-dot-hole`（error の点の穴。既定 0% = 塗り、Stone = 45% = 輪）
-  - Footer の上と著作権表示の上の線も `--nf-size-line-rule`（Stone = 0）
-- Header の `menuButton`：`'icon'` = メニュー・閉じるボタンをアイコンだけの正方形に（48 × 48px、`--nf-header-menu-button-icon-size`。角 = `--nf-shape-menu-button`、Base・Ocean = 円）
+    - Card：`--nf-size-card-padding`（Mist = 24px）。primitive に `--nf-ref-dimension-96`
+    - Banner：`--nf-size-banner-stack-gap`（縦に並べた間。既定 0、Mist = `space-4xs`）
+    - Calendar：`--nf-size-calendar-error-dot-hole`（error の点の穴。既定 0% = 塗り、Mist = 45% = 輪）
+  - Footer の上と著作権表示の上の線も `--nf-size-line-rule`（Mist = 0）
+- Header の `menuButton`：`'icon'` = メニュー・閉じるボタンをアイコンだけの正方形に（48 × 48px、`--nf-header-menu-button-icon-size`。角 = `--nf-shape-menu-button`）
   - 名前 = `aria-label`（`menuLabel`・`closeLabel`）。`menu="always"` の閉じるボタンはメニューボタンと同じ位置・同じ大きさ
   - 既定 = `'label'`（今までの「≡ メニュー」）。見た目の変更なし
 - Card の `variant="plain"`：枠線・面・影なし。余白と並び（画像 → 分類 → 見出し → 本文）でまとめる
@@ -219,6 +219,20 @@
 - トークンの値の中の参照：`color-mix(in oklab, {color.surface.fill} 72%, transparent)` のように、CSS の値の中に `{参照}` を書ける
 
 ### 変更
+- Theme `stone` の名前を `mist` に変えた（2026-12-08 にサイトへ出した名前。`data-theme="stone"` と `stoneTheme` は使えない）
+  - 由来を「霧に包まれた庭」に書き直した。トークンの値は変えていない
+  - サイトの `/themes/stone` は `/themes/mist` へ転送する
+- Panel：枠の太さ = `--nf-size-line-surface`、footer の上の線 = `--nf-size-line-rule`
+  - Mist では枠と footer の線が消える。Base・Moss・Ocean の見た目は変わらない
+- サイトの版の番号：トップと About は package.json の `version` を読む
+- `--nf-shape-menu-button` = `corner-m`（Base 12px・Ocean 16px・Moss 6px・Mist 4px）。Header のメニュー・閉じるボタンと、サイトのヘッダーのメニュー・検索のボタンが角丸の四角になる
+  - Ocean の上書き（50%）は消した
+- サイトのトップの「構造」の一覧
+  - 説明を短くした（例：Style =「色・文字・形・動き」、Components =「画面の部品」、Demos =「サイトの見本」）
+  - SP（767px 以下）：行の上下の余白を1段ずつ広げた（Base 12px → 24・32px。広い Theme（Mist）は Base の値で止める）
+  - SP の見本を幅 control-s × 8/3（Base 96px）の1列にそろえた
+    - Effect の帯はこの幅いっぱいに、色の丸・Demos の箱は等しい間で並べる。ロゴの文字は2行
+- サイトのトップの注：「React と Base UI で作り、…」の行を消した。状態の行は Beta の印と版だけにした
 - サイトのトップの「構造」の整列（題・線・ラベル・説明・見本・矢印を左右の2本の線に）
   - 1023px 以下 = SP の組み方。1280px から、トップのヘッダーを構造の列に揃える
   - 題・リード・注・ロゴ・ラベルの頭の字の左の余白を打ち消す
@@ -244,11 +258,11 @@
   - Card：見出しと本文を文節で折り返す（`word-break: auto-phrase`）
     - 見出し = `text-wrap: pretty`、本文 = `balance`（文末の1〜2字を残さない）
   - Themes の「並べて見る」：40rem 以上は 2 × 2。各見本の上に Theme の名前
-    - 本文の見本は文節で折り返し、行の長さを揃える。Effect のない Stone の情景は、石が一つと札
+    - 本文の見本は文節で折り返し、行の長さを揃える。Effect のない Mist の情景は、石が一つと札
   - サイト：Banner の tone の見本の順 = error・warning・info・success
   - サイト：Header の見本の本文を `--nf-grid-margin` に揃えた（全 Theme）
   - サイト：トップの Demos の見本は狭い行（16.9em 以下）で3枚
-    - Ocean の 1280px は Stone を足す前と同じ3枚
+    - Ocean の 1280px は Mist を足す前と同じ3枚
   - Field.Error：エラー文の頭に記号の要素（`--nf-size-field-error-icon`）
     - 対象 = TextField・Textarea・Select・Checkbox
     - Base・Moss・Ocean = 幅 0 で、見た目は同じ
@@ -258,14 +272,14 @@
   - Do / Don't：見出しの前に ✓ と ✕ のアイコン（色だけで分けない）
   - サイト：メニュー（ドロワー）の Theme の切り替えを 2 × 2 に（4つが画面に入る）
   - サイト：ヘッダーの余白と本文の横の余白（`--site-main-pad`）に Base の値の上限。Base・Moss・Ocean の値は同じ
-  - サイト：Themes の概要の表の順を、「並べて見る」と同じ Base・Ocean・Moss・Stone に
+  - サイト：Themes の概要の表の順を、「並べて見る」と同じ Base・Ocean・Moss・Mist に
   - サイト：トップの SP（767px 以下）の横の余白は 24px まで。360px 未満は Footer の余白も 24px
   - サイト：メニューの Theme の 2 × 2 の外の角 = ボタンの半径＋内側の余白＋線（モードの切り替えと同じ）
   - サイト：Logo の「準備中」の箱の角 = `--nf-shape-card`（Moss・Ocean の角も変わる）
   - サイト：部品のページの「使いどころ」の「使わない」の頭を ✕ のアイコンに
   - サイト：ヘッダーのバーで、いま見ている節を「その他」へ送らずに残す
   - サイト：表示の切り替えの「動き」のラベルを、テーマ・モードと同じく切り替えの行の中央に
-- サイトの Stone の見た目
+- サイトの Mist の見た目
   - ヘッダーの検索・メニューのボタンを線の代わりに地（`surface-container`）で示す
   - Theme のページの見本（Hero の言葉、6枚のカード、カードごとに違う6つの絵）
   - トップの線をなくし、地の濃さで分ける（行の高さは同じ）

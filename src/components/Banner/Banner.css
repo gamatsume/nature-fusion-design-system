@@ -16,7 +16,7 @@
 @starting-style {
   .nf-banner[data-entering] { opacity: 0; translate: 0 calc(-1 * var(--nf-motion-surface-distance)); grid-template-rows: 0fr; }
 }
-/* stacked: apart by banner-stack-gap (0 by default: the line-rule parts them; Stone has no line, so a gap) */
+/* stacked: apart by banner-stack-gap (0 by default: the line-rule parts them; Mist has no line, so a gap) */
 .nf-banner + .nf-banner { margin-block-start: var(--nf-size-banner-stack-gap); }
 .nf-banner[data-ending-style] {
   opacity: 0; translate: 0 calc(-1 * var(--nf-motion-settle-distance)); grid-template-rows: 0fr;

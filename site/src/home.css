@@ -9,7 +9,7 @@
  * （「自」0.163em・「D」「R」0.114em・「溶」0.038em・ロゴの「N」0.083em。Montserrat / Noto Sans JP の墨を測った値）。
  * 層のラベルの頭の字も同じ（「P」「I」「E」「D」0.094em・「C」「G」0.044em・「S」0.035em。「T」「A」は 0.1px 以下で打ち消さない）。
  * 層の見本を隠す幅 14em（文字が大きいとき。100% の最小 15.6em と、重なる最大 13.4em の間）。
- * Demos の見本を3枚にする幅 16.9em（Ocean 320 の 17em と、Stone 1280 の 16.8em の間）。層の間と見本の上限 = control-s の 2/3・10/9・2/9。
+ * Demos の見本を3枚にする幅 16.9em（Ocean 320 の 17em と、Mist 1280 の 16.8em の間）。層の間と見本の上限 = control-s の 2/3・10/9・2/9。
  * 1024 以上で層の行を2段に戻す幅 36em（4列が崩れた最大 29.4em と、100% の最小 47.6em の間）
  */
 .home {
@@ -45,19 +45,19 @@
   /*
    * the layers' column gap and the samples' pieces: the Theme's step, capped by a fixed share of control-s
    * (2/3 = 24px, 10/9 = 40px, 2/9 = 8px with control-s 36). Base / Ocean / Moss stay on their own step (all under
-   * the cap); a wide Theme (Stone) stops at the cap, so the samples keep Base's size and the label its room
+   * the cap); a wide Theme (Mist) stops at the cap, so the samples keep Base's size and the label its room
    */
   --home-gap: min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 2 / 3));
   /* the arrow's column: one letter of the rows (body-md) */
   --home-arrow-w: var(--nf-typescale-body-md-size);
 }
 .site:has(.home) .site-header { padding-inline: var(--home-margin); }
-/* SP: the side margin stops at Ocean's (control-s × 2/3 = 24px; Base 20 / Moss 12 / Ocean 24 stay as they are), so a wide Theme (Stone)
+/* SP: the side margin stops at Ocean's (control-s × 2/3 = 24px; Base 20 / Moss 12 / Ocean 24 stay as they are), so a wide Theme (Mist)
    puts the logo, the text and the footer (--site-main-pad, 24px) on one line */
 @media (max-width: 767px) {
   .site:has(.home) { --home-margin: max(min(var(--nf-grid-margin), calc(var(--nf-size-control-s) * 2 / 3)), 4vw); }
 }
-/* 320–359: the header's side margin stops at Ocean's (control-s × 2/3 = 24px): a wide Theme (Stone) keeps the whole logo in the header */
+/* 320–359: the header's side margin stops at Ocean's (control-s × 2/3 = 24px): a wide Theme (Mist) keeps the whole logo in the header */
 @media (max-width: 359px) {
   .site:has(.home) .site-header { padding-inline: max(min(var(--nf-grid-margin), calc(var(--nf-size-control-s) * 2 / 3)), 4vw); }
   /* the footer on the page's line (control-s × 2/3; elsewhere under 360 it follows the site header's 20px) */
@@ -118,9 +118,8 @@
 .home-scene__title span:nth-child(1) { margin-inline-start: -0.163em; }
 .home-scene__title span:nth-child(2) { margin-inline-start: -0.114em; }
 .home-scene__title span:nth-child(3) { margin-inline-start: -0.038em; }
-/* the lead starts with the same letter (自); the note with R (0.114em); the logo of the header with N (0.083em) */
+/* the lead starts with the same letter (自); the logo of the header with N (0.083em) */
 .home-scene__text .home-scene__lead { text-indent: -0.163em; }
-.home-scene__text .home-scene__note { text-indent: -0.114em; }
 .site:has(.home) .site-logo { margin-inline-start: -0.083em; }
 /* what it is, and where to start */
 .home-scene__text .home-scene__lead {
@@ -134,8 +133,8 @@
   margin-top: var(--nf-space-2xs);
   color: var(--site-muted); font-size: var(--nf-typescale-body-sm-size);
 }
-/* the status under the note (one group of small print): the Beta mark's line on the left line */
-.home-scene__text .home-scene__status { margin-top: var(--nf-space-3xs); text-indent: 0; }
+/* the status (the only note): the Beta mark's line on the left line */
+.home-scene__text .home-scene__status { text-indent: 0; }
 /*
  * the lead and the note break only between phrases (<wbr> in Home.tsx, spaces, after punctuation).
  * The body text of the page (the lead, the note, the descriptions of the layers) in proportional kana and middle dots
@@ -190,7 +189,7 @@
  */
 .home-structure__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--nf-space-2xs); }
 .home-structure__line {
-  /* a Theme without rules (Stone, line-rule 0): no line; the heading stays where it was */
+  /* a Theme without rules (Mist, line-rule 0): no line; the heading stays where it was */
   flex: none; width: var(--nf-size-line-rule);
   height: calc(var(--nf-space-2xl) + var(--nf-space-s));
   margin-top: calc(-1 * var(--nf-space-2xl));
@@ -215,12 +214,12 @@
     color-mix(in oklab, var(--nf-color-scene-light) calc((6 - var(--home-layer)) * 4%), var(--scene-ground)),
     var(--nf-color-scene-earth) calc(var(--home-layer) * 8%)
   );
-  /* a Theme without rules (Stone, line-rule 0): no line; the layers part by their ground alone. The padding takes the line's
+  /* a Theme without rules (Mist, line-rule 0): no line; the layers part by their ground alone. The padding takes the line's
      1px back, so every row keeps its height and its place */
   border-top: var(--nf-size-line-rule) solid color-mix(in srgb, var(--site-border) 70%, transparent);
   padding-top: calc(1px - var(--nf-size-line-rule));
 }
-/* the lit top edge of the first layer: 1px with the rules; none in a Theme without rules (Stone, line-rule 0 = no offset, no edge) */
+/* the lit top edge of the first layer: 1px with the rules; none in a Theme without rules (Mist, line-rule 0 = no offset, no edge) */
 .home-layer:first-child { box-shadow: inset 0 var(--nf-size-line-rule) 0 color-mix(in oklab, var(--nf-color-scene-light) 70%, var(--site-surface)); }
 .home-layer:last-child {
   border-bottom: var(--nf-size-line-rule) solid color-mix(in srgb, var(--site-border) 70%, transparent);
@@ -265,12 +264,6 @@
   height: var(--home-frame);
 }
 .home-layer__sample > * { flex: none; }
-/* SP: the Demos tiles stop at Base's / Ocean's 32px (control-s × 8/9; Moss stays under it), so four still clear the label on the
-   24px margin in a wide Theme (Stone) */
-@media (max-width: 767px) {
-  .home-layer__sample { --home-tile-w: min(var(--nf-space-s), calc(var(--nf-size-control-s) * 8 / 9)); }
-}
-
 .home-layer__arrow {
   grid-column: 3; grid-row: 1; text-align: end;
   color: var(--site-muted);
@@ -302,7 +295,7 @@
 /* Demos / Assets up to 1279: one under the other, with the same rule between them as between the rows */
 .home-layer__inner > .home-layer__link + .home-layer__link {
   margin-inline: calc(-1 * var(--home-margin)); padding-inline: var(--home-margin);
-  /* Stone (line-rule 0): no rule (its 1px kept as a margin); Assets takes the next layer's ground instead (--site-no-rule-line: 0 = no fill) */
+  /* Mist (line-rule 0): no rule (its 1px kept as a margin); Assets takes the next layer's ground instead (--site-no-rule-line: 0 = no fill) */
   border-top: var(--nf-size-line-rule) solid color-mix(in srgb, var(--site-border) 70%, transparent);
   margin-top: calc(1px - var(--nf-size-line-rule));
   background-image: linear-gradient(
@@ -433,7 +426,7 @@
 .home-apart {
   list-style: none;
   margin: var(--nf-space-s) 0 0; padding: 0;
-  /* Stone (line-rule 0): no dashed rules; the padding keeps their 1px, so the rows stay where they are */
+  /* Mist (line-rule 0): no dashed rules; the padding keeps their 1px, so the rows stay where they are */
   border-block: var(--nf-size-line-rule) dashed var(--site-border);
   padding-block: calc(1px - var(--nf-size-line-rule));
 }
@@ -441,3 +434,30 @@
 /* the Beta badge stays in the label column */
 .home-layer__label { min-width: 0; }
 .home-layer__label .site-sections__beta { white-space: nowrap; }
+
+/*
+ * SP: room between the rows (one step more above and below than tablet; the label row and its description one step apart),
+ * and one sample column: every sample starts on one line (--home-sample-sp-w = control-s × 8/3 = 96px) and fills it —
+ * the Effect takes its width, Aa and the Button keep theirs (so they stay apart), the marks (icons, chips, tiles) spread across it.
+ * The room stops at Base's (control-s × 1/3, 2/3, 8/9 = 12, 24, 32px): a wide Theme (Mist) keeps Base's density
+ */
+@media (max-width: 767px) {
+  .home-layer__link {
+    --home-sample-sp-w: calc(var(--nf-size-control-s) * 8 / 3);
+    grid-template-columns: minmax(0, 1fr) var(--home-sample-sp-w) var(--home-arrow-w);
+    row-gap: min(var(--nf-space-3xs), calc(var(--nf-size-control-s) / 3));
+    padding-block: min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 2 / 3)) min(var(--nf-space-s), calc(var(--nf-size-control-s) * 8 / 9));
+  }
+  .home-layer__sample { justify-content: flex-start; width: var(--home-sample-sp-w); }
+  .home-layer__sample:has(> .home-sample__chip, > .home-sample__sky) { justify-content: space-between; }
+  .home-layer__sample > .home-sample__effect { flex: 1 1 0; width: auto; min-width: 0; }
+  .home-sample__icons { flex: 1 1 0; justify-content: space-between; }
+  .home-sample__chip + .home-sample__chip { margin-inline-start: 0; }
+  /* four chips / tiles and their three gaps fill the column exactly */
+  .home-layer__sample {
+    --home-tile-w: calc((var(--home-sample-sp-w) - 3 * min(var(--nf-space-3xs), calc(var(--nf-size-control-s) * 2 / 9))) / 4);
+    --home-chip: min(var(--home-gap), var(--home-tile-w));
+  }
+  /* the wordmark on two lines, so the logo fits the column */
+  .home-sample__wordmark { display: flex; flex-direction: column; line-height: 1.1; }
+}

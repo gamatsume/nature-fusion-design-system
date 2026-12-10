@@ -344,7 +344,7 @@ rounded:
     value: "24px"
   menu-button:
     var: "--nf-shape-menu-button"
-    value: "50%"
+    value: "16px"
 spacing:
   4xs:
     var: "--nf-space-4xs"

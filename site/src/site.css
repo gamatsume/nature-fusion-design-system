@@ -15,7 +15,7 @@
   --site-header-h: 64px;
   /* the body's side padding (.site-main, the footer, the Playground's bleed): space-xs, stopping at Base's (control-s × 2/3 = 24px; Moss / Ocean stay under it) */
   --site-main-pad: min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 2 / 3));
-  /* "no line" switches: a length that is 0 while the Theme draws the line and very large when it draws none (Stone: line-* = 0).
+  /* "no line" switches: a length that is 0 while the Theme draws the line and very large when it draws none (Mist: line-* = 0).
      They assume line-surface / line-rule is 0 or at least 1px (as in every Theme's tokens): a line between 0 and 1px would read as "none".
      Used as background-size (a fill in place of the line), and inside min() for a radius or padding that only the fill needs */
   --site-no-surface-line: max(0px, (1px - var(--nf-size-line-surface)) * 10000);
@@ -73,7 +73,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   /* above sticky component headers inside previews (z-index 40) */
   position: sticky; top: 0; z-index: 60;
   /* gap and side padding stop at Base's (control-s × 10/9 = 40px, × 2/3 = 24px; Moss / Ocean stay under them):
-     a wide Theme (Stone) keeps Base's room for the section links */
+     a wide Theme (Mist) keeps Base's room for the section links */
   display: flex; align-items: center; gap: min(var(--nf-space-s), calc(var(--nf-size-control-s) * 10 / 9));
   height: var(--site-header-h);
   padding: 0 min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 2 / 3));
@@ -168,7 +168,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   display: flex; flex-shrink: 0; gap: var(--nf-space-component-xs);
   padding: var(--nf-space-component-xs);
   border: 1px solid var(--site-border); border-radius: var(--nf-shape-corner-full);
-  /* a Theme without outlines (Stone, line-surface 0): no line; the group is one step off the surface it sits on (container-low:
+  /* a Theme without outlines (Mist, line-surface 0): no line; the group is one step off the surface it sits on (container-low:
      between the surface and the selected fill in light and dark; 1px line = no fill) */
   border-width: var(--nf-size-line-surface);
   background-image: linear-gradient(var(--nf-color-surface-container-low-fill) 0 0); background-repeat: no-repeat;
@@ -271,7 +271,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 .site-main {
   flex: 1; min-width: 0;
-  /* the side padding stops at Base's (control-s × 2/3 = 24px; Moss / Ocean stay under it): the docs column keeps Base's width in a wide Theme (Stone) */
+  /* the side padding stops at Base's (control-s × 2/3 = 24px; Moss / Ocean stay under it): the docs column keeps Base's width in a wide Theme (Mist) */
   padding: var(--nf-space-s) var(--site-main-pad) var(--nf-space-xl);
 }
 .site-main:focus { outline: none; }
@@ -329,7 +329,7 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .doc-prose .doc-status { word-break: auto-phrase; text-wrap: pretty; }
 .site-footer {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-3xs) var(--nf-space-xs);
-  /* the side padding stops where .site-main's does (Base's 24px), so the footer's text starts on the body's line in a wide Theme (Stone) */
+  /* the side padding stops where .site-main's does (Base's 24px), so the footer's text starts on the body's line in a wide Theme (Mist) */
   padding: var(--nf-space-xs) var(--site-main-pad); border-top: 1px solid var(--site-border);
   color: var(--site-muted); font-size: var(--nf-typescale-label-sm-size);
 }
@@ -388,13 +388,13 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
     display: block; flex-shrink: 0; margin-left: auto; font: inherit; font-size: var(--nf-typescale-body-sm-size);
     padding: var(--nf-space-4xs) var(--nf-space-2xs); border: var(--nf-size-line-surface) solid var(--site-border);
     border-radius: var(--nf-shape-menu-button); background: var(--site-surface); color: var(--site-text);
-    /* no line (Stone): the button is told by a ground one step darker (search.css: the same) */
+    /* no line (Mist): the button is told by a ground one step darker (search.css: the same) */
     background-image: linear-gradient(var(--nf-color-surface-container-fill) 0 0); background-repeat: no-repeat;
     background-size: var(--site-no-surface-line) 100%;
   }
   .site-sections {
     display: none; position: absolute; top: var(--site-header-h); left: 0; right: 0;
-    flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: var(--nf-space-2xs) var(--site-main-pad); /* the sides: the header's and the body's line (Stone: Base's 24px, 20px under 360) */
+    flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: var(--nf-space-2xs) var(--site-main-pad); /* the sides: the header's and the body's line (Mist: Base's 24px, 20px under 360) */
     background: var(--site-surface); border-bottom: 1px solid var(--site-border);
     max-height: calc(100vh - var(--site-header-h)); overflow-y: auto;
   }
@@ -429,7 +429,7 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   .site-logo { font-size: var(--nf-typescale-body-md-size); }
 }
 /* 320–359: logo, search and menu fit on one line without a sideways scroll. The steps stop at Base's
-   (control-s × 5/9 = 20px, × 4/9 = 16px, × 1/3 = 12px, × 1/9 = 4px; Moss / Ocean stay under them): a wide Theme (Stone) keeps the whole logo */
+   (control-s × 5/9 = 20px, × 4/9 = 16px, × 1/3 = 12px, × 1/9 = 4px; Moss / Ocean stay under them): a wide Theme (Mist) keeps the whole logo */
 @media (max-width: 359px) {
   .site-header {
     gap: min(var(--nf-space-component-l), calc(var(--nf-size-control-s) * 4 / 9));
@@ -592,7 +592,7 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   border-left: var(--nf-size-line-rule) solid var(--site-border); color: var(--site-muted);
   font-size: max(var(--nf-typescale-body-sm-size), var(--site-doc-step-down)); line-height: var(--nf-typescale-body-sm-line-height);
 }
-/* a Theme without rules (Stone, line-rule 0): the block is one step of the ground instead of the line (1px rule = no fill) */
+/* a Theme without rules (Mist, line-rule 0): the block is one step of the ground instead of the line (1px rule = no fill) */
 :is(.doc-heading-row:has(> h2#原則) + ul, .doc-observation) {
   background-image: linear-gradient(var(--nf-color-surface-container-fill) 0 0); background-repeat: no-repeat;
   background-size: var(--site-no-rule-line) 100%;
@@ -617,7 +617,7 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .doc-coming-soon {
   border: var(--nf-size-line-rule) dashed var(--site-border); border-radius: var(--nf-shape-card);
   padding: var(--nf-space-xs); background: var(--site-surface); color: var(--site-muted);
-  /* a Theme without rules (Stone): no dashed edge; the box is one step of the ground (1px rule = no fill) */
+  /* a Theme without rules (Mist): no dashed edge; the box is one step of the ground (1px rule = no fill) */
   background-image: linear-gradient(var(--nf-color-surface-container-fill) 0 0); background-repeat: no-repeat;
   background-size: var(--site-no-rule-line) 100%;
 }
@@ -630,10 +630,10 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 /* samples 12px apart or more (Moss space-2xs = 8: Panels stacked in a sample stay apart, density floor D1) */
 .doc-preview__stage {
   display: flex; flex-wrap: wrap; align-items: center; gap: max(var(--nf-space-2xs), 12px);
-  /* the padding stops at Base's (control-s × 10/9 = 40px; Moss stays under it): a wide Theme (Stone) keeps Base's sample width */
+  /* the padding stops at Base's (control-s × 10/9 = 40px; Moss stays under it): a wide Theme (Mist) keeps Base's sample width */
   padding: min(var(--nf-space-s), calc(var(--nf-size-control-s) * 10 / 9)); background: var(--site-surface);
 }
-/* SP: a Theme with wider control padding than Base's 16px (Stone 20px) gives the stage's sides back twice the excess, so a field's text keeps
+/* SP: a Theme with wider control padding than Base's 16px (Mist 20px) gives the stage's sides back twice the excess, so a field's text keeps
    Base's width. Base / Moss / Ocean: max(0, …) = 0 */
 @media (max-width: 479px) {
   .doc-preview__stage:not([data-flush]) {
@@ -656,7 +656,7 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   line-height: max(var(--nf-typescale-body-sm-line-height), 1.6);
 }
 .doc-table th, .doc-table td {
-  /* the inline padding stops at Base's (control-s / 3 = 12px; Moss stays under it): a wide Theme (Stone) keeps its tables in the column */
+  /* the inline padding stops at Base's (control-s / 3 = 12px; Moss stays under it): a wide Theme (Mist) keeps its tables in the column */
   text-align: left; padding: max(var(--nf-space-3xs), var(--site-doc-table-pad)) max(min(var(--nf-space-component-m), calc(var(--nf-size-control-s) / 3)), var(--site-doc-table-pad));
   border-bottom: 1px solid var(--site-border); white-space: nowrap;
 }
@@ -1015,7 +1015,7 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 /* a sample card's title with <wbr> (samples.tsx, |) breaks only there, so 「する」 is never left alone on a line */
 .doc-card-grid .nf-card__title:has(wbr) { word-break: keep-all; overflow-wrap: anywhere; }
 .doc-card-grid {
-  /* gaps stop at Base's (control-s × 4/9 = 16px, × 2/3 = 24px): three 220px columns from 1280 in a wide Theme (Stone) too */
+  /* gaps stop at Base's (control-s × 4/9 = 16px, × 2/3 = 24px): three 220px columns from 1280 in a wide Theme (Mist) too */
   display: grid; gap: min(var(--nf-space-2xs), calc(var(--nf-size-control-s) * 4 / 9)); width: 100%;
   grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
 }

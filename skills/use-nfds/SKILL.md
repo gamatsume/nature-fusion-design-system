@@ -1,6 +1,6 @@
 ---
 name: use-nfds
-description: Nature Fusion Design System（@nature-fusion/design-system）を使う側のリポジトリで、画面・部品・CSS を書くときの手順。NFDS の部品・トークン・Theme（base / moss / ocean / stone）・Effect を使う画面を作る・直す・見直すときに使う。
+description: Nature Fusion Design System（@nature-fusion/design-system）を使う側のリポジトリで、画面・部品・CSS を書くときの手順。NFDS の部品・トークン・Theme（base / moss / ocean / mist）・Effect を使う画面を作る・直す・見直すときに使う。
 ---
 
 # NFDS を使う

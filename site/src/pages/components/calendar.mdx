@@ -261,7 +261,7 @@ const [month, setMonth] = useState(today);
 | キーボード | Tab で1か所、矢印・PageUp / PageDown・Home / End（「キーボード」の表） | 2.1.1 |
 | 月の変化 | 月の名前 = `aria-live="polite"`。期間の開始日を選んだあと「終了日を選ぶ」を読み上げ | 4.1.3 |
 | フォーカスの表示 | 丸の外に 2px の outline（`--nf-color-focus-ring`） | 2.4.7 |
-| 予定の印 | 色だけでなく点の数・名前の件数と題。`legend` があれば、名前に凡例の名前ごとの件数。error の点は Theme で輪にできる（`--nf-size-calendar-error-dot-hole`。Stone = 輪） | 1.4.1 |
+| 予定の印 | 色だけでなく点の数・名前の件数と題。`legend` があれば、名前に凡例の名前ごとの件数。error の点は Theme で輪にできる（`--nf-size-calendar-error-dot-hole`。Mist = 輪） | 1.4.1 |
 | 文字の大きさ | 数字・件数は rem。root の文字の大きさ 20px・200% のズームで、件数は丸の外にはみ出さない（収まらない丸では点に変わり、件数は日の名前で伝わる） | 1.4.4 |
 | 大きさ | 日の当たり判定 = 列の幅 × 丸の高さ（24px 以上）。`pointer: coarse` では高さ 44px、月の送りは 44px 四方。幅 44px 未満は 2.5.8 の間隔の例外（マスは重ならない） | 2.5.8 |
 | 動き | 月の変化の動きは `prefers-reduced-motion`・動きの一時停止でなし | 2.3.3 |

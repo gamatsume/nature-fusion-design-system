@@ -39,7 +39,7 @@ const preview: Preview = {
           { value: 'base', title: 'Base' },
           { value: 'moss', title: 'Moss' },
           { value: 'ocean', title: 'Ocean (dark)' },
-          { value: 'stone', title: 'Stone' },
+          { value: 'mist', title: 'Mist' },
         ],
         dynamicTitle: true,
       },

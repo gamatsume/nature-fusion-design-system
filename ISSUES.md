@@ -27,9 +27,10 @@ FB ラリーの積み残し（上限打ち切り・未対応の提案）。解�
 | H-ZOOM-01 | サイトのヘッダーの検索・表示の切り替えのアイコン | ユーザー（仕上げ） | 文字 200% でも 20×20px のままで、大きくなった文字とちぐはぐに見える（`site/src/search/SiteSearch.tsx`・`site/src/Appearance.tsx` の `size={20}` で固定） | em か lh で指定し、文字の大きさについてくるようにする |
 | H-ZOOM-02 | トップの「構造」の Style の見本「Aa」（moss） | 制作役（仕上げ） | 文字 200% のとき、字の墨が箱の外へ 1.2px 出る。`line-height: 1` にすると文字 100% で字が 0.9px 動くので見送った | moss の control-s を大きくするか、大きな文字のときだけ行の高さを変える |
 | H-WRAP-01 | トップの「構造」の説明の折り返し | 審査員（仕上げ） | `word-break: auto-phrase` で文節で折る。幅 320・文字 200%・base で、Components の説明が「サイト用・／ダッシュボード用／の部品」と折れ、行が「の」で始まる。auto-phrase は Chrome だけで効き、Safari・Firefox では「部／品」のように1字だけ落ちる見込み（実物は見ていない） | 説明も、リード・注と同じく `keep-all` と `<wbr>` で切れ目を指定する（説明の文は `site/src/nav.ts`） |
-| H-STONE-01 | Header の見本のロゴ（Stone の 320・375） | アートディレクター（見送り） | 見本の枠の中で、ロゴが省略される（320 で 68/155、375 で 123/155。Base も 320 で 96/155）。Stone の余白を詰めると、ロゴと本文の線がずれ、「余白は全段で Base 以上」にも例外が増える | 実際のページのヘッダー（サイトと Demos）では省略を出さないこと。見本の枠の中だけの省略なら許容 |
-| H-STONE-02 | Stone の info と success | アートディレクター（仕上げ） | 地を同じ段（light 85・dark 25）にしたので、区別はアイコンの形（丸の i／丸のチェック）と見出しだけ。小さいアイコンの形に頼っている | success のアイコンを塗り、info を線にして、形の差を大きくする（部品のアイコンの変更） |
-| H-STONE-03 | Stone の Panel の枠 | doc-checker（前から） | Panel.css が `line-surface` を使わず `border: 1px solid outline-variant` のままなので、Stone でも Panel に 1px の枠が出る。Card・Dialog は Stone で枠なし | Panel の枠を `--nf-size-line-surface` にして Stone で消すか決める（Panel の見た目の変更） |
+| H-MIST-01 | Header の見本のロゴ（Mist の 320・375） | アートディレクター（見送り） | 見本の枠の中で、ロゴが省略される（320 で 68/155、375 で 123/155。Base も 320 で 96/155）。Mist の余白を詰めると、ロゴと本文の線がずれ、「余白は全段で Base 以上」にも例外が増える | 実際のページのヘッダー（サイトと Demos）では省略を出さないこと。見本の枠の中だけの省略なら許容 |
+| H-MIST-02 | Mist の info と success | アートディレクター（仕上げ） | 地を同じ段（light 85・dark 25）にしたので、区別はアイコンの形（丸の i／丸のチェック）と見出しだけ。小さいアイコンの形に頼っている | success のアイコンを塗り、info を線にして、形の差を大きくする（部品のアイコンの変更） |
+| H-MENU-01 | サイトのヘッダーの検索ボタンとメニューボタンの面 | 検査役（#5 の確認） | 角はそろえたが、検索は地が透明、メニューは `surface` で塗る（site.css:390・search.css:37）。Ocean dark で隣り合う2つの面の差が目立つ | 今回の依頼は形だけ。面もそろえるかはオーナーに聞く |
+| H-MENU-02 | Header 部品のメニュー・閉じるボタンの枠（Mist） | 検査役（前から） | Header.css:65 の枠が `1px` 固定で、Mist でも 1px の線が出る（サイトのヘッダーは `line-surface` で枠なし） | 今回の範囲の外。`line-surface` に乗せるかを次に決める |
 | H-HDR-01 | Header のドロワーのフォーカスの閉じ込め | 検査役（前から） | 最後のリンクから Tab を押すと、番兵の SPAN を経てページの「本文へスキップ」へ出る（800px と、畳んだ 1280px）。CDP の Tab で見ただけで、実機のキーボードでは確かめていない | 実機で確かめ、出るなら Base UI の Drawer の focus trap の設定を見直す |
 
 ## 見送り（反射）
@@ -46,5 +47,3 @@ FB ラリーの積み残し（上限打ち切り・未対応の提案）。解�
 | O-01 | SectionHeading の eyebrow と AnchorNav の題が `uppercase`＋`--nf-letter-spacing-wider`（Hero の eyebrow は大文字にしていない） | 残す／英字だけ大文字・字間は wide まで／やめる | Hallmark は大文字＋広い字間の小さいラベルを AIっぽさの代表に挙げる。日本語には大文字がなく、英字のラベルだけが目立つ |
 | O-02 | Stop フックの関門 `scripts/stop-gate.mjs`（別の制作役が作成済み・未登録）を `.claude/settings.json` の Stop に登録するか | 登録する／しない | 検査の失敗を残したまま終われなくなる。代わりに作業が止まりやすい |
 | O-04 | トップのヘッダーのロゴだけ、1440 以上でも「Design System」を出さない（1280 からヘッダーを構造の段の列にそろえ、ラベルの列にロゴと検索を置くため。出すとロゴが 318px になり、1440 のラベルの列 344px に検索と並ばない） | トップだけ消す／ほかのページも短くそろえる／トップの題の列を広げて残す | `site/src/home.css` の `.site:has(.home) .site-logo span`。ほかのページは 1440 以上で「Nature Fusion Design System」 |
-| O-05 | ステータスの印がすべて Beta（2026-12-08 のオーナーの指示）。Logo は中身がなく本文が「準備中」なのに、中身のある部品と同じ Beta が付き、対比が弱い。Components の一覧のステータスの列と Playground のカードも、全部が Beta なので印が何も分けていない（アートディレクター） | 今のまま／段階を分けたくなったら、Logo を planned に戻すか、印を題に1回だけ置く | `site/src/pages/assets/logo.mdx`、`site/src/docs/lab.tsx` の `LabStageBadge` |
-| O-06 | 版の番号を手で書いている。版を上げるときは、トップの Beta の行、About の文と「版」の表の3か所を直す | package.json から読む（`resolveJsonModule` か Vite の define）／手で直す | `site/src/Home.tsx`、`site/src/pages/principles/about.mdx` |

@@ -15,9 +15,9 @@
 ## Theme
 
 - [Base](https://github.com/gamatsume/nature-fusion-design-system/blob/main/ai/DESIGN.base.md): 紺桔梗を基準色にした、既定の Theme。 向く：ウェブサイト・ドキュメント・フォームなど、ほかの Theme に当てはまらない画面
+- [Mist](https://github.com/gamatsume/nature-fusion-design-system/blob/main/ai/DESIGN.mist.md): 霧の中で、近くの石だけが灰色の濃さで見える庭。 向く：写真・作品・文章を主役にするページ（ポートフォリオ・展示・読み物）
 - [Moss](https://github.com/gamatsume/nature-fusion-design-system/blob/main/ai/DESIGN.moss.md): 地面に近く、小さく、密度の高い苔。 向く：ダッシュボード・管理画面など情報量の多い画面
 - [Ocean](https://github.com/gamatsume/nature-fusion-design-system/blob/main/ai/DESIGN.ocean.md): クジラが泳ぐ、大きく冷たい海。 向く：夜・海・深さを主題にしたサイト・物語・展示のページ
-- [Stone](https://github.com/gamatsume/nature-fusion-design-system/blob/main/ai/DESIGN.stone.md): 乾いた庭に置かれた、灰色の石。 向く：写真・作品・文章を主役にするページ（ポートフォリオ・展示・読み物）
 - [Theme の選び方](https://github.com/gamatsume/nature-fusion-design-system/blob/main/skills/use-nfds/references/themes.md)
 
 ## トークン

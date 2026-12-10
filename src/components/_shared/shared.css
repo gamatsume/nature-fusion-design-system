@@ -25,7 +25,7 @@
 }
 .nf-field__description { color: var(--nf-color-on-surface-variant); }
 .nf-field__error { color: var(--nf-color-error-fill); }
-/* the error icon before the text: 0 = none (Base, Moss, Ocean); Stone 16px — the error reads apart from the focus ring by its shape */
+/* the error icon before the text: 0 = none (Base, Moss, Ocean); Mist 16px — the error reads apart from the focus ring by its shape */
 .nf-field__error-icon {
   display: inline-block; width: var(--nf-size-field-error-icon); height: var(--nf-size-field-error-icon);
   margin-inline-end: calc(var(--nf-size-field-error-icon) / 4);

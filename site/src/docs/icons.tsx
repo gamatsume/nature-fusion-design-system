@@ -104,8 +104,8 @@ export function IconStrokeTable() {
 
 /* ---------- three themes ---------- */
 
-const themeLabel: Record<ThemeName, string> = { base: 'Base', moss: 'Moss', ocean: 'Ocean', stone: 'Stone' };
-const compareOrder: ThemeName[] = (['base', 'ocean', 'moss', 'stone'] as const).filter((t) => themeNames.includes(t));
+const themeLabel: Record<ThemeName, string> = { base: 'Base', moss: 'Moss', ocean: 'Ocean', mist: 'Mist' };
+const compareOrder: ThemeName[] = (['base', 'ocean', 'moss', 'mist'] as const).filter((t) => themeNames.includes(t));
 
 type ShimmerSrc = { motion?: { shimmer?: { duration?: { $value: string }; $reduced?: { duration: string } } } };
 const themeJson = Object.fromEntries(
@@ -174,7 +174,7 @@ function IconThemeColumn({ theme }: { theme: ThemeName }) {
   );
 }
 
-/** Same icons in Base / Ocean / Moss / Stone beside their text: weight from the text, corners from Shape, fill from Motion. */
+/** Same icons in Base / Ocean / Moss / Mist beside their text: weight from the text, corners from Shape, fill from Motion. */
 export function IconThemeCompare() {
   return (
     <div className="doc-icon-themes">

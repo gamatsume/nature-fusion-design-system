@@ -4,6 +4,7 @@ principles: [1, 2]
 from: [/principles/overview]
 ---
 import { PageHeader } from '../../docs';
+import { VERSION } from '../../version';
 
 <PageHeader title="About" lead="このデザインシステムの作者・ライセンス・版。" />
 
@@ -15,7 +16,7 @@ import { PageHeader } from '../../docs';
 
 自然の観察から取り出した言葉を、トークン・部品・Effect・Theme として形にしたデザインシステムです。React と [Base UI](https://base-ui.com) で作り、同じ名前のトークンを CSS・TypeScript・Tailwind から使えます。考え方は[原則](/principles/overview)に書いています。
 
-<p className="doc-status"><span className="site-sections__beta" data-lead="">Beta</span> いまの版は 0.2.0 です。部品・トークンの名前・値・見た目は、版ごとに変わることがあります。変えたものは[変更履歴](/principles/changelog)に書きます。</p>
+<p className="doc-status"><span className="site-sections__beta" data-lead="">Beta</span> いまの版は {VERSION} です。部品・トークンの名前・値・見た目は、版ごとに変わることがあります。変えたものは[変更履歴](/principles/changelog)に書きます。</p>
 
 ## 作っている人
 
@@ -45,7 +46,7 @@ Koon Katakuri（GitHub: gamatsume）の個人プロジェクトです。企業�
 
 | 項目 | 値 |
 |---|---|
-| 版 | 0.2.0（[変更履歴](/principles/changelog)） |
+| 版 | {VERSION}（[変更履歴](/principles/changelog)） |
 | リポジトリ | [GitHub](https://github.com/gamatsume/nature-fusion-design-system) |
 | 配布 | リポジトリの `dist` ブランチ |
 | 問い合わせ | [GitHub の Issue](https://github.com/gamatsume/nature-fusion-design-system/issues) |

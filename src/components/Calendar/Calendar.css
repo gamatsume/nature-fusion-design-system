@@ -126,7 +126,7 @@
 @supports (color: oklch(from red l c h)) {
   .nf-calendar__dot { background: light-dark(var(--nf-color-primary-fill), oklch(from var(--nf-color-data-fill) l calc(c * 2) h)); }
 }
-/* error: a ring when the Theme makes a hole (calendar-error-dot-hole; Stone 45%), so it is told from primary by shape too.
+/* error: a ring when the Theme makes a hole (calendar-error-dot-hole; Mist 45%), so it is told from primary by shape too.
    0% (default) = the filled dot */
 .nf-calendar__dot[data-tone='error'] { background: radial-gradient(closest-side, transparent var(--nf-size-calendar-error-dot-hole), var(--nf-color-error-fill) var(--nf-size-calendar-error-dot-hole)); }
 /* dark: neutral between outline and outline-variant (about tone 50), under the primary dots (tone 65) */

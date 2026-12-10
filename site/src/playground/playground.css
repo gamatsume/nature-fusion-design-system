@@ -98,7 +98,7 @@
 }
 
 /* ---------- workbench: stage + panel ---------- */
-/* one column below pc: minmax(0, 1fr), so no item's min-content widens the page (wide Theme spacing, e.g. Stone at 320px) */
+/* one column below pc: minmax(0, 1fr), so no item's min-content widens the page (wide Theme spacing, e.g. Mist at 320px) */
 .pg-workbench { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--nf-space-s); }
 .pg-workbench__main { display: flex; flex-direction: column; gap: var(--nf-space-xs); min-width: 0; }
 .pg-workbench__stage {
@@ -331,7 +331,7 @@
 .pg-actions__row .nf-button { gap: var(--nf-space-4xs); }
 .pg-icon { flex-shrink: 0; }
 /* icon + a short word (the full name is the aria-label / title). Words never break:
-   one row when the panel holds it; else the row wraps (共有 goes under, full width) — wide Theme spacing (Stone) or a wide font */
+   one row when the panel holds it; else the row wraps (共有 goes under, full width) — wide Theme spacing (Mist) or a wide font */
 .pg-actions__row { flex-wrap: wrap; align-items: end; }
 .pg-actions__row > * { flex: 1 1 auto; }
 .pg-actions__row .nf-button { white-space: nowrap; }
@@ -341,7 +341,7 @@
   /* framed apart from 既定 / 共有 (the row's gap keeps it apart) */
   padding: var(--nf-space-4xs);
   border: 1px solid var(--site-border); border-radius: var(--nf-shape-corner-m);
-  /* a Theme without outlines (Stone, line-surface 0): no frame around the framed buttons; the group is one step off the band
+  /* a Theme without outlines (Mist, line-surface 0): no frame around the framed buttons; the group is one step off the band
      (container-low; 1px line = no fill) */
   border-width: var(--nf-size-line-surface);
   background-image: linear-gradient(var(--nf-color-surface-container-low-fill) 0 0); background-repeat: no-repeat;
@@ -354,7 +354,7 @@
 .pg-actions__row .nf-button { padding-inline: var(--nf-space-4xs); }
 .pg-actions__group .nf-button { width: 100%; }
 .pg-actions__row .pg-copy > .nf-button { flex: 1 1 auto; }
-/* below 360px (320px with wide Theme spacing, e.g. Stone): ランダム on its own row, 既定 / 共有 under it */
+/* below 360px (320px with wide Theme spacing, e.g. Mist): ランダム on its own row, 既定 / 共有 under it */
 @media (max-width: 359px) {
   .pg-actions__row { flex-wrap: wrap; }
   .pg-actions__row > .pg-actions__group { flex-basis: 100%; order: -1; margin-inline: 0; }

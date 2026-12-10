@@ -48,7 +48,7 @@ export const sections: Section[] = [
   {
     id: 'styles',
     label: 'Style',
-    description: '色・文字・寸法・形・光・素材・動き・Grid',
+    description: '色・文字・形・動き',
     groups: [
       {
         pages: [
@@ -68,13 +68,13 @@ export const sections: Section[] = [
   {
     id: 'icons',
     label: 'Icons',
-    description: '操作と状態を示す線のアイコン',
+    description: '線のアイコン',
     groups: [{ pages: [{ path: '/assets/icons', title: 'Icons', load: () => import('./pages/assets/icons.mdx') }] }],
   },
   {
     id: 'effects',
     label: 'Effects',
-    description: '自然の動きを足す装飾',
+    description: '自然の動きの装飾',
     groups: [
       {
         pages: [
@@ -109,7 +109,7 @@ export const sections: Section[] = [
   {
     id: 'components',
     label: 'Components',
-    description: 'サイト用・ダッシュボード用の部品',
+    description: '画面の部品',
     groups: [
       {
         label: 'サイト用',
@@ -172,7 +172,7 @@ export const sections: Section[] = [
   {
     id: 'themes',
     label: 'Themes',
-    description: '自然の情景ごとの Theme',
+    description: '情景ごとの Theme',
     groups: [
       {
         pages: [
@@ -180,7 +180,7 @@ export const sections: Section[] = [
           { path: '/themes/base', title: 'Base', load: () => import('./pages/themes/base.mdx') },
           { path: '/themes/ocean', title: 'Ocean', load: () => import('./pages/themes/ocean.mdx') },
           { path: '/themes/moss', title: 'Moss', load: () => import('./pages/themes/moss.mdx') },
-          { path: '/themes/stone', title: 'Stone', load: () => import('./pages/themes/stone.mdx') },
+          { path: '/themes/mist', title: 'Mist', load: () => import('./pages/themes/mist.mdx') },
         ],
       },
     ],
@@ -194,7 +194,7 @@ export const sections: Section[] = [
   {
     id: 'guidelines',
     label: 'Guidelines',
-    description: '導入・他のツールとの連携',
+    description: '導入と連携',
     groups: [{ pages: [{ path: '/guides/tailwind', title: 'Tailwind で使う', load: () => import('./pages/guides/tailwind.mdx') }, { path: '/guides/forms', title: 'フォームのエラー', load: () => import('./pages/guides/forms.mdx') }, { path: '/guides/ai', title: 'AI で使う', load: () => import('./pages/guides/ai.mdx') }] }],
   },
 ];
@@ -223,6 +223,8 @@ export const redirects: Record<string, string> = {
   // Spacing and Size became Dimension (V2-01)
   '/styles/spacing': '/styles/dimension',
   '/styles/size': '/styles/dimension',
+  // Theme Stone became Mist (2026-12-10)
+  '/themes/stone': '/themes/mist',
 };
 
 /** Headings that moved or were renamed: `old path#id` → `new path#id` (or a page). Search is kept. */

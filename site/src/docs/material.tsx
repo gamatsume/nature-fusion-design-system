@@ -6,7 +6,7 @@ import './material.css';
 type MaterialName = keyof typeof tokens.material;
 
 /** grain: the kind of each theme's grain */
-const grainName: Record<ThemeName, string> = { base: '紙', moss: '霧', ocean: '砂', stone: 'なし' };
+const grainName: Record<ThemeName, string> = { base: '紙', moss: '霧', ocean: '砂', mist: 'なし' };
 
 const materialDef: Record<MaterialName, string> = {
   blur: '帯の背景のぼかし（backdrop-filter）',

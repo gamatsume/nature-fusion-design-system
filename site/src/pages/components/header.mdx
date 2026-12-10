@@ -180,8 +180,8 @@ const row = {
 
 | `menuButton` | 見た目 | 名前（読み上げ） |
 |---|---|---|
-| `label` | アイコン＋`menuLabel`。角 = `--nf-shape-corner-full` | 表示の文字 |
-| `icon` | アイコンだけの正方形（`--nf-header-menu-button-icon-size` = 48 × 48px）。角 = `--nf-shape-menu-button`（Base・Ocean = 円、Moss = 6px） | `aria-label` = `menuLabel` |
+| `label` | アイコン＋`menuLabel`。角 = `--nf-shape-menu-button` | 表示の文字 |
+| `icon` | アイコンだけの正方形（`--nf-header-menu-button-icon-size` = 48 × 48px）。角 = `--nf-shape-menu-button`（Base 12px・Ocean 16px・Moss 6px・Mist 4px） | `aria-label` = `menuLabel` |
 
 `icon` の閉じるボタン = メニューボタンと同じ形に CloseIcon。名前 = `closeLabel`（ドロワー・全画面のメニュー）。
 
@@ -216,7 +216,7 @@ const row = {
 | pc（1024px〜） | 横並び。ロゴ・ナビ・操作が1行に入らなければ、メニューボタン → ドロワー |
 | `menu="always"` | 全画面のメニュー（Dialog）。閉じるボタン = 開いたときのメニューボタンと同じ位置・同じ最小幅（`--nf-header-menu-button-min-width`） |
 | 高さ | バー = `--nf-header-height`（64px）、リンク・メニューボタン 48px |
-| メニューボタンの形 | `--nf-shape-menu-button`（閉じるボタンも同じ）。Base = 全丸、Moss = Button と同じ 6px、Ocean = 楕円 |
+| メニューボタンの形 | `--nf-shape-menu-button` = `corner-m` の角丸の四角（閉じるボタンも同じ）。Base 12px・Ocean 16px・Moss 6px・Mist 4px |
 | 固定 | `position: sticky`。ルートに `scroll-padding-top` = `--nf-header-height` + `--nf-space-component-m` |
 
 | 動き | Motion |

@@ -47,10 +47,10 @@ export function SampleScene() {
   );
 }
 
-/** Hero words: the shared (Ocean) ones, or Stone's for the Stone Theme page. */
+/** Hero words: the shared (Ocean) ones, or Mist's for the Mist Theme page. */
 const heroWords = {
   ocean: { title: '大きく、静かな海へ', lead: '自然の情景をウェブサイトに溶け込ませる。' },
-  stone: { title: '乾いた庭に、石を一つ', lead: '灰色の濃さと広い間だけで、ページを組む。' },
+  mist: { title: '霧の朝、庭は灰色になる', lead: '灰色の濃さと広い間だけで、ページを組む。' },
 };
 
 export function SampleHero({ variant, effect, words = 'ocean' }: { variant?: HeroVariant; effect?: ReactNode; words?: keyof typeof heroWords }) {
@@ -118,7 +118,7 @@ const scenes = (id: string) => ({
       <path d="M120 0h30l40 180h-110zM210 0h14l30 180h-50z" fill="var(--nf-color-primary-fill)" opacity="0.12" />
     </>
   ),
-  /* Stone's pictures: a dry garden in grays. Raked sand, one stone, three stones. */
+  /* Mist's pictures: a garden in mist, in grays. Raked sand, one stone, three stones. */
   raked: (
     <>
       <rect width="320" height="180" fill="var(--nf-color-surface-container-low-fill)" />
@@ -186,11 +186,11 @@ const cards: SampleCard[] = [
   { title: '砂の粒', meta: '2025', text: '素材の面に細かな粒を重ねる。', scene: 'deep', href: '#sample-card-6' },
 ];
 
-/** Stone's Theme page: six cards about stone, garden and space, each with its own picture (six fill every row of 1, 2 or 3 columns). */
-export const stoneSampleCards: SampleCard[] = [
-  { title: '石の灰色を|トークンにする', meta: 'Color', text: '白から黒までの灰色だけで組む。', scene: 'stone', href: '#sample-card-1' },
+/** Mist's Theme page: six cards about mist, garden and space, each with its own picture (six fill every row of 1, 2 or 3 columns). */
+export const mistSampleCards: SampleCard[] = [
+  { title: '霧の中の石を|灰色の段にする', meta: 'Color', text: '白から黒までの灰色だけで組む。', scene: 'stone', href: '#sample-card-1' },
   { title: '砂紋の間隔', meta: 'Grid', text: '同じ間を空けて並べ、揃いを見せる。', scene: 'raked', href: '#sample-card-2' },
-  { title: '動かない石', meta: 'Motion', text: '影は短く、動きは小さく。', scene: 'stones', href: '#sample-card-3' },
+  { title: '動かない霧', meta: 'Motion', text: '影は短く、動きは小さく。', scene: 'stones', href: '#sample-card-3' },
   { title: '灰色の段で分ける', meta: '制作中', text: '面の違いを濃さだけで示す。', scene: 'steps', href: '#sample-card-4' },
   { title: '線のない境', meta: '2026', text: '枠の代わりに、地の濃さを1段変える。', scene: 'edge', href: '#sample-card-5' },
   { title: '広い余白', meta: '2025', text: '少ない部品を、間を空けて置く。', scene: 'space', href: '#sample-card-6' },
@@ -245,8 +245,8 @@ export function SampleCarousel() {
 
 /** Header + Hero + Cards + Footer, variants from the current theme. */
 /** cards: the sample cards (default: the first three shared ones). Six fill every row whether the grid holds 1, 2 or 3 columns. */
-/** words: the Hero's words ('stone' on Stone's Theme page). */
-export function SampleSite({ cards: items = cards.slice(0, 3), words }: { cards?: SampleCard[]; words?: 'ocean' | 'stone' } = {}) {
+/** words: the Hero's words ('mist' on Mist's Theme page). */
+export function SampleSite({ cards: items = cards.slice(0, 3), words }: { cards?: SampleCard[]; words?: 'ocean' | 'mist' } = {}) {
   return (
     <div className="doc-sample-site">
       <SampleHeader />

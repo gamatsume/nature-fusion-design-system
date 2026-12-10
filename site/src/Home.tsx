@@ -8,6 +8,7 @@ import { CheckIcon, ChevronRightIcon, ExternalIcon } from '@nf/icons';
 import { Link as NfLink } from '@nf/components/Link';
 import { sectionHome, sections } from './nav';
 import { ThemeScene } from './ThemeScene';
+import { VERSION } from './version';
 import './home.css';
 
 interface Entry {
@@ -18,7 +19,7 @@ interface Entry {
 }
 
 const extra: Record<string, Entry> = {
-  demos: { to: '/demos', label: 'Demos', description: 'Theme ごとのウェブサイトのサンプル' },
+  demos: { to: '/demos', label: 'Demos', description: 'サイトの見本' },
   playground: { to: '/playground', label: 'Playground', description: 'Effect の実験室', beta: true },
 };
 
@@ -70,7 +71,11 @@ const samples: Record<string, ReactNode> = {
   ),
   themes: themeChips('chip'),
   demos: themeChips('sky'),
-  assets: <span className="home-sample__wordmark">Nature Fusion</span>,
+  assets: (
+    <span className="home-sample__wordmark">
+      <span>Nature</span> <span>Fusion</span>
+    </span>
+  ),
 };
 
 function LayerLink({ id }: { id: string }) {
@@ -118,13 +123,10 @@ export function Home() {
             </Button>
             <NfLink render={<Link to="/principles/overview" />}>原則を読む</NfLink>
           </div>
-          <p className="home-scene__note">
-            React{'\u00a0'}と Base{'\u00a0'}UI{'\u00a0'}で作り、<wbr />トークンを CSS・<wbr />TypeScript・<wbr />Tailwind{'\u00a0'}から使う。
-          </p>
-          {/* the status: the Beta mark of Playground, then the sentence (read as one line of text) */}
+          {/* the status: the Beta mark of Playground, then the version (what may change: About) */}
           <p className="home-scene__note home-scene__status">
             <span className="site-sections__beta" data-lead="">Beta</span>
-            {'\u00a0'}0.2.0。<wbr />部品・<wbr />トークンの<wbr />名前・<wbr />値・<wbr />見た目は、<wbr />版ごとに<wbr />変わることがある。
+            {'\u00a0'}{VERSION}
           </p>
         </div>
       </section>

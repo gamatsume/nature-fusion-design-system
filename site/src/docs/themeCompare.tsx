@@ -19,7 +19,7 @@ import './themeCompare.css';
  * The image is a DemoImage placeholder (swap it for the photo; same ratio, same caption).
  */
 
-const order = ['base', 'ocean', 'moss', 'stone'] as const satisfies readonly ThemeName[];
+const order = ['base', 'ocean', 'moss', 'mist'] as const satisfies readonly ThemeName[];
 
 type Tree = { [k: string]: unknown };
 const at = (o: unknown, path: string[]) => path.reduce<unknown>((x, k) => (x as Tree | undefined)?.[k], o);
@@ -163,7 +163,7 @@ const rows: Row[] = [
 /** The facts of a row: which differ between the themes. */
 const differs = (f: Fact) => new Set(order.map((t) => f.get(t))).size > 1;
 
-/** Image + the theme's Effect. The Effect is paused while the frame is out of view. bare: a theme without an Effect (Stone) = the ground only. */
+/** Image + the theme's Effect. The Effect is paused while the frame is out of view. bare: a theme without an Effect (Mist) = the ground only. */
 function SceneSample({ bare = false }: { bare?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);

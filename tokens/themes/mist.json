@@ -1,5 +1,5 @@
 {
-  "$description": "Theme: stone — a grey stone in a dry garden. Grayscale only (no hue, saturation 0: neutral gray primitives, white, black). States (error / warning / success) by icon shape, text and darkness, not hue. Lines and boxes kept to a minimum (outline-variant: the same contrast with the ground in light and dark). The widest spacing of all themes. Light / dark. Metadata: src/themes/stone.ts.",
+  "$description": "Theme: mist — a garden in mist: shapes told by their grays alone. Grayscale only (no hue, saturation 0: neutral gray primitives, white, black). States (error / warning / success) by icon shape, text and darkness, not hue. Lines and boxes kept to a minimum (outline-variant: the same contrast with the ground in light and dark). The widest spacing of all themes. Light / dark. Metadata: src/themes/mist.ts.",
   "$modes": [
     "light",
     "dark"
@@ -95,7 +95,7 @@
           "light": "{color.black}",
           "dark": "{color.white}"
         },
-        "$description": "Stone: no hue for states. error = the darkest fill (light black / dark white) and the darkest container; the shape of the icon and the text tell the states apart."
+        "$description": "Mist: no hue for states. error = the darkest fill (light black / dark white) and the darkest container; the shape of the icon and the text tell the states apart."
       },
       "on-fill": {
         "$value": {

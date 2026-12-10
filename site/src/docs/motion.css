@@ -51,7 +51,7 @@ html:root[data-nf-view-transition]::view-transition-new(doc-vt-page) {
 .doc-pattern-card__media { display: block; height: 96px; border-radius: var(--nf-shape-corner-s); }
 .doc-pattern-card__media[data-card='leaf'] { background: var(--nf-color-primary-container-fill); }
 .doc-pattern-card__media[data-card='water'] { background: var(--nf-color-secondary-container-fill); }
-.doc-pattern-card__media[data-card='stone'] { background: var(--nf-color-tertiary-container-fill); }
+.doc-pattern-card__media[data-card='mist'] { background: var(--nf-color-tertiary-container-fill); }
 .doc-pattern-card__title { width: fit-content; font-size: var(--nf-typescale-title-md-size); font-weight: var(--nf-font-weight-semibold); }
 .doc-pattern-detail { display: flex; gap: var(--nf-space-component-l); flex: 1; }
 .doc-pattern-detail .doc-pattern-card__media { flex: 0 0 45%; height: 100%; }

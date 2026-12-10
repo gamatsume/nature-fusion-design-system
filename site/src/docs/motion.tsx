@@ -73,7 +73,7 @@ export function PageTransitionSample() {
 const cards = [
   { id: 'leaf', title: '葉' },
   { id: 'water', title: '水' },
-  { id: 'stone', title: '石' },
+  { id: 'mist', title: '霧' },
 ];
 
 export function CardDetailSample() {

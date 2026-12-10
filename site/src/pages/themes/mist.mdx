@@ -4,34 +4,34 @@ from: [/styles/color, /styles/dimension, /styles/grid, /components/alert]
 ---
 import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable, ObservationNote, NoteObservation, NoteItem, NoteWords, NoteValues } from '../../docs';
 import { ThemeSceneCard } from '../../ThemeScene';
-import { SampleSite, stoneSampleCards } from '../../docs/samples';
+import { SampleSite, mistSampleCards } from '../../docs/samples';
 import { Alert } from '@nf/components/Alert';
 
-<PageHeader title="Stone" status="beta" lead="乾いた庭に置かれた、灰色の石。" />
+<PageHeader title="Mist" status="beta" lead="霧の中で、近くの石だけが灰色の濃さで見える庭。" />
 
-<ThemeSceneCard theme="stone" />
+<ThemeSceneCard theme="mist" />
 
 | 項目 | 値 |
 |---|---|
-| 指定 | `<html data-theme="stone">` / `<NatureTheme theme="stone">` |
+| 指定 | `<html data-theme="mist">` / `<NatureTheme theme="mist">` |
 | Mode | light / dark（既定 light。`data-mode` / OS 設定で切り替え） |
 | 用途 | 写真・作品・文章を主役にするページ、色を持ち込まない画面 |
 
-<Preview flush theme="stone">
-  <SampleSite cards={stoneSampleCards} words="stone" />
+<Preview flush theme="mist">
+  <SampleSite cards={mistSampleCards} words="mist" />
 </Preview>
 
 ## 由来
 
 <ObservationNote>
   <NoteObservation>
-    <NoteItem id="obs-stone-color">乾いた庭の石は、白から黒までの灰色だけでできている。</NoteItem>
+    <NoteItem id="obs-mist-color">霧の中では色が消え、木も石も白から黒までの灰色だけになる。</NoteItem>
 
-    <NoteItem id="obs-stone-space">石は少なく、間に何もない地が広く残る。</NoteItem>
+    <NoteItem id="obs-mist-space">霧は遠いものから隠す。見えるものは少なく、その間に何もない地が広く残る。</NoteItem>
 
-    <NoteItem id="obs-stone-edge">石と地の境に線はない。濃さの違いだけで形が分かる。</NoteItem>
+    <NoteItem id="obs-mist-edge">霧の中の形に輪郭の線はない。地との濃さの違いだけで形が分かる。</NoteItem>
 
-    <NoteItem id="obs-stone-still">石はほとんど動かない。光が当たれば、庭のほかのものと同じように影が落ちる。</NoteItem>
+    <NoteItem id="obs-mist-still">霧はほとんど動かない。日が差しても、濃さがわずかに変わるだけ。</NoteItem>
   </NoteObservation>
   <NoteWords>
     灰色・少ない・広い間・線のない境・ほとんど動かない。
@@ -55,7 +55,7 @@ import { Alert } from '@nf/components/Alert';
 
 ## Color
 
-<ThemeTokenTable theme="stone" group="color" />
+<ThemeTokenTable theme="mist" group="color" />
 
 ### 状態
 
@@ -78,7 +78,7 @@ info と success は同じ段。区別 = アイコンの形と見出し。
 | 入力欄のエラー | 記号つきのエラーの文 ＋ 欄の `aria-invalid`。色だけで示さない |
 | リンク | 下線。訪問済み = light gray 45 / dark gray 75 |
 
-<Preview column theme="stone">
+<Preview column theme="mist">
   <Alert tone="error" title="保存できなかった">通信が切れた。もう一度送る。</Alert>
   <Alert tone="warning" title="期限が近い">残り2日。</Alert>
   <Alert tone="info" title="お知らせ">12月10日に点検がある。</Alert>
@@ -87,27 +87,27 @@ info と success は同じ段。区別 = アイコンの形と見出し。
 
 ## Spacing
 
-<ThemeTokenTable theme="stone" group="space" />
+<ThemeTokenTable theme="mist" group="space" />
 
-<ThemeTokenTable theme="stone" group="size" />
+<ThemeTokenTable theme="mist" group="size" />
 
 ## Shape
 
-<ThemeTokenTable theme="stone" group="shape" />
+<ThemeTokenTable theme="mist" group="shape" />
 
 ## Light・Elevation
 
-<ThemeTokenTable theme="stone" group="light" />
+<ThemeTokenTable theme="mist" group="light" />
 
-<ThemeTokenTable theme="stone" group="elevation" />
+<ThemeTokenTable theme="mist" group="elevation" />
 
 ## Motion
 
-<MotionTable theme="stone" />
+<MotionTable theme="mist" />
 
 ## Grid
 
-<GridTable theme="stone" />
+<GridTable theme="mist" />
 
 ## 既定コンポーネント
 

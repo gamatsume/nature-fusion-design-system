@@ -61,7 +61,7 @@
 .nf-header__close {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--nf-space-component-s);
   min-height: 48px; padding: 0 var(--nf-size-header-button-padding);
-  /* shape by Theme (base: pill, moss: the Button's corners, ocean: an ellipse) */
+  /* shape by Theme: corner-m (a rounded square: base 12 / ocean 16 / moss 6 / mist 4px) */
   border: 1px solid var(--nf-color-outline); border-radius: var(--nf-shape-menu-button);
   flex-shrink: 0; white-space: nowrap;
   background: none; color: inherit; cursor: pointer;

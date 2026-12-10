@@ -105,7 +105,7 @@
   aspect-ratio: 4 / 3; border-radius: var(--nf-shape-corner-l);
 }
 .theme-compare__scene .demo-image { position: absolute; inset: 0; }
-/* no Effect (Stone): the ground only */
+/* no Effect (Mist): the ground only */
 .theme-compare__scene[data-bare] { background: var(--nf-color-surface-container-fill); }
 /* one stone (27% of the width, 1.7 : 1) and its soft shadow, a little below the middle */
 .theme-compare__stone-scene { position: absolute; inset: 0; }

@@ -160,8 +160,8 @@ const SCENE_FLOOR = {
   'moss/light': { sky: [13.7, 4.9, 7.08], ground: [14.33, 5.12, 7.41] },
   'moss/dark': { sky: [12.47, 7.18, 7.16], ground: [13.28, 7.64, 7.63] },
   'ocean/dark': { sky: [12.01, 6.86, 9.12], ground: [15.76, 9.0, 11.97] },
-  'stone/light': { sky: [13.4, 4.79, 13.4], ground: [14.37, 5.14, 14.37] },
-  'stone/dark': { sky: [13.4, 7.71, 13.4], ground: [18.59, 10.7, 18.59] },
+  'mist/light': { sky: [13.4, 4.79, 13.4], ground: [14.37, 5.14, 14.37] },
+  'mist/dark': { sky: [13.4, 7.71, 13.4], ground: [18.59, 10.7, 18.59] },
 };
 const rgbContrast = (a, b) => contrast(toHex(a), toHex(b));
 const reportRgb = (context, label, a, b, min) => {

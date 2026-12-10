@@ -854,17 +854,17 @@ const componentSizeUse: Record<string, string> = {
   'hero-max-height': '`hero-height` の上限',
   'footer-column-min': 'Footer のリンク列の最小幅（SP）',
   'card-plain-row-gap': 'Card（`plain`）を並べる行の間（Moss = `space-m`）',
-  'card-padding': 'Card（`standard`）の本文の内側（Stone = 24px）',
-  'banner-stack-gap': '縦に並べた Banner の間（0 = 線で分ける。Stone = `space-4xs`）',
-  'calendar-error-dot-hole': 'Calendar の error の点の穴（半径に対する割合。0% = 塗りの点。Stone = 45% の輪）',
-  'line-surface': '面の枠線の太さ（Alert・Card・Dialog・Select の一覧・Toast。Stone = 0）',
-  'line-rule': '区切り線の太さ（Banner・Tabs・Header の下、Footer の上と著作権表示の上。Stone = 0）',
-  'control-focus-offset': '入力欄のフォーカスの輪と欄の間（Stone = 2px）',
-  'field-error-icon': '入力欄のエラー文の頭の記号（0 = なし。Stone = 16px）',
+  'card-padding': 'Card（`standard`）の本文の内側（Mist = 24px）',
+  'banner-stack-gap': '縦に並べた Banner の間（0 = 線で分ける。Mist = `space-4xs`）',
+  'calendar-error-dot-hole': 'Calendar の error の点の穴（半径に対する割合。0% = 塗りの点。Mist = 45% の輪）',
+  'line-surface': '面の枠線の太さ（Alert・Card・Panel・Dialog・Select の一覧・Toast。Mist = 0）',
+  'line-rule': '区切り線の太さ（Banner・Tabs・Header の下、Footer の上と著作権表示の上、Panel の footer の上。Mist = 0）',
+  'control-focus-offset': '入力欄のフォーカスの輪と欄の間（Mist = 2px）',
+  'field-error-icon': '入力欄のエラー文の頭の記号（0 = なし。Mist = 16px）',
   'header-gap': 'Header のロゴ・ナビ・操作の間',
   'header-actions-gap': 'Header の操作どうしの間',
   'header-button-padding': 'Header のメニュー・閉じるボタンの横の内側',
-  'footer-link-column-min': 'Footer のリンク列の最小幅（768px 以上。0 = なし。Stone = 96px）',
+  'footer-link-column-min': 'Footer のリンク列の最小幅（768px 以上。0 = なし。Mist = 96px）',
   'effect-glow': 'Effect：ポインター周りの光の半径',
   'effect-afterglow': 'Effect：残光の半径',
   'effect-reveal': 'Effect：ポインター周りで模様が見える範囲',
@@ -1014,7 +1014,7 @@ const shapeUse: Record<string, string> = {
   card: 'カード状の枠（Card・Panel）',
   control: '入力欄・セレクト・Pager・AppHeader のリンク',
   button: 'Button',
-  'menu-button': 'サイトの帯（Header・このサイトのヘッダー）のメニュー・閉じるボタン、pc 未満の検索ボタン。値は button と同じ（Ocean は 50%：楕円）',
+  'menu-button': 'サイトの帯（Header・このサイトのヘッダー）のメニュー・閉じるボタン、pc 未満の検索ボタン。値は corner-m と同じ（角丸の四角）',
   inner: '枠の中の小片（Tag・チェックボックス・表・棒）',
   drawer: '画面の端から出る面（Header のドロワー・Sheet）の、ページ側の角。= corner-l',
 };
@@ -1225,21 +1225,21 @@ export function MotionThemeTable() {
 
 /* ---------- motion: the physics of each Theme's medium (words here, values from the tokens) ---------- */
 
-const mediumThemes = ['base', 'ocean', 'moss', 'stone'] as const;
+const mediumThemes = ['base', 'ocean', 'moss', 'mist'] as const;
 const medium: Record<(typeof mediumThemes)[number], { label: string; what: string }> = {
   base: { label: '空気', what: '軽く、抵抗が小さい。落ちるものは速くなり続ける' },
   ocean: { label: '水', what: '重く、粘る。浮力で行き過ぎ、すぐ一定の速さになる' },
   moss: { label: '地面', what: '支えがあり、摩擦がある。高さはわずかで、すぐ止まる' },
-  stone: { label: '石', what: '重く、置かれた場所からほとんど動かない。動くのはわずかな高さと、光と影' },
+  mist: { label: '霧', what: '空気の中に留まり、ほとんど動かない。変わるのはわずかな高さと濃さ' },
 };
 const mediumPhysics: Record<MotionName, Record<(typeof mediumThemes)[number], string>> = {
-  shimmer: { base: '光が一瞬だけ照り返す', ocean: '揺れる水面で、光が長く残る', moss: '湿った葉が、短く照る', stone: '乾いた石の面で、光が一度返る' },
-  surface: { base: '持ち上がり、空気の抵抗で止まる', ocean: '浮力で行き過ぎ、沈み戻る', moss: '支えから少し離れるだけ', stone: '2px だけ持ち上がり、影がわずかに濃くなる' },
-  swell: { base: '風に押された面が、寄って止まる', ocean: '大きな水の塊が、ゆっくり持ち上がる', moss: '低い起伏が、短く寄る', stone: '面がわずかに寄って止まる' },
-  settle: { base: '落ちるほど速くなる（重力）', ocean: 'すぐ一定の速さになる（終端速度）', moss: '地面の上で、わずかに沈む', stone: '置かれたまま、わずかに沈む' },
-  current: { base: '風に運ばれ、始めと終わりが緩やか', ocean: '潮に運ばれ、長く緩やか', moss: '滑り出し、摩擦で一定に遅くなって止まる', stone: '石は流れない。時間と緩急は空気（Base）と同じ' },
+  shimmer: { base: '光が一瞬だけ照り返す', ocean: '揺れる水面で、光が長く残る', moss: '湿った葉が、短く照る', mist: '霧の粒で、光が一度にじむ' },
+  surface: { base: '持ち上がり、空気の抵抗で止まる', ocean: '浮力で行き過ぎ、沈み戻る', moss: '支えから少し離れるだけ', mist: '2px だけ持ち上がり、影がわずかに濃くなる' },
+  swell: { base: '風に押された面が、寄って止まる', ocean: '大きな水の塊が、ゆっくり持ち上がる', moss: '低い起伏が、短く寄る', mist: '面がわずかに寄って止まる' },
+  settle: { base: '落ちるほど速くなる（重力）', ocean: 'すぐ一定の速さになる（終端速度）', moss: '地面の上で、わずかに沈む', mist: '低く溜まったまま、わずかに沈む' },
+  current: { base: '風に運ばれ、始めと終わりが緩やか', ocean: '潮に運ばれ、長く緩やか', moss: '滑り出し、摩擦で一定に遅くなって止まる', mist: '空気に浮かぶ。時間と緩急は空気（Base）と同じ' },
 };
-/** 5 motion names × the Themes, as the physics of each Theme's medium (air, water, ground, stone). */
+/** 5 motion names × the Themes, as the physics of each Theme's medium (air, water, ground, mist). */
 export function MediumTable() {
   const value = (t: ThemeName, name: MotionName, k: MotionField) =>
     motionRef(((themeSrc[t]?.motion ?? {}) as Partial<MotionSrc>)[name]?.[k], motionSrcEntries[name][k]);
@@ -1348,10 +1348,10 @@ const themeScene: Record<ThemeName, string> = {
   base: '—',
   moss: '地面に近く、小さく、密度の高い苔',
   ocean: 'クジラが泳ぐ、大きく冷たい海',
-  stone: '乾いた庭に置かれた、灰色の石',
+  mist: '霧に包まれた、灰色の庭',
 };
 
-/** Themes overview: the order of the left list (Base · Ocean · Moss · Stone), so the table, 「並べて見る」 and 「6分野の比較」 read in one order. */
+/** Themes overview: the order of the left list (Base · Ocean · Moss · Mist), so the table, 「並べて見る」 and 「6分野の比較」 read in one order. */
 export function ThemeTable() {
   return (
     <DocTable
@@ -1372,8 +1372,8 @@ export function ThemeTable() {
 
 /* ---------- Themes: the six fields side by side (values from the tokens and defineTheme) ---------- */
 
-/** Theme pages' order: the left list's (Base, then Ocean — the first Theme with its own scene — Moss, Stone). */
-const compareOrder = ['base', 'ocean', 'moss', 'stone'] as const satisfies readonly ThemeName[];
+/** Theme pages' order: the left list's (Base, then Ocean — the first Theme with its own scene — Moss, Mist). */
+const compareOrder = ['base', 'ocean', 'moss', 'mist'] as const satisfies readonly ThemeName[];
 /** A theme's resolved value at `path` (its override, else the semantic token). */
 const themeValue = (t: ThemeName, path: string[]) => at(themeTokens[t], path) ?? at(tokens, path);
 /** One value as text: by mode ("light 86% / dark 80%") when the theme has both and they differ; pc for responsive. */

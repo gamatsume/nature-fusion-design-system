@@ -3,7 +3,7 @@ export * from './registry';
 export { baseTheme } from './base';
 export { mossTheme } from './moss';
 export { oceanTheme } from './ocean';
-export { stoneTheme } from './stone';
+export { mistTheme } from './mist';
 export { modeScript } from './modeScript';
 export type { ModeScriptOptions } from './modeScript';
 export { NatureTheme, useNatureTheme, useThemeComponents, useThemeVariant } from './NatureTheme';

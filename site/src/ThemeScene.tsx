@@ -26,7 +26,7 @@ const sceneClouds: Record<ThemeName, () => Record<string, string>> = {
     '--scene-grains-far': pointCloud(157, 60, 13, [0.4, 1.1]),
   }),
   // one stone on the ground: no point cloud
-  stone: () => ({}),
+  mist: () => ({}),
 };
 
 /**

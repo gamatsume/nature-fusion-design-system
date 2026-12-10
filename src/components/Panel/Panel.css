@@ -5,8 +5,10 @@
   font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
+  /* the outline is line-surface wide: none where the Theme draws no outline (Mist), and the panel is set apart by space and its heading.
+     The ground stays surface-fill (not card-fill): the meters, chart tracks and neutral Badges inside are surface-container, so a container ground would hide them */
   background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
-  border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-card);
+  border: var(--nf-size-line-surface) solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-card);
   box-shadow: var(--nf-elevation-level0);
 }
 .nf-panel__header {
@@ -32,7 +34,7 @@
 .nf-panel__body > :last-child { margin-bottom: 0; }
 .nf-panel__footer {
   padding-top: var(--nf-space-component-m);
-  border-top: 1px solid var(--nf-color-outline-variant);
+  border-top: var(--nf-size-line-rule) solid var(--nf-color-outline-variant); /* a rule: none where the Theme draws none (Mist) */
   color: var(--nf-color-on-surface-variant);
   font-size: var(--nf-typescale-body-sm-size);
   line-height: var(--nf-typescale-body-sm-line-height);

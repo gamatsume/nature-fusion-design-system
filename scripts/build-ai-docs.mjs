@@ -158,7 +158,7 @@ const designDoc = (name) => {
   const size = Object.fromEntries(
     ['control-s', 'control-m', 'control-item', 'card-padding', 'line-surface'].map((k) => [k, entry(`--nf-size-${k}`, at(all.size[k], modes[0]))]),
   );
-  // the outline of Card / Dialog is line-surface wide: none where the Theme sets it to 0 (Stone)
+  // the outline of Card / Dialog is line-surface wide: none where the Theme sets it to 0 (Mist)
   const surfaceLine = at(all.size['line-surface'], modes[0]);
   const surfaceBorder = parseFloat(surfaceLine) ? { border: '{size.line-surface} {colors.outline-variant}' } : {};
   // Components: the token each part of the shipped component uses (src/components/*/ *.css).
