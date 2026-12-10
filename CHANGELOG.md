@@ -13,6 +13,8 @@
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-10
+
 ### 追加
 - 関係で選ぶ余白 `--nf-rhythm-*`（[Rhythm](/styles/rhythm)）
   - `tight`（まとまりの中）・`group`（同じ階層どうし）・`lead`（ページの題 → 本文）・`section`（節どうし）
