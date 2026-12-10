@@ -20,7 +20,7 @@ export const code = `
 />
 `;
 
-<PageHeader title="Nav Rail" status="beta" lead="アプリのナビ。左の縦の帯か、画面の下の帯。" />
+<PageHeader title="Nav Rail" status="beta" lead="左の縦の帯か画面の下の帯のアプリのナビ。" />
 
 使える Theme：[Moss](/themes/moss)。ほかの Theme での見た目は保証しない。
 
@@ -75,7 +75,7 @@ export const code = `
 |---|---|---|---|
 | `label` | `ReactNode` | — | ラベル |
 | `href` | `string` | — | リンク先 |
-| `icon` | `ReactNode` | — | ラベルの前（下の帯では上）のアイコン。読み上げない |
+| `icon` | `ReactNode` | — | ラベルの前（1280px 未満では上）のアイコン。読み上げない |
 | `badge` | `ReactNode` | — | 件数 |
 | `badgeLabel` | `string` | — | 件数の読み上げ（例：`'未読3件'`）。指定すると `badge` は読み上げない |
 | `current` | `boolean \| 'page' \| 'location'` | — | 現在のページ（`true` = `aria-current="page"`）。1ページの中の節は `'location'` |

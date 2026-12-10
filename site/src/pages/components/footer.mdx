@@ -70,7 +70,7 @@ export const quietCode = `
 |---|---|---|
 | `standard` | 弱い区分の面。上に境界線 | base |
 | `ocean` | 深い海底。下ほど暗い。上端に暗い波線 | ocean |
-| `moss` | 細い状態の行（1段、Moss 36px）。ロゴ・リンク・著作権表示を1行に並べ、入りきらなければ折り返す。グループの題は読み上げだけ。`description`・`wordmark`・`ambient` は描かない | moss |
+| `moss` | 細い状態の行（1段、Moss 36px）。ロゴ・リンク・著作権表示を1行に並べ、入りきらなければ折り返す | moss |
 
 `variant` 未指定 = Theme の既定。
 
@@ -124,14 +124,14 @@ export const quietCode = `
 |---|---|---|---|
 | `variant` | `'standard' \| 'ocean' \| 'moss'` | Theme の既定 | 見た目 |
 | `logo` | `ReactNode` | — | サイト名 |
-| `description` | `ReactNode` | — | ロゴの下の短い文 |
-| `groups` | `FooterGroup[]` | — | `title`・`links`（`label`・`href`・`render?`） |
+| `description` | `ReactNode` | — | ロゴの下の短い文。`moss` では使わない |
+| `groups` | `FooterGroup[]` | — | `title`・`links`（`label`・`href`・`render?`）。`moss` では `title` は読み上げだけ |
 | `navigationLabel` | `string` | `フッター` | `<nav>` の名前 |
 | `copyright` | `ReactNode` | — | 著作権表示 |
-| `compactLayout` | `'columns' \| 'stack'` | `columns` | 768px 未満のリンク群の並び（[並びと余白](#並びと余白)） |
-| `density` | `'default' \| 'airy'` | `default` | 余白の量 |
-| `wordmark` | `ReactNode \| boolean` | — | 底に沈める名前。`true` = `logo` の文字（[沈めた名前と泡](#沈めた名前と泡)） |
-| `ambient` | `'none' \| 'bubbles'` | `none` | ゆっくり動く背景の飾り |
+| `compactLayout` | `'columns' \| 'stack'` | `columns` | 768px 未満のリンク群の並び（[並びと余白](#並びと余白)）。`moss` では使わない |
+| `density` | `'default' \| 'airy'` | `default` | 余白の量。`moss` では使わない |
+| `wordmark` | `ReactNode \| boolean` | — | 底に沈める名前。`true` = `logo` の文字（[沈めた名前と泡](#沈めた名前と泡)）。`moss` では使わない |
+| `ambient` | `'none' \| 'bubbles'` | `none` | ゆっくり動く背景の飾り。`moss` では使わない |
 
 ## アクセシビリティ
 

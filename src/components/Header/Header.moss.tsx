@@ -6,9 +6,9 @@ import './Header.moss.css';
 
 /**
  * Header, variant="moss" (the Moss default): one low row of logo, navigation and actions.
- * Height = size.control-m + space.component-s above and below (44px in Moss). The navigation stays in the row and
- * scrolls sideways when it does not fit; there is no drawer and no full-screen menu, so `menu`, `menuButton`,
- * `menuButtonVariant`, `drawerActions`, `menuLabel`, `closeLabel` and `menuClassName` are not used.
+ * Height = --nf-size-control-m + --nf-space-component-s above and below (44px in Moss). The navigation stays in the
+ * row and scrolls sideways when it does not fit; there is no drawer and no full-screen menu, so `menu`, `menuButton`,
+ * `menuButtonVariant`, `drawerActions`, `menuLabel`, `closeLabel` and `menuClassName` are not used. `material` is.
  * Built for Moss; its look in other Themes is not guaranteed.
  */
 export function HeaderMoss({ material, logo, navigation, actions, skipTo, skipLabel = '本文へスキップ', className }: HeaderProps) {

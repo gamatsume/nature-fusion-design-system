@@ -9,9 +9,9 @@ import './NavRail.css';
 export interface NavRailItem {
   label: ReactNode;
   href: string;
-  /** Icon before the label (above it in the bottom bar). Not read aloud. */
+  /** Icon before the label (above it below 1280px). Not read aloud. */
   icon?: ReactNode;
-  /** Count after the label (e.g. 3). Shown as is; read as badgeLabel when given. */
+  /** Count after the label (from 1280px; below 1280px at the top right of the icon), e.g. 3. Shown as is; read as badgeLabel when given. */
   badge?: ReactNode;
   /** Words read for the badge, e.g. "未読3件". Default: the badge itself. */
   badgeLabel?: string;

@@ -124,7 +124,7 @@ import = `import { … } from '@nature-fusion/design-system'`。CSS = `import '@
 |---|---|---|---|---|
 | [App Header](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/app-header) | `AppHeader`・`AppHeaderLink` | タイトル・ナビ・ツール群の薄いヘッダー。 | ダッシュボード・管理画面の全ページ共通のヘッダー | ウェブサイトのヘッダー（代わりに Header） |
 | [App Shell](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/app-shell) | `AppShell` | ナビ・ヘッダー・本文・状態の行の骨組み。 | ダッシュボード・管理画面のページ全体の枠 | ウェブサイトのページ（代わりに Header・Footer を直に置く） / ページの一部の区画 |
-| [Nav Rail](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/nav-rail) | `NavRail` | アプリのナビ。左の縦の帯か、画面の下の帯。 | ダッシュボード・管理画面のページの切り替え（App Shell の `nav`） / 1ページのアプリの節への移動（`current="location"`） | ウェブサイトのナビ（代わりに Header の Navigation） / 6つ以上の行き先（768px 未満の帯に入らない） |
+| [Nav Rail](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/nav-rail) | `NavRail` | 左の縦の帯か画面の下の帯のアプリのナビ。 | ダッシュボード・管理画面のページの切り替え（App Shell の `nav`） / 1ページのアプリの節への移動（`current="location"`） | ウェブサイトのナビ（代わりに Header の Navigation） / 6つ以上の行き先（768px 未満の帯に入らない） |
 | [Status Bar](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/status-bar) | `StatusBar`・`StatusItem` | 最終更新・同期・件数を並べる細い行。 | ダッシュボードの下端の状態（App Shell の `status`） | 操作の結果の一時的な知らせ（代わりに Toast） / 失敗の説明と再試行（代わりに Alert） / サイトのリンク群（代わりに Footer） |
 | [Mode Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/mode-toggle) | `ModeToggle` | light / dark の切り替えと保存。 | AppHeader の tools | Theme の選択（Theme 用の切り替えを隣に並べる） |
 | [Panel](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/panel) | `Panel` | 見出し・操作・本文・脚のカード枠。 | ダッシュボードの1区画（タスク・予定・フィード・表） | 一覧の1件とその詳細へのリンク（代わりに Card） |

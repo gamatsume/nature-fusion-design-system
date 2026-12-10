@@ -155,7 +155,7 @@ const row = {
 |---|---|---|
 | `standard` | 面の色のバー。下に境界線 | base |
 | `ocean` | [Material](/styles/material) のバー。下の Hero に重なる | ocean |
-| `moss` | 1段の低い帯（`size.control-m` ＋ 上下 `space.component-s`、Moss 44px）。ロゴ・ナビ・actions を1行に並べ、入りきらないナビは帯の中で横にスクロール。ドロワー・全画面メニューなし（`menu`・`menuButton`・`drawerActions` は使わない） | moss |
+| `moss` | 1段の低い帯（`--nf-size-control-m` ＋ 上下 `--nf-space-component-s`、Moss 44px）。ナビは帯の中で横にスクロールし、ドロワー・全画面メニューはない | moss |
 
 `variant` 未指定 = Theme の既定。`standard` に `material` = Material のバー（Hero には重ならない）。
 
@@ -294,19 +294,19 @@ const row = {
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `variant` | `'standard' \| 'ocean' \| 'moss'` | Theme の既定 | 見た目 |
-| `material` | `boolean` | `false` | `standard` のバーを [Material](/styles/material) にする（`ocean` は常に） |
+| `material` | `boolean` | `false` | `standard`・`moss` のバーを [Material](/styles/material) にする（`ocean` は常に） |
 | `logo` | `ReactNode` | — | サイト名。トップページへのリンク |
 | `navigation` | `ReactElement<NavigationProps>` | — | `<Navigation>` |
-| `menu` | `'responsive' \| 'always'` | `responsive` | ナビの置き場所（[メニュー](#メニュー)） |
-| `menuButton` | `'label' \| 'icon'` | `label` | メニュー・閉じるボタンの見た目（[メニューボタン](#メニューボタン)） |
-| `menuButtonVariant` | `'outlined' \| 'plain' \| 'tonal'` | `outlined` | メニュー・閉じるボタンの線と塗り（[線と塗り](#線と塗り)） |
-| `menuClassName` | `string` | — | ドロワー・全画面のメニューに付けるクラス（portal に出るので `className` は届かない） |
+| `menu` | `'responsive' \| 'always'` | `responsive` | ナビの置き場所（[メニュー](#メニュー)）。`moss` では使わない |
+| `menuButton` | `'label' \| 'icon'` | `label` | メニュー・閉じるボタンの見た目（[メニューボタン](#メニューボタン)）。`moss` では使わない |
+| `menuButtonVariant` | `'outlined' \| 'plain' \| 'tonal'` | `outlined` | メニュー・閉じるボタンの線と塗り（[線と塗り](#線と塗り)）。`moss` では使わない |
+| `menuClassName` | `string` | — | ドロワー・全画面のメニューに付けるクラス（portal に出るので `className` は届かない）。`moss` では使わない |
 | `actions` | `ReactNode` | — | バーの右端（検索・言語） |
-| `drawerActions` | `ReactNode` | — | ドロワー・全画面のメニューの末尾。操作するとメニューが閉じる |
+| `drawerActions` | `ReactNode` | — | ドロワー・全画面のメニューの末尾。操作するとメニューが閉じる。`moss` では使わない |
 | `skipTo` | `string` | — | スキップリンクの飛び先（`#main`） |
 | `skipLabel` | `string` | `本文へスキップ` | スキップリンクの文言 |
-| `menuLabel` | `string` | `メニュー` | メニューボタン・ドロワーの見出し。`icon` のときはメニューボタンの `aria-label` にもなる |
-| `closeLabel` | `string` | `閉じる` | 閉じるボタンの文言（ドロワー・全画面のメニュー）。`icon` のときは `aria-label` になる |
+| `menuLabel` | `string` | `メニュー` | メニューボタン・ドロワーの見出し。`icon` のときはメニューボタンの `aria-label` にもなる。`moss` では使わない |
+| `closeLabel` | `string` | `閉じる` | 閉じるボタンの文言（ドロワー・全画面のメニュー）。`icon` のときは `aria-label` になる。`moss` では使わない |
 
 ### Navigation
 
