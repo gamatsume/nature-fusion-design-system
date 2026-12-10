@@ -185,10 +185,10 @@ Ocean で `variant="standard"` = Base の作り。
 |---|---|
 | `default` | variant の地（`standard` = 面と下線、`ocean` = scrim と1画面より下の地） |
 | `transparent` | 地・ぼかし・縁の線・影なし |
-| `veil` | `transparent` ＋ 下へスクロールしたときだけ、`surface` 85% を上から敷き、バーの下 `--nf-space-m` で透明に溶かす（縁なし） |
+| `veil` | `transparent` ＋ 下へスクロールしたときだけ、`surface` 85% を上から敷き、バーの下 `--nf-space-m` で透明にする（縁なし） |
 
-- 効く variant = `standard`・`ocean`（`moss`・`mist` は使わない）。
-- `ocean` の `veil` と `transparent` は、scrim と1画面より下の地を出さない。潜ると隠れる動きは変わらない。
+- 対象の variant = `standard`・`ocean`（`moss`・`mist` は使わない）。
+- `ocean` の `veil` と `transparent` は scrim と1画面より下の地を出さない。潜ると隠れる動きは変わらない。
 - `veil` の濃さ = スクロールの量（0 〜 バーの高さの 2 倍）に結びついた不透明度。`animation-timeline` を使えないブラウザでは敷かない。
 - reduced motion・ページの動きの停止でも止めない（スクロールに結びついた不透明度）。
 

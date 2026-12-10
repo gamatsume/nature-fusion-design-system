@@ -34,7 +34,7 @@ const [status, field] = useWebglField(ref, {
 
 | Option | Type | 定義 |
 |---|---|---|
-| `setup` | `(gl, field) => R` | 資源を作る。context の復帰のあとにも呼ぶ。例外 = `unsupported` |
+| `setup` | `(gl, field) => R` | リソースを作る。context の復帰のあとにも呼ぶ。例外 = `unsupported` |
 | `draw` | `(gl, res, field) => void` | 1フレームを描く |
 | `resize` | `(gl, res, field) => void` | 大きさが変わったあと |
 | `dispose` | `(gl, res) => void` | 片付け |
