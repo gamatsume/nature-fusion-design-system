@@ -276,7 +276,10 @@ export const ref = {
     "400": "400ms",
     "500": "500ms",
     "600": "600ms",
-    "800": "800ms"
+    "800": "800ms",
+    "36000": "36000ms",
+    "72000": "72000ms",
+    "108000": "108000ms"
   },
   "easing": {
     "linear": "cubic-bezier(0, 0, 1, 1)",
@@ -632,6 +635,10 @@ export const tokens = {
       "dark": "#F7A392"
     },
     "effect-sunlight": "#F7CCAB",
+    "effect-veil": {
+      "light": "#F9F9F9",
+      "dark": "#3B3B3B"
+    },
     "focus-ring": {
       "light": "#211E55",
       "dark": "#DBCEFF"
@@ -821,6 +828,18 @@ export const tokens = {
   },
   "motion-ambient": {
     "duration": "12000ms"
+  },
+  "motion-drift": {
+    "s": {
+      "duration": "36000ms"
+    },
+    "m": {
+      "duration": "72000ms"
+    },
+    "l": {
+      "duration": "108000ms"
+    },
+    "easing": "cubic-bezier(0, 0, 1, 1)"
   },
   "opacity": {
     "scrim": {
@@ -1890,6 +1909,10 @@ export const themeTokens = {
         "light": "#234318",
         "dark": "#B9DFAC"
       },
+      "effect-veil": {
+        "light": "#F9F9F9",
+        "dark": "#383C39"
+      },
       "focus-ring": {
         "light": "#3A5A2F",
         "dark": "#9FC390"
@@ -2227,6 +2250,7 @@ export const themeTokens = {
       "inverse-primary": "#345765",
       "effect-blossom": "#FEC2F6",
       "effect-sunlight": "#FFEDDF",
+      "effect-veil": "#1C3F53",
       "focus-ring": "#B3DAEC",
       "scene-light": "#B1DDD9",
       "scene-sky": "color-mix(in oklab, #19404E 70%, #011321)",
@@ -2550,6 +2574,7 @@ export const vars = {
     "effect-blossom": "var(--nf-color-effect-blossom)",
     "effect-ember": "var(--nf-color-effect-ember)",
     "effect-sunlight": "var(--nf-color-effect-sunlight)",
+    "effect-veil": "var(--nf-color-effect-veil)",
     "focus-ring": "var(--nf-color-focus-ring)",
     "scene-light": "var(--nf-color-scene-light)",
     "scene-sky": "var(--nf-color-scene-sky)",
@@ -2661,6 +2686,18 @@ export const vars = {
   },
   "motion-ambient": {
     "duration": "var(--nf-motion-ambient-duration)"
+  },
+  "motion-drift": {
+    "s": {
+      "duration": "var(--nf-motion-drift-s-duration)"
+    },
+    "m": {
+      "duration": "var(--nf-motion-drift-m-duration)"
+    },
+    "l": {
+      "duration": "var(--nf-motion-drift-l-duration)"
+    },
+    "easing": "var(--nf-motion-drift-easing)"
   },
   "opacity": {
     "scrim": "var(--nf-opacity-scrim)"

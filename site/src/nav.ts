@@ -105,6 +105,10 @@ export const sections: Section[] = [
           { path: '/effects/kagerou', title: 'Kagerou', load: () => import('./pages/effects/kagerou.mdx') },
         ],
       },
+      {
+        label: '文字・画像',
+        pages: [{ path: '/effects/material', title: '素材の Effect', load: () => import('./pages/effects/material.mdx') }],
+      },
     ],
   },
   {
@@ -301,6 +305,7 @@ export const anchorRedirects: Record<string, string> = {
   '/effects/hotaru#accessibility': '/effects/hotaru#アクセシビリティ',
   '/effects/hanafubuki#accessibility': '/effects/hanafubuki#アクセシビリティ',
   '/effects/kagerou#accessibility': '/effects/kagerou#アクセシビリティ',
+  '/effects/material#accessibility': '/effects/material#アクセシビリティ',
   // headings of 0.1.0 that were renamed or moved (scripts/anchors-0.1.0.json, checked by check:pages)
   '/effects/pointer-follow#無効-停止':
     '/effects/pointer-follow#アクセシビリティ',

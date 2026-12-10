@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { useThemeVariant } from '../../themes/NatureTheme';
+import { Kiribare, Kobo, Togasumi } from '../../effects/material';
 import { cx } from '../_shared/cx';
 import '../_shared/shared.css';
 import './Hero.css';
@@ -7,8 +8,10 @@ import './Hero.css';
 /**
  * standard = container surface. ocean = full-bleed deep sea with light from the surface.
  * split = text + media (media): media on top below pc, on the right half (to the edge) from pc.
+ * mist = full-bleed scene in mist: haze (Togasumi) and rays (Kobo) over the background, the title clears (Kiribare);
+ * the text sits on the ground at the bottom.
  */
-export type HeroVariant = 'standard' | 'ocean' | 'split';
+export type HeroVariant = 'standard' | 'ocean' | 'split' | 'mist';
 
 declare module '../../themes/defineTheme' {
   interface ThemeComponentVariants {
@@ -40,6 +43,7 @@ export interface HeroProps {
 export function Hero({ variant, title, lead, actions, eyebrow, background, effect, media, headingLevel = 1, className }: HeroProps) {
   const resolved = useThemeVariant('Hero', variant, 'standard');
   const Heading = headingLevel === 1 ? 'h1' : 'h2';
+  const mist = resolved === 'mist';
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   // Right edge of the text (not of its boxes), as --nf-hero-text-end: the effect stays quiet up to there
@@ -71,6 +75,12 @@ export function Hero({ variant, title, lead, actions, eyebrow, background, effec
     <section ref={sectionRef} className={cx('nf-hero', className)} data-variant={resolved} data-has-background={background ? true : undefined}>
       <div className="nf-hero__background" aria-hidden="true">
         {background}
+        {mist && (
+          <>
+            <Togasumi ground={false} />
+            <Kobo strength={0.8} motes={60} seed={11} />
+          </>
+        )}
       </div>
       {effect && (
         <div className="nf-hero__effect" aria-hidden="true">
@@ -79,7 +89,7 @@ export function Hero({ variant, title, lead, actions, eyebrow, background, effec
       )}
       <div ref={contentRef} className="nf-container nf-hero__content">
         {eyebrow && <p className="nf-hero__eyebrow">{eyebrow}</p>}
-        <Heading className="nf-hero__title">{title}</Heading>
+        <Heading className="nf-hero__title">{mist ? <Kiribare>{title}</Kiribare> : title}</Heading>
         {lead && <p className="nf-hero__lead">{lead}</p>}
         {actions && <div className="nf-hero__actions">{actions}</div>}
       </div>

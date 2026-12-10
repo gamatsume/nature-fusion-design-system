@@ -1,0 +1,201 @@
+---
+principles: [1, 2]
+from: [/styles/motion, /styles/color, /styles/light, /themes/mist]
+aliases: [霧晴れ, 朝靄, 滲み, 曇り硝子, 遠霞, 光芒, 霧]
+revision: 1
+updated: 2026-12-10
+---
+import { PageHeader, Preview, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { KiribareSample, AsamoyaSample, NijimiSample, MediaEffectSample, MistHeroSample } from '../../docs/mistEffects';
+
+<PageHeader title="素材の Effect" status="beta" lead="文字と画像にかける霧・光・空気。" />
+
+<Preview flush theme="mist">
+  <MistHeroSample />
+</Preview>
+
+## 概要
+
+| Effect | かける先 | 動き | 止めたとき |
+|---|---|---|---|
+| [`Kiribare`](#kiribare-霧晴れ) 霧晴れ | 見出し・画像 | 一度だけ。ぼかしが晴れる | 晴れた姿 |
+| [`Asamoya`](#asamoya-朝靄) 朝靄 | 24px 以上の文字 | 霧の帯が流れ続ける | 帯が止まる |
+| [`Nijimi`](#nijimi-滲み) 滲み | 見出し | 縁の滲みが満ち引きする | 滲みが残り、止まる |
+| [`Kumorigarasu`](#kumorigarasu-曇り硝子) 曇り硝子 | 画像 | なぞった跡が晴れ、また曇る | 曇り直さない。なぞると晴れる |
+| [`Togasumi`](#togasumi-遠霞) 遠霞 | 画像・Hero | 霞2枚が逆向きに流れる | 霞が止まる |
+| [`Kobo`](#kobo-光芒) 光芒 | 画像・Hero | 光の筋が揺れ、塵が漂う | 静止した1枚 |
+
+| 項目 | 定義 |
+|---|---|
+| 背景の Effect との違い | 背景の Effect = 本文の後ろの層（[Overview](/effects/overview)）。素材の Effect = 文字・画像そのものにかける。`effectCatalog`・`ThemeEffect`・Playground には入らない |
+| 既定の Theme | Mist（[Hero](/components/hero) の `mist`） |
+| 霧の色 | `--nf-color-effect-veil`（[Color](/styles/color#effect)） |
+| 光 | 向き = [`--nf-light-angle`](/styles/light#向き)、強さ = 0.7 + 0.3 × [`--nf-light-intensity`](/styles/light#light)（`lightGain`） |
+| 時間 | [`--nf-motion-drift-*`](/styles/motion#drift-霧の流れ) |
+| 入口 | `@nature-fusion/design-system/effects`。画像は `Media` の `effect`、Hero は `variant="mist"` |
+
+### 由来
+
+<ObservationNote>
+  <NoteObservation>
+    朝の霧が晴れるとき、輪郭は一度にではなく、ところどころから戻る。山の谷には霞が層になって残り、手前と奥で別の速さで流れる。
+
+    霧の森では、木の間から差す光の筋の中だけで塵が光る。息で曇った窓は、指でなぞった跡だけが晴れ、またゆっくり曇る。
+  </NoteObservation>
+  <NoteWords>
+    晴れる・まだら・層・逆向き・筋の中だけ・跡が残る。霧の色 = 地の色の淡い段。
+  </NoteWords>
+  <NoteValues>
+    - 霧の色 = [`--nf-color-effect-veil`](/styles/color#effect)：Mist light gray 98 / dark gray 25
+    - 霧の模様 = 雲状のノイズ（SVG の fractal noise）を mask に使う。タイル 640 × 220・900 × 300・1400 × 420px
+    - 霧晴れの遅れ = 文字ごとに最大 0.6s（読む順 30% ＋ ばらつき 70%）
+    - 霞の流れ = [`drift-m`](/styles/motion#drift-霧の流れ)（72s）と `drift-l`（108s、逆向き）
+    - 光芒の向き = [`--nf-light-angle`](/styles/light#向き)（Mist 27deg）、筋 7本、塵 = 筋の中でだけ光る
+  </NoteValues>
+</ObservationNote>
+
+## 使い方
+
+```tsx
+import { Hero, Media } from '@nature-fusion/design-system';
+import { Kiribare, Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
+
+<Kiribare as="h1">霧の中で、形が浮かぶ</Kiribare>
+<Media src="/lake.jpg" alt="湖と遠い山" effect="togasumi" />
+<Hero variant="mist" title="…" background={<img src="/ridge.jpg" alt="" />} />
+```
+
+### Kiribare 霧晴れ
+
+<Preview theme="mist">
+  <KiribareSample />
+</Preview>
+
+<Preview theme="mist">
+  <MediaEffectSample effect="kiribare" />
+</Preview>
+
+| 項目 | 定義 |
+|---|---|
+| 動き | 見えたときに一度だけ。1字ずつ、ぼかし 0.32em → 0。1.8s（`drift-s` ÷ 20）、`swell` の easing |
+| 順番 | 文字ごとに最大 0.6s の遅れ（`seed` で決まる） |
+| 文字の分け方 | ラテン文字の単語は1つにまとめ、単語の中で改行しない。句読点・閉じ括弧は前の字に、開き括弧は次の字に付ける |
+| 読み上げ | 元の文（視覚的に隠す）。分けた文字は `aria-hidden` |
+| 画像（`Media effect="kiribare"`） | ぼかし 22px と霧の層が横へ抜ける。2.6s（`drift-s` ÷ 14） |
+| 本文 | 使わない |
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `as` | `ElementType` | `'span'` | 要素（`h1` など） |
+| `children` | `ReactNode` | — | 文字。`<br>` 可。リンクなどの部品は入れない |
+| `seed` | `number` | `17` | 晴れる順 |
+
+### Asamoya 朝靄
+
+<Preview theme="mist">
+  <AsamoyaSample />
+</Preview>
+
+| 項目 | 定義 |
+|---|---|
+| 霧 | `effect-veil` の帯を文字の上に重ねる。最も濃い所 40% |
+| 動き | 36s で一巡（`drift-s`、`linear`）、繰り返す |
+| 文字 | 24px 以上、色 = `--nf-color-surface-on-fill` |
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `as` | `ElementType` | `'span'` | 要素 |
+| `children` | `ReactNode` | — | 文字 |
+
+### Nijimi 滲み
+
+<Preview theme="mist">
+  <NijimiSample />
+</Preview>
+
+| 項目 | 定義 |
+|---|---|
+| 滲み | 文字の色の `text-shadow`。light 22% / dark 18%。光の進む向き（`--nf-light-angle`）へ 0.05em・0.12em ずれる |
+| 動き | 8s（`drift-s` ÷ 4.5）で 25% ↔ 100% を往復。easing = `current` |
+| 文字 | 見出し、色 = `--nf-color-surface-on-fill` |
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `as` | `ElementType` | `'span'` | 要素 |
+| `children` | `ReactNode` | — | 文字 |
+
+### Kumorigarasu 曇り硝子
+
+<Preview theme="mist">
+  <MediaEffectSample effect="kumorigarasu" />
+</Preview>
+
+| 項目 | 定義 |
+|---|---|
+| 曇り | Canvas。画像を 1/16 に縮めて戻したぼかし ＋ `effect-veil` 50% ＋ 水滴 220（`scene-glint`、不透明度 8〜30%） |
+| 晴れる | ポインタ・指でなぞった跡。最初に見えたとき、一筆だけ自動で晴れる |
+| 曇り直す | 約3秒で半分曇る（100ms ごとに 3.2%）。16s で元に戻る |
+| 画像のないとき | ぼかしなし、`effect-veil` 75% ＋ 水滴 |
+| 文字 | 重ねない |
+
+### Togasumi 遠霞
+
+<Preview theme="mist">
+  <MediaEffectSample effect="togasumi" />
+</Preview>
+
+| 項目 | 定義 |
+|---|---|
+| 霞 | `effect-veil` の2枚。手前 = 72s（`drift-m`）、奥 = 108s（`drift-l`、逆向き、不透明度 75%） |
+| 地 | 下から 38% までを `--nf-color-surface-fill` に溶かす（Hero では文字の地が代わる） |
+
+### Kobo 光芒
+
+<Preview theme="mist">
+  <MediaEffectSample effect="kobo" />
+</Preview>
+
+| 項目 | 定義 |
+|---|---|
+| 筋 | 7本。色 = `--nf-color-scene-light`、不透明度 10〜24% × `lightGain`。向き = `--nf-light-angle`、揺れ ±0.014rad |
+| 塵 | 90個（Hero 60個）。色 = `--nf-color-scene-glint`。筋の中でだけ光る |
+| 描画 | Canvas（[`particleField`](/effects/particle-field)）。解像度 = devicePixelRatio（上限 2）。タッチ端末でも動く |
+
+### Media の effect
+
+| 値 | Effect |
+|---|---|
+| `'kiribare'` | 霧晴れ |
+| `'kumorigarasu'` | 曇り硝子 |
+| `'togasumi'` | 遠霞 |
+| `'kobo'` | 光芒 |
+
+| 部品 | 定義 |
+|---|---|
+| `<Togasumi />`・`<Kobo />`・`<Kumorigarasu />` | 層だけ。位置を持つ親いっぱいに広がる（Media の外の画像に重ねるとき） |
+| `useMotionStill()` | 動きを減らす設定か一時停止のとき `true` |
+
+### 止めたとき
+
+| 条件 | 姿 |
+|---|---|
+| `prefers-reduced-motion: reduce` | 霧晴れ = 晴れた姿、朝靄・遠霞 = 止まった霧、滲み = 滲みだけ、光芒 = 静止した1枚、曇り硝子 = 曇り直さない |
+| `<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)） | 同じ。流れはその位置で止まる |
+| スクリプトの前・サーバー | 晴れた姿 |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 文字 | 本物の文字のまま（選べる・読み上げられる）。霧晴れは元の文を読み上げ、分けた文字は `aria-hidden` | 1.3.1 |
+| 霧の濃さ | 朝靄・滲みの最も濃い所で、大きい文字 3:1 以上（全 Theme・Mode × surface の3段。`check:effects`） | 1.4.3 |
+| 画像の層 | 霞・光・曇りは `aria-hidden`。画像の代替テキストはそのまま読まれる | 1.1.1 |
+| 動き | 動きを減らす設定で止まる | 2.3.3（AAA） |
+| 一時停止 | `<html data-motion="paused">` で止まる | 2.2.2 |
+| 点滅 | なし | 2.3.1 |
+
+| 使う側 | 定義 |
+|---|---|
+| 曇り硝子 | 意味を持つ画像には使わない（キーボードでは晴らせない） |
+| 文字の大きさ | 朝靄は 24px 以上、滲みは見出しだけ |
+| 一時停止 | 流れ続ける Effect（朝靄・滲み・遠霞・光芒）を置くページに Motion Pause Toggle を置く |

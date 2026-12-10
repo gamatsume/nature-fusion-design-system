@@ -1,0 +1,22 @@
+/* Samples of the material effects (effects/material page, Hero, Mist). */
+.doc-mist-text {
+  width: 100%;
+  margin: 0; text-align: center;
+  color: var(--nf-color-surface-on-fill);
+  font-weight: var(--nf-typescale-display-sm-weight);
+  letter-spacing: var(--nf-letter-spacing-heading);
+}
+.doc-mist-text[data-size='l'] {
+  font-size: var(--nf-typescale-display-sm-size); line-height: var(--nf-typescale-display-sm-line-height);
+}
+.doc-mist-text[data-size='xl'] {
+  font-size: var(--nf-typescale-display-md-size); line-height: var(--nf-typescale-display-md-line-height);
+}
+.doc-mist-replay {
+  display: flex; flex-direction: column; align-items: center; gap: var(--nf-space-s);
+  width: 100%;
+}
+.doc-mist-media { width: 100%; }
+.doc-mist-media .doc-mist-replay { align-items: flex-start; }
+.doc-mist-media .doc-mist-replay > .nf-media { width: 100%; }
+.doc-mist-hero { width: 100%; }

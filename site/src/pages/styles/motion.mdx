@@ -35,6 +35,17 @@ import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTra
 
 <MotionTable />
 
+### drift 霧の流れ
+
+繰り返す長い流れ。[素材の Effect](/effects/material) の霧と霞だけに使う。
+
+| 段 | トークン | 値 | 用途 |
+|---|---|---|---|
+| s | `--nf-motion-drift-s-duration` | 36s | Asamoya の霧の帯の一巡。霧晴れ（文字 ÷ 20 = 1.8s、画像 ÷ 14 ≒ 2.6s）、滲み（÷ 4.5 = 8s） |
+| m | `--nf-motion-drift-m-duration` | 72s | Togasumi の手前の霞 |
+| l | `--nf-motion-drift-l-duration` | 108s | Togasumi の奥の霞（逆向き） |
+| 緩急 | `--nf-motion-drift-easing` | `linear` | すべての段 |
+
 ## Theme ごとの動き
 
 名前は共通、値を Theme で上書き。太字 = Base と違う値。
@@ -274,6 +285,7 @@ const open = (id: string) => startViewTransition(() => flushSync(() => setOpenId
 | 遷移のパターン（ページ遷移・カード → 詳細・アンカーのスクロール・着地の強調） | なし（すぐに切り替え・すぐに移動） | なし |
 | 振り付けの時差 | 0 | そのまま |
 | 表現的な動き・自動で続く動き（Effect・intro・Reveal・Utakata・背景の動き） | 止まる | 止まる |
+| 霧の流れ（`drift`・素材の Effect） | 止まる（最後の姿） | 止まる（最後の姿） |
 
 ## 使い方
 

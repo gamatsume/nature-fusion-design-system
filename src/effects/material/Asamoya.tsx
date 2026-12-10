@@ -1,0 +1,32 @@
+import type { CSSProperties, ElementType, ReactNode } from 'react';
+import { fogTiles } from './noise';
+import './material.css';
+
+export interface AsamoyaProps {
+  /** Element. Default: span. */
+  as?: ElementType;
+  /** Text of 24px or more, in `--nf-color-surface-on-fill`. */
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+  id?: string;
+}
+
+/** Strongest fog over the text (alpha of `--nf-color-effect-veil`). Large text keeps 3:1 (check:effects). */
+export const ASAMOYA_FOG = 0.4;
+
+/**
+ * 朝靄 (Asamoya): a mottled band of morning mist drifts slowly across large text (`motion-drift-s`, looped).
+ * The text stays real text. Reduced motion / the page's motion pause: the band stands still.
+ */
+export function Asamoya({ as: As = 'span', children, className, style, id }: AsamoyaProps) {
+  return (
+    <As
+      id={id}
+      className={['nf-asamoya', className].filter(Boolean).join(' ')}
+      style={{ '--nf-asamoya-fog': fogTiles().band, ...style } as CSSProperties}
+    >
+      {children}
+    </As>
+  );
+}

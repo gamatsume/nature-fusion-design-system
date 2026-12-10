@@ -351,6 +351,12 @@
         "dark": "{color.gray.85}"
       }
     },
+    "effect-veil": {
+      "$value": {
+        "light": "{color.gray.98}",
+        "dark": "{color.gray.25}"
+      }
+    },
     "scene-light": {
       "$value": {
         "light": "{color.white}",

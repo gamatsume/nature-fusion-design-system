@@ -121,6 +121,9 @@
     "effect-sunlight": {
       "$value": "{color.70.95}"
     },
+    "effect-veil": {
+      "$value": "{color.250.25}"
+    },
     "focus-ring": {
       "$value": "{color.235.85}"
     },

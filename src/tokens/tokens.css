@@ -218,6 +218,9 @@
   --nf-ref-duration-500: 500ms;
   --nf-ref-duration-600: 600ms;
   --nf-ref-duration-800: 800ms;
+  --nf-ref-duration-36000: 36000ms;
+  --nf-ref-duration-72000: 72000ms;
+  --nf-ref-duration-108000: 108000ms;
   --nf-ref-easing-linear: cubic-bezier(0, 0, 1, 1);
   --nf-ref-easing-in: cubic-bezier(0.4, 0, 1, 1);
   --nf-ref-easing-out: cubic-bezier(0.2, 0, 0, 1);
@@ -364,6 +367,10 @@
   --nf-motion-instant-duration: var(--nf-ref-duration-0);
   --nf-motion-linear-easing: var(--nf-ref-easing-linear);
   --nf-motion-ambient-duration: 12000ms;
+  --nf-motion-drift-s-duration: var(--nf-ref-duration-36000);
+  --nf-motion-drift-m-duration: var(--nf-ref-duration-72000);
+  --nf-motion-drift-l-duration: var(--nf-ref-duration-108000);
+  --nf-motion-drift-easing: var(--nf-ref-easing-linear);
   --nf-rhythm-tight: var(--nf-ref-dimension-12);
   --nf-rhythm-group: var(--nf-ref-dimension-52);
   --nf-rhythm-lead: var(--nf-ref-dimension-84);
@@ -600,6 +607,7 @@
   --nf-color-link-visited: var(--nf-ref-color-270-35);
   --nf-color-effect-blossom: var(--nf-ref-color-350-65);
   --nf-color-effect-ember: var(--nf-ref-color-40-65);
+  --nf-color-effect-veil: var(--nf-ref-color-gray-98);
   --nf-color-focus-ring: var(--nf-ref-color-300-15);
   --nf-color-scene-light: var(--nf-ref-color-70-85);
   --nf-color-scene-sky: color-mix(in oklab, color-mix(in oklab, var(--nf-ref-color-130-35), var(--nf-ref-color-70-85) 65%) 52%, var(--nf-ref-color-white));
@@ -676,6 +684,7 @@
   --nf-color-link-visited: var(--nf-ref-color-270-75);
   --nf-color-effect-blossom: var(--nf-ref-color-350-85);
   --nf-color-effect-ember: var(--nf-ref-color-40-75);
+  --nf-color-effect-veil: var(--nf-ref-color-gray-25);
   --nf-color-focus-ring: var(--nf-ref-color-300-85);
   --nf-color-scene-light: color-mix(in oklab, var(--nf-ref-color-gray-95), var(--nf-ref-color-70-85) 12%);
   --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-300-25) 55%, var(--nf-ref-color-gray-5));
@@ -753,6 +762,7 @@
     --nf-color-link-visited: var(--nf-ref-color-270-75);
     --nf-color-effect-blossom: var(--nf-ref-color-350-85);
     --nf-color-effect-ember: var(--nf-ref-color-40-75);
+    --nf-color-effect-veil: var(--nf-ref-color-gray-25);
     --nf-color-focus-ring: var(--nf-ref-color-300-85);
     --nf-color-scene-light: color-mix(in oklab, var(--nf-ref-color-gray-95), var(--nf-ref-color-70-85) 12%);
     --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-300-25) 55%, var(--nf-ref-color-gray-5));
@@ -885,6 +895,7 @@
   --nf-color-effect-blossom: var(--nf-ref-color-350-65);
   --nf-color-effect-ember: var(--nf-ref-color-40-65);
   --nf-color-effect-sunlight: var(--nf-ref-color-70-85);
+  --nf-color-effect-veil: var(--nf-ref-color-gray-98);
   --nf-color-focus-ring: var(--nf-ref-color-300-15);
   --nf-color-scene-light: var(--nf-ref-color-70-85);
   --nf-color-scene-sky: color-mix(in oklab, color-mix(in oklab, var(--nf-ref-color-130-35), var(--nf-ref-color-70-85) 65%) 52%, var(--nf-ref-color-white));
@@ -1145,6 +1156,7 @@
   --nf-color-link-visited: var(--nf-ref-color-270-35);
   --nf-color-effect-blossom: var(--nf-ref-color-350-65);
   --nf-color-effect-ember: var(--nf-ref-color-40-65);
+  --nf-color-effect-veil: var(--nf-ref-color-gray-98);
   --nf-color-focus-ring: var(--nf-ref-color-300-15);
   --nf-color-scene-light: var(--nf-ref-color-70-85);
   --nf-color-scene-sky: color-mix(in oklab, color-mix(in oklab, var(--nf-ref-color-130-35), var(--nf-ref-color-70-85) 65%) 52%, var(--nf-ref-color-white));
@@ -1224,6 +1236,7 @@
   --nf-color-link-visited: var(--nf-ref-color-270-75);
   --nf-color-effect-blossom: var(--nf-ref-color-350-85);
   --nf-color-effect-ember: var(--nf-ref-color-40-75);
+  --nf-color-effect-veil: var(--nf-ref-color-gray-25);
   --nf-color-focus-ring: var(--nf-ref-color-300-85);
   --nf-color-scene-light: color-mix(in oklab, var(--nf-ref-color-gray-95), var(--nf-ref-color-70-85) 12%);
   --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-300-25) 55%, var(--nf-ref-color-gray-5));
@@ -1301,6 +1314,7 @@
     --nf-color-link-visited: var(--nf-ref-color-270-35);
     --nf-color-effect-blossom: var(--nf-ref-color-350-65);
     --nf-color-effect-ember: var(--nf-ref-color-40-65);
+    --nf-color-effect-veil: var(--nf-ref-color-gray-98);
     --nf-color-focus-ring: var(--nf-ref-color-300-15);
     --nf-color-scene-light: var(--nf-ref-color-70-85);
     --nf-color-scene-sky: color-mix(in oklab, color-mix(in oklab, var(--nf-ref-color-130-35), var(--nf-ref-color-70-85) 65%) 52%, var(--nf-ref-color-white));
@@ -1379,6 +1393,7 @@
     --nf-color-link-visited: var(--nf-ref-color-270-75);
     --nf-color-effect-blossom: var(--nf-ref-color-350-85);
     --nf-color-effect-ember: var(--nf-ref-color-40-75);
+    --nf-color-effect-veil: var(--nf-ref-color-gray-25);
     --nf-color-focus-ring: var(--nf-ref-color-300-85);
     --nf-color-scene-light: color-mix(in oklab, var(--nf-ref-color-gray-95), var(--nf-ref-color-70-85) 12%);
     --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-300-25) 55%, var(--nf-ref-color-gray-5));
@@ -1458,6 +1473,7 @@
     --nf-color-link-visited: var(--nf-ref-color-270-75);
     --nf-color-effect-blossom: var(--nf-ref-color-350-85);
     --nf-color-effect-ember: var(--nf-ref-color-40-75);
+    --nf-color-effect-veil: var(--nf-ref-color-gray-25);
     --nf-color-focus-ring: var(--nf-ref-color-300-85);
     --nf-color-scene-light: color-mix(in oklab, var(--nf-ref-color-gray-95), var(--nf-ref-color-70-85) 12%);
     --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-300-25) 55%, var(--nf-ref-color-gray-5));
@@ -1537,6 +1553,7 @@
   --nf-color-effect-blossom: var(--nf-ref-color-gray-65);
   --nf-color-effect-ember: var(--nf-ref-color-gray-55);
   --nf-color-effect-sunlight: var(--nf-ref-color-gray-85);
+  --nf-color-effect-veil: var(--nf-ref-color-gray-98);
   --nf-color-focus-ring: var(--nf-ref-color-gray-15);
   --nf-color-scene-light: var(--nf-ref-color-white);
   --nf-color-scene-sky: var(--nf-ref-color-gray-95);
@@ -1798,6 +1815,7 @@
   --nf-color-link-visited: var(--nf-ref-color-gray-45);
   --nf-color-effect-blossom: var(--nf-ref-color-gray-65);
   --nf-color-effect-ember: var(--nf-ref-color-gray-55);
+  --nf-color-effect-veil: var(--nf-ref-color-gray-98);
   --nf-color-focus-ring: var(--nf-ref-color-gray-15);
   --nf-color-scene-light: var(--nf-ref-color-white);
   --nf-color-scene-sky: var(--nf-ref-color-gray-95);
@@ -1877,6 +1895,7 @@
   --nf-color-link-visited: var(--nf-ref-color-gray-75);
   --nf-color-effect-blossom: var(--nf-ref-color-gray-85);
   --nf-color-effect-ember: var(--nf-ref-color-gray-75);
+  --nf-color-effect-veil: var(--nf-ref-color-gray-25);
   --nf-color-focus-ring: var(--nf-ref-color-gray-95);
   --nf-color-scene-light: var(--nf-ref-color-gray-85);
   --nf-color-scene-sky: var(--nf-ref-color-gray-15);
@@ -1954,6 +1973,7 @@
     --nf-color-link-visited: var(--nf-ref-color-gray-45);
     --nf-color-effect-blossom: var(--nf-ref-color-gray-65);
     --nf-color-effect-ember: var(--nf-ref-color-gray-55);
+    --nf-color-effect-veil: var(--nf-ref-color-gray-98);
     --nf-color-focus-ring: var(--nf-ref-color-gray-15);
     --nf-color-scene-light: var(--nf-ref-color-white);
     --nf-color-scene-sky: var(--nf-ref-color-gray-95);
@@ -2032,6 +2052,7 @@
     --nf-color-link-visited: var(--nf-ref-color-gray-75);
     --nf-color-effect-blossom: var(--nf-ref-color-gray-85);
     --nf-color-effect-ember: var(--nf-ref-color-gray-75);
+    --nf-color-effect-veil: var(--nf-ref-color-gray-25);
     --nf-color-focus-ring: var(--nf-ref-color-gray-95);
     --nf-color-scene-light: var(--nf-ref-color-gray-85);
     --nf-color-scene-sky: var(--nf-ref-color-gray-15);
@@ -2111,6 +2132,7 @@
     --nf-color-link-visited: var(--nf-ref-color-gray-75);
     --nf-color-effect-blossom: var(--nf-ref-color-gray-85);
     --nf-color-effect-ember: var(--nf-ref-color-gray-75);
+    --nf-color-effect-veil: var(--nf-ref-color-gray-25);
     --nf-color-focus-ring: var(--nf-ref-color-gray-95);
     --nf-color-scene-light: var(--nf-ref-color-gray-85);
     --nf-color-scene-sky: var(--nf-ref-color-gray-15);
@@ -2190,6 +2212,7 @@
   --nf-color-effect-blossom: var(--nf-ref-color-350-65);
   --nf-color-effect-ember: var(--nf-ref-color-40-65);
   --nf-color-effect-sunlight: var(--nf-ref-color-70-85);
+  --nf-color-effect-veil: var(--nf-ref-color-gray-98);
   --nf-color-focus-ring: var(--nf-ref-color-130-35);
   --nf-color-scene-light: var(--nf-ref-color-130-95);
   --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-130-95) 60%, var(--nf-ref-color-gray-98));
@@ -2422,6 +2445,7 @@
   --nf-color-link-visited: var(--nf-ref-color-130-25);
   --nf-color-effect-blossom: var(--nf-ref-color-350-65);
   --nf-color-effect-ember: var(--nf-ref-color-40-65);
+  --nf-color-effect-veil: var(--nf-ref-color-gray-98);
   --nf-color-focus-ring: var(--nf-ref-color-130-35);
   --nf-color-scene-light: var(--nf-ref-color-130-95);
   --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-130-95) 60%, var(--nf-ref-color-gray-98));
@@ -2501,6 +2525,7 @@
   --nf-color-link-visited: var(--nf-ref-color-130-85);
   --nf-color-effect-blossom: var(--nf-ref-color-350-85);
   --nf-color-effect-ember: var(--nf-ref-color-40-75);
+  --nf-color-effect-veil: var(--nf-ref-color-moss-gray-25);
   --nf-color-focus-ring: var(--nf-ref-color-130-75);
   --nf-color-scene-light: var(--nf-ref-color-130-25);
   --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-130-25) 60%, var(--nf-ref-color-moss-gray-5));
@@ -2578,6 +2603,7 @@
     --nf-color-link-visited: var(--nf-ref-color-130-25);
     --nf-color-effect-blossom: var(--nf-ref-color-350-65);
     --nf-color-effect-ember: var(--nf-ref-color-40-65);
+    --nf-color-effect-veil: var(--nf-ref-color-gray-98);
     --nf-color-focus-ring: var(--nf-ref-color-130-35);
     --nf-color-scene-light: var(--nf-ref-color-130-95);
     --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-130-95) 60%, var(--nf-ref-color-gray-98));
@@ -2656,6 +2682,7 @@
     --nf-color-link-visited: var(--nf-ref-color-130-85);
     --nf-color-effect-blossom: var(--nf-ref-color-350-85);
     --nf-color-effect-ember: var(--nf-ref-color-40-75);
+    --nf-color-effect-veil: var(--nf-ref-color-moss-gray-25);
     --nf-color-focus-ring: var(--nf-ref-color-130-75);
     --nf-color-scene-light: var(--nf-ref-color-130-25);
     --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-130-25) 60%, var(--nf-ref-color-moss-gray-5));
@@ -2735,6 +2762,7 @@
     --nf-color-link-visited: var(--nf-ref-color-130-85);
     --nf-color-effect-blossom: var(--nf-ref-color-350-85);
     --nf-color-effect-ember: var(--nf-ref-color-40-75);
+    --nf-color-effect-veil: var(--nf-ref-color-moss-gray-25);
     --nf-color-focus-ring: var(--nf-ref-color-130-75);
     --nf-color-scene-light: var(--nf-ref-color-130-25);
     --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-130-25) 60%, var(--nf-ref-color-moss-gray-5));
@@ -2814,6 +2842,7 @@
   --nf-color-effect-blossom: var(--nf-ref-color-330-85);
   --nf-color-effect-ember: var(--nf-ref-color-40-75);
   --nf-color-effect-sunlight: var(--nf-ref-color-70-95);
+  --nf-color-effect-veil: var(--nf-ref-color-250-25);
   --nf-color-focus-ring: var(--nf-ref-color-235-85);
   --nf-color-scene-light: var(--nf-ref-color-190-85);
   --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-235-25) 70%, var(--nf-ref-color-250-5));
@@ -3076,6 +3105,7 @@
     --nf-color-link-visited: var(--nf-ref-color-270-75);
     --nf-color-effect-blossom: var(--nf-ref-color-330-85);
     --nf-color-effect-ember: var(--nf-ref-color-40-75);
+    --nf-color-effect-veil: var(--nf-ref-color-250-25);
     --nf-color-focus-ring: var(--nf-ref-color-235-85);
     --nf-color-scene-light: var(--nf-ref-color-190-85);
     --nf-color-scene-sky: color-mix(in oklab, var(--nf-ref-color-235-25) 70%, var(--nf-ref-color-250-5));

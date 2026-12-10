@@ -14,6 +14,7 @@
 ## Unreleased
 
 ### 追加
+<<<<<<< HEAD
 - Utakata：スクロールに合わせて、語がぼけた塊から結び、上へ溶けて消える一文（[Utakata](/components/utakata)）
   - `blur`・`drift`（既定 = トークン `--nf-utakata-blur` 0.18em・`--nf-utakata-drift` 0.25em）、`appear`・`vanish`（`false` = 消えない）・`stagger`
   - 動きを減らす設定・ページの動きを止める操作・JavaScript なし：くっきり表示のまま止まる
@@ -31,6 +32,24 @@
 - Ocean の地の文字色を、青みのない白（gray-98）にした（[Ocean「波頭の泡」](/themes/ocean#obs-ocean-whitecap)）
   - `--nf-color-surface-on-fill`・`surface-container-low`・`surface-container`・`surface-container-high`・`surface-overlay` の `on-fill`：250-95（`surface-container-high` は 250-98）→ gray-98
   - `on-surface-variant` は 250-75 のまま。強い文字は白、弱い文字は海の青
+=======
+- 素材の Effect（[素材の Effect](/effects/material)：文字・画像にかける霧・光）。入口 = `@nature-fusion/design-system/effects`
+  - 文字：`Kiribare`（霧晴れ：一度だけ晴れる）・`Asamoya`（朝靄：24px 以上）・`Nijimi`（滲み：見出し）。`as` で要素
+  - 画像：`Media` の `effect`（`'kiribare'`・`'kumorigarasu'`・`'togasumi'`・`'kobo'`）。層だけの `Togasumi`・`Kobo`・`Kumorigarasu`
+  - 背景の Effect（`effectCatalog`・`ThemeEffect`・Playground）には入らない
+  - 止めたとき（`prefers-reduced-motion`・`<html data-motion="paused">`）= 静止した最後の姿
+- Hero の `variant="mist"`：背景に遠霞と光芒、見出しは霧晴れ。`background` なしでも霞と光だけで成り立つ
+- トークン
+  - 霧の色 `--nf-color-effect-veil`
+    - Base・Mist = light gray 98 / dark gray 25
+    - Moss = dark moss-gray 25、Ocean = 250-25
+  - 長い流れ `--nf-motion-drift-s-duration`（36s）・`-m-`（72s）・`-l-`（108s）・`--nf-motion-drift-easing`（linear）。primitive に `--nf-ref-duration-36000`・`-72000`・`-108000`
+- `effectColorRoles` に `effect-veil`・`scene-light`・`scene-glint`
+- `check:effects`：朝靄・滲みの霧の最も濃い所で、大きい文字 3:1 以上（全 Theme・Mode × surface の3段）
+
+### 変更
+- Mist の既定：Hero = `mist`。背景の Effect は今までどおりなし
+>>>>>>> f6da9a7 (WIP: Mist material effects (text and image effects, Hero mist))
 
 ## 0.3.0 - 2026-12-10
 

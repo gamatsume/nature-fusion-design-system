@@ -18,7 +18,7 @@ const meta = {
       </>
     ),
   },
-  argTypes: { variant: { control: 'inline-radio', options: [undefined, 'standard', 'ocean', 'split'] } },
+  argTypes: { variant: { control: 'inline-radio', options: [undefined, 'standard', 'ocean', 'split', 'mist'] } },
 } satisfies Meta<typeof Hero>;
 export default meta;
 
@@ -40,11 +40,14 @@ const media = (
   </svg>
 );
 export const Split: Story = { args: { variant: 'split', media } };
+/** Mist: haze and rays over the background (none here: haze and light only), the title clears out of the fog. */
+export const Mist: Story = { args: { variant: 'mist' }, globals: { theme: 'mist' } };
+export const MistDark: Story = { args: { variant: 'mist' }, globals: { theme: 'mist', mode: 'dark' } };
 
 /** Long eyebrow / title / lead / action; variant by arg. */
 export const Stress = stressStory({
   args: { variant: 'standard' },
-  argTypes: { variant: { name: 'variant', control: 'inline-radio', options: ['standard', 'ocean', 'split'] } },
+  argTypes: { variant: { name: 'variant', control: 'inline-radio', options: ['standard', 'ocean', 'split', 'mist'] } },
   cases: (a) => contentCases((t) => (
     <Hero
       variant={a.variant as 'standard'}

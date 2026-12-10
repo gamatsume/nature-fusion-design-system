@@ -356,6 +356,13 @@
         "dark": "{color.70.85}"
       }
     },
+    "effect-veil": {
+      "$description": "Effect: fog and haze over text and images (material effects: Asamoya, Togasumi, Kumorigarasu, Kiribare). A pale step of the ground.",
+      "$value": {
+        "light": "{color.gray.98}",
+        "dark": "{color.gray.25}"
+      }
+    },
     "focus-ring": {
       "$description": "Outline of :focus-visible.",
       "$value": {

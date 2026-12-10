@@ -50,6 +50,7 @@ import { Alert } from '@nf/components/Alert';
     - [`--nf-size-field-error-icon`](#spacing) = 16px（入力欄のエラー文の頭に記号）。[`--nf-size-control-focus-offset`](#spacing) = 2px（フォーカスの輪を欄から離す）
     - [`surface`](#motion)・[`settle`](#motion) の移動 = 2px、[`swell`](#motion) = 8px（Base 4px・16px）
     - [`--nf-material-edge-color`](/styles/material) = `transparent`、`grain` = `none`（光の縁と粒なし）。`opacity` = light 94% / dark 80%
+    - [Hero](#既定コンポーネント) = `mist`。霧の色 [`--nf-color-effect-veil`](#color) = light gray 98 / dark gray 25。霞の流れ = [`drift-m`・`drift-l`](/styles/motion#drift-霧の流れ)（72s・108s）
   </NoteValues>
 </ObservationNote>
 
@@ -111,8 +112,22 @@ info と success は同じ段。区別 = アイコンの形と見出し。
 
 ## 既定コンポーネント
 
-すべて `standard`。
+| コンポーネント | 既定のバリアント |
+|---|---|
+| [Hero](/components/hero) | `mist`（遠霞＋光芒＋霧晴れ） |
+| ほか | `standard` |
 
 ## Effect
 
-なし。
+背景の Effect：なし。
+
+[素材の Effect](/effects/material)（文字・画像にかける）を使う。
+
+| Effect | 既定で使う場所 |
+|---|---|
+| [Togasumi](/effects/material#togasumi-遠霞) 遠霞 | Hero の背景 |
+| [Kobo](/effects/material#kobo-光芒) 光芒 | Hero の背景（筋の強さ 0.8、塵 60） |
+| [Kiribare](/effects/material#kiribare-霧晴れ) 霧晴れ | Hero の見出し |
+| [Asamoya](/effects/material#asamoya-朝靄) 朝靄・[Nijimi](/effects/material#nijimi-滲み) 滲み・[Kumorigarasu](/effects/material#kumorigarasu-曇り硝子) 曇り硝子 | 使う側が選ぶ |
+
+霧・光・水滴の色 = 灰色のロールだけ（`effect-veil` light gray 98 / dark gray 25、`scene-light`・`scene-glint`）。
