@@ -10,7 +10,7 @@
   margin: 0 0 var(--nf-space-3xs);
   color: var(--nf-color-primary-fill);
   font-size: var(--nf-typescale-label-md-size); line-height: var(--nf-typescale-label-md-line-height);
-  font-weight: var(--nf-font-weight-bold); letter-spacing: var(--nf-letter-spacing-wider); text-transform: uppercase;
+  font-weight: var(--nf-font-weight-bold);
 }
 .nf-section-heading__title {
   /* as wide as its text */

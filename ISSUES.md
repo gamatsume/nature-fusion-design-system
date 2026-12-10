@@ -46,6 +46,4 @@ FB ラリーの積み残し（上限打ち切り・未対応の提案）。解�
 
 | ID | 内容 | 選択肢 | 根拠 |
 |---|---|---|---|
-| O-01 | SectionHeading の eyebrow と AnchorNav の題が `uppercase`＋`--nf-letter-spacing-wider`（Hero の eyebrow は大文字にしていない） | 残す／英字だけ大文字・字間は wide まで／やめる | Hallmark は大文字＋広い字間の小さいラベルを AIっぽさの代表に挙げる。日本語には大文字がなく、英字のラベルだけが目立つ |
-| O-02 | Stop フックの関門 `scripts/stop-gate.mjs`（別の制作役が作成済み・未登録）を `.claude/settings.json` の Stop に登録するか | 登録する／しない | 検査の失敗を残したまま終われなくなる。代わりに作業が止まりやすい |
 | O-04 | トップのヘッダーのロゴだけ、1440 以上でも「Design System」を出さない（1280 からヘッダーを構造の段の列にそろえ、ラベルの列にロゴと検索を置くため。出すとロゴが 318px になり、1440 のラベルの列 344px に検索と並ばない） | トップだけ消す／ほかのページも短くそろえる／トップの題の列を広げて残す | `site/src/home.css` の `.site:has(.home) .site-logo span`。ほかのページは 1440 以上で「Nature Fusion Design System」 |

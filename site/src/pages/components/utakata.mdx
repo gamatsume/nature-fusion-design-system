@@ -53,7 +53,7 @@ export const code = `
 
 ### 動き
 
-画面での位置を、下端 = 0・上端 = 1 で表す。語ごとに、自分の位置で進む。
+画面での位置を下端 = 0・上端 = 1 で表す。動きは語ごとに、その語の位置で進む。
 
 | 区間 | 既定 | 見た目 |
 |---|---|---|
@@ -66,7 +66,7 @@ export const code = `
 
 ### 止めたとき
 
-動きを減らす設定、ページの動きを止める操作（`<html data-motion="paused">`）、祖先の `data-motion="paused"`、JavaScript なし = くっきり表示のまま止まる。
+動きを減らす設定、ページの動きを止める操作（`<html data-motion="paused">`）、祖先の `data-motion="paused"`、JavaScript なしのときは、くっきり表示のまま止まる。
 
 <Preview column>
   <div data-motion="paused">
@@ -76,9 +76,9 @@ export const code = `
 
 ### 文字
 
-大きさと太さは置く側が決める（`display-xl` などの大きな文字に向く）。
+文字の大きさと太さは置く側が決める。Utakata は `display-xl` などの大きな文字に向く。
 
-日本語の文（空白なし）は、`Intl.Segmenter` で語に分ける。句読点は前の語に付ける。
+日本語の文（空白なし）は `Intl.Segmenter` で語に分ける。句読点は前の語に付ける。
 
 ### Props
 

@@ -9,7 +9,7 @@
 //   Waivers:  .claude/stop-gate-waivers.json = { "waivers": [{ "check": "<name>", "reason": "<12 chars or more>" }] }.
 //             A waived check still runs; its failure does not block. A waiver with a shorter reason does not count.
 //
-// Not registered in .claude/settings.json (the owner decides). To try it: echo '{}' | node scripts/stop-gate.mjs
+// Registered as the Stop hook in .claude/settings.json (owner, 2026-12-10). To try it: echo '{}' | node scripts/stop-gate.mjs
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
