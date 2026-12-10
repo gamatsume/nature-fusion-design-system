@@ -156,6 +156,7 @@ const row = {
 | `standard` | 面の色のバー。下に境界線 | base |
 | `ocean` | 水面のバー。面と線なし、低い、ロゴとメニューボタンだけ。本文に重なり、潜ると隠れる | ocean |
 | `moss` | 1段の低い帯（`--nf-size-control-m` ＋ 上下 `--nf-space-component-s`、Moss 44px）。ナビは帯の中で横にスクロールし、ドロワー・全画面メニューはない | moss |
+| `mist` | 線も地もない。ロゴとメニューボタンだけ（どの幅でも `menu="always"`、`actions` はメニューの中へ）。下へのスクロールで退き、上へのスクロール・キーボードのフォーカス・ページ内リンクでの着地で戻る。高さ 60px。メニュー・閉じるボタンは線なしでアイコンが右端（768px 未満はアイコンだけ） | mist |
 
 `variant` 未指定 = Theme の既定。`standard` に `material` = Material のバー（Hero には重ならない）。
 
@@ -307,7 +308,7 @@ Ocean で `variant="standard"` = Base の作り。
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'standard' \| 'ocean' \| 'moss'` | Theme の既定 | 作り（[ocean](#ocean)） |
+| `variant` | `'standard' \| 'ocean' \| 'moss' \| 'mist'` | Theme の既定 | 作り（[ocean](#ocean)） |
 | `material` | `boolean` | `false` | `standard`・`moss` のバーを [Material](/styles/material) にする（`ocean` は使わない） |
 | `logo` | `ReactNode` | — | サイト名。トップページへのリンク |
 | `navigation` | `ReactElement<NavigationProps>` | — | `<Navigation>` |

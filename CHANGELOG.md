@@ -29,6 +29,14 @@
   - `axis`：Stack（`start`・`offset`）、Section（`start`・`offset`・`side`）、Prose（`start`・`offset`）。クラス `.nf-axis-offset`
   - `bleed`：Prose（`first`・`all`）・Media（`boolean`）。クラス `.nf-bleed`、幅の変数 `--nf-bleed-width`
   - `.nf-page-title`：ページの h1。一覧・人 = pc で display-xl、作品（`data-kind="detail"`）= pc で display-md
+- Mist：Kasumi（霞）。画面に入ったところから霧が晴れる、1段の柱（[Kasumi](/components/kasumi)）
+  - `KasumiLayer` の `ground`・`width`・`size`。子要素の `data-kasumi-plain` = 霧に入れない
+  - トークン `--nf-kasumi-text-width`・`media-width`・`layer-min-height`・`layer-short-min-height`
+- Mist：Header・Footer・Hero の `variant="mist"`
+  - Header = ロゴとメニューボタンだけ。下へのスクロールで退く
+  - Footer = 1段。Hero = 文字だけで、順に現れる
+  - トークン `--nf-header-mist-menu-button-min-width`・`--nf-hero-mist-text-width`・`--nf-hero-mist-title-compact-size`
+- デモ Asagiri（朝霧、石庭の小さな美術館。Theme mist）
 
 ### 変更
 - Moss：Header の既定 = `variant="moss"`（1段の低い帯、44px。ドロワー・全画面メニューなし）、Footer の既定 = `variant="moss"`（細い1行、36px）。`variant="standard"` で今までの作りに戻る
@@ -40,6 +48,7 @@
   - 3つの列の下端をそろえた（`fillColumns`）。「デモ一覧へ」は状態の行の右端に置いた
 - Panel：`quiet` の左右の余白を `default` と同じにした（今までは 4px ずれた）
 - Dashboard Grid：詰めた並び（`fillColumns`）を、描く前に測るようにした。読み込みのあとに区画が動かない
+- Mist の既定コンポーネント：Header・Footer・Hero = `mist`（前は `standard`）。`variant="standard"` で前の作りに戻る
 - Section Heading の眉（`eyebrow`）と Anchor Nav の題：大文字と広い字間（`--nf-letter-spacing-wider`）をやめた（オーナーの決定 O-01）
 - Ocean の既定の Header・Footer・Hero を、深く潜る物語の構造に作り直した。`variant="standard"` で Base の作りに戻る（[Ocean › 構造](/themes/ocean#構造)）
   - Header `ocean`：56px（`--nf-header-ocean-height`）、面と線なし、ロゴとメニューボタンだけ（ナビは常に全画面のメニュー）。下へのスクロールで隠れ、上へで戻る。`menu`・`material`・`actions` を使わない

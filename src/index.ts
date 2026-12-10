@@ -31,6 +31,7 @@ export * from './components/Stack';
 export * from './components/AnchorNav';
 export * from './components/Reveal';
 export * from './components/Utakata';
+export * from './components/Kasumi';
 export * from './components/ToggleButton';
 export * from './components/Card';
 export * from './components/Carousel';

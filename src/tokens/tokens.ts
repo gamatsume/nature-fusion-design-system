@@ -1135,12 +1135,21 @@ export const tokens = {
     "height": "64px",
     "drawer-edge": "48px",
     "menu-button-min-width": "7.75em",
+    "mist-menu-button-min-width": "8.5em",
     "menu-button-icon-size": "48px",
     "ocean-height": "56px"
   },
   "hero": {
     "ocean-height": "100svh",
-    "ocean-min-height": "560px"
+    "ocean-min-height": "560px",
+    "mist-text-width": "32rem",
+    "mist-title-compact-size": "40px"
+  },
+  "kasumi": {
+    "text-width": "32rem",
+    "media-width": "48rem",
+    "layer-min-height": "88svh",
+    "layer-short-min-height": "56svh"
   },
   "nav-rail": {
     "width": "168px",
@@ -2878,12 +2887,21 @@ export const vars = {
     "height": "var(--nf-header-height)",
     "drawer-edge": "var(--nf-header-drawer-edge)",
     "menu-button-min-width": "var(--nf-header-menu-button-min-width)",
+    "mist-menu-button-min-width": "var(--nf-header-mist-menu-button-min-width)",
     "menu-button-icon-size": "var(--nf-header-menu-button-icon-size)",
     "ocean-height": "var(--nf-header-ocean-height)"
   },
   "hero": {
     "ocean-height": "var(--nf-hero-ocean-height)",
-    "ocean-min-height": "var(--nf-hero-ocean-min-height)"
+    "ocean-min-height": "var(--nf-hero-ocean-min-height)",
+    "mist-text-width": "var(--nf-hero-mist-text-width)",
+    "mist-title-compact-size": "var(--nf-hero-mist-title-compact-size)"
+  },
+  "kasumi": {
+    "text-width": "var(--nf-kasumi-text-width)",
+    "media-width": "var(--nf-kasumi-media-width)",
+    "layer-min-height": "var(--nf-kasumi-layer-min-height)",
+    "layer-short-min-height": "var(--nf-kasumi-layer-short-min-height)"
   },
   "nav-rail": {
     "width": "var(--nf-nav-rail-width)",

@@ -4,9 +4,10 @@ import { cx } from '../_shared/cx';
 import './Footer.css';
 import { FooterMoss } from './Footer.moss';
 import { FooterOcean } from './Footer.ocean';
+import { FooterMist } from './Footer.mist';
 
-/** standard = container surface. ocean = the seabed: low, the logo, one line of links, the copyright (Footer.ocean.tsx). moss = one thin status row: logo, links, copyright (Footer.moss.tsx). */
-export type FooterVariant = 'standard' | 'ocean' | 'moss';
+/** standard = container surface. ocean = the seabed: low, the logo, one line of links, the copyright (Footer.ocean.tsx). moss = one thin status row: logo, links, copyright (Footer.moss.tsx). mist = one row: name, up to 3 links, copyright (Footer.mist.tsx). */
+export type FooterVariant = 'standard' | 'ocean' | 'moss' | 'mist';
 
 /** Below 768px: columns = the link groups side by side as they fit (two at 390px). stack = one column. */
 export type FooterCompactLayout = 'columns' | 'stack';
@@ -102,6 +103,7 @@ function FooterStandard({
     if (wordmark === true) setLogoText(logoRef.current?.textContent?.trim() ?? '');
   }, [wordmark, logo]);
   const mark = wordmark === true ? logoText : wordmark === false ? null : wordmark;
+  if (resolved === 'mist') return <FooterMist logo={logo} groups={groups} navigationLabel={navigationLabel} copyright={copyright} className={className} />;
   return (
     <footer
       className={cx('nf-footer', className)}

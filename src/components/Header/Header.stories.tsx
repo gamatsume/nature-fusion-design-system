@@ -92,3 +92,4 @@ export const MenuButtonIconAlwaysMoss: Story = {
   args: { ...MenuAlways.args, variant: 'standard', menuButton: 'icon' },
   globals: { theme: 'moss' },
 };
+export const Mist: Story = { args: { variant: 'mist' }, globals: { theme: 'mist' } };

@@ -24,7 +24,7 @@ export function demoStartMode(theme: ThemeName, layout?: DemoLayout): Mode {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-export type DemoLayout = 'kikyo' | 'whale-song' | 'kokeniwa' | 'hidamari';
+export type DemoLayout = 'kikyo' | 'whale-song' | 'kokeniwa' | 'hidamari' | 'asagiri';
 
 const Bone = ({ className }: { className: string }) => <div className={`demo-loading__bone ${className}`} aria-hidden="true" />;
 

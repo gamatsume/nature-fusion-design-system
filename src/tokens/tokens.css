@@ -526,10 +526,17 @@
   --nf-header-height: var(--nf-ref-dimension-64);
   --nf-header-drawer-edge: var(--nf-ref-dimension-48);
   --nf-header-menu-button-min-width: 7.75em;
+  --nf-header-mist-menu-button-min-width: 8.5em;
   --nf-header-menu-button-icon-size: var(--nf-ref-dimension-48);
   --nf-header-ocean-height: var(--nf-ref-dimension-56);
   --nf-hero-ocean-height: 100svh;
   --nf-hero-ocean-min-height: var(--nf-ref-dimension-560);
+  --nf-hero-mist-text-width: 32rem;
+  --nf-hero-mist-title-compact-size: var(--nf-ref-font-size-40);
+  --nf-kasumi-text-width: 32rem;
+  --nf-kasumi-media-width: 48rem;
+  --nf-kasumi-layer-min-height: 88svh;
+  --nf-kasumi-layer-short-min-height: 56svh;
   --nf-nav-rail-width: var(--nf-ref-dimension-168);
   --nf-nav-rail-compact-width: var(--nf-ref-dimension-84);
   --nf-prose-measure: 40rem;

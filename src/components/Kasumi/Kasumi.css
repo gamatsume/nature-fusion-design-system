@@ -1,0 +1,52 @@
+/* Kasumi: one column of layers, one thing per screen. Layers are told apart by the gray of their ground, not by lines */
+.nf-kasumi {
+  display: flex; flex-direction: column;
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
+}
+.nf-kasumi__layer {
+  box-sizing: border-box; display: flex; align-items: center;
+  min-height: var(--nf-kasumi-layer-min-height);
+  padding-block: var(--nf-space-xl);
+}
+/* size: the height follows the role. short = a text of a few lines (less than a screen); fit = plain information
+   (hours, fees), its content and padding only; screen (default) = a picture */
+.nf-kasumi__layer[data-size='short'] { min-height: var(--nf-kasumi-layer-short-min-height); }
+.nf-kasumi__layer[data-size='fit'] { min-height: 0; }
+.nf-kasumi__layer[data-ground='surface'] { background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill); }
+.nf-kasumi__layer[data-ground='low'] { background: var(--nf-color-surface-container-low-fill); color: var(--nf-color-surface-container-low-on-fill); }
+.nf-kasumi__layer[data-ground='container'] { background: var(--nf-color-surface-container-fill); color: var(--nf-color-surface-container-on-fill); }
+.nf-kasumi__column {
+  box-sizing: border-box; display: grid; gap: var(--nf-space-xs); align-content: center;
+  width: min(100%, var(--nf-kasumi-text-width) + 2 * var(--nf-grid-margin));
+  margin-inline: auto; padding-inline: var(--nf-grid-margin);
+}
+.nf-kasumi__layer[data-width='media'] .nf-kasumi__column { width: min(100%, var(--nf-kasumi-media-width) + 2 * var(--nf-grid-margin)); }
+.nf-kasumi__column > * { margin: 0; }
+/* phrases kept whole; headings balanced, text without a short last line */
+.nf-kasumi__column > :is(h1, h2, h3, h4) { word-break: auto-phrase; text-wrap: balance; }
+.nf-kasumi__column > p { word-break: auto-phrase; text-wrap: pretty; }
+
+/* the mist follows the scroll: --_mist on a child (Kasumi.tsx) = 1 while its top is below the bottom edge of the screen,
+   0 once it reaches 2/3 of the screen, in between by the scroll position: the nearer the bottom edge, the fainter.
+   A layer with data-clear (the scrolling stopped, an anchor, the end of the page) or keyboard focus inside clears whole,
+   its children one after another. A child with data-kasumi-plain (dates, hours: what a visit needs) is never in the mist.
+   Only on screen, with scripting, without reduced motion or the motion pause, once the mist is measured (data-ready) */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-motion='paused'])) .nf-kasumi[data-ready] .nf-kasumi__layer:not([data-clear]):not(:focus-within) .nf-kasumi__column > :not([data-clear], [data-kasumi-plain]) {
+    opacity: calc(1 - var(--_mist, 1));
+    /* blurred and lowered as far as the swell moves (Mist 8px) */
+    filter: blur(calc(var(--_mist, 1) * var(--nf-motion-swell-distance)));
+    translate: 0 calc(var(--_mist, 1) * var(--nf-motion-swell-distance));
+  }
+  /* a whole layer at once: 2 × swell (Mist 0.5s), one step = 1/2 swell, at most 3 steps. No transition while the mist
+     follows the scroll */
+  :where(:root:not([data-motion='paused'])) .nf-kasumi[data-ready] .nf-kasumi__layer:is([data-clear], :focus-within) .nf-kasumi__column > * {
+    transition-property: opacity, filter, translate;
+    transition-duration: calc(var(--nf-motion-swell-duration) * 2);
+    transition-timing-function: var(--nf-motion-swell-easing);
+    transition-delay: calc(min(var(--_step, 0), 3) * var(--nf-motion-swell-duration) / 2);
+  }
+  .nf-kasumi__column > :nth-child(2) { --_step: 1; }
+  .nf-kasumi__column > :nth-child(3) { --_step: 2; }
+  .nf-kasumi__column > :nth-child(n + 4) { --_step: 3; }
+}

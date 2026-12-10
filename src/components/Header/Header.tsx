@@ -12,9 +12,10 @@ import '../_shared/shared.css';
 import './Header.css';
 import { HeaderMoss } from './Header.moss';
 import { HeaderOcean } from './Header.ocean';
+import { mistHeaderProps, useMistHeader } from './Header.mist';
 
-/** standard = surface bar. ocean = the water's surface: no surface, lower, over the page, hides while diving (Header.ocean.tsx). moss = one low row (logo, navigation, actions; no drawer or menu; Header.moss.tsx). */
-export type HeaderVariant = 'standard' | 'ocean' | 'moss';
+/** standard = surface bar. ocean = the water's surface: no surface, lower, over the page, hides while diving (Header.ocean.tsx). moss = one low row (logo, navigation, actions; no drawer or menu; Header.moss.tsx). mist = the logo and the menu button only, no line or ground; moves up on scrolling down (Header.mist.ts). */
+export type HeaderVariant = 'standard' | 'ocean' | 'moss' | 'mist';
 
 /** responsive = navigation in the bar from pc (in the drawer when logo + navigation + actions do not fit one line), in a drawer below pc. always = menu button at every width, full-screen menu. */
 export type HeaderMenu = 'responsive' | 'always';
@@ -90,6 +91,7 @@ function HeaderStandard({
   menuClassName,
 }: HeaderProps) {
   const resolved = useThemeVariant('Header', variant, 'standard');
+  ({ menu, actions, drawerActions } = mistHeaderProps(resolved, { menu, actions, drawerActions, navigation }));
   const always = menu === 'always';
   const iconOnly = menuButton === 'icon';
   // icon only: the label becomes the accessible name
@@ -137,6 +139,7 @@ function HeaderStandard({
   // responsive, pc: the navigation folds into the menu when logo + navigation + actions (each at its full width) do not fit
   // the bar. Measured, not a fixed width: the room depends on the labels and the Theme's spacing. A bar that fits is unchanged.
   const headerRef = useRef<HTMLElement>(null);
+  useMistHeader(headerRef, resolved === 'mist');
   const innerRef = useRef<HTMLDivElement>(null);
   const [folded, setFolded] = useState(false);
   const foldedRef = useRef(false);

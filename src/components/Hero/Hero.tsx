@@ -4,12 +4,14 @@ import { cx } from '../_shared/cx';
 import '../_shared/shared.css';
 import './Hero.css';
 import { HeroOcean } from './Hero.ocean';
+import './Hero.mist.css';
 
 /**
  * standard = container surface. ocean = the water's surface: one full screen, the title at the bottom, a link to dive (Hero.ocean.tsx).
  * split = text + media (media): media on top below pc, on the right half (to the edge) from pc.
+ * mist = words only (no background, effect or media) in one narrow column (--nf-hero-mist-text-width).
  */
-export type HeroVariant = 'standard' | 'ocean' | 'split';
+export type HeroVariant = 'standard' | 'ocean' | 'split' | 'mist';
 
 declare module '../../themes/defineTheme' {
   interface ThemeComponentVariants {

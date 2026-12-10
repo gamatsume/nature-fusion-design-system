@@ -56,3 +56,4 @@ export const Stress = stressStory({
     />
   ), ['short', 'ja', 'jaWord', 'url']),
 });
+export const Mist: Story = { args: { variant: 'mist' }, globals: { theme: 'mist' } };

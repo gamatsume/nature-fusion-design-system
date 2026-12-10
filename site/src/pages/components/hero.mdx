@@ -62,6 +62,7 @@ export const exampleCode = `
 |---|---|---|
 | `standard` | 弱い区分の面。見出し `display-sm` | base |
 | `ocean` | 水面の区画。1画面の高さ、題は下寄せ、下に「潜る」（`diveHref`）。上からの光。見出し `display-md` | ocean |
+| `mist` | 文字だけ（`background`・`effect`・`media` は出さない）。幅 32rem の柱を中央に。題 = 768px 未満 `--nf-hero-mist-title-compact-size`（40px）・768〜1023px `display-md`・ほかは `display-sm`。題 → リード → 操作の順に、ぼかしと透明から現れる | mist |
 | `split` | 文字＋画像（`media`）。pc 未満：画像が上（幅の 62%、tablet 52% の高さ）、文字が下。pc：画像が右 52%（画面の端まで）、文字が左 40%。最小の高さ 88vh（最大 960px） | — |
 
 `variant` 未指定 = Theme の既定。Ocean で `variant="standard"` = Base の作り。
@@ -110,7 +111,7 @@ export const exampleCode = `
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'standard' \| 'ocean' \| 'split'` | Theme の既定 | 見た目 |
+| `variant` | `'standard' \| 'ocean' \| 'split' \| 'mist'` | Theme の既定 | 見た目 |
 | `title` | `ReactNode` | — | 見出し |
 | `lead` | `ReactNode` | — | リード文 |
 | `actions` | `ReactNode` | — | CTA（Button・Link） |
