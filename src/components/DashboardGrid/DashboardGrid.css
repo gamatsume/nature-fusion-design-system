@@ -17,7 +17,7 @@
   /* holes left by wide items are filled by later, smaller ones */
   grid-auto-flow: row dense;
 }
-.nf-dashboard-grid__items[data-packed] { row-gap: 0; }
+.nf-dashboard-grid__items:is([data-packed], [data-measuring]) { row-gap: 0; }
 /* span in sixths → current column count, rounded up */
 .nf-dashboard-grid__item {
   position: relative; min-width: 0; align-self: start;

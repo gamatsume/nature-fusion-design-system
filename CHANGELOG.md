@@ -39,6 +39,7 @@
   - 状態の行は庭の今（フィード・のこりのマスト・乾いた区画・次の請求）。週の始まりと保存先はページ末の注記へ
   - 3つの列の下端をそろえた（`fillColumns`）。「デモ一覧へ」は状態の行の右端に置いた
 - Panel：`quiet` の左右の余白を `default` と同じにした（今までは 4px ずれた）
+- Dashboard Grid：詰めた並び（`fillColumns`）を、描く前に測るようにした。読み込みのあとに区画が動かない
 - Section Heading の眉（`eyebrow`）と Anchor Nav の題：大文字と広い字間（`--nf-letter-spacing-wider`）をやめた（オーナーの決定 O-01）
 - Ocean の地の文字色を、青みのない白（gray-98）にした（[Ocean「波頭の泡」](/themes/ocean#obs-ocean-whitecap)）
   - `--nf-color-surface-on-fill`・`surface-container-low`・`surface-container`・`surface-container-high`・`surface-overlay` の `on-fill`：250-95（`surface-container-high` は 250-98）→ gray-98

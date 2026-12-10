@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { Button } from '../Button';
 import { cx } from '../_shared/cx';
 import { storage } from '../_shared/storage';
@@ -68,6 +68,9 @@ const applyOrder = (items: DashboardGridItem[], saved: string[] | null) => {
   const head = saved.map((id) => byId.get(id)).filter((i): i is DashboardGridItem => !!i);
   return [...head, ...items.filter((i) => !saved.includes(i.id))];
 };
+
+/** Before paint in the browser (the packed layout is in the first frame: no shift after load); nothing on the server. */
+const useIsoLayoutEffect = typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
 /** Row unit (px) of the packed layout. */
 const ROW = 4;
@@ -141,7 +144,8 @@ export function DashboardGrid({
     if (el) nodes.current.set(id, el);
     else nodes.current.delete(id);
   }, []);
-  useEffect(() => {
+  // packing before paint: the first frame already shows the packed lanes
+  useIsoLayoutEffect(() => {
     if (!dense || !grid.current) return;
     const el = grid.current;
     const sameMap = (a: Record<string, number>, b: Record<string, number>) =>
@@ -153,6 +157,9 @@ export function DashboardGrid({
       const band = editing && first ? Math.ceil(parseFloat(getComputedStyle(first).paddingTop) / ROW) : 0;
       // natural heights (no band): the stretch (data-fill) is off while measuring (synchronous, never painted)
       el.dataset.measuring = '';
+      // the simulations below place items in rows of ROW px: also on the first measure (before the packed style is set)
+      const autoRows = el.style.gridAutoRows;
+      el.style.gridAutoRows = `${ROW}px`;
       const next: Record<string, number> = {};
       for (const [id, node] of nodes.current) next[id] = Math.ceil((node.getBoundingClientRect().height + gap) / ROW);
       const extra: Record<string, number> = {};
@@ -207,12 +214,30 @@ export function DashboardGrid({
           extra[b.id] = rows;
         }
       }
+      el.style.gridAutoRows = autoRows;
       delete el.dataset.measuring;
+      // already packed (a later measure: fonts, Theme, content): the new spans go on now, in the frame being laid out,
+      // so no frame is painted with the old ones (no layout shift); React renders the same values afterwards
+      if (el.dataset.packed !== undefined && !editing) {
+        for (const [id, node] of nodes.current) {
+          const item = node.parentElement;
+          if (!item) continue;
+          item.style.gridRowEnd = `span ${next[id] + (fillColumns ? (extra[id] ?? 0) : 0)}`;
+          if (fillColumns && extra[id] !== undefined) item.dataset.fill = '';
+          else delete item.dataset.fill;
+        }
+      }
       setRows((prev) => (sameMap(prev, next) ? prev : next));
       setFill((prev) => (sameMap(prev, extra) ? prev : extra));
       setLanes((prev) => (sameMap(prev, lane) ? prev : lane));
     };
     measure();
+    // once more after the whole commit, still before paint: a parent's layout effect (NatureTheme setting the Theme on
+    // <html>) runs after this one and can change every height; the spans then go on directly (no frame with the old ones)
+    let live = true;
+    queueMicrotask(() => {
+      if (live) measure();
+    });
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     // border box: the editing band (padding) changes the height too
@@ -221,6 +246,7 @@ export function DashboardGrid({
     const mo = fillColumns ? new MutationObserver(measure) : null;
     for (const node of nodes.current.values()) mo?.observe(node, { subtree: true, childList: true, characterData: true });
     return () => {
+      live = false;
       ro.disconnect();
       mo?.disconnect();
     };
