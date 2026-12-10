@@ -25,6 +25,7 @@ export * from './components/Hero';
 export * from './components/Media';
 export * from './components/SectionHeading';
 export * from './components/Section';
+export * from './components/Stack';
 export * from './components/AnchorNav';
 export * from './components/Reveal';
 export * from './components/ToggleButton';

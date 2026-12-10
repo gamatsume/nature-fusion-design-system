@@ -4,5 +4,5 @@ export declare const themeDefinitions: {
     readonly base: ThemeDefinition<"base">;
     readonly moss: ThemeDefinition<"moss">;
     readonly ocean: ThemeDefinition<"ocean">;
-    readonly stone: ThemeDefinition<"stone">;
+    readonly mist: ThemeDefinition<"mist">;
 };

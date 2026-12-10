@@ -4,8 +4,9 @@
 //   npx nfds-lint [paths…]   (default: src)   files: .css .scss .tsx .jsx
 //   --summary                print the counts only
 //   --allow-px 36,44,48      px values (absolute) allowed in px-space: touch targets, control heights
+//   --prefer-rhythm          also warn on space-step (page CSS; off by default)
 //   --help
-// Config: nfds-lint.json in the current directory: { "allowPx": [44, 48] } (merged with --allow-px).
+// Config: nfds-lint.json in the current directory: { "allowPx": [44, 48], "preferRhythm": true } (merged with the options).
 //
 // Rules
 //   raw-color      #hex / rgb() / hsl() / oklch() / lab() / lch() / hwb() → var(--nf-color-*) (not in mask / mask-image)
@@ -15,6 +16,8 @@
 //   transition-all transition: all → list the properties
 //   hover-media    :hover outside @media (hover: hover) (CSS)
 //   disable-reason a disable comment without a reason
+//   space-step     (warning, with --prefer-rhythm) margin / padding / gap = var(--nf-space-<step>) → the relation: --nf-rhythm-*
+//                  or a container's gap (Stack / Section / Prose). For the CSS of pages; --nf-space-component-* is not a step
 //
 // Exception: a comment on the line before, with a reason:
 //   /* nfds-lint-disable-next-line ロゴの色（ブランドの指定） */
@@ -23,16 +26,17 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 
-const HELP = `nfds-lint [paths…] [--summary] [--allow-px 36,44,48]
+const HELP = `nfds-lint [paths…] [--summary] [--allow-px 36,44,48] [--prefer-rhythm]
 
   paths         files or directories (default: src). .css .scss .tsx .jsx
   --summary     print the counts only
   --allow-px    px values (absolute) allowed in margin / padding / gap / border-radius
+  --prefer-rhythm  warn on var(--nf-space-<step>) in margin / padding / gap (space-step; for page CSS)
   --help        this text
 
-Config: nfds-lint.json { "allowPx": [44, 48] }. Exception: nfds-lint-disable-next-line <reason> on the line before.
-Exit: 0 = no problem, 1 = problems, 2 = bad usage or path not found.
-Rules: raw-color, px-space, ref-token, transition-all, hover-media (CSS), disable-reason.`;
+Config: nfds-lint.json { "allowPx": [44, 48], "preferRhythm": true }. Exception: nfds-lint-disable-next-line <reason> on the line before.
+Exit: 0 = no problem (warnings do not count), 1 = problems, 2 = bad usage or path not found.
+Rules: raw-color, px-space, ref-token, transition-all, hover-media (CSS), disable-reason. Warning: space-step (--prefer-rhythm).`;
 const fail = (msg) => {
   console.error(`nfds-lint: ${msg}\n\n${HELP}`);
   process.exit(2);
@@ -46,12 +50,14 @@ const parsePx = (list, where) =>
 
 const args = process.argv.slice(2);
 let summaryOnly = false;
+let preferRhythm = false;
 const targets = [];
 const allowPx = new Set([0, 1, 2]);
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === '--help' || a === '-h') (console.log(HELP), process.exit(0));
   else if (a === '--summary') summaryOnly = true;
+  else if (a === '--prefer-rhythm') preferRhythm = true;
   else if (a === '--allow-px' || a.startsWith('--allow-px=')) {
     const v = a.includes('=') ? a.slice(a.indexOf('=') + 1) : args[++i];
     if (!v) fail('--allow-px needs values (e.g. --allow-px 44,48)');
@@ -65,6 +71,10 @@ try {
   if (cfg.allowPx !== undefined) {
     if (!Array.isArray(cfg.allowPx)) fail('nfds-lint.json: allowPx must be an array of numbers');
     for (const n of parsePx(cfg.allowPx, 'nfds-lint.json allowPx')) allowPx.add(n);
+  }
+  if (cfg.preferRhythm !== undefined) {
+    if (typeof cfg.preferRhythm !== 'boolean') fail('nfds-lint.json: preferRhythm must be true or false');
+    preferRhythm ||= cfg.preferRhythm;
   }
 } catch (e) {
   if (e.code !== 'ENOENT') fail(`nfds-lint.json: ${e.message}`);
@@ -91,6 +101,9 @@ const COLOR_FN = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/g;
 const SPACE_PROP = /^(?:margin|padding|gap|row-gap|column-gap|grid-gap|scroll-margin|scroll-padding)(?:-[a-z-]+)?$|^border(?:-[a-z]+)*-radius$/;
 const PX = /(?<![\w.-])(-?\d*\.?\d+)px\b/g;
 const REF = /--nf-ref-[\w-]+/g;
+const STEP = /var\(\s*--nf-space-(?:[234]?xs|s|m|l|[234]?xl)(?![\w-])/g;
+const STEP_PROP = /^(?:margin|padding|gap|row-gap|column-gap)(?:-[a-z-]+)?$/;
+const STEP_MSG = (prop, v) => `${prop}: ${v}) → 関係で選ぶ：--nf-rhythm-*（tight / group / lead / section）か Stack・Section・Prose の gap`;
 const DISABLE = /nfds-lint-disable-next-line\b(.*)$/;
 
 /** Disable comments → lines they cover; a missing reason is itself a finding. */
@@ -153,6 +166,7 @@ function lintCss(src, report) {
     }
     if (SPACE_PROP.test(prop))
       for (const m of value.matchAll(PX)) if (!pxAllowed(m[1]) && !inTokenMath(value, m.index)) at(v0 + m.index, 'px-space', `${prop}: ${m[0]} → --nf-space-* / --nf-shape-*`);
+    if (preferRhythm && STEP_PROP.test(prop)) for (const m of value.matchAll(STEP)) at(v0 + m.index, 'space-step', STEP_MSG(prop, m[0]));
     if ((prop === 'transition' || prop === 'transition-property') && /(?:^|,)\s*all\b/.test(value))
       at(v0 + value.search(/\ball\b/), 'transition-all', 'transition: all → プロパティを並べる');
   };
@@ -219,6 +233,9 @@ function lintTsx(src, report) {
       const big = [...m[2].matchAll(PX)].find((x) => !pxAllowed(x[1]) && !inTokenMath(m[2], x.index));
       if (big) r(m.index, 'px-space', `${m[1]}: ${big[0]} → --nf-space-* / --nf-shape-*`);
     }
+    if (preferRhythm)
+      for (const m of line.matchAll(/\b((?:margin|padding)(?:[A-Z][a-zA-Z]*|-[a-z-]+)?|gap|rowGap|columnGap|row-gap|column-gap)\s*:\s*['"`]?([^;'"`}]*)/g))
+        for (const x of m[2].matchAll(STEP)) r(m.index, 'space-step', STEP_MSG(m[1], x[0]));
     for (const m of line.matchAll(/\btransition(?:Property|-property)?\s*:\s*['"`]?\s*all\b/g)) r(m.index, 'transition-all', 'transition: all → プロパティを並べる');
   });
 }
@@ -237,9 +254,12 @@ for (const file of files) {
   for (const f of raw) if (f.rule === 'disable-reason' || !off.has(f.line)) findings.push({ file: relative(process.cwd(), file), ...f });
 }
 
+const WARN = new Set(['space-step']);
 findings.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.col - b.col);
-if (!summaryOnly) for (const f of findings) console.log(`${f.file}:${f.line}:${f.col}  ${f.rule}  ${f.msg}`);
+if (!summaryOnly) for (const f of findings) console.log(`${f.file}:${f.line}:${f.col}  ${WARN.has(f.rule) ? 'warning ' : ''}${f.rule}  ${f.msg}`);
+const warnings = findings.filter((f) => WARN.has(f.rule)).length;
+const problems = findings.length - warnings;
 const byRule = Object.entries(findings.reduce((o, f) => ((o[f.rule] = (o[f.rule] ?? 0) + 1), o), {}));
 const nFiles = new Set(findings.map((f) => f.file)).size;
-console.log(`${summaryOnly ? '' : '\n'}nfds-lint — ${findings.length} problem(s) in ${nFiles} of ${checked} file(s)${byRule.length ? `（${byRule.map(([k, v]) => `${k} ${v}`).join('・')}）` : ''}`);
-if (findings.length) process.exitCode = 1;
+console.log(`${summaryOnly ? '' : '\n'}nfds-lint — ${problems} problem(s)${warnings ? `, ${warnings} warning(s)` : ''} in ${nFiles} of ${checked} file(s)${byRule.length ? `（${byRule.map(([k, v]) => `${k} ${v}`).join('・')}）` : ''}`);
+if (problems) process.exitCode = 1;

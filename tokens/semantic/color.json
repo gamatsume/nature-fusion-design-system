@@ -272,7 +272,7 @@
     },
     "card-fill": {
       "$value": "{color.surface.fill}",
-      "$description": "Card's surface. = surface-fill; Stone: a container step (no outline)."
+      "$description": "Card's surface. = surface-fill; Mist: a container step (no outline)."
     },
     "inverse-surface": {
       "fill": {
@@ -308,7 +308,7 @@
     },
     "outline-disabled": {
       "$value": "{color.outline-variant}",
-      "$description": "Box of a disabled control (Checkbox, Radio, Switch, text field). = outline-variant; Stone: a visible step."
+      "$description": "Box of a disabled control (Checkbox, Radio, Switch, text field). = outline-variant; Mist: a visible step."
     },
     "table-stripe": {
       "$description": "Even rows of a zebra table: one step above surface.",

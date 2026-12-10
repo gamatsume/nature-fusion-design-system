@@ -344,18 +344,19 @@ rounded:
     value: "24px"
   menu-button:
     var: "--nf-shape-menu-button"
-    value: "50%"
+    value: "16px"
 spacing:
   4xs:
     var: "--nf-space-4xs"
     value: "4px"
   3xs:
     var: "--nf-space-3xs"
-    value: "8px"
+    sp: "6px"
+    pc: "8px"
   2xs:
     var: "--nf-space-2xs"
-    sp: "12px"
-    tablet: "16px"
+    sp: "8px"
+    tablet: "12px"
   xs:
     var: "--nf-space-xs"
     sp: "20px"
@@ -370,20 +371,20 @@ spacing:
     pc: "64px"
   l:
     var: "--nf-space-l"
-    sp: "64px"
-    tablet: "84px"
+    sp: "84px"
+    pc: "96px"
   xl:
     var: "--nf-space-xl"
-    sp: "84px"
-    tablet: "104px"
+    sp: "104px"
+    pc: "136px"
   2xl:
     var: "--nf-space-2xl"
-    sp: "104px"
-    tablet: "136px"
-  3xl:
-    var: "--nf-space-3xl"
     sp: "136px"
     tablet: "168px"
+  3xl:
+    var: "--nf-space-3xl"
+    sp: "168px"
+    tablet: "212px"
   4xl:
     var: "--nf-space-4xl"
     sp: "212px"
