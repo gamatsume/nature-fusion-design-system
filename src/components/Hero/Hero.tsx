@@ -3,9 +3,10 @@ import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
 import '../_shared/shared.css';
 import './Hero.css';
+import { HeroOcean } from './Hero.ocean';
 
 /**
- * standard = container surface. ocean = full-bleed deep sea with light from the surface.
+ * standard = container surface. ocean = the water's surface: one full screen, the title at the bottom, a link to dive (Hero.ocean.tsx).
  * split = text + media (media): media on top below pc, on the right half (to the edge) from pc.
  */
 export type HeroVariant = 'standard' | 'ocean' | 'split';
@@ -33,11 +34,22 @@ export interface HeroProps {
   media?: ReactNode;
   /** Heading level of the title. Default: 1. */
   headingLevel?: 1 | 2;
+  /** id of the section, e.g. a DepthGauge target. */
+  id?: string;
+  /** ocean: the link to the next band ("dive"), e.g. "#surface-layer". None = no link. Ignored by other variants. */
+  diveHref?: string;
+  /** ocean: text of the dive link. Default: 潜る. */
+  diveLabel?: ReactNode;
   className?: string;
 }
 
-/** Top-of-page section: heading, lead, CTAs over a background. */
-export function Hero({ variant, title, lead, actions, eyebrow, background, effect, media, headingLevel = 1, className }: HeroProps) {
+/** Top-of-page section: heading, lead, CTAs over a background. ocean: Hero.ocean.tsx. */
+export function Hero(props: HeroProps) {
+  const resolved = useThemeVariant('Hero', props.variant, 'standard');
+  return resolved === 'ocean' ? <HeroOcean {...props} /> : <HeroStandard {...props} />;
+}
+
+function HeroStandard({ variant, title, lead, actions, eyebrow, background, effect, media, headingLevel = 1, id, className }: HeroProps) {
   const resolved = useThemeVariant('Hero', variant, 'standard');
   const Heading = headingLevel === 1 ? 'h1' : 'h2';
   const sectionRef = useRef<HTMLElement>(null);
@@ -68,7 +80,7 @@ export function Hero({ variant, title, lead, actions, eyebrow, background, effec
     return () => ro.disconnect();
   }, [effect, title, lead, eyebrow, actions]);
   return (
-    <section ref={sectionRef} className={cx('nf-hero', className)} data-variant={resolved} data-has-background={background ? true : undefined}>
+    <section ref={sectionRef} id={id} className={cx('nf-hero', className)} data-variant={resolved} data-has-background={background ? true : undefined}>
       <div className="nf-hero__background" aria-hidden="true">
         {background}
       </div>

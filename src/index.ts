@@ -54,3 +54,5 @@ export * from './components/Stat';
 export * from './components/MetaLine';
 export * from './components/Checklist';
 export * from './components/Prose';
+export * from './components/DepthSection';
+export * from './components/DepthGauge';

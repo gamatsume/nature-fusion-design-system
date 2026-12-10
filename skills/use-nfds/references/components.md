@@ -66,3 +66,5 @@ import = `import { … } from '@nature-fusion/design-system'`。CSS = `import '@
 ## ページのない export
 
 - Navigation：`NavigationPlacementContext`・`Navigation`
+- DepthSection：`DepthSection`
+- DepthGauge：`DepthGauge`

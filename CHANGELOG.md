@@ -41,6 +41,11 @@
 - Panel：`quiet` の左右の余白を `default` と同じにした（今までは 4px ずれた）
 - Dashboard Grid：詰めた並び（`fillColumns`）を、描く前に測るようにした。読み込みのあとに区画が動かない
 - Section Heading の眉（`eyebrow`）と Anchor Nav の題：大文字と広い字間（`--nf-letter-spacing-wider`）をやめた（オーナーの決定 O-01）
+- Ocean の既定の Header・Footer・Hero を、深く潜る物語の構造に作り直した。`variant="standard"` で Base の作りに戻る（[Ocean › 構造](/themes/ocean#構造)）
+  - Header `ocean`：56px（`--nf-header-ocean-height`）、面と線なし、ロゴとメニューボタンだけ（ナビは常に全画面のメニュー）。下へのスクロールで隠れ、上へで戻る。`menu`・`material`・`actions` を使わない
+  - Footer `ocean`：ロゴ・リンク1行（`groups` を平らに）・著作権表示。`description`・`compactLayout`・`density` を使わない
+  - Hero `ocean`：高さ 100svh（床 560px。`--nf-hero-ocean-height`・`--nf-hero-ocean-min-height`）、題は下寄せ。追加の props：`id`・`diveHref`・`diveLabel`
+  - Ocean 用の部品：[Depth Section](/ocean/depth-section)・[Depth Gauge](/ocean/depth-gauge)。トークン `--nf-depth-section-min-height`・`--nf-depth-section-gauge-room`・`--nf-depth-gauge-tick`
 - Ocean の地の文字色を、青みのない白（gray-98）にした（[Ocean「波頭の泡」](/themes/ocean#obs-ocean-whitecap)）
   - `--nf-color-surface-on-fill`・`surface-container-low`・`surface-container`・`surface-container-high`・`surface-overlay` の `on-fill`：250-95（`surface-container-high` は 250-98）→ gray-98
   - `on-surface-variant` は 250-75 のまま。強い文字は白、弱い文字は海の青

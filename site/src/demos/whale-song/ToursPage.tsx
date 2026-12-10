@@ -12,7 +12,7 @@ import { SectionHeading } from '@nf/components/SectionHeading';
 import { DemoImage } from '../DemoImage';
 import { Link } from '@nf/components/Link';
 import { Summary } from '../DemoShell';
-import { datesOf, Heading, MAX_PER_BOOKING, monthsOf, PageIntro, tours, wsHref, type Area } from './shared';
+import { Band, datesOf, Heading, IntroMedia, MAX_PER_BOOKING, monthsOf, PageIntro, tours, wsHref, type Area } from './shared';
 
 /* Whale Song — watching: the three seas (Tabs), the booking form, questions before boarding. */
 
@@ -188,89 +188,89 @@ export function ToursPage({ hash }: { hash: string }) {
   }, [hash]);
   return (
     <>
-      <PageIntro
-        label="Whale watching"
-        title="会いにいく。"
-        lead="三つの海で、季節ごとに船を出しています。売上の一部は、観測の費用になります。"
-        scene="cape"
-        caption="仮の図：曇りの朝の海に、遠く鯨の噴気が上がる"
-      />
+      <PageIntro label="Whale watching" title="会いにいく。" lead="三つの海で、季節ごとに船を出しています。売上の一部は、観測の費用になります。" />
 
-      <section id="seas" className="demo-section ws-watching" aria-labelledby="ws-watching-title">
-        {/* targets of #ogasawara / #nemuro / #zamami */}
-        {tours.map((t) => (
-          <span key={t.value} id={t.value} className="ws-anchor" />
-        ))}
-        <div className="nf-container">
-          <Heading id="ws-watching-title">三つの海</Heading>
-          <div className="nf-reveal">
-            <Tabs
-              aria-label="海域"
-              className="ws-tabs"
-              value={area}
-              onValueChange={(v) => isArea(v) && setArea(v)}
-              items={tours.map((t) => ({
-                value: t.value,
-                label: t.label,
-                content: (
-                  <div className="nf-grid ws-tour">
-                    <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-7">
-                      <DemoImage scene={t.scene} ratio="16 / 9" caption={`仮の図：${t.photo}`} meaningful />
+      <Band zone="epi" page="tours" media={<IntroMedia scene="cape" caption="仮の図：曇りの朝の海に、遠く鯨の噴気が上がる" />}>
+        <section id="seas" className="demo-section ws-watching" aria-labelledby="ws-watching-title">
+          {/* targets of #ogasawara / #nemuro / #zamami */}
+          {tours.map((t) => (
+            <span key={t.value} id={t.value} className="ws-anchor" />
+          ))}
+          <div className="nf-container">
+            <Heading id="ws-watching-title">三つの海</Heading>
+            <div className="nf-reveal">
+              <Tabs
+                aria-label="海域"
+                className="ws-tabs"
+                value={area}
+                onValueChange={(v) => isArea(v) && setArea(v)}
+                items={tours.map((t) => ({
+                  value: t.value,
+                  label: t.label,
+                  content: (
+                    <div className="nf-grid ws-tour">
+                      <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-7">
+                        <DemoImage scene={t.scene} ratio="16 / 9" caption={`仮の図：${t.photo}`} meaningful />
+                      </div>
+                      <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-5 ws-tour__body">
+                        <h3 className="ws-tour__title">
+                          {t.label}・{t.spot}
+                          <span className="ws-tour__pref">{t.pref}</span>
+                        </h3>
+                        <p>{t.text}</p>
+                        <dl className="ws-tour__facts">
+                          <div><dt>季節</dt><dd>{t.season}</dd></div>
+                          <div><dt>所要</dt><dd>{t.hours}</dd></div>
+                          <div><dt>定員</dt><dd>{t.capacity}</dd></div>
+                          <div><dt>料金</dt><dd>{t.price}</dd></div>
+                        </dl>
+                        <Button nativeButton={false} render={<a href="#reserve" />}>{t.label}の便を予約</Button>
+                      </div>
                     </div>
-                    <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-5 ws-tour__body">
-                      <h3 className="ws-tour__title">
-                        {t.label}・{t.spot}
-                        <span className="ws-tour__pref">{t.pref}</span>
-                      </h3>
-                      <p>{t.text}</p>
-                      <dl className="ws-tour__facts">
-                        <div><dt>季節</dt><dd>{t.season}</dd></div>
-                        <div><dt>所要</dt><dd>{t.hours}</dd></div>
-                        <div><dt>定員</dt><dd>{t.capacity}</dd></div>
-                        <div><dt>料金</dt><dd>{t.price}</dd></div>
-                      </dl>
-                      <Button nativeButton={false} render={<a href="#reserve" />}>{t.label}の便を予約</Button>
-                    </div>
-                  </div>
-                ),
-              }))}
-            />
+                  ),
+                }))}
+              />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </Band>
 
-      <section id="reserve" className="demo-section ws-reserve" aria-labelledby="ws-reserve-title">
-        <div className="nf-container nf-grid">
-          <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
-            <SectionHeading className="demo-heading-inline" id="ws-reserve-title" title="乗船を予約" />
-            <p>乗船の詳細は、出航の7日前までにメールでお送りします。</p>
+      <Band zone="meso" page="tours">
+        <section id="reserve" className="demo-section ws-reserve" aria-labelledby="ws-reserve-title">
+          <div className="nf-container nf-grid">
+            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
+              <SectionHeading className="demo-heading-inline" id="ws-reserve-title" title="乗船を予約" />
+              <p>乗船の詳細は、出航の7日前までにメールでお送りします。</p>
+            </div>
+            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-reserve__col">
+              <ReserveForm area={area} onArea={setArea} />
+            </div>
           </div>
-          <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-reserve__col">
-            <ReserveForm area={area} onArea={setArea} />
-          </div>
-        </div>
-      </section>
+        </section>
+      </Band>
 
-      <section id="faq" className="demo-section ws-faq" aria-labelledby="ws-faq-title">
-        <div className="nf-container nf-grid">
-          <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
-            <SectionHeading className="demo-heading-inline" eyebrow="FAQ" id="ws-faq-title" title="乗船の前に。" />
+      <Band zone="bathy" page="tours">
+        <section id="faq" className="demo-section ws-faq" aria-labelledby="ws-faq-title">
+          <div className="nf-container nf-grid">
+            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
+              <SectionHeading className="demo-heading-inline" id="ws-faq-title" title="乗船の前に。" />
+            </div>
+            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 nf-reveal">
+              <Accordion>
+                <AccordionItem value="faq-1" title="船酔いが心配です">
+                  出航前に酔い止めを配っています。座間味便は港から近く、揺れの少ない海域です。
+                </AccordionItem>
+                <AccordionItem value="faq-2" title="鯨に会えなかったら？">
+                  会えなかった場合は、同じシーズン内の便に一度無料で乗船できます。
+                </AccordionItem>
+                <AccordionItem value="faq-3" title="子どもも乗れますか？">
+                  4歳から乗船できます。救命胴衣は子ども用を用意しています。
+                </AccordionItem>
+              </Accordion>
+            </div>
           </div>
-          <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 nf-reveal">
-            <Accordion>
-              <AccordionItem value="faq-1" title="船酔いが心配です">
-                出航前に酔い止めを配っています。座間味便は港から近く、揺れの少ない海域です。
-              </AccordionItem>
-              <AccordionItem value="faq-2" title="鯨に会えなかったら？">
-                会えなかった場合は、同じシーズン内の便に一度無料で乗船できます。
-              </AccordionItem>
-              <AccordionItem value="faq-3" title="子どもも乗れますか？">
-                4歳から乗船できます。救命胴衣は子ども用を用意しています。
-              </AccordionItem>
-            </Accordion>
-          </div>
-        </div>
-      </section>
+        </section>
+      </Band>
     </>
   );
 }

@@ -3,8 +3,9 @@ import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
 import './Footer.css';
 import { FooterMoss } from './Footer.moss';
+import { FooterOcean } from './Footer.ocean';
 
-/** standard = container surface. ocean = deep seabed with a wave edge. moss = one thin status row (logo, links, copyright). */
+/** standard = container surface. ocean = the seabed: low, the logo, one line of links, the copyright (Footer.ocean.tsx). moss = one thin status row: logo, links, copyright (Footer.moss.tsx). */
 export type FooterVariant = 'standard' | 'ocean' | 'moss';
 
 /** Below 768px: columns = the link groups side by side as they fit (two at 390px). stack = one column. */
@@ -40,17 +41,17 @@ export interface FooterProps {
   /** Default: the theme's default (standard). */
   variant?: FooterVariant;
   logo?: ReactNode;
-  /** Short text under the logo. */
+  /** Short text under the logo. ocean: not shown. */
   description?: ReactNode;
-  /** Link groups. Rendered in a <nav>. */
+  /** Link groups. Rendered in a <nav>. ocean: one line of links (groups flattened, titles dropped). */
   groups?: FooterGroup[];
   /** Accessible name of the link <nav>. Default: フッター. */
   navigationLabel?: string;
   /** e.g. "© 2026 Example". */
   copyright?: ReactNode;
-  /** Link groups below 768px. Default: columns. */
+  /** Link groups below 768px. Default: columns. ocean: ignored. */
   compactLayout?: FooterCompactLayout;
-  /** Default: default. */
+  /** Default: default. ocean: ignored. */
   density?: FooterDensity;
   /** A large, faint name sunk to the bottom, cut by the bottom and end edges. true = the logo's text. Not read aloud. */
   wordmark?: ReactNode | boolean;
@@ -72,13 +73,15 @@ const FooterAnchor = ({ link }: { link: FooterLink }) => {
   );
 };
 
-/** Site footer: logo, link groups, copyright. */
+/** Site footer: logo, link groups, copyright. ocean: Footer.ocean.tsx. moss: Footer.moss.tsx. */
 export function Footer(props: FooterProps) {
   const resolved = useThemeVariant('Footer', props.variant, 'standard');
-  return resolved === 'moss' ? <FooterMoss {...props} /> : <FooterSite {...props} />;
+  if (resolved === 'moss') return <FooterMoss {...props} />;
+  if (resolved === 'ocean') return <FooterOcean {...props} />;
+  return <FooterStandard {...props} />;
 }
 
-function FooterSite({
+function FooterStandard({
   variant,
   logo,
   description,

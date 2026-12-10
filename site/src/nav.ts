@@ -173,6 +173,13 @@ export const sections: Section[] = [
           { path: '/dashboard/prose', title: 'Prose', load: () => import('./pages/dashboard/prose.mdx') },
         ],
       },
+      {
+        label: 'Ocean 用',
+        pages: [
+          { path: '/ocean/depth-section', title: 'Depth Section', load: () => import('./pages/ocean/depth-section.mdx') },
+          { path: '/ocean/depth-gauge', title: 'Depth Gauge', load: () => import('./pages/ocean/depth-gauge.mdx') },
+        ],
+      },
     ],
   },
   {
@@ -225,6 +232,7 @@ export const redirects: Record<string, string> = {
   ...Object.fromEntries(sections.map((s) => [`/${s.id}`, sectionHome(s)])),
   // section indexes of URL prefixes that are no longer section ids
   '/dashboard': '/dashboard/overview',
+  '/ocean': '/ocean/depth-section',
   '/guides': '/guides/tailwind',
   // Spacing and Size became Dimension (V2-01)
   '/styles/spacing': '/styles/dimension',
@@ -299,6 +307,8 @@ export const anchorRedirects: Record<string, string> = {
   '/dashboard/chart#accessibility': '/dashboard/chart#アクセシビリティ',
   '/dashboard/stat#accessibility': '/dashboard/stat#アクセシビリティ',
   '/dashboard/checklist#accessibility': '/dashboard/checklist#アクセシビリティ',
+  '/ocean/depth-section#accessibility': '/ocean/depth-section#アクセシビリティ',
+  '/ocean/depth-gauge#accessibility': '/ocean/depth-gauge#アクセシビリティ',
   '/effects/noctiluca#accessibility': '/effects/noctiluca#アクセシビリティ',
   '/effects/komorebi#accessibility': '/effects/komorebi#アクセシビリティ',
   '/effects/inazuma#accessibility': '/effects/inazuma#アクセシビリティ',

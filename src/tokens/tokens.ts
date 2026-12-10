@@ -1119,6 +1119,13 @@ export const tokens = {
     "ring-width": "1.5px",
     "row-coarse": "44px"
   },
+  "depth-gauge": {
+    "tick": "12px"
+  },
+  "depth-section": {
+    "min-height": "100svh",
+    "gauge-room": "48px"
+  },
   "dialog": {
     "edge": "32px",
     "width-s": "400px",
@@ -1128,7 +1135,12 @@ export const tokens = {
     "height": "64px",
     "drawer-edge": "48px",
     "menu-button-min-width": "7.75em",
-    "menu-button-icon-size": "48px"
+    "menu-button-icon-size": "48px",
+    "ocean-height": "56px"
+  },
+  "hero": {
+    "ocean-height": "100svh",
+    "ocean-min-height": "560px"
   },
   "nav-rail": {
     "width": "168px",
@@ -2850,6 +2862,13 @@ export const vars = {
     "ring-width": "var(--nf-date-grid-ring-width)",
     "row-coarse": "var(--nf-date-grid-row-coarse)"
   },
+  "depth-gauge": {
+    "tick": "var(--nf-depth-gauge-tick)"
+  },
+  "depth-section": {
+    "min-height": "var(--nf-depth-section-min-height)",
+    "gauge-room": "var(--nf-depth-section-gauge-room)"
+  },
   "dialog": {
     "edge": "var(--nf-dialog-edge)",
     "width-s": "var(--nf-dialog-width-s)",
@@ -2859,7 +2878,12 @@ export const vars = {
     "height": "var(--nf-header-height)",
     "drawer-edge": "var(--nf-header-drawer-edge)",
     "menu-button-min-width": "var(--nf-header-menu-button-min-width)",
-    "menu-button-icon-size": "var(--nf-header-menu-button-icon-size)"
+    "menu-button-icon-size": "var(--nf-header-menu-button-icon-size)",
+    "ocean-height": "var(--nf-header-ocean-height)"
+  },
+  "hero": {
+    "ocean-height": "var(--nf-hero-ocean-height)",
+    "ocean-min-height": "var(--nf-hero-ocean-min-height)"
   },
   "nav-rail": {
     "width": "var(--nf-nav-rail-width)",

@@ -2,7 +2,7 @@
 principles: [1, 2]
 from: [/styles/typography, /styles/dimension, /styles/light]
 aliases: [ヒーロー, ファーストビュー, キービジュアル]
-revision: 1
+revision: 2
 updated: 2026-12-01
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
@@ -61,14 +61,25 @@ export const exampleCode = `
 | バリアント | 見た目 | 既定の Theme |
 |---|---|---|
 | `standard` | 弱い区分の面。見出し `display-sm` | base |
-| `ocean` | 全幅の深海＋上からの光。見出し `display-md`。最小の高さ 88vh（最大 960px） | ocean |
-| `split` | 文字＋画像（`media`）。pc 未満：画像が上（幅の 62%、tablet 52% の高さ）、文字が下。pc：画像が右 52%（画面の端まで）、文字が左 40%。最小の高さ = `ocean` と同じ | — |
+| `ocean` | 水面の区画。1画面の高さ、題は下寄せ、下に「潜る」（`diveHref`）。上からの光。見出し `display-md` | ocean |
+| `split` | 文字＋画像（`media`）。pc 未満：画像が上（幅の 62%、tablet 52% の高さ）、文字が下。pc：画像が右 52%（画面の端まで）、文字が左 40%。最小の高さ 88vh（最大 960px） | — |
 
-`variant` 未指定 = Theme の既定。
+`variant` 未指定 = Theme の既定。Ocean で `variant="standard"` = Base の作り。
 
 <Preview flush theme="ocean">
   <SampleHero variant="ocean" effect={<Noctiluca />} />
 </Preview>
+
+### ocean
+
+| 項目 | 値 |
+|---|---|
+| 高さ | `max(--nf-hero-ocean-height, --nf-hero-ocean-min-height)` = max(100svh, 560px)。中身が高ければ中身の高さ |
+| 上下の余白 | 上 = `--nf-header-ocean-height` + `--nf-space-l`（重なる Header の分）、下 = `--nf-space-m` |
+| 題 | 下寄せ。`display-md` |
+| 潜る | `diveHref` のリンク。本文の左端、下に `--nf-space-m` 空けて。矢印は `ambient` ÷ 4 で上下に動く |
+| 地 | `surface-container` → `surface-container-low` → 下端は最初の区画（100m）の地。上から `primary` の光と光の筋 |
+| 使わない Props | `media` |
 
 <Preview flush>
   <SampleHero variant="split" />
@@ -108,6 +119,9 @@ export const exampleCode = `
 | `effect` | `ReactNode` | — | Effect の層（装飾） |
 | `media` | `ReactNode` | — | `split` の画像（装飾なら `alt=""` / `decorative`） |
 | `headingLevel` | `1 \| 2` | `1` | 見出しのレベル |
+| `id` | `string` | — | 区画の id（[Depth Gauge](/ocean/depth-gauge) の行き先） |
+| `diveHref` | `string` | — | `ocean`：次の区画へのリンク（例 `#epi`）。なければ出さない |
+| `diveLabel` | `ReactNode` | `潜る` | `ocean`：そのリンクの文字 |
 
 ## アクセシビリティ
 
@@ -117,6 +131,8 @@ export const exampleCode = `
 | 装飾の層 | `background`・`effect` は `aria-hidden`。`effect` はポインタ操作を受けない | 1.1.1 |
 | Effect と本文 | 本文の列（文字の右端まで。pc 未満は全体）で Effect を 15% に弱める | 1.4.3 |
 | 文字（`standard`） | リード・眉 = `on-surface-variant` × `surface` 4.5:1 以上 | 1.4.3 |
+| 潜る（`ocean`） | リンク。名前 = `diveLabel`、矢印は `aria-hidden`。高さ 44px | 2.4.4・2.5.8 |
+| 動き（`ocean`） | 潜るの矢印は reduced motion・ページの動きの停止で止まる | 2.2.2 |
 
 | 使う側 | 定義 |
 |---|---|

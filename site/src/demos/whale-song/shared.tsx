@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { ThemeEffect } from '@nf/effects';
 import { Hero } from '@nf/components/Hero';
 import { SectionHeading } from '@nf/components/SectionHeading';
+import { DepthSection } from '@nf/components/DepthSection';
+import type { DepthGaugeItem } from '@nf/components/DepthGauge';
 import { DemoImage, type DemoScene, type FlukePattern } from '../DemoImage';
 import { seasonDates } from '../DemoShell';
 
@@ -36,14 +38,45 @@ export function Heading({ id, label, children, more, lead }: { id: string; label
   return <SectionHeading className="demo-heading nf-reveal" id={id} eyebrow={label} title={children} actions={more} lead={lead} />;
 }
 
-/** Top of a sub-page: the deep sea of the top page's Hero (light shafts, a fainter Effect), then a wide placeholder image (21:9, SP 4:3). */
-export function PageIntro({ label, title, lead, scene, seed, caption }: { label?: string; title: ReactNode; lead: ReactNode; scene: DemoScene; seed?: number; caption: string }) {
+/* ---------- the dive: bands of depth (DepthSection), listed by the DepthGauge ---------- */
+
+export type Zone = 'surface' | 'epi' | 'meso' | 'bathy';
+/** The surface (the Hero) and the bands below it: id, name, depth at the top (m). */
+export const zones: Record<Zone, DepthGaugeItem> = {
+  surface: { id: 'ws-surface', label: '水面', depth: 0 },
+  epi: { id: 'ws-epi', label: '表層', depth: 100 },
+  meso: { id: 'ws-meso', label: '中深層', depth: 400 },
+  bathy: { id: 'ws-bathy', label: '深層', depth: 1000 },
+};
+/** Bands of each page, top to bottom (the gauge's links). */
+export const pageZones: Record<WsPage, Zone[]> = {
+  top: ['surface', 'epi', 'meso', 'bathy'],
+  research: ['surface', 'epi', 'meso', 'bathy'],
+  whales: ['surface', 'epi'],
+  tours: ['surface', 'epi', 'meso', 'bathy'],
+  about: ['surface', 'epi', 'meso', 'bathy'],
+};
+
+/** One band of the dive: darker toward the next band's depth (the last one stays at its own). */
+export function Band({ zone, page, media, children }: { zone: Zone; page: WsPage; media?: ReactNode; children: ReactNode }) {
+  const list = pageZones[page];
+  const next = list[list.indexOf(zone) + 1];
+  const z = zones[zone];
   return (
-    <>
-      <Hero className="ws-intro" variant="ocean" eyebrow={label} title={title} lead={lead} effect={<ThemeEffect />} />
-      <DemoImage className="ws-intro__image" scene={scene} seed={seed} focus="xMidYMid" caption={caption} />
-    </>
+    <DepthSection id={z.id} depth={z.depth} to={next ? zones[next].depth : z.depth} label={z.label} media={media}>
+      {children}
+    </DepthSection>
   );
+}
+
+/** Top of a sub-page: the surface (Hero ocean, the Effect fainter); the dive link goes to the first band. */
+export function PageIntro({ label, title, lead }: { label?: string; title: ReactNode; lead: ReactNode }) {
+  return <Hero id={zones.surface.id} className="ws-intro" eyebrow={label} title={title} lead={lead} effect={<ThemeEffect />} diveHref={`#${zones.epi.id}`} />;
+}
+
+/** The sub-page's wide picture, behind its first band (decorative). */
+export function IntroMedia({ scene, seed, caption }: { scene: DemoScene; seed?: number; caption: string }) {
+  return <DemoImage className="ws-intro__image" scene={scene} seed={seed} focus="xMidYMid" caption={caption} fill />;
 }
 
 /* ---------- content ---------- */

@@ -36,6 +36,18 @@ FB ラリーの積み残し（上限打ち切り・未対応の提案）。解�
 | H-MIST-02 | Mist の info と success | アートディレクター（仕上げ） | 地を同じ段（light 85・dark 25）にしたので、区別はアイコンの形（丸の i／丸のチェック）と見出しだけ。小さいアイコンの形に頼っている | success のアイコンを塗り、info を線にして、形の差を大きくする（部品のアイコンの変更） |
 | H-MENU-01 | サイトのヘッダーの検索ボタンとメニューボタンの面 | 検査役（#5 の確認） | 角はそろえたが、検索は地が透明、メニューは `surface` で塗る（site.css:390・search.css:37）。Ocean dark で隣り合う2つの面の差が目立つ | 今回の依頼は形だけ。面もそろえるかはオーナーに聞く |
 | H-MENU-02 | Header 部品のメニュー・閉じるボタンの枠（Mist） | 検査役（前から） | Header.css:65 の枠が `1px` 固定で、Mist でも 1px の線が出る（サイトのヘッダーは `line-surface` で枠なし） | 今回の範囲の外。`line-surface` に乗せるかを次に決める |
+| OC-01 | Ocean の Header・Footer の幅の境目 | 検査役（仕上げ） | `Footer.ocean.css`・`Header.ocean.css` のメディアクエリに `1023px`・`1024px`・`1280px` を直書き | 共通の Header.css・Footer.css の書き方と比べ、ブレークポイントの記法にそろえる |
+| OC-02 | 共通 CSS に残る Ocean の旧い作り | 制作役・検査役（仕上げ） | 使われなくなった行：`Header.css` の `.nf-header[data-variant='ocean']`（margin・面）と `.nf-header__drawer[data-variant='ocean']`、`Hero.css` の `[data-variant='ocean']` のまとまり、`Footer.css` の `.nf-footer[data-variant='ocean']`・`.nf-footer__wave`、`Footer.tsx` の波の SVG | Moss・Mist のチームと同じファイルなので消していない。3チームのマージのあとで消す |
+| OC-03 | DepthGauge の区画の名前（pc） | 検査役（仕上げ） | pc では名前が hover・focus のときだけ見える。hover のない pc 幅（タブレットの横向き）では名前が見えない（読み上げでは読まれる） | 現在の区画の名前だけ常に出すかを決める |
+| OC-04 | Whale Song の下層ページの Hero | ユーザー役（仕上げ） | 1440 で上の約 500px が水だけで、題が下に寄る。初めての人は題が見えるまで少し迷う | 下層ページだけ Hero の高さを下げるか、題の位置を上げるかを決める |
+| OC-05 | Ocean 用の部品のページ（`/ocean/*`） | 制作役（範囲外） | `build-ai-docs` は `/components`・`/dashboard` だけを見るので、DepthSection・DepthGauge は「ページのない export」に入る。`check:pages`・lint の部品ページの規則も `/ocean` を対象にしない | スクリプトの対象に `/ocean` を足す（共通のスクリプトなので指揮官に相談） |
+| OC-06 | `check:overflow` の SP の条件 | 制作役（ユーザー役 #1 の原因） | `page.resize` が mobile: false でタッチを模さないので、`(pointer: coarse)` のときだけ足す余白が効かない。/themes/ocean の 375 のはみ出し（388px）を拾えなかった | 幅 375・390 はタッチと mobile を模して開く（共通のスクリプトなので指揮官に相談） |
+| OC-07 | DepthGauge の現在の項目（pc） | ユーザー役（仕上げ） | 二重の数字を消すため、一覧の現在の項目は点だけにした。目盛りの並びに穴が空いて見える | OC-03 と合わせて、現在の項目に名前を小さく残すかを決める |
+| OC-08 | Footer ocean の泡（1440） | ユーザー役（仕上げ） | 著作権の行の右に閉じた泡が、撮った瞬間によっては小さな灰色の丸1つに見え、ボタンかどうか分からない | 泡の数・大きさ・薄さを見直すか、Whale Song では `ambient="none"` にする |
+| OC-09 | Whale Song の区画の間の空いた水 | 審査員（仕上げ） | 1440×900 で、研究のページに 468px・419px、財団についてのページに 458px の、文字も図もない縦の空きが出る（中身の少ない区画も `min-height: 100svh`） | 中身の少ない区画の min-height を下げるか、その深さに棲むもの（表層の群れの影・深層のマリンスノー）を置くかを決める |
+| OC-10 | Whale Song の深さの割り当て | 審査員（仕上げ） | どのページも 表層 100m → 中深層 400m → 深層 1000m の同じ並びで、中身と結びつかない（よくある質問が 1000m、予約のフォームが 400m） | 深さと中身を結ぶ並べ方（深いほど鯨の声に近い中身など）を、デモの中身を書き直すときに決める |
+| OC-11 | Footer ocean の「海底」 | 審査員（仕上げ） | 潜った終わりが、暗い帯にロゴとリンク1行だけで、海底に着いたことは地の暗さでしか分からない | 地形の輪郭・0m へ浮上するリンクなど、物語の終わりに置くものを1つ決める |
+| OC-12 | Whale Song の Hero のクジラの大きさ | 審査員（仕上げ） | 見出しから離すために上へ寄せて小さくした。768 ではクジラ（y≈230）と eyebrow（y≈540）の間に約 300px の水が空き、細く遠く見える | 広い pc ではクジラの帯を少し大きくし、768 では帯と文字の塊の間を詰める |
 | H-HDR-01 | Header のドロワーのフォーカスの閉じ込め | 検査役（前から） | 最後のリンクから Tab を押すと、番兵の SPAN を経てページの「本文へスキップ」へ出る（800px と、畳んだ 1280px）。CDP の Tab で見ただけで、実機のキーボードでは確かめていない | 実機で確かめ、出るなら Base UI の Drawer の focus trap の設定を見直す |
 
 ## 見送り（反射）
@@ -46,6 +58,7 @@ FB ラリーの積み残し（上限打ち切り・未対応の提案）。解�
 |---|---|---|---|---|---|
 | S-FOOT-01 | Footer の `wordmark`（沈めた名前） | 反射・グラデーションの文字 | `src/components/Footer/Footer.css` の `.nf-footer__wordmark`（`background-clip: text` の linear-gradient） | 沈めた名前は、上ほど見えて下は地に溶ける色の移りで「底に沈む」を表す。単色では、底で切れた文字が置いた板に見える。飾り（aria-hidden）で読む文字ではない | 1 |
 | S-LAYOUT-01 | `.nf-page-title` `data-kind="detail"`（Moss） | 対比・SP と pc の差 | Moss の display-sm・display-md は pc でどちらも 24px（`tokens/themes/moss.json` の typescale） | Moss は低く小さく密なダッシュボードの Theme で、ページの見出しを画面いっぱいにする組みを想定しない。段は Theme が決めるので、Moss の段は変えない | 1 |
+| S-OCEAN-01 | Whale Song の SP の下端（「動きを止める」「デモ一覧へ」の浮いたボタンと DepthGauge の帯） | 反射・浮いた部品の重なり | 375 で下から約 110px が常に塞がる（ボタンの上端 776px、ユーザー役の撮影） | 浮いたボタンは全デモ共通の DemoShell の作りで、Ocean チームの触るファイルの外にある。ボタンの置き場をデモ全体で決めるときに、DepthGauge の帯と重ならない形を合わせて直す | 1 |
 
 ## オーナー判断待ち
 

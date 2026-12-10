@@ -11,8 +11,9 @@ import { NavigationPlacementContext, type NavigationProps } from '../Navigation'
 import '../_shared/shared.css';
 import './Header.css';
 import { HeaderMoss } from './Header.moss';
+import { HeaderOcean } from './Header.ocean';
 
-/** standard = surface bar. ocean = translucent bar overlapping the Hero below it. moss = one low row (logo, navigation, actions; no drawer or menu). */
+/** standard = surface bar. ocean = the water's surface: no surface, lower, over the page, hides while diving (Header.ocean.tsx). moss = one low row (logo, navigation, actions; no drawer or menu; Header.moss.tsx). */
 export type HeaderVariant = 'standard' | 'ocean' | 'moss';
 
 /** responsive = navigation in the bar from pc (in the drawer when logo + navigation + actions do not fit one line), in a drawer below pc. always = menu button at every width, full-screen menu. */
@@ -33,19 +34,19 @@ declare module '../../themes/defineTheme' {
 export interface HeaderProps {
   /** Default: the theme's default (standard). */
   variant?: HeaderVariant;
-  /** standard: the bar in the material (translucent, blurred, lit edge). ocean: always. Default: false. */
+  /** standard: the bar in the material (translucent, blurred, lit edge). ocean: ignored. Default: false. */
   material?: boolean;
   /** Site logo / name, usually a link to the top page. */
   logo: ReactNode;
   /** `<Navigation items={…} />`. responsive: in the bar from pc, in the drawer below pc or when the bar has no room for it. always: in the full-screen menu. */
   navigation?: ReactElement<NavigationProps>;
-  /** Where the navigation goes. Default: responsive. */
+  /** Where the navigation goes. Default: responsive. ocean: ignored (always the full-screen menu). */
   menu?: HeaderMenu;
   /** Menu and close buttons: icon + label, or the icon only. Default: label. */
   menuButton?: HeaderMenuButton;
   /** Line and fill of the menu and close buttons. plain + icon: the icon lines up with the content edge. Default: outlined. */
   menuButtonVariant?: HeaderMenuButtonVariant;
-  /** Extra controls at the end of the bar (search, language). */
+  /** Extra controls at the end of the bar (search, language). ocean: not shown (put them in drawerActions). */
   actions?: ReactNode;
   /** Controls at the end of the drawer / full-screen menu, e.g. a CTA button. Activating one closes the menu. */
   drawerActions?: ReactNode;
@@ -63,13 +64,15 @@ export interface HeaderProps {
 const PC_QUERY = `(min-width: ${breakpoints.pc})`;
 const useIsoLayoutEffect = typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
-/** Site header: logo + navigation. The navigation moves into a drawer below pc or when it does not fit the bar, or into a full-screen menu (menu="always"). */
+/** Site header: logo + navigation. The navigation moves into a drawer below pc or when it does not fit the bar, or into a full-screen menu (menu="always"). ocean: Header.ocean.tsx. moss: Header.moss.tsx. */
 export function Header(props: HeaderProps) {
   const resolved = useThemeVariant('Header', props.variant, 'standard');
-  return resolved === 'moss' ? <HeaderMoss {...props} /> : <HeaderSite {...props} />;
+  if (resolved === 'moss') return <HeaderMoss {...props} />;
+  if (resolved === 'ocean') return <HeaderOcean {...props} />;
+  return <HeaderStandard {...props} />;
 }
 
-function HeaderSite({
+function HeaderStandard({
   variant,
   material,
   logo,
