@@ -9,7 +9,7 @@ import { SectionHeading } from '@nf/components/SectionHeading';
 import { TextField } from '@nf/components/TextField';
 import { formValues, Summary, useHashAccordion } from '../DemoShell';
 import { whalePath } from '../DemoImage';
-import { Heading, PageIntro, wsHref } from './shared';
+import { Band, Heading, IntroMedia, PageIntro, wsHref } from './shared';
 
 /* Whale Song — about the foundation: what we do, history, support, questions. */
 
@@ -90,83 +90,82 @@ export function AboutPage() {
   const faq = useHashAccordion(['volunteer', 'report', 'contact']);
   return (
     <>
-      <PageIntro
-        label="About"
-        title="鯨の声を、海に返す。"
-        lead="鯨の歌財団は、鯨の声を聴き、記録し、その記録で海を守る、小さな研究の財団です。"
-        scene="boat"
-        seed={2}
-        caption="仮の図：夕暮れの港に戻る、小さな調査船"
-      />
+      <PageIntro label="About" title="鯨の声を、海に返す。" lead="鯨の歌財団は、鯨の声を聴き、記録し、その記録で海を守る、小さな研究の財団です。" />
 
-      <section id="mission" className="demo-section ws-mission" aria-labelledby="ws-mission-title">
-        <div className="nf-container nf-grid">
-          <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
-            <Heading id="ws-mission-title">聴く、記す、返す。</Heading>
-          </div>
-          <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-mission__body nf-reveal">
-            <p className="demo-lead">海の中の変化は、目に見えない。けれど、耳には届く。</p>
-            <p>私たちは鯨の歌と船の音を記録し、その記録を研究者・海運の会社・漁業の人たちと分け合います。記録は、海の使いかたを決めるときの、鯨の側の声になります。</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="history" className="demo-section ws-history" aria-labelledby="ws-history-title">
-        <div className="nf-container nf-grid">
-          <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
-            <Heading id="ws-history-title">28年の歩み</Heading>
-          </div>
-          <ol className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-history__list nf-reveal">
-            {history.map(([year, text]) => (
-              <li key={year}>
-                <span className="ws-history__year">{year}</span>
-                <span>{text}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* support */}
-      <section id="support" className="demo-section ws-support" aria-labelledby="ws-support-title">
-        {/* the deep: a whale's shadow far below */}
-        <svg className="ws-deep-whale" viewBox="0 0 360 96" aria-hidden="true" focusable="false">
-          <path d={whalePath} />
-        </svg>
-        <div className="nf-container nf-grid">
-          <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-support__cta nf-reveal">
-            <h2 id="ws-support-title" className="ws-support__title">一頭の歌を、<br />百年後の海へ。</h2>
-            <p>月500円から、音響ブイ1基の1日分の観測を支えられます。</p>
-            <div className="ws-support__actions">
-              <Button aria-haspopup="dialog" onClick={() => setSupportOpen(true)}>マンスリーサポーターになる</Button>
-              <Link href="#report">寄付金の使いみち</Link>
+      <Band zone="epi" page="about" media={<IntroMedia scene="boat" seed={2} caption="仮の図：夕暮れの港に戻る、小さな調査船" />}>
+        <section id="mission" className="demo-section ws-mission" aria-labelledby="ws-mission-title">
+          <div className="nf-container nf-grid">
+            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
+              <Heading id="ws-mission-title">聴く、記す、返す。</Heading>
+            </div>
+            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-mission__body nf-reveal">
+              <p className="demo-lead">海の中の変化は、目に見えない。けれど、耳には届く。</p>
+              <p>私たちは鯨の歌と船の音を記録し、その記録を研究者・海運の会社・漁業の人たちと分け合います。記録は、海の使いかたを決めるときの、鯨の側の声になります。</p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+  
+        <section id="history" className="demo-section ws-history" aria-labelledby="ws-history-title">
+          <div className="nf-container nf-grid">
+            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
+              <Heading id="ws-history-title">28年の歩み</Heading>
+            </div>
+            <ol className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-history__list nf-reveal">
+              {history.map(([year, text]) => (
+                <li key={year}>
+                  <span className="ws-history__year">{year}</span>
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      </Band>
+
+      {/* support */}
+      <Band zone="meso" page="about">
+        <section id="support" className="demo-section ws-support" aria-labelledby="ws-support-title">
+          {/* the deep: a whale's shadow far below */}
+          <svg className="ws-deep-whale" viewBox="0 0 360 96" aria-hidden="true" focusable="false">
+            <path d={whalePath} fillRule="evenodd" />
+          </svg>
+          <div className="nf-container nf-grid">
+            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 ws-support__cta nf-reveal">
+              <h2 id="ws-support-title" className="ws-support__title">一頭の歌を、<br />百年後の海へ。</h2>
+              <p>月500円から、音響ブイ1基の1日分の観測を支えられます。</p>
+              <div className="ws-support__actions">
+                <Button aria-haspopup="dialog" onClick={() => setSupportOpen(true)}>マンスリーサポーターになる</Button>
+                <Link href="#report">寄付金の使いみち</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </Band>
       <SupportDialog open={supportOpen} onOpenChange={setSupportOpen} />
 
-      <section id="faq" className="demo-section ws-faq" aria-labelledby="ws-about-faq-title">
-        <div className="nf-container nf-grid">
-          <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
-            <SectionHeading className="demo-heading-inline" eyebrow="FAQ" id="ws-about-faq-title" title="財団について" />
-            <p className="ws-more"><Link href={wsHref('tours', 'faq')}>乗船についての質問</Link></p>
+      <Band zone="bathy" page="about">
+        <section id="faq" className="demo-section ws-faq" aria-labelledby="ws-about-faq-title">
+          <div className="nf-container nf-grid">
+            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
+              <SectionHeading className="demo-heading-inline" id="ws-about-faq-title" title="財団についての質問" />
+              <p className="ws-more"><Link href={wsHref('tours', 'faq')}>乗船についての質問</Link></p>
+            </div>
+            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 nf-reveal">
+              <Accordion {...faq}>
+                <AccordionItem value="volunteer" id="volunteer" title="ボランティアに参加できますか？">
+                  観測船での記録係と、港での受付を募集しています。春と秋に説明会を開きます。
+                </AccordionItem>
+                <AccordionItem value="report" id="report" title="活動の報告は見られますか？">
+                  毎年6月に年次報告を公開しています。観測の記録と、寄付金の使いみちを載せています。
+                </AccordionItem>
+                <AccordionItem value="contact" id="contact" title="問い合わせ先を教えてください">
+                  平日10時から17時まで、事務局が電話とフォームで受け付けています。
+                </AccordionItem>
+              </Accordion>
+            </div>
           </div>
-          <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 nf-reveal">
-            <Accordion {...faq}>
-              <AccordionItem value="volunteer" id="volunteer" title="ボランティアに参加できますか？">
-                観測船での記録係と、港での受付を募集しています。春と秋に説明会を開きます。
-              </AccordionItem>
-              <AccordionItem value="report" id="report" title="活動の報告は見られますか？">
-                毎年6月に年次報告を公開しています。観測の記録と、寄付金の使いみちを載せています。
-              </AccordionItem>
-              <AccordionItem value="contact" id="contact" title="問い合わせ先を教えてください">
-                平日10時から17時まで、事務局が電話とフォームで受け付けています。
-              </AccordionItem>
-            </Accordion>
-          </div>
-        </div>
-      </section>
+        </section>
+      </Band>
     </>
   );
 }

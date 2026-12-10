@@ -860,6 +860,8 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .doc-observation dd ul { padding-left: 1.2em; }
 .site-main .doc-observation :not(pre) > code { background: none; padding: 0; color: inherit; }
 .doc-observation dd li + li { margin-top: var(--nf-space-4xs); }
+/* a long token name (a nowrap link) may break inside the narrow value column (SP), instead of running past the page */
+.site-main .doc-observation dd :is(a, code) { white-space: normal; overflow-wrap: anywhere; }
 .doc-observation__item { scroll-margin-top: calc(var(--site-header-h) + var(--nf-space-xs)); }
 .doc-observation dd > .doc-observation__item { margin-block: 0; --nf-landing-spread: 2px; }
 .doc-observation dd > .doc-observation__item + .doc-observation__item { margin-block-start: var(--nf-space-4xs); }

@@ -4,7 +4,7 @@ import { Card } from '@nf/components/Card';
 import { Sheet, SheetClose } from '@nf/components/Sheet';
 import { Tabs } from '@nf/components/Tabs';
 import { DemoImage } from '../DemoImage';
-import { areaLabel, Heading, PageIntro, tours, whales, wsHref, type Whale } from './shared';
+import { areaLabel, Band, Heading, IntroMedia, PageIntro, tours, whales, wsHref, type Whale } from './shared';
 
 /* Whale Song — the fluke catalog: filter by sea (Tabs), details in a Sheet. */
 
@@ -37,46 +37,42 @@ export function WhalesPage() {
   };
   return (
     <>
-      <PageIntro
-        title="尾びれの図鑑"
-        lead="尾びれの裏の模様は、一頭ごとに違い、一生変わらない。観測船が再会した鯨を、名前で紹介します。"
-        scene="fluke"
-        seed={23}
-        caption="仮の図：深い青の中で、尾びれを見せて潜るクジラ"
-      />
+      <PageIntro title="尾びれの図鑑" lead="尾びれの裏の模様は、一頭ごとに違い、一生変わらない。観測船が再会した鯨を、名前で紹介します。" />
 
-      <section id="catalog" className="demo-section ws-catalog" aria-labelledby="ws-catalog-title">
-        <div className="nf-container">
-          <Heading id="ws-catalog-title" lead={`登録 1,240頭のうち、今季に再会した${whales.length}頭`}>
-            海域で探す
-          </Heading>
-          <Tabs
-            aria-label="海域"
-            className="ws-tabs"
-            value={filter}
-            onValueChange={setFilter}
-            items={filters.map((f) => {
-              const list = f.value === 'all' ? whales : whales.filter((w) => w.areas.includes(f.value as Whale['areas'][number]));
-              return {
-                value: f.value,
-                label: (
-                  <>
-                    {f.label}
-                    <span className="ws-count">（{list.length}）</span>
-                  </>
-                ),
-                content: (
-                  <ul className="nf-grid ws-catalog__list">
-                    {list.map((w) => (
-                      <FlukeCard key={w.id} whale={w} onOpen={openWhale} />
-                    ))}
-                  </ul>
-                ),
-              };
-            })}
-          />
-        </div>
-      </section>
+      <Band zone="epi" page="whales" media={<IntroMedia scene="fluke" seed={23} caption="仮の図：深い青の中で、尾びれを見せて潜るクジラ" />}>
+        <section id="catalog" className="demo-section ws-catalog" aria-labelledby="ws-catalog-title">
+          <div className="nf-container">
+            <Heading id="ws-catalog-title" lead={`登録 1,240頭のうち、今季に再会した${whales.length}頭`}>
+              海域で探す
+            </Heading>
+            <Tabs
+              aria-label="海域"
+              className="ws-tabs"
+              value={filter}
+              onValueChange={setFilter}
+              items={filters.map((f) => {
+                const list = f.value === 'all' ? whales : whales.filter((w) => w.areas.includes(f.value as Whale['areas'][number]));
+                return {
+                  value: f.value,
+                  label: (
+                    <>
+                      {f.label}
+                      <span className="ws-count">（{list.length}）</span>
+                    </>
+                  ),
+                  content: (
+                    <ul className="nf-grid ws-catalog__list">
+                      {list.map((w) => (
+                        <FlukeCard key={w.id} whale={w} onOpen={openWhale} />
+                      ))}
+                    </ul>
+                  ),
+                };
+              })}
+            />
+          </div>
+        </section>
+      </Band>
 
       <Sheet
         open={!!open}

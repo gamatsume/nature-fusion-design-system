@@ -1,6 +1,6 @@
 /*
  * Whale Song — the pages added to the one-page site (research / catalog / watching / about) and the page transition.
- * The shared Whale Song styles (.ws-hero, .ws-listen, .ws-depth …) stay in demos.css.
+ * The shared Whale Song styles (.ws-hero, .ws-listen …) stay in demos.css. .ws-depth = the DepthGauge (a component).
  */
 
 /* ---------- page transition (startViewTransition): the pattern of motion.css (out settle, in surface; Ocean's surface = the buoyant spring) ---------- */
@@ -34,26 +34,48 @@
 .ws-facts dt { color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height); font-weight: var(--nf-typescale-label-sm-weight); }
 .ws-facts dd { margin: 0; font-weight: var(--nf-font-weight-semibold); font-variant-numeric: tabular-nums; }
 
-/* intro of a sub-page: the top page's deep sea (Hero ocean), shorter; the Effect fainter */
-.ws-intro.nf-hero[data-variant] { min-height: 0; padding-block: calc(var(--nf-header-height) + var(--nf-space-l)) var(--nf-space-2xl); }
+/* intro of a sub-page: the surface of the top page (Hero ocean, one screen); the Effect fainter */
 .ws-intro .nf-hero__effect { opacity: 0.5; mask-image: linear-gradient(to bottom, #000 50%, transparent); }
-.ws-intro.nf-hero[data-variant] .nf-hero__eyebrow { letter-spacing: var(--nf-letter-spacing-widest); text-transform: uppercase; color: var(--nf-color-tertiary-fill); }
-.ws-intro.nf-hero[data-variant] .nf-hero__title {
+.ws-intro.nf-hero-ocean .nf-hero__eyebrow { letter-spacing: var(--nf-letter-spacing-widest); text-transform: uppercase; color: var(--nf-color-tertiary-fill); }
+.ws-intro.nf-hero-ocean .nf-hero__title {
   font-size: var(--nf-typescale-display-sm-size); line-height: var(--nf-typescale-display-sm-line-height);
   font-weight: var(--nf-typescale-display-sm-weight); word-break: auto-phrase;
 }
-.ws-intro.nf-hero[data-variant] .nf-hero__lead { max-width: 32em; word-break: auto-phrase; text-wrap: pretty; }
-/* the image under it: no plate behind the faded edges; the label on the container's right edge */
-.ws-intro__image.demo-image {
-  --nf-media-ratio: 4 / 3;
-  --nf-media-caption-inset-inline: max(var(--nf-grid-margin), calc((100% - var(--nf-grid-max-width)) / 2));
-}
+.ws-intro.nf-hero-ocean .nf-hero__lead { word-break: auto-phrase; text-wrap: pretty; }
+/* the sub-page's picture: behind the first band (DepthSection media), no plate behind it; the label on the container's right edge */
+.ws-intro__image.demo-image { --nf-media-caption-inset-inline: max(var(--nf-grid-margin), calc((100% - var(--nf-grid-max-width)) / 2)); }
 .ws-intro__image .nf-media__frame { background: transparent; }
-/* one sea: the image fades in over the Hero's lower band (where the Effect fades out) */
-.ws-intro__image.demo-image { margin-top: calc(-1 * var(--nf-space-2xl)); }
-.ws-intro__image .nf-media__frame > svg { mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 55%, transparent); }
-@media (min-width: 768px) {
-  .ws-intro__image.demo-image { --nf-media-ratio: 21 / 9; }
+
+/* ---------- the dive: sections inside a band (DepthSection) ---------- */
+/* the band holds the space above its first section and below its last one */
+.ws .nf-depth-section__body > .demo-section:first-child { padding-top: 0; }
+.ws .nf-depth-section__body > .demo-section:last-child { padding-bottom: 0; }
+/* a lined section in a band: the line as wide as the content (not out to the edge, under the floating gauge);
+   none on a band's first section (the band's mark starts it, right above) */
+.ws .nf-depth-section__body > :is(.ws-reserve, .ws-letter, .ws-band) {
+  border-top: 0;
+  background: linear-gradient(var(--nf-color-outline-variant), var(--nf-color-outline-variant)) no-repeat top center /
+    calc(min(100%, var(--nf-grid-max-width) + var(--nf-grid-margin) * 2) - var(--nf-grid-margin) * 2) 1px;
+}
+.ws .nf-depth-section__body > :is(.ws-reserve, .ws-letter, .ws-band):first-child { background: none; }
+/* top, the deep band: the letter right after the seas' list, whose last rule is the one line between them */
+.ws .nf-depth-section__body > .ws-seas:has(+ .ws-letter) { padding-bottom: 0; }
+.ws .nf-depth-section__body > .ws-seas + .ws-letter { background: none; padding-top: var(--nf-space-m); }
+/* the spectrogram's frequency gutter in a band: no plate of its own (the band's ground shows through); where the plot
+   scrolls sideways (SP), the band's ground halfway down, to cover the lines passing under it */
+.ws .nf-depth-section .ws-listen__axis { background: transparent; }
+@media (max-width: 767px) {
+  .ws .nf-depth-section .ws-listen__axis { background: color-mix(in srgb, var(--_ground-from), var(--_ground-to)); }
+}
+/* pc, with the floating gauge: the full-width spectrogram ends on the content's line too */
+@media (min-width: 1024px) {
+  :root:has(.ws-depth[data-floating]) .ws-listen__plot { margin-inline-end: max(var(--nf-grid-margin), calc((100% - var(--nf-grid-max-width)) / 2)); }
+}
+/* the seabed (Footer ocean): room for the floating back link, as .demo .nf-footer__inner (demos.css) */
+.demo .nf-footer-ocean__inner { padding-bottom: calc(var(--nf-space-s) * 2 + 44px); }
+/* below pc the depth gauge holds the bottom edge: the back link floats above it (the gauge's link 44px + its top padding) */
+@media (max-width: 1023px) {
+  :root[data-demo='whale-song']:has(.ws-depth:not([data-away]), .ws-depth:focus-within) .demo-back { bottom: calc(44px + var(--nf-space-component-l) + var(--nf-space-2xs)); }
 }
 
 /* a quiet band: one line and one button */
@@ -128,14 +150,10 @@
 .ws-history__list li:last-child { border-bottom: 1px solid var(--nf-color-outline-variant); }
 .ws-history__year { color: var(--nf-color-tertiary-fill); font-weight: var(--nf-font-weight-semibold); font-variant-numeric: tabular-nums; }
 
-/* SP: no bar actions (booking is in the menu) */
 @media (max-width: 767px) {
-  .ws-header .nf-header__actions { display: none; }
   /* the filter tabs fit the width: no counts */
   .ws-catalog .ws-count { display: none; }
 }
-/* the booking button: as tall as the menu button (Header.css) */
-.ws-header .nf-header__actions .nf-button { min-height: 48px; }
 
 /* touch (pointer: coarse): 44px targets */
 @media (pointer: coarse) {

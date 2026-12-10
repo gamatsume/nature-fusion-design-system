@@ -1,0 +1,86 @@
+/*
+ * DepthSection (Ocean): one full-screen band of a dive. The ground is surface-container-low mixed with the scrim,
+ * more with depth (share of 1000m × 85%): at the top the band's own depth (--_depth-from), at the bottom halfway to the
+ * next band's (--_depth-to; DepthSection.tsx); over its last space-m it eases into the next band's top (--_depth-next).
+ * The deeper, the more the band changes (data-zone: shallow < 250m ≤ mid < 700m ≤ deep): the light shafts fade out,
+ * the depth mark grows, the space above and below widens.
+ */
+.nf-depth-section {
+  --_ground-from: color-mix(in srgb, var(--nf-color-surface-container-low-fill), var(--nf-color-scrim) calc(var(--_depth-from, 0) * 85%));
+  --_ground-to: color-mix(in srgb, var(--nf-color-surface-container-low-fill), var(--nf-color-scrim) calc(var(--_depth-to, 0) * 85%));
+  --_ground-next: color-mix(in srgb, var(--nf-color-surface-container-low-fill), var(--nf-color-scrim) calc(var(--_depth-next, 0) * 85%));
+  position: relative; isolation: isolate;
+  box-sizing: border-box;
+  display: flex; flex-direction: column;
+  min-height: var(--nf-depth-section-min-height);
+  --_pad: var(--nf-space-l);
+  padding-block: var(--_pad);
+  /* a link to the band (DepthGauge) lands with the depth mark near the top, below the bar (the root's scroll-padding) */
+  scroll-margin-top: calc(var(--nf-space-component-m) - var(--_pad));
+  /* the step to the next band, eased over the last space-m (no seam line) */
+  background: linear-gradient(to bottom, var(--_ground-from), var(--_ground-to) calc(100% - var(--nf-space-m)), var(--_ground-next));
+  color: var(--nf-color-surface-on-fill);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
+}
+.nf-depth-section[data-zone='mid'] { --_pad: var(--nf-space-xl); }
+.nf-depth-section[data-zone='deep'] { --_pad: var(--nf-space-2xl); }
+/* light shafts from the surface (as the Ocean Hero's), fading out with depth: none from 400m */
+.nf-depth-section::before {
+  content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: repeating-linear-gradient(
+    calc(90deg - var(--nf-light-angle)),
+    transparent 0 6%,
+    color-mix(in srgb, var(--nf-color-primary-fill) 5%, transparent) 6% 9%,
+    transparent 9% 15%
+  );
+  mask-image: linear-gradient(to bottom, #000, transparent 80%);
+  opacity: max(0, calc(1 - var(--_depth-from, 0) * 2.5));
+}
+/* the picture: full-bleed behind the band, under the water's color. Decorative: no caption. */
+.nf-depth-section__media { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.nf-depth-section__media > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nf-depth-section__media .nf-media__caption { display: none; }
+/* the water over it: the ground at the top and bottom edges, 88% across the middle */
+.nf-depth-section__media::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, var(--_ground-from), transparent 30%, transparent 70%, var(--_ground-to) calc(100% - var(--nf-space-m)), var(--_ground-next)),
+    color-mix(in srgb, var(--_ground-from) 88%, transparent);
+}
+.nf-depth-section__head { width: 100%; margin-bottom: var(--nf-space-s); }
+/* the depth: a short line, the name, the number. Deeper: the number larger, the name above it */
+.nf-depth-section__mark {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--nf-space-component-xs) var(--nf-space-component-m);
+  margin: 0;
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-md-size);
+  line-height: var(--nf-typescale-label-md-line-height);
+  font-weight: var(--nf-typescale-label-md-weight);
+}
+.nf-depth-section__mark::before {
+  content: ''; align-self: center;
+  width: var(--nf-space-s); height: 1px;
+  background: currentColor;
+}
+.nf-depth-section__depth { color: var(--nf-color-tertiary-fill); font-variant-numeric: tabular-nums; }
+.nf-depth-section[data-zone='mid'] .nf-depth-section__depth {
+  font-size: var(--nf-typescale-title-lg-size);
+  line-height: var(--nf-typescale-title-lg-line-height);
+  font-weight: var(--nf-typescale-title-lg-weight);
+}
+.nf-depth-section[data-zone='deep'] .nf-depth-section__mark { flex-direction: column; align-items: flex-start; }
+.nf-depth-section[data-zone='deep'] .nf-depth-section__mark::before { align-self: flex-start; }
+.nf-depth-section[data-zone='deep'] .nf-depth-section__depth {
+  font-size: var(--nf-typescale-display-sm-size);
+  line-height: var(--nf-typescale-display-sm-line-height);
+  font-weight: var(--nf-typescale-display-sm-weight);
+}
+/* the content: near the mark in the shallows, in the middle of the rest of the screen below */
+.nf-depth-section__body { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-start; }
+.nf-depth-section:not([data-zone='shallow']) .nf-depth-section__body { justify-content: center; }
+/* pc, with a floating DepthGauge on the page: the content keeps clear of it at the right edge */
+@media (min-width: 1024px) {
+  :root:has(.nf-depth-gauge[data-floating]) :is(.nf-depth-section__head, .nf-depth-section__body) {
+    box-sizing: border-box; padding-inline-end: var(--nf-depth-section-gauge-room);
+  }
+}

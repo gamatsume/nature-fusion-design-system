@@ -1,0 +1,113 @@
+/*
+ * DepthGauge (Ocean): links to the bands of the page and the depth now.
+ * In the flow and below pc: one row of links (the name over the depth, a mark above each). floating below pc: fixed to the
+ * bottom edge; it sinks away at the surface and past the last band (DepthGauge.tsx), and comes back on focus.
+ * floating from pc: fixed to the right edge, vertical; the depth now on top, the names of other bands shown on hover / focus.
+ */
+.nf-depth-gauge {
+  font-family: var(--nf-font-family-base);
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-sm-size);
+  line-height: var(--nf-typescale-label-sm-line-height);
+  font-weight: var(--nf-typescale-label-sm-weight);
+}
+.nf-depth-gauge__now { display: none; margin: 0; }
+.nf-depth-gauge__list { display: flex; margin: 0; padding: 0; list-style: none; }
+.nf-depth-gauge__item { flex: 1 1 0; min-width: 0; }
+.nf-depth-gauge__link {
+  position: relative; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 44px; padding-block: var(--nf-space-component-s) var(--nf-space-component-xs);
+  color: inherit; text-decoration: none; text-align: center;
+  border-radius: var(--nf-shape-corner-xs);
+}
+/* the mark: a short line above the name; the current band's spans the link */
+.nf-depth-gauge__link::before {
+  content: ''; position: absolute; top: 0; left: 50%; translate: -50% 0;
+  width: var(--nf-depth-gauge-tick); height: 2px;
+  background: var(--nf-color-outline);
+}
+.nf-depth-gauge__link[aria-current] { color: var(--nf-color-surface-on-fill); }
+.nf-depth-gauge__link[aria-current]::before { width: 100%; background: var(--nf-color-primary-fill); }
+.nf-depth-gauge__depth { font-variant-numeric: tabular-nums; color: var(--nf-color-tertiary-fill); }
+.nf-depth-gauge__link:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }
+@media (hover: hover) {
+  .nf-depth-gauge__link:hover .nf-depth-gauge__label { text-decoration: underline; text-underline-offset: 0.2em; }
+}
+
+/* floating below pc: the bottom edge, over a ground that fades upward */
+@media (max-width: 1023px) {
+  .nf-depth-gauge[data-floating] {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--nf-layer-sticky);
+    padding: var(--nf-space-component-l) var(--nf-grid-margin) 0;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--nf-color-surface-fill), var(--nf-color-scrim) 40%) 70%,
+      transparent
+    );
+    transition: translate var(--nf-motion-surface-duration) var(--nf-motion-surface-easing);
+  }
+  .nf-depth-gauge[data-floating][data-away]:not(:focus-within) {
+    translate: 0 100%;
+    transition-duration: var(--nf-motion-settle-duration);
+    transition-timing-function: var(--nf-motion-settle-easing);
+  }
+}
+
+/* floating from pc: the right edge, vertical */
+@media (min-width: 1024px) {
+  .nf-depth-gauge[data-floating] {
+    position: fixed; right: var(--nf-space-3xs); top: 50%; z-index: var(--nf-layer-sticky);
+    translate: 0 -50%;
+    display: flex; flex-direction: column; align-items: flex-end; gap: var(--nf-space-component-l);
+  }
+  .nf-depth-gauge[data-floating] .nf-depth-gauge__now {
+    display: block;
+    padding-inline-end: var(--nf-space-component-m);
+    color: var(--nf-color-surface-on-fill);
+    font-size: var(--nf-typescale-label-lg-size);
+    line-height: var(--nf-typescale-label-lg-line-height);
+    font-weight: var(--nf-typescale-label-lg-weight);
+    font-variant-numeric: tabular-nums;
+  }
+  /* the unit as in the list and the band's mark: no space before it (1000m) */
+  .nf-depth-gauge[data-floating] .nf-depth-gauge__now > span { color: var(--nf-color-on-surface-variant); }
+  .nf-depth-gauge[data-floating] .nf-depth-gauge__list {
+    flex-direction: column; align-items: flex-end;
+    /* the line the marks sit on */
+    background: linear-gradient(var(--nf-color-outline-variant), var(--nf-color-outline-variant)) no-repeat right calc(var(--nf-depth-gauge-tick) / 2) top 0 / 1px 100%;
+  }
+  .nf-depth-gauge[data-floating] .nf-depth-gauge__link {
+    flex-direction: row; justify-content: flex-end; gap: var(--nf-space-component-m);
+    padding: 0 calc(var(--nf-depth-gauge-tick) + var(--nf-space-component-m)) 0 var(--nf-space-component-m);
+  }
+  .nf-depth-gauge[data-floating] .nf-depth-gauge__link::before {
+    top: 50%; left: auto; right: 0; translate: 0 -50%;
+    width: var(--nf-depth-gauge-tick); height: 2px;
+  }
+  .nf-depth-gauge[data-floating] .nf-depth-gauge__link[aria-current]::before { width: var(--nf-depth-gauge-tick); height: var(--nf-space-component-m); border-radius: var(--nf-shape-corner-full); }
+  /* the current band's depth: shown once, as the depth now above the list (still read in the link) */
+  .nf-depth-gauge[data-floating] .nf-depth-gauge__link[aria-current] .nf-depth-gauge__depth {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  /* the names: hidden (still read) until hover / focus; the current band is marked by its mark and its depth */
+  .nf-depth-gauge[data-floating] .nf-depth-gauge__link:not(:focus-visible) .nf-depth-gauge__label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .nf-depth-gauge[data-floating] .nf-depth-gauge__label {
+    padding: var(--nf-space-component-xs) var(--nf-space-component-m);
+    border-radius: var(--nf-shape-corner-full);
+    background: color-mix(in srgb, var(--nf-color-surface-fill), var(--nf-color-scrim) 40%);
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .nf-depth-gauge[data-floating] .nf-depth-gauge__link:not(:focus-visible):hover .nf-depth-gauge__label {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-depth-gauge[data-floating] { transition: none; }
+}
+:root[data-motion='paused'] .nf-depth-gauge[data-floating] { transition: none; }

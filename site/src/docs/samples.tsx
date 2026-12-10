@@ -107,8 +107,14 @@ const scenes = (id: string) => ({
   whale: (
     <>
       <rect width="320" height="180" fill="var(--nf-color-surface-container-fill)" />
-      <path d="M40 104c0-24 40-42 100-40 50 2 78 16 108 6 6-10 18-18 34-18-6 6-10 14-10 20 10 2 18 8 24 18-16 2-30-2-40-8-30 30-90 44-150 40-40-2-66-6-66-18z" fill="var(--nf-color-secondary-fill)" opacity="0.8" />
-      <circle cx="70" cy="100" r="3" fill="var(--nf-color-surface-container-fill)" />
+      {/* a humpback from the side (the shape of Whale Song's whalePath): long pectoral fin, horizontal flukes, the mouth line cut out */}
+      <path
+        d="M4 44C20 36 50 30 90 28C150 24 200 26 236 32L248 27 256 34C280 38 300 40 320 40L330 39C342 37 352 36 360 37C352 41 342 43 332 43L320 44C300 46 270 50 230 58C200 66 150 70 110 68C70 66 30 60 4 44ZM98 66C130 76 172 86 214 94C182 94 136 86 120 70ZM8 46C30 51 58 55 88 55C58 58 30 55 8 46Z"
+        fillRule="evenodd"
+        transform="translate(22 52) scale(0.78)"
+        fill="var(--nf-color-secondary-fill)"
+        opacity="0.8"
+      />
     </>
   ),
   deep: (

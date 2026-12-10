@@ -17,6 +17,10 @@
     "menu-button-icon-size": {
       "$value": "{dimension.48}",
       "$description": "Width and height of the menu / close button with menuButton=\"icon\" (48 × 48, the icon only). Same as the label button's height."
+    },
+    "ocean-height": {
+      "$value": "{dimension.56}",
+      "$description": "Height of the Ocean bar (Header.ocean)."
     }
   }
 }

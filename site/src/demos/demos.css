@@ -411,20 +411,17 @@
 .ws .nf-section-heading__eyebrow { color: var(--nf-color-tertiary-fill); }
 .ws .demo-section { position: relative; isolation: isolate; padding-block: var(--nf-space-l); }
 
-/* hero: copy at the top, a large whale in the lower band, light fading downward */
+/* hero (Hero ocean: the surface): copy at the bottom, a large whale in the band above it, light fading downward */
 .ws-hero .nf-hero__eyebrow { letter-spacing: var(--nf-letter-spacing-widest); text-transform: uppercase; color: var(--nf-color-tertiary-fill); }
 .ws-hero .nf-hero__lead { max-width: 32em; word-break: auto-phrase; }
-.ws-hero.nf-hero[data-variant] {
-  align-items: flex-start;
-  padding-bottom: calc(var(--nf-space-4xl) + var(--nf-space-l) + var(--nf-space-s));
-}
 .ws-hero .nf-hero__background::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(to bottom, transparent 35%, var(--nf-color-surface-fill));
+  background: linear-gradient(to bottom, transparent 35%, color-mix(in srgb, var(--nf-color-surface-container-low-fill), var(--nf-color-scrim) 8%)); /* into the first band (100m) */
 }
 .ws-hero .nf-hero__effect { mask-image: linear-gradient(to bottom, #000 50%, transparent); }
 .ws-hero-whale {
-  position: absolute; left: 0; right: 0; bottom: var(--nf-space-l); height: var(--nf-space-4xl);
+  /* the swimming band: under the bar, clear of the text at the bottom of the Hero */
+  position: absolute; left: 0; right: 0; top: calc(var(--nf-header-ocean-height) + var(--nf-space-s)); height: calc(var(--nf-space-4xl) * 0.7);
 }
 .ws-hero-whale svg {
   position: absolute; left: 50%; top: 0; height: 100%; width: auto; translate: -50% 0;
@@ -436,13 +433,6 @@
   to { translate: -42% -4%; }
 }
 
-/* page background: one dive (lightness and chroma fall with the scrim mix) */
-.ws .demo-main {
-  background: linear-gradient(to bottom, var(--nf-color-surface-fill), color-mix(in srgb, var(--nf-color-surface-fill), var(--nf-color-scrim) 40%));
-}
-.ws .nf-footer[data-variant='ocean'] {
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--nf-color-surface-fill), var(--nf-color-scrim) 40%), color-mix(in srgb, var(--nf-color-surface-fill), var(--nf-color-scrim) 75%));
-}
 /* upper sections: shafts of light from the surface */
 .ws-numbers::before,
 .ws-listen::before {
@@ -599,55 +589,10 @@
   .ws-research__lead .nf-card__body { flex: 1; justify-content: center; }
 }
 
-/* depth gauge: SP / tablet = a strip under the header (part of it: same surface) with the bar and the depth; pc = gauge at the right edge */
-.ws-depth {
-  position: fixed; inset: var(--nf-header-height) 0 auto 0; z-index: 30; pointer-events: none;
-  height: calc(var(--nf-typescale-label-sm-size) * var(--nf-typescale-label-sm-line-height) + 2px);
-  background: color-mix(in srgb, var(--nf-color-surface-fill) 95%, transparent);
-  backdrop-filter: blur(var(--nf-material-blur));
-}
-.ws-depth > :not(.ws-depth__bar, .ws-depth__bar-value) { display: none; }
-.ws-depth__bar-value {
-  position: absolute; right: var(--nf-grid-margin); top: 0;
-  color: var(--nf-color-on-surface-variant);
-  font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height); font-variant-numeric: tabular-nums;
-}
-.ws-depth__bar {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  display: block; height: 2px;
-  background: linear-gradient(to right, var(--nf-color-primary-fill), var(--nf-color-tertiary-fill));
-  transform: scaleX(var(--ws-depth, 0)); transform-origin: 0 50%;
-}
-
 @media (min-width: 1024px) {
   .ws-number { padding-top: var(--nf-space-xs); }
   .ws-letter__form { margin-top: 0; }
   .ws-spectrogram { height: calc(var(--nf-space-4xl) + var(--nf-space-xl)); }
-  /* 1: keep clear of the depth gauge (its width + its right offset + xs) */
-  .ws-listen__figure { margin-inline-end: calc(var(--nf-space-m) + var(--nf-space-2xs) + var(--nf-space-xs)); }
-  .ws-depth > :not(.ws-depth__bar, .ws-depth__bar-value) { display: revert; }
-  .ws-depth__bar, .ws-depth__bar-value { display: none; }
-  .ws-depth {
-    position: fixed; inset: auto; right: var(--nf-space-2xs); top: 50%; z-index: 30; translate: 0 -50%;
-    height: auto; background: none; backdrop-filter: none;
-    width: var(--nf-space-m);
-    display: flex; flex-direction: column; align-items: center; gap: var(--nf-space-component-m);
-    color: var(--nf-color-on-surface-variant);
-    font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height);
-    font-weight: var(--nf-typescale-label-sm-weight); font-variant-numeric: tabular-nums;
-  }
-  .ws-depth__value { color: var(--nf-color-surface-on-fill); }
-  .ws-depth__value small { margin-left: var(--nf-space-component-xs); font-size: inherit; color: var(--nf-color-on-surface-variant); }
-  .ws-depth__track {
-    position: relative; width: 2px; height: var(--nf-space-4xl);
-    background: linear-gradient(to bottom, var(--nf-color-primary-fill), var(--nf-color-outline-variant));
-  }
-  .ws-depth__thumb {
-    position: absolute; left: 50%; top: calc(var(--ws-depth, 0) * 100%);
-    width: var(--nf-space-3xs); height: var(--nf-space-3xs); translate: -50% -50%;
-    border-radius: var(--nf-shape-corner-full); background: var(--nf-color-tertiary-fill);
-    box-shadow: 0 0 0 var(--nf-space-4xs) color-mix(in srgb, var(--nf-color-tertiary-fill) 24%, transparent);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

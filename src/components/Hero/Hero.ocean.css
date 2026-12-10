@@ -1,0 +1,69 @@
+/*
+ * Hero of the Ocean Theme (Hero.ocean.tsx): the water's surface. One full screen (hero.ocean-height, floor hero.ocean-min-height),
+ * the title at the bottom, a link to dive under it. Shares .nf-hero (layers, eyebrow, lead, actions) with Hero.css.
+ */
+.nf-hero-ocean {
+  box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: max(var(--nf-hero-ocean-height), var(--nf-hero-ocean-min-height));
+  /* room for the Header laid over the top */
+  padding-block: calc(var(--nf-header-ocean-height) + var(--nf-space-l)) var(--nf-space-m);
+}
+/* light from the surface above; the water darkens downward to the ground of the first band (DepthSection at 100m) */
+.nf-hero-ocean:not([data-has-background]) .nf-hero__background {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--nf-color-primary-fill) 14%, transparent), transparent 70%),
+    linear-gradient(
+      to bottom,
+      var(--nf-color-surface-container-fill),
+      var(--nf-color-surface-container-low-fill) 45%,
+      color-mix(in srgb, var(--nf-color-surface-container-low-fill), var(--nf-color-scrim) 8%)
+    );
+}
+/* light shafts along --nf-light-angle, fading with depth */
+.nf-hero-ocean:not([data-has-background]) .nf-hero__background::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    calc(90deg - var(--nf-light-angle)),
+    transparent 0 6%,
+    color-mix(in srgb, var(--nf-color-primary-fill) 5%, transparent) 6% 9%,
+    transparent 9% 15%
+  );
+  mask-image: linear-gradient(to bottom, #000, transparent 70%);
+}
+.nf-hero-ocean .nf-hero__content { width: 100%; }
+.nf-hero-ocean .nf-hero__title {
+  font-size: var(--nf-typescale-display-md-size);
+  line-height: var(--nf-typescale-display-md-line-height);
+  font-weight: var(--nf-typescale-display-md-weight);
+}
+.nf-hero-ocean .nf-hero__lead { max-width: 32em; }
+
+/* dive: a link to the next band, under the text on its left edge */
+.nf-hero-ocean__foot { position: relative; width: 100%; margin-top: var(--nf-space-m); }
+.nf-hero-ocean__dive {
+  display: inline-flex; align-items: center; gap: var(--nf-space-component-s);
+  min-height: 44px;
+  color: var(--nf-color-on-surface-variant); text-decoration: none;
+  border-radius: var(--nf-shape-corner-xs);
+  font-size: var(--nf-typescale-label-lg-size);
+  line-height: var(--nf-typescale-label-lg-line-height);
+  font-weight: var(--nf-typescale-label-lg-weight);
+  letter-spacing: var(--nf-letter-spacing-wide);
+  --nf-icon-weight: var(--nf-typescale-label-lg-weight);
+}
+@media (hover: hover) {
+  .nf-hero-ocean__dive:hover { color: var(--nf-color-surface-on-fill); }
+  .nf-hero-ocean__dive:hover > span { text-decoration: underline; text-underline-offset: 0.2em; }
+}
+.nf-hero-ocean__dive:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+/* the arrow sinks slowly and comes back (ambient); still under reduced motion or the motion pause */
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-motion='paused'])) .nf-hero-ocean__dive > svg {
+    animation: nf-hero-ocean-sink calc(var(--nf-motion-ambient-duration) / 4) var(--nf-motion-swell-easing) infinite alternate;
+  }
+}
+@keyframes nf-hero-ocean-sink {
+  from { translate: 0 calc(var(--nf-space-4xs) * -1); }
+  to { translate: 0 var(--nf-space-4xs); }
+}

@@ -1,0 +1,49 @@
+/*
+ * Footer of the Ocean Theme (Footer.ocean.tsx): the seabed. Two rows from 1280px (logo + links / copyright),
+ * three below it. Shares .nf-footer (type), the links, the wordmark and the bubbles with Footer.css.
+ */
+.nf-footer-ocean {
+  /* the darkest water: about as dark as the deepest band (DepthSection from 1000m), sinking further */
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--nf-color-surface-fill), var(--nf-color-scrim) 60%),
+    color-mix(in srgb, var(--nf-color-surface-fill), var(--nf-color-scrim) 75%)
+  );
+  color: var(--nf-color-surface-on-fill);
+}
+.nf-footer-ocean__inner {
+  display: grid; gap: var(--nf-space-3xs);
+  padding-block: var(--nf-space-s);
+}
+.nf-footer-ocean__links {
+  display: flex; flex-wrap: wrap; gap: 0 var(--nf-space-component-xl);
+  margin: 0; padding: 0; list-style: none;
+}
+.nf-footer-ocean__copyright {
+  margin: 0;
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-sm-size);
+  line-height: var(--nf-typescale-label-sm-line-height);
+}
+/* the last row: the bubbles rise at its end, from the footer's bottom edge, and are clipped at the row's top
+   (they fade out there and never reach the links above) */
+.nf-footer-ocean__base { position: relative; min-height: var(--nf-space-s); }
+.nf-footer-ocean .nf-footer__bubbles {
+  inset-inline-end: 0; bottom: calc(-1 * var(--nf-space-s));
+  height: calc(100% + var(--nf-space-s));
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--nf-space-xs));
+}
+.nf-footer-ocean__base:has(.nf-footer__bubbles) .nf-footer-ocean__copyright { padding-inline-end: calc(var(--nf-space-l) + var(--nf-space-component-m)); }
+/* from 1280px: the logo and the links on one row (the links at the end); below, as SP: the links under the logo */
+@media (min-width: 1280px) {
+  .nf-footer-ocean__inner { grid-template-columns: max-content minmax(0, 1fr); align-items: center; column-gap: var(--nf-space-s); }
+  .nf-footer-ocean__links { justify-content: flex-end; }
+  .nf-footer-ocean__base { grid-column: 1 / -1; }
+}
+/* wordmark: room under the rows for the part of the name that shows (Footer.css) */
+.nf-footer-ocean[data-wordmark] .nf-footer-ocean__inner { padding-bottom: calc(var(--nf-space-s) + var(--_wordmark-size) * 0.6); }
+/* pc, with a floating DepthGauge on the page: the links end on the bands' line (DepthSection gauge-room) */
+@media (min-width: 1024px) {
+  :root:has(.nf-depth-gauge[data-floating]) .nf-footer-ocean { box-sizing: border-box; padding-inline-end: var(--nf-depth-section-gauge-room); }
+}

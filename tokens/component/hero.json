@@ -1,0 +1,14 @@
+{
+  "$description": "Hero dimensions.",
+  "hero": {
+    "$type": "dimension",
+    "ocean-height": {
+      "$value": "100svh",
+      "$description": "Height of the Ocean Hero (Hero.ocean): one full screen."
+    },
+    "ocean-min-height": {
+      "$value": "{dimension.560}",
+      "$description": "Least height of the Ocean Hero."
+    }
+  }
+}

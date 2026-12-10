@@ -1,0 +1,10 @@
+{
+  "$description": "DepthGauge (Ocean): links to the DepthSections, with the current depth.",
+  "depth-gauge": {
+    "$type": "dimension",
+    "tick": {
+      "$value": "{dimension.12}",
+      "$description": "Length of a depth mark beside each link."
+    }
+  }
+}
