@@ -2,8 +2,8 @@
 principles: [2]
 from: [/styles/color, /styles/dimension, /assets/icons]
 aliases: [ページャー, ページネーション]
-revision: 1
-updated: 2026-12-01
+revision: 2
+updated: 2026-12-10
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { PagerSample } from '../../docs/dashboard';
@@ -17,7 +17,8 @@ const [index, setIndex] = useState(0);
 
 <Preview theme="moss" code={code} column>
   <PagerSample caption="既定" />
-  <PagerSample withExtra caption="children：位置（4 / 4）" />
+  <PagerSample caption="最新以外（最新へ が出る）" start={1} />
+  <PagerSample withExtra caption="children：位置" />
 </Preview>
 
 ## 概要
