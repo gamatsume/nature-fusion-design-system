@@ -174,7 +174,7 @@
 /* サブスク「次の請求」: the badge keeps its words (its column grows to them; the name column gives way) */
 #subs td[data-width='fit'] .nf-badge { grid-auto-columns: max-content; }
 
-/* 1024–1279px (three narrow lanes): the monthly share of a yearly plan goes under the price (the table fits its panel) */
-@media (min-width: 1024px) and (max-width: 1279px) {
+/* narrow panels (below 375px, and the three lanes at 1024–1279px): the monthly share of a yearly plan goes under the price (the table fits its panel) */
+@media (max-width: 374px), (min-width: 1024px) and (max-width: 1279px) {
   .kk-sub-per { display: block; margin-inline-start: 0; }
 }
