@@ -362,6 +362,7 @@
   --nf-motion-current-to: 0px 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
   --nf-motion-instant-duration: var(--nf-ref-duration-0);
   --nf-motion-linear-easing: var(--nf-ref-easing-linear);
+  --nf-motion-ambient-duration: 12000ms;
   --nf-rhythm-tight: var(--nf-ref-dimension-12);
   --nf-rhythm-group: var(--nf-ref-dimension-52);
   --nf-rhythm-lead: var(--nf-ref-dimension-84);
@@ -538,6 +539,8 @@
   --nf-toast-peek: var(--nf-ref-dimension-8);
   --nf-toast-beside-min-width: 280px;
   --nf-tooltip-max-width: var(--nf-ref-dimension-220);
+  --nf-utakata-blur: 0.18em;
+  --nf-utakata-drift: 0.25em;
 }
 
 /* Mode: light (default) */
@@ -921,6 +924,7 @@
   --nf-motion-settle-from: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
   --nf-motion-current-duration: var(--nf-ref-duration-200);
   --nf-motion-current-easing: var(--nf-ref-easing-in-out);
+  --nf-motion-ambient-duration: 12000ms;
   --nf-opacity-scrim: 40%;
   --nf-rhythm-tight: var(--nf-ref-dimension-12);
   --nf-rhythm-group: var(--nf-ref-dimension-52);
@@ -1570,6 +1574,7 @@
   --nf-motion-settle-from: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
   --nf-motion-current-duration: var(--nf-ref-duration-200);
   --nf-motion-current-easing: var(--nf-ref-easing-in-out);
+  --nf-motion-ambient-duration: 12000ms;
   --nf-opacity-scrim: 40%;
   --nf-rhythm-tight: var(--nf-ref-dimension-16);
   --nf-rhythm-group: var(--nf-ref-dimension-64);
@@ -2220,6 +2225,7 @@
   --nf-motion-settle-from: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
   --nf-motion-current-duration: var(--nf-ref-duration-150);
   --nf-motion-current-easing: var(--nf-ref-easing-out-friction);
+  --nf-motion-ambient-duration: 12000ms;
   --nf-opacity-scrim: 40%;
   --nf-rhythm-tight: var(--nf-ref-dimension-8);
   --nf-rhythm-group: var(--nf-ref-dimension-24);
@@ -2777,15 +2783,15 @@
   --nf-color-data-fill: var(--nf-ref-color-235-65);
   --nf-color-data-on-fill: var(--nf-ref-color-235-5);
   --nf-color-surface-fill: var(--nf-ref-color-250-5);
-  --nf-color-surface-on-fill: var(--nf-ref-color-250-95);
+  --nf-color-surface-on-fill: var(--nf-ref-color-gray-98);
   --nf-color-surface-container-low-fill: var(--nf-ref-color-250-15);
-  --nf-color-surface-container-low-on-fill: var(--nf-ref-color-250-95);
+  --nf-color-surface-container-low-on-fill: var(--nf-ref-color-gray-98);
   --nf-color-surface-container-fill: var(--nf-ref-color-250-25);
-  --nf-color-surface-container-on-fill: var(--nf-ref-color-250-95);
+  --nf-color-surface-container-on-fill: var(--nf-ref-color-gray-98);
   --nf-color-surface-container-high-fill: var(--nf-ref-color-250-35);
-  --nf-color-surface-container-high-on-fill: var(--nf-ref-color-250-98);
+  --nf-color-surface-container-high-on-fill: var(--nf-ref-color-gray-98);
   --nf-color-surface-overlay-fill: var(--nf-ref-color-250-25);
-  --nf-color-surface-overlay-on-fill: var(--nf-ref-color-250-95);
+  --nf-color-surface-overlay-on-fill: var(--nf-ref-color-gray-98);
   --nf-color-card-fill: var(--nf-ref-color-250-5);
   --nf-color-inverse-surface-fill: var(--nf-ref-color-250-95);
   --nf-color-inverse-surface-on-fill: var(--nf-ref-color-250-15);
@@ -2806,7 +2812,7 @@
   --nf-color-scene-dust: color-mix(in oklab, var(--nf-ref-color-190-85) 75%, transparent);
   --nf-color-scene-leaf: color-mix(in oklab, var(--nf-ref-color-250-5) 70%, transparent);
   --nf-color-scene-earth: var(--nf-ref-color-250-5);
-  --nf-color-scene-glint: var(--nf-ref-color-250-95);
+  --nf-color-scene-glint: var(--nf-ref-color-gray-98);
   --nf-elevation-level1: 1px 4px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
   --nf-elevation-level2: 1px 10px 60px color-mix(in srgb, var(--nf-ref-color-black) 36.4%, transparent);
   --nf-font-feature-heading: "palt";
@@ -2840,6 +2846,7 @@
   --nf-motion-settle-from: 1px 4px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
   --nf-motion-current-duration: var(--nf-ref-duration-400);
   --nf-motion-current-easing: var(--nf-ref-easing-in-out-gentle);
+  --nf-motion-ambient-duration: 15000ms;
   --nf-opacity-scrim: 64%;
   --nf-rhythm-tight: var(--nf-ref-dimension-8);
   --nf-rhythm-group: var(--nf-ref-dimension-52);
@@ -3037,15 +3044,15 @@
     --nf-color-data-fill: var(--nf-ref-color-235-65);
     --nf-color-data-on-fill: var(--nf-ref-color-235-5);
     --nf-color-surface-fill: var(--nf-ref-color-250-5);
-    --nf-color-surface-on-fill: var(--nf-ref-color-250-95);
+    --nf-color-surface-on-fill: var(--nf-ref-color-gray-98);
     --nf-color-surface-container-low-fill: var(--nf-ref-color-250-15);
-    --nf-color-surface-container-low-on-fill: var(--nf-ref-color-250-95);
+    --nf-color-surface-container-low-on-fill: var(--nf-ref-color-gray-98);
     --nf-color-surface-container-fill: var(--nf-ref-color-250-25);
-    --nf-color-surface-container-on-fill: var(--nf-ref-color-250-95);
+    --nf-color-surface-container-on-fill: var(--nf-ref-color-gray-98);
     --nf-color-surface-container-high-fill: var(--nf-ref-color-250-35);
-    --nf-color-surface-container-high-on-fill: var(--nf-ref-color-250-98);
+    --nf-color-surface-container-high-on-fill: var(--nf-ref-color-gray-98);
     --nf-color-surface-overlay-fill: var(--nf-ref-color-250-25);
-    --nf-color-surface-overlay-on-fill: var(--nf-ref-color-250-95);
+    --nf-color-surface-overlay-on-fill: var(--nf-ref-color-gray-98);
     --nf-color-card-fill: var(--nf-ref-color-250-5);
     --nf-color-inverse-surface-fill: var(--nf-ref-color-250-95);
     --nf-color-inverse-surface-on-fill: var(--nf-ref-color-250-15);
@@ -3065,7 +3072,7 @@
     --nf-color-scene-dust: color-mix(in oklab, var(--nf-ref-color-190-85) 75%, transparent);
     --nf-color-scene-leaf: color-mix(in oklab, var(--nf-ref-color-250-5) 70%, transparent);
     --nf-color-scene-earth: var(--nf-ref-color-250-5);
-    --nf-color-scene-glint: var(--nf-ref-color-250-95);
+    --nf-color-scene-glint: var(--nf-ref-color-gray-98);
     --nf-elevation-level1: 1px 4px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
     --nf-elevation-level2: 1px 10px 60px color-mix(in srgb, var(--nf-ref-color-black) 36.4%, transparent);
     --nf-light-intensity: 0.7;

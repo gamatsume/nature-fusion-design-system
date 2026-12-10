@@ -61,6 +61,7 @@
 - [Card](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/card): 1件の内容の要約と詳細へのリンク。
 - [Carousel](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/carousel): 同列の内容を1枚ずつ切り替える。
 - [Reveal](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/reveal): スクロールで現れる。
+- [Utakata](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/utakata): スクロールで語が結び、上へ溶けて消える一文。
 - [Motion Pause Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/motion-pause-toggle): ページの動きの一時停止と保存。
 - [App Header](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/app-header): タイトル・ナビ・ツール群の薄いヘッダー。
 - [Mode Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/mode-toggle): light / dark の切り替えと保存。

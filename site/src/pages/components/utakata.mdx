@@ -1,0 +1,102 @@
+---
+principles: [1, 2]
+from: [/styles/motion, /components/reveal, /themes/ocean]
+aliases: [うたかた, 溶ける文字, スクロールで溶ける, テキストアニメーション]
+revision: 1
+updated: 2026-12-10
+---
+import { PageHeader, Preview, Usage } from '../../docs';
+import { Utakata } from '@nf/components/Utakata';
+
+export const code = `
+<Utakata
+  text="Whales sing across the cold sea, and the song stays after they dive."
+  className="nf-typescale-display-md"
+/>
+
+// stays once formed (no melting away)
+<Utakata text="…" vanish={false} />
+`;
+
+<PageHeader title="Utakata" status="beta" lead="スクロールで語が結び、上へ溶けて消える一文。" />
+
+<Preview code={code} column>
+  <Utakata text="Whales sing across the cold sea, and the song stays after they dive." className="nf-typescale-display-md" style={{ margin: 0 }} />
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={['ページに1つだけの、大きく見せる一文（サイトの言葉・作品の紹介の頭）']}
+  avoid={['本文・説明・操作の文言（代わりに Reveal）', '1ページに2つ以上']}
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Reveal](/components/reveal) | 1回だけ下から現れ、そのまま残る。中身は何でもよい |
+| [Motion Pause Toggle](/components/motion-pause-toggle) | ページの動きを止める操作。止めると Utakata はくっきり表示のまま |
+
+### 根拠
+
+- 読み上げは文全体を1回だけ読む。語に分けた見た目の文字は読ませない。
+- 動きを止めた環境でも文が読めるように、くっきり表示のまま止める。
+
+由来：0.25em ← [Ocean「水面の泡」](/themes/ocean#obs-ocean-foam) → `--nf-utakata-drift`
+
+参考：[WCAG Understanding 2.3.3](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
+
+## 使い方
+
+### 動き
+
+画面での位置を、下端 = 0・上端 = 1 で表す。語ごとに、自分の位置で進む。
+
+| 区間 | 既定 | 見た目 |
+|---|---|---|
+| 結ぶ（`appear`） | 0.05〜0.35 | ぼけた塊どうしが溶け合いながら、文字の形に固まって浮かぶ |
+| 浮かぶ | 0.35〜0.68 | くっきり止まる |
+| 消える（`vanish`） | 0.68〜0.95 | また溶けて、上へ消える。`false` = 消えない |
+
+- 同じ行では、左の語が少し先に動く（`stagger`）。
+- ぼけている間だけ、隣の語の輪郭をつなぐ SVG フィルターをかける。
+
+### 止めたとき
+
+動きを減らす設定、ページの動きを止める操作（`<html data-motion="paused">`）、祖先の `data-motion="paused"`、JavaScript なし = くっきり表示のまま止まる。
+
+<Preview column>
+  <div data-motion="paused">
+    <Utakata text="Whales sing across the cold sea, and the song stays after they dive." className="nf-typescale-display-md" style={{ margin: 0 }} />
+  </div>
+</Preview>
+
+### 文字
+
+大きさと太さは置く側が決める（`display-xl` などの大きな文字に向く）。
+
+日本語の文（空白なし）は、`Intl.Segmenter` で語に分ける。句読点は前の語に付ける。
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `text` | `string` | — | 一文。英語は空白で、日本語は語で分ける |
+| `as` | `ElementType` | `p` | 要素 |
+| `blur` | `number` | `--nf-utakata-blur`（0.18em） | いちばん強いぼけ（文字の大きさに対する割合） |
+| `drift` | `number` | `--nf-utakata-drift`（0.25em） | 結ぶとき・消えるときに浮く距離（文字の大きさに対する割合） |
+| `appear` | `[number, number]` | `[0.05, 0.35]` | 結ぶ区間（画面の下端 = 0・上端 = 1） |
+| `vanish` | `[number, number] \| false` | `[0.68, 0.95]` | 消える区間。`false` = 消えない |
+| `stagger` | `number` | `0.08` | 行の左端の語が右端の語より先に進む量（画面の高さに対する割合） |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 読み上げ | 文全体を視覚的に隠して置き、語の要素は `aria-hidden` | 1.3.1 |
+| 動き | `prefers-reduced-motion: reduce`・`data-motion="paused"`（html か祖先）で止め、くっきり表示 | 2.3.3 |
+| 文字のコントラスト | ぼけの途中の語は薄いが `aria-hidden`。読む文は隠した全文と、止まったときのくっきりした語 | 1.4.3 |
+| 自動の動き | 動きはスクロールにだけ連動し、自動で動き続けない | 2.2.2 |

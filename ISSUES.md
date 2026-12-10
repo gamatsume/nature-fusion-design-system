@@ -39,6 +39,7 @@ FB ラリーの積み残し（上限打ち切り・未対応の提案）。解�
 
 | ID | 対象 | 段・規則 | 根拠（測った値・ファイル:行・URL） | 理由 | 回 |
 |---|---|---|---|---|---|
+| S-FOOT-01 | Footer の `wordmark`（沈めた名前） | 反射・グラデーションの文字 | `src/components/Footer/Footer.css` の `.nf-footer__wordmark`（`background-clip: text` の linear-gradient） | 沈めた名前は、上ほど見えて下は地に溶ける色の移りで「底に沈む」を表す。単色では、底で切れた文字が置いた板に見える。飾り（aria-hidden）で読む文字ではない | 1 |
 
 ## オーナー判断待ち
 

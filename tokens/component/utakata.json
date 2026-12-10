@@ -1,0 +1,14 @@
+{
+  "$description": "Utakata (a sentence that forms out of a blur and melts away on scroll). Shares of the font size, in em. Utakata's blur / drift props override them.",
+  "utakata": {
+    "$type": "dimension",
+    "blur": {
+      "$value": "0.18em",
+      "$description": "Largest blur of a word: blurred words touch and join (the goo filter), like foam gathering on the water."
+    },
+    "drift": {
+      "$value": "0.25em",
+      "$description": "How far a word rises while it forms and while it melts away: a bubble rising to the surface."
+    }
+  }
+}

@@ -33,6 +33,10 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
 
     <NoteItem id="obs-ocean-mass">クジラの群れは大きな塊のまま、ゆっくり進む。長く潜ったあとで、続けて浮上する。</NoteItem>
 
+    <NoteItem id="obs-ocean-whitecap">暗い海で、波頭の泡は青みのない白に見える。まわりの水が青いほど、その白が際立つ。</NoteItem>
+
+    <NoteItem id="obs-ocean-foam">水面の泡は、ぼやけた塊が寄り合って形を結び、しばらく浮かんでから、崩れて上へ消える。</NoteItem>
+
     <NoteItem id="obs-ocean-shape">クジラの背や波に洗われた岩は、大きな曲線で角がない。</NoteItem>
   </NoteObservation>
   <NoteWords>
@@ -44,10 +48,13 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
 
     余白 = 塊の中は詰め、塊と塊の間は長く空ける。海の深さは見る窓の幅で変わらないので、いちばん長い間（節どうし）は SP でも縮みを小さくする。
 
+    文字の色 = 地の文字は波頭のように青みのない白。弱い文字だけが海の青を帯び、色みでも強弱を分ける。
+
     選択の塗り = 水位のように底から満ちる。
   </NoteWords>
   <NoteValues>
     - [`--nf-color-primary-fill`](#color) = 235-85、[`--nf-color-surface-fill`](#color) = 250-5（冷たい青の色相）。Mode = dark のみ
+    - [`--nf-color-surface-on-fill`](#color) = gray-98（青みのない白。`surface-container-*`・`surface-overlay` の文字も）、[`--nf-color-on-surface-variant`](#color) = 250-75（海の青のまま）
     - [`--nf-light-angle`](#light) = 8deg（ほぼ真上から。Base 27deg）、[`--nf-light-softness`](#light) = 1.5（Base 1）
     - [`swell`](#motion) = 600ms・`out-gentle`・24px（Base 250ms・`out`・16px）
     - [`surface`](#motion) = 400ms・`spring-buoyant`（スプリングの近似：16% 行き過ぎて、沈んで戻る。[Motion](/styles/motion#スプリングの近似)）
@@ -66,6 +73,8 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
     - 塊の間：`3xl` = 168 → 212px（Base 136 → 168px）
     - [`--nf-rhythm-section`](#rhythm) = SP `3xl` 168px・tablet 以上 `4xl` 220px（Base は pc 未満で `3xl`）
     - 夜の海の光 → [Noctiluca](/effects/noctiluca)
+    - [`--nf-motion-ambient-duration`](#motion) = 15s（Base 12s）
+    - 浮かんで消える泡 → [Utakata](/components/utakata)：`--nf-utakata-drift` = 0.25em・`--nf-utakata-blur` = 0.18em
   </NoteValues>
 </ObservationNote>
 

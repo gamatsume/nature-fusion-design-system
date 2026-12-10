@@ -92,6 +92,22 @@
   min-height: var(--nf-header-menu-button-icon-size);
 }
 
+/* menuButtonVariant: plain = no line or fill (the state layer above only); tonal = a light fill, the state layer on top */
+:is(.nf-header__menu-button, .nf-header__close):is([data-look='plain'], [data-look='tonal']) { border-color: transparent; }
+:is(.nf-header__menu-button, .nf-header__close)[data-look='tonal'] { background: color-mix(in srgb, currentColor 8%, transparent); }
+@media (hover: hover) {
+  :is(.nf-header__menu-button, .nf-header__close)[data-look='tonal']:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+}
+:is(.nf-header__menu-button, .nf-header__close)[data-look='tonal']:active { background: color-mix(in srgb, currentColor 20%, transparent); }
+/* no line around it: the icon alone marks the button, at the standalone size (size.icon-l; Moss 20px) */
+:is(.nf-header__menu-button, .nf-header__close)[data-icon]:is([data-look='plain'], [data-look='tonal']) > svg {
+  width: var(--nf-size-icon-l); height: var(--nf-size-icon-l);
+}
+/* plain + icon: the icon's edge on the content edge (the 48px target reaches past it) */
+:is(.nf-header__menu-button, .nf-header__close)[data-icon][data-look='plain']:not([data-spot]) {
+  margin-inline-end: calc((var(--nf-size-icon-l) - var(--nf-header-menu-button-icon-size)) / 2);
+}
+
 @media (min-width: 1024px) {
   .nf-header__nav { display: block; }
   .nf-header:not([data-menu='always']):not([data-folded]) .nf-header__menu-button { display: none; }

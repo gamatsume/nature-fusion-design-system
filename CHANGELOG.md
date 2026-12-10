@@ -13,6 +13,19 @@
 
 ## Unreleased
 
+### 追加
+- Utakata：スクロールに合わせて、語がぼけた塊から結び、上へ溶けて消える一文（[Utakata](/components/utakata)）
+  - `blur`・`drift`（既定 = トークン `--nf-utakata-blur` 0.18em・`--nf-utakata-drift` 0.25em）、`appear`・`vanish`（`false` = 消えない）・`stagger`
+  - 動きを減らす設定・ページの動きを止める操作・JavaScript なし：くっきり表示のまま止まる
+- Header の `menuButtonVariant`（`outlined`・`plain`・`tonal`）と `menuClassName`（ドロワー・全画面のメニューのクラス）。ボタンの文字の span にクラス `nf-header__menu-label` を付けた
+- Footer の `compactLayout`（`columns`・`stack`）・`density`（`default`・`airy`）・`wordmark`・`ambient`（`none`・`bubbles`）
+- `--nf-motion-ambient-duration`：ゆっくり繰り返す背景の動きの1周（Base 12s・Ocean 15s）
+
+### 変更
+- Ocean の地の文字色を、青みのない白（gray-98）にした（[Ocean「波頭の泡」](/themes/ocean#obs-ocean-whitecap)）
+  - `--nf-color-surface-on-fill`・`surface-container-low`・`surface-container`・`surface-container-high`・`surface-overlay` の `on-fill`：250-95（`surface-container-high` は 250-98）→ gray-98
+  - `on-surface-variant` は 250-75 のまま。強い文字は白、弱い文字は海の青
+
 ## 0.3.0 - 2026-12-10
 
 ### 追加

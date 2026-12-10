@@ -20,6 +20,9 @@ export type HeaderMenu = 'responsive' | 'always';
 /** label = icon + menuLabel. icon = the icon only (48 × 48px, corners from shape.menu-button, named by menuLabel / closeLabel). */
 export type HeaderMenuButton = 'label' | 'icon';
 
+/** outlined = a line around it. plain = no line or fill; only the state layer on hover / press. tonal = a light fill of the text color. */
+export type HeaderMenuButtonVariant = 'outlined' | 'plain' | 'tonal';
+
 declare module '../../themes/defineTheme' {
   interface ThemeComponentVariants {
     Header: HeaderVariant;
@@ -39,6 +42,8 @@ export interface HeaderProps {
   menu?: HeaderMenu;
   /** Menu and close buttons: icon + label, or the icon only. Default: label. */
   menuButton?: HeaderMenuButton;
+  /** Line and fill of the menu and close buttons. plain + icon: the icon lines up with the content edge. Default: outlined. */
+  menuButtonVariant?: HeaderMenuButtonVariant;
   /** Extra controls at the end of the bar (search, language). */
   actions?: ReactNode;
   /** Controls at the end of the drawer / full-screen menu, e.g. a CTA button. Activating one closes the menu. */
@@ -50,6 +55,8 @@ export interface HeaderProps {
   /** Label of the close button (drawer and full-screen menu). Default: 閉じる. */
   closeLabel?: string;
   className?: string;
+  /** Class on the drawer / full-screen menu. It opens in a portal outside the header, so the header's className does not reach it. */
+  menuClassName?: string;
 }
 
 const PC_QUERY = `(min-width: ${breakpoints.pc})`;
@@ -63,6 +70,7 @@ export function Header({
   navigation,
   menu = 'responsive',
   menuButton = 'label',
+  menuButtonVariant = 'outlined',
   actions,
   drawerActions,
   skipTo,
@@ -70,13 +78,17 @@ export function Header({
   menuLabel = 'メニュー',
   closeLabel = '閉じる',
   className,
+  menuClassName,
 }: HeaderProps) {
   const resolved = useThemeVariant('Header', variant, 'standard');
   const always = menu === 'always';
   const iconOnly = menuButton === 'icon';
   // icon only: the label becomes the accessible name
-  const menuButtonProps = iconOnly ? { 'data-icon': '', 'aria-label': menuLabel } : {};
-  const closeButtonProps = iconOnly ? { 'data-icon': '', 'aria-label': closeLabel } : {};
+  const look = menuButtonVariant === 'outlined' ? undefined : menuButtonVariant;
+  // no line around an icon-only button: drawn on the 24 grid, shown at size.icon-l (Header.css)
+  const iconSize = iconOnly && look ? 24 : 20;
+  const menuButtonProps = { 'data-look': look, ...(iconOnly ? { 'data-icon': '', 'aria-label': menuLabel } : {}) };
+  const closeButtonProps = { 'data-look': look, ...(iconOnly ? { 'data-icon': '', 'aria-label': closeLabel } : {}) };
   const [open, setOpen] = useState(false);
   // the portal leaves a scoped theme (<NatureTheme scope="element">): carry its theme / mode over
   const { anchor, read, portalProps } = usePortalScope(open);
@@ -201,13 +213,13 @@ export function Header({
         {navigation && (
           <Dialog.Root open={open} onOpenChange={onOpenChange}>
             <Dialog.Trigger ref={triggerRef} className="nf-header__menu-button" {...menuButtonProps}>
-              <MenuIcon size={20} />
-              {!iconOnly && <span>{menuLabel}</span>}
+              <MenuIcon size={iconSize} />
+              {!iconOnly && <span className="nf-header__menu-label">{menuLabel}</span>}
             </Dialog.Trigger>
             {anchor}
             <Dialog.Portal {...portalProps}>
               {always ? (
-                <Dialog.Popup className="nf-header__menu" data-variant={resolved}>
+                <Dialog.Popup className={cx('nf-header__menu', menuClassName)} data-variant={resolved}>
                   <div className="nf-container nf-header__menu-head">
                     <Dialog.Title className="nf-header__menu-title">{menuLabel}</Dialog.Title>
                     <Dialog.Close
@@ -216,8 +228,8 @@ export function Header({
                       data-spot={spot ? '' : undefined}
                       style={spot ? ({ '--_spot-top': `${spot.top}px`, '--_spot-left': `${spot.left}px` } as CSSProperties) : undefined}
                     >
-                      <CloseIcon size={20} />
-                      {!iconOnly && <span>{closeLabel}</span>}
+                      <CloseIcon size={iconSize} />
+                      {!iconOnly && <span className="nf-header__menu-label">{closeLabel}</span>}
                     </Dialog.Close>
                   </div>
                   <div className="nf-container nf-header__menu-body">
@@ -228,12 +240,12 @@ export function Header({
               ) : (
                 <>
                   <Dialog.Backdrop className="nf-header__backdrop" />
-                  <Dialog.Popup className="nf-header__drawer" data-variant={resolved} finalFocus={finalFocus}>
+                  <Dialog.Popup className={cx('nf-header__drawer', menuClassName)} data-variant={resolved} finalFocus={finalFocus}>
                     <div className="nf-header__drawer-head">
                       <Dialog.Title className="nf-header__drawer-title">{menuLabel}</Dialog.Title>
                       <Dialog.Close className="nf-header__close" {...closeButtonProps}>
-                        <CloseIcon size={20} />
-                        {!iconOnly && <span>{closeLabel}</span>}
+                        <CloseIcon size={iconSize} />
+                        {!iconOnly && <span className="nf-header__menu-label">{closeLabel}</span>}
                       </Dialog.Close>
                     </div>
                     <NavigationPlacementContext.Provider value={placement}>{navigation}</NavigationPlacementContext.Provider>

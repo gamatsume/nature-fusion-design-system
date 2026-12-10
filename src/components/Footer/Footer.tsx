@@ -1,10 +1,21 @@
-import { cloneElement, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, useLayoutEffect, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
 import './Footer.css';
 
 /** standard = container surface. ocean = deep seabed with a wave edge. */
 export type FooterVariant = 'standard' | 'ocean';
+
+/** Below 768px: columns = the link groups side by side as they fit (two at 390px). stack = one column. */
+export type FooterCompactLayout = 'columns' | 'stack';
+
+/** default = the usual spacing. airy = one step more inside and between the groups. */
+export type FooterDensity = 'default' | 'airy';
+
+/** none = still. bubbles = three outlined bubbles rise slowly at the end (motion.ambient); stopped under reduced motion or the page's motion pause. */
+export type FooterAmbient = 'none' | 'bubbles';
+
+const useIsoLayoutEffect = typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
 declare module '../../themes/defineTheme' {
   interface ThemeComponentVariants {
@@ -36,6 +47,14 @@ export interface FooterProps {
   navigationLabel?: string;
   /** e.g. "© 2026 Example". */
   copyright?: ReactNode;
+  /** Link groups below 768px. Default: columns. */
+  compactLayout?: FooterCompactLayout;
+  /** Default: default. */
+  density?: FooterDensity;
+  /** A large, faint name sunk to the bottom, cut by the bottom and end edges. true = the logo's text. Not read aloud. */
+  wordmark?: ReactNode | boolean;
+  /** Slow decoration in the background. Default: none. */
+  ambient?: FooterAmbient;
   className?: string;
 }
 
@@ -53,10 +72,35 @@ const FooterAnchor = ({ link }: { link: FooterLink }) => {
 };
 
 /** Site footer: logo, link groups, copyright. */
-export function Footer({ variant, logo, description, groups, navigationLabel = 'フッター', copyright, className }: FooterProps) {
+export function Footer({
+  variant,
+  logo,
+  description,
+  groups,
+  navigationLabel = 'フッター',
+  copyright,
+  compactLayout = 'columns',
+  density = 'default',
+  wordmark,
+  ambient = 'none',
+  className,
+}: FooterProps) {
   const resolved = useThemeVariant('Footer', variant, 'standard');
+  // wordmark={true}: the logo's text, read once it is rendered
+  const logoRef = useRef<HTMLDivElement>(null);
+  const [logoText, setLogoText] = useState('');
+  useIsoLayoutEffect(() => {
+    if (wordmark === true) setLogoText(logoRef.current?.textContent?.trim() ?? '');
+  }, [wordmark, logo]);
+  const mark = wordmark === true ? logoText : wordmark === false ? null : wordmark;
   return (
-    <footer className={cx('nf-footer', className)} data-variant={resolved}>
+    <footer
+      className={cx('nf-footer', className)}
+      data-variant={resolved}
+      data-compact={compactLayout === 'stack' ? 'stack' : undefined}
+      data-density={density === 'airy' ? 'airy' : undefined}
+      data-wordmark={mark ? '' : undefined}
+    >
       {resolved === 'ocean' && (
         <svg className="nf-footer__wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path d="M0 24C180 4 360 4 540 22S900 44 1080 26 1350 6 1440 18" vectorEffect="non-scaling-stroke" />
@@ -65,7 +109,11 @@ export function Footer({ variant, logo, description, groups, navigationLabel = '
       <div className="nf-container nf-footer__inner">
         {(logo || description) && (
           <div className="nf-footer__brand">
-            {logo && <div className="nf-footer__logo">{logo}</div>}
+            {logo && (
+              <div ref={logoRef} className="nf-footer__logo">
+                {logo}
+              </div>
+            )}
             {description && <p className="nf-footer__description">{description}</p>}
           </div>
         )}
@@ -87,6 +135,18 @@ export function Footer({ variant, logo, description, groups, navigationLabel = '
         )}
         {copyright && <p className="nf-footer__copyright">{copyright}</p>}
       </div>
+      {mark && (
+        <span className="nf-footer__wordmark" aria-hidden="true">
+          {mark}
+        </span>
+      )}
+      {ambient === 'bubbles' && (
+        <span className="nf-footer__bubbles" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+      )}
     </footer>
   );
 }

@@ -116,5 +116,11 @@
     "easing": {
       "$value": "{easing.linear}"
     }
+  },
+  "motion-ambient": {
+    "$description": "Slow background motion that loops (bubbles rising, light drifting): one cycle. Stopped, not shortened, under prefers-reduced-motion or the page's motion pause.",
+    "duration": {
+      "$value": "12000ms"
+    }
   }
 }

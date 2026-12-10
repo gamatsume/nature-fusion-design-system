@@ -17,6 +17,7 @@ const ALLOW = {
   'src/components/Chart/Chart.css': { kind: 'Chart', stroke: true },
   'src/components/Footer/Footer.tsx': { kind: '装飾（Footer の波）', svg: 1 },
   'src/components/Footer/Footer.css': { kind: '装飾（Footer の波）', stroke: true },
+  'src/components/Utakata/Utakata.tsx': { kind: 'フィルターの定義（Utakata の溶け合い）', svg: 1 },
   'src/components/Card/Card.stories.tsx': { kind: 'デモの絵', svg: 1 },
   'src/components/Hero/Hero.stories.tsx': { kind: 'デモの絵', svg: 1 },
   'src/components/Media/Media.stories.tsx': { kind: 'デモの絵', svg: 1 },

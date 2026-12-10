@@ -2,8 +2,8 @@
 principles: [2]
 from: [/styles/motion, /styles/dimension, /assets/icons]
 aliases: [ヘッダー, グローバルナビ, ハンバーガーメニュー]
-revision: 3
-updated: 2026-12-06
+revision: 4
+updated: 2026-12-10
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { SampleHeader, SampleHero, navItems } from '../../docs/samples';
@@ -82,6 +82,16 @@ export const iconAlwaysCode = `
 <Header
   menu="always"
   menuButton="icon"
+  logo={<a href="/">Whale Song</a>}
+  navigation={<Navigation items={…} />}
+/>
+`;
+
+export const plainCode = `
+<Header
+  menu="always"
+  menuButton="icon"
+  menuButtonVariant="plain"
   logo={<a href="/">Whale Song</a>}
   navigation={<Navigation items={…} />}
 />
@@ -206,6 +216,40 @@ const row = {
   <SampleHero />
 </Preview>
 
+#### 線と塗り
+
+| `menuButtonVariant` | 見た目 | hover・押したとき |
+|---|---|---|
+| `outlined` | 線で囲む（既定） | hover 8%・押した 12% |
+| `plain` | 線も塗りもない | `outlined` と同じ |
+| `tonal` | 文字の色を 8% 敷く | hover 16%・押した 20%（敷いた 8% を含む） |
+
+`icon` と `plain`・`tonal` を組むと、アイコンは単独の大きさ（`--nf-size-icon-l` = Base 24px・Moss 20px）になる。押せる範囲は 48 × 48px のまま。
+
+`plain` の `icon` は、アイコンの端を内容の端にそろえる。押せる範囲は、その外にはみ出す。
+
+<Preview flush code={plainCode}>
+  <Header
+    menu="always"
+    menuButton="icon"
+    menuButtonVariant="plain"
+    logo={<a href="#ws-top">Whale Song</a>}
+    navigation={<Navigation items={whaleItems} aria-label="メイン（線のない見本）" />}
+  />
+  <SampleHero />
+</Preview>
+
+<Preview flush>
+  <Header
+    menu="always"
+    menuButton="icon"
+    menuButtonVariant="tonal"
+    logo={<a href="#ws-top">Whale Song</a>}
+    navigation={<Navigation items={whaleItems} aria-label="メイン（塗りの見本）" />}
+  />
+  <SampleHero />
+</Preview>
+
 ### レイアウト
 
 <div className="doc-tables">
@@ -250,6 +294,8 @@ const row = {
 | `navigation` | `ReactElement<NavigationProps>` | — | `<Navigation>` |
 | `menu` | `'responsive' \| 'always'` | `responsive` | ナビの置き場所（[メニュー](#メニュー)） |
 | `menuButton` | `'label' \| 'icon'` | `label` | メニュー・閉じるボタンの見た目（[メニューボタン](#メニューボタン)） |
+| `menuButtonVariant` | `'outlined' \| 'plain' \| 'tonal'` | `outlined` | メニュー・閉じるボタンの線と塗り（[線と塗り](#線と塗り)） |
+| `menuClassName` | `string` | — | ドロワー・全画面のメニューに付けるクラス（portal に出るので `className` は届かない） |
 | `actions` | `ReactNode` | — | バーの右端（検索・言語） |
 | `drawerActions` | `ReactNode` | — | ドロワー・全画面のメニューの末尾。操作するとメニューが閉じる |
 | `skipTo` | `string` | — | スキップリンクの飛び先（`#main`） |

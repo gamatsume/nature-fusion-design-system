@@ -3,7 +3,7 @@ import { ThemeEffect, usePointerFollow } from '@nf/effects';
 import { Button } from '@nf/components/Button';
 import { Card, type CardVariant } from '@nf/components/Card';
 import { Carousel } from '@nf/components/Carousel';
-import { Footer, type FooterVariant } from '@nf/components/Footer';
+import { Footer, type FooterProps, type FooterVariant } from '@nf/components/Footer';
 import { Header, type HeaderVariant } from '@nf/components/Header';
 import { Hero, type HeroVariant } from '@nf/components/Hero';
 import { Navigation } from '@nf/components/Navigation';
@@ -73,9 +73,14 @@ export function SampleHero({ variant, effect, words = 'ocean' }: { variant?: Her
   );
 }
 
-export function SampleFooter({ variant, navigationLabel }: { variant?: FooterVariant; navigationLabel?: string }) {
+export function SampleFooter({
+  variant,
+  navigationLabel,
+  ...more
+}: { variant?: FooterVariant; navigationLabel?: string } & Pick<FooterProps, 'compactLayout' | 'density' | 'wordmark' | 'ambient'>) {
   return (
     <Footer
+      {...more}
       variant={variant}
       navigationLabel={navigationLabel}
       logo={<a href="#sample-home">Nature Fusion</a>}

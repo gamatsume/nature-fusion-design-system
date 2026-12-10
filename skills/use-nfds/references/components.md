@@ -37,6 +37,7 @@ import = `import { … } from '@nature-fusion/design-system'`。CSS = `import '@
 | [Card](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/card) | `Card` | 1件の内容の要約と詳細へのリンク。 | 記事・事例・商品の一覧 | 1件だけの強調（代わりに Hero・本文） |
 | [Carousel](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/carousel) | `Carousel` | 同列の内容を1枚ずつ切り替える。 | 画像中心の事例・お知らせを少数（3〜6枚）見せる | すべて読ませたい内容（一覧・Card を並べる） / 重要な情報を2枚目以降に置く |
 | [Reveal](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/reveal) | `Reveal` | スクロールで現れる。 | 節・カードの最初の表示 | 操作の結果の表示（その場で出す） / ページ冒頭（最初から見えている内容） |
+| [Utakata](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/utakata) | `Utakata` | スクロールで語が結び、上へ溶けて消える一文。 | ページに1つだけの、大きく見せる一文（サイトの言葉・作品の紹介の頭） | 本文・説明・操作の文言（代わりに Reveal） / 1ページに2つ以上 |
 | [Motion Pause Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/motion-pause-toggle) | `MotionPreference`・`MotionPauseToggle`・`MOTION_ATTRIBUTE`・`MOTION_PAUSED` | ページの動きの一時停止と保存。 | Effect・ループのアニメーションを置くページのヘッダー・表示の設定 | 動画・音声の再生（それぞれの再生ボタン） / Mode・Theme の切り替え |
 
 ## ダッシュボード用（Moss と組む）

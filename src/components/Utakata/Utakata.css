@@ -1,0 +1,12 @@
+/* Utakata: the words move (Utakata.tsx sets filter / opacity / transform per word); the sentence is read aloud once from
+   the visually hidden copy. Text size and weight come from the page (a display typescale suits it). */
+.nf-utakata { position: relative; overflow-wrap: normal; }
+.nf-utakata__text {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+/* the gap between words is tight, so melted words touch and join. Words cut from text without spaces (Japanese): none */
+.nf-utakata__words { display: flex; flex-wrap: wrap; column-gap: 0.25em; }
+.nf-utakata__words[data-split='word'] { column-gap: 0; }
+.nf-utakata__word { display: inline-block; will-change: filter, transform, opacity; }
+.nf-utakata__defs { position: absolute; }

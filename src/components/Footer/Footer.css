@@ -87,3 +87,78 @@
   .nf-footer__link { min-height: 44px; min-width: 44px; }
   .nf-footer__logo a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* density="airy": one step more inside and between the groups */
+.nf-footer[data-density='airy'] .nf-footer__inner { gap: var(--nf-space-m); padding-block: var(--nf-space-l) var(--nf-space-m); }
+.nf-footer[data-density='airy'] .nf-footer__nav { gap: var(--nf-space-s); }
+.nf-footer[data-density='airy'] .nf-footer__group-title { margin-bottom: var(--nf-space-3xs); }
+.nf-footer[data-density='airy'] .nf-footer__copyright { padding-top: var(--nf-space-s); }
+
+/* compactLayout="stack": one column below 768px (auto-fit makes two at 390px) */
+@media (max-width: 767px) {
+  .nf-footer[data-compact='stack'] .nf-footer__nav { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* wordmark: the name, large and faint, sunk to the bottom; the bottom and end edges cut it. Not read aloud */
+.nf-footer[data-wordmark] {
+  overflow: clip;
+  container-type: inline-size;
+  --_wordmark-size: clamp(var(--nf-typescale-display-xl-size), 15cqi, calc(var(--nf-typescale-display-xl-size) * 2.5));
+}
+@media (max-width: 767px) {
+  .nf-footer[data-wordmark] { --_wordmark-size: max(var(--nf-typescale-display-xl-size), 27cqi); }
+}
+/* room under the content for the part of the name that shows */
+.nf-footer[data-wordmark] .nf-footer__inner { padding-bottom: calc(var(--nf-space-m) + var(--_wordmark-size) * 0.6); }
+.nf-footer__wordmark,
+.nf-footer__bubbles { position: absolute; pointer-events: none; user-select: none; }
+.nf-footer__wordmark {
+  inset-inline-start: var(--nf-grid-margin); bottom: 0;
+  /* the first letter's side bearing: its stem on the content edge */
+  margin-inline-start: -0.06em;
+  font-size: var(--_wordmark-size); line-height: 1;
+  font-weight: var(--nf-font-weight-bold);
+  letter-spacing: var(--nf-letter-spacing-tight);
+  white-space: nowrap;
+  /* clearer at the top, gone into the ground at the bottom */
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--nf-color-on-surface-variant) 22%, transparent), transparent 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  translate: 0 24%;
+}
+
+/* ambient="bubbles": three outlined bubbles rise at the end. Still (part way up) under reduced motion or the motion pause */
+.nf-footer__bubbles {
+  inset-inline-end: var(--nf-grid-margin); bottom: 0;
+  width: var(--nf-space-l); height: 70%;
+  /* the rise (cqb) is this box's height */
+  container-type: size;
+}
+.nf-footer__bubbles > span {
+  position: absolute; bottom: 0;
+  border-radius: var(--nf-shape-corner-full);
+  border: var(--nf-size-line-rule) solid color-mix(in srgb, var(--nf-color-on-surface-variant) 50%, transparent);
+  background: radial-gradient(circle at 32% 30%, color-mix(in srgb, currentColor 35%, transparent), transparent 45%);
+}
+.nf-footer__bubbles > span:nth-child(1) { inset-inline-end: 10%; bottom: 18%; width: var(--nf-space-xs); height: var(--nf-space-xs); }
+.nf-footer__bubbles > span:nth-child(2) { inset-inline-end: 55%; bottom: 52%; width: var(--nf-space-2xs); height: var(--nf-space-2xs); }
+.nf-footer__bubbles > span:nth-child(3) { inset-inline-end: 25%; bottom: 80%; width: var(--nf-space-3xs); height: var(--nf-space-3xs); }
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-motion='paused'])) .nf-footer__bubbles > span {
+    bottom: 0; opacity: 0;
+    animation: nf-footer-bubble var(--nf-motion-ambient-duration) var(--nf-motion-linear-easing) infinite;
+  }
+  /* each bubble on its own cycle (5/4 and 5/6 of ambient), started part way through */
+  :where(:root:not([data-motion='paused'])) .nf-footer__bubbles > span:nth-child(2) {
+    animation-duration: calc(var(--nf-motion-ambient-duration) * 1.25); animation-delay: calc(var(--nf-motion-ambient-duration) * -0.5);
+  }
+  :where(:root:not([data-motion='paused'])) .nf-footer__bubbles > span:nth-child(3) {
+    animation-duration: calc(var(--nf-motion-ambient-duration) * 0.83); animation-delay: calc(var(--nf-motion-ambient-duration) * -0.25);
+  }
+}
+@keyframes nf-footer-bubble {
+  0% { opacity: 0; translate: 0 0; }
+  15% { opacity: 1; }
+  50% { translate: calc(var(--nf-space-3xs) * -1) -50cqb; }
+  85% { opacity: 0.8; }
+  100% { opacity: 0; translate: var(--nf-space-4xs) -100cqb; }
+}

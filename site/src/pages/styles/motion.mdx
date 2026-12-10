@@ -273,7 +273,7 @@ const open = (id: string) => startViewTransition(() => flushSync(() => setOpenId
 | 短い操作（5つの名前・出入り） | 移動距離 0、100ms（`current` は 0ms） | そのまま |
 | 遷移のパターン（ページ遷移・カード → 詳細・アンカーのスクロール・着地の強調） | なし（すぐに切り替え・すぐに移動） | なし |
 | 振り付けの時差 | 0 | そのまま |
-| 表現的な動き・自動で続く動き（Effect・intro・Reveal） | 止まる | 止まる |
+| 表現的な動き・自動で続く動き（Effect・intro・Reveal・Utakata・背景の動き） | 止まる | 止まる |
 
 ## 使い方
 
@@ -304,6 +304,12 @@ const open = (id: string) => startViewTransition(() => flushSync(() => setOpenId
 | `--nf-motion-{name}-easing` | 緩急 |
 | `--nf-motion-{name}-distance` | 移動距離 |
 | `--nf-motion-{name}-from` / `-to` | 始点 / 終点の影（box-shadow） |
+
+### 背景の動き
+
+| CSS 変数 | 値 | 定義 |
+|---|---|---|
+| `--nf-motion-ambient-duration` | Base 12s・Ocean 15s | ゆっくり繰り返す背景の動きの1周（[Footer の泡](/components/footer#沈めた名前と泡)）。動きを減らす設定と一時停止で止まる |
 
 ## Primitive（参照元）
 
