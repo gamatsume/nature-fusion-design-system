@@ -18,7 +18,7 @@ const VEIL = 0.5;
 /** Blur: the image drawn at 1 / this size, then stretched back. */
 const SHRINK = 16;
 const DROPS = 220;
-/** Dark mode: fewer, dimmer drops (bright dots on a dark veil read as snow or stars). */
+/** Dark mode: fewer, dimmer drops. */
 const DROPS_DARK = 70;
 const DROP_ALPHA = { light: [0.08, 0.3], dark: [0.04, 0.12] } as const;
 /** The trail stays clear this long after the last stroke (ms). */

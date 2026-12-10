@@ -33,13 +33,13 @@
   - `'kumorigarasu'` は装飾の画像だけ（`decorative`、または `children` なしで `alt=""`・`label` なし）。ほかの画像では付かない
   - 曇り硝子の水滴：light 220個・不透明度 8〜30% / dark 70個・4〜12%
   - 曇り硝子の曇り直し：1.8s 晴れたまま、半分曇るまで約 5.5s、約 14s で元に戻る
-  - 朝靄の帯：light = `surface-container-high` 26%（文字の外にも見える）/ dark = `effect-veil` 45%
+  - 朝靄の帯：light = `surface-container-high` 26% / dark = `effect-veil` 45%
   - 滲み：light はずらさず文字の周りへ広げる。dark は光の進む向きへずれる
   - 画像の霧晴れの霧の姿：トークン `--nf-kiribare-blur`（22px）・`-contrast`（0.6）・`-brightness`（1.15）・`-scale`（1.05）
   - 印刷 = 晴れた姿。霧・霞・光の層は出さない
   - 背景の Effect（`effectCatalog`・`ThemeEffect`・Playground）には入らない
   - 止めたとき（`prefers-reduced-motion`・`<html data-motion="paused">`）= 静止した最後の姿
-- Hero の `variant="mist"`：背景に遠霞と光芒、見出し（`title` が文字列）は Utakata の `play="once"`。`background` なしでも霞と光だけで成り立つ
+- Hero の `variant="mist"`：背景に遠霞と光芒、見出し（`title` が文字列）は Utakata の `play="once"`。`background` なし = 霞と光だけ
 - トークン
   - 霧の色 `--nf-color-effect-veil`
     - Base・Mist = light gray 98 / dark gray 25 ＋ 45（45%）

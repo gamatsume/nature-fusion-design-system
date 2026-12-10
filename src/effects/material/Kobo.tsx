@@ -145,7 +145,7 @@ export function Kobo({ strength = 1, motes = 90, seed = 5, className }: KoboProp
       fc.fillRect(0, 0, w, h);
       fc.globalCompositeOperation = 'source-over';
 
-      // light mode: a shade outside the rays (the rays are cut out of it). None at the top (the sky stays bright),
+      // light mode: a shade outside the rays (the rays are cut out of it). None at the top,
       // full from SHADE_FULL of the height down, among the shapes below
       if (shade > 0) {
         ctx.globalAlpha = shade * strength;

@@ -37,6 +37,8 @@ import { Alert } from '@nf/components/Alert';
     灰色・少ない・広い間・線のない境・ほとんど動かない。
 
     色 = 無彩色だけ（彩度 0）、区別 = 形と濃さ。余白 = 全 Theme でいちばん広く。
+
+    霧が遠いものから隠す。
   </NoteWords>
   <NoteValues>
     - [Color](#color) = gray の段と white・black だけ。gray 35・5 は使わない（わずかに色を持つ）
@@ -50,7 +52,7 @@ import { Alert } from '@nf/components/Alert';
     - [`--nf-size-field-error-icon`](#spacing) = 16px（入力欄のエラー文の頭に記号）。[`--nf-size-control-focus-offset`](#spacing) = 2px（フォーカスの輪を欄から離す）
     - [`surface`](#motion)・[`settle`](#motion) の移動 = 2px、[`swell`](#motion) = 8px（Base 4px・16px）
     - [`--nf-material-edge-color`](/styles/material) = `transparent`、`grain` = `none`（光の縁と粒なし）。`opacity` = light 94% / dark 80%
-    - [構造](#構造)：霧が遠いものから隠す → ページの頭は霧の情景、見出しは見えたときに晴れ、情景の下端は地に溶ける
+    - [構造](#構造)：Hero = `mist`（`ocean` の最小の高さの 70%）。見出し = Utakata `play="once"`（1.8s）。情景の下端 = 24% で `surface`、74% まで溶かす
     - [Hero](#既定コンポーネント) = `mist`。霧の色 [`--nf-color-effect-veil`](#color) = light gray 98 / dark gray 25 ＋ 45（45%）。霞の流れ = [`drift-m`・`drift-l`](/styles/motion#drift-霧の流れ)（72s・108s）
   </NoteValues>
 </ObservationNote>
@@ -152,4 +154,4 @@ info と success は同じ段。区別 = アイコンの形と見出し。
 | [Kiribare](/effects/material#kiribare-霧晴れ) 霧晴れ | 画像（`Media effect="kiribare"`）。使う側が選ぶ |
 | [Asamoya](/effects/material#asamoya-朝靄) 朝靄・[Nijimi](/effects/material#nijimi-滲み) 滲み・[Kumorigarasu](/effects/material#kumorigarasu-曇り硝子) 曇り硝子 | 使う側が選ぶ |
 
-霧・光・水滴の色 = 灰色のロールだけ（`effect-veil`・`scene-light`・`scene-glint`）。`effect-veil` = light gray 98 / dark gray 25 ＋ 45（45%）。
+霧・光・水滴の色 = 灰色のロールだけ（`effect-veil`・`scene-light`・`scene-glint`）。

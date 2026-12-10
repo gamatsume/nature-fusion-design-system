@@ -75,7 +75,7 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
   <PhotoMediaSample effect="kiribare" />
 </Preview>
 
-写真 = リポジトリで唯一の実写（Ocean の Hero と同じ1枚）。Mist は灰色だけなので `grayscale(1)` で見せる。
+Mist の写真 = `grayscale(1)`。
 
 <Preview theme="mist" code={`<Utakata as="h2" text="霧が晴れて、輪郭が戻る" play="once" />`}>
   <UtakataOnceSample />
@@ -112,7 +112,7 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
 | 項目 | 定義 |
 |---|---|
-| 滲み | 文字の色の `text-shadow`。light 22% / dark 18%。light = ずらさず文字の周りへ 0.25em・0.7em 広げる（下向きの影と分ける）。dark = 光の進む向き（`--nf-light-angle`）へ 0.05em・0.12em ずれる |
+| 滲み | 文字の色の `text-shadow`。light 22% / dark 18%。light = ずらさず文字の周りへ 0.25em・0.7em 広げる。dark = 光の進む向き（`--nf-light-angle`）へ 0.05em・0.12em ずれる |
 | 動き | 8s（`drift-s` ÷ 4.5）で 25% ↔ 100% を往復。easing = `current` |
 | 文字 | 見出し、色 = `--nf-color-surface-on-fill` |
 
@@ -156,7 +156,7 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 | 項目 | 定義 |
 |---|---|
 | 筋 | 7本。色 = `--nf-color-scene-light`、不透明度 10〜24% × `lightGain` × [`--nf-light-ray-strength`](/styles/light#light)（light 0.45 / dark 0.6）。向き = `--nf-light-angle`、揺れ ±0.014rad |
-| 筋の形 | 縁はぼかす（筋の幅に対するガウス分布）。始点から遠いほど広く、薄い（中ほどで最も明るく、端で 5%） |
+| 筋の形 | 縁はぼかす。始点から遠いほど広く、薄い（中ほどで最も明るく、端で 5%） |
 | 筋の外の陰 | `--nf-color-surface-on-fill` × [`--nf-light-ray-shade`](/styles/light#light)（light 12% / dark 0）。上端で 0、高さの 60% から下で最大。筋の形に抜く |
 | 塵 | 90個（Hero 16個）。色 = `--nf-color-scene-glint`。筋の中でだけ光る |
 | 描画 | Canvas（[`particleField`](/effects/particle-field)）。解像度 = devicePixelRatio（上限 2）。タッチ端末でも動く |
@@ -198,6 +198,6 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
 | 使う側 | 定義 |
 |---|---|
-| 曇り硝子 | 装飾の画像だけ（キーボードでは晴らせない） |
+| 曇り硝子 | 装飾の画像だけ |
 | 文字の大きさ | 朝靄は 24px 以上、滲みは見出しだけ |
 | 一時停止 | 流れ続ける Effect（朝靄・滲み・遠霞・光芒）を置くページに Motion Pause Toggle を置く |
