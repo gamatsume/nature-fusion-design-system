@@ -32,6 +32,7 @@
 
 ### 変更
 - Moss：Header の既定 = `variant="moss"`（1段の低い帯、44px。ドロワー・全画面メニューなし）、Footer の既定 = `variant="moss"`（細い1行、36px）。`variant="standard"` で今までの作りに戻る
+- Pager：最新へ戻るボタン（`resetLabel`）を ‹ の左に移した（› が行の終わりに来る）。DOM の順も同じ
 - Moss：デモ[苔庭の手帳](/demos/kokeniwa)を App Shell・Nav Rail・Status Bar で組み直した。「今朝の庭」の帯は格子の中の Panel に、ページ末の注記は状態の行に移した
 - Section Heading の眉（`eyebrow`）と Anchor Nav の題：大文字と広い字間（`--nf-letter-spacing-wider`）をやめた（オーナーの決定 O-01）
 - Ocean の地の文字色を、青みのない白（gray-98）にした（[Ocean「波頭の泡」](/themes/ocean#obs-ocean-whitecap)）

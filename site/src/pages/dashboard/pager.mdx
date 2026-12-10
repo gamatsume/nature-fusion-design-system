@@ -58,7 +58,7 @@ const [index, setIndex] = useState(0);
 | 前（‹） | timeline：古い方へ（index + 1）。list：前の項目へ（index − 1） |
 | 次（›） | timeline：新しい方へ（index − 1）。list：次の項目へ（index + 1） |
 | 選ぶ | ネイティブの `<select>` |
-| 最新へ | timeline のみ。`index = resetTo` の間も場所を取る（見えない・操作できない）。前後のボタンは送っても動かない |
+| 最新へ | timeline のみ。‹ の左（DOM の順も同じ）。`index = resetTo` の間も場所を取る（見えない・操作できない）。前後のボタンは送っても動かない |
 | 1件だけ | 送り操作なし。`children` のみ |
 
 ### Props

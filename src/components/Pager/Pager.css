@@ -48,11 +48,11 @@
 
 /* touch: every control is a 44px target; the look stays control-s.
    Arrows and reset: an invisible 44 × 44px area. The select sits (44 - control-s) / 2 from each arrow and the reset
-   (44 - control-s) from the arrow, so the areas stop at the neighbour (the extra text keeps the usual gap).
+   (before ‹) (44 - control-s) from it, so the areas stop at the neighbour (the extra text keeps the usual gap).
    Select: the element itself is 44px tall and clear; its box (border, fill, focus ring) is drawn behind it at control-s. */
 @media (pointer: coarse) {
   .nf-pager__select { margin-inline: max(0px, (44px - var(--nf-size-control-s)) / 2 - var(--nf-space-component-xs)); }
-  .nf-pager__reset { margin-inline-start: max(0px, 44px - var(--nf-size-control-s) - var(--nf-space-component-xs)); }
+  .nf-pager__reset { margin-inline-end: max(0px, 44px - var(--nf-size-control-s) - var(--nf-space-component-xs)); }
   .nf-pager__step, .nf-pager__reset { position: relative; }
   .nf-pager__step::before, .nf-pager__reset::before {
     content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
