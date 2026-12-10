@@ -1,0 +1,28 @@
+/*
+ * The amount of light, --nf-rise: 0 = melted / dark, 1 = formed. Read by Utakata (drive="rise") in CSS and by effects in JS.
+ * riseOnView sets data-nf-rise on a root; the value is inherited from there. No attribute (stopped, no JavaScript) = 1.
+ *   deep    0, no transition (set while out of view)
+ *   rising  1, over --nf-rise-duration
+ *   surface 1, the same transition (the switch at the end does not jump)
+ * Length = current × 12 (Ocean 4.8s, Base 2.4s, Mist 2.4s, Moss 1.8s); --nf-rise-duration overrides it.
+ * Every reader writes the fallback: var(--nf-rise, 1).
+ */
+@property --nf-rise {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+[data-nf-rise='deep'] { --nf-rise: 0; }
+[data-nf-rise='rising'],
+[data-nf-rise='surface'] {
+  --nf-rise: 1;
+  transition: --nf-rise var(--nf-rise-duration, calc(var(--nf-motion-current-duration) * 12)) var(--nf-motion-current-easing);
+}
+
+/* stopped before riseOnView notices (reduced motion, the page's or an ancestor's pause): formed */
+@media (prefers-reduced-motion: reduce) {
+  [data-nf-rise] { --nf-rise: 1; transition: none; }
+}
+[data-motion='paused'] [data-nf-rise],
+[data-motion='paused'][data-nf-rise] { --nf-rise: 1; transition: none; }

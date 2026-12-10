@@ -18,6 +18,15 @@ export type FooterDensity = 'default' | 'airy';
 /** none = still. bubbles = three outlined bubbles rise slowly at the end (motion.ambient); stopped under reduced motion or the page's motion pause. */
 export type FooterAmbient = 'none' | 'bubbles';
 
+/** ocean only. stack = the seabed (low). stage = a scene above (one screen with the band when the page ends), the band of information below (Footer.ocean.stage.tsx). */
+export type FooterLayout = 'stack' | 'stage';
+
+/** ocean only. underline = the link is underlined. bubble = a small bubble ring before the link; the other links fade. */
+export type FooterLinkHover = 'underline' | 'bubble';
+
+/** hidden = out of sight, still read aloud; shown while focus is inside. standard and ocean. */
+export type FooterLogoVisibility = 'visible' | 'hidden';
+
 const useIsoLayoutEffect = typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
 declare module '../../themes/defineTheme' {
@@ -56,8 +65,22 @@ export interface FooterProps {
   density?: FooterDensity;
   /** A large, faint name sunk to the bottom, cut by the bottom and end edges. true = the logo's text. Not read aloud. */
   wordmark?: ReactNode | boolean;
-  /** Slow decoration in the background. Default: none. */
+  /** Slow decoration in the background. Default: none. stage: not used. */
   ambient?: FooterAmbient;
+  /** ocean only. Default: stack. */
+  layout?: FooterLayout;
+  /** stage only: decoration in the scene above the band (aria-hidden), set in the band's container, at its bottom. e.g. Utakata with drive="rise" and fit="width". */
+  scene?: ReactNode;
+  /** stage only: an Effect layer under the whole footer (aria-hidden, behind the band). e.g. DeepWater. */
+  effect?: ReactNode;
+  /** standard and ocean. Default: visible. */
+  logoVisibility?: FooterLogoVisibility;
+  /** ocean only: e.g. "Built with …" with a link. stage: the end of the last row. stack: after the copyright. */
+  credit?: ReactNode;
+  /** stage only: a mark in the middle of the last row (aria-hidden), e.g. icons. */
+  mark?: ReactNode;
+  /** ocean only. Default: stage = bubble, stack = underline. */
+  linkHover?: FooterLinkHover;
   className?: string;
 }
 
@@ -85,6 +108,7 @@ export function Footer(props: FooterProps) {
 function FooterStandard({
   variant,
   logo,
+  logoVisibility = 'visible',
   description,
   groups,
   navigationLabel = 'フッター',
@@ -111,6 +135,7 @@ function FooterStandard({
       data-compact={compactLayout === 'stack' ? 'stack' : undefined}
       data-density={density === 'airy' ? 'airy' : undefined}
       data-wordmark={mark ? '' : undefined}
+      data-logo={logoVisibility === 'hidden' ? 'hidden' : undefined}
     >
       <div className="nf-container nf-footer__inner">
         {(logo || description) && (

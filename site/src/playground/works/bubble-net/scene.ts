@@ -1,8 +1,7 @@
 // Adapted from kuzira-bubble-net by Koon Katakuri (https://github.com/gamatsume/kuzira-bubble-net, commit 19bdb76), src/demos/WhaleRipple.tsx. License: MIT (this repository's LICENSE; the version taken into this repository).
 // Changes: no panel or hint; runs in webglField (on / off, still frame, context lost); params from the playground;
 // colors = theme roles for the tint and the highlights (black and white at saturation 0, as the original).
-import type { EffectColorRole } from '@nf/effects';
-import type { WebglFieldOptions, WebglFieldState, Rgb } from '../../webgl/webglField';
+import type { EffectColorRole, WebglFieldOptions, WebglFieldState, Rgb } from '@nf/effects';
 import { MAX_DROPS, RENDER, SIM, VERT } from './shaders';
 import { createWhaleOnFigure8, skeleton3D, stepWhale, type WhaleParams } from './whale/whaleModel';
 import { createWhaleMesh, updateWhaleMesh } from './whale/whaleMesh';

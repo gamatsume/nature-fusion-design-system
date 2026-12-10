@@ -10,3 +10,48 @@
 .nf-utakata__words[data-split='word'] { column-gap: 0; }
 .nf-utakata__word { display: inline-block; will-change: filter, transform, opacity; }
 .nf-utakata__defs { position: absolute; }
+
+/* drive="rise": the words form with the ancestor's light (--nf-rise, rise.css). --_t = the word's place in the sentence, 0…1.
+   The lead of the first word over the last = 0.2 of the rise, whatever the number of words:
+   0.2 (the light starts) + 0.2 (first → last word) + 0.6 (one word forms) = 1, so the last word is formed at --nf-rise 1. */
+.nf-utakata[data-drive='rise'] .nf-utakata__word {
+  --_form: clamp(0, (var(--nf-rise, 1) - 0.2 - var(--_t, 0) * 0.2) / 0.6, 1);
+  transform: translateY(calc((1 - var(--_form)) * var(--_drift, var(--nf-utakata-rise-drift))));
+}
+/* blur and the goo filter only while the light is moving: still words keep smooth edges */
+:is([data-nf-rise='deep'], [data-nf-rise='rising']) .nf-utakata[data-drive='rise'],
+.nf-utakata[data-drive='rise']:is([data-nf-rise='deep'], [data-nf-rise='rising']) {
+  filter: var(--_goo);
+}
+:is([data-nf-rise='deep'], [data-nf-rise='rising']) .nf-utakata[data-drive='rise'] .nf-utakata__word,
+.nf-utakata[data-drive='rise']:is([data-nf-rise='deep'], [data-nf-rise='rising']) .nf-utakata__word {
+  filter: blur(calc((1 - var(--_form)) * var(--_blur, var(--nf-utakata-rise-blur))));
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-utakata[data-drive='rise'],
+  .nf-utakata[data-drive='rise'] .nf-utakata__word { filter: none; transform: none; }
+}
+[data-motion='paused'] .nf-utakata[data-drive='rise'],
+[data-motion='paused'] .nf-utakata[data-drive='rise'] .nf-utakata__word { filter: none; transform: none; }
+
+/* fit="width": from 768px one line, as wide as Utakata (Utakata.tsx measures --nf-utakata-fit-size; 12.6cqi until then).
+   The width comes from the parent (a block's width), not from the words. Below 768px the words wrap. */
+.nf-utakata[data-fit='width'] { container-type: inline-size; }
+.nf-utakata[data-fit='width'] .nf-utakata__words {
+  font-size: var(--nf-utakata-fit-compact-size);
+  line-height: 0.95;
+}
+/* below 768px: the first word's side bearing, so its ink lines up with the column (from 768px the whole line moves) */
+@media (width < 768px) {
+  .nf-utakata[data-fit='width'] .nf-utakata__word:first-child { margin-inline-start: -0.06em; }
+}
+@media (width >= 768px) {
+  .nf-utakata[data-fit='width'] .nf-utakata__words {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    margin-inline-start: -0.06em;
+    font-size: var(--nf-utakata-fit-size, 12.6cqi);
+    line-height: 1;
+    white-space: nowrap;
+  }
+}

@@ -6,7 +6,7 @@ revision: 3
 updated: 2026-12-10
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
-import { SampleFooter } from '../../docs/samples';
+import { SampleFooter, SampleFooterStage } from '../../docs/samples';
 
 export const exampleCode = `
 <Footer
@@ -28,6 +28,22 @@ export const quietCode = `
   logo={<a href="/">Nature Fusion</a>}
   groups={[…]}
   copyright="© 2026 Nature Fusion"
+/>
+`;
+
+export const stageCode = `
+<Footer
+  variant="ocean"
+  layout="stage"
+  logo={<a href="/">Nature Fusion</a>}
+  logoVisibility="hidden"
+  description="Nature, fused into design"
+  groups={[…]}
+  copyright="© 2026 Nature Fusion"
+  mark={<><BubblesIcon size={24} /><BubblesIcon size={24} /><BubblesIcon size={24} /></>}
+  credit={<>Built with <a href="/">Nature Fusion Design System</a></>}
+  scene={<Utakata text="Into the deep" drive="rise" fit="width" />}
+  effect={<DeepWater pattern="photo" src={waterPhoto} />}
 />
 `;
 
@@ -67,7 +83,7 @@ export const quietCode = `
 | バリアント | 見た目 | 既定の Theme |
 |---|---|---|
 | `standard` | 弱い区分の面。上に境界線 | base |
-| `ocean` | 海底。低い。ロゴ・リンク1行・著作権表示。下ほど暗い | ocean |
+| `ocean` | 海底。低い。ロゴ・リンク1行・著作権表示。下ほど暗い。`layout="stage"` = 場面と帯（[stage](#stage)） | ocean |
 | `moss` | 細い状態の行（1段、Moss 36px）。ロゴ・リンク・著作権表示を1行に並べ、入りきらなければ折り返す | moss |
 | `mist` | 1段：名前・リンク = 全グループのリンクを順に先頭から3つ（見出しなし）・著作権の表記。地 = `surface-container-low`、線なし。768px 未満は縦に積む。`description`・`wordmark`・`ambient`・`compactLayout`・`density` は使わない | mist |
 
@@ -94,7 +110,59 @@ export const quietCode = `
 | 地 | `surface` ＋ `scrim` 60% → 75% |
 | pc で浮く Depth Gauge があるページ | 右端を区画の中身の線にそろえる（`--nf-depth-section-gauge-room`） |
 | 上下の余白 | `--nf-space-s` |
-| 使わない Props | `description`・`compactLayout`・`density` |
+| 使わない Props | `description`・`compactLayout`・`density`・`scene`・`effect`・`mark` |
+
+### stage
+
+`variant="ocean"` の `layout="stage"`。上に場面（`scene`・`effect`）、下に情報の帯。
+
+<Preview flush theme="ocean" code={stageCode}>
+  <SampleFooterStage navigationLabel="フッター（stage・photo）" />
+</Preview>
+
+| 項目 | 値 |
+|---|---|
+| 層（下から） | `effect`（フッター全体）→ `scene`（場面）→ 帯 |
+| 場面の高さ（768px 以上） | `clamp(内容の幅 × min, 100svh − 帯の高さ − space-m, 内容の幅 × max)`。min = 0.36、max = 0.54。上下限の内側では、ページの最下部でフッター = 1画面 |
+| 場面の高さ（768px 未満） | 内容の幅 × 0.96 |
+| 場面の中 | `scene` = 帯と同じ `.nf-container` の下端。自分の高さの 12%（768px 未満 5%）下へ沈め、下ほど透明。不透明度 = 0.45 + `--nf-rise` × 0.55 |
+| footer に書く値 | `--nf-footer-band` = 帯の高さ、`--nf-footer-content` = 帯の内容の幅、`--nf-scene-unit` = 場面の高さ（Effect の長さの単位）。単位 px。`--nf-footer-scene-height` = 場面の高さ（上の式。[DeepWater](/effects/deep-water#止めたとき) の代わりの背景が参照） |
+| 光 | `scene` か `effect` があるとき [`--nf-rise`](/effects/deep-water#光の量) を動かす。画面の外 = 0。場面の `data-nf-rise-target`（無ければ場面）が 60% 見えると 1（`current` × 12。Ocean 4.8s） |
+| 地 | `effect` が無いとき = 上 `surface` → 場面の下端で `surface` ＋ `scrim` 80% |
+| 使わない Props | `compactLayout`・`density`・`wordmark`・`ambient` |
+
+| 幅 | 帯の組み |
+|---|---|
+| SP（768px 未満） | 1列、間 `m`。リンク群 = `1fr auto`。最下段 = 著作権・`mark`、次の行に `credit` |
+| tablet（768〜1023px） | 説明 → リンク群2列 → 最下段3分割（著作権・`mark`・`credit`） |
+| pc（1024px 以上） | 12列。説明 = 1〜5列、リンク群 = 8〜12列に2列。最下段 = 全幅 |
+
+| 要素 | タイプスケール | 字 | 色 |
+|---|---|---|---|
+| 説明 | `title-md` | — | 面の文字色 |
+| 最下段（著作権・`credit`） | `label-sm` | 大文字・`letter-spacing-wider` | `on-surface-variant`。上に `outline-variant` の線 |
+| `mark` | アイコン 24px（768px 未満 20px） | — | 面の文字色、不透明度 55% |
+
+<Preview flush theme="ocean">
+  <SampleFooterStage pattern="deep" navigationLabel="フッター（stage・deep）" />
+</Preview>
+
+### 触れたとき
+
+| `linkHover` | 見た目 | 既定 |
+|---|---|---|
+| `underline` | 下線 | `ocean` の stack |
+| `bubble` | 触れたリンクの前に泡の輪（0.45em、線 1px、間 `3xs`）。ほかのリンク = 不透明度 50%。輪 = `swell`、薄さ = `surface` の Motion | `ocean` の stage |
+
+### 止めたとき
+
+動きを減らす設定・`data-motion="paused"`（祖先も）：`--nf-rise` = 1、ひと言 = くっきり、水 = 静止の1フレーム。JavaScript なし：ひと言 = くっきり、水 = 代わりの背景。
+
+<Preview flush theme="ocean">
+  <div data-motion="paused">
+    <SampleFooterStage still navigationLabel="フッター（stage・止めたとき）" />
+  </div>
+</Preview>
 
 ### 並びと余白
 
@@ -135,14 +203,21 @@ export const quietCode = `
 |---|---|---|---|
 | `variant` | `'standard' \| 'ocean' \| 'moss' \| 'mist'` | Theme の既定 | 作り（[ocean](#ocean)） |
 | `logo` | `ReactNode` | — | サイト名 |
-| `description` | `ReactNode` | — | ロゴの下の短い文。`ocean`・`moss` では出さない |
-| `groups` | `FooterGroup[]` | — | `title`・`links`（`label`・`href`・`render?`）。`ocean` = リンクだけを1行に。`moss` では `title` は読み上げだけ |
+| `description` | `ReactNode` | — | ロゴの下の短い文。`ocean` の stack・`moss` では出さない |
+| `groups` | `FooterGroup[]` | — | `title`・`links`（`label`・`href`・`render?`）。`ocean` の stack = リンクだけを1行に。`moss` では `title` は読み上げだけ |
 | `navigationLabel` | `string` | `フッター` | `<nav>` の名前 |
 | `copyright` | `ReactNode` | — | 著作権表示 |
 | `compactLayout` | `'columns' \| 'stack'` | `columns` | 768px 未満のリンク群の並び（[並びと余白](#並びと余白)）。`ocean`・`moss` では使わない |
 | `density` | `'default' \| 'airy'` | `default` | 余白の量。`ocean`・`moss` では使わない |
-| `wordmark` | `ReactNode \| boolean` | — | 底に沈める名前。`true` = `logo` の文字（[沈めた名前と泡](#沈めた名前と泡)）。`moss` では使わない |
-| `ambient` | `'none' \| 'bubbles'` | `none` | ゆっくり動く背景の飾り。`moss` では使わない |
+| `wordmark` | `ReactNode \| boolean` | — | 底に沈める名前。`true` = `logo` の文字（[沈めた名前と泡](#沈めた名前と泡)）。`moss`・stage では使わない |
+| `ambient` | `'none' \| 'bubbles'` | `none` | ゆっくり動く背景の飾り。`moss`・stage では使わない |
+| `layout` | `'stack' \| 'stage'` | `stack` | `ocean` だけ。`stage` = 場面と帯（[stage](#stage)） |
+| `scene` | `ReactNode` | — | stage の場面に置く飾り（`aria-hidden`）。例：Utakata（`drive="rise"`・`fit="width"`） |
+| `effect` | `ReactNode` | — | stage のフッター全体に敷く Effect（`aria-hidden`）。例：[DeepWater](/effects/deep-water) |
+| `logoVisibility` | `'visible' \| 'hidden'` | `visible` | `hidden` = 見た目から隠す（読み上げに残す）。中にフォーカスがあるあいだは見せる。`standard`・`ocean` |
+| `credit` | `ReactNode` | — | `ocean` だけ。stage = 最下段の右、stack = 著作権表示の次の行 |
+| `mark` | `ReactNode` | — | stage の最下段の中央の印（`aria-hidden`）。例：`BubblesIcon` |
+| `linkHover` | `'underline' \| 'bubble'` | stage = `bubble`、stack = `underline` | 触れたときの見た目（[触れたとき](#触れたとき)）。`ocean` だけ |
 
 ## アクセシビリティ
 
@@ -154,7 +229,11 @@ export const quietCode = `
 | 泡（`ambient="bubbles"`） | 飾り（`aria-hidden`）。繰り返す動きは `prefers-reduced-motion: reduce`・`data-motion="paused"` で止まる | 2.2.2・2.3.3 |
 | フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
 | 文字（`standard`） | 列の見出し・説明・著作権表示 = `on-surface-variant` × `surface-container-low` 4.5:1 以上 | 1.4.3 |
-| 波の線 | 装飾（`aria-hidden`） | — |
+| 場面・`effect`・`mark`（stage） | 飾り（`aria-hidden`）。光が戻る動きは1回だけ。動きを減らす設定・`data-motion="paused"` で完成の形に止まる | 1.1.1・2.2.2・2.3.3 |
+| 隠したロゴ（`logoVisibility="hidden"`） | 読み上げに残る。中のリンクにフォーカスがあるあいだは見える | 2.4.7 |
+| 泡の輪・ほかのリンクが薄くなる（`bubble`） | 触れているあいだだけ。フォーカスでは薄くしない（`:focus-visible` の outline だけ） | 2.4.7 |
+| 文字（stage） | 帯の文字 × 水の止めた1枚の画素：最下段（`on-surface-variant`・`label-sm`）9.1:1 以上、帯のほかの文字 5.8:1 以上（320〜1920px、photo・deep） | 1.4.3 |
+| `credit` のリンク（stage・`pointer: coarse`） | 高さ 24px 以上（文の中のリンク） | 2.5.8 |
 
 | 使う側 | 定義 |
 |---|---|

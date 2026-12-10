@@ -43,6 +43,7 @@ import filter from './glyphs/filter';
 import expand from './glyphs/expand';
 import collapse from './glyphs/collapse';
 import refresh from './glyphs/refresh';
+import bubbles from './glyphs/bubbles';
 
 export { Icon, strokeWeight, iconStroke, iconSizes, iconWeights, type IconProps, type IconSize, type IconWeight } from './Icon';
 export { hasFilled, type Glyph, type GlyphPart } from './glyph';
@@ -91,6 +92,7 @@ export const FilterIcon = createIcon(filter);
 export const ExpandIcon = createIcon(expand);
 export const CollapseIcon = createIcon(collapse);
 export const RefreshIcon = createIcon(refresh);
+export const BubblesIcon = createIcon(bubbles);
 
 /** Every icon, in the order of the Icons page. */
 export const iconList = [
@@ -138,4 +140,5 @@ export const iconList = [
   ExpandIcon,
   CollapseIcon,
   RefreshIcon,
+  BubblesIcon,
 ];

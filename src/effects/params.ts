@@ -90,7 +90,7 @@ export type ParamValues<S extends ParamSchema> = { -readonly [K in keyof S]: Val
 /** Props every named effect takes besides its params. */
 export interface EffectBaseProps {
   className?: string;
-  /** Runs on touch devices too; a drag counts as the pointer. Default false (playground only). */
+  /** Runs on touch devices too; a drag counts as the pointer. Default false (set by the playground, the docs' samples and scenes kept running, e.g. the Footer's stage). */
   allowTouch?: boolean;
   /** Runs under prefers-reduced-motion. Default false (playground: only after an explicit opt-in). The page's motion pause still stops it. */
   allowReducedMotion?: boolean;

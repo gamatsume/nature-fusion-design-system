@@ -18,9 +18,10 @@ const SCROLL_SLACK = 4;
  * Header of the Ocean Theme (variant="ocean"): the water's surface over the page.
  * No surface, no line: a scrim fading downward. Lower than the standard bar. Logo and the menu button only;
  * the navigation is always in the full-screen menu. Hides while scrolling down (diving), comes back on the way up
- * (surfacing), on focus inside it, and while the menu is open. Ignores menu, material and actions.
+ * (surfacing), on focus inside it, and while the menu is open. Ignores menu, material and actions. `surface` other than default removes the scrim and the ground below the first screen (Header.css).
  */
 export function HeaderOcean({
+  surface = 'default',
   logo,
   navigation,
   menuButton = 'label',
@@ -101,7 +102,7 @@ export function HeaderOcean({
 
   const placement = { placement: 'drawer' as const, onNavigate: () => setOpen(false) };
   return (
-    <header ref={headerRef} className={cx('nf-header', 'nf-header-ocean', className)} data-menu="always" data-hidden={(hidden && !open) || undefined} data-under={under || undefined}>
+    <header ref={headerRef} className={cx('nf-header', 'nf-header-ocean', className)} data-menu="always" data-hidden={(hidden && !open) || undefined} data-surface={surface === 'default' ? undefined : surface} data-under={under || undefined}>
       {skipTo && (
         <a className="nf-header__skip" href={skipTo}>
           {skipLabel}

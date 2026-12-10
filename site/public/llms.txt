@@ -65,7 +65,7 @@
 - [Motion Pause Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/motion-pause-toggle): ページの動きの一時停止と保存。
 - [App Header](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/app-header): タイトル・ナビ・ツール群の薄いヘッダー。
 - [App Shell](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/app-shell): ナビ・ヘッダー・本文・状態の行の骨組み。
-- [Nav Rail](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/nav-rail): 左の縦の帯か画面の下の帯のアプリのナビ。
+- [Nav Rail](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/nav-rail): 左の縦の帯か画面の下の帯に並べる、アプリのナビ。
 - [Status Bar](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/status-bar): 最終更新・同期・件数を並べる細い行。
 - [Mode Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/mode-toggle): light / dark の切り替えと保存。
 - [Panel](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/panel): 見出し・操作・本文・脚のカード枠。

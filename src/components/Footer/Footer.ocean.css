@@ -1,6 +1,8 @@
 /*
  * Footer of the Ocean Theme (Footer.ocean.tsx): the seabed. Two rows from 1280px (logo + links / copyright),
  * three below it. Shares .nf-footer (type), the links, the wordmark and the bubbles with Footer.css.
+ * nf-build exceptions: min-height 24px (layout="stage", touch: the credit's link in a sentence, the 2.5.8 24px exception
+ * for inline targets).
  */
 .nf-footer-ocean {
   /* the darkest water: about as dark as the deepest band (DepthSection from 1000m), sinking further */
@@ -46,4 +48,153 @@
 /* pc, with a floating DepthGauge on the page: the links end on the bands' line (DepthSection gauge-room) */
 @media (min-width: 1024px) {
   :root:has(.nf-depth-gauge[data-floating]) .nf-footer-ocean { box-sizing: border-box; padding-inline-end: var(--nf-depth-section-gauge-room); }
+}
+
+/* ---------- layout="stage" (Footer.ocean.stage.tsx): the scene above, the band of information below ----------
+   --nf-footer-band / --nf-footer-content / --nf-scene-unit: measured by Footer.ocean.stage.tsx (the values here are until then).
+   The root carries data-nf-rise (rise.css owns its transition): no other transition on it. */
+.nf-footer-ocean[data-layout='stage'] {
+  overflow: clip;
+  container-type: inline-size;
+  /* the scene's height as shares of the band's content width: from 768px least 2.4 and most 3.6 × the size of the scene's
+     words at full width (Into the deep: 0.149 of the width); below 768px a fixed share. Unitless shares, so not in tokens/component */
+  --_scene-min: 0.36;
+  --_scene-max: 0.54;
+  --_scene-compact: 0.96;
+  --nf-footer-band: calc(var(--nf-space-4xl) * 2);
+  --nf-footer-content: min(100cqi - var(--nf-grid-margin) * 2, var(--nf-grid-max-width));
+  /* from 768px: scene + band = one screen when the page ends, bounded by shares of the content width */
+  --nf-footer-scene-height: clamp(
+    calc(var(--nf-footer-content) * var(--_scene-min)),
+    calc(100svh - var(--nf-footer-band) - var(--nf-space-m)),
+    calc(var(--nf-footer-content) * var(--_scene-max))
+  );
+  /* the water without the Effect (or until it draws): deep navy at the top, near black below (DeepWater's fallback) */
+  background: linear-gradient(
+    to bottom,
+    var(--nf-color-surface-fill),
+    color-mix(in srgb, var(--nf-color-surface-fill), var(--nf-color-scrim) 80%) var(--nf-footer-scene-height)
+  );
+}
+@media (max-width: 767px) {
+  .nf-footer-ocean[data-layout='stage'] { --nf-footer-scene-height: calc(var(--nf-footer-content) * var(--_scene-compact)); }
+  /* the last row sits low in the water: the scrim sinks the light motes behind it (label-sm 4.5:1 on every pixel) */
+  .nf-footer-ocean[data-layout='stage']::after {
+    content: ''; position: absolute; z-index: 1; inset-inline: 0; bottom: 0;
+    height: var(--nf-space-4xl);
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in srgb, var(--nf-color-scrim) 60%, transparent) 40%,
+      color-mix(in srgb, var(--nf-color-scrim) 70%, transparent)
+    );
+    pointer-events: none;
+  }
+}
+.nf-footer__effect { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.nf-footer__scene {
+  position: absolute; z-index: 1; inset-inline: 0; top: 0;
+  height: var(--nf-footer-scene-height);
+  pointer-events: none; user-select: none;
+}
+/* the words of the scene sit at its bottom, at the band's content edge; dimmer while the light is low */
+.nf-footer__scene-inner {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  height: 100%;
+  opacity: calc(0.45 + var(--nf-rise, 1) * 0.55);
+  color: var(--nf-color-surface-on-fill);
+  font-weight: var(--nf-font-weight-bold);
+  letter-spacing: var(--nf-letter-spacing-tight);
+  line-height: 1;
+}
+/* sunk into the water: fades out toward its bottom and sinks a little past the scene's edge (shares of its own height) */
+.nf-footer__scene-inner > * {
+  margin: 0;
+  translate: 0 12%;
+  mask-image: linear-gradient(to bottom, #000 25%, rgb(0 0 0 / 0.3) 65%, transparent 88%);
+}
+@media (max-width: 767px) {
+  /* two lines: only the bottom edge melts, so the second line reads */
+  .nf-footer__scene-inner > * {
+    translate: 0 5%;
+    mask-image: linear-gradient(to bottom, #000 62%, rgb(0 0 0 / 0.3) 85%, transparent 95%);
+  }
+}
+.nf-footer-ocean__band {
+  position: relative; z-index: 2;
+  display: grid; gap: var(--nf-space-m);
+  padding-block: calc(var(--nf-footer-scene-height) + var(--nf-space-m)) var(--nf-space-s);
+}
+.nf-footer-ocean__band .nf-footer__description {
+  margin-top: 0; max-width: none;
+  font-size: var(--nf-typescale-title-md-size);
+  line-height: var(--nf-typescale-title-md-line-height);
+  color: var(--nf-color-surface-on-fill);
+}
+.nf-footer-ocean__band .nf-footer__nav { grid-template-columns: minmax(0, 1fr) auto; gap: var(--nf-space-s); }
+.nf-footer-ocean__band .nf-footer__group-title { margin-bottom: var(--nf-space-3xs); }
+/* logoVisibility="hidden", shown: above the description, in the room under the scene (the band keeps its height) */
+.nf-footer-ocean[data-logo='hidden'] .nf-footer-ocean__band .nf-footer__brand { position: relative; }
+.nf-footer-ocean[data-logo='hidden'] .nf-footer-ocean__band .nf-footer__logo:focus-within {
+  position: absolute; z-index: 3; inset-inline-start: 0; inset-block-end: 100%; margin-bottom: var(--nf-space-3xs);
+}
+/* the last row: copyright | mark | credit. Small, spaced capitals */
+.nf-footer__base {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: var(--nf-space-xs);
+  padding-top: var(--nf-space-s);
+  border-top: var(--nf-size-line-rule) solid var(--nf-color-outline-variant);
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-sm-size);
+  line-height: var(--nf-typescale-label-sm-line-height);
+  letter-spacing: var(--nf-letter-spacing-wider);
+  text-transform: uppercase;
+}
+.nf-footer__legal, .nf-footer__credit { margin: 0; }
+.nf-footer__base .nf-footer__credit { grid-column: 1 / -1; }
+.nf-footer__credit a { color: inherit; text-underline-offset: 0.2em; }
+.nf-footer__mark { display: flex; gap: var(--nf-space-xs); color: var(--nf-color-surface-on-fill); opacity: 0.55; }
+/* the columns hold without a copyright (no empty <p>): the mark keeps the middle */
+.nf-footer__base .nf-footer__mark { grid-column: 2; }
+.nf-footer__mark svg { width: var(--nf-size-icon-m); height: var(--nf-size-icon-m); }
+/* touch: the credit's link reaches 24px (an inline link in a sentence: the 2.5.8 exception, see the top of this file) */
+@media (pointer: coarse) {
+  .nf-footer__credit a { display: inline-block; box-sizing: border-box; min-height: 24px; padding-block: max(0px, (24px - 1lh) / 2); }
+}
+@media (min-width: 768px) {
+  .nf-footer-ocean__band .nf-footer__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nf-space-xs); }
+  .nf-footer-ocean__band .nf-footer__group-title { margin-bottom: 0; }
+  .nf-footer__base { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); padding-top: var(--nf-space-xs); }
+  .nf-footer__base .nf-footer__credit { grid-column: 3; justify-self: end; text-align: end; }
+  .nf-footer__mark { gap: var(--nf-space-s); }
+  .nf-footer__mark svg { width: var(--nf-size-icon-l); height: var(--nf-size-icon-l); }
+}
+/* pc: 12 columns. The words at the start (1–5), the links at the end (8–12) */
+@media (min-width: 1024px) {
+  .nf-footer-ocean__band { grid-template-columns: repeat(var(--nf-grid-columns), minmax(0, 1fr)); column-gap: var(--nf-grid-gutter); }
+  .nf-footer-ocean__band .nf-footer__brand { grid-column: 1 / span 5; }
+  .nf-footer-ocean__band .nf-footer__nav { grid-column: 8 / -1; }
+  .nf-footer-ocean__band .nf-footer__base { grid-column: 1 / -1; }
+}
+
+/* linkHover="bubble" (ocean: stage and stack): a bubble ring before the link under the pointer; the other links fade.
+   The text does not move; no underline. Focus keeps the outline only (nothing fades) */
+.nf-footer[data-link-hover='bubble'] .nf-footer__link { position: relative; }
+@media (hover: hover) {
+  .nf-footer[data-link-hover='bubble'] .nf-footer__link {
+    transition: opacity var(--nf-motion-surface-duration) var(--nf-motion-surface-easing);
+  }
+  .nf-footer[data-link-hover='bubble'] .nf-footer__link::before {
+    content: ''; position: absolute; inset-inline-end: 100%;
+    margin-inline-end: var(--nf-space-3xs);
+    width: 0.45em; height: 0.45em;
+    border: 1px solid currentColor; border-radius: var(--nf-shape-corner-full);
+    scale: 0; opacity: 0;
+    transition:
+      scale var(--nf-motion-swell-duration) var(--nf-motion-swell-easing),
+      opacity var(--nf-motion-surface-duration) var(--nf-motion-surface-easing);
+  }
+  .nf-footer[data-link-hover='bubble'] :is(.nf-footer__nav, .nf-footer-ocean__nav):has(.nf-footer__link:hover) .nf-footer__link:not(:hover) { opacity: 0.5; }
+  .nf-footer[data-link-hover='bubble'] .nf-footer__link:hover { text-decoration: none; }
+  .nf-footer[data-link-hover='bubble'] .nf-footer__link:hover::before { scale: 1; opacity: 1; }
 }

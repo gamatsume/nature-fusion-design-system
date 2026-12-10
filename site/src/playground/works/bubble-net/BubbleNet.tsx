@@ -3,6 +3,7 @@ import {
   effectColorRoles,
   type EffectColorRole,
   type ParamSpec,
+  type WebglFieldStatus,
 } from "@nf/effects";
 import { NatureTheme } from "@nf/themes";
 import { Button } from "@nf/components/Button";
@@ -11,7 +12,6 @@ import { LabFacts, PageHeader } from "../../../docs";
 import { colorValue } from "../../../docs/effectContrast";
 import { Control } from "../../Playground";
 import type { Value, Values } from "../../state";
-import type { WebglFieldStatus } from "../../webgl/webglField";
 import { BubbleNetField } from "./BubbleNetField";
 import {
   frontKeys,

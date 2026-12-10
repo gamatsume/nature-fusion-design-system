@@ -18,8 +18,8 @@ import { PageHeader } from '../../docs';
 
 | 層 | 定義 | 例 |
 |---|---|---|
-| プリミティブ | 機能。値を CSS 変数・Canvas に出す | [pointerFollow](/effects/pointer-follow)・[particleField](/effects/particle-field)・[pointerRipple](/effects/pointer-ripple)・[ambientTimer](/effects/ambient-timer)・[displacementField](/effects/displacement-field) |
-| 名前付き Effect | プリミティブ＋表現。自然の名前 | [Noctiluca（夜光虫）](/effects/noctiluca)・[Komorebi（木漏れ日）](/effects/komorebi)・[Inazuma（稲妻）](/effects/inazuma)・[Yuki（雪）](/effects/yuki)・[Shigure（時雨）](/effects/shigure)・[Hotaru（蛍）](/effects/hotaru)・[Hanafubuki（花吹雪）](/effects/hanafubuki)・[Kagerou（陽炎）](/effects/kagerou) |
+| プリミティブ | 機能。値を CSS 変数・Canvas に出す | [pointerFollow](/effects/pointer-follow)・[particleField](/effects/particle-field)・[pointerRipple](/effects/pointer-ripple)・[ambientTimer](/effects/ambient-timer)・[displacementField](/effects/displacement-field)・[webglField](/effects/webgl-field) |
+| 名前付き Effect | プリミティブ＋表現。自然の名前 | [Noctiluca（夜光虫）](/effects/noctiluca)・[Komorebi（木漏れ日）](/effects/komorebi)・[Inazuma（稲妻）](/effects/inazuma)・[Yuki（雪）](/effects/yuki)・[Shigure（時雨）](/effects/shigure)・[Hotaru（蛍）](/effects/hotaru)・[Hanafubuki（花吹雪）](/effects/hanafubuki)・[Kagerou（陽炎）](/effects/kagerou)・[DeepWater（深い水）](/effects/deep-water) |
 
 | 名前付き Effect | プリミティブ | 既定の Theme |
 |---|---|---|
@@ -31,6 +31,7 @@ import { PageHeader } from '../../docs';
 | `Hotaru` | `particleField`・`pointerFollow` | moss（dark） |
 | `Hanafubuki` | `particleField`・`pointerFollow` | — |
 | `Kagerou` | `displacementField` | — |
+| `DeepWater` | `webglField` | —（Ocean 向け） |
 
 </div>
 
@@ -71,12 +72,20 @@ import { ThemeEffect } from '@nature-fusion/design-system/effects';
 | 明るさ | Hero 内では本文の列で 15% に弱める。本文のコントラスト 4.5:1 以上を保つ |
 | 停止 | 止まっているときと画面外では描画しない |
 | 動き | Motion トークンの duration で追従の遅れ・寿命を決める |
-| 色 | セマンティックカラーのロール名で指定（`effectColorRoles`）。生の色は受け取らない |
+| 色 | セマンティックカラーのロール名で指定（`effectColorRoles`）。生の色は受け取らない。変換は[色の決まり](#色の決まり)の範囲 |
 | 光 | 光を描く Effect は、向き・強さを `--nf-light-angle`・`--nf-light-intensity` から受け取る（[Light](/styles/light#向き)） |
 | 光 | 点滅は1秒に3回まで（WCAG 2.3.1） |
 | 見本 | `demo` = 仮のポインタが動く。`still` = 静止した1フレーム（動きを減らす設定でも表示） |
 | コントラストの計算 | 各層の最大の不透明度を重ねた色で計算。半径 3px 未満の点は数えない |
-| 例外 | `allowTouch`・`allowReducedMotion` で無効を解除（[Playground](/playground) 用）。一時停止は解除しない |
+| 例外 | `allowTouch`・`allowReducedMotion` で無効を解除。使う場所 = [Playground](/playground)・ドキュメントの見本・止めずに見せる場面（Footer の stage）。一時停止は解除しない |
+| catalog の外 | [DeepWater](/effects/deep-water) は catalog の外。`check:effects` の代わりに、上の文字のコントラストを静止の1フレームの画素で測る |
+
+### 色の決まり
+
+| 変換 | 範囲 |
+|---|---|
+| 明るさ | ロールの色 × 係数（暗く・明るく） |
+| 彩度 | ロールの色の彩度 × 3 まで。明るさ（輝度）は保つ（`saturate(rgb, k)`） |
 
 ## パラメータ
 

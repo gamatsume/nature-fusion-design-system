@@ -63,6 +63,16 @@ FB ラリーの積み残し（上限打ち切り・未対応の提案）。解�
 | S-MIST-01 | Asagiri の図（館の顔になる絵） | 反射・デモの図（ユーザー役・審査員） | `site/src/demos/Asagiri.tsx` の DemoImage `mossGarden`・`dapple`（キャプション「仮の図：…」） | Asagiri の図は、既存の DemoImage の場面だけを使う決まり。館の顔になる新しい絵の持ち込みはデモの範囲外なので、Asagiri の図は「仮の図」のまま残す | 1 |
 | S-LAYOUT-01 | `.nf-page-title` `data-kind="detail"`（Moss） | 対比・SP と pc の差 | Moss の display-sm・display-md は pc でどちらも 24px（`tokens/themes/moss.json` の typescale） | Moss は低く小さく密なダッシュボードの Theme で、ページの見出しを画面いっぱいにする組みを想定しない。段は Theme が決めるので、Moss の段は変えない | 1 |
 | S-OCEAN-01 | Whale Song の SP の下端（「動きを止める」「デモ一覧へ」の浮いたボタンと DepthGauge の帯） | 反射・浮いた部品の重なり | 375 で下から約 110px が常に塞がる（ボタンの上端 776px、ユーザー役の撮影） | 浮いたボタンは全デモ共通の DemoShell の作りで、Ocean チームの触るファイルの外にある。ボタンの置き場をデモ全体で決めるときに、DepthGauge の帯と重ならない形を合わせて直す | 1 |
+| K6-01 | Effect の名前（DeepWater） | 指揮官（依頼 6 の Q1） | ほかの Effect は自然の言葉の名前（Noctiluca・Komorebi・Shigure）。いまは作業名 DeepWater | 推す案 Shinkai（深海）。ファイル名・export・ページの path の 3 か所で替える。オーナーの返事を待つ |
+| K6-02 | DeepWater・webglField の registry・Playground | 指揮官（依頼 6 の Q2） | catalog の外。Playground・`ThemeEffect` で選べない | params に選択肢と写真 URL の型が要る。要るときに足す |
+| K6-03 | Footer の場面の高さの割合 | 制作役（G4） | CSS の部品の中の変数で、トークンにしていない | docs の ComponentTokenTable が数の値（単位なし）を扱えず落ちる。表を直したら `tokens/component/footer.json` に移す |
+| K6-04 | Utakata の `fit="width"`（JavaScript なし） | 制作役（G2） | JavaScript なしでは文字が幅いっぱいにならない（測るのが JavaScript） | 代わりの大きさ（`--nf-utakata-fit-compact-size`）で読める。CSS だけで幅に合わせる方法が出たら置き換える |
+| K6-05 | Footer stage（SP・photo）の帯の文字 | 制作役（G4） | 群の見出しと説明の文字の箱に、光の粒・筋が重なる画素がある。95 パーセンタイルは 5.8:1 以上、最も明るい 1 画素では 1.1〜2.4:1 | 文字の読みは保たれる。下の沈み（0.35）を強めるか、光の筋の位置を文字の箱から外す |
+| K6-06 | Footer の `logoVisibility="hidden"`（moss・mist） | 制作役（G4） | 効くのは standard・ocean（stack・stage）。moss・mist では効かない | Q6 のとおり、まず ocean だけ。ほかの Theme で要る場面が出たら広げる |
+| K6-07 | Hero の高さの選択肢 | 指揮官（依頼 6 の Q4） | Hero に `height` を足していない（Ocean の Hero は既に max(100svh, 560px)） | OC-04（下層ページの Hero が高い）を決めるときに合わせて考える |
+| K6-08 | photo の光の筋の位置（`beam`） | 指揮官（依頼 6 の Q8） | 筋の位置は今の写真の値で固定。prop にしていない | ほかの写真を使う話が出たら `beam` を足す |
+| K6-09 | Header ocean の全画面メニューへの `linkHover`・`bubble` | 指揮官（依頼 6 の Q11） | 泡の触れ方は Footer だけ | 全画面メニューにも広げるかを、使いたい場面が出たときに決める |
+| K6-10 | サイトのトップの KV（`BubbleNetKv.tsx`） | 指揮官（依頼 6） | 自前の WebGL を持つ。DS の `webglField` に載せ替えられる | サイトの dist を更新したあとに、サイト側で載せ替える |
 
 ## オーナー判断待ち
 
