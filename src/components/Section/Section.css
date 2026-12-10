@@ -29,3 +29,15 @@
 .nf-section__body[data-gap='group'] { gap: var(--nf-rhythm-group); }
 .nf-section__body[data-gap='lead'] { gap: var(--nf-rhythm-lead); }
 .nf-section__body[data-gap='section'] { gap: var(--nf-rhythm-section); }
+/* axis: offset = the body on the second axis (a step under the heading). side (pc) = the heading stays in the offset columns, the body beside it */
+.nf-section[data-axis='offset'] > .nf-section__body { margin-inline-start: var(--nf-grid-offset-inset); }
+@media (min-width: 1024px) {
+  .nf-section[data-axis='side'] {
+    display: grid; align-items: start;
+    grid-template-columns: calc(var(--nf-grid-offset-inset) - var(--nf-grid-gutter)) minmax(0, 1fr);
+    column-gap: var(--nf-grid-gutter);
+  }
+  .nf-section[data-axis='side'] > .nf-section__mark { grid-column: 1 / -1; }
+  .nf-section[data-axis='side'] > .nf-section__heading { position: sticky; top: var(--nf-section-sticky-top, var(--nf-space-m)); }
+  .nf-section[data-axis='side'] > .nf-section__body { margin-block-start: 0; }
+}

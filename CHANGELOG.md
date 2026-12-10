@@ -20,6 +20,11 @@
 - Header の `menuButtonVariant`（`outlined`・`plain`・`tonal`）と `menuClassName`（ドロワー・全画面のメニューのクラス）。ボタンの文字の span にクラス `nf-header__menu-label` を付けた
 - Footer の `compactLayout`（`columns`・`stack`）・`density`（`default`・`airy`）・`wordmark`・`ambient`（`none`・`bubbles`）
 - `--nf-motion-ambient-duration`：ゆっくり繰り返す背景の動きの1周（Base 12s・Ocean 15s）
+- ページの組み（PC）の型（[ページの組み](/guides/page-layout)）
+  - `--nf-grid-offset`：2本目の軸の前に空ける列の数（Base・Ocean・Mist の pc 4、Moss の pc 1・wide 2。pc 未満は 0）。`--nf-grid-column`（1列の幅）・`--nf-grid-offset-inset`（2本目の軸の位置）
+  - `axis`：Stack（`start`・`offset`）、Section（`start`・`offset`・`side`）、Prose（`start`・`offset`）。クラス `.nf-axis-offset`
+  - `bleed`：Prose（`first`・`all`）・Media（`boolean`）。クラス `.nf-bleed`、幅の変数 `--nf-bleed-width`
+  - `.nf-page-title`：ページの h1。一覧・人 = pc で display-xl、作品（`data-kind="detail"`）= pc で display-md
 
 ### 変更
 - Ocean の地の文字色を、青みのない白（gray-98）にした（[Ocean「波頭の泡」](/themes/ocean#obs-ocean-whitecap)）

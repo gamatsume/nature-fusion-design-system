@@ -1,6 +1,9 @@
 ---
 principles: [1, 2]
 from: [/principles/overview, /styles/dimension, /styles/breakpoints]
+aliases: [グリッド, 列, 軸, offset, bleed]
+revision: 2
+updated: 2026-12-10
 ---
 import { PageHeader, GridTable, GridDemo, PrimitiveTable, PrimitiveNote } from '../../docs';
 
@@ -17,11 +20,12 @@ import { PageHeader, GridTable, GridDemo, PrimitiveTable, PrimitiveNote } from '
 
 <GridTable />
 
-| Theme | 列（SP / tablet / pc） | 最大幅 |
-|---|---|---|
-| Base | 4 / 8 / 12 | 1200px |
-| Ocean | 4 / 8 / 12 | 1440px |
-| Moss | 1 / 2 / 3（wide 6） | 1600px |
+| Theme | 列（SP / tablet / pc） | 最大幅 | 2本目の軸（pc） |
+|---|---|---|---|
+| Base | 4 / 8 / 12 | 1200px | 5列目から |
+| Ocean | 4 / 8 / 12 | 1440px | 5列目から |
+| Mist | 4 / 8 / 12 | 1200px | 5列目から |
+| Moss | 1 / 2 / 3（wide 6） | 1600px | 2列目から（wide は3列目から） |
 
 ## クラス
 
@@ -33,6 +37,16 @@ import { PageHeader, GridTable, GridDemo, PrimitiveTable, PrimitiveNote } from '
 | `.nf-col-span-tablet-{n}` | tablet 以上で n 列分 |
 | `.nf-col-span-pc-{n}` | pc 以上で n 列分 |
 | `.nf-col-span-full` | 全幅 |
+| `.nf-axis-offset` | 2本目の軸から始める（`--nf-grid-offset` 列を空ける。pc 未満は空けない） |
+| `.nf-bleed` | pc から、画面の左右の端まで広げる（`.nf-container` の中に置く） |
+
+| 変数 | 定義 |
+|---|---|
+| `--nf-grid-column` | 1列の幅。`%` は使う箱の幅 |
+| `--nf-grid-offset-inset` | 2本目の軸の位置（空ける列と溝の幅） |
+| `--nf-bleed-width` | 端までの幅。既定 `100vw`。枠の中で見せるときに枠の幅を渡す |
+
+軸の選び方・端までの画像・ページの見出しは [ページの組み](/guides/page-layout)。
 
 ## 使い方
 

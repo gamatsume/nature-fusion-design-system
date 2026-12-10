@@ -1,9 +1,9 @@
 ---
 principles: [2]
-from: [/styles/dimension, /components/section-heading]
-aliases: [セクション, 節, 区切り]
-revision: 1
-updated: 2026-12-01
+from: [/styles/dimension, /components/section-heading, /guides/page-layout]
+aliases: [セクション, 節, 区切り, 軸, 脇見出し, sticky]
+revision: 2
+updated: 2026-12-10
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { SectionSample } from '../../docs/anchorNav';
@@ -104,6 +104,18 @@ export const mossCode = `
   <SectionSample sample="moss" spacing="l" titleOnly />
 </Preview>
 
+### 軸
+
+PC で本文をどこから始めるかを選ぶ。列の数は Theme が決め（`--nf-grid-offset`）、pc 未満はどれも `start` と同じ。
+
+| `axis` | 見出し | 本文 |
+|---|---|---|
+| `start`（既定） | 1列目から | 見出しの下、1列目から |
+| `offset` | 1列目から | 見出しの下、2本目の軸から（見出しとの段差） |
+| `side` | 空けた列に残る（`position: sticky`。上の位置 = `--nf-section-sticky-top`、既定 `--nf-space-m`） | 見出しの横、2本目の軸から |
+
+見本は [ページの組み](/guides/page-layout#一覧のページ)。
+
 ### Props
 
 `title`・`eyebrow`・`lead`・`actions`・`level` は [Section Heading](/components/section-heading#props) と同じ。
@@ -115,6 +127,7 @@ export const mossCode = `
 | `rule` | `boolean` | `true` | しるしの線 |
 | `spacing` | `'l' \| 'xl'` | `'xl'` | 余白の段 |
 | `gap` | `'tight' \| 'group' \| 'lead' \| 'section'` | — | 本文の子どうしの関係（[Rhythm](/styles/rhythm)）。省略時 = 本文は1つの箱 |
+| `axis` | `'start' \| 'offset' \| 'side'` | `'start'` | 本文の軸（[軸](#軸)） |
 | `children` | `ReactNode` | — | 本文 |
 | `className` | `string` | — | `<section>` のクラス |
 

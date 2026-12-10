@@ -711,7 +711,13 @@ export const tokens = {
       "pc": "40px",
       "wide": "40px"
     },
-    "max-width": "1200px"
+    "max-width": "1200px",
+    "offset": {
+      "sp": 0,
+      "tablet": 0,
+      "pc": 4,
+      "wide": 4
+    }
   },
   "icon": {
     "weight": 400,
@@ -1937,7 +1943,13 @@ export const themeTokens = {
         "pc": "24px",
         "wide": "24px"
       },
-      "max-width": "1600px"
+      "max-width": "1600px",
+      "offset": {
+        "sp": 0,
+        "tablet": 0,
+        "pc": 1,
+        "wide": 2
+      }
     },
     "light": {
       "intensity": {
@@ -2568,7 +2580,8 @@ export const vars = {
     "columns": "var(--nf-grid-columns)",
     "gutter": "var(--nf-grid-gutter)",
     "margin": "var(--nf-grid-margin)",
-    "max-width": "var(--nf-grid-max-width)"
+    "max-width": "var(--nf-grid-max-width)",
+    "offset": "var(--nf-grid-offset)"
   },
   "icon": {
     "weight": "var(--nf-icon-weight)",

@@ -1,0 +1,28 @@
+/* the preview clips without being a scroll box, so the side heading can stay (sticky) */
+.doc-preview:has(.page-layout-sample) { overflow: clip; }
+/* the frame stands for the screen: edge to edge = the frame's edges */
+.page-layout-sample {
+  container-type: inline-size;
+  --nf-bleed-width: 100cqi;
+  overflow: clip;
+  padding-block: var(--nf-rhythm-group);
+  /* below the site's sticky header */
+  --nf-section-sticky-top: calc(var(--site-header-h) + var(--nf-space-m));
+}
+.page-layout-sample .nf-media__placeholder {
+  display: grid; place-items: center;
+  color: var(--nf-color-surface-container-on-fill);
+  font-size: var(--nf-typescale-label-lg-size); line-height: var(--nf-typescale-label-lg-line-height);
+}
+.page-layout-sample .nf-prose-media:first-of-type .nf-media__frame {
+  background: var(--nf-color-surface-container-high-fill);
+  color: var(--nf-color-surface-container-high-on-fill);
+}
+.page-layout-sample .nf-prose-media:first-of-type .nf-media__placeholder { color: inherit; }
+.page-layout-sample__cards {
+  display: grid; gap: var(--nf-rhythm-group);
+  margin: 0; padding: 0; list-style: none;
+}
+@media (min-width: 1024px) {
+  .page-layout-sample__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

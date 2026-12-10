@@ -319,6 +319,7 @@
   --nf-grid-gutter: var(--nf-ref-dimension-16);
   --nf-grid-margin: var(--nf-ref-dimension-20);
   --nf-grid-max-width: var(--nf-ref-dimension-1200);
+  --nf-grid-offset: 0;
   --nf-icon-weight: var(--nf-ref-font-weight-400);
   --nf-icon-line-cap: round;
   --nf-icon-line-join: round;
@@ -810,6 +811,7 @@
   :root {
     --nf-grid-columns: 12;
     --nf-grid-margin: var(--nf-ref-dimension-40);
+    --nf-grid-offset: 4;
     --nf-rhythm-group: var(--nf-ref-dimension-64);
     --nf-rhythm-section: var(--nf-ref-dimension-220);
     --nf-size-card-plain-row-gap: var(--nf-ref-dimension-40);
@@ -898,6 +900,7 @@
   --nf-grid-gutter: var(--nf-ref-dimension-16);
   --nf-grid-margin: var(--nf-ref-dimension-20);
   --nf-grid-max-width: var(--nf-ref-dimension-1200);
+  --nf-grid-offset: 0;
   --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-0);
   --nf-light-angle: 27deg;
   --nf-light-intensity: 0.35;
@@ -1067,6 +1070,7 @@
   [data-theme="base"] {
     --nf-grid-columns: 12;
     --nf-grid-margin: var(--nf-ref-dimension-40);
+    --nf-grid-offset: 4;
     --nf-rhythm-group: var(--nf-ref-dimension-64);
     --nf-rhythm-section: var(--nf-ref-dimension-220);
     --nf-size-card-plain-row-gap: var(--nf-ref-dimension-40);
@@ -1548,6 +1552,7 @@
   --nf-grid-gutter: var(--nf-ref-dimension-20);
   --nf-grid-margin: var(--nf-ref-dimension-28);
   --nf-grid-max-width: var(--nf-ref-dimension-1200);
+  --nf-grid-offset: 0;
   --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-0);
   --nf-light-angle: 27deg;
   --nf-light-intensity: 0.35;
@@ -1718,6 +1723,7 @@
     --nf-grid-columns: 12;
     --nf-grid-gutter: var(--nf-ref-dimension-48);
     --nf-grid-margin: var(--nf-ref-dimension-104);
+    --nf-grid-offset: 4;
     --nf-rhythm-group: var(--nf-ref-dimension-84);
     --nf-rhythm-section: var(--nf-ref-dimension-220);
     --nf-size-card-plain-row-gap: var(--nf-ref-dimension-84);
@@ -2199,6 +2205,7 @@
   --nf-grid-gutter: var(--nf-ref-dimension-12);
   --nf-grid-margin: var(--nf-ref-dimension-12);
   --nf-grid-max-width: var(--nf-ref-dimension-1600);
+  --nf-grid-offset: 0;
   --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-0);
   --nf-light-angle: 27deg;
   --nf-light-intensity: 0.25;
@@ -2345,6 +2352,7 @@
   [data-theme="moss"] {
     --nf-grid-columns: 3;
     --nf-grid-margin: var(--nf-ref-dimension-24);
+    --nf-grid-offset: 1;
     --nf-typescale-display-xl-size: var(--nf-ref-font-size-64);
   }
 }
@@ -2352,6 +2360,7 @@
   :root[data-theme="moss"],
   [data-theme="moss"] {
     --nf-grid-columns: 6;
+    --nf-grid-offset: 2;
   }
 }
 
@@ -2820,6 +2829,7 @@
   --nf-grid-gutter: var(--nf-ref-dimension-16);
   --nf-grid-margin: var(--nf-ref-dimension-24);
   --nf-grid-max-width: var(--nf-ref-dimension-1440);
+  --nf-grid-offset: 0;
   --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-4);
   --nf-light-angle: 8deg;
   --nf-light-intensity: 0.7;
@@ -2986,6 +2996,7 @@
     --nf-grid-columns: 12;
     --nf-grid-gutter: var(--nf-ref-dimension-40);
     --nf-grid-margin: var(--nf-ref-dimension-84);
+    --nf-grid-offset: 4;
     --nf-rhythm-group: var(--nf-ref-dimension-64);
     --nf-rhythm-lead: var(--nf-ref-dimension-136);
     --nf-rhythm-section: var(--nf-ref-dimension-220);
@@ -3284,3 +3295,49 @@
   .nf-col-span-wide-11 { --nf-col-span: 11; }
   .nf-col-span-wide-12 { --nf-col-span: 12; }
   }
+
+/* Layout classes */
+:root,
+[data-theme] {
+  /* one column; % = the width of the box that uses it */
+  --nf-grid-column: calc((100% - (var(--nf-grid-columns) - 1) * var(--nf-grid-gutter)) / var(--nf-grid-columns));
+  /* start of the second axis: the offset columns and their gutters */
+  --nf-grid-offset-inset: calc(var(--nf-grid-column) * var(--nf-grid-offset) + var(--nf-grid-gutter) * var(--nf-grid-offset));
+}
+.nf-axis-offset { margin-inline-start: var(--nf-grid-offset-inset); }
+/* from pc: edge to edge of the screen (or of --nf-bleed-width). Put it where its parent is centred on the screen (in .nf-container) */
+@media (min-width: 1024px) {
+  .nf-bleed {
+    box-sizing: border-box;
+    width: var(--nf-bleed-width, 100vw);
+    max-width: none;
+    margin-inline: calc(50% - var(--nf-bleed-width, 100vw) / 2);
+  }
+  /* 100vw counts the scrollbar: no sideways scroll */
+  body:has(.nf-bleed) { overflow-x: clip; }
+}
+.nf-page-title {
+  margin: 0;
+  font-family: var(--nf-font-family-base);
+  font-size: var(--nf-typescale-display-sm-size);
+  line-height: var(--nf-typescale-display-sm-line-height);
+  font-weight: var(--nf-typescale-display-sm-weight);
+  letter-spacing: var(--nf-letter-spacing-heading);
+  font-feature-settings: var(--nf-font-feature-heading);
+  text-wrap: balance;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1024px) {
+  /* index (a list, a person): the whole width. detail (one work): a step smaller */
+  .nf-page-title {
+    font-size: var(--nf-typescale-display-xl-size);
+    line-height: var(--nf-typescale-display-xl-line-height);
+    font-weight: var(--nf-typescale-display-xl-weight);
+  }
+  .nf-page-title[data-kind='detail'] {
+    font-size: var(--nf-typescale-display-md-size);
+    line-height: var(--nf-typescale-display-md-line-height);
+    font-weight: var(--nf-typescale-display-md-weight);
+  }
+}

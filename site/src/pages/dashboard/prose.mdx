@@ -1,9 +1,9 @@
 ---
 principles: [2]
-from: [/styles/typography, /styles/dimension]
-aliases: [本文, Markdown, 本文スタイル]
-revision: 1
-updated: 2026-12-01
+from: [/styles/typography, /styles/dimension, /guides/page-layout]
+aliases: [本文, Markdown, 本文スタイル, 軸, 端まで, bleed]
+revision: 2
+updated: 2026-12-10
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { Prose } from '@nf/components/Prose';
@@ -34,7 +34,7 @@ export const code = `
 
 ### 使いどころ
 
-<Usage use={['Panel の中のノート本文・説明']} avoid={['ページの見出し・本文（サイトの記事）']} />
+<Usage use={['Panel の中のノート本文・説明', 'サイトの記事・作品の本文（Markdown から作った HTML）']} avoid={['ページの見出し（代わりに .nf-page-title）']} />
 
 ### 関連
 
@@ -63,6 +63,18 @@ export const code = `
 
 - `.nf-prose` クラスだけでも同じ。
 - Markdown の変換は含まない（react-markdown など）。
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | 変換した HTML |
+| `textMediaGap` | `'tight' \| 'group' \| 'lead' \| 'section'` | — | 文と画像の間（[Rhythm](/styles/rhythm)）。省略時 = 段落の間。`data-text-media` |
+| `mediaGap` | `'tight' \| 'group' \| 'lead' \| 'section'` | — | 画像どうしの間。`data-media-gap` |
+| `measure` | `boolean` | `false` | 文を読む幅（`--nf-prose-measure`）に収める。画像は Prose の幅いっぱい。`data-measure` |
+| `axis` | `'start' \| 'offset'` | `'start'` | `offset` = 文を2本目の軸から、見出しと画像は1列目から。画像に続く画像は2本目の軸から（[ページの組み](/guides/page-layout#2本の軸)）。`data-axis` |
+| `bleed` | `'first' \| 'all'` | — | pc から、画像を画面の端まで。`first` = 最初の画像だけ。`data-bleed`。1枚だけなら塊に `.nf-bleed` |
+| `className` | `string` | — | 外側のクラス |
 
 ## アクセシビリティ
 

@@ -29,6 +29,8 @@ export interface MediaProps {
   label?: string;
   /** Hides the whole figure from assistive technology (decoration). */
   decorative?: boolean;
+  /** From pc: edge to edge of the screen (100vw; or --nf-bleed-width). Put it where its parent is centred on the screen (in .nf-container). No rounded corners while it bleeds. */
+  bleed?: boolean;
   /** Rounded corners (shape: corner-m). */
   rounded?: boolean;
   /** img loading. Default: lazy. */
@@ -53,6 +55,7 @@ export function Media({
   label,
   decorative,
   rounded,
+  bleed,
   loading = 'lazy',
   className,
   style,
@@ -62,12 +65,13 @@ export function Media({
   const Root = caption ? 'figure' : 'div';
   return (
     <Root
-      className={cx('nf-media', className)}
+      className={cx('nf-media', bleed && 'nf-bleed', className)}
       data-fit={fit}
       data-caption={caption ? captionPlacement : undefined}
       data-caption-position={caption && captionPlacement === 'overlay' ? captionPosition : undefined}
       data-fill={fill || ratio === 'auto' || undefined}
       data-rounded={rounded || undefined}
+      data-bleed={bleed || undefined}
       data-ratio={frameRatio ? '' : undefined}
       aria-hidden={decorative || undefined}
       style={{ ...(frameRatio && { '--nf-media-ratio': frameRatio }), ...(position && { '--nf-media-position': position }), ...style } as CSSProperties}

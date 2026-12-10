@@ -58,7 +58,7 @@ import = `import { … } from '@nature-fusion/design-system'`。CSS = `import '@
 | [Empty State](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/empty-state) | `EmptyState` | 「予定なし」など空の表示。 | 中身のない Panel・リスト・表 / 中身を読み込めなかった区画（tone="error"） | 読み込み中 / 中身がある区画の上の知らせ（代わりに Alert） / フォームのエラー |
 | [Meta Line](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/meta-line) | `MetaLine` | 出典・日付などメタ情報の1行。 | 出典・日付・作者・所要時間など、記事や項目のメタ情報 | 本文・要約（Prose） / 状態・分類の印（代わりに Badge） |
 | [Checklist](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/checklist) | `Checklist`・`ChecklistItem` | チェック項目の行（表示のみ）。 | 読み込んだタスクの表示（Markdown のチェックボックスなど） | チェックの入力（代わりに Checkbox） |
-| [Prose](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/prose) | `Prose` | Markdown を描いた本文の見た目。 | Panel の中のノート本文・説明 | ページの見出し・本文（サイトの記事） |
+| [Prose](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/prose) | `Prose` | Markdown を描いた本文の見た目。 | Panel の中のノート本文・説明 / サイトの記事・作品の本文（Markdown から作った HTML） | ページの見出し（代わりに .nf-page-title） |
 
 ## ページのない export
 

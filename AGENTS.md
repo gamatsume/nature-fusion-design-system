@@ -20,6 +20,7 @@
 - 部品の中の余白 = `--nf-space-component-*`、レイアウトの余白 = `--nf-space-*`、操作部品の高さ = `--nf-size-control-*`（DESIGN.md の `size`）。
 - 半透明の色 = `color-mix(in srgb, var(--nf-color-…) 40%, transparent)`。
 - 部品の見た目を CSS で上書きしない。違う見た目が要るときは `variant`・`size` を探す。
+- ページの組み（PC）は値でなく型を選ぶ。ページの h1 = `.nf-page-title`（作品の1件 = `data-kind="detail"`）。文と一覧 = `axis="offset"`（`Stack`・`Prose`・`Section`、HTML は `.nf-axis-offset`）。画面の端までの画像 = `Prose` `bleed`・`Media` `bleed`・`.nf-bleed`。列の番号・`grid-column: 5 / -1`・`calc(50% - 50vw)` を書かない。
 
 ## Theme と Mode
 

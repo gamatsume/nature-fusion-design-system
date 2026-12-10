@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cx } from '../_shared/cx';
+import type { Axis } from '../_shared/axis';
 import type { Rhythm } from '../_shared/rhythm';
 import './Prose.css';
 
@@ -12,6 +13,10 @@ export interface ProseProps {
   mediaGap?: Rhythm;
   /** Text keeps to the reading width (--nf-prose-measure); images keep the full width of the Prose (up to their own size), wider than the text. Class: data-measure. */
   measure?: boolean;
+  /** Where the text starts on a wide screen. offset: text on the second axis (after the theme's offset columns, --nf-grid-offset), headings and images from column 1; an image right after an image moves to the second axis. Below pc: start. Default: start. Attribute: data-axis. */
+  axis?: Axis;
+  /** From pc: images edge to edge of the screen: first = the first image only, all = every image. Put the Prose in .nf-container (its parent centred on the screen). Attribute: data-bleed. One image in HTML: class nf-bleed on its block. */
+  bleed?: 'first' | 'all';
   className?: string;
 }
 
@@ -19,9 +24,9 @@ export interface ProseProps {
  * Body text styles for rendered Markdown / HTML: headings, lists, links, code, quotes, tables, images. Same as class .nf-prose.
  * An image = a direct child that is an image block: <p> whose elements are only images (Markdown), .nf-prose-media, <figure>, <picture>, <img>, <video>.
  */
-export function Prose({ children, textMediaGap, mediaGap, measure, className }: ProseProps) {
+export function Prose({ children, textMediaGap, mediaGap, measure, axis, bleed, className }: ProseProps) {
   return (
-    <div className={cx('nf-prose', className)} data-text-media={textMediaGap} data-media-gap={mediaGap} data-measure={measure || undefined}>
+    <div className={cx('nf-prose', className)} data-text-media={textMediaGap} data-media-gap={mediaGap} data-measure={measure || undefined} data-axis={axis === 'offset' ? axis : undefined} data-bleed={bleed}>
       {children}
     </div>
   );

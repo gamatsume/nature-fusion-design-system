@@ -1,0 +1,123 @@
+---
+principles: [2]
+from: [/styles/grid, /styles/typography, /styles/rhythm, /components/stack, /components/section, /dashboard/prose, /components/media]
+aliases: [ページの組み, レイアウト, 軸, オフセット, 段差, 端まで, bleed, offset, ページの見出し]
+revision: 1
+updated: 2026-12-10
+---
+import { PageHeader, Preview } from '../../docs';
+import { DetailSample, IndexSample } from '../../docs/pageLayout';
+
+export const detailCode = `
+<div className="nf-container">
+  <Stack gap="lead">
+    <h1 className="nf-page-title" data-kind="detail">潮だまりの地図</h1>
+    <Prose axis="offset" bleed="first" measure textMediaGap="group" mediaGap="tight">
+      {html}
+    </Prose>
+  </Stack>
+</div>
+`;
+
+export const indexCode = `
+<div className="nf-container">
+  <Stack gap="lead">
+    <h1 className="nf-page-title">作品</h1>
+    <Stack axis="offset" as="ul">…</Stack>
+  </Stack>
+  <Section id="recent" title="最近の作品" axis="side">…</Section>
+</div>
+`;
+
+<PageHeader title="ページの組み" status="beta" lead="PC の画面を、大きさと位置の差で使い分ける型。" />
+
+## 原則
+
+- 列の番号や幅の値は書かず、型（見出しの種類・軸・端まで）を選ぶ。何列空けるかは Theme が決める。
+- 強弱は大きさと位置の差で付ける。
+- 型が効くのは pc から。
+
+## 見本
+
+下の枠は画面の代わりで、「端まで」は枠の端まで。列と見出しの大きさは枠でなく画面の幅で決まるため、見出しは実際のページより枠に対して大きく見える。
+
+### 作品のページ
+
+<Preview code={detailCode} flush>
+  <DetailSample />
+</Preview>
+
+### 一覧のページ
+
+<Preview code={indexCode} flush>
+  <IndexSample />
+</Preview>
+
+## 見出し
+
+ページの見出し（h1）は `.nf-page-title`。画面いっぱいの大きさにし、行の長さを `text-wrap: balance` でそろえる。
+
+| ページ | 型 | SP | pc |
+|---|---|---|---|
+| 一覧・人（作品の一覧、About） | `.nf-page-title` | display-sm | display-xl |
+| 作品（1件のページ） | `.nf-page-title` `data-kind="detail"` | display-sm | display-md |
+
+決まりは [Typography](/styles/typography#ページの見出し) にもある。
+
+## 2本の軸
+
+見出しと画像は1列目から、文と一覧は2本目の軸から始める。pc より狭い画面では軸は1本。
+
+| もの | 軸 | 選び方 |
+|---|---|---|
+| ページの見出し・画像 | 1列目（`start`） | 何も付けない |
+| 文・一覧 | 2本目（`offset`） | `Stack` `axis="offset"`・`Prose` `axis="offset"`・`.nf-axis-offset` |
+| 節の本文（見出しの下に段差） | 2本目 | `Section` `axis="offset"` |
+| 節の見出しを左に残し、本文を横に並べる | 見出し = 空けた列、本文 = 2本目 | `Section` `axis="side"`。見出しはスクロールしても節の終わりまで画面に残る（`position: sticky`）。固定のヘッダーがあるページは、その高さを足した値を `--nf-section-sticky-top` に渡す |
+| 続く2枚目の画像 | 2本目 | `Prose` `axis="offset"` が自動で |
+
+| Theme | 列（pc） | 2本目の軸 |
+|---|---|---|
+| Base・Ocean・Mist | 12 | 5列目から（4列空ける） |
+| Moss | 3（wide 6） | 2列目から（wide は3列目から） |
+
+文の幅は Prose の `measure`（40rem）。文と画像の間（`textMediaGap`・`mediaGap`）は [Rhythm](/styles/rhythm#選び方) で選ぶ。
+
+## 端までの画像
+
+本文の最初の画像を、画面の左右の端まで広げる。2枚目からは列の中。
+
+| 選び方 | 定義 |
+|---|---|
+| `Prose` `bleed="first"` | 最初の画像だけ端まで |
+| `Prose` `bleed="all"` | どの画像も端まで |
+| `Media` `bleed` | その1枚を端まで。キャプションは `.nf-container` の中身の端にそろう |
+| `.nf-bleed` | HTML で1つの塊を端まで |
+
+| 項目 | 定義 |
+|---|---|
+| 画面の幅 | pc（1024px）から。それより狭い画面では列の中のまま |
+| 幅 | `100vw`。枠の中で見せるときは `--nf-bleed-width` に枠の幅を渡す（例 `100cqi`） |
+| 置き場所 | 親が画面の中央にある所（`.nf-container` の中） |
+| 横のスクロール | 端までの画像があるページは `body` が `overflow-x: clip` になる |
+| 角 | 丸めない |
+
+## HTML で使う
+
+部品を使わないときは、同じ型をクラスと data 属性で選ぶ。
+
+```html
+<h1 class="nf-page-title" data-kind="detail">潮だまりの地図</h1>
+<div class="nf-prose" data-axis="offset" data-bleed="first" data-measure>…</div>
+<ul class="nf-axis-offset">…</ul>
+<figure class="nf-bleed">…</figure>
+```
+
+## 使わない
+
+| 使わない | 代わり |
+|---|---|
+| ページの CSS で「5列目から」を `calc` や `grid-column: 5 / -1` で書く | `axis="offset"`・`.nf-axis-offset` |
+| `margin-inline: calc(50% - 50vw)` を書く | `bleed`・`.nf-bleed` |
+| 見出しの大きさを `font-size` で決める | `.nf-page-title`（`data-kind`） |
+| 列の幅が要る計算 | `--nf-grid-column`（1列の幅）・`--nf-grid-offset-inset`（2本目の軸の位置）。部品の型で足りないときだけ |

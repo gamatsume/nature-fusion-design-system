@@ -401,6 +401,23 @@ const spans = (bp) => {
 out += spans(sp);
 for (const bp of largerBps) out += `@media (min-width: ${breakpoints[bp]}) {\n${spans(bp).replace(/^/gm, '  ')}}\n`;
 
+// Layout classes: the two axes, edge to edge, the page title. Derived values are declared again on every themed
+// element, so a nested data-theme counts its own columns (a custom property resolves var() where it is declared).
+out += '\n/* Layout classes */\n';
+out += `:root,\n[data-theme] {\n`;
+out += `  /* one column; % = the width of the box that uses it */\n`;
+out += `  --${PREFIX}-grid-column: calc((100% - (${v('grid.columns')} - 1) * ${v('grid.gutter')}) / ${v('grid.columns')});\n`;
+out += `  /* start of the second axis: the offset columns and their gutters */\n`;
+out += `  --${PREFIX}-grid-offset-inset: calc(var(--${PREFIX}-grid-column) * ${v('grid.offset')} + ${v('grid.gutter')} * ${v('grid.offset')});\n}\n`;
+out += `.${PREFIX}-axis-offset { margin-inline-start: var(--${PREFIX}-grid-offset-inset); }\n`;
+out += `/* from pc: edge to edge of the screen (or of --${PREFIX}-bleed-width). Put it where its parent is centred on the screen (in .${PREFIX}-container) */\n`;
+out += `@media (min-width: ${breakpoints.pc}) {\n  .${PREFIX}-bleed {\n    box-sizing: border-box;\n    width: var(--${PREFIX}-bleed-width, 100vw);\n    max-width: none;\n    margin-inline: calc(50% - var(--${PREFIX}-bleed-width, 100vw) / 2);\n  }\n  /* 100vw counts the scrollbar: no sideways scroll */\n  body:has(.${PREFIX}-bleed) { overflow-x: clip; }\n}\n`;
+out += `.${PREFIX}-page-title {\n  margin: 0;\n  font-family: var(--${PREFIX}-font-family-base);\n  font-size: var(--${PREFIX}-typescale-display-sm-size);\n  line-height: var(--${PREFIX}-typescale-display-sm-line-height);\n  font-weight: var(--${PREFIX}-typescale-display-sm-weight);\n  letter-spacing: var(--${PREFIX}-letter-spacing-heading);\n  font-feature-settings: var(--${PREFIX}-font-feature-heading);\n  text-wrap: balance;\n  word-break: auto-phrase;\n  overflow-wrap: anywhere;\n}\n`;
+out += `@media (min-width: ${breakpoints.pc}) {\n`;
+out += `  /* index (a list, a person): the whole width. detail (one work): a step smaller */\n`;
+out += `  .${PREFIX}-page-title {\n    font-size: var(--${PREFIX}-typescale-display-xl-size);\n    line-height: var(--${PREFIX}-typescale-display-xl-line-height);\n    font-weight: var(--${PREFIX}-typescale-display-xl-weight);\n  }\n`;
+out += `  .${PREFIX}-page-title[data-kind='detail'] {\n    font-size: var(--${PREFIX}-typescale-display-md-size);\n    line-height: var(--${PREFIX}-typescale-display-md-line-height);\n    font-weight: var(--${PREFIX}-typescale-display-md-weight);\n  }\n}\n`;
+
 writeFileSync(join(root, 'src/tokens/tokens.css'), out);
 
 // ---------- Tailwind v4 bridge ----------

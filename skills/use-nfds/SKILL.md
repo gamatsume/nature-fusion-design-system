@@ -24,6 +24,7 @@ description: Nature Fusion Design System（@nature-fusion/design-system）を使
 | Theme | `<NatureTheme theme="…">` / `data-theme`。入れ子は外側を引き継がない |
 | Mode | `data-mode` / OS の設定。Ocean は dark のみ |
 | 並べる間 | 値でなく関係で選ぶ：`Stack` / `Section` の `gap`、`Prose` の `textMediaGap`・`mediaGap`、CSS は `--nf-rhythm-tight / group / lead / section`。部品に外側の margin を付けない。`npx nfds-lint src --prefer-rhythm` で `--nf-space-<段>` を警告 |
+| ページの組み（PC） | 列の番号や `calc` を書かず型を選ぶ：ページの h1 = `.nf-page-title`（作品の1件 = `data-kind="detail"`）、文と一覧 = `axis="offset"`（`Stack`・`Prose`・`Section`。HTML は `.nf-axis-offset`）、節の見出しを左に残す = `Section` `axis="side"`、画面の端までの画像 = `Prose` `bleed="first"`・`Media` `bleed`・`.nf-bleed` |
 | Effect | 本文の後ろ（`<Hero effect={<ThemeEffect />} />`。`ThemeEffect` = `@nature-fusion/design-system/effects`）。`MotionPauseToggle` を同じページに |
 | hover | `@media (hover: hover)` の中（lint は CSS） |
 | 動き | `transition: all` を書かない。時間と緩急は `--nf-motion-*` |

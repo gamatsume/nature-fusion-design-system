@@ -1293,6 +1293,7 @@ const gridDef: Record<keyof typeof tokens.grid, string> = {
   gutter: '列の間（溝）',
   margin: '左右の余白',
   'max-width': '内容の最大幅（余白を除く）',
+  offset: '2本目の軸の前に空ける列の数（0 = 軸は1本）',
 };
 
 const bpText = (v: unknown) => (isResponsive(v) ? bps.map((b) => px(v[b])) : bps.map(() => px(v as string)));

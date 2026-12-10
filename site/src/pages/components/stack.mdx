@@ -1,8 +1,8 @@
 ---
 principles: [2]
-from: [/styles/rhythm, /styles/dimension]
-aliases: [スタック, 縦に並べる, 余白, gap]
-revision: 1
+from: [/styles/rhythm, /styles/dimension, /guides/page-layout]
+aliases: [スタック, 縦に並べる, 余白, gap, 軸, offset]
+revision: 2
 updated: 2026-12-10
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
@@ -59,6 +59,7 @@ export const code = `
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `gap` | `'tight' \| 'group' \| 'lead' \| 'section'` | `'group'` | 子どうしの関係（[Rhythm](/styles/rhythm#選び方)） |
+| `axis` | `'start' \| 'offset'` | `'start'` | 始まる軸。`offset` = 2本目の軸から（Theme の `--nf-grid-offset` 列を空ける。pc 未満は空けない。[ページの組み](/guides/page-layout#2本の軸)） |
 | `as` | `'div' \| 'section' \| 'article' \| 'main' \| 'ul' \| 'ol'` | `'div'` | 要素 |
 | `children` | `ReactNode` | — | 並べるもの |
 | `className` | `string` | — | 外側のクラス |
@@ -67,6 +68,7 @@ export const code = `
 |---|---|
 | 間 | `gap` → `--nf-rhythm-*`。子の上下の `margin` = 0 |
 | `ul`・`ol` | 行頭の記号なし・`role="list"` |
+| 軸 | `axis="offset"` → `margin-inline-start: var(--nf-grid-offset-inset)`（= `.nf-axis-offset`） |
 
 ## アクセシビリティ
 

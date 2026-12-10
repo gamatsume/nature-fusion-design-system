@@ -96,6 +96,33 @@
 /* measure: text to the reading width; images keep the full width of the Prose (up to their own size) */
 .nf-prose[data-measure] > :not(:is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img)) { max-inline-size: var(--nf-prose-measure); }
 
+/*
+ * axis offset (from pc, columns: --nf-grid-offset): text on the second axis, headings and images from column 1.
+ * An image right after an image moves to the second axis (one large, one smaller), unless every image bleeds.
+ */
+.nf-prose[data-axis='offset'] > :not(:is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img), h1, h2, h3, h4, h5, h6) { margin-inline-start: var(--nf-grid-offset-inset); }
+.nf-prose[data-axis='offset']:not([data-bleed='all']) > :is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img) + :is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img) {
+  margin-inline-start: var(--nf-grid-offset-inset);
+  max-width: calc(100% - var(--nf-grid-offset-inset));
+}
+
+/* bleed (from pc): images edge to edge of the screen (first = the first image only, all = every image). Same as .nf-bleed */
+@media (min-width: 1024px) {
+  .nf-prose[data-bleed='first'] > :is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img):not(:is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img) ~ :is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img)),
+  .nf-prose[data-bleed='all'] > :is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img),
+  .nf-prose > .nf-bleed {
+    box-sizing: border-box;
+    width: var(--nf-bleed-width, 100vw); max-width: none;
+    margin-inline: calc(50% - var(--nf-bleed-width, 100vw) / 2);
+  }
+  .nf-prose[data-bleed='first'] > :is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img):not(:is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img) ~ :is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img)) :is(img, picture, video),
+  .nf-prose[data-bleed='all'] > :is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img) :is(img, picture, video),
+  .nf-prose > .nf-bleed :is(img, picture, video),
+  .nf-prose[data-bleed='first'] > :is(img, video):not(:is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img) ~ :is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img)),
+  .nf-prose[data-bleed='all'] > :is(img, video) { width: 100%; border-radius: 0; }
+  body:has(.nf-prose[data-bleed]) { overflow-x: clip; }
+}
+
 /* touch: a link in the text reaches about 25px top to bottom (2.5.8 inline); lines with a link are 27px or more,
    so boxes on two lines do not overlap (same as Link) */
 @media (pointer: coarse) {

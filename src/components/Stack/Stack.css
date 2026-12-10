@@ -12,3 +12,4 @@
 .nf-stack[data-gap='tight'] { gap: var(--nf-rhythm-tight); }
 .nf-stack[data-gap='lead'] { gap: var(--nf-rhythm-lead); }
 .nf-stack[data-gap='section'] { gap: var(--nf-rhythm-section); }
+.nf-stack[data-axis='offset'] { margin-inline-start: var(--nf-grid-offset-inset); }

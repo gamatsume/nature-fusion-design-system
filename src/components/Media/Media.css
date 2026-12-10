@@ -15,6 +15,11 @@
 .nf-media[data-fill] { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; }
 .nf-media[data-fill] > .nf-media__frame { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
 .nf-media[data-rounded] > .nf-media__frame { border-radius: var(--nf-shape-corner-m); }
+/* bleed (from pc): edge to edge by the class .nf-bleed; the caption keeps to the content edges of .nf-container */
+@media (min-width: 1024px) {
+  .nf-media[data-bleed] > .nf-media__frame { border-radius: 0; }
+  .nf-media[data-bleed]:not([data-caption='overlay']) > .nf-media__caption { padding-inline: max(var(--nf-grid-margin), (var(--nf-bleed-width, 100vw) - var(--nf-grid-max-width)) / 2); }
+}
 .nf-media__frame > :is(img, video, picture, svg, .nf-media__placeholder) {
   display: block; width: 100%; height: 100%;
 }

@@ -58,10 +58,27 @@ Moss にしかない段（`display-xl`・`headline-sm`・`title-xl`・`title-sm`
 |---|---|---|---|
 | `--nf-font-feature-heading` | 部品の題（Hero・Section Heading・Card・Dialog・Sheet・Header のドロワーとメニュー）の `font-feature-settings` | `normal`（ベタ組み：かな = 全角の幅） | `"palt"`（かなを字面の幅に詰める。欧文はそのまま） |
 
+## ページの見出し
+
+ページの見出し（h1）は、ページの種類で大きさを選ぶ。pc では画面いっぱいの大きさにし、行の長さを `text-wrap: balance` でそろえる。
+
+組み全体は [ページの組み](/guides/page-layout) にある。
+
+| ページ | クラス | SP | pc |
+|---|---|---|---|
+| 一覧・人（作品の一覧、About） | `.nf-page-title` | display-sm | display-xl |
+| 作品（1件のページ） | `.nf-page-title` `data-kind="detail"` | display-sm | display-md |
+
+| 迷うとき | 選び方 |
+|---|---|
+| 主役が見出しの言葉（一覧の名前、人の名前） | 一覧・人 |
+| 主役が中身（作品の画像・本文） | 作品 |
+
 ## 使い方
 
 ```html
 <p class="nf-typescale-body-md">…</p>
+<h1 class="nf-page-title">作品</h1>
 ```
 
 ```css

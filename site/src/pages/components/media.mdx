@@ -1,9 +1,9 @@
 ---
 principles: [2]
 from: [/styles/shape, /styles/dimension]
-aliases: [メディア, 画像, Figure]
-revision: 1
-updated: 2026-12-01
+aliases: [メディア, 画像, Figure, 端まで, bleed]
+revision: 2
+updated: 2026-12-10
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { MediaSamples } from '../../docs/samples';
@@ -77,6 +77,7 @@ export const code = `
 | `label` | `string` | — | `children` / `placeholder` を1枚の画像として読む名前（`role="img"`） |
 | `decorative` | `boolean` | `false` | 全体を支援技術から隠す |
 | `rounded` | `boolean` | `false` | 角丸（`--nf-shape-corner-m`） |
+| `bleed` | `boolean` | `false` | pc から、画面の左右の端まで広げる（`100vw`、または `--nf-bleed-width`）。`.nf-container` の中に置く。端まで広げている間は角を丸めない。下に置くキャプションは `.nf-container` の中身の端にそろう（[ページの組み](/guides/page-layout#端までの画像)） |
 | `loading` | `'lazy' \| 'eager'` | `'lazy'` | `<img>` の読み込み |
 
 ## アクセシビリティ
