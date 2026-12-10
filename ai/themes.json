@@ -83,9 +83,9 @@
       "range": [
         { "item": "色", "range": "gray の段（98・95・85・75・65・55・45・25・15）と white・black。gray 35・5 は使わない（わずかに色を持つ）" },
         { "item": "余白", "range": "`--nf-space-*`（レイアウト）と `--nf-space-component-*`（部品の中）の段" },
-        { "item": "Effect", "range": "背景の Effect はなし。素材の Effect（文字・画像にかける霧と光）：Hero = 遠霞・光芒・霧晴れ（既定）、朝靄・滲み・曇り硝子は使う側が選ぶ。霧・光・水滴の色は灰色のロールだけ（`--nf-color-effect-veil`・`scene-light`・`scene-glint`）" }
+        { "item": "Effect", "range": "背景の Effect はなし。素材の Effect（文字・画像にかける霧と光）：Hero = 遠霞・光芒＋見出しは Utakata の `play=\"once\"`（既定）、朝靄・滲み・曇り硝子・画像の霧晴れは使う側が選ぶ。霧・光・水滴の色は灰色のロールだけ（`--nf-color-effect-veil`・`scene-light`・`scene-glint`）" }
       ],
-      "effect": "背景なし。素材の Effect（文字・画像）= Hero `mist` の Togasumi・Kobo・Kiribare"
+      "effect": "背景なし。素材の Effect（文字・画像）= Hero `mist` の Togasumi・Kobo、見出し = Utakata `play=\"once\"`"
     }
   }
 }

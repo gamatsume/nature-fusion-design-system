@@ -1,5 +1,6 @@
 /* Material effects: fog, haze and light on text and images (src/effects/material).
-   Times: --nf-motion-drift-* (one loop of a drift; the one-time clearing = a share of drift-s).
+   Times: --nf-motion-drift-* (one loop of a drift; the one-time clearing of an image = a share of drift-s).
+   Text that clears once: Utakata play="once" (components/Utakata).
    Stopped (prefers-reduced-motion, <html data-motion="paused">): the final look, standing still. */
 
 /* the theme's light: the way it travels (+x = right, +y = down), from --nf-light-angle (as .nf-effect) */
@@ -16,24 +17,6 @@
 
 /* a layer over an image: fills the positioned parent, never in the way */
 .nf-material-layer { position: absolute; inset: 0; pointer-events: none; }
-
-/* ---------- Kiribare 霧晴れ (text): each character clears out of the fog once ---------- */
-.nf-kiribare {
-  /* 1.8s with drift-s 36s */
-  --nf-kiribare-duration: calc(var(--nf-motion-drift-s-duration) / 20);
-}
-.nf-kiribare__word { display: inline-block; white-space: nowrap; }
-.nf-kiribare__char { display: inline-block; }
-.nf-kiribare[data-reveal='wait'] .nf-kiribare__char { opacity: 0; filter: blur(0.32em); }
-.nf-kiribare[data-reveal='play'] .nf-kiribare__char {
-  animation: nf-kiribare var(--nf-kiribare-duration) var(--nf-motion-swell-easing) both;
-  animation-delay: var(--nf-kiribare-delay, 0ms);
-}
-@keyframes nf-kiribare {
-  from { opacity: 0; filter: blur(0.32em); transform: translateY(0.06em) scale(1.04); }
-  55% { opacity: 0.85; }
-  to { opacity: 1; filter: blur(0); transform: none; }
-}
 
 /* ---------- Asamoya 朝靄: a band of mist drifts over large text (strongest 40%) ---------- */
 .nf-asamoya { position: relative; display: inline-block; isolation: isolate; }
@@ -132,14 +115,12 @@
 :root[data-motion='paused'] .nf-asamoya::after,
 :root[data-motion='paused'] .nf-nijimi,
 :root[data-motion='paused'] .nf-togasumi__haze { animation-play-state: paused; }
-:root[data-motion='paused'] .nf-kiribare .nf-kiribare__char,
 :root[data-motion='paused'] [data-reveal] > .nf-media__frame > :not(.nf-material-layer) { animation: none; opacity: 1; filter: none; transform: none; }
 :root[data-motion='paused'] [data-reveal] > .nf-media__frame > .nf-kiribare-veil { animation: none; opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .nf-asamoya::after,
   .nf-nijimi,
   .nf-togasumi__haze { animation: none; }
-  .nf-kiribare .nf-kiribare__char,
   [data-reveal] > .nf-media__frame > :not(.nf-material-layer) { animation: none; opacity: 1; filter: none; transform: none; }
   [data-reveal] > .nf-media__frame > .nf-kiribare-veil { animation: none; opacity: 0; }
 }

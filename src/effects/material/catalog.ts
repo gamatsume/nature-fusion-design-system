@@ -23,7 +23,7 @@ export interface MaterialEffectDefinition {
   title: string;
   nameJa: string;
   /** What it goes on. */
-  target: 'text' | 'image' | 'text-image';
+  target: 'text' | 'image';
   description: string;
   /** Fog over text at its strongest (text effects): large text keeps 3:1 (check:effects). */
   textFog?: readonly TextFogLayer[];
@@ -31,7 +31,8 @@ export interface MaterialEffectDefinition {
 
 /** The material effects: on text and images (not backgrounds; not in effectCatalog). */
 export const materialEffectCatalog = [
-  { title: 'Kiribare', nameJa: '霧晴れ', target: 'text-image', description: 'ぼかしが晴れて形が戻る。一度だけ。' },
+  // text clearing once = Utakata play="once" (components)
+  { title: 'Kiribare', nameJa: '霧晴れ', target: 'image', description: 'ぼかしと霧が晴れて形が戻る。一度だけ。' },
   {
     title: 'Asamoya',
     nameJa: '朝靄',

@@ -20,3 +20,4 @@
 .doc-mist-media .doc-mist-replay { align-items: flex-start; }
 .doc-mist-media .doc-mist-replay > .nf-media { width: 100%; }
 .doc-mist-hero { width: 100%; }
+.doc-mist-text .nf-utakata__words { justify-content: center; }

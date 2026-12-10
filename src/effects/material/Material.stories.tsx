@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Hero } from '../../components/Hero';
 import { Media, type MediaEffect } from '../../components/Media';
 import { Asamoya } from './Asamoya';
-import { Kiribare } from './Kiribare';
 import { Nijimi } from './Nijimi';
 
 /** A gray placeholder picture (bands of hills under a pale sky) in the theme's colors. */
@@ -18,17 +17,16 @@ const big = { fontSize: 'var(--nf-typescale-display-md-size)', lineHeight: 'var(
 
 const meta = {
   title: 'Effects/Material',
-  component: Kiribare,
+  component: Asamoya,
   parameters: { layout: 'padded' },
   globals: { theme: 'mist' },
-  args: { children: '霧が晴れて、輪郭が戻る' },
-} satisfies Meta<typeof Kiribare>;
+  args: { children: 'Morning mist' },
+} satisfies Meta<typeof Asamoya>;
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const KiribareText: Story = { render: (args) => <Kiribare as="h1" {...args} style={big} /> };
-export const KiribareLatin: Story = { args: { children: 'Shapes return out of the morning mist' }, render: (args) => <Kiribare as="h1" {...args} style={big} /> };
+// text that clears once: Utakata play="once" (Components/Utakata)
 export const AsamoyaText: Story = { render: () => <p style={big}><Asamoya>Morning mist</Asamoya></p> };
 export const NijimiText: Story = { render: () => <h1 style={big}><Nijimi>光が滲む</Nijimi></h1> };
 export const NijimiDark: Story = { ...NijimiText, globals: { mode: 'dark' } };

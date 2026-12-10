@@ -24,7 +24,7 @@ export function fogTiles() {
   tiles ??= {
     /** Asamoya: a band over text, 640 × 220. */
     band: cloudNoise(0.006, 0.02, 4, 640, 220),
-    /** Togasumi near haze / Kiribare veil, 900 × 300. */
+    /** Togasumi near haze / Kiribare veil (image), 900 × 300. */
     near: cloudNoise(0.004, 0.011, 9, 900, 300),
     /** Togasumi far haze, 1400 × 420. */
     far: cloudNoise(0.003, 0.008, 2, 1400, 420),

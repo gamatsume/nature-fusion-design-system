@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { Asamoya, Kiribare, Nijimi, type ImageEffectName } from '@nf/effects';
+import { Asamoya, Nijimi, type ImageEffectName } from '@nf/effects';
+import { Utakata } from '@nf/components/Utakata';
 import { Media } from '@nf/components/Media';
 import { Hero } from '@nf/components/Hero';
 import { Button } from '@nf/components/Button';
@@ -144,17 +145,14 @@ function Replay({ children, label }: { children: (key: number) => ReactNode; lab
   );
 }
 
-export function KiribareSample() {
+/** Text that clears once (Utakata play="once"), with a replay. */
+export function UtakataOnceSample({ text = '霧が晴れて、輪郭が戻る' }: { text?: string }) {
   return (
-    <Replay label="霧晴れ">
+    <Replay label="一度だけ晴れる文">
       {(k) => (
-        <p key={k} className="doc-mist-text" data-size="l">
-          <Kiribare>
-            霧が晴れて、
-            <br />
-            輪郭が戻る
-          </Kiribare>
-        </p>
+        <div key={k} className="doc-mist-text" data-size="l">
+          <Utakata text={text} play="once" style={{ margin: 0 }} />
+        </div>
       )}
     </Replay>
   );

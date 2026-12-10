@@ -1,12 +1,12 @@
 ---
 principles: [1, 2]
-from: [/styles/motion, /styles/color, /styles/light, /themes/mist]
+from: [/styles/motion, /styles/color, /styles/light, /themes/mist, /components/utakata]
 aliases: [霧晴れ, 朝靄, 滲み, 曇り硝子, 遠霞, 光芒, 霧]
 revision: 1
 updated: 2026-12-10
 ---
 import { PageHeader, Preview, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
-import { KiribareSample, AsamoyaSample, NijimiSample, MediaEffectSample, MistHeroSample } from '../../docs/mistEffects';
+import { UtakataOnceSample, AsamoyaSample, NijimiSample, MediaEffectSample, MistHeroSample } from '../../docs/mistEffects';
 
 <PageHeader title="素材の Effect" status="beta" lead="文字と画像にかける霧・光・空気。" />
 
@@ -18,7 +18,7 @@ import { KiribareSample, AsamoyaSample, NijimiSample, MediaEffectSample, MistHer
 
 | Effect | かける先 | 動き | 止めたとき |
 |---|---|---|---|
-| [`Kiribare`](#kiribare-霧晴れ) 霧晴れ | 見出し・画像 | 一度だけ。ぼかしが晴れる | 晴れた姿 |
+| [`Kiribare`](#kiribare-霧晴れ) 霧晴れ | 画像（文字 = [Utakata](/components/utakata#一度だけ晴れる) の `play="once"`） | 一度だけ。ぼかしが晴れる | 晴れた姿 |
 | [`Asamoya`](#asamoya-朝靄) 朝靄 | 24px 以上の文字 | 霧の帯が流れ続ける | 帯が止まる |
 | [`Nijimi`](#nijimi-滲み) 滲み | 見出し | 縁の滲みが満ち引きする | 滲みが残り、止まる |
 | [`Kumorigarasu`](#kumorigarasu-曇り硝子) 曇り硝子 | 画像 | なぞった跡が晴れ、また曇る | 曇り直さない。なぞると晴れる |
@@ -31,7 +31,7 @@ import { KiribareSample, AsamoyaSample, NijimiSample, MediaEffectSample, MistHer
 | 既定の Theme | Mist（[Hero](/components/hero) の `mist`） |
 | 霧の色 | `--nf-color-effect-veil`（[Color](/styles/color#effect)） |
 | 光 | 向き = [`--nf-light-angle`](/styles/light#向き)、強さ = 0.7 + 0.3 × [`--nf-light-intensity`](/styles/light#light)（`lightGain`） |
-| 時間 | [`--nf-motion-drift-*`](/styles/motion#drift-霧の流れ) |
+| 時間 | [`--nf-motion-drift-*`](/styles/motion#drift-霧の流れ)。背景の Effect・部品の飾りの繰り返し = `--nf-motion-ambient-duration`、霧・霞の流れ = `drift` |
 | 入口 | `@nature-fusion/design-system/effects`。画像は `Media` の `effect`、Hero は `variant="mist"` |
 
 ### 由来
@@ -48,7 +48,7 @@ import { KiribareSample, AsamoyaSample, NijimiSample, MediaEffectSample, MistHer
   <NoteValues>
     - 霧の色 = [`--nf-color-effect-veil`](/styles/color#effect)：Mist light gray 98 / dark gray 25
     - 霧の模様 = 雲状のノイズ（SVG の fractal noise）を mask に使う。タイル 640 × 220・900 × 300・1400 × 420px
-    - 霧晴れの遅れ = 文字ごとに最大 0.6s（読む順 30% ＋ ばらつき 70%）
+    - 霧晴れの遅れ（文字 = Utakata の `play="once"`）= 文字ごとに最大 0.6s（読む順 30% ＋ ばらつき 70%）
     - 霞の流れ = [`drift-m`](/styles/motion#drift-霧の流れ)（72s）と `drift-l`（108s、逆向き）
     - 光芒の向き = [`--nf-light-angle`](/styles/light#向き)（Mist 27deg）、筋 7本、塵 = 筋の中でだけ光る
   </NoteValues>
@@ -57,10 +57,10 @@ import { KiribareSample, AsamoyaSample, NijimiSample, MediaEffectSample, MistHer
 ## 使い方
 
 ```tsx
-import { Hero, Media } from '@nature-fusion/design-system';
-import { Kiribare, Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
+import { Hero, Media, Utakata } from '@nature-fusion/design-system';
+import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
-<Kiribare as="h1">霧の中で、形が浮かぶ</Kiribare>
+<Utakata as="h1" text="霧の中で、形が浮かぶ" play="once" />
 <Media src="/lake.jpg" alt="湖と遠い山" effect="togasumi" />
 <Hero variant="mist" title="…" background={<img src="/ridge.jpg" alt="" />} />
 ```
@@ -68,27 +68,18 @@ import { Kiribare, Asamoya, Nijimi } from '@nature-fusion/design-system/effects'
 ### Kiribare 霧晴れ
 
 <Preview theme="mist">
-  <KiribareSample />
+  <MediaEffectSample effect="kiribare" />
 </Preview>
 
 <Preview theme="mist">
-  <MediaEffectSample effect="kiribare" />
+  <UtakataOnceSample />
 </Preview>
 
 | 項目 | 定義 |
 |---|---|
-| 動き | 見えたときに一度だけ。1字ずつ、ぼかし 0.32em → 0。1.8s（`drift-s` ÷ 20）、`swell` の easing |
-| 順番 | 文字ごとに最大 0.6s の遅れ（`seed` で決まる） |
-| 文字の分け方 | ラテン文字の単語は1つにまとめ、単語の中で改行しない。句読点・閉じ括弧は前の字に、開き括弧は次の字に付ける |
-| 読み上げ | 元の文（視覚的に隠す）。分けた文字は `aria-hidden` |
-| 画像（`Media effect="kiribare"`） | ぼかし 22px と霧の層が横へ抜ける。2.6s（`drift-s` ÷ 14） |
+| 画像（`Media effect="kiribare"`） | 見えたときに一度だけ。ぼかし 22px と霧の層が横へ抜ける。2.6s（`drift-s` ÷ 14）、`swell` の easing |
+| 文字 | [Utakata](/components/utakata#一度だけ晴れる) の `play="once"`。1字ずつ、1.8s（`--nf-utakata-once-duration`）、遅れは最大 0.6s |
 | 本文 | 使わない |
-
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `as` | `ElementType` | `'span'` | 要素（`h1` など） |
-| `children` | `ReactNode` | — | 文字。`<br>` 可。リンクなどの部品は入れない |
-| `seed` | `number` | `17` | 晴れる順 |
 
 ### Asamoya 朝靄
 
@@ -187,7 +178,7 @@ import { Kiribare, Asamoya, Nijimi } from '@nature-fusion/design-system/effects'
 
 | 項目 | 定義 | 達成基準 |
 |---|---|---|
-| 文字 | 本物の文字のまま（選べる・読み上げられる）。霧晴れは元の文を読み上げ、分けた文字は `aria-hidden` | 1.3.1 |
+| 文字 | 本物の文字のまま（選べる・読み上げられる）。文字の霧晴れ（Utakata）は元の文を読み上げ、分けた文字は `aria-hidden` | 1.3.1 |
 | 霧の濃さ | 朝靄・滲みの最も濃い所で、大きい文字 3:1 以上（全 Theme・Mode × surface の3段。`check:effects`） | 1.4.3 |
 | 画像の層 | 霞・光・曇りは `aria-hidden`。画像の代替テキストはそのまま読まれる | 1.1.1 |
 | 動き | 動きを減らす設定で止まる | 2.3.3（AAA） |

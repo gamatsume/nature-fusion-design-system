@@ -549,6 +549,7 @@
   --nf-tooltip-max-width: var(--nf-ref-dimension-220);
   --nf-utakata-blur: 0.18em;
   --nf-utakata-drift: 0.25em;
+  --nf-utakata-once-duration: 1800ms;
 }
 
 /* Mode: light (default) */

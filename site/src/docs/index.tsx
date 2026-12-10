@@ -471,7 +471,7 @@ const colorGroups: Record<string, ColorRow[]> = {
     { role: 'effect-blossom', use: 'Effect の装飾：桜の淡い紅（Hanafubuki）' },
     { role: 'effect-ember', use: 'Effect の装飾：窯の灯り・熾火の橙（Komorebi の dark）' },
     { role: 'effect-sunlight', use: 'Effect の装飾：暖かい日の光（Komorebi の light）' },
-    { role: 'effect-veil', use: '素材の Effect：文字・画像にかかる霧と霞（Asamoya・Togasumi・Kumorigarasu・Kiribare）' },
+    { role: 'effect-veil', use: '素材の Effect：文字・画像にかかる霧と霞（Asamoya・Togasumi・Kumorigarasu・画像の Kiribare）' },
   ],
   link: [
     { role: 'primary', part: 'fill', use: 'リンク（未訪問）', textOn: 'surface' },

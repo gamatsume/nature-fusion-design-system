@@ -9,6 +9,11 @@
     "drift": {
       "$value": "0.25em",
       "$description": "How far a word rises while it forms and while it melts away: a bubble rising to the surface."
+    },
+    "once-duration": {
+      "$type": "duration",
+      "$value": "1800ms",
+      "$description": "play=\"once\": how long one character takes to clear out of the blur (delays of up to 600ms come on top)."
     }
   }
 }

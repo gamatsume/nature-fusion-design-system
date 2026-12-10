@@ -39,9 +39,11 @@ import { AnchorSample, CardDetailSample, EnterExitSample, MotionCompare, PageTra
 
 繰り返す長い流れ。[素材の Effect](/effects/material) の霧と霞だけに使う。
 
+使い分け：背景・部品の飾りの繰り返し = [`ambient`](#背景の動き)、霧・霞・滲みの流れ = `drift`。
+
 | 段 | トークン | 値 | 用途 |
 |---|---|---|---|
-| s | `--nf-motion-drift-s-duration` | 36s | Asamoya の霧の帯の一巡。霧晴れ（文字 ÷ 20 = 1.8s、画像 ÷ 14 ≒ 2.6s）、滲み（÷ 4.5 = 8s） |
+| s | `--nf-motion-drift-s-duration` | 36s | Asamoya の霧の帯の一巡。画像の霧晴れ（÷ 14 ≒ 2.6s）、滲み（÷ 4.5 = 8s） |
 | m | `--nf-motion-drift-m-duration` | 72s | Togasumi の手前の霞 |
 | l | `--nf-motion-drift-l-duration` | 108s | Togasumi の奥の霞（逆向き） |
 | 緩急 | `--nf-motion-drift-easing` | `linear` | すべての段 |
@@ -321,7 +323,7 @@ const open = (id: string) => startViewTransition(() => flushSync(() => setOpenId
 
 | CSS 変数 | 値 | 定義 |
 |---|---|---|
-| `--nf-motion-ambient-duration` | Base 12s・Ocean 15s | ゆっくり繰り返す背景の動きの1周（[Footer の泡](/components/footer#沈めた名前と泡)）。動きを減らす設定と一時停止で止まる |
+| `--nf-motion-ambient-duration` | Base 12s・Ocean 15s | ゆっくり繰り返す背景の動きの1周（[Footer の泡](/components/footer#沈めた名前と泡)）。動きを減らす設定と一時停止で止まる。霧・霞の流れは [`drift`](#drift-霧の流れ) |
 
 ## Primitive（参照元）
 

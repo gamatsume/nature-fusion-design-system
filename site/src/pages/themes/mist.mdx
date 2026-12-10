@@ -1,6 +1,6 @@
 ---
 principles: [1, 2]
-from: [/styles/color, /styles/dimension, /styles/grid, /components/alert]
+from: [/styles/color, /styles/dimension, /styles/grid, /components/alert, /effects/material, /components/hero]
 ---
 import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable, ObservationNote, NoteObservation, NoteItem, NoteWords, NoteValues } from '../../docs';
 import { ThemeSceneCard } from '../../ThemeScene';
@@ -50,6 +50,7 @@ import { Alert } from '@nf/components/Alert';
     - [`--nf-size-field-error-icon`](#spacing) = 16px（入力欄のエラー文の頭に記号）。[`--nf-size-control-focus-offset`](#spacing) = 2px（フォーカスの輪を欄から離す）
     - [`surface`](#motion)・[`settle`](#motion) の移動 = 2px、[`swell`](#motion) = 8px（Base 4px・16px）
     - [`--nf-material-edge-color`](/styles/material) = `transparent`、`grain` = `none`（光の縁と粒なし）。`opacity` = light 94% / dark 80%
+    - [構造](#構造)：霧が遠いものから隠す → ページの頭は霧の情景、見出しは見えたときに晴れ、情景の下端は地に溶ける
     - [Hero](#既定コンポーネント) = `mist`。霧の色 [`--nf-color-effect-veil`](#color) = light gray 98 / dark gray 25。霞の流れ = [`drift-m`・`drift-l`](/styles/motion#drift-霧の流れ)（72s・108s）
   </NoteValues>
 </ObservationNote>
@@ -110,11 +111,31 @@ info と success は同じ段。区別 = アイコンの形と見出し。
 
 <GridTable theme="mist" />
 
+## 構造
+
+| 項目 | Base | Mist |
+|---|---|---|
+| ページの骨組み | 1段 | 1段。頭 = 全幅の霧の情景（Hero `mist`、`ocean` の最小の高さの 70%）、文字は情景の下の地 |
+| Header | 線あり | 組みは Base と同じ。線なし（`--nf-size-line-rule` 0） |
+| Footer | 線あり | 組みは Base と同じ。線なし |
+| ナビ | 上 | 上（Base と同じ） |
+| 部品のセット | 背景の Effect あり | 背景の Effect なし。[素材の Effect](/effects/material)（遠霞・光芒・霧晴れ）を Hero と画像にだけ |
+| 中身の形 | 見出し・本文・部品 | 写真・作品・長い文。見出しは見えたときに一度だけ晴れる |
+| 密度 | 基準 | 低い。余白 = 全段で Base 以上 |
+
+| 構造の向き | 効く値 |
+|---|---|
+| 近づくと見えてくる | 見出し = [Utakata](/components/utakata#一度だけ晴れる) の `play="once"`（1.8s、遅れ最大 0.6s）。画像 = [Media](/components/media) の `effect="kiribare"`（2.6s） |
+| 情報を段階的に出す | Hero：情景（霞・光）→ 晴れる見出し → リード・CTA の順に、上から下へ置く |
+| 輪郭の薄い区切り | 情景の下端を地に溶かす（12% = `surface`、58% まで）。区切りの線 = 0px |
+| 広い余白 | 情景の高さのうち、文字の上 = 70% − `--nf-space-xl` |
+| 少ない部品 | Hero の層 = 背景・遠霞・光芒・文字だけ。`effect`（背景の Effect）を置かない |
+
 ## 既定コンポーネント
 
 | コンポーネント | 既定のバリアント |
 |---|---|
-| [Hero](/components/hero) | `mist`（遠霞＋光芒＋霧晴れ） |
+| [Hero](/components/hero) | `mist`（遠霞＋光芒＋一度だけ晴れる見出し） |
 | ほか | `standard` |
 
 ## Effect
@@ -127,7 +148,8 @@ info と success は同じ段。区別 = アイコンの形と見出し。
 |---|---|
 | [Togasumi](/effects/material#togasumi-遠霞) 遠霞 | Hero の背景 |
 | [Kobo](/effects/material#kobo-光芒) 光芒 | Hero の背景（筋の強さ 0.8、塵 60） |
-| [Kiribare](/effects/material#kiribare-霧晴れ) 霧晴れ | Hero の見出し |
+| [Utakata](/components/utakata#一度だけ晴れる)（`play="once"`） | Hero の見出し |
+| [Kiribare](/effects/material#kiribare-霧晴れ) 霧晴れ | 画像（`Media effect="kiribare"`）。使う側が選ぶ |
 | [Asamoya](/effects/material#asamoya-朝靄) 朝靄・[Nijimi](/effects/material#nijimi-滲み) 滲み・[Kumorigarasu](/effects/material#kumorigarasu-曇り硝子) 曇り硝子 | 使う側が選ぶ |
 
 霧・光・水滴の色 = 灰色のロールだけ（`effect-veil` light gray 98 / dark gray 25、`scene-light`・`scene-glint`）。

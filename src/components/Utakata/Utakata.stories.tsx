@@ -26,3 +26,10 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Japanese: Story = { args: { text: '冷たい海でクジラが歌い、潜ったあとも歌が残る。' } };
 export const Stays: Story = { args: { vanish: false } };
+/** Not tied to scrolling: clears once when it comes into view, character by character, and stays. */
+export const Once: Story = {
+  args: { text: '霧が晴れて、輪郭が戻る', play: 'once' },
+  render: (args) => <Utakata {...args} style={big} />,
+  globals: { theme: 'mist' },
+};
+export const OnceLatin: Story = { ...Once, args: { text: 'Shapes return out of the morning mist', play: 'once' } };

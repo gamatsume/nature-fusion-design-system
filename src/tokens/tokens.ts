@@ -1179,7 +1179,8 @@ export const tokens = {
   },
   "utakata": {
     "blur": "0.18em",
-    "drift": "0.25em"
+    "drift": "0.25em",
+    "once-duration": "1800ms"
   },
   /** @deprecated V1 alias of `tokens.space`. Removed in V2. */
   "spacing": {
@@ -2924,7 +2925,8 @@ export const vars = {
   },
   "utakata": {
     "blur": "var(--nf-utakata-blur)",
-    "drift": "var(--nf-utakata-drift)"
+    "drift": "var(--nf-utakata-drift)",
+    "once-duration": "var(--nf-utakata-once-duration)"
   },
   /** @deprecated V1 alias of `vars.space`. Removed in V2. */
   "spacing": {

@@ -10,3 +10,23 @@
 .nf-utakata__words[data-split='word'] { column-gap: 0; }
 .nf-utakata__word { display: inline-block; will-change: filter, transform, opacity; }
 .nf-utakata__defs { position: absolute; }
+
+/* play="once": each character clears out of the blur once, when it first comes into view, and stays
+   (blur × 1.8 → 0 and up by drift ÷ 4; delays up to UTAKATA_ONCE_SPREAD_MS, set per character) */
+.nf-utakata[data-play='once'] .nf-utakata__word { will-change: auto; }
+.nf-utakata__char { display: inline-block; }
+.nf-utakata[data-reveal='wait'] .nf-utakata__char { opacity: 0; filter: blur(calc(var(--nf-utakata-blur) * 1.8)); }
+.nf-utakata[data-reveal='play'] .nf-utakata__char {
+  animation: nf-utakata-once var(--nf-utakata-once-duration) var(--nf-motion-swell-easing) both;
+  animation-delay: var(--nf-utakata-delay, 0ms);
+}
+@keyframes nf-utakata-once {
+  from { opacity: 0; filter: blur(calc(var(--nf-utakata-blur) * 1.8)); transform: translateY(calc(var(--nf-utakata-drift) / 4)) scale(1.04); }
+  55% { opacity: 0.85; }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+/* stopped (the page's pause, an ancestor's, or reduced motion): sharp and still */
+[data-motion='paused'] .nf-utakata[data-reveal] .nf-utakata__char { animation: none; opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .nf-utakata[data-reveal] .nf-utakata__char { animation: none; opacity: 1; filter: none; transform: none; }
+}

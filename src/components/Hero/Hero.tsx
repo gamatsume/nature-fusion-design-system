@@ -1,15 +1,15 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { useThemeVariant } from '../../themes/NatureTheme';
-import { Kiribare, Kobo, Togasumi } from '../../effects/material';
 import { cx } from '../_shared/cx';
 import '../_shared/shared.css';
 import './Hero.css';
+import { HeroMistLayers, HeroMistTitle } from './Hero.mist';
 
 /**
  * standard = container surface. ocean = full-bleed deep sea with light from the surface.
  * split = text + media (media): media on top below pc, on the right half (to the edge) from pc.
- * mist = full-bleed scene in mist: haze (Togasumi) and rays (Kobo) over the background, the title clears (Kiribare);
- * the text sits on the ground at the bottom.
+ * mist = full-bleed scene in mist: haze (Togasumi) and rays (Kobo) over the background, a string title clears once
+ * (Utakata play="once"); the text sits on the ground at the bottom (Hero.mist.tsx / .css).
  */
 export type HeroVariant = 'standard' | 'ocean' | 'split' | 'mist';
 
@@ -75,12 +75,7 @@ export function Hero({ variant, title, lead, actions, eyebrow, background, effec
     <section ref={sectionRef} className={cx('nf-hero', className)} data-variant={resolved} data-has-background={background ? true : undefined}>
       <div className="nf-hero__background" aria-hidden="true">
         {background}
-        {mist && (
-          <>
-            <Togasumi ground={false} />
-            <Kobo strength={0.8} motes={60} seed={11} />
-          </>
-        )}
+        {mist && <HeroMistLayers />}
       </div>
       {effect && (
         <div className="nf-hero__effect" aria-hidden="true">
@@ -89,7 +84,7 @@ export function Hero({ variant, title, lead, actions, eyebrow, background, effec
       )}
       <div ref={contentRef} className="nf-container nf-hero__content">
         {eyebrow && <p className="nf-hero__eyebrow">{eyebrow}</p>}
-        <Heading className="nf-hero__title">{mist ? <Kiribare>{title}</Kiribare> : title}</Heading>
+        {mist ? <HeroMistTitle as={Heading} className="nf-hero__title" title={title} /> : <Heading className="nf-hero__title">{title}</Heading>}
         {lead && <p className="nf-hero__lead">{lead}</p>}
         {actions && <div className="nf-hero__actions">{actions}</div>}
       </div>

@@ -1,5 +1,5 @@
 import { useRef, type CSSProperties, type ReactNode } from 'react';
-import { Kobo, KiribareVeil, Kumorigarasu, Togasumi, useReveal, type ImageEffectName } from '../../effects/material';
+import { ImageEffectLayer, useReveal, type ImageEffectName } from '../../effects/material';
 import { cx } from '../_shared/cx';
 import './Media.css';
 
@@ -92,10 +92,7 @@ export function Media({
     >
       <div className="nf-media__frame" {...(label && !decorative ? { role: 'img', 'aria-label': label } : {})}>
         {src ? <img src={src} alt={alt} loading={loading} /> : children ?? <div className="nf-media__placeholder">{placeholder}</div>}
-        {effect === 'kiribare' && <KiribareVeil />}
-        {effect === 'togasumi' && <Togasumi />}
-        {effect === 'kobo' && <Kobo />}
-        {effect === 'kumorigarasu' && <Kumorigarasu />}
+        {effect && <ImageEffectLayer effect={effect} />}
       </div>
       {caption && <figcaption className="nf-media__caption">{caption}</figcaption>}
     </Root>

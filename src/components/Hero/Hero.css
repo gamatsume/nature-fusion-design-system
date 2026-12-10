@@ -107,32 +107,3 @@
   .nf-hero[data-variant='split'] .nf-hero__media { position: absolute; inset: 0 0 0 auto; width: 52%; aspect-ratio: auto; margin: 0; }
   .nf-hero[data-variant='split'] .nf-hero__content > * { max-width: 40%; }
 }
-
-/* mist: a scene in mist, full-bleed. The scene (background + haze (Togasumi) + rays (Kobo)) fills the top 70%
-   of the height and melts into the ground; the text stands on the ground below it, rising one spacing-xl into the melt */
-.nf-hero[data-variant='mist'] {
-  --nf-hero-mist-scene: calc(min(var(--nf-size-hero-height), var(--nf-size-hero-max-height)) * 0.7);
-  padding-block: calc(var(--nf-hero-mist-scene) - var(--nf-space-xl)) var(--nf-space-xl);
-}
-.nf-hero[data-variant='mist'] .nf-hero__background { bottom: auto; height: var(--nf-hero-mist-scene); }
-.nf-hero[data-variant='mist']:not([data-has-background]) .nf-hero__background {
-  background: linear-gradient(to bottom, var(--nf-color-scene-sky), var(--nf-color-surface-fill));
-}
-/* the bottom of the scene melts into the ground */
-.nf-hero[data-variant='mist'] .nf-hero__background::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(to top, var(--nf-color-surface-fill), var(--nf-color-surface-fill) 12%, transparent 58%);
-}
-/* the text stands on the ground (no picture, haze or rays behind it) */
-.nf-hero[data-variant='mist'] .nf-hero__content::before {
-  content: ''; position: absolute; z-index: -1;
-  inset: calc(-1 * var(--nf-space-l)) 0 calc(-1 * var(--nf-space-xl));
-  left: 50%; width: 100vw; transform: translateX(-50%);
-  background: linear-gradient(to top, var(--nf-color-surface-fill) calc(100% - var(--nf-space-l)), transparent);
-  pointer-events: none;
-}
-.nf-hero[data-variant='mist'] .nf-hero__title {
-  font-size: var(--nf-typescale-display-md-size);
-  line-height: var(--nf-typescale-display-md-line-height);
-  font-weight: var(--nf-typescale-display-md-weight);
-}

@@ -64,7 +64,7 @@ export const exampleCode = `
 | `standard` | 弱い区分の面。見出し `display-sm` | base |
 | `ocean` | 全幅の深海＋上からの光。見出し `display-md`。最小の高さ 88vh（最大 960px） | ocean |
 | `split` | 文字＋画像（`media`）。pc 未満：画像が上（幅の 62%、tablet 52% の高さ）、文字が下。pc：画像が右 52%（画面の端まで）、文字が左 40%。最小の高さ = `ocean` と同じ | — |
-| `mist` | 全幅の霧の情景（`ocean` の最小の高さの 70%）。`background` の上に遠霞と光芒（[素材の Effect](/effects/material)）、下は地に溶ける。文字は情景の下の地の上、見出しは霧晴れ（`display-md`） | mist |
+| `mist` | 全幅の霧の情景（`ocean` の最小の高さの 70%）。`background` の上に遠霞と光芒（[素材の Effect](/effects/material)）、下は地に溶ける。文字は情景の下の地の上、見出しは一度だけ晴れる（`display-md`） | mist |
 
 `variant` 未指定 = Theme の既定。
 
@@ -93,7 +93,7 @@ export const exampleCode = `
 | 背景 | `background`。なし = `scene-sky` → `surface` のグラデーション |
 | 遠霞・光芒 | [Togasumi](/effects/material#togasumi-遠霞)・[Kobo](/effects/material#kobo-光芒)（筋の強さ 0.8、塵 60） |
 | 地 | 情景の下端から 12% = `surface`、58% まで溶かす。文字の後ろ = `surface` |
-| 見出し | [Kiribare](/effects/material#kiribare-霧晴れ)（見えたときに一度だけ晴れる） |
+| 見出し | `title` が文字列 = [Utakata](/components/utakata#一度だけ晴れる) の `play="once"`（見えたときに一度だけ晴れる）。ほか = そのまま |
 
 ### 背景と Effect
 
