@@ -1,0 +1,14 @@
+/*
+ * Stack: children one under another, apart by their relation (data-gap → --nf-rhythm-*).
+ * The theme decides the value and how much it shrinks on small screens. The children's block margins = 0.
+ */
+.nf-stack {
+  display: flex; flex-direction: column;
+  gap: var(--nf-rhythm-group);
+  min-width: 0; margin: 0; padding: 0;
+}
+.nf-stack:is(ul, ol) { list-style: none; }
+.nf-stack > * { margin-block: 0; }
+.nf-stack[data-gap='tight'] { gap: var(--nf-rhythm-tight); }
+.nf-stack[data-gap='lead'] { gap: var(--nf-rhythm-lead); }
+.nf-stack[data-gap='section'] { gap: var(--nf-rhythm-section); }

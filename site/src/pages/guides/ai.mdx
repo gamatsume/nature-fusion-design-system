@@ -42,6 +42,7 @@ import { AiThemeTable, AiRuleTable } from '../../docs/aiContract';
 | `transition-all` | `transition: all` | プロパティを並べる |
 | `hover-media` | `@media (hover: hover)` の外の `:hover`（CSS） | `@media (hover: hover) { … }` |
 | `disable-reason` | 理由のない例外 | 理由を書く |
+| `space-step`（警告・`--prefer-rhythm` のときだけ） | margin・padding・gap の `var(--nf-space-<段>)` | 関係で選ぶ：`--nf-rhythm-*`・Stack・Section・Prose の `gap`（[Rhythm](/styles/rhythm)） |
 
 | 項目 | 値 |
 |---|---|
@@ -49,8 +50,9 @@ import { AiThemeTable, AiRuleTable } from '../../docs/aiContract';
 | 除外 | `node_modules`・`dist`・`build`、1行目に `do not edit` / `@generated` のあるファイル |
 | 例外 | 前の行に `nfds-lint-disable-next-line 理由` |
 | 許す px | `--allow-px 44,48` / `nfds-lint.json` の `{ "allowPx": [44, 48] }`（絶対値。負の margin も同じ値で許す） |
+| 段の警告 | `--prefer-rhythm` / `nfds-lint.json` の `{ "preferRhythm": true }`。ページの CSS に使う |
 | 使い方 | `npx nfds-lint --help`。知らない旗 = エラー |
-| 終了コード | 検出あり = 1、使い方の誤り・パスが見つからない = 2 |
+| 終了コード | 検出あり = 1（警告は数えない）、使い方の誤り・パスが見つからない = 2 |
 
 ```css
 /* nfds-lint-disable-next-line ロゴの色（ブランドの指定） */

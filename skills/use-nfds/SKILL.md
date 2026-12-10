@@ -23,6 +23,7 @@ description: Nature Fusion Design System（@nature-fusion/design-system）を使
 | 値 | `--nf-*` だけ。`--nf-ref-*`・生の色・余白と角丸の px を書かない（1px / 2px の線、`@media` の幅は例外） |
 | Theme | `<NatureTheme theme="…">` / `data-theme`。入れ子は外側を引き継がない |
 | Mode | `data-mode` / OS の設定。Ocean は dark のみ |
+| 並べる間 | 値でなく関係で選ぶ：`Stack` / `Section` の `gap`、`Prose` の `textMediaGap`・`mediaGap`、CSS は `--nf-rhythm-tight / group / lead / section`。部品に外側の margin を付けない。`npx nfds-lint src --prefer-rhythm` で `--nf-space-<段>` を警告 |
 | Effect | 本文の後ろ（`<Hero effect={<ThemeEffect />} />`。`ThemeEffect` = `@nature-fusion/design-system/effects`）。`MotionPauseToggle` を同じページに |
 | hover | `@media (hover: hover)` の中（lint は CSS） |
 | 動き | `transition: all` を書かない。時間と緩急は `--nf-motion-*` |

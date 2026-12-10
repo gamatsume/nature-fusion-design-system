@@ -1,0 +1,142 @@
+---
+principles: [1, 2]
+from: [/principles/overview, /styles/dimension, /components/section]
+---
+import { PageHeader, Preview } from '../../docs';
+import { RhythmTable, RhythmCompare, mediaSrc } from '../../docs/rhythm';
+import { Stack } from '@nf/components/Stack';
+import { Prose } from '@nf/components/Prose';
+
+export const stackCode = `
+<Stack gap="group">
+  <Stack gap="tight">
+    <SectionHeading title="観察" />
+    <p>朝の苔は水を含んで、色が濃い。</p>
+  </Stack>
+  <Stack gap="tight">
+    <SectionHeading title="道具" />
+    <p>竹の熊手と、目の細かいふるい。</p>
+  </Stack>
+</Stack>
+`;
+
+export const proseCode = `
+<Prose textMediaGap="group" mediaGap="tight" measure>
+  {html}
+</Prose>
+
+<!-- Markdown を HTML で出すとき -->
+<div class="nf-prose" data-text-media="group" data-media-gap="tight" data-measure>
+  …
+</div>
+`;
+
+<PageHeader title="Rhythm" status="beta" lead="余白を、離すものどうしの関係で選ぶ。" />
+
+## 原則
+
+- 余白は値ではなく関係で選び、近さで関係の強さを見せる（まとまりの中は詰め、まとまりの間は大きく空ける）。
+- 外側の余白は部品が持たず、並べる側（Stack・Section・Prose）が選ぶ。
+- 値と、画面幅での縮み方は、Theme が[情景の観察](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)から決める。
+
+## 関係
+
+<RhythmTable />
+
+値 = その Theme の `--nf-space-*` の段。左から SP → tablet → pc。
+
+## 選び方
+
+| 二つのもの | 関係 |
+|---|---|
+| 見出しとその中身、画像と次の画像、ラベルと値 | `tight` |
+| 一覧・グリッドの項目どうし、文とその画像、Card どうし | `group` |
+| ページの題・リードと本文 | `lead` |
+| 節と節、ページの中の大きなまとまりどうし | `section` |
+| 迷うとき | 二つを入れ替えても意味が通る → `group`。片方がもう片方の説明 → `tight` |
+
+| 使わない | 代わり |
+|---|---|
+| ページの CSS に `--nf-space-*` を直に書く | 関係を選ぶ（`--nf-rhythm-*`・`gap`） |
+| 部品に外側の `margin` を付ける | 並べる側の `gap` |
+| 部品の中の余白に `--nf-rhythm-*` を使う | `--nf-space-component-*`（[Dimension](/styles/dimension#component-space)） |
+
+## 並べて見る
+
+同じ内容を Base・Ocean・Moss で並べる。帯 = 余白（関係の名前と、いまの画面幅での px）。
+
+<RhythmCompare />
+
+| Theme | 余白の性質 | 画面幅での縮み方 |
+|---|---|---|
+| Base | 段どおり | `section` は pc 未満で1段小さく |
+| Ocean | [塊の中は詰め、塊の間は長い](/themes/ocean#obs-ocean-mass) | `section` は SP だけ1段小さく（SP 168px。Base 136px） |
+| Moss | 全体に詰める | 縮まない（画面幅で変えない） |
+| Mist | Base と同じ段で、段の値が広い（[Mist](/themes/mist)） | Base と同じ（`section` は SP 168px） |
+
+## 使い方
+
+### Stack
+
+<Preview code={stackCode}>
+  <Stack gap="group">
+    <Stack gap="tight">
+      <strong>観察</strong>
+      <span>朝の苔は水を含んで、色が濃い。</span>
+    </Stack>
+    <Stack gap="tight">
+      <strong>道具</strong>
+      <span>竹の熊手と、目の細かいふるい。</span>
+    </Stack>
+  </Stack>
+</Preview>
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `gap` | `'tight' \| 'group' \| 'lead' \| 'section'` | `'group'` | 子どうしの関係 |
+| `as` | `'div' \| 'section' \| 'article' \| 'main' \| 'ul' \| 'ol'` | `'div'` | 要素。`ul`・`ol` は行頭の記号なし・`role="list"` |
+
+子の上下の `margin` = 0。
+
+### Section
+
+```tsx
+<Section id="tools" title="道具" gap="group">
+  <Card title="熊手" />
+  <Card title="ふるい" />
+</Section>
+```
+
+`gap` = 本文の子どうしの関係（[Section](/components/section#props)）。省略時は本文を1つの箱のまま置く。
+
+### Prose
+
+<Preview code={proseCode}>
+  <div style={{ '--nf-prose-measure': '20rem', inlineSize: '100%' }}>
+  <Prose textMediaGap="group" mediaGap="tight" measure>
+    <p>朝の苔は水を含んで、色が濃い。昼には乾いて明るい緑に戻り、雨のあとは葉の先まで水が残る。</p>
+    <p><img className="rhythm-media" src={mediaSrc} alt="仮の図：朝の苔" /></p>
+    <p><img className="rhythm-media" src={mediaSrc} alt="仮の図：昼の苔" /></p>
+    <p>水やりは朝に一度。夏の昼は、葉が乾いていても水をやらない。</p>
+  </Prose>
+  </div>
+</Preview>
+
+| Prop | クラスの属性 | 定義 |
+|---|---|---|
+| `textMediaGap` | `data-text-media` | 文と画像の間（前と後） |
+| `mediaGap` | `data-media-gap` | 画像と画像の間 |
+| `measure` | `data-measure` | 文 = 読む幅（`--nf-prose-measure` 40rem）まで。画像 = Prose の全幅。例 = 読む幅 20rem |
+
+画像 = Prose の直下の画像のブロック：要素が画像だけの `<p>`（Markdown の出力）・`.nf-prose-media`・`<figure>`・`<picture>`・`<img>`・`<video>`。文と画像を同じ `<p>` に書かない（その `<p>` は画像として扱う）。
+
+省略した側 = 段落の間（`--nf-space-component-m`）。
+
+## nfds-lint
+
+| 項目 | 値 |
+|---|---|
+| 指定 | `npx nfds-lint --prefer-rhythm` / `nfds-lint.json` の `{ "preferRhythm": true }`。既定では検査しない |
+| 検出（警告 `space-step`） | `margin`・`padding`・`gap` の `var(--nf-space-<段>)` |
+| 対象 | 渡したパスの CSS・TSX。ページの CSS のパスだけを渡す（部品の CSS は段を使ってよい） |
+| 検出しない | `--nf-space-component-*` |

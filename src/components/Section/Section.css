@@ -22,3 +22,10 @@
 .nf-section__body { margin-block-start: var(--nf-space-m); }
 .nf-section[data-spacing='l'] .nf-section__mark { margin-block-end: var(--nf-space-xs); }
 .nf-section[data-spacing='l'] .nf-section__body { margin-block-start: var(--nf-space-s); }
+/* gap: the body's children stacked apart by their relation (--nf-rhythm-*), not by their own margins */
+.nf-section__body[data-gap] { display: flex; flex-direction: column; }
+.nf-section__body[data-gap] > * { margin-block: 0; }
+.nf-section__body[data-gap='tight'] { gap: var(--nf-rhythm-tight); }
+.nf-section__body[data-gap='group'] { gap: var(--nf-rhythm-group); }
+.nf-section__body[data-gap='lead'] { gap: var(--nf-rhythm-lead); }
+.nf-section__body[data-gap='section'] { gap: var(--nf-rhythm-section); }

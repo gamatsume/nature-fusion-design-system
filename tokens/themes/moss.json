@@ -745,5 +745,19 @@
     "scrim-blur": {
       "$value": "4px"
     }
+  },
+  "rhythm": {
+    "tight": {
+      "$value": "{space.2xs}"
+    },
+    "group": {
+      "$value": "{space.m}"
+    },
+    "lead": {
+      "$value": "{space.xl}"
+    },
+    "section": {
+      "$value": "{space.3xl}"
+    }
   }
 }

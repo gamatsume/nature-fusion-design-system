@@ -1,0 +1,26 @@
+{
+  "$description": "Rhythm: layout space named by the relation of the two things it parts, not by its size. Pick the relation (tight / group / lead / section); the theme decides the value and how much it shrinks on small screens. Used by the containers that place things (Stack gap, Section gap, Prose media spacing), not by the parts themselves (Card, Button have no outer space). The values are --nf-space-* steps of the same theme.",
+  "rhythm": {
+    "$type": "dimension",
+    "tight": {
+      "$value": "{space.2xs}",
+      "$description": "Inside one unit: a heading and its content, images one after another. Read as one thing."
+    },
+    "group": {
+      "$value": "{space.m}",
+      "$description": "Between units of the same level: items of a list or a grid, text and the image that goes with it."
+    },
+    "lead": {
+      "$value": "{space.xl}",
+      "$description": "The page's heading (title and lead) and the body that follows: the entrance of the page."
+    },
+    "section": {
+      "$value": {
+        "sp": "{space.3xl}",
+        "tablet": "{space.3xl}",
+        "pc": "{space.4xl}"
+      },
+      "$description": "Between large units (sections of a page): the deepest gap. Base: one step smaller below pc."
+    }
+  }
+}
