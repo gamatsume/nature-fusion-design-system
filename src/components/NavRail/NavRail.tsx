@@ -3,8 +3,8 @@ import { cx } from '../_shared/cx';
 import '../_shared/shared.css';
 import './NavRail.css';
 
-/* NavRail — Moss only: the app's navigation as a vertical rail (1024px and up), a narrow rail with the label under
-   the icon (768–1023px) or a bar along the bottom of the screen (below 768px). Its look in other Themes is not guaranteed. */
+/* NavRail — Moss only: the app's navigation as a vertical rail (1280px and up), a narrow rail with the label under
+   the icon (768–1279px) or a bar along the bottom of the screen (below 768px). Its look in other Themes is not guaranteed. */
 
 export interface NavRailItem {
   label: ReactNode;

@@ -77,15 +77,15 @@ function MustPanel({ onMail, beds }: { onMail: () => void; beds: Bed[] }) {
 }
 
 const weeks = [
-  { label: '第48週（11/23〜）', goals: ['北側の石の下に砂苔を植える', '道具小屋の棚を一段ふやす'], note: '雨が多い週。水やりは控えめに。' },
-  { label: '第47週（11/17〜）', goals: ['苔の図鑑を3種ぶん読む', '飛び石の目地を掃除'], note: '霜が降りた朝が一度あった。' },
-  { label: '第46週（11/10〜）', goals: ['落ち葉用の熊手を買う', '苔玉を二つ植え替える'], note: '晴れが続き、朝夕だけ水やり。' },
+  { label: '第48週', from: '11/23〜', goals: ['北側の石の下に砂苔を植える', '道具小屋の棚を一段ふやす'], note: '雨が多い週。水やりは控えめに。' },
+  { label: '第47週', from: '11/17〜', goals: ['苔の図鑑を3種ぶん読む', '飛び石の目地を掃除'], note: '霜が降りた朝が一度あった。' },
+  { label: '第46週', from: '11/10〜', goals: ['落ち葉用の熊手を買う', '苔玉を二つ植え替える'], note: '晴れが続き、朝夕だけ水やり。' },
 ];
 function WeekPanel() {
   const [i, setI] = useState(0);
   const w = weeks[i];
   return (
-    <Panel title="今週" actions={<Pager labels={weeks.map((x) => x.label)} index={i} onIndexChange={setI} unit="週" resetLabel="今週" />}>
+    <Panel title="今週" meta={w.from} actions={<Pager labels={weeks.map((x) => x.label)} index={i} onIndexChange={setI} unit="週" resetLabel="今週" />}>
       <Prose>
         <ul>
           {w.goals.map((g) => (
