@@ -4,6 +4,7 @@ import { Utakata } from '@nf/components/Utakata';
 import { Media } from '@nf/components/Media';
 import { Hero } from '@nf/components/Hero';
 import { Button } from '@nf/components/Button';
+import oceanPhoto from '../assets/images/home/h03-ocean-1456.webp';
 import './mistEffects.css';
 
 /* ---------- placeholder scenes in mist (drawn here; colors from the theme's tokens at the element) ---------- */
@@ -19,6 +20,8 @@ const parse = (c: string): Rgb => {
   return [Number(m[0]), Number(m[1]), Number(m[2])];
 };
 const mix = (a: Rgb, b: Rgb, t: number) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(' ')})`;
+/** Mix of two "rgb(r g b)" strings (as `mix`). */
+const mixRgb = (a: string, b: string, t: number) => mix(parse(a), parse(b), t);
 const lum = ([r, g, b]: Rgb) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 
 /** Colors of the scene from the semantic tokens at `el`: sky, light, ground and ink. */
@@ -45,7 +48,8 @@ function palette(el: Element) {
     orb: mix(light, sky, 0.1),
     L: [0.08, 0.18, 0.3, 0.48, 0.7, 0.88].map(layer),
     water: [mix(sky, ground, 0.3), mix(sky, near, 0.12)],
-    T: [0.1, 0.24, 0.4, 0.6, 0.82].map(layer),
+    // trunks stop short of the ink: even the nearest stand in a thin mist
+    T: [0.08, 0.18, 0.3, 0.44, 0.6].map(layer),
   };
 }
 
@@ -93,16 +97,26 @@ function scene(kind: SceneKind, seed: number, P: ReturnType<typeof palette>): st
     }
   }
   if (kind === 'forest') {
+    // depth: far trunks blur more and sink into the mist; every trunk is round (lit on the side of the light),
+    // and the mist thickens toward the ground
+    const BLUR = [7, 5, 3.2, 1.8, 0.9];
     g += `<rect y='760' width='${W}' height='240' fill='${P.L[2]}'/>`;
     for (let j = 0; j < 5; j++) {
       const n = 16 - j * 2.4;
-      const w = 10 + j * 16;
+      const w = 8 + j * 12;
+      g +=
+        `<defs><filter id='fb${j}' x='-30%' y='-5%' width='160%' height='110%'><feGaussianBlur stdDeviation='${BLUR[j]}'/></filter>` +
+        `<linearGradient id='tr${j}' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='${mixRgb(P.T[j], P.sky[1], 0.45)}'/>` +
+        `<stop offset='.3' stop-color='${mixRgb(P.T[j], P.sky[1], 0.2)}'/><stop offset='.7' stop-color='${P.T[j]}'/><stop offset='1' stop-color='${mixRgb(P.T[j], P.sky[1], 0.15)}'/></linearGradient>` +
+        `<linearGradient id='gm${j}' x1='0' y1='0' x2='0' y2='1'><stop offset='.35' stop-color='${P.sky[1]}' stop-opacity='0'/>` +
+        `<stop offset='1' stop-color='${P.sky[1]}' stop-opacity='${(0.5 - j * 0.07).toFixed(2)}'/></linearGradient></defs><g filter='url(#fb${j})'>`;
       for (let k = 0; k < n; k++) {
         const x = r() * W;
         const b = 780 + j * 50;
-        g += `<path d='M${(x - w / 2).toFixed(0)} ${b} L${(x - w * 0.36).toFixed(0)} -10 L${(x + w * 0.36).toFixed(0)} -10 L${(x + w / 2).toFixed(0)} ${b}Z' fill='${P.T[j]}'/>`;
+        g += `<path d='M${(x - w / 2).toFixed(0)} ${b} L${(x - w * 0.36).toFixed(0)} -10 L${(x + w * 0.36).toFixed(0)} -10 L${(x + w / 2).toFixed(0)} ${b}Z' fill='url(#tr${j})'/>`;
       }
-      if (j < 4) g += `<rect width='${W}' height='${H}' fill='${P.sky[1]}' opacity='.22'/>`;
+      g += `</g><rect width='${W}' height='${H}' fill='url(#gm${j})'/>`;
+      g += `<rect width='${W}' height='${H}' fill='${P.sky[1]}' opacity='${j < 4 ? 0.26 : 0.1}'/>`;
     }
   }
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
@@ -191,7 +205,8 @@ export function MediaEffectSample({ effect }: { effect: ImageEffectName }) {
   const ref = useRef<HTMLDivElement>(null);
   const { kind, seed, alt } = imageSamples[effect];
   const src = useMistScene(ref, kind, seed);
-  const media = (k?: number) => <Media key={k} src={src} alt={alt} ratio="16 / 10" effect={effect} loading="eager" />;
+  const caption = effect === 'kumorigarasu' ? '画像の上をなぞると晴れる（スマホは指で）' : undefined;
+  const media = (k?: number) => <Media key={k} src={src} alt={alt} ratio="16 / 10" effect={effect} caption={caption} loading="eager" />;
   return (
     <div ref={ref} className="doc-mist-media">
       {src && (effect === 'kiribare' ? <Replay label="霧晴れ（画像）">{media}</Replay> : media())}
@@ -199,8 +214,28 @@ export function MediaEffectSample({ effect }: { effect: ImageEffectName }) {
   );
 }
 
+/** The repository's photograph (a humpback whale under the surface, mountains far below), in grays. */
+const PHOTO_ALT = '水面の下を泳ぐザトウクジラと、遠くの山並み';
+
+/** Media with a material effect over a photograph, in grays (Mist has no hue). */
+export function PhotoMediaSample({ effect }: { effect: ImageEffectName }) {
+  const media = (k?: number) => <Media key={k} src={oceanPhoto} alt={PHOTO_ALT} ratio="16 / 9" effect={effect} />;
+  return <div className="doc-mist-media doc-mist-photo">{effect === 'kiribare' ? <Replay label="霧晴れ（写真）">{media}</Replay> : media()}</div>;
+}
+
 /** Hero mist, with or without a background scene. */
-export function MistHeroSample({ image = true, title = '霧の中で、形が浮かぶ', lead = '霞と光が流れ、題が霧から晴れる。' }: { image?: boolean; title?: string; lead?: string }) {
+export function MistHeroSample({
+  image = true,
+  photo = false,
+  title = '霧の中で、形が浮かぶ',
+  lead = '霞と光が流れ、題が霧から晴れる。',
+}: {
+  image?: boolean;
+  /** The background is the photograph (in grays) instead of the drawn scene. */
+  photo?: boolean;
+  title?: string;
+  lead?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const src = useMistScene(ref, 'ridges', 7);
   return (
@@ -210,7 +245,7 @@ export function MistHeroSample({ image = true, title = '霧の中で、形が浮
         headingLevel={2}
         title={title}
         lead={lead}
-        background={image && src ? <img src={src} alt="" /> : undefined}
+        background={photo ? <img className="doc-mist-gray" src={oceanPhoto} alt="" /> : image && src ? <img src={src} alt="" /> : undefined}
         actions={<Button>はじめる</Button>}
       />
     </div>

@@ -38,7 +38,7 @@ export const materialEffectCatalog = [
     nameJa: '朝靄',
     target: 'text',
     description: '雲状の霧の帯が文字の上を流れる。',
-    textFog: [{ place: 'over', role: 'effect-veil', alpha: { light: ASAMOYA_FOG, dark: ASAMOYA_FOG } }],
+    textFog: [{ place: 'over', role: 'effect-veil', alpha: ASAMOYA_FOG }],
   },
   {
     title: 'Nijimi',

@@ -39,7 +39,7 @@ export interface MediaProps {
   /**
    * Material effect on the media (decorative): kiribare = clears out of the fog once; kumorigarasu = fogged glass,
    * the pointer's trail clears; togasumi = drifting haze, the bottom melts into the ground; kobo = rays of light with dust.
-   * kumorigarasu: decorative images only (`decorative`, or alt="" without `label`): it clears by pointer alone.
+   * kumorigarasu: decorative images only (`decorative`; or, without `children`, alt="" and no `label`): it clears by pointer alone.
    * On other media it is not applied (a warning in development).
    */
   effect?: MediaEffect;
@@ -72,12 +72,12 @@ export function Media({
   style,
 }: MediaProps) {
   const ref = useRef<HTMLElement>(null);
-  // Kumorigarasu only over a decorative image (it cannot be cleared by keyboard)
-  const blocked = effect === 'kumorigarasu' && !(decorative || (!alt && !label));
+  // Kumorigarasu only over a decorative image (it cannot be cleared by keyboard). Own media (children): only with decorative
+  const blocked = effect === 'kumorigarasu' && !(decorative || (!children && !alt && !label));
   const fx = blocked ? undefined : effect;
   useEffect(() => {
     if (blocked && import.meta.env?.DEV)
-      console.warn('Media: effect="kumorigarasu" is for decorative images only (decorative, or alt="" without label). Not applied.');
+      console.warn('Media: effect="kumorigarasu" is for decorative images only (decorative; or, without children, alt="" and no label). Not applied.');
   }, [blocked]);
   const reveal = useReveal(ref, fx === 'kiribare');
   const empty = !src && !children;

@@ -6,7 +6,7 @@ revision: 1
 updated: 2026-12-10
 ---
 import { PageHeader, Preview, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
-import { UtakataOnceSample, AsamoyaSample, NijimiSample, MediaEffectSample, MistHeroSample } from '../../docs/mistEffects';
+import { UtakataOnceSample, AsamoyaSample, NijimiSample, MediaEffectSample, PhotoMediaSample, MistHeroSample } from '../../docs/mistEffects';
 
 <PageHeader title="素材の Effect" status="beta" lead="文字と画像にかける霧・光・空気。" />
 
@@ -67,11 +67,17 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
 ### Kiribare 霧晴れ
 
-<Preview theme="mist">
+<Preview theme="mist" code={`<Media src="/lake.jpg" alt="湖と遠い山" effect="kiribare" />`}>
   <MediaEffectSample effect="kiribare" />
 </Preview>
 
-<Preview theme="mist">
+<Preview theme="mist" code={`<Media src="/whale.jpg" alt="…" effect="kiribare" />`}>
+  <PhotoMediaSample effect="kiribare" />
+</Preview>
+
+写真 = リポジトリで唯一の実写（Ocean の Hero と同じ1枚）。Mist は灰色だけなので `grayscale(1)` で見せる。
+
+<Preview theme="mist" code={`<Utakata as="h2" text="霧の中で、形が浮かぶ" play="once" />`}>
   <UtakataOnceSample />
 </Preview>
 
@@ -83,13 +89,13 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
 ### Asamoya 朝靄
 
-<Preview theme="mist">
+<Preview theme="mist" code={`<Asamoya as="p">Morning mist</Asamoya>`}>
   <AsamoyaSample />
 </Preview>
 
 | 項目 | 定義 |
 |---|---|
-| 霧 | `effect-veil` の帯を文字の上に重ねる。最も濃い所 22%。帯 = 文字より上下 45%・左右 35% 広い、模様のタイル 1600 × 550px |
+| 霧 | `effect-veil` の帯を文字の上に重ねる。最も濃い所 light 22% / dark 45%。帯 = 文字より上下 45%・左右 35% 広い、模様のタイル 1600 × 550px |
 | 動き | 36s で 1600px 流れる（`drift-s`、`linear`）、繰り返す |
 | 文字 | 24px 以上、色 = `--nf-color-surface-on-fill` |
 
@@ -100,7 +106,7 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
 ### Nijimi 滲み
 
-<Preview theme="mist">
+<Preview theme="mist" code={`<Nijimi as="h2">光が滲む</Nijimi>`}>
   <NijimiSample />
 </Preview>
 
@@ -117,14 +123,14 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
 ### Kumorigarasu 曇り硝子
 
-<Preview theme="mist">
+<Preview theme="mist" code={`<Media src="/window.jpg" alt="" effect="kumorigarasu" />`}>
   <MediaEffectSample effect="kumorigarasu" />
 </Preview>
 
 | 項目 | 定義 |
 |---|---|
-| 使う画像 | 装飾の画像だけ（Media の `decorative`、または `alt=""` で `label` なし）。ほかの画像では付かない（開発時に警告） |
-| 曇り | Canvas。画像を 1/16 に縮めて戻したぼかし ＋ `effect-veil` 50% ＋ 水滴 220（`scene-glint`、不透明度 8〜30%） |
+| 使う画像 | 装飾の画像だけ（Media の `decorative`、または `children` なしで `alt=""`・`label` なし）。ほかの画像では付かない（開発時に警告） |
+| 曇り | Canvas。画像を 1/16 に縮めて戻したぼかし ＋ `effect-veil` 50% ＋ 水滴（`scene-glint`）= light 220個・不透明度 8〜30% / dark 70個・4〜12% |
 | 晴れる | ポインタ・指でなぞった跡（Media の root で受ける。Canvas はポインタを受けない）。最初に見えたとき、一筆だけ自動で晴れる |
 | 曇り直す | 約3秒で半分曇る（100ms ごとに 3.2%）。16s で元に戻る |
 | 画像のないとき | ぼかしなし、`effect-veil` 75% ＋ 水滴 |
@@ -132,7 +138,7 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
 ### Togasumi 遠霞
 
-<Preview theme="mist">
+<Preview theme="mist" code={`<Media src="/lake.jpg" alt="湖と遠い山" effect="togasumi" />`}>
   <MediaEffectSample effect="togasumi" />
 </Preview>
 
@@ -143,7 +149,7 @@ import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
 ### Kobo 光芒
 
-<Preview theme="mist">
+<Preview theme="mist" code={`<Media src="/forest.jpg" alt="霧の森" effect="kobo" />`}>
   <MediaEffectSample effect="kobo" />
 </Preview>
 

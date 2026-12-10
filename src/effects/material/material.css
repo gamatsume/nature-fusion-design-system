@@ -18,13 +18,16 @@
 /* a layer over an image: fills the positioned parent, never in the way */
 .nf-material-layer { position: absolute; inset: 0; pointer-events: none; }
 
-/* ---------- Asamoya 朝靄: a wide band of mist drifts over large text (strongest 22%). The band is much wider than
+/* ---------- Asamoya 朝靄: a wide band of mist drifts over large text (strongest light 22% / dark 45%). The band is much wider than
    a glyph and its patches are large, so no light-to-dark ramp stays inside one letter ---------- */
 .nf-asamoya { position: relative; display: inline-block; isolation: isolate; }
 .nf-asamoya::after {
   content: ''; position: absolute; inset: -45% -35%; pointer-events: none;
-  background: var(--nf-color-effect-veil);
-  opacity: 0.22; /* ASAMOYA_FOG (Asamoya.tsx) */
+  /* ASAMOYA_FOG (Asamoya.tsx): light 22% / dark 45% (on dark the pale veil shows less) */
+  background: light-dark(
+    color-mix(in srgb, var(--nf-color-effect-veil) 22%, transparent),
+    color-mix(in srgb, var(--nf-color-effect-veil) 45%, transparent)
+  );
   /* the band of noise, faded out at its four edges (no box) */
   mask-image:
     var(--nf-asamoya-fog),

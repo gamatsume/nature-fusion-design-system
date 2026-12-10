@@ -80,8 +80,12 @@ export const exampleCode = `
 <Hero variant="split" title="…" media={<Media src="/craft.jpg" alt="" ratio="auto" />} />
 ```
 
-<Preview flush theme="mist">
+<Preview flush theme="mist" code={`<Hero variant="mist" title="霧の中で、形が浮かぶ" lead="…" background={<img src="/ridge.jpg" alt="" />} />`}>
   <MistHeroSample />
+</Preview>
+
+<Preview flush theme="mist" code={`<Hero variant="mist" title="…" background={<img src="/whale.jpg" alt="" style={{ filter: 'grayscale(1)' }} />} />`}>
+  <MistHeroSample photo />
 </Preview>
 
 <Preview flush theme="mist">

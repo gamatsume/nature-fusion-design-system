@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { effectColorRoles } from '../params';
 import { seeded } from './noise';
 import { isMotionStill, subscribeStill } from './motion';
+import { luminance } from '../particleField';
 import './material.css';
 
 export interface KumorigarasuProps {
@@ -17,6 +18,9 @@ const VEIL = 0.5;
 /** Blur: the image drawn at 1 / this size, then stretched back. */
 const SHRINK = 16;
 const DROPS = 220;
+/** Dark mode: fewer, dimmer drops (bright dots on a dark veil read as snow or stars). */
+const DROPS_DARK = 70;
+const DROP_ALPHA = { light: [0.08, 0.3], dark: [0.04, 0.12] } as const;
 /** Every step (ms) the wiped trail fogs again by this alpha: half fogged in about 3 s. */
 const REFOG_STEP_MS = 100;
 const REFOG_ALPHA = 0.032;
@@ -105,8 +109,10 @@ export function Kumorigarasu({ src, hint = true, className }: KumorigarasuProps)
       fc.fillRect(0, 0, pw, ph);
       const r2 = seeded(31);
       fc.fillStyle = color('scene-glint');
-      for (let i = 0; i < DROPS; i++) {
-        fc.globalAlpha = 0.08 + r2() * 0.22;
+      const dark = luminance(color('surface')) < 0.4;
+      const [a0, a1] = DROP_ALPHA[dark ? 'dark' : 'light'];
+      for (let i = 0; i < (dark ? DROPS_DARK : DROPS); i++) {
+        fc.globalAlpha = a0 + r2() * (a1 - a0);
         fc.beginPath();
         fc.arc(r2() * pw, r2() * ph, (0.6 + r2() * 2.2) * dpr, 0, Math.PI * 2);
         fc.fill();

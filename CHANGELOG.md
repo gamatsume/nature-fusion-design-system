@@ -30,7 +30,8 @@
 - 素材の Effect（[素材の Effect](/effects/material)：文字・画像にかける霧・光）。入口 = `@nature-fusion/design-system/effects`
   - 文字：`Asamoya`（朝靄：24px 以上）・`Nijimi`（滲み：見出し）。`as` で要素
   - 画像：`Media` の `effect`（`'kiribare'`・`'kumorigarasu'`・`'togasumi'`・`'kobo'`）。層だけの `Togasumi`・`Kobo`・`Kumorigarasu`
-  - `'kumorigarasu'` は装飾の画像だけ（`decorative`、または `alt=""` で `label` なし）。ほかの画像では付かない
+  - `'kumorigarasu'` は装飾の画像だけ（`decorative`、または `children` なしで `alt=""`・`label` なし）。ほかの画像では付かない
+  - 曇り硝子の水滴：light 220個・不透明度 8〜30% / dark 70個・4〜12%。朝靄の帯の濃さ：light 22% / dark 45%
   - 画像の霧晴れの霧の姿：トークン `--nf-kiribare-blur`（22px）・`-contrast`（0.6）・`-brightness`（1.15）・`-scale`（1.05）
   - 印刷 = 晴れた姿。霧・霞・光の層は出さない
   - 背景の Effect（`effectCatalog`・`ThemeEffect`・Playground）には入らない

@@ -297,7 +297,7 @@ export function useParticleField<P>(
 
 let probe: CanvasRenderingContext2D | null | undefined;
 /** Relative luminance (0–1) of any CSS color (normalized by a 1×1 canvas). */
-function luminance(color: string): number {
+export function luminance(color: string): number {
   probe ??= document.createElement('canvas').getContext('2d');
   if (!probe) return 1;
   probe.fillStyle = '#fff';

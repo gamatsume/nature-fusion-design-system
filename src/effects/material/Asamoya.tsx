@@ -12,8 +12,8 @@ export interface AsamoyaProps {
   id?: string;
 }
 
-/** Strongest fog over the text (alpha of `--nf-color-effect-veil`). Large text keeps 3:1 (check:effects). */
-export const ASAMOYA_FOG = 0.22;
+/** Strongest fog over the text per mode (alpha of `--nf-color-effect-veil`). Large text keeps 3:1 (check:effects). */
+export const ASAMOYA_FOG = { light: 0.22, dark: 0.45 } as const;
 
 /**
  * 朝靄 (Asamoya): a mottled band of morning mist drifts slowly across large text (`motion-drift-s`, looped).

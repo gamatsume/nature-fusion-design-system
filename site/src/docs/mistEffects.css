@@ -23,3 +23,6 @@
 .doc-mist-hero { width: 100%; }
 .doc-mist-text[data-align='start'] { text-align: start; }
 .doc-mist-text[data-align='start'] .nf-utakata__words { justify-content: flex-start; }
+/* photographs in Mist: grays only (on the frame, so the clearing's own filter stays on the image) */
+.doc-mist-photo .nf-media__frame,
+.doc-mist-gray { filter: grayscale(1); }
