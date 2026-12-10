@@ -300,5 +300,102 @@
       "$value": "50%",
       "$description": "An ellipse (a bubble): no corner at all (no sharp boxes in Ocean)."
     }
+  },
+  "space": {
+    "4xs": {
+      "$value": {
+        "sp": "{dimension.4}",
+        "tablet": "{dimension.4}",
+        "pc": "{dimension.4}"
+      }
+    },
+    "3xs": {
+      "$value": {
+        "sp": "{dimension.6}",
+        "tablet": "{dimension.6}",
+        "pc": "{dimension.8}"
+      }
+    },
+    "2xs": {
+      "$value": {
+        "sp": "{dimension.8}",
+        "tablet": "{dimension.12}",
+        "pc": "{dimension.12}"
+      }
+    },
+    "xs": {
+      "$value": {
+        "sp": "{dimension.20}",
+        "tablet": "{dimension.24}",
+        "pc": "{dimension.24}"
+      }
+    },
+    "s": {
+      "$value": {
+        "sp": "{dimension.32}",
+        "tablet": "{dimension.32}",
+        "pc": "{dimension.40}"
+      }
+    },
+    "m": {
+      "$value": {
+        "sp": "{dimension.52}",
+        "tablet": "{dimension.52}",
+        "pc": "{dimension.64}"
+      }
+    },
+    "l": {
+      "$value": {
+        "sp": "{dimension.84}",
+        "tablet": "{dimension.84}",
+        "pc": "{dimension.96}"
+      }
+    },
+    "xl": {
+      "$value": {
+        "sp": "{dimension.104}",
+        "tablet": "{dimension.104}",
+        "pc": "{dimension.136}"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "sp": "{dimension.136}",
+        "tablet": "{dimension.168}",
+        "pc": "{dimension.168}"
+      }
+    },
+    "3xl": {
+      "$value": {
+        "sp": "{dimension.168}",
+        "tablet": "{dimension.212}",
+        "pc": "{dimension.212}"
+      }
+    },
+    "4xl": {
+      "$value": {
+        "sp": "{dimension.212}",
+        "tablet": "{dimension.212}",
+        "pc": "{dimension.220}"
+      }
+    }
+  },
+  "rhythm": {
+    "tight": {
+      "$value": "{space.2xs}"
+    },
+    "group": {
+      "$value": "{space.m}"
+    },
+    "lead": {
+      "$value": "{space.xl}"
+    },
+    "section": {
+      "$value": {
+        "sp": "{space.3xl}",
+        "tablet": "{space.4xl}",
+        "pc": "{space.4xl}"
+      }
+    }
   }
 }

@@ -1,0 +1,76 @@
+---
+principles: [2]
+from: [/styles/rhythm, /styles/dimension]
+aliases: [スタック, 縦に並べる, 余白, gap]
+revision: 1
+updated: 2026-12-10
+---
+import { PageHeader, Preview, Usage } from '../../docs';
+import { Stack } from '@nf/components/Stack';
+import { Card } from '@nf/components/Card';
+
+export const code = `
+<Stack gap="group">
+  <Card title="熊手" />
+  <Card title="ふるい" />
+  <Card title="霧吹き" />
+</Stack>
+`;
+
+<PageHeader title="Stack" status="beta" lead="子を縦に並べ、関係の強さで離す入れ物。" />
+
+<Preview code={code}>
+  <div style={{ inlineSize: '100%' }}>
+    <Stack gap="group">
+      <Card title="熊手" />
+      <Card title="ふるい" />
+      <Card title="霧吹き" />
+    </Stack>
+  </div>
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={['部品やまとまりを縦に並べるとき', '見出しと中身の組（tight）、節どうし（section）']}
+  avoid={['長いページの節の枠（代わりに Section）', 'Markdown の本文（代わりに Prose）', '横に並べる・グリッド（代わりに Grid）']}
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Section](/components/section) | 節の枠（しるし・見出し・本文）。`gap` = 本文の子どうしの関係 |
+| [Rhythm](/styles/rhythm) | 関係の名前と、Theme ごとの値 |
+
+### 根拠
+
+- 部品は外側の余白を持たない。並べる側が関係を選ぶので、置き場所で間がぶれない。
+- `list-style: none` の一覧は、Safari の VoiceOver で一覧として読まれない。`role="list"` で戻す。
+
+由来：Ocean SP 168px ← [Ocean「塊」](/themes/ocean#obs-ocean-mass) → `--nf-rhythm-section`
+
+## 使い方
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `gap` | `'tight' \| 'group' \| 'lead' \| 'section'` | `'group'` | 子どうしの関係（[Rhythm](/styles/rhythm#選び方)） |
+| `as` | `'div' \| 'section' \| 'article' \| 'main' \| 'ul' \| 'ol'` | `'div'` | 要素 |
+| `children` | `ReactNode` | — | 並べるもの |
+| `className` | `string` | — | 外側のクラス |
+
+| 項目 | 定義 |
+|---|---|
+| 間 | `gap` → `--nf-rhythm-*`。子の上下の `margin` = 0 |
+| `ul`・`ol` | 行頭の記号なし・`role="list"` |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 一覧 | `as="ul"`・`"ol"` = `role="list"`。子は `<li>` | 1.3.1 |
+| 順序 | 見た目の順 = DOM の順 | 1.3.2 |

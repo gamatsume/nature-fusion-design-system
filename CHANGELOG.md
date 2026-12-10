@@ -14,6 +14,18 @@
 ## Unreleased
 
 ### 追加
+- 関係で選ぶ余白 `--nf-rhythm-*`（[Rhythm](/styles/rhythm)）
+  - `tight`（まとまりの中）・`group`（同じ階層どうし）・`lead`（ページの題 → 本文）・`section`（節どうし）
+  - 値と画面幅での縮み方は Theme が決める。Base = `2xs`・`m`・`xl`・`section` は pc 未満で `3xl`、pc で `4xl`
+  - Moss = `section` は `3xl`。画面幅で縮まない。Ocean = 下の「変更」
+- Stack：子を縦に並べ、`gap`（`tight`・`group`・`lead`・`section`。既定 `group`）で離す。`as` で `ul`・`ol` など
+- Section の `gap`：本文の子どうしの関係。省略時は今までどおり
+- Prose の `textMediaGap`・`mediaGap`・`measure`（クラスでは `data-text-media`・`data-media-gap`・`data-measure`）
+  - 画像 = 直下の画像のブロック（要素が画像だけの `<p>`・`.nf-prose-media`・`figure`・`picture`・`img`・`video`）。省略時は今までどおり
+  - `measure`：文 = `--nf-prose-measure`（40rem）まで、画像 = Prose の全幅（画像の元の大きさまで）
+- nfds-lint の `--prefer-rhythm`（`nfds-lint.json` では `preferRhythm`）
+  - ページの CSS の margin・padding・gap にある `var(--nf-space-<段>)` を警告（`space-step`）
+  - 警告は終了コードに数えない。既定では検査しない
 - Theme `stone`（[Stone](/themes/stone)：乾いた庭の灰色の石。light / dark）
   - 色 = 無彩色の gray・white・black だけ。状態 = アイコンの形・文字・濃さで区別
   - 余白 = 全段で、ほかの Theme のいちばん広い値以上。角 4px、Effect なし
@@ -219,6 +231,12 @@
 - トークンの値の中の参照：`color-mix(in oklab, {color.surface.fill} 72%, transparent)` のように、CSS の値の中に `{参照}` を書ける
 
 ### 変更
+- Ocean の余白（`--nf-space-*`）を Base から分ける（[由来](/themes/ocean#obs-ocean-mass)）。Ocean のページの間が変わる
+  - 塊の中を詰める：`3xs` = 6 → 8px、`2xs` = 8 → 12px（Base 12 → 16px）
+  - 塊の間を長く：`l` = 84 → 96px、`xl` = 104 → 136px（左から SP → pc）
+  - 同じく：`2xl` = 136 → 168px、`3xl` = 168 → 212px
+  - `--nf-rhythm-section` = SP `3xl`・tablet 以上 `4xl`（Base は pc 未満で `3xl`）
+- Prose の中の `figure`：外側の余白 = 段落と同じ（ブラウザ既定の左右 40px をやめる）。`figcaption` = body-sm・`on-surface-variant`
 - サイトのトップの「構造」の整列（題・線・ラベル・説明・見本・矢印を左右の2本の線に）
   - 1023px 以下 = SP の組み方。1280px から、トップのヘッダーを構造の列に揃える
   - 題・リード・注・ロゴ・ラベルの頭の字の左の余白を打ち消す

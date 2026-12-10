@@ -57,6 +57,45 @@
 .nf-prose th { color: var(--nf-color-on-surface-variant); font-weight: var(--nf-typescale-label-sm-weight); }
 .nf-prose img { max-width: 100%; height: auto; border-radius: var(--nf-shape-control); }
 
+/*
+ * Images: a direct child that is an image block — a <p> whose elements are only images (Markdown's <p><img></p>; text beside the
+ * image cannot be seen by CSS, so a <p> with text and an image only is read as an image too), .nf-prose-media, figure, picture, img, video.
+ * data-text-media / data-media-gap: the space before and after an image by relation (--nf-rhythm-*), instead of the paragraph space.
+ * The gap is exactly the chosen one on both sides of the image (no margin collapsing).
+ */
+.nf-prose figure { margin: 0 0 var(--nf-space-component-m); }
+.nf-prose figcaption {
+  margin-top: var(--nf-space-component-s);
+  font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height);
+  color: var(--nf-color-on-surface-variant);
+}
+.nf-prose > :is(img, picture, video) { display: block; }
+/* the side not chosen keeps the paragraph space */
+.nf-prose:is([data-text-media], [data-media-gap]) {
+  --_text-media: var(--nf-space-component-m);
+  --_media-gap: var(--nf-space-component-m);
+}
+.nf-prose[data-text-media='tight'] { --_text-media: var(--nf-rhythm-tight); }
+.nf-prose[data-text-media='group'] { --_text-media: var(--nf-rhythm-group); }
+.nf-prose[data-text-media='lead'] { --_text-media: var(--nf-rhythm-lead); }
+.nf-prose[data-text-media='section'] { --_text-media: var(--nf-rhythm-section); }
+.nf-prose[data-media-gap='tight'] { --_media-gap: var(--nf-rhythm-tight); }
+.nf-prose[data-media-gap='group'] { --_media-gap: var(--nf-rhythm-group); }
+.nf-prose[data-media-gap='lead'] { --_media-gap: var(--nf-rhythm-lead); }
+.nf-prose[data-media-gap='section'] { --_media-gap: var(--nf-rhythm-section); }
+/* with a gap chosen, the space between blocks is the top margin of the lower one only (:has cannot look for an image inside :has) */
+.nf-prose:is([data-text-media], [data-media-gap]) > * { margin-bottom: 0; }
+.nf-prose:is([data-text-media], [data-media-gap]) > * + * { margin-top: var(--nf-space-component-m); }
+.nf-prose:is([data-text-media], [data-media-gap]) > * + :is(h1, h2, h3, h4, h5, h6, hr) { margin-top: var(--nf-space-component-xl); }
+.nf-prose:is([data-text-media], [data-media-gap]) > :is(h1, h2, h3, h4, h5, h6) + * { margin-top: var(--nf-space-component-s); }
+.nf-prose:is([data-text-media], [data-media-gap]) > hr + * { margin-top: var(--nf-space-component-xl); }
+.nf-prose:is([data-text-media], [data-media-gap]) > :not(:is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img)) + :is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img),
+.nf-prose:is([data-text-media], [data-media-gap]) > :is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img) + :not(:is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img)) { margin-top: var(--_text-media); }
+.nf-prose:is([data-text-media], [data-media-gap]) > :is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img) + :is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img) { margin-top: var(--_media-gap); }
+
+/* measure: text to the reading width; images keep the full width of the Prose (up to their own size) */
+.nf-prose[data-measure] > :not(:is(p:has(> :is(img, picture, video, a > img)):not(:has(> :not(img, picture, video, a, br))), .nf-prose-media, figure, picture, video, img)) { max-inline-size: var(--nf-prose-measure); }
+
 /* touch: a link in the text reaches about 25px top to bottom (2.5.8 inline); lines with a link are 27px or more,
    so boxes on two lines do not overlap (same as Link) */
 @media (pointer: coarse) {

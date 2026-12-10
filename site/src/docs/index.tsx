@@ -1510,7 +1510,7 @@ export function ThemeTokenTable({
   group,
 }: {
   theme: ThemeName;
-  group: 'color' | 'light' | 'elevation' | 'motion' | 'grid' | 'typescale' | 'space' | 'shape' | 'size' | 'letter-spacing' | 'font-feature';
+  group: 'color' | 'light' | 'elevation' | 'motion' | 'grid' | 'typescale' | 'space' | 'rhythm' | 'shape' | 'size' | 'letter-spacing' | 'font-feature';
 }) {
   const themeModeList = themeModes[theme] as readonly Mode[];
   const mode = themeModeList[0];

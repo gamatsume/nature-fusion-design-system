@@ -31,6 +31,8 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
 
     <NoteItem id="obs-ocean-horizon">水平線は横にどこまでも続く。</NoteItem>
 
+    <NoteItem id="obs-ocean-mass">クジラの群れは大きな塊のまま、ゆっくり進む。長く潜ったあとで、続けて浮上する。</NoteItem>
+
     <NoteItem id="obs-ocean-shape">クジラの背や波に洗われた岩は、大きな曲線で角がない。</NoteItem>
   </NoteObservation>
   <NoteWords>
@@ -39,6 +41,8 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
     文字 = 海のように大きく、深い水のように静かに（太さを抑える）。字面をそろえてから、水平線のように一様に広げる。
 
     形 = 大きな丸み。
+
+    余白 = 塊の中は詰め、塊と塊の間は長く空ける。海の深さは見る窓の幅で変わらないので、いちばん長い間（節どうし）は SP でも縮みを小さくする。
 
     選択の塗り = 水位のように底から満ちる。
   </NoteWords>
@@ -56,6 +60,11 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
     - [`--nf-typescale-body-md-size`](#typography) = 18px（Base 16px）。大きさは tablet 以上
     - [`--nf-letter-spacing-heading`](#typography) = 0.04em・[`--nf-font-feature-heading`](#typography) = `"palt"`（Base 0・`normal`）
     - [`--nf-shape-card`](#shape) = 24px・[`--nf-shape-corner-l`](#shape) = 24px（`drawer` も。Base 12px・16px）・`corner-m` = 16px（Base 12px）
+    - 塊の中：[`--nf-space-2xs`](#space) = 8 → 12px（Base 12 → 16px）・`3xs` = 6 → 8px（Base 8px）
+    - 塊の間：`l` = 84 → 96px・`xl` = 104 → 136px（Base 64 → 84px・84 → 104px）
+    - 塊の間：`2xl` = 136 → 168px（Base 104 → 136px）
+    - 塊の間：`3xl` = 168 → 212px（Base 136 → 168px）
+    - [`--nf-rhythm-section`](#rhythm) = SP `3xl` 168px・tablet 以上 `4xl` 220px（Base は pc 未満で `3xl`）
     - 夜の海の光 → [Noctiluca](/effects/noctiluca)
   </NoteValues>
 </ObservationNote>
@@ -83,6 +92,14 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
 <ThemeTokenTable theme="ocean" group="letter-spacing" />
 
 <ThemeTokenTable theme="ocean" group="font-feature" />
+
+## Space
+
+<ThemeTokenTable theme="ocean" group="space" />
+
+### Rhythm
+
+<ThemeTokenTable theme="ocean" group="rhythm" />
 
 ## Shape
 

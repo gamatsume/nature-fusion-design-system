@@ -819,6 +819,32 @@ export const tokens = {
       "dark": "64%"
     }
   },
+  "rhythm": {
+    "tight": {
+      "sp": "12px",
+      "tablet": "16px",
+      "pc": "16px",
+      "wide": "16px"
+    },
+    "group": {
+      "sp": "52px",
+      "tablet": "52px",
+      "pc": "64px",
+      "wide": "64px"
+    },
+    "lead": {
+      "sp": "84px",
+      "tablet": "104px",
+      "pc": "104px",
+      "wide": "104px"
+    },
+    "section": {
+      "sp": "136px",
+      "tablet": "168px",
+      "pc": "220px",
+      "wide": "220px"
+    }
+  },
   "shape": {
     "corner-none": "0px",
     "corner-xs": "4px",
@@ -1094,6 +1120,9 @@ export const tokens = {
     "drawer-edge": "48px",
     "menu-button-min-width": "7.75em",
     "menu-button-icon-size": "48px"
+  },
+  "prose": {
+    "measure": "40rem"
   },
   "sheet": {
     "width": "400px",
@@ -1530,6 +1559,12 @@ export const themeTokens = {
         "easing": "cubic-bezier(0.33, 0.67, 0.67, 1)"
       }
     },
+    "rhythm": {
+      "tight": "8px",
+      "group": "24px",
+      "lead": "40px",
+      "section": "64px"
+    },
     "shape": {
       "corner-s": "4px",
       "corner-m": "6px",
@@ -1819,12 +1854,70 @@ export const themeTokens = {
         "easing": "cubic-bezier(0.45, 0, 0.25, 1)"
       }
     },
+    "rhythm": {
+      "tight": {
+        "sp": "8px",
+        "tablet": "12px",
+        "pc": "12px",
+        "wide": "12px"
+      },
+      "lead": {
+        "sp": "104px",
+        "tablet": "104px",
+        "pc": "136px",
+        "wide": "136px"
+      },
+      "section": {
+        "sp": "168px",
+        "tablet": "212px",
+        "pc": "220px",
+        "wide": "220px"
+      }
+    },
     "shape": {
       "corner-m": "16px",
       "corner-l": "24px",
       "card": "24px",
       "drawer": "24px",
       "menu-button": "50%"
+    },
+    "space": {
+      "3xs": {
+        "sp": "6px",
+        "tablet": "6px",
+        "pc": "8px",
+        "wide": "8px"
+      },
+      "2xs": {
+        "sp": "8px",
+        "tablet": "12px",
+        "pc": "12px",
+        "wide": "12px"
+      },
+      "l": {
+        "sp": "84px",
+        "tablet": "84px",
+        "pc": "96px",
+        "wide": "96px"
+      },
+      "xl": {
+        "sp": "104px",
+        "tablet": "104px",
+        "pc": "136px",
+        "wide": "136px"
+      },
+      "2xl": {
+        "sp": "136px",
+        "tablet": "168px",
+        "pc": "168px",
+        "wide": "168px"
+      },
+      "3xl": {
+        "sp": "168px",
+        "tablet": "212px",
+        "pc": "212px",
+        "wide": "212px"
+      }
     },
     "typescale": {
       "headline": {
@@ -1864,6 +1957,45 @@ export const themeTokens = {
           "pc": "18px",
           "wide": "18px"
         }
+      }
+    },
+    /** @deprecated V1 alias of `themeTokens.ocean.space`. Removed in V2. */
+    "spacing": {
+      "3xs": {
+        "sp": "6px",
+        "tablet": "6px",
+        "pc": "8px",
+        "wide": "8px"
+      },
+      "2xs": {
+        "sp": "8px",
+        "tablet": "12px",
+        "pc": "12px",
+        "wide": "12px"
+      },
+      "l": {
+        "sp": "84px",
+        "tablet": "84px",
+        "pc": "96px",
+        "wide": "96px"
+      },
+      "xl": {
+        "sp": "104px",
+        "tablet": "104px",
+        "pc": "136px",
+        "wide": "136px"
+      },
+      "2xl": {
+        "sp": "136px",
+        "tablet": "168px",
+        "pc": "168px",
+        "wide": "168px"
+      },
+      "3xl": {
+        "sp": "168px",
+        "tablet": "212px",
+        "pc": "212px",
+        "wide": "212px"
       }
     },
     /** @deprecated V1 alias of `themeTokens.ocean.material.blur`. Removed in V2. */
@@ -2125,6 +2257,32 @@ export const themeTokens = {
       },
       "settle": {
         "distance": "2px"
+      }
+    },
+    "rhythm": {
+      "tight": {
+        "sp": "16px",
+        "tablet": "20px",
+        "pc": "20px",
+        "wide": "20px"
+      },
+      "group": {
+        "sp": "64px",
+        "tablet": "64px",
+        "pc": "84px",
+        "wide": "84px"
+      },
+      "lead": {
+        "sp": "104px",
+        "tablet": "136px",
+        "pc": "136px",
+        "wide": "136px"
+      },
+      "section": {
+        "sp": "168px",
+        "tablet": "212px",
+        "pc": "220px",
+        "wide": "220px"
       }
     },
     "shape": {
@@ -2482,6 +2640,12 @@ export const vars = {
   "opacity": {
     "scrim": "var(--nf-opacity-scrim)"
   },
+  "rhythm": {
+    "tight": "var(--nf-rhythm-tight)",
+    "group": "var(--nf-rhythm-group)",
+    "lead": "var(--nf-rhythm-lead)",
+    "section": "var(--nf-rhythm-section)"
+  },
   "shape": {
     "corner-none": "var(--nf-shape-corner-none)",
     "corner-xs": "var(--nf-shape-corner-xs)",
@@ -2667,6 +2831,9 @@ export const vars = {
     "drawer-edge": "var(--nf-header-drawer-edge)",
     "menu-button-min-width": "var(--nf-header-menu-button-min-width)",
     "menu-button-icon-size": "var(--nf-header-menu-button-icon-size)"
+  },
+  "prose": {
+    "measure": "var(--nf-prose-measure)"
   },
   "sheet": {
     "width": "var(--nf-sheet-width)",
@@ -4727,7 +4894,12 @@ export const tailwindTokens = [
     "values": {
       "base": "8px",
       "moss": "4px",
-      "ocean": "8px",
+      "ocean": {
+        "sp": "6px",
+        "tablet": "6px",
+        "pc": "8px",
+        "wide": "8px"
+      },
       "stone": "12px"
     }
   },
@@ -4744,10 +4916,10 @@ export const tailwindTokens = [
       },
       "moss": "8px",
       "ocean": {
-        "sp": "12px",
-        "tablet": "16px",
-        "pc": "16px",
-        "wide": "16px"
+        "sp": "8px",
+        "tablet": "12px",
+        "pc": "12px",
+        "wide": "12px"
       },
       "stone": {
         "sp": "16px",
@@ -4848,10 +5020,10 @@ export const tailwindTokens = [
       },
       "moss": "32px",
       "ocean": {
-        "sp": "64px",
+        "sp": "84px",
         "tablet": "84px",
-        "pc": "84px",
-        "wide": "84px"
+        "pc": "96px",
+        "wide": "96px"
       },
       "stone": {
         "sp": "84px",
@@ -4874,10 +5046,10 @@ export const tailwindTokens = [
       },
       "moss": "40px",
       "ocean": {
-        "sp": "84px",
+        "sp": "104px",
         "tablet": "104px",
-        "pc": "104px",
-        "wide": "104px"
+        "pc": "136px",
+        "wide": "136px"
       },
       "stone": {
         "sp": "104px",
@@ -4900,10 +5072,10 @@ export const tailwindTokens = [
       },
       "moss": "52px",
       "ocean": {
-        "sp": "104px",
-        "tablet": "136px",
-        "pc": "136px",
-        "wide": "136px"
+        "sp": "136px",
+        "tablet": "168px",
+        "pc": "168px",
+        "wide": "168px"
       },
       "stone": {
         "sp": "136px",
@@ -4926,10 +5098,10 @@ export const tailwindTokens = [
       },
       "moss": "64px",
       "ocean": {
-        "sp": "136px",
-        "tablet": "168px",
-        "pc": "168px",
-        "wide": "168px"
+        "sp": "168px",
+        "tablet": "212px",
+        "pc": "212px",
+        "wide": "212px"
       },
       "stone": {
         "sp": "168px",

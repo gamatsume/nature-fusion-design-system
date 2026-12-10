@@ -34,6 +34,7 @@ export const Sequence: Story = {
     </>
   ),
 };
+export const GapGroup: Story = { args: { gap: 'group', children: <><p>藍釉の飯碗。</p><p>藍染の手ぬぐい。</p><p>栗の木のへら。</p></> } };
 export const Dark: Story = { globals: { mode: 'dark' } };
 export const Moss: Story = { args: { spacing: 'l' }, globals: { theme: 'moss' } };
 export const MossDark: Story = { args: { spacing: 'l' }, globals: { theme: 'moss', mode: 'dark' } };

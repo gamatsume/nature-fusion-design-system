@@ -1,0 +1,10 @@
+{
+  "$description": "Prose dimensions.",
+  "prose": {
+    "$type": "dimension",
+    "measure": {
+      "$value": "40rem",
+      "$description": "Reading width of the text when the Prose has measure (data-measure). Images keep the full width."
+    }
+  }
+}

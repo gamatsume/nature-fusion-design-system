@@ -55,6 +55,7 @@
 - [Hero](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/hero): ページ冒頭の見出し・リード・CTA。
 - [Section Heading](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/section-heading): 節の見出し。眉・見出し・リード・操作。
 - [Section](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/section): 1ページの節の枠。番号・見出し・余白の段。
+- [Stack](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/stack): 子を縦に並べ、関係の強さで離す入れ物。
 - [Anchor Nav](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/anchor-nav): ページ内の目次と、いまいる節。
 - [Media](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/media): 画像＋キャプションの figure。比率を固定。
 - [Card](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/card): 1件の内容の要約と詳細へのリンク。

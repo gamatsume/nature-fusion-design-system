@@ -31,6 +31,7 @@ import = `import { … } from '@nature-fusion/design-system'`。CSS = `import '@
 | [Hero](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/hero) | `Hero` | ページ冒頭の見出し・リード・CTA。 | トップページ・ランディングページの冒頭 | 下層ページの見出し / 1ページに2つ以上 |
 | [Section Heading](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/section-heading) | `SectionHeading` | 節の見出し。眉・見出し・リード・操作。 | ページ内の節の冒頭 / 一覧の見出しと「すべて見る」 | ページ冒頭（代わりに Hero） / カードの中の見出し |
 | [Section](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/section) | `Section` | 1ページの節の枠。番号・見出し・余白の段。 | 1ページのギャラリー・長いページの節 / Anchor Nav が指す節 | カード・パネルの中（代わりに各 title） / 見出しだけ欲しいとき（代わりに Section Heading） |
+| [Stack](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/stack) | `Stack` | 子を縦に並べ、関係の強さで離す入れ物。 | 部品やまとまりを縦に並べるとき / 見出しと中身の組（tight）、節どうし（section） | 長いページの節の枠（代わりに Section） / Markdown の本文（代わりに Prose） / 横に並べる・グリッド（代わりに Grid） |
 | [Anchor Nav](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/anchor-nav) | `AnchorNav` | ページ内の目次と、いまいる節。 | 1ページのギャラリー・長い読み物の節へのリンク / 節が4つ以上の縦に長いページ | ページ間の移動（代わりに Header） / 内容の切り替え（代わりに Tabs） / 節が2つ以下のページ |
 | [Media](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/media) | `Media` | 画像＋キャプションの figure。比率を固定。 | 本文中の写真・図 / カード・Hero の画像の枠 / 画像が届く前の仮の絵（placeholder） | アイコン / 背景の模様（代わりに Hero の background） |
 | [Card](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/card) | `Card` | 1件の内容の要約と詳細へのリンク。 | 記事・事例・商品の一覧 | 1件だけの強調（代わりに Hero・本文） |

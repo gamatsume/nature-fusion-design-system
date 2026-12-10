@@ -1,0 +1,87 @@
+/*
+ * Styles › Rhythm「並べて見る」: one page fragment per theme, side by side when the figure is 40rem wide or more; stacked below.
+ * The gaps are bands (--nf-rhythm-*) with their relation and px, so the theme's space is seen, not guessed.
+ */
+.rhythm-wrap { container-type: inline-size; }
+/* narrow: one page at a time, side by side in a scroller (snap), the next page peeking at the edge */
+.rhythm-compare {
+  display: grid; gap: var(--nf-space-component-l);
+  grid-auto-flow: column; grid-auto-columns: 85%;
+  align-items: start;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  border-radius: var(--nf-shape-card);
+}
+.rhythm-compare > * { scroll-snap-align: start; }
+.rhythm-compare:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+@container (min-width: 40rem) {
+  .rhythm-compare { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+}
+.rhythm-compare__theme { display: block; min-width: 0; border-radius: var(--nf-shape-card); }
+.rhythm-compare__page {
+  /* the same top and sides in every theme, so the three names and the first gaps line up */
+  position: relative;
+  margin: 0; padding: 1.5rem 1.25rem;
+  border-radius: var(--nf-shape-card);
+  background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
+  font-family: var(--nf-font-family-base);
+}
+.rhythm-compare__name {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--nf-space-component-s);
+  margin-block-end: var(--nf-space-component-xl);
+  font-size: var(--nf-typescale-label-md-size); line-height: var(--nf-typescale-label-md-line-height);
+  font-weight: var(--nf-font-weight-semibold); letter-spacing: var(--nf-letter-spacing-wide);
+  color: var(--nf-color-on-surface-variant);
+}
+.rhythm-compare__page p { margin: 0; }
+.rhythm-title {
+  font-size: var(--nf-typescale-headline-sm-size); line-height: var(--nf-typescale-headline-sm-line-height);
+  font-weight: var(--nf-typescale-headline-sm-weight);
+}
+.rhythm-heading {
+  font-size: var(--nf-typescale-title-md-size); line-height: var(--nf-typescale-title-md-line-height);
+  font-weight: var(--nf-typescale-title-md-weight);
+}
+.rhythm-text, .rhythm-item {
+  font-size: var(--nf-typescale-body-md-size); line-height: var(--nf-typescale-body-md-line-height);
+}
+.rhythm-item {
+  padding: var(--nf-space-component-m) var(--nf-space-component-l);
+  border-radius: var(--nf-shape-control);
+  background: var(--nf-color-surface-container-fill);
+}
+.rhythm-media {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--nf-shape-control);
+  background: linear-gradient(160deg, var(--nf-color-primary-container-fill), var(--nf-color-surface-container-high-fill));
+}
+
+/* a gap: the band is the space itself (stripes, so it is not read as a block); its label sits on the band's start.
+   tight (thinner than a label) has no label: its value is in the name row */
+.rhythm-gap {
+  position: relative;
+  background: repeating-linear-gradient(-45deg,
+    color-mix(in oklab, var(--nf-color-primary-fill) 28%, transparent) 0 1px, transparent 1px 6px);
+}
+.rhythm-gap[data-rhythm='tight'] { height: var(--nf-rhythm-tight); }
+.rhythm-gap[data-rhythm='group'] { height: var(--nf-rhythm-group); }
+.rhythm-gap[data-rhythm='lead'] { height: var(--nf-rhythm-lead); }
+.rhythm-gap[data-rhythm='section'] { height: var(--nf-rhythm-section); }
+.rhythm-gap__label {
+  position: absolute; inset-inline-start: 0; inset-block-start: 50%; translate: 0 -50%;
+  padding-inline: var(--nf-space-component-xs);
+  border-radius: var(--nf-shape-inner);
+  background: var(--nf-color-surface-fill);
+  font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+  color: var(--nf-color-primary-fill);
+}
+.rhythm-compare__tight {
+  display: inline-flex; align-items: center;
+  font-weight: var(--nf-font-weight-regular); letter-spacing: normal; font-variant-numeric: tabular-nums;
+  color: var(--nf-color-primary-fill);
+}
+.rhythm-compare__probe { position: absolute; inline-size: 0; visibility: hidden; }
+
+/* the demo images stand for photos: as wide as the Prose */
+img.rhythm-media { display: block; width: 100%; aspect-ratio: 3 / 1; }
