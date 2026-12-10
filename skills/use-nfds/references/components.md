@@ -37,6 +37,7 @@ import = `import { … } from '@nature-fusion/design-system'`。CSS = `import '@
 | [Card](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/card) | `Card` | 1件の内容の要約と詳細へのリンク。 | 記事・事例・商品の一覧 | 1件だけの強調（代わりに Hero・本文） |
 | [Carousel](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/carousel) | `Carousel` | 同列の内容を1枚ずつ切り替える。 | 画像中心の事例・お知らせを少数（3〜6枚）見せる | すべて読ませたい内容（一覧・Card を並べる） / 重要な情報を2枚目以降に置く |
 | [Reveal](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/reveal) | `Reveal` | スクロールで現れる。 | 節・カードの最初の表示 | 操作の結果の表示（その場で出す） / ページ冒頭（最初から見えている内容） |
+| [Utakata](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/utakata) | `Utakata` | スクロールで語が結び、上へ溶けて消える一文。 | ページに1つだけの、大きく見せる一文（サイトの言葉・作品の紹介の頭） | 本文・説明・操作の文言（代わりに Reveal） / 1ページに2つ以上 |
 | [Motion Pause Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/motion-pause-toggle) | `MotionPreference`・`MotionPauseToggle`・`MOTION_ATTRIBUTE`・`MOTION_PAUSED` | ページの動きの一時停止と保存。 | Effect・ループのアニメーションを置くページのヘッダー・表示の設定 | 動画・音声の再生（それぞれの再生ボタン） / Mode・Theme の切り替え |
 
 ## ダッシュボード用（Moss と組む）
@@ -57,7 +58,7 @@ import = `import { … } from '@nature-fusion/design-system'`。CSS = `import '@
 | [Empty State](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/empty-state) | `EmptyState` | 「予定なし」など空の表示。 | 中身のない Panel・リスト・表 / 中身を読み込めなかった区画（tone="error"） | 読み込み中 / 中身がある区画の上の知らせ（代わりに Alert） / フォームのエラー |
 | [Meta Line](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/meta-line) | `MetaLine` | 出典・日付などメタ情報の1行。 | 出典・日付・作者・所要時間など、記事や項目のメタ情報 | 本文・要約（Prose） / 状態・分類の印（代わりに Badge） |
 | [Checklist](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/checklist) | `Checklist`・`ChecklistItem` | チェック項目の行（表示のみ）。 | 読み込んだタスクの表示（Markdown のチェックボックスなど） | チェックの入力（代わりに Checkbox） |
-| [Prose](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/prose) | `Prose` | Markdown を描いた本文の見た目。 | Panel の中のノート本文・説明 | ページの見出し・本文（サイトの記事） |
+| [Prose](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/prose) | `Prose` | Markdown を描いた本文の見た目。 | Panel の中のノート本文・説明 / サイトの記事・作品の本文（Markdown から作った HTML） | ページの見出し（代わりに .nf-page-title） |
 
 ## ページのない export
 

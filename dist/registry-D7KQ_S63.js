@@ -762,7 +762,13 @@ var e = {
 			pc: "40px",
 			wide: "40px"
 		},
-		"max-width": "1200px"
+		"max-width": "1200px",
+		offset: {
+			sp: 0,
+			tablet: 0,
+			pc: 4,
+			wide: 4
+		}
 	},
 	icon: {
 		weight: 400,
@@ -860,6 +866,7 @@ var e = {
 	},
 	"motion-instant": { duration: "0ms" },
 	"motion-linear": { easing: "cubic-bezier(0, 0, 1, 1)" },
+	"motion-ambient": { duration: "12000ms" },
 	opacity: { scrim: {
 		light: "40%",
 		dark: "64%"
@@ -1184,6 +1191,10 @@ var e = {
 		"beside-min-width": "280px"
 	},
 	tooltip: { "max-width": "220px" },
+	utakata: {
+		blur: "0.18em",
+		drift: "0.25em"
+	},
 	spacing: {
 		"4xs": "4px",
 		"3xs": "8px",
@@ -1937,7 +1948,13 @@ var e = {
 				pc: "24px",
 				wide: "24px"
 			},
-			"max-width": "1600px"
+			"max-width": "1600px",
+			offset: {
+				sp: 0,
+				tablet: 0,
+				pc: 1,
+				wide: 2
+			}
 		},
 		light: { intensity: {
 			light: .25,
@@ -2169,23 +2186,20 @@ var e = {
 			},
 			surface: {
 				fill: "#011321",
-				"on-fill": "#E3F4FE"
+				"on-fill": "#F9F9F9"
 			},
 			"surface-container-low": {
 				fill: "#01293C",
-				"on-fill": "#E3F4FE"
+				"on-fill": "#F9F9F9"
 			},
 			"surface-container": {
 				fill: "#1C3F53",
-				"on-fill": "#E3F4FE"
+				"on-fill": "#F9F9F9"
 			},
-			"surface-container-high": {
-				fill: "#365769",
-				"on-fill": "#F4FAFF"
-			},
+			"surface-container-high": { fill: "#365769" },
 			"surface-overlay": {
 				fill: "#1C3F53",
-				"on-fill": "#E3F4FE"
+				"on-fill": "#F9F9F9"
 			},
 			"card-fill": "#011321",
 			"inverse-surface": {
@@ -2207,7 +2221,7 @@ var e = {
 			"scene-dust": "color-mix(in oklab, #B1DDD9 75%, transparent)",
 			"scene-leaf": "color-mix(in oklab, #011321 70%, transparent)",
 			"scene-earth": "#011321",
-			"scene-glint": "#E3F4FE"
+			"scene-glint": "#F9F9F9"
 		},
 		elevation: {
 			level1: "1px 4px 24px rgb(0 0 0 / 0.28)",
@@ -2268,6 +2282,7 @@ var e = {
 				easing: "cubic-bezier(0.45, 0, 0.25, 1)"
 			}
 		},
+		"motion-ambient": { duration: "15000ms" },
 		rhythm: {
 			tight: {
 				sp: "8px",
@@ -2523,7 +2538,8 @@ var e = {
 		columns: "var(--nf-grid-columns)",
 		gutter: "var(--nf-grid-gutter)",
 		margin: "var(--nf-grid-margin)",
-		"max-width": "var(--nf-grid-max-width)"
+		"max-width": "var(--nf-grid-max-width)",
+		offset: "var(--nf-grid-offset)"
 	},
 	icon: {
 		weight: "var(--nf-icon-weight)",
@@ -2597,6 +2613,7 @@ var e = {
 	},
 	"motion-instant": { duration: "var(--nf-motion-instant-duration)" },
 	"motion-linear": { easing: "var(--nf-motion-linear-easing)" },
+	"motion-ambient": { duration: "var(--nf-motion-ambient-duration)" },
 	opacity: { scrim: "var(--nf-opacity-scrim)" },
 	rhythm: {
 		tight: "var(--nf-rhythm-tight)",
@@ -2808,6 +2825,10 @@ var e = {
 		"beside-min-width": "var(--nf-toast-beside-min-width)"
 	},
 	tooltip: { "max-width": "var(--nf-tooltip-max-width)" },
+	utakata: {
+		blur: "var(--nf-utakata-blur)",
+		drift: "var(--nf-utakata-drift)"
+	},
 	spacing: {
 		"4xs": "var(--nf-spacing-4xs)",
 		"3xs": "var(--nf-spacing-3xs)",
@@ -3481,7 +3502,7 @@ var e = {
 				light: "#262626",
 				dark: "#F1F1F1"
 			},
-			ocean: "#E3F4FE"
+			ocean: "#F9F9F9"
 		}
 	},
 	{
@@ -3521,7 +3542,7 @@ var e = {
 				light: "#262626",
 				dark: "#F1F1F1"
 			},
-			ocean: "#E3F4FE"
+			ocean: "#F9F9F9"
 		}
 	},
 	{
@@ -3561,7 +3582,7 @@ var e = {
 				light: "#262626",
 				dark: "#F1F1F1"
 			},
-			ocean: "#E3F4FE"
+			ocean: "#F9F9F9"
 		}
 	},
 	{
@@ -3601,7 +3622,7 @@ var e = {
 				light: "#262626",
 				dark: "#F9F9F9"
 			},
-			ocean: "#F4FAFF"
+			ocean: "#F9F9F9"
 		}
 	},
 	{
@@ -3641,7 +3662,7 @@ var e = {
 				light: "#262626",
 				dark: "#F1F1F1"
 			},
-			ocean: "#E3F4FE"
+			ocean: "#F9F9F9"
 		}
 	},
 	{

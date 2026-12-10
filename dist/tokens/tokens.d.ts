@@ -745,6 +745,12 @@ export declare const tokens: {
             readonly wide: "40px";
         };
         readonly "max-width": "1200px";
+        readonly offset: {
+            readonly sp: 0;
+            readonly tablet: 0;
+            readonly pc: 4;
+            readonly wide: 4;
+        };
     };
     readonly icon: {
         readonly weight: 400;
@@ -845,6 +851,9 @@ export declare const tokens: {
     };
     readonly "motion-linear": {
         readonly easing: "cubic-bezier(0, 0, 1, 1)";
+    };
+    readonly "motion-ambient": {
+        readonly duration: "12000ms";
     };
     readonly opacity: {
         readonly scrim: {
@@ -1181,6 +1190,10 @@ export declare const tokens: {
     };
     readonly tooltip: {
         readonly "max-width": "220px";
+    };
+    readonly utakata: {
+        readonly blur: "0.18em";
+        readonly drift: "0.25em";
     };
     /** @deprecated V1 alias of `tokens.space`. Removed in V2. */
     readonly spacing: {
@@ -1963,6 +1976,12 @@ export declare const themeTokens: {
                 readonly wide: "24px";
             };
             readonly "max-width": "1600px";
+            readonly offset: {
+                readonly sp: 0;
+                readonly tablet: 0;
+                readonly pc: 1;
+                readonly wide: 2;
+            };
         };
         readonly light: {
             readonly intensity: {
@@ -2210,23 +2229,22 @@ export declare const themeTokens: {
             };
             readonly surface: {
                 readonly fill: "#011321";
-                readonly "on-fill": "#E3F4FE";
+                readonly "on-fill": "#F9F9F9";
             };
             readonly "surface-container-low": {
                 readonly fill: "#01293C";
-                readonly "on-fill": "#E3F4FE";
+                readonly "on-fill": "#F9F9F9";
             };
             readonly "surface-container": {
                 readonly fill: "#1C3F53";
-                readonly "on-fill": "#E3F4FE";
+                readonly "on-fill": "#F9F9F9";
             };
             readonly "surface-container-high": {
                 readonly fill: "#365769";
-                readonly "on-fill": "#F4FAFF";
             };
             readonly "surface-overlay": {
                 readonly fill: "#1C3F53";
-                readonly "on-fill": "#E3F4FE";
+                readonly "on-fill": "#F9F9F9";
             };
             readonly "card-fill": "#011321";
             readonly "inverse-surface": {
@@ -2248,7 +2266,7 @@ export declare const themeTokens: {
             readonly "scene-dust": "color-mix(in oklab, #B1DDD9 75%, transparent)";
             readonly "scene-leaf": "color-mix(in oklab, #011321 70%, transparent)";
             readonly "scene-earth": "#011321";
-            readonly "scene-glint": "#E3F4FE";
+            readonly "scene-glint": "#F9F9F9";
         };
         readonly elevation: {
             readonly level1: "1px 4px 24px rgb(0 0 0 / 0.28)";
@@ -2314,6 +2332,9 @@ export declare const themeTokens: {
                 readonly duration: "400ms";
                 readonly easing: "cubic-bezier(0.45, 0, 0.25, 1)";
             };
+        };
+        readonly "motion-ambient": {
+            readonly duration: "15000ms";
         };
         readonly rhythm: {
             readonly tight: {
@@ -2591,6 +2612,7 @@ export declare const vars: {
         readonly gutter: "var(--nf-grid-gutter)";
         readonly margin: "var(--nf-grid-margin)";
         readonly "max-width": "var(--nf-grid-max-width)";
+        readonly offset: "var(--nf-grid-offset)";
     };
     readonly icon: {
         readonly weight: "var(--nf-icon-weight)";
@@ -2667,6 +2689,9 @@ export declare const vars: {
     };
     readonly "motion-linear": {
         readonly easing: "var(--nf-motion-linear-easing)";
+    };
+    readonly "motion-ambient": {
+        readonly duration: "var(--nf-motion-ambient-duration)";
     };
     readonly opacity: {
         readonly scrim: "var(--nf-opacity-scrim)";
@@ -2890,6 +2915,10 @@ export declare const vars: {
     };
     readonly tooltip: {
         readonly "max-width": "var(--nf-tooltip-max-width)";
+    };
+    readonly utakata: {
+        readonly blur: "var(--nf-utakata-blur)";
+        readonly drift: "var(--nf-utakata-drift)";
     };
     /** @deprecated V1 alias of `vars.space`. Removed in V2. */
     readonly spacing: {
@@ -3536,7 +3565,7 @@ export declare const tailwindTokens: readonly [{
             readonly light: "#262626";
             readonly dark: "#F1F1F1";
         };
-        readonly ocean: "#E3F4FE";
+        readonly ocean: "#F9F9F9";
     };
 }, {
     readonly name: "--color-nf-surface-container-low";
@@ -3574,7 +3603,7 @@ export declare const tailwindTokens: readonly [{
             readonly light: "#262626";
             readonly dark: "#F1F1F1";
         };
-        readonly ocean: "#E3F4FE";
+        readonly ocean: "#F9F9F9";
     };
 }, {
     readonly name: "--color-nf-surface-container";
@@ -3612,7 +3641,7 @@ export declare const tailwindTokens: readonly [{
             readonly light: "#262626";
             readonly dark: "#F1F1F1";
         };
-        readonly ocean: "#E3F4FE";
+        readonly ocean: "#F9F9F9";
     };
 }, {
     readonly name: "--color-nf-surface-container-high";
@@ -3650,7 +3679,7 @@ export declare const tailwindTokens: readonly [{
             readonly light: "#262626";
             readonly dark: "#F9F9F9";
         };
-        readonly ocean: "#F4FAFF";
+        readonly ocean: "#F9F9F9";
     };
 }, {
     readonly name: "--color-nf-surface-overlay";
@@ -3688,7 +3717,7 @@ export declare const tailwindTokens: readonly [{
             readonly light: "#262626";
             readonly dark: "#F1F1F1";
         };
-        readonly ocean: "#E3F4FE";
+        readonly ocean: "#F9F9F9";
     };
 }, {
     readonly name: "--color-nf-card-fill";

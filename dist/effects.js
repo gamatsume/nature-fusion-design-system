@@ -1,5 +1,5 @@
 "use client";
-import { c as e, i as t, o as n, r } from "./motionPause-D8nePRrz.js";
+import { c as e, i as t, o as n, r } from "./motionPause-C1WveOfZ.js";
 import { useEffect as i, useMemo as a, useRef as o, useState as s, useSyncExternalStore as c } from "react";
 import { jsx as l, jsxs as u } from "react/jsx-runtime";
 // src/effects/pointerFollow.ts

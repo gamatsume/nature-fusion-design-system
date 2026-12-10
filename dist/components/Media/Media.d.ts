@@ -26,6 +26,8 @@ export interface MediaProps {
     label?: string;
     /** Hides the whole figure from assistive technology (decoration). */
     decorative?: boolean;
+    /** From pc: edge to edge of the screen (100vw; or --nf-bleed-width). Put it where its parent is centred on the screen (in .nf-container). No rounded corners while it bleeds. */
+    bleed?: boolean;
     /** Rounded corners (shape: corner-m). */
     rounded?: boolean;
     /** img loading. Default: lazy. */
@@ -34,4 +36,4 @@ export interface MediaProps {
     style?: CSSProperties;
 }
 /** Figure: image (or placeholder) in a frame of a fixed ratio, with an optional caption. */
-export declare function Media({ src, alt, children, placeholder, ratio, fit, position, caption, captionPlacement, captionPosition, fill, label, decorative, rounded, loading, className, style, }: MediaProps): import('react').JSX.Element;
+export declare function Media({ src, alt, children, placeholder, ratio, fit, position, caption, captionPlacement, captionPosition, fill, label, decorative, rounded, bleed, loading, className, style, }: MediaProps): import('react').JSX.Element;

@@ -1,5 +1,5 @@
 {
-  "$description": "Layout grid. columns / gutter / margin vary by breakpoint (sp / tablet / pc). max-width = content width (margin excluded).",
+  "$description": "Layout grid. columns / gutter / margin vary by breakpoint (sp / tablet / pc). max-width = content width (margin excluded). offset = the columns before the second axis.",
   "grid": {
     "columns": {
       "$type": "number",
@@ -13,6 +13,11 @@
     },
     "max-width": {
       "$value": "{dimension.1200}"
+    },
+    "offset": {
+      "$type": "number",
+      "$value": { "sp": 0, "tablet": 0, "pc": 4 },
+      "$description": "Columns left empty before the second axis (offset): text and lists start after them, headings and images start at column 1. 0 = one axis."
     }
   }
 }

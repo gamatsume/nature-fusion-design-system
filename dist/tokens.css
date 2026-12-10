@@ -319,6 +319,7 @@
   --nf-grid-gutter: var(--nf-ref-dimension-16);
   --nf-grid-margin: var(--nf-ref-dimension-20);
   --nf-grid-max-width: var(--nf-ref-dimension-1200);
+  --nf-grid-offset: 0;
   --nf-icon-weight: var(--nf-ref-font-weight-400);
   --nf-icon-line-cap: round;
   --nf-icon-line-join: round;
@@ -362,6 +363,7 @@
   --nf-motion-current-to: 0px 0px 0px color-mix(in srgb, var(--nf-ref-color-black) 0%, transparent);
   --nf-motion-instant-duration: var(--nf-ref-duration-0);
   --nf-motion-linear-easing: var(--nf-ref-easing-linear);
+  --nf-motion-ambient-duration: 12000ms;
   --nf-rhythm-tight: var(--nf-ref-dimension-12);
   --nf-rhythm-group: var(--nf-ref-dimension-52);
   --nf-rhythm-lead: var(--nf-ref-dimension-84);
@@ -538,6 +540,8 @@
   --nf-toast-peek: var(--nf-ref-dimension-8);
   --nf-toast-beside-min-width: 280px;
   --nf-tooltip-max-width: var(--nf-ref-dimension-220);
+  --nf-utakata-blur: 0.18em;
+  --nf-utakata-drift: 0.25em;
 }
 
 /* Mode: light (default) */
@@ -807,6 +811,7 @@
   :root {
     --nf-grid-columns: 12;
     --nf-grid-margin: var(--nf-ref-dimension-40);
+    --nf-grid-offset: 4;
     --nf-rhythm-group: var(--nf-ref-dimension-64);
     --nf-rhythm-section: var(--nf-ref-dimension-220);
     --nf-size-card-plain-row-gap: var(--nf-ref-dimension-40);
@@ -895,6 +900,7 @@
   --nf-grid-gutter: var(--nf-ref-dimension-16);
   --nf-grid-margin: var(--nf-ref-dimension-20);
   --nf-grid-max-width: var(--nf-ref-dimension-1200);
+  --nf-grid-offset: 0;
   --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-0);
   --nf-light-angle: 27deg;
   --nf-light-intensity: 0.35;
@@ -921,6 +927,7 @@
   --nf-motion-settle-from: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
   --nf-motion-current-duration: var(--nf-ref-duration-200);
   --nf-motion-current-easing: var(--nf-ref-easing-in-out);
+  --nf-motion-ambient-duration: 12000ms;
   --nf-opacity-scrim: 40%;
   --nf-rhythm-tight: var(--nf-ref-dimension-12);
   --nf-rhythm-group: var(--nf-ref-dimension-52);
@@ -1063,6 +1070,7 @@
   [data-theme="base"] {
     --nf-grid-columns: 12;
     --nf-grid-margin: var(--nf-ref-dimension-40);
+    --nf-grid-offset: 4;
     --nf-rhythm-group: var(--nf-ref-dimension-64);
     --nf-rhythm-section: var(--nf-ref-dimension-220);
     --nf-size-card-plain-row-gap: var(--nf-ref-dimension-40);
@@ -1544,6 +1552,7 @@
   --nf-grid-gutter: var(--nf-ref-dimension-20);
   --nf-grid-margin: var(--nf-ref-dimension-28);
   --nf-grid-max-width: var(--nf-ref-dimension-1200);
+  --nf-grid-offset: 0;
   --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-0);
   --nf-light-angle: 27deg;
   --nf-light-intensity: 0.35;
@@ -1570,6 +1579,7 @@
   --nf-motion-settle-from: 2px 4px 16px color-mix(in srgb, var(--nf-ref-color-black) 14%, transparent);
   --nf-motion-current-duration: var(--nf-ref-duration-200);
   --nf-motion-current-easing: var(--nf-ref-easing-in-out);
+  --nf-motion-ambient-duration: 12000ms;
   --nf-opacity-scrim: 40%;
   --nf-rhythm-tight: var(--nf-ref-dimension-16);
   --nf-rhythm-group: var(--nf-ref-dimension-64);
@@ -1713,6 +1723,7 @@
     --nf-grid-columns: 12;
     --nf-grid-gutter: var(--nf-ref-dimension-48);
     --nf-grid-margin: var(--nf-ref-dimension-104);
+    --nf-grid-offset: 4;
     --nf-rhythm-group: var(--nf-ref-dimension-84);
     --nf-rhythm-section: var(--nf-ref-dimension-220);
     --nf-size-card-plain-row-gap: var(--nf-ref-dimension-84);
@@ -2194,6 +2205,7 @@
   --nf-grid-gutter: var(--nf-ref-dimension-12);
   --nf-grid-margin: var(--nf-ref-dimension-12);
   --nf-grid-max-width: var(--nf-ref-dimension-1600);
+  --nf-grid-offset: 0;
   --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-0);
   --nf-light-angle: 27deg;
   --nf-light-intensity: 0.25;
@@ -2220,6 +2232,7 @@
   --nf-motion-settle-from: 1px 2px 8px color-mix(in srgb, var(--nf-ref-color-black) 9%, transparent);
   --nf-motion-current-duration: var(--nf-ref-duration-150);
   --nf-motion-current-easing: var(--nf-ref-easing-out-friction);
+  --nf-motion-ambient-duration: 12000ms;
   --nf-opacity-scrim: 40%;
   --nf-rhythm-tight: var(--nf-ref-dimension-8);
   --nf-rhythm-group: var(--nf-ref-dimension-24);
@@ -2339,6 +2352,7 @@
   [data-theme="moss"] {
     --nf-grid-columns: 3;
     --nf-grid-margin: var(--nf-ref-dimension-24);
+    --nf-grid-offset: 1;
     --nf-typescale-display-xl-size: var(--nf-ref-font-size-64);
   }
 }
@@ -2346,6 +2360,7 @@
   :root[data-theme="moss"],
   [data-theme="moss"] {
     --nf-grid-columns: 6;
+    --nf-grid-offset: 2;
   }
 }
 
@@ -2777,15 +2792,15 @@
   --nf-color-data-fill: var(--nf-ref-color-235-65);
   --nf-color-data-on-fill: var(--nf-ref-color-235-5);
   --nf-color-surface-fill: var(--nf-ref-color-250-5);
-  --nf-color-surface-on-fill: var(--nf-ref-color-250-95);
+  --nf-color-surface-on-fill: var(--nf-ref-color-gray-98);
   --nf-color-surface-container-low-fill: var(--nf-ref-color-250-15);
-  --nf-color-surface-container-low-on-fill: var(--nf-ref-color-250-95);
+  --nf-color-surface-container-low-on-fill: var(--nf-ref-color-gray-98);
   --nf-color-surface-container-fill: var(--nf-ref-color-250-25);
-  --nf-color-surface-container-on-fill: var(--nf-ref-color-250-95);
+  --nf-color-surface-container-on-fill: var(--nf-ref-color-gray-98);
   --nf-color-surface-container-high-fill: var(--nf-ref-color-250-35);
-  --nf-color-surface-container-high-on-fill: var(--nf-ref-color-250-98);
+  --nf-color-surface-container-high-on-fill: var(--nf-ref-color-gray-98);
   --nf-color-surface-overlay-fill: var(--nf-ref-color-250-25);
-  --nf-color-surface-overlay-on-fill: var(--nf-ref-color-250-95);
+  --nf-color-surface-overlay-on-fill: var(--nf-ref-color-gray-98);
   --nf-color-card-fill: var(--nf-ref-color-250-5);
   --nf-color-inverse-surface-fill: var(--nf-ref-color-250-95);
   --nf-color-inverse-surface-on-fill: var(--nf-ref-color-250-15);
@@ -2806,7 +2821,7 @@
   --nf-color-scene-dust: color-mix(in oklab, var(--nf-ref-color-190-85) 75%, transparent);
   --nf-color-scene-leaf: color-mix(in oklab, var(--nf-ref-color-250-5) 70%, transparent);
   --nf-color-scene-earth: var(--nf-ref-color-250-5);
-  --nf-color-scene-glint: var(--nf-ref-color-250-95);
+  --nf-color-scene-glint: var(--nf-ref-color-gray-98);
   --nf-elevation-level1: 1px 4px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
   --nf-elevation-level2: 1px 10px 60px color-mix(in srgb, var(--nf-ref-color-black) 36.4%, transparent);
   --nf-font-feature-heading: "palt";
@@ -2814,6 +2829,7 @@
   --nf-grid-gutter: var(--nf-ref-dimension-16);
   --nf-grid-margin: var(--nf-ref-dimension-24);
   --nf-grid-max-width: var(--nf-ref-dimension-1440);
+  --nf-grid-offset: 0;
   --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-4);
   --nf-light-angle: 8deg;
   --nf-light-intensity: 0.7;
@@ -2840,6 +2856,7 @@
   --nf-motion-settle-from: 1px 4px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
   --nf-motion-current-duration: var(--nf-ref-duration-400);
   --nf-motion-current-easing: var(--nf-ref-easing-in-out-gentle);
+  --nf-motion-ambient-duration: 15000ms;
   --nf-opacity-scrim: 64%;
   --nf-rhythm-tight: var(--nf-ref-dimension-8);
   --nf-rhythm-group: var(--nf-ref-dimension-52);
@@ -2979,6 +2996,7 @@
     --nf-grid-columns: 12;
     --nf-grid-gutter: var(--nf-ref-dimension-40);
     --nf-grid-margin: var(--nf-ref-dimension-84);
+    --nf-grid-offset: 4;
     --nf-rhythm-group: var(--nf-ref-dimension-64);
     --nf-rhythm-lead: var(--nf-ref-dimension-136);
     --nf-rhythm-section: var(--nf-ref-dimension-220);
@@ -3037,15 +3055,15 @@
     --nf-color-data-fill: var(--nf-ref-color-235-65);
     --nf-color-data-on-fill: var(--nf-ref-color-235-5);
     --nf-color-surface-fill: var(--nf-ref-color-250-5);
-    --nf-color-surface-on-fill: var(--nf-ref-color-250-95);
+    --nf-color-surface-on-fill: var(--nf-ref-color-gray-98);
     --nf-color-surface-container-low-fill: var(--nf-ref-color-250-15);
-    --nf-color-surface-container-low-on-fill: var(--nf-ref-color-250-95);
+    --nf-color-surface-container-low-on-fill: var(--nf-ref-color-gray-98);
     --nf-color-surface-container-fill: var(--nf-ref-color-250-25);
-    --nf-color-surface-container-on-fill: var(--nf-ref-color-250-95);
+    --nf-color-surface-container-on-fill: var(--nf-ref-color-gray-98);
     --nf-color-surface-container-high-fill: var(--nf-ref-color-250-35);
-    --nf-color-surface-container-high-on-fill: var(--nf-ref-color-250-98);
+    --nf-color-surface-container-high-on-fill: var(--nf-ref-color-gray-98);
     --nf-color-surface-overlay-fill: var(--nf-ref-color-250-25);
-    --nf-color-surface-overlay-on-fill: var(--nf-ref-color-250-95);
+    --nf-color-surface-overlay-on-fill: var(--nf-ref-color-gray-98);
     --nf-color-card-fill: var(--nf-ref-color-250-5);
     --nf-color-inverse-surface-fill: var(--nf-ref-color-250-95);
     --nf-color-inverse-surface-on-fill: var(--nf-ref-color-250-15);
@@ -3065,7 +3083,7 @@
     --nf-color-scene-dust: color-mix(in oklab, var(--nf-ref-color-190-85) 75%, transparent);
     --nf-color-scene-leaf: color-mix(in oklab, var(--nf-ref-color-250-5) 70%, transparent);
     --nf-color-scene-earth: var(--nf-ref-color-250-5);
-    --nf-color-scene-glint: var(--nf-ref-color-250-95);
+    --nf-color-scene-glint: var(--nf-ref-color-gray-98);
     --nf-elevation-level1: 1px 4px 24px color-mix(in srgb, var(--nf-ref-color-black) 28%, transparent);
     --nf-elevation-level2: 1px 10px 60px color-mix(in srgb, var(--nf-ref-color-black) 36.4%, transparent);
     --nf-light-intensity: 0.7;
@@ -3277,3 +3295,49 @@
   .nf-col-span-wide-11 { --nf-col-span: 11; }
   .nf-col-span-wide-12 { --nf-col-span: 12; }
   }
+
+/* Layout classes */
+:root,
+[data-theme] {
+  /* one column; % = the width of the box that uses it */
+  --nf-grid-column: calc((100% - (var(--nf-grid-columns) - 1) * var(--nf-grid-gutter)) / var(--nf-grid-columns));
+  /* start of the second axis: the offset columns and their gutters */
+  --nf-grid-offset-inset: calc(var(--nf-grid-column) * var(--nf-grid-offset) + var(--nf-grid-gutter) * var(--nf-grid-offset));
+}
+.nf-axis-offset { margin-inline-start: var(--nf-grid-offset-inset); }
+/* from pc: edge to edge of the screen (or of --nf-bleed-width). Put it where its parent is centred on the screen (in .nf-container) */
+@media (min-width: 1024px) {
+  .nf-bleed {
+    box-sizing: border-box;
+    width: var(--nf-bleed-width, 100vw);
+    max-width: none;
+    margin-inline: calc(50% - var(--nf-bleed-width, 100vw) / 2);
+  }
+  /* 100vw counts the scrollbar: no sideways scroll */
+  body:has(.nf-bleed) { overflow-x: clip; }
+}
+.nf-page-title {
+  margin: 0;
+  font-family: var(--nf-font-family-base);
+  font-size: var(--nf-typescale-display-sm-size);
+  line-height: var(--nf-typescale-display-sm-line-height);
+  font-weight: var(--nf-typescale-display-sm-weight);
+  letter-spacing: var(--nf-letter-spacing-heading);
+  font-feature-settings: var(--nf-font-feature-heading);
+  text-wrap: balance;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1024px) {
+  /* index (a list, a person): the whole width. detail (one work): a step smaller */
+  .nf-page-title {
+    font-size: var(--nf-typescale-display-xl-size);
+    line-height: var(--nf-typescale-display-xl-line-height);
+    font-weight: var(--nf-typescale-display-xl-weight);
+  }
+  .nf-page-title[data-kind='detail'] {
+    font-size: var(--nf-typescale-display-md-size);
+    line-height: var(--nf-typescale-display-md-line-height);
+    font-weight: var(--nf-typescale-display-md-weight);
+  }
+}

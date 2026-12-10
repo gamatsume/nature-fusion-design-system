@@ -721,6 +721,14 @@
     },
     "max-width": {
       "$value": "{dimension.1600}"
+    },
+    "offset": {
+      "$value": {
+        "sp": 0,
+        "tablet": 0,
+        "pc": 1,
+        "wide": 2
+      }
     }
   },
   "material": {

@@ -57,7 +57,7 @@
         "$value": "{color.250.5}"
       },
       "on-fill": {
-        "$value": "{color.250.95}"
+        "$value": "{color.gray.98}"
       }
     },
     "surface-container-low": {
@@ -65,7 +65,7 @@
         "$value": "{color.250.15}"
       },
       "on-fill": {
-        "$value": "{color.250.95}"
+        "$value": "{color.gray.98}"
       }
     },
     "surface-container": {
@@ -73,7 +73,7 @@
         "$value": "{color.250.25}"
       },
       "on-fill": {
-        "$value": "{color.250.95}"
+        "$value": "{color.gray.98}"
       }
     },
     "surface-container-high": {
@@ -81,7 +81,7 @@
         "$value": "{color.250.35}"
       },
       "on-fill": {
-        "$value": "{color.250.98}"
+        "$value": "{color.gray.98}"
       }
     },
     "surface-overlay": {
@@ -89,7 +89,7 @@
         "$value": "{color.250.25}"
       },
       "on-fill": {
-        "$value": "{color.250.95}"
+        "$value": "{color.gray.98}"
       }
     },
     "inverse-surface": {
@@ -392,6 +392,12 @@
         "tablet": "{space.4xl}",
         "pc": "{space.4xl}"
       }
+    }
+  },
+  "motion-ambient": {
+    "duration": {
+      "$value": "15000ms",
+      "$description": "Ocean: things afloat rise slowly (obs-ocean-buoyancy)."
     }
   }
 }

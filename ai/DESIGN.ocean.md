@@ -99,31 +99,31 @@ colors:
     dark: "#011321"
   on-surface:
     var: "--nf-color-surface-on-fill"
-    dark: "#E3F4FE"
+    dark: "#F9F9F9"
   surface-container-low:
     var: "--nf-color-surface-container-low-fill"
     dark: "#01293C"
   on-surface-container-low:
     var: "--nf-color-surface-container-low-on-fill"
-    dark: "#E3F4FE"
+    dark: "#F9F9F9"
   surface-container:
     var: "--nf-color-surface-container-fill"
     dark: "#1C3F53"
   on-surface-container:
     var: "--nf-color-surface-container-on-fill"
-    dark: "#E3F4FE"
+    dark: "#F9F9F9"
   surface-container-high:
     var: "--nf-color-surface-container-high-fill"
     dark: "#365769"
   on-surface-container-high:
     var: "--nf-color-surface-container-high-on-fill"
-    dark: "#F4FAFF"
+    dark: "#F9F9F9"
   surface-overlay:
     var: "--nf-color-surface-overlay-fill"
     dark: "#1C3F53"
   on-surface-overlay:
     var: "--nf-color-surface-overlay-on-fill"
-    dark: "#E3F4FE"
+    dark: "#F9F9F9"
   card-fill:
     var: "--nf-color-card-fill"
     dark: "#011321"
