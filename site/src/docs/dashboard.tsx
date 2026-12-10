@@ -177,14 +177,34 @@ export function NavRailSample({ label = 'メイン（見本）' }: { label?: str
   return <NavRail aria-label={label} items={railItems} />;
 }
 
+/** The rail in an App Shell with the content area as pale blocks (the same scale as the App Shell sample). */
+export function NavRailFrameSample() {
+  return (
+    <AppShell className="doc-rail-shell" height="auto" mainAs="div" nav={<NavRailSample />}>
+      <div className="doc-dash" style={{ paddingTop: 'var(--nf-grid-gutter)' }} aria-hidden="true">
+        <div className="doc-dash-row">
+          <div className="doc-rail-block" />
+          <div className="doc-rail-block" />
+          <div className="doc-rail-block" />
+        </div>
+      </div>
+    </AppShell>
+  );
+}
+
 export function StatusBarSample() {
   return (
     <StatusBar label="手帳の状態（見本）" end="データはすべて架空">
       <StatusItem label="フィード" tone="success">
         昨日 21:40
       </StatusItem>
-      <StatusItem label="パネル">12</StatusItem>
-      <StatusItem label="並び順">このブラウザに保存</StatusItem>
+      <StatusItem label="マスト" tone="warning">
+        のこり 2
+      </StatusItem>
+      <StatusItem label="乾き" tone="warning">
+        1区画
+      </StatusItem>
+      <StatusItem label="次の請求">音楽の配信 3日後</StatusItem>
     </StatusBar>
   );
 }

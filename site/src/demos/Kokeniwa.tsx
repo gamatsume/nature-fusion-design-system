@@ -32,7 +32,7 @@ import type { Mode } from '@nf/tokens';
 import { DemoShell, useMediaQuery } from './DemoShell';
 import { DEMO_MODE_KEYS, demoStartMode } from './DemoLoading';
 import { DemoImage } from './DemoImage';
-import { BedsPanel, MemoPanel, initialBeds, initialMemos, type Bed, type Memo } from './kokeniwaGarden';
+import { BedsPanel, MemoPanel, initialBeds, initialMemos, isDry, type Bed, type Memo } from './kokeniwaGarden';
 import './kokeniwa.css';
 
 /** 並び替え: up and down arrows. */
@@ -56,17 +56,22 @@ const rand = (seed: number) => {
 
 /* ---------- panels ---------- */
 
-function MustPanel({ onMail, beds }: { onMail: () => void; beds: Bed[] }) {
-  const tasks = [
+/** 今日のマスト: the fixed tasks and the beds put in from 苔の区画. */
+function mustTasks(beds: Bed[], onMail?: () => void) {
+  return [
     { text: '苔玉の水やり（朝のうちに）', key: 'water', done: true, meta: undefined },
     { text: <>庭師さんへ見積もりの返事（<Link href="#feed" className="kk-nowrap" onClick={onMail}>メール</Link>）</>, key: 'reply', done: false, meta: <Badge tone="error">今日まで</Badge> },
     { text: 'スギゴケの区画の落ち葉拾い', key: 'leaves', done: false, meta: undefined },
     // beds put in by the Switch of 苔の区画: done once today's watering is recorded
     ...beds.filter((b) => b.must).map((b) => ({ text: `${b.name}（${b.place}）の水やり`, key: `bed-${b.id}`, done: b.last === 0, meta: undefined })),
   ];
+}
+
+function MustPanel({ onMail, beds }: { onMail: () => void; beds: Bed[] }) {
+  const tasks = mustTasks(beds, onMail);
   const done = tasks.filter((t) => t.done).length;
   return (
-    <Panel title="今日のマスト" emphasis="primary" meta={`${done} / ${tasks.length}`}>
+    <Panel title="今日のマスト" emphasis="primary" id="must" meta={`${done} / ${tasks.length}`}>
       <Checklist>
         {tasks.map((t) => (
           <ChecklistItem key={t.key} done={t.done} meta={t.meta}>
@@ -87,7 +92,7 @@ function WeekPanel() {
   const [i, setI] = useState(0);
   const w = weeks[i];
   return (
-    <Panel title="今週" meta={w.from} actions={<Pager labels={weeks.map((x) => x.label)} index={i} onIndexChange={setI} unit="週" resetLabel="今週" />}>
+    <Panel title="今週" meta={w.from} id="week" emphasis="quiet" actions={<Pager labels={weeks.map((x) => x.label)} index={i} onIndexChange={setI} unit="週" resetLabel="今週" />}>
       <Prose>
         <ul>
           {w.goals.map((g) => (
@@ -223,7 +228,7 @@ function TasksPanel({ today, day, onToday }: { today: Date; day: Date; onToday: 
 
 function QuotePanel() {
   return (
-    <Panel title="今日の格言">
+    <Panel title="今日の格言" emphasis="quiet" id="quote">
       <figure className="kk-quote">
         <blockquote>
           <p>小さなものは、ゆっくり育つ。急がせないことが手入れの半分。</p>
@@ -258,14 +263,26 @@ function GardenPanel({ mode }: { mode: Mode }) {
   );
 }
 
+/** The rail's sections: each rail item and the panels that belong to it (in page order). */
+const SECTIONS: Record<string, string[]> = {
+  top: ['must', 'beds', 'garden', 'feed'],
+  schedule: ['schedule', 'tasks', 'week'],
+  habit: ['habit', 'body'],
+  subs: ['subs'],
+  memo: ['memo', 'quote'],
+};
+
 /**
- * The panel in view: of the panels on screen, the one whose top is nearest the bottom edge of the sticky header (the
- * grid packs panels in lanes, so page order does not say which one is in view). null at the top of the page.
+ * The section in view: of the sections whose panels span the bottom edge of the sticky header, the one that starts
+ * lowest (the one the reader came to last; the grid packs panels in lanes, so sections overlap at wide widths).
+ * null at the top of the page (ホーム).
  */
-function useSectionInView(ids: string[]) {
+function useSectionInView(sections: Record<string, string[]>) {
   const [current, setCurrent] = useState<string | null>(null);
-  const key = ids.join(' ');
+  const key = JSON.stringify(sections);
   useEffect(() => {
+    const groups = JSON.parse(key) as Record<string, string[]>;
+    const box = (id: string) => (document.getElementById(id)?.closest('.nf-dashboard-grid__item') ?? document.getElementById(id))?.getBoundingClientRect();
     let frame = 0;
     // a rail item that was pressed stays current until the reader scrolls by hand (wheel, touch, keys)
     let pinned: string | null | undefined;
@@ -273,21 +290,31 @@ function useSectionInView(ids: string[]) {
       frame = 0;
       if (pinned !== undefined) return setCurrent(pinned);
       if (window.scrollY < 8) return setCurrent(null);
-      const line = document.querySelector('.kokeniwa .nf-app-header')?.getBoundingClientRect().bottom ?? 0;
+      const line = (document.querySelector('.kokeniwa .nf-app-header')?.getBoundingClientRect().bottom ?? 0) + 1;
+      // the reader's eye: a little below the header (a section counts once its first panel's heading is in view)
+      const eye = line + 48;
       let hit: string | null = null;
-      let best = Infinity;
-      for (const id of key.split(' ')) {
-        const r = document.getElementById(id)?.getBoundingClientRect();
-        if (!r || r.bottom <= line || r.top >= window.innerHeight) continue;
-        const d = Math.abs(r.top - line);
-        if (d < best) [hit, best] = [id, d];
+      let start = -Infinity;
+      for (const [name, ids] of Object.entries(groups)) {
+        const rs = ids.map(box).filter((r): r is DOMRect => !!r && r.height > 0);
+        if (!rs.length) continue;
+        const top = Math.min(...rs.map((r) => r.top));
+        const bottom = Math.max(...rs.map((r) => r.bottom));
+        if (top <= eye && bottom > line && top > start) [hit, start] = [name, top];
       }
-      // at the bottom of the page a panel low in its lane cannot reach the line: the one the URL points to, while it is on screen
+      // at the bottom of the page a section low in its lane cannot reach the line: the one the URL points to, while it is on screen
       const target = window.location.hash.slice(1);
-      const r = key.split(' ').includes(target) ? document.getElementById(target)?.getBoundingClientRect() : undefined;
+      const r = target in groups ? box(target) : undefined;
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       if (atBottom && r && r.bottom > line && r.top < window.innerHeight) hit = target;
-      setCurrent(hit);
+      // at the bottom with no pressed item: the last section whose first panel is on screen (the usual end of a scroll spy)
+      else if (atBottom && !target) {
+        for (const [name, ids] of Object.entries(groups)) {
+          const first = box(ids[0]);
+          if (first && first.top >= line && first.top < window.innerHeight) hit = name;
+        }
+      }
+      setCurrent(hit === 'top' ? null : hit);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -296,7 +323,7 @@ function useSectionInView(ids: string[]) {
       const link = (e.target as Element | null)?.closest?.('.kokeniwa .nf-nav-rail a[href^="#"]');
       if (!link) return;
       const id = link.getAttribute('href')!.slice(1);
-      pinned = key.split(' ').includes(id) ? id : null;
+      pinned = id in groups && id !== 'top' ? id : null;
       setCurrent(pinned);
     };
     const release = (e: Event) => {
@@ -558,7 +585,7 @@ function StreakPanel({ today, habit }: { today: Date; habit: number }) {
 function BodyPanel() {
   const steps = [6200, 8100, 7400, 9800, 5300, 8800, 10400];
   return (
-    <Panel title="からだ" meta="直近7日">
+    <Panel title="からだ" meta="直近7日" id="body">
       <ul className="kk-rows">
         <li>
           <StatGroup className="kk-rows__main">
@@ -676,7 +703,7 @@ export default function Kokeniwa() {
     });
   };
   // the rail marks the part of the page in view (above the panels it points to = ホーム)
-  const section = useSectionInView(['schedule', 'habit', 'subs', 'memo']) ?? 'top';
+  const section = useSectionInView(SECTIONS) ?? 'top';
   // the feed's last update, shown in the status row
   const [sync, setSync] = useState<'yesterday' | 'now' | 'failed'>('yesterday');
   // the "メール" link in 今日のマスト opens the mail tab of フィード
@@ -702,12 +729,16 @@ export default function Kokeniwa() {
   // span 2 everywhere: three lanes that pack like masonry (dense fills the shortest lane). Primary first.
   const items = useMemo<DashboardGridItem[]>(() => {
     const list: DashboardGridItem[] = [
-      // order: the three lanes end within about 80px at 1280 / 1024 / 768 (no panel is stretched), and 習慣 is never under 予定
+      // order: the rail's sections in turn (ホーム → 予定 → 習慣 → サブスク → ノート), the main panels first
       { id: 'must', label: '今日のマスト', span: 2, node: <MustPanel onMail={() => setFeedTab('mail')} beds={beds} /> },
-      { id: 'schedule', label: '予定', span: 2, node: <SchedulePanel today={today} day={day} onDay={setDay} /> },
       { id: 'beds', label: '苔の区画', span: 2, node: <BedsPanel beds={beds} onChange={setBeds} toaster={kkToaster} /> },
+      // the garden at this hour: a panel like the others (Moss has no decorative Hero)
+      { id: 'garden', label: mode === 'dark' ? '夕暮れの庭' : '今朝の庭', span: 2, node: <GardenPanel mode={mode} /> },
+      { id: 'feed', label: 'フィード', span: 2, node: <FeedPanel tab={feedTab} onTab={setFeedTab} onSync={(ok) => setSync(ok ? 'now' : 'failed')} /> },
+      { id: 'schedule', label: '予定', span: 2, node: <SchedulePanel today={today} day={day} onDay={setDay} /> },
       { id: 'tasks', label: '予定タスク', span: 2, node: <TasksPanel today={today} day={day} onToday={() => setDay(today)} /> },
-      // 習慣 and 続き具合 move as one (the Pager of 習慣 switches both): one column at every width
+      { id: 'week', label: '今週', span: 2, node: <WeekPanel /> },
+      // 習慣 and 続き具合 move as one (the Pager of 習慣 switches both)
       {
         id: 'habit',
         label: '習慣と続き具合',
@@ -719,15 +750,10 @@ export default function Kokeniwa() {
           </div>
         ),
       },
-      // the garden at this hour: a panel like the others (Moss has no decorative Hero)
-      { id: 'garden', label: mode === 'dark' ? '夕暮れの庭' : '今朝の庭', span: 2, node: <GardenPanel mode={mode} /> },
-      { id: 'feed', label: 'フィード', span: 2, node: <FeedPanel tab={feedTab} onTab={setFeedTab} onSync={(ok) => setSync(ok ? 'now' : 'failed')} /> },
-      { id: 'week', label: '今週', span: 2, node: <WeekPanel /> },
-      { id: 'memo', label: '気になるメモ', span: 2, node: <MemoPanel memos={memos} onChange={setMemos} toaster={kkToaster} /> },
-      { id: 'subs', label: 'サブスク', span: 2, node: <SubsPanel /> },
       { id: 'body', label: 'からだ', span: 2, node: <BodyPanel /> },
-      // closing line: quiet, full width, under the three lanes
-      { id: 'quote', label: '今日の格言', span: 6, node: <QuotePanel /> },
+      { id: 'subs', label: 'サブスク', span: 2, node: <SubsPanel /> },
+      { id: 'memo', label: '気になるメモ', span: 2, node: <MemoPanel memos={memos} onChange={setMemos} toaster={kkToaster} /> },
+      { id: 'quote', label: '今日の格言', span: 2, node: <QuotePanel /> },
     ];
     if (!oneColumn) return list;
     let saved: string[] = [];
@@ -746,6 +772,10 @@ export default function Kokeniwa() {
   }, [today, feedTab, habit, day, beds, memos, oneColumn, savedOrder, mode]);
 
   const at = (id: string) => (section === id ? ('location' as const) : undefined);
+  // the status row: the garden now, from the page's data
+  const mustLeft = mustTasks(beds).filter((t) => !t.done).length;
+  const dryBeds = beds.filter(isDry).length;
+  const nextBill = subs[0];
   return (
     <DemoShell theme="moss" mode={mode} motion={mode === 'dark'} title="苔庭の手帳 — Moss のダッシュボード">
       <ToastProvider toaster={kkToaster} label="苔庭の手帳の通知">
@@ -787,24 +817,25 @@ export default function Kokeniwa() {
             <StatusBar
               label="手帳の状態"
               end={
-                <>
-                  <span className="kk-note kk-note--status">{NOTE}</span>
-                  {/* デモ一覧へ: in the row instead of floating over the panels (the shell's floating link is hidden for this demo) */}
-                  <span className="kk-back">
-                    {mode === 'dark' && <MotionPauseToggle size="s" />}
-                    <Link className="kk-back__link" render={<RouterLink to="/demos" viewTransition />}>
-                      デモ一覧へ
-                    </Link>
-                  </span>
-                </>
+                // デモ一覧へ: in the row instead of floating over the panels (the shell's floating link is hidden for this demo)
+                <span className="kk-back">
+                  {mode === 'dark' && <MotionPauseToggle size="s" />}
+                  <Link className="kk-back__link" render={<RouterLink to="/demos" viewTransition />}>
+                    デモ一覧へ
+                  </Link>
+                </span>
               }
             >
               <StatusItem label="フィード" tone={sync === 'failed' ? 'warning' : 'success'}>
                 {sync === 'now' ? '今更新した' : sync === 'failed' ? '更新できなかった（昨日 21:40 の時点）' : '昨日 21:40'}
               </StatusItem>
-              <StatusItem label="パネル">{items.length}</StatusItem>
-              <StatusItem label="週" className="kk-status-week">月曜始まり</StatusItem>
-              <StatusItem label="並び順">このブラウザに保存</StatusItem>
+              <StatusItem label="マスト" tone={mustLeft ? 'warning' : 'success'}>
+                {mustLeft ? `のこり ${mustLeft}` : 'すべて済み'}
+              </StatusItem>
+              <StatusItem label="乾き" tone={dryBeds ? 'warning' : 'success'}>
+                {dryBeds ? `${dryBeds}区画` : 'なし'}
+              </StatusItem>
+              <StatusItem label="次の請求">{`${nextBill.name.join('')} ${nextBill.next}日後`}</StatusItem>
             </StatusBar>
           }
         >
@@ -823,9 +854,11 @@ export default function Kokeniwa() {
                   : undefined
               }
               editing={editing}
+              // the three lanes end on one line (the last panel of a lane grows to the lowest bottom)
+              fillColumns
             />
-            {/* below 1280px the status row keeps one line: the note goes here */}
-            <p className="kk-note kk-note--main">{NOTE}</p>
+            {/* the fixed facts of the notebook and the note on the data: at the end of the page */}
+            <p className="kk-note">週は月曜始まり。並び順はこのブラウザに保存する。{NOTE}</p>
           </div>
         </AppShell>
       </ToastProvider>

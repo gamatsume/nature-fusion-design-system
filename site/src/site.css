@@ -1071,6 +1071,9 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .doc-dash { display: flex; flex-direction: column; gap: var(--nf-grid-gutter); width: 100%; background: var(--nf-color-surface-container-low-fill); padding-bottom: var(--nf-grid-gutter); }
 .doc-dash > .doc-dash-row { padding-inline: var(--nf-grid-margin); }
 .doc-dash-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--nf-grid-gutter); width: 100%; align-items: start; }
+/* Nav Rail sample: the content area as pale blocks (empty: the shell takes the full width) */
+.doc-rail-shell { width: 100%; }
+.doc-rail-block { min-height: 7.5rem; border-radius: var(--nf-shape-card); background: var(--nf-color-surface-container-fill); }
 
 /* stacked tables: code in a cell wraps instead of being cut */
 @media (max-width: 1023px) {

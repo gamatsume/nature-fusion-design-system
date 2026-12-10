@@ -159,27 +159,23 @@
 .kk-back { display: inline-flex; align-items: center; gap: var(--nf-space-component-s); white-space: nowrap; }
 .kk-back__link { display: inline-flex; align-items: center; min-height: var(--nf-size-control-s); }
 @media (pointer: coarse) { .kk-back__link { min-height: 44px; } }
-/* 768–1023px: the row keeps one line with デモ一覧へ and the motion pause (dark); 週 is also in the calendar */
-@media (min-width: 768px) and (max-width: 1023px) { .kk-status-week { display: none; } }
 
 
-/* the note on the data: in the status row from 1280px, under the panels below it (the row stays one line) */
-.kk-note--main {
+/* the fixed facts and the note on the data: under the panels */
+.kk-note {
   margin: var(--nf-space-s) 0 0;
   color: var(--nf-color-on-surface-variant);
   font-size: var(--nf-typescale-body-sm-size);
   line-height: var(--nf-typescale-body-sm-line-height);
 }
-.kk-note--status { display: none; }
-@media (min-width: 1280px) {
-  .kk-note--main { display: none; }
-  .kk-note--status { display: inline; }
-}
+
 
 /* サブスク「次の請求」: the badge keeps its words (its column grows to them; the name column gives way) */
 #subs td[data-width='fit'] .nf-badge { grid-auto-columns: max-content; }
+/* the name keeps its words (クラウド保存 is not cut): a floor for its column */
+#subs tbody th[scope='row'] { min-width: 6em; }
 
-/* narrow panels (below 375px, and the three lanes at 1024–1279px): the monthly share of a yearly plan goes under the price (the table fits its panel) */
-@media (max-width: 374px), (min-width: 1024px) and (max-width: 1279px) {
+/* narrow panels (below 375px, and the lanes at 768–1279px): the monthly share of a yearly plan goes under the price (the table fits its panel) */
+@media (max-width: 374px), (min-width: 768px) and (max-width: 1279px) {
   .kk-sub-per { display: block; margin-inline-start: 0; }
 }

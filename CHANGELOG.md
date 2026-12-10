@@ -34,7 +34,11 @@
 - Moss：Header の既定 = `variant="moss"`（1段の低い帯、44px。ドロワー・全画面メニューなし）、Footer の既定 = `variant="moss"`（細い1行、36px）。`variant="standard"` で今までの作りに戻る
 - Pager：最新へ戻るボタン（`resetLabel`）を ‹ の左に移した（› が行の終わりに来る）。DOM の順も同じ
 - Dashboard Grid：並び替え中の取っ手と ‹ › を、区画の中央から枠の上端の帯（右端）に移した。区画に薄い面を重ねない。題・本文・題の行のボタンが読めて押せる
-- Moss：デモ[苔庭の手帳](/demos/kokeniwa)を App Shell・Nav Rail・Status Bar で組み直した。「今朝の庭」の帯は格子の中の Panel に、ページ末の注記は状態の行に移した
+- Moss：デモ[苔庭の手帳](/demos/kokeniwa)を App Shell・Nav Rail・Status Bar で組み直した。「今朝の庭」の帯は格子の中の Panel にした
+  - 区画の順を Nav Rail の順（ホーム → 予定 → 習慣 → サブスク → ノート）にそろえた。今日のマストと苔の区画は `primary`、今週と格言は `quiet`
+  - 状態の行は庭の今（フィード・のこりのマスト・乾いた区画・次の請求）。週の始まりと保存先はページ末の注記へ
+  - 3つの列の下端をそろえた（`fillColumns`）。「デモ一覧へ」は状態の行の右端に置いた
+- Panel：`quiet` の左右の余白を `default` と同じにした（列の中で文字の線がそろう。今までは 4px ずれた）
 - Section Heading の眉（`eyebrow`）と Anchor Nav の題：大文字と広い字間（`--nf-letter-spacing-wider`）をやめた（オーナーの決定 O-01）
 - Ocean の地の文字色を、青みのない白（gray-98）にした（[Ocean「波頭の泡」](/themes/ocean#obs-ocean-whitecap)）
   - `--nf-color-surface-on-fill`・`surface-container-low`・`surface-container`・`surface-container-high`・`surface-overlay` の `on-fill`：250-95（`surface-container-high` は 250-98）→ gray-98
