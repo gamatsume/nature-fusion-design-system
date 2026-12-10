@@ -26,7 +26,11 @@
   transition: opacity var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
 .nf-dashboard-grid__item[data-dragging] { opacity: 0.4; }
-/* bar: on the item's top edge while hovered (handle only); while editing, over the card inside its frame (handle and ‹ / ›; heights do not change) */
+/* reordering mode (packed): the column of the normal layout (--nf-dashboard-lane, set by DashboardGrid) */
+.nf-dashboard-grid__item[data-lane] {
+  grid-column: var(--nf-dashboard-lane) / span max(1, round(up, calc(var(--nf-grid-columns) * var(--nf-dashboard-span) / 6), 1));
+}
+/* bar: on the item's top edge while hovered (handle only); while editing, in a band at the top of the item's frame (handle and ‹ / ›) */
 .nf-dashboard-grid__bar {
   position: absolute; z-index: 1; top: 0; left: 50%; translate: -50% -50%;
   display: flex; align-items: center; gap: var(--nf-space-component-xs);
@@ -40,7 +44,7 @@
   opacity: 0;
   transition: opacity var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
-.nf-dashboard-grid__step.nf-button { padding: 0; width: var(--nf-size-control-s); background: var(--nf-color-surface-fill); }
+.nf-dashboard-grid__step.nf-button { padding: 0; width: var(--nf-size-control-s); }
 .nf-dashboard-grid__handle svg { rotate: 90deg; }
 .nf-dashboard-grid__handle:active { cursor: grabbing; }
 .nf-dashboard-grid__handle:focus-visible { opacity: 1; }
@@ -49,18 +53,18 @@
   .nf-dashboard-grid__handle:hover { color: var(--nf-color-surface-on-fill); background: var(--nf-color-surface-container-fill); }
 }
 .nf-dashboard-grid__handle:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
-/* reordering mode: a dashed frame per item (offset 2px < gutter / 2: frames stay apart); the bar sits on the card's
-   top edge at its end (half above the frame), so the title and body stay readable. Nothing is added to the height */
+/* reordering mode: a dashed frame per item (offset 2px < gutter / 2: frames stay apart) with a band at its top that
+   holds ‹ handle › at its end. The band is added above the card (each item grows by it), so the bar covers neither
+   the card's title row (its actions) nor the next item up */
 .nf-dashboard-grid[data-editing] .nf-dashboard-grid__handle { opacity: 1; }
 .nf-dashboard-grid[data-editing] .nf-dashboard-grid__content {
   position: relative;
+  padding-top: calc(var(--nf-size-control-s) + var(--nf-space-component-xs) * 2);
   outline: 1px dashed var(--nf-color-outline); outline-offset: 2px; border-radius: var(--nf-shape-card);
 }
 .nf-dashboard-grid[data-editing] .nf-dashboard-grid__bar {
-  left: auto; right: var(--nf-space-component-l); translate: 0 -50%;
+  top: var(--nf-space-component-xs); left: auto; right: var(--nf-space-component-xs); translate: none;
 }
-/* an in-page link lands with the bar (half above the item) in view */
-.nf-dashboard-grid[data-editing] .nf-dashboard-grid__content > [id] { scroll-margin-top: calc(var(--nf-size-control-s) / 2); }
 /* touch (no hover): handles only while editing */
 @media (hover: none) {
   .nf-dashboard-grid:not([data-editing]) .nf-dashboard-grid__handle { display: none; }
@@ -75,5 +79,6 @@
 }
 .nf-dashboard-grid__item[data-fill] > .nf-dashboard-grid__content > :last-child { flex: 1 0 auto; }
 /* measuring natural heights (DashboardGrid sets data-measuring for one synchronous read) */
+.nf-dashboard-grid__items[data-measuring] .nf-dashboard-grid__content { padding-top: 0; }
 .nf-dashboard-grid__items[data-measuring] .nf-dashboard-grid__item[data-fill] { align-self: start; display: block; }
 .nf-dashboard-grid__items[data-measuring] .nf-dashboard-grid__item[data-fill] > .nf-dashboard-grid__content { display: block; margin-bottom: 0; }

@@ -131,6 +131,8 @@ export function DashboardGrid({
   // packing: measure each item; rows of ROW px, span = height + gap (+ fill: rows down to the next item / the bottom)
   const [rows, setRows] = useState<Record<string, number>>({});
   const [fill, setFill] = useState<Record<string, number>>({});
+  // reordering mode: each item keeps the column it has in the normal layout (the band added on top would repack it)
+  const [lanes, setLanes] = useState<Record<string, number>>({});
   const nodes = useRef(new Map<string, HTMLElement>());
   const grid = useRef<HTMLDivElement>(null);
   const packed = dense && ids.length > 0 && ids.every((id) => rows[id] !== undefined);
@@ -146,12 +148,43 @@ export function DashboardGrid({
       Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => a[k] === b[k]);
     const measure = () => {
       const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-      // natural heights: the stretch (data-fill) is off while measuring (synchronous, never painted)
+      // reordering mode: the band at the top of each item (padding), the same rows for every item
+      const first = nodes.current.values().next().value;
+      const band = editing && first ? Math.ceil(parseFloat(getComputedStyle(first).paddingTop) / ROW) : 0;
+      // natural heights (no band): the stretch (data-fill) is off while measuring (synchronous, never painted)
       el.dataset.measuring = '';
       const next: Record<string, number> = {};
       for (const [id, node] of nodes.current) next[id] = Math.ceil((node.getBoundingClientRect().height + gap) / ROW);
       const extra: Record<string, number> = {};
-      if (fillColumns && nodes.current.size) {
+      const lane: Record<string, number> = {};
+      if (editing && nodes.current.size) {
+        // the columns of the normal layout: natural spans, auto placement, read, put back
+        const cols = getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).map(parseFloat);
+        const left0 = el.getBoundingClientRect().left;
+        const saved: [HTMLElement, string, string][] = [];
+        for (const [id, node] of nodes.current) {
+          const item = node.parentElement;
+          if (!item) continue;
+          saved.push([item, item.style.gridRowEnd, item.style.getPropertyValue('--nf-dashboard-lane')]);
+          item.style.gridRowEnd = `span ${next[id]}`;
+          item.style.removeProperty('--nf-dashboard-lane');
+          delete item.dataset.lane;
+        }
+        for (const [id, node] of nodes.current) {
+          const x = (node.parentElement?.getBoundingClientRect().left ?? left0) - left0;
+          let c = 0;
+          for (let at = 0; c < cols.length - 1 && at + cols[c] / 2 < x; c++) at += cols[c] + gap;
+          lane[id] = c + 1;
+        }
+        for (const [item, end, start] of saved) {
+          item.style.gridRowEnd = end;
+          if (start) {
+            item.style.setProperty('--nf-dashboard-lane', start);
+            item.dataset.lane = start;
+          }
+        }
+        for (const id of Object.keys(next)) next[id] += band;
+      } else if (fillColumns && nodes.current.size) {
         // lay out with the natural spans, then extend each item over the gap below it
         const boxes: { id: string; item: HTMLElement; prev: string; left: number; right: number; top: number; bottom: number }[] = [];
         for (const [id, node] of nodes.current) {
@@ -177,11 +210,13 @@ export function DashboardGrid({
       delete el.dataset.measuring;
       setRows((prev) => (sameMap(prev, next) ? prev : next));
       setFill((prev) => (sameMap(prev, extra) ? prev : extra));
+      setLanes((prev) => (sameMap(prev, lane) ? prev : lane));
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    for (const node of nodes.current.values()) ro.observe(node);
+    // border box: the editing band (padding) changes the height too
+    for (const node of nodes.current.values()) ro.observe(node, { box: 'border-box' });
     // a stretched item does not resize when its content grows inside the stretch: watch the content too
     const mo = fillColumns ? new MutationObserver(measure) : null;
     for (const node of nodes.current.values()) mo?.observe(node, { subtree: true, childList: true, characterData: true });
@@ -189,7 +224,7 @@ export function DashboardGrid({
       ro.disconnect();
       mo?.disconnect();
     };
-  }, [dense, fillColumns, ordered]);
+  }, [dense, fillColumns, ordered, editing]);
 
   // one column: the move buttons point up / down
   const [oneColumn, setOneColumn] = useState(false);
@@ -232,7 +267,8 @@ export function DashboardGrid({
             data-dragging={dragging === item.id || undefined}
             data-over={over === item.id || undefined}
             data-fill={(filling && fill[item.id] !== undefined) || undefined}
-            style={{ '--nf-dashboard-span': item.span, gridRowEnd: packed ? `span ${rows[item.id] + (filling ? (fill[item.id] ?? 0) : 0)}` : undefined } as CSSProperties}
+            data-lane={(packed && editing && lanes[item.id]) || undefined}
+            style={{ '--nf-dashboard-span': item.span, gridRowEnd: packed ? `span ${rows[item.id] + (filling ? (fill[item.id] ?? 0) : 0)}` : undefined, '--nf-dashboard-lane': packed && editing ? lanes[item.id] : undefined } as CSSProperties}
             draggable={reorderable && armed === item.id}
             onDragStart={(e) => {
               e.dataTransfer.effectAllowed = 'move';
@@ -253,7 +289,7 @@ export function DashboardGrid({
             onDragEnd={endDrag}
           >
             <div ref={register(item.id)} className="nf-dashboard-grid__content">
-              {/* hover: on the item's top edge (centre). Editing: on the top edge at the end (the layout does not move) */}
+              {/* hover: on the item's top edge (centre). Editing: in a band above the card, at its end */}
               {showBar && (
                 <div className="nf-dashboard-grid__bar">
                 {editing && (
