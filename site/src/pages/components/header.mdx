@@ -155,6 +155,7 @@ const row = {
 |---|---|---|
 | `standard` | 面の色のバー。下に境界線 | base |
 | `ocean` | [Material](/styles/material) のバー。下の Hero に重なる | ocean |
+| `mist` | 線も地もない。ロゴとメニューボタンだけ（どの幅でも `menu="always"`、`actions` はメニューの中へ）。下へのスクロールで退き、上へのスクロール・キーボードのフォーカス・ページ内リンクでの着地で戻る。高さ 60px。メニュー・閉じるボタンは線なしでアイコンが右端（768px 未満はアイコンだけ） | mist |
 
 `variant` 未指定 = Theme の既定。`standard` に `material` = Material のバー（Hero には重ならない）。
 
@@ -197,6 +198,7 @@ const row = {
 
 <Preview flush code={iconCode}>
   <Header
+    variant="standard"
     menuButton="icon"
     logo={<a href="#ws-top">Whale Song</a>}
     navigation={<Navigation items={whaleItems} aria-label="メイン（アイコンの見本）" />}
@@ -288,7 +290,7 @@ const row = {
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'standard' \| 'ocean'` | Theme の既定 | 見た目 |
+| `variant` | `'standard' \| 'ocean' \| 'mist'` | Theme の既定 | 見た目 |
 | `material` | `boolean` | `false` | `standard` のバーを [Material](/styles/material) にする（`ocean` は常に） |
 | `logo` | `ReactNode` | — | サイト名。トップページへのリンク |
 | `navigation` | `ReactElement<NavigationProps>` | — | `<Navigation>` |

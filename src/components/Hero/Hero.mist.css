@@ -1,0 +1,44 @@
+/* Hero variant="mist": words only (no background, effect or media) in the widest spacing, in one narrow column in the
+   middle (--nf-hero-mist-text-width: the same 32rem as the column of Kasumi). The title, then the lead, then the actions clear out of
+   the mist one after another (on load) */
+/* padding: xl above and below */
+.nf-hero[data-variant='mist'] { padding-block: var(--nf-space-xl); }
+.nf-hero[data-variant='mist'] :is(.nf-hero__background, .nf-hero__effect, .nf-hero__media) { display: none; }
+.nf-hero[data-variant='mist'] .nf-hero__content { max-width: calc(var(--nf-hero-mist-text-width) + 2 * var(--nf-grid-margin)); }
+.nf-hero[data-variant='mist'] .nf-hero__title {
+  /* phrases kept whole; text-wrap: wrap (not balance) */
+  word-break: auto-phrase; text-wrap: wrap;
+  font-size: var(--nf-typescale-display-sm-size);
+  line-height: var(--nf-typescale-display-sm-line-height);
+  font-weight: var(--nf-typescale-display-sm-weight);
+}
+/* below 768px: --nf-hero-mist-title-compact-size (40px) */
+@media (max-width: 767px) {
+  .nf-hero[data-variant='mist'] .nf-hero__title { font-size: var(--nf-hero-mist-title-compact-size); }
+}
+/* tablet: display-md */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nf-hero[data-variant='mist'] .nf-hero__title {
+    font-size: var(--nf-typescale-display-md-size);
+    line-height: var(--nf-typescale-display-md-line-height);
+    font-weight: var(--nf-typescale-display-md-weight);
+  }
+}
+.nf-hero[data-variant='mist'] .nf-hero__eyebrow { margin-bottom: var(--nf-space-2xs); }
+.nf-hero[data-variant='mist'] .nf-hero__lead { margin-top: var(--nf-space-s); word-break: auto-phrase; text-wrap: pretty; }
+.nf-hero[data-variant='mist'] .nf-hero__actions { margin-top: var(--nf-space-m); }
+
+/* the clearing: 4 × swell (Mist 1s); one step = 2 × swell. Reduced motion or the motion pause: shown at once */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-motion='paused'])) .nf-hero[data-variant='mist'] .nf-hero__content > * {
+    animation: nf-hero-mist-clear calc(var(--nf-motion-swell-duration) * 4) var(--nf-motion-swell-easing) both;
+    animation-delay: calc(var(--_step, 0) * var(--nf-motion-swell-duration) * 2);
+  }
+  .nf-hero[data-variant='mist'] .nf-hero__lead { --_step: 1; }
+  .nf-hero[data-variant='mist'] .nf-hero__actions { --_step: 2; }
+}
+/* blurred as far as the swell moves (Mist 8px) */
+@keyframes nf-hero-mist-clear {
+  from { opacity: 0; filter: blur(var(--nf-motion-swell-distance)); translate: 0 var(--nf-motion-swell-distance); }
+  to { opacity: 1; filter: blur(0); translate: 0 0; }
+}

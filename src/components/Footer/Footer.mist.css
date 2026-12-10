@@ -1,0 +1,23 @@
+/* Footer variant="mist" (Footer.mist.tsx): one row on the ground one gray step down (surface-container-low), no lines */
+.nf-footer[data-variant='mist'] {
+  background: var(--nf-color-surface-container-low-fill); color: var(--nf-color-surface-container-low-on-fill);
+}
+.nf-footer__row {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--nf-space-3xs);
+  padding-block: var(--nf-space-s);
+}
+.nf-footer__row-links {
+  display: flex; flex-wrap: wrap; gap: 0 var(--nf-space-xs);
+  margin: 0; padding: 0; list-style: none;
+}
+.nf-footer__row-copyright {
+  margin: 0;
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-sm-size);
+  line-height: var(--nf-typescale-label-sm-line-height);
+}
+/* from 768px: name, links and copyright on one line; the copyright at the end */
+@media (min-width: 768px) {
+  .nf-footer__row { flex-direction: row; align-items: center; gap: var(--nf-space-xs); padding-block: var(--nf-space-xs); }
+  .nf-footer__row-copyright { margin-inline-start: auto; }
+}

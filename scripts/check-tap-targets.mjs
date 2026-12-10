@@ -51,7 +51,7 @@ for (const e of exceptions) {
 
 // ---------- pages: same list as check-pages.mjs ----------
 const navSrc = readFileSync(join(root, 'site/src/nav.ts'), 'utf8');
-const STANDALONE = ['/', '/demos', '/playground', '/playground/bubble-net', '/playground/terminal', '/playground/friction', '/demos/kikyo', '/demos/whale-song', '/demos/whale-song/research', '/demos/whale-song/whales', '/demos/whale-song/tours', '/demos/whale-song/about', '/demos/kokeniwa', '/demos/hidamari'];
+const STANDALONE = ['/', '/demos', '/playground', '/playground/bubble-net', '/playground/terminal', '/playground/friction', '/demos/kikyo', '/demos/whale-song', '/demos/whale-song/research', '/demos/whale-song/whales', '/demos/whale-song/tours', '/demos/whale-song/about', '/demos/kokeniwa', '/demos/hidamari', '/demos/asagiri'];
 const paths = [...new Set([...STANDALONE, ...[...navSrc.matchAll(/\{ path: '(\/[^']*)', title:/g)].map((m) => m[1])])];
 // open states (measured after the page itself): the trigger is the first visible match of `trigger` whose name
 // contains `text`; `focus` = focus it instead of a click (Tooltip)

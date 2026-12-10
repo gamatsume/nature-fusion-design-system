@@ -39,4 +39,5 @@ export const demos: DemoEntry[] = [
   { slug: 'whale-song', name: 'Whale Song', nameJa: '鯨の歌', theme: 'ocean', site: '海洋研究・ホエールウォッチングの財団サイト', scene: '冷たい海の底から、歌がのぼる。', ...preloadable(() => import('./WhaleSong')) },
   { slug: 'hidamari', name: 'Hidamari', nameJa: '陽だまり', theme: 'base', site: 'デザインシステムを1ページでたどる見本帖', scene: '陽だまりに、見本帖をひらく。', ...preloadable(() => import('./Hidamari')) },
   { slug: 'kokeniwa', name: 'Kokeniwa', nameJa: '苔庭の手帳', theme: 'moss', site: '個人のダッシュボード', scene: '苔の上に、きょうの雫が集まる。', ...preloadable(() => import('./Kokeniwa')) },
+  { slug: 'asagiri', name: 'Asagiri', nameJa: '朝霧', theme: 'mist', site: '石庭の小さな美術館', scene: '霧の庭で、手前の石から見えてくる。', ...preloadable(() => import('./Asagiri')) },
 ];

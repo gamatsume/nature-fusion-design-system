@@ -1,0 +1,14 @@
+{
+  "$description": "Hero dimensions.",
+  "hero": {
+    "$type": "dimension",
+    "mist-text-width": {
+      "$value": "32rem",
+      "$description": "variant=\"mist\": width of the column of the words. Same value as kasumi.text-width."
+    },
+    "mist-title-compact-size": {
+      "$value": "{font-size.40}",
+      "$description": "variant=\"mist\" below 768px: size of the title."
+    }
+  }
+}

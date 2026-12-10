@@ -70,6 +70,7 @@ export const quietCode = `
 |---|---|---|
 | `standard` | 弱い区分の面。上に境界線 | base |
 | `ocean` | 深い海底。下ほど暗い。上端に暗い波線 | ocean |
+| `mist` | 1段：名前・リンク = 全グループのリンクを順に先頭から3つ（見出しなし）・著作権の表記。地 = `surface-container-low`、線なし。768px 未満は縦に積む。`description`・`wordmark`・`ambient`・`compactLayout`・`density` は使わない | mist |
 
 `variant` 未指定 = Theme の既定。
 
@@ -121,7 +122,7 @@ export const quietCode = `
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'standard' \| 'ocean'` | Theme の既定 | 見た目 |
+| `variant` | `'standard' \| 'ocean' \| 'mist'` | Theme の既定 | 見た目 |
 | `logo` | `ReactNode` | — | サイト名 |
 | `description` | `ReactNode` | — | ロゴの下の短い文 |
 | `groups` | `FooterGroup[]` | — | `title`・`links`（`label`・`href`・`render?`） |

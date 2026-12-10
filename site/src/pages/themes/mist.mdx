@@ -32,11 +32,17 @@ import { Alert } from '@nf/components/Alert';
     <NoteItem id="obs-mist-edge">霧の中の形に輪郭の線はない。地との濃さの違いだけで形が分かる。</NoteItem>
 
     <NoteItem id="obs-mist-still">霧はほとんど動かない。日が差しても、濃さがわずかに変わるだけ。</NoteItem>
+
+    <NoteItem id="obs-mist-near">霧の庭を歩くと、遠い塀や松は隠れたまま、近づいた石から順に形が見えてくる。見えてくるのは1つずつ。</NoteItem>
   </NoteObservation>
   <NoteWords>
-    灰色・少ない・広い間・線のない境・ほとんど動かない。
+    灰色・少ない・広い間・線のない境・ほとんど動かない・近づくと見える・遠いものから隠れる。
 
     色 = 無彩色だけ（彩度 0）、区別 = 形と濃さ。余白 = 全 Theme でいちばん広く。
+
+    構造 = 1画面に1つを置く1段の柱。画面に入ったところから霧が晴れる。
+
+    案内（ナビ）も、近づく（上へ戻す・フォーカスする）と現れる。
   </NoteWords>
   <NoteValues>
     - [Color](#color) = gray の段と white・black だけ。gray 35・5 は使わない（わずかに色を持つ）
@@ -50,6 +56,9 @@ import { Alert } from '@nf/components/Alert';
     - [`--nf-size-field-error-icon`](#spacing) = 16px（入力欄のエラー文の頭に記号）。[`--nf-size-control-focus-offset`](#spacing) = 2px（フォーカスの輪を欄から離す）
     - [`surface`](#motion)・[`settle`](#motion) の移動 = 2px、[`swell`](#motion) = 8px（Base 4px・16px）
     - [`--nf-material-edge-color`](/styles/material) = `transparent`、`grain` = `none`（光の縁と粒なし）。`opacity` = light 94% / dark 80%
+    - [Kasumi](/components/kasumi)：晴れ終わりの線 = 画面の上から 2/3。ぼかし = [`swell`](#motion) の移動 8px。段ごと晴れる時間 = swell × 2（0.5s）
+    - [Hero](/components/hero) `mist`：題・リード・操作が順に現れる時間 = swell × 4（1s）、1つの遅れ = swell × 2
+    - [Header](/components/header) `mist`：高さ 60px・ロゴとメニューボタンの2つ。下へのスクロールで退く。[Footer](/components/footer) `mist`：1段・リンク3つまで
   </NoteValues>
 </ObservationNote>
 
@@ -109,9 +118,28 @@ info と success は同じ段。区別 = アイコンの形と見出し。
 
 <GridTable theme="mist" />
 
+## 構造
+
+| 項目 | Mist | Base |
+|---|---|---|
+| <span className="doc-nowrap">ページの骨組み</span> | 1段の狭い柱（文字 32rem・写真 48rem、中央）。1画面に1つ。段の間 = 地の灰色の段 | コンテナ全幅の格子 |
+| <span className="doc-nowrap">Header</span> | 60px・1段・ロゴとメニューボタンの2つ。線も地もない。下へのスクロールで退き、上へのスクロール・フォーカスで戻る | 65px（下の線 1px を含む）・1段・ロゴ＋ナビ（pc）＋操作。スクロールしても残る |
+| <span className="doc-nowrap">Footer</span> | 1段（375px では縦に3段）・名前・リンク3つまで・著作権。線なし。高さ 100px（1440px）/ 188px（375px） | 列の見出しつきの多段。高さ 283px（1440px）/ 572px（375px） |
+| <span className="doc-nowrap">ナビ</span> | どの幅でもメニューボタン → 全画面のメニュー。項目 `display-sm`（375px：32px、1440px：64px） | pc：バーの中。pc 未満：右からのドロワー（16px） |
+| <span className="doc-nowrap">部品のセット</span> | 専用：[Kasumi](/components/kasumi)。Mist の作り：Header・Footer・Hero の `mist`。合わない：Carousel・Dashboard Grid・Activity Grid・Stat の並び・Utakata・色で系列を分ける Chart | すべての部品 |
+| <span className="doc-nowrap">中身の形</span> | 見出しと短い文、写真1枚 | 表と数字・長い文と画像 |
+| <span className="doc-nowrap">密度</span> | 1画面に 2.8 項目 | 1画面に 5.9〜7.1 項目 |
+
 ## 既定コンポーネント
 
-すべて `standard`。
+| コンポーネント | 既定のバリアント |
+|---|---|
+| [Header](/components/header) | `mist` |
+| [Footer](/components/footer) | `mist` |
+| [Hero](/components/hero) | `mist` |
+| ほか | `standard` |
+
+`variant="standard"` で Base の作りに戻る。
 
 ## Effect
 

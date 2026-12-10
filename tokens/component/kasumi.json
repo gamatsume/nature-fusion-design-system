@@ -1,0 +1,22 @@
+{
+  "$description": "Kasumi (Mist: a narrow column whose layers clear out of the mist as they come into the screen).",
+  "kasumi": {
+    "$type": "dimension",
+    "text-width": {
+      "$value": "32rem",
+      "$description": "Width of the column for a heading and a short text (width=\"text\")."
+    },
+    "media-width": {
+      "$value": "48rem",
+      "$description": "Width of the column for one picture (width=\"media\")."
+    },
+    "layer-min-height": {
+      "$value": "88svh",
+      "$description": "Least height of a layer (size=\"screen\")."
+    },
+    "layer-short-min-height": {
+      "$value": "56svh",
+      "$description": "Least height of a layer (size=\"short\")."
+    }
+  }
+}

@@ -1,0 +1,159 @@
+---
+principles: [1, 2]
+from: [/themes/mist, /styles/motion, /components/reveal]
+aliases: [霞, 段階的に見せる, スクロールで現れる, 1カラム]
+revision: 2
+updated: 2026-12-10
+---
+import { PageHeader, Preview, Usage } from '../../docs';
+import { Kasumi, KasumiLayer } from '@nf/components/Kasumi';
+
+export const code = `
+<Kasumi>
+  <KasumiLayer as="section" ground="surface" aria-labelledby="garden">
+    <h2 id="garden">庭は、遠いものから隠れる</h2>
+    <p>見えるのは足もとの砂紋と、手前の石だけ。</p>
+  </KasumiLayer>
+  <KasumiLayer width="media" ground="low">
+    <img src="…" alt="…" />
+  </KasumiLayer>
+</Kasumi>
+`;
+
+<PageHeader title="Kasumi" status="beta" lead="画面に入ったところから霧が晴れる、1段の柱。" />
+
+Mist 用。ほかの Theme での見た目は保証しない。
+
+<Preview code={code} flush theme="mist">
+  <Kasumi>
+    <KasumiLayer as="section" ground="surface" aria-labelledby="kasumi-sample-1">
+      <h2 id="kasumi-sample-1" className="nf-typescale-headline">庭は、遠いものから隠れる</h2>
+      <p>霧の朝、奥の塀と松はまだ見えない。見えるのは足もとの砂紋と、手前の石だけ。</p>
+    </KasumiLayer>
+    <KasumiLayer as="section" ground="low" aria-labelledby="kasumi-sample-2">
+      <h2 id="kasumi-sample-2" className="nf-typescale-headline">三つの石</h2>
+      <p>大きな石が一つ、小さな石が二つ。灰色の濃さだけが違う。</p>
+    </KasumiLayer>
+  </Kasumi>
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={['Mist のページの本文：1画面に1つ（見出し＋短い文、または写真1枚）を置き、順に見せる']}
+  avoid={['表・数字・フォームなど一覧で比べる中身', 'Mist 以外の Theme（代わりに Reveal）']}
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Reveal](/components/reveal) | 画面に入る直前に現れる。どの Theme でも使える。並べ方は決めない |
+| [Section](/components/section) | 節の見出しと中身の型。現れ方を持たない |
+
+### 根拠
+
+- 霧のまま止まらない。
+
+由来：Mist 8px ← [Mist「近づくと見える」](/themes/mist#obs-mist-near) → `--nf-motion-swell-distance`
+
+## 使い方
+
+### 構成
+
+| 要素 | 定義 |
+|---|---|
+| `Kasumi` | 段を縦に並べる柱。段の間は空けない（地の灰色の段で分ける） |
+| `KasumiLayer` | 1つの段。中身は上下の中央。最小の高さは `size` で選ぶ |
+| 段の子要素 | 1つずつ霧から現れる（[現れ方](#現れ方)） |
+| `data-kasumi-plain` を付けた子要素 | 霧に入れない。最初から見える。確かめに来る情報（日付・時間・料金など）に使う |
+
+### 幅
+
+| `width` | 柱の幅 | 中身 |
+|---|---|---|
+| `text` | `--nf-kasumi-text-width`（32rem） | 見出し＋短い文 |
+| `media` | `--nf-kasumi-media-width`（48rem） | 写真1枚 |
+
+柱は画面の中央。両側の余白 = `--nf-grid-margin` 以上。
+
+### 高さ
+
+| `size` | 最小の高さ | 中身 |
+|---|---|---|
+| `screen` | `--nf-kasumi-layer-min-height`（88svh） | 写真1枚。1画面に1つ |
+| `short` | `--nf-kasumi-layer-short-min-height`（56svh） | 見出し＋数行の文。次の段が下にのぞく |
+| `fit` | なし（中身と上下の余白だけ） | 開館・入館など、見て確かめる情報 |
+
+段の役割で高さを変える。
+
+中身の形（並べ方・余白）も段ごとに変えてよい（`className`）。
+
+### 地
+
+| `ground` | 地 |
+|---|---|
+| なし | ページの地 |
+| `surface` | `--nf-color-surface-fill` |
+| `low` | `--nf-color-surface-container-low-fill` |
+| `container` | `--nf-color-surface-container-fill` |
+
+隣の段との区切り = 地の段の違いだけ（線なし）。
+
+### 現れ方
+
+| 状態 | 見た目 |
+|---|---|
+| 霧の中（子要素の上端が画面の下端より下） | 透明・ぼかし `--nf-motion-swell-distance`・下へ同じ距離 |
+| 晴れていく（上端が画面の下端から、上から 2/3 の線まで） | スクロールの位置に合わせて、濃さ・ぼかし・ずれが続けて変わる。下端に近いほど薄い。時間では動かない |
+| 晴れ終わり（上端が上から 2/3 の線に届く） | 不透明・ぼかしなし |
+| 段ごと全部晴れる（スクロールが止まって settle × 4（Mist 600ms）動かない・アンカーへ飛んで着地した直後・ページの終わり・フォーカス） | 画面の中の段の子要素が全部晴れる。時間 = swell × 2。上から順に、1つの遅れ = swell × 0.5（4つめ以降は同じ） |
+| 晴れた後 | そのまま残る |
+
+### 止めたとき
+
+最初から全部見える：
+
+- 動きを減らす設定
+- ページの動きの停止（`<html data-motion="paused">`）
+- 印刷
+- JavaScript のない環境
+
+### Props
+
+`Kasumi`：`div` の属性を渡せる。
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | `KasumiLayer` を並べる |
+| `className` | `string` | — | |
+
+`KasumiLayer`：`as` の要素の属性（`id`・`aria-labelledby` など）を渡せる。
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `as` | `ElementType` | `div` | 要素。見出しのある段は `section` |
+| `ground` | `'surface' \| 'low' \| 'container'` | なし | 段の地 |
+| `width` | `'text' \| 'media'` | `text` | 柱の幅 |
+| `size` | `'screen' \| 'short' \| 'fit'` | `screen` | 段の最小の高さ |
+| `className` | `string` | — | |
+
+子要素の属性：`data-kasumi-plain` = 霧に入れない。段の直下の子要素に付ける。
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 読み上げ | 霧の中の段も DOM と読み上げの順にある（`opacity` だけで隠す） | 1.3.2 |
+| フォーカス | フォーカスが入った段はすぐ晴れる | 2.4.7 |
+| 文字のコントラスト | 晴れた後の文字は各地の on-fill（Mist：白・gray 98・gray 95 の地に gray 15） | 1.4.3 |
+| 動き | `prefers-reduced-motion: reduce`・`data-motion="paused"` で、最初から全部見える | 2.3.3 |
+| 自動の動き | 動きはスクロールにだけ連動し、晴れた後は止まる | 2.2.2 |
+| 読めないまま止まらない | スクロールが止まると画面の中は全部晴れる。確かめに来る情報（日付・時間・料金など）は霧に入れない | — |
+
+| 使う側 | 定義 |
+|---|---|
+| 見出し | 見出しのある段は `as="section"` と `aria-labelledby` |
+| 写真 | 代替テキスト。飾りの写真は空の `alt` |

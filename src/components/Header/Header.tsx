@@ -10,9 +10,10 @@ import { CloseIcon, MenuIcon } from '../../icons';
 import { NavigationPlacementContext, type NavigationProps } from '../Navigation';
 import '../_shared/shared.css';
 import './Header.css';
+import { mistHeaderProps, useMistHeader } from './Header.mist';
 
-/** standard = surface bar. ocean = translucent bar overlapping the Hero below it. */
-export type HeaderVariant = 'standard' | 'ocean';
+/** standard = surface bar. ocean = translucent bar overlapping the Hero below it. mist = the logo and the menu button only, no line or ground; moves up on scrolling down. */
+export type HeaderVariant = 'standard' | 'ocean' | 'mist';
 
 /** responsive = navigation in the bar from pc (in the drawer when logo + navigation + actions do not fit one line), in a drawer below pc. always = menu button at every width, full-screen menu. */
 export type HeaderMenu = 'responsive' | 'always';
@@ -81,6 +82,7 @@ export function Header({
   menuClassName,
 }: HeaderProps) {
   const resolved = useThemeVariant('Header', variant, 'standard');
+  ({ menu, actions, drawerActions } = mistHeaderProps(resolved, { menu, actions, drawerActions, navigation }));
   const always = menu === 'always';
   const iconOnly = menuButton === 'icon';
   // icon only: the label becomes the accessible name
@@ -128,6 +130,7 @@ export function Header({
   // responsive, pc: the navigation folds into the menu when logo + navigation + actions (each at its full width) do not fit
   // the bar. Measured, not a fixed width: the room depends on the labels and the Theme's spacing. A bar that fits is unchanged.
   const headerRef = useRef<HTMLElement>(null);
+  useMistHeader(headerRef, resolved === 'mist');
   const innerRef = useRef<HTMLDivElement>(null);
   const [folded, setFolded] = useState(false);
   const foldedRef = useRef(false);

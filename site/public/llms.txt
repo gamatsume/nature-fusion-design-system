@@ -78,6 +78,7 @@
 - [Meta Line](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/meta-line): 出典・日付などメタ情報の1行。
 - [Checklist](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/checklist): チェック項目の行（表示のみ）。
 - [Prose](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/prose): Markdown を描いた本文の見た目。
+- [Kasumi](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/kasumi): 画面に入ったところから霧が晴れる、1段の柱。
 - [部品の選び方](https://github.com/gamatsume/nature-fusion-design-system/blob/main/skills/use-nfds/references/components.md)
 
 ## Optional

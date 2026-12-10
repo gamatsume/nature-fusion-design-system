@@ -1036,6 +1036,16 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 }
 .doc-sample-site { width: 100%; background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill); }
 .doc-sample-site__section { padding-block: var(--nf-space-m); }
+/* Mist: the Hero's narrow column starts on the logo's line in the sample frame (centred, it sits off the logo by a gap that reads as a mistake) */
+.doc-sample-site .nf-hero[data-variant='mist'] .nf-hero__content { margin-inline: 0; }
+/* at tablet the frame beside the side nav is about 480px, not the screen: the tablet step-up (display-md) leaves 「庭は」 alone
+   on a line there, so the sample keeps display-sm */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .doc-sample-site .nf-hero[data-variant='mist'] .nf-hero__title {
+    font-size: var(--nf-typescale-display-sm-size);
+    line-height: var(--nf-typescale-display-sm-line-height);
+  }
+}
 
 /* ---------- effect samples ---------- */
 .doc-playground-link { margin: var(--nf-space-2xs) 0 0; font-weight: var(--nf-font-weight-semibold); }

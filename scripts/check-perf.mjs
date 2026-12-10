@@ -25,7 +25,7 @@ import { gzipSync } from 'node:zlib';
 import { only, sleep, startSite } from './site-browser.mjs';
 
 const KIB = 1024;
-const DEMOS = ['/demos/kikyo', '/demos/whale-song', '/demos/hidamari', '/demos/kokeniwa'];
+const DEMOS = ['/demos/kikyo', '/demos/whale-song', '/demos/hidamari', '/demos/kokeniwa', '/demos/asagiri'];
 const PLAYGROUND = ['/playground', '/playground/bubble-net', '/playground/terminal', '/playground/friction'];
 const paths = only(['/', ...DEMOS, ...PLAYGROUND], 'PAGES');
 // name: [warn, fail, unit]; a value over warn warns, over fail fails

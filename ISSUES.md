@@ -31,6 +31,11 @@ FB ラリーの積み残し（上限打ち切り・未対応の提案）。解�
 | H-MIST-02 | Mist の info と success | アートディレクター（仕上げ） | 地を同じ段（light 85・dark 25）にしたので、区別はアイコンの形（丸の i／丸のチェック）と見出しだけ。小さいアイコンの形に頼っている | success のアイコンを塗り、info を線にして、形の差を大きくする（部品のアイコンの変更） |
 | H-MENU-01 | サイトのヘッダーの検索ボタンとメニューボタンの面 | 検査役（#5 の確認） | 角はそろえたが、検索は地が透明、メニューは `surface` で塗る（site.css:390・search.css:37）。Ocean dark で隣り合う2つの面の差が目立つ | 今回の依頼は形だけ。面もそろえるかはオーナーに聞く |
 | H-MENU-02 | Header 部品のメニュー・閉じるボタンの枠（Mist） | 検査役（前から） | Header.css:65 の枠が `1px` 固定で、Mist でも 1px の線が出る（サイトのヘッダーは `line-surface` で枠なし） | 今回の範囲の外。`line-surface` に乗せるかを次に決める |
+| H-MIST-03 | Header mist のメニューの中の「朝の表示にする」（Asagiri） | ユーザー役（仕上げ） | 押すとメニューが閉じるので、切り替えた結果をメニューの中でその場で見られない | Header の drawerActions は押すと閉じる決まり（全 Theme 共通）。変えるならその決まりから見直す |
+| H-MIST-04 | Header mist の全画面メニュー（1440） | 審査員（仕上げ） | リンクの左 x=120（バー＝画面の枠の軸）と、ページの中身の柱 x=464 で、軸が2本になる | メニューはバーと同じ画面の枠の軸に置くとアートディレクターが認めたので残す |
+| H-MIST-05 | Asagiri の右下の固定ボタン（375） | 審査員（仕上げ） | DemoShell の「動きを止める」「デモ一覧へ」が、霧のいちばん濃く見える画面の下端を隠す | DemoShell は全デモ共通の部品。置き場所を変えるなら全デモで決める |
+| H-MIST-06 | `--nf-hero-mist-text-width` と `--nf-kasumi-text-width` | 検査役（仕上げ） | 同じ 32rem を別々のトークンで持つ（component のトークンはその部品の CSS だけで使う決まり、README.md:65） | 片方を変えるときは両方を変える。共通にするなら Mist の Theme の値に上げる |
+| H-MIST-07 | Kasumi の止まったときの処理（scrollend のないブラウザ） | 制作役（仕上げ） | scrollend のない Safari・Firefox の一部では、アンカーの着地を 150ms の待ちで代える。実機では見ていない | 実機の Safari・Firefox で、着地と止まったときに画面の中が全部晴れるかを確かめる |
 | H-HDR-01 | Header のドロワーのフォーカスの閉じ込め | 検査役（前から） | 最後のリンクから Tab を押すと、番兵の SPAN を経てページの「本文へスキップ」へ出る（800px と、畳んだ 1280px）。CDP の Tab で見ただけで、実機のキーボードでは確かめていない | 実機で確かめ、出るなら Base UI の Drawer の focus trap の設定を見直す |
 
 ## 見送り（反射）
@@ -40,6 +45,7 @@ FB ラリーの積み残し（上限打ち切り・未対応の提案）。解�
 | ID | 対象 | 段・規則 | 根拠（測った値・ファイル:行・URL） | 理由 | 回 |
 |---|---|---|---|---|---|
 | S-FOOT-01 | Footer の `wordmark`（沈めた名前） | 反射・グラデーションの文字 | `src/components/Footer/Footer.css` の `.nf-footer__wordmark`（`background-clip: text` の linear-gradient） | 沈めた名前は、上ほど見えて下は地に溶ける色の移りで「底に沈む」を表す。単色では、底で切れた文字が置いた板に見える。飾り（aria-hidden）で読む文字ではない | 1 |
+| S-MIST-01 | Asagiri の図（館の顔になる絵） | 反射・デモの図（ユーザー役・審査員） | `site/src/demos/Asagiri.tsx` の DemoImage `mossGarden`・`dapple`（キャプション「仮の図：…」） | Asagiri の図は、既存の DemoImage の場面だけを使う決まり。館の顔になる新しい絵の持ち込みはデモの範囲外なので、Asagiri の図は「仮の図」のまま残す | 1 |
 | S-LAYOUT-01 | `.nf-page-title` `data-kind="detail"`（Moss） | 対比・SP と pc の差 | Moss の display-sm・display-md は pc でどちらも 24px（`tokens/themes/moss.json` の typescale） | Moss は低く小さく密なダッシュボードの Theme で、ページの見出しを画面いっぱいにする組みを想定しない。段は Theme が決めるので、Moss の段は変えない | 1 |
 
 ## オーナー判断待ち
