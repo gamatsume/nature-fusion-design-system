@@ -1,6 +1,6 @@
 /* NavRail (Moss only).
    below 768px: a bar along the bottom; the items share the width (up to 5), icon above the label, each 44px tall.
-   768px and up: a vertical rail, nav-rail.width wide; one row per item (icon, label, count). */
+   768–1023px: a narrow rail (nav-rail.compact-width), icon above the label. 1024px and up: nav-rail.width; one row per item (icon, label, count). */
 .nf-nav-rail {
   box-sizing: border-box;
   font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
@@ -61,14 +61,30 @@
   top: calc(var(--nf-space-component-xs) * -1); height: var(--nf-size-indicator);
 }
 
+/* 768px and up: a vertical rail. Its first item is centred on the header's row (Header moss / AppHeader: 44px) */
 @media (min-width: 768px) {
   .nf-nav-rail {
-    width: var(--nf-nav-rail-width); height: 100%;
-    padding: var(--nf-space-component-l) var(--nf-space-component-m);
+    height: 100%;
     border-top: 0; border-inline-end: var(--nf-size-line-rule) solid var(--nf-color-outline-variant);
     overflow-y: auto; overscroll-behavior: contain;
   }
   .nf-nav-rail__list { grid-auto-flow: row; grid-auto-columns: auto; gap: var(--nf-space-4xs); }
+  .nf-nav-rail__link[aria-current]::after {
+    left: 0; right: auto; top: var(--nf-space-component-s); bottom: var(--nf-space-component-s);
+    width: var(--nf-size-indicator); height: auto;
+  }
+}
+/* 768-1023px: a narrow rail (nav-rail.compact-width); icon above the label, 44px rows (the first centred at 22px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nf-nav-rail { width: var(--nf-nav-rail-compact-width); padding: 0 var(--nf-space-component-xs); }
+}
+/* 1024px and up: nav-rail.width; one row per item (icon, label, count), control-m tall */
+@media (min-width: 1024px) {
+  .nf-nav-rail {
+    width: var(--nf-nav-rail-width);
+    /* the first row (control-m) centred on the 44px header row: control-m + component-s x 2 = 44 */
+    padding: var(--nf-space-component-s) var(--nf-space-component-m);
+  }
   .nf-nav-rail__link {
     flex-direction: row; justify-content: flex-start; gap: var(--nf-space-component-m);
     min-height: var(--nf-size-control-m); padding: 0 var(--nf-space-component-m);
@@ -82,10 +98,6 @@
   .nf-nav-rail__label { flex: 1 1 auto; }
   .nf-nav-rail__badge { position: static; }
   .nf-nav-rail__link[aria-current] { background: var(--nf-color-surface-container-fill); }
-  .nf-nav-rail__link[aria-current]::after {
-    left: 0; right: auto; top: var(--nf-space-component-s); bottom: var(--nf-space-component-s);
-    width: var(--nf-size-indicator); height: auto;
-  }
   /* touch: each row is a 44px target */
   @media (pointer: coarse) {
     .nf-nav-rail__link { min-height: 44px; }

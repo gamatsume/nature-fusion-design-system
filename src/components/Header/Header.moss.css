@@ -25,8 +25,9 @@
   padding-inline: var(--nf-grid-margin);
 }
 .nf-header-moss__logo {
-  flex: 0 1 auto; min-width: 0;
-  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  /* the logo keeps its width; only the navigation shrinks (and scrolls sideways) */
+  flex: 0 0 auto;
+  white-space: nowrap;
   font-size: var(--nf-typescale-title-sm-size);
   line-height: var(--nf-typescale-title-sm-line-height);
   font-weight: var(--nf-typescale-title-sm-weight);
@@ -44,7 +45,7 @@
 .nf-header-moss .nf-navigation[data-placement='bar'] .nf-navigation__link:is([aria-current='page'], [aria-current='location'])::after {
   left: var(--nf-space-component-m); right: var(--nf-space-component-m); bottom: 0;
 }
-.nf-header-moss__actions { display: flex; align-items: center; gap: var(--nf-space-component-s); margin-left: auto; flex-shrink: 0; }
+.nf-header-moss__actions { display: flex; align-items: center; gap: var(--nf-space-component-s); margin-left: auto; flex: 0 0 auto; }
 /* no navigation: the actions still sit at the end */
 .nf-header-moss__logo:has(+ .nf-header-moss__actions) { margin-right: auto; }
 

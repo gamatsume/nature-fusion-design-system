@@ -1131,7 +1131,8 @@ export const tokens = {
     "menu-button-icon-size": "48px"
   },
   "nav-rail": {
-    "width": "168px"
+    "width": "168px",
+    "compact-width": "84px"
   },
   "prose": {
     "measure": "40rem"
@@ -2861,7 +2862,8 @@ export const vars = {
     "menu-button-icon-size": "var(--nf-header-menu-button-icon-size)"
   },
   "nav-rail": {
-    "width": "var(--nf-nav-rail-width)"
+    "width": "var(--nf-nav-rail-width)",
+    "compact-width": "var(--nf-nav-rail-compact-width)"
   },
   "prose": {
     "measure": "var(--nf-prose-measure)"

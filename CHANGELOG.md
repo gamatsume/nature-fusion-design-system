@@ -16,7 +16,7 @@
 ### 追加
 - Moss 用の部品（ほかの Theme での見た目は保証しない）
   - [App Shell](/dashboard/app-shell)：ナビ・ヘッダー・本文・状態の行の骨組み
-  - [Nav Rail](/dashboard/nav-rail)：左の縦の帯 / 画面の下の帯のナビ。トークン `--nf-nav-rail-width`（168px）
+  - [Nav Rail](/dashboard/nav-rail)：左の縦の帯 / 画面の下の帯のナビ。トークン `--nf-nav-rail-width`（168px）・`--nf-nav-rail-compact-width`（84px）
   - [Status Bar](/dashboard/status-bar)（`StatusItem`）：細い状態の行
 - Utakata：スクロールに合わせて、語がぼけた塊から結び、上へ溶けて消える一文（[Utakata](/components/utakata)）
   - `blur`・`drift`（既定 = トークン `--nf-utakata-blur` 0.18em・`--nf-utakata-drift` 0.25em）、`appear`・`vanish`（`false` = 消えない）・`stagger`

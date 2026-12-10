@@ -4,7 +4,11 @@
     "$type": "dimension",
     "width": {
       "$value": "{dimension.168}",
-      "$description": "Width of the vertical rail (768px and up)."
+      "$description": "Width of the vertical rail (1024px and up)."
+    },
+    "compact-width": {
+      "$value": "{dimension.84}",
+      "$description": "Width of the narrow rail, icon above the label (768-1023px)."
     }
   }
 }

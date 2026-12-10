@@ -67,7 +67,7 @@ import { MossSample } from '../../docs/dashboard';
     - [`current`](#motion) = 150ms・`out-friction`（地面の摩擦：一定の割合で遅くなって止まる。[Motion](/styles/motion#摩擦の近似)。Base 200ms・`in-out`）
     - [`--nf-shape-card`](#shape) = 8px・`control` = 6px・`button` = 6px・`inner` = 4px（Base 12px・8px・全丸・4px）
     - [`--nf-grid-max-width`](#grid) = 1600px、列 = 1 / 2 / 3 / 6
-    - ナビ = [Nav Rail](/dashboard/nav-rail) の幅 `--nf-nav-rail-width` = 168px（768px 未満は画面の下の帯、高さ 44px）
+    - [Nav Rail](/dashboard/nav-rail) の幅：`--nf-nav-rail-width` = 168px、`--nf-nav-rail-compact-width` = 84px（768〜1023px）
     - [Header](/components/header) `moss` = 44px（`size.control-m` 32px ＋ 上下 `space.component-s` 6px）。Base 64px
     - [Footer](/components/footer) `moss`・[Status Bar](/dashboard/status-bar) = 36px（`size.control-s` 28px ＋ 上下 `space.component-xs` 4px）
     - 苔の上の蛍 → [Hotaru](/effects/hotaru)（[`color`](/effects/hotaru#props) = `primary`・`opacity` 0.4・`size` 0.8・`count` 12・`speed` 0.4。既定 `tertiary`・0.85・1・16・0.6）。Mode = dark のみ
@@ -185,10 +185,10 @@ Moss にしかない段：`display-xl`・`headline-sm`・`title-xl`・`title-sm`
 | ページの骨組み | 1段：Header・本文・Footer を縦に積む | [App Shell](/dashboard/app-shell)：左にナビの列、右に Header・本文の格子・状態の行。375 = Header・本文・状態の行・下のナビ |
 | Header | 1段、65px（1440・375 とも）。1024px 未満はナビをドロワーへ | 1段、45px（44px ＋ 線 1px。1440・375 とも）。ナビは帯の中で横にスクロール。ドロワー・全画面メニューなし |
 | Footer | ロゴ・説明・リンクの列・著作権表示。283px（1440、枠 910px）・572px（375、枠 333px） | 1行の細い帯。37px（1440、枠 910px）・121px（375、枠 333px。折り返し）。同じ見本 |
-| ナビ | 上の Header の中。1024px 未満はドロワー | 1440 = 左の縦の帯（168px、画面の高さ）。375 = 画面の下の帯（53px、項目 44px） |
+| ナビ | 上の Header の中。1024px 未満はドロワー | 1440 = 左の縦の帯（168px、画面の高さ）。768〜1023 = 細い帯（84px）。375 = 画面の下の帯（53px、項目 44px） |
 | 部品のセット | Hero・Carousel・Reveal・Section | Moss だけ：App Shell・Nav Rail・Status Bar。使わない部品は下の表 |
 | 中身の形 | 長い文と画像 | 表と数字・短い言葉 |
-| 密度 | 5 枚（一部が見えるもの 8 枚） | 8 枚（一部が見えるもの 11 枚） |
+| 密度 | 5 枚（一部が見えるもの 7 枚） | 8 枚（一部が見えるもの 11 枚） |
 
 密度 = [苔庭の手帳](/demos/kokeniwa)の最初の1画面（1440 × 900）に全体が入る Panel の数。Base = 同じページに Base のトークン（`data-theme="base"`）を当てて数えた値。
 

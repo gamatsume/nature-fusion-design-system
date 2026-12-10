@@ -158,3 +158,19 @@
 /* デモ一覧へ: above what sticks to the bottom (the rail's bar on SP, the status row from 768px; height: AppShell) */
 .demo:has(.kokeniwa) .demo-back { bottom: calc(var(--nf-app-shell-bottom, 0px) + var(--nf-space-2xs)); }
 
+
+/* the note on the data: in the status row from 1280px, under the panels below it (the row stays one line) */
+.kk-note--main {
+  margin: var(--nf-space-s) 0 0;
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}
+.nf-status-bar__end:has(.kk-note--status) { display: none; }
+@media (min-width: 1280px) {
+  .kk-note--main { display: none; }
+  .nf-status-bar__end:has(.kk-note--status) { display: flex; }
+}
+
+/* サブスク「次の請求」: the badge keeps its words (its column grows to them; the name column gives way) */
+#subs td[data-width='fit'] .nf-badge { grid-auto-columns: max-content; }

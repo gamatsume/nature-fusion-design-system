@@ -17,8 +17,8 @@ import { Stat, StatGroup } from '@nf/components/Stat';
 
 /* Samples for the Dashboard pages (fictional data). */
 
-export function PagerSample({ withExtra, caption }: { withExtra?: boolean; /** Sample name above the Pager (one figure per sample). */ caption?: string }) {
-  const labels = ['11月30日', '11月29日', '11月27日', '11月26日'];
+export function PagerSample({ withExtra, caption, short }: { withExtra?: boolean; /** Sample name above the Pager (one figure per sample). */ caption?: string; /** Short labels (11/30) for a narrow panel. */ short?: boolean }) {
+  const labels = short ? ['11/30', '11/29', '11/27', '11/26'] : ['11月30日', '11月29日', '11月27日', '11月26日'];
   const [i, setI] = useState(0);
   const pager = (
     <Pager labels={labels} index={i} onIndexChange={setI} unit="日" resetLabel="今日">
@@ -203,7 +203,7 @@ export function ShellSample({ navLabel = 'メイン（見本）' }: { navLabel?:
               <ChecklistItem>落ち葉拾い</ChecklistItem>
             </Checklist>
           </Panel>
-          <Panel title="習慣" actions={<PagerSample />}>
+          <Panel title="習慣" actions={<PagerSample short />}>
             <StatGroup>
               <Stat label="達成率" value="72" unit="%" meter={0.72} />
               <Stat label="連続" value="4" unit="日" />

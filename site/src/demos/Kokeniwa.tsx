@@ -221,7 +221,7 @@ function TasksPanel({ today, day, onToday }: { today: Date; day: Date; onToday: 
 
 function QuotePanel() {
   return (
-    <Panel title="今日の格言" emphasis="quiet">
+    <Panel title="今日の格言">
       <figure className="kk-quote">
         <blockquote>
           <p>小さなものは、ゆっくり育つ。急がせないことが手入れの半分。</p>
@@ -238,7 +238,7 @@ function QuotePanel() {
 function GardenPanel({ mode }: { mode: Mode }) {
   const dusk = mode === 'dark';
   return (
-    <Panel title={dusk ? '夕暮れの庭' : '今朝の庭'} emphasis="quiet" id="garden">
+    <Panel title={dusk ? '夕暮れの庭' : '今朝の庭'} id="garden">
       <div className="kk-garden">
         <div className="kk-garden__picture">
           <DemoImage
@@ -339,6 +339,9 @@ function FeedList({ items }: { items: (typeof feeds)['sns'] }) {
     </ul>
   );
 }
+
+/** Note on the data: at the end of the status row from 1280px, under the panels below it. */
+const NOTE = 'データと、団体・人物の名前はすべて架空。Nature Fusion Design System のデモ';
 
 /** Time an update takes in the demo (ms). */
 const SYNC_TIME = 1200;
@@ -601,7 +604,7 @@ function SubsPanel() {
               </td>
               <td data-width="fit">
                 <Badge tone={s.next <= 3 ? 'warning' : 'neutral'} variant={s.next <= 3 ? 'soft' : 'outline'}>
-                  あと{s.next}日
+                  {s.next}日後
                 </Badge>
               </td>
             </tr>
@@ -694,13 +697,13 @@ export default function Kokeniwa() {
           </div>
         ),
       },
+      // the garden at this hour: a panel like the others (Moss has no decorative Hero)
+      { id: 'garden', label: mode === 'dark' ? '夕暮れの庭' : '今朝の庭', span: 2, node: <GardenPanel mode={mode} /> },
       { id: 'feed', label: 'フィード', span: 2, node: <FeedPanel tab={feedTab} onTab={setFeedTab} onSync={(ok) => setSync(ok ? 'now' : 'failed')} /> },
       { id: 'week', label: '今週', span: 2, node: <WeekPanel /> },
       { id: 'memo', label: '気になるメモ', span: 2, node: <MemoPanel memos={memos} onChange={setMemos} toaster={kkToaster} /> },
       { id: 'subs', label: 'サブスク', span: 2, node: <SubsPanel /> },
       { id: 'body', label: 'からだ', span: 2, node: <BodyPanel /> },
-      // the garden at this hour: a panel like the others (Moss has no decorative Hero)
-      { id: 'garden', label: mode === 'dark' ? '夕暮れの庭' : '今朝の庭', span: 2, node: <GardenPanel mode={mode} /> },
       // closing line: quiet, full width, under the three lanes
       { id: 'quote', label: '今日の格言', span: 6, node: <QuotePanel /> },
     ];
@@ -759,7 +762,7 @@ export default function Kokeniwa() {
             />
           }
           status={
-            <StatusBar label="手帳の状態" end={<span>データと、団体・人物の名前はすべて架空。Nature Fusion Design System のデモ</span>}>
+            <StatusBar label="手帳の状態" end={<span className="kk-note kk-note--status">{NOTE}</span>}>
               <StatusItem label="フィード" tone={sync === 'failed' ? 'warning' : 'success'}>
                 {sync === 'now' ? '今更新した' : sync === 'failed' ? '更新できなかった（昨日 21:40 の時点）' : '昨日 21:40'}
               </StatusItem>
@@ -785,6 +788,8 @@ export default function Kokeniwa() {
               }
               editing={editing}
             />
+            {/* below 1280px the status row keeps one line: the note goes here */}
+            <p className="kk-note kk-note--main">{NOTE}</p>
           </div>
         </AppShell>
       </ToastProvider>
