@@ -37,7 +37,7 @@ export function WhalesPage() {
   };
   return (
     <>
-      <PageIntro title="尾びれの図鑑" lead="尾びれの裏の模様は、一頭ごとに違い、一生変わらない。観測船が再会した鯨を、名前で紹介します。" />
+      <PageIntro title="尾びれの図鑑" lead="尾びれの裏の模様は、一頭ごとに違い、一生変わりません。観測船が再会した鯨を、名前で紹介します。" />
 
       <Band zone="epi" page="whales" media={<IntroMedia scene="fluke" seed={23} caption="仮の図：深い青の中で、尾びれを見せて潜るクジラ" />}>
         <section id="catalog" className="demo-section ws-catalog" aria-labelledby="ws-catalog-title">

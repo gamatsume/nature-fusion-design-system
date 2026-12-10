@@ -203,7 +203,7 @@ export function TopPage() {
           <div className="nf-container">
             <Heading id="ws-listen-title">千キロ先へ届く、低い歌。</Heading>
             <p className="demo-lead ws-listen__lead nf-reveal">
-              ザトウクジラの雄は、同じ旋律を何時間も繰り返して歌います。低いうなりから、一気に<span className="ws-nowrap">駆け上がり</span>、短く鳴いて、また沈む。
+              ザトウクジラの雄は同じ旋律を何時間も繰り返して歌います。低いうなりから、一気に<span className="ws-nowrap">駆け上がり</span>、短く鳴いて、また沈む。
             </p>
           </div>
           <figure className="ws-listen__figure nf-reveal">
