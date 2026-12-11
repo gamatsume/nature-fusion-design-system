@@ -1,4 +1,4 @@
-import { Children, Fragment, cloneElement, isValidElement, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react';
+import { Children, Fragment, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import { Link as RouterLink } from 'react-router';
 import { breakpoints, colorPalettes, colorTones, ref, modes, themeModes, themeNames, themeTokens, tokens, type Mode, type ThemeName } from '@nf/tokens';
@@ -224,10 +224,29 @@ export function ScrollRegion({ className, label, children }: { className: string
   return <div ref={ref} className={className}>{children}</div>;
 }
 
+/** Marks the code block's box (data-more) while more code is hidden to the right: a fade at that edge (copy.css). */
+function useMoreToRight(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const pre = ref.current;
+    const box = pre?.parentElement;
+    if (!pre || !box) return;
+    const sync = () => box.toggleAttribute('data-more', pre.scrollWidth - pre.clientWidth - pre.scrollLeft > 1);
+    sync();
+    pre.addEventListener('scroll', sync, { passive: true });
+    const ro = new ResizeObserver(sync);
+    ro.observe(pre);
+    return () => {
+      pre.removeEventListener('scroll', sync);
+      ro.disconnect();
+    };
+  }, [ref]);
+}
+
 /** Code block: focusable region only while it scrolls. */
 function ScrollPre(props: ComponentPropsWithoutRef<'pre'>) {
   const ref = useRef<HTMLPreElement>(null);
   useScrollRegion(ref, undefined, 'コード');
+  useMoreToRight(ref);
   return (
     <CodeCopy source={ref}>
       <pre ref={ref} {...props} />
@@ -912,7 +931,7 @@ export function ComponentSizeTable() {
   );
 }
 
-/** tokens/component/*.json: component → token → source ($value). */
+/** tokens/component/*.json: component → token → source ($value: a reference, a CSS value or a unitless number). */
 const componentTokenSrc = Object.values(
   import.meta.glob<Record<string, unknown>>('../../../tokens/component/*.json', { eager: true, import: 'default' }),
 ).flatMap((json) =>
@@ -921,7 +940,7 @@ const componentTokenSrc = Object.values(
     .flatMap(([component, group]) =>
       Object.entries(group as Record<string, Src>)
         .filter(([k]) => !k.startsWith('$'))
-        .map(([name, src]) => ({ component, name, src: src.$value as string })),
+        .map(([name, src]) => ({ component, name, src: src.$value as string | number })),
     ),
 );
 const componentTokenUse: Record<string, string> = {
@@ -972,7 +991,7 @@ export function ComponentTokenTable() {
           <code className="doc-name">{breakable(`--nf-${key}`)}</code>,
           <Use>{withCode(componentTokenUse[key] ?? '—')}</Use>,
           px(value),
-          src.startsWith('{') ? <Ref>{refName(src)}</Ref> : <span className="doc-muted">—</span>,
+          typeof src === 'string' && src.startsWith('{') ? <Ref>{refName(src)}</Ref> : <span className="doc-muted">—</span>,
         ];
       })}
     />

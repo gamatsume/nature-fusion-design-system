@@ -34,6 +34,19 @@
 /* The copy button sits in a gutter that belongs to no text: a transparent border keeps the pre's background but ends
    the scrolling area before the button, so a long one-line block never runs under the icon (padding would only help at the end of the scroll). */
 .doc-code > pre { padding-inline-end: var(--nf-space-2xs); border-inline-end: var(--doc-code-gutter) solid transparent; }
+/* more code to the right (data-more, docs/index.tsx): a fade at the end of the scrolling area, before the copy button's gutter.
+   The pre's margin is set here (= 1em of its body-sm text, the UA's), so the fade spans the pre's box only */
+.doc-code { --doc-code-margin: var(--nf-typescale-body-sm-size); }
+.doc-code > pre { margin-block: var(--doc-code-margin); }
+.doc-preview .doc-code { --doc-code-margin: 0px; }
+.doc-code::after {
+  content: ''; position: absolute; inset-block: var(--doc-code-margin); inset-inline-end: var(--doc-code-gutter);
+  width: 2.5rem; pointer-events: none; opacity: 0;
+  background: linear-gradient(to right, transparent, var(--site-code-bg));
+  transition: opacity var(--nf-motion-surface-duration) var(--nf-motion-surface-easing);
+}
+.doc-code[data-more]::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .doc-code::after { transition: none; } }
 .doc-code__copy {
   position: absolute; inset-block-start: var(--nf-space-3xs); inset-inline-end: var(--nf-space-3xs);
   display: inline-flex; align-items: center; justify-content: center;
@@ -53,8 +66,10 @@
   .doc-code { --doc-code-gutter: 44px; }
   .doc-code > pre { min-block-size: 44px; box-sizing: border-box; }
   .doc-code__copy { inset-block-start: 0; inset-inline-end: 0; inline-size: 44px; block-size: 44px; }
-  /* inline-block (not flex): the hyphen breaks stay inline; text on the label's top line (no centering), padding below reaches 44px */
-  .doc-copy-name { display: inline-block; vertical-align: top; padding-block: 0 max(0px, calc(44px - 1lh)); text-align: start; }
+  /* inline-block (not flex): the hyphen breaks stay inline; text on the label's top line (no centering). The button is as tall
+     as its text; an invisible ::before reaches 44px above and below (not counted in the row's height) */
+  .doc-copy-name { position: relative; display: inline-block; vertical-align: top; text-align: start; }
+  .doc-copy-name::before { content: ''; position: absolute; inset: min(0px, calc((100% - 44px) / 2)) 0; }
 }
 
 /* result */

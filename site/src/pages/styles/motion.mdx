@@ -271,7 +271,7 @@ const open = (id: string) => startViewTransition(() => flushSync(() => setOpenId
 
 ## prefers-reduced-motion と一時停止
 
-| 動き | `prefers-reduced-motion` | 一時停止（[Motion Pause Toggle](/components/motion-pause-toggle)） |
+| 動き | 動きを減らす設定 | [一時停止](/components/motion-pause-toggle) |
 |---|---|---|
 | 短い操作（5つの名前・出入り） | 移動距離 0、100ms（`current` は 0ms） | そのまま |
 | 遷移のパターン（ページ遷移・カード → 詳細・アンカーのスクロール・着地の強調） | なし（すぐに切り替え・すぐに移動） | なし |

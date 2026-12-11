@@ -170,6 +170,7 @@ function IconThemeColumn({ theme }: { theme: ThemeName }) {
         <span className="doc-icon-theme__meta">{shimmerText(theme)}</span>
       </div>
       <p className="doc-icon-theme__shape">{m.inner ?? '—'}</p>
+      {theme === 'moss' && <p className="doc-icon-theme__note">行間と部品の大きさは Moss の密度（Theme の値）。</p>}
     </div>
   );
 }

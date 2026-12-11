@@ -12,7 +12,7 @@
   --pg-pane-compare: clamp(140px, 21vh, 260px);
   --pg-pane-pair: clamp(300px, 48vh, 480px);
   --pg-stage-sticky: 45vh;
-  --pg-stage-sticky-sp: 32vh;
+  --pg-stage-sticky-sp: clamp(200px, 26vh, 260px);
   --pg-text-width: 24em;
   --pg-text-width-compare: 13em;
   --pg-text-width-sp: 55%;
@@ -354,10 +354,13 @@
 .pg-actions__row .nf-button { padding-inline: var(--nf-space-4xs); }
 .pg-actions__group .nf-button { width: 100%; }
 .pg-actions__row .pg-copy > .nf-button { flex: 1 1 auto; }
+/* 既定 / 共有 stand on the same line as the buttons inside the ランダム frame: raised by the frame's padding and line */
+.pg-actions__row > :not(.pg-actions__group) { margin-block-end: calc(var(--nf-space-4xs) + var(--nf-size-line-surface)); }
 /* below 360px (320px with wide Theme spacing, e.g. Mist): ランダム on its own row, 既定 / 共有 under it */
 @media (max-width: 359px) {
   .pg-actions__row { flex-wrap: wrap; }
   .pg-actions__row > .pg-actions__group { flex-basis: 100%; order: -1; margin-inline: 0; }
+  .pg-actions__row > :not(.pg-actions__group) { margin-block-end: 0; }
 }
 .pg-copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-4xs) var(--nf-space-3xs); }
 .pg-copy__status { font-size: var(--nf-typescale-label-md-size); color: var(--site-muted); }
@@ -435,9 +438,13 @@
 .pg-pane__caption > .pg-contrast { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; margin: 0; }
 .pg-pane__caption > .pg-contrast__muted { grid-column: 1 / -1; grid-row: 3; text-align: start; font-variant-numeric: tabular-nums; }
 
-/* SP: a lower fixed stage, so the controls under it stay in view */
+/* SP: a lower fixed stage, so the controls under it stay in view. The sample text fits it: no eyebrow (the caption names the
+   effect), less padding above and below */
 @media (max-width: 767px) {
   .pg-stage__grid { height: var(--pg-stage-sticky-sp); }
+  .pg-pane__eyebrow { display: none; }
+  .pg-pane__stage { padding-block: var(--nf-space-2xs); }
+  .pg-pane__lead { margin-top: var(--nf-space-3xs); }
 }
 
 /* pc: the effect name, select and presets stay at the top of the panel while it scrolls */
@@ -533,7 +540,11 @@
 .pg-stage-toggle { display: none; justify-self: start; }
 @media (max-width: 1023px) {
   /* over the stage's top right corner (the text column leaves it clear); folded: a row of its own */
-  .pg-stage-toggle { display: inline-flex; position: absolute; z-index: 1; top: var(--nf-space-2xs); right: var(--nf-space-xs); margin: var(--nf-space-3xs); }
+  /* the same space (space-2xs) above it and to its right, inside the stage's frame (the frame: the stage's padding in) */
+  .pg-stage-toggle {
+    display: inline-flex; position: absolute; z-index: 1;
+    top: calc(var(--nf-space-3xs) + var(--nf-space-2xs)); right: calc(var(--site-main-pad) + var(--nf-space-2xs)); margin: 0;
+  }
   .pg-workbench__stage .pg-stage-toggle.nf-button[data-variant='secondary'] { background: var(--site-surface); color: var(--site-text); border-color: var(--nf-color-outline); }
   @media (hover: hover) {
     .pg-workbench__stage .pg-stage-toggle.nf-button[data-variant='secondary']:hover { background: var(--site-surface); color: var(--site-text); border-color: var(--nf-color-outline); }
@@ -542,6 +553,21 @@
   .pg-workbench__stage[data-collapsed] > :not(.pg-stage-toggle) { display: none; }
   /* a chosen effect's heading lands under the sticky stage, not behind it */
   .pg-panel, .pg-panel .pg-heading { scroll-margin-top: calc(var(--site-header-h) + var(--pg-stage-sticky-sp) + var(--nf-space-s)); }
+}
+/* the fold button's mark (first visit, Playground.tsx foldHint): an accent edge inside the button (on its own surface, so it
+   stands out over a dark or a light stage), and a ring of the page's surface that widens and fades three times, under 5s in
+   every Theme (each at most 1.6s: 2.2.2). The ring stops at half the space to the frame: it stays inside the stage */
+.pg-workbench__stage .pg-stage-toggle[data-hint].nf-button[data-variant='secondary'] {
+  border-color: var(--nf-color-primary-fill);
+  box-shadow: inset 0 0 0 2px var(--nf-color-primary-fill);
+  animation: pg-fold-hint min(calc(var(--nf-motion-swell-duration) * 5), 1600ms) var(--nf-motion-swell-easing) 3;
+}
+@keyframes pg-fold-hint {
+  from { box-shadow: inset 0 0 0 2px var(--nf-color-primary-fill), 0 0 0 0 color-mix(in srgb, var(--site-surface) 72%, transparent); }
+  to { box-shadow: inset 0 0 0 2px var(--nf-color-primary-fill), 0 0 0 calc(var(--nf-space-2xs) / 2) transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-workbench__stage .pg-stage-toggle[data-hint].nf-button[data-variant='secondary'] { animation: none; }
 }
 .pg-import-log { font-size: var(--nf-typescale-label-md-size); color: var(--site-muted); }
 .pg-import-log:empty { display: none; }
