@@ -82,7 +82,7 @@ R2 の補足：用途（いつ・どこで使うか）は理由ではなく定�
 |---|---|---|---|
 | About・原則のページ | MDX の frontmatter `voice: narrative`。置けるページ = `principles/about.mdx`・`principles/overview.mdx`（`scripts/lint-docs.mjs` の `NARRATIVE_PAGES`）。ほかのページに置くと lint のエラー | R2・R9（根拠・出典を書いてよい）、R5（です・ます可）、R6 | R1・R3・R4・R7・R8・R10 |
 | 観察ノート（由来） | Theme・Effect・Motion・Material のページ（`themes/*.mdx`・`effects/*.mdx`・`styles/motion.mdx`・`styles/material.mdx`）の `<ObservationNote>` の中、または見出し「由来」の節（次の同じ階層以上の見出しまで） | R2・R9（由来・根拠・出典を書いてよい） | R5（常体）・R6・R10 ほか |
-| 分野の原則 | Style・アイコンのページ（`styles/*.mdx`・`icons.mdx`）と、Effects・Components・Dashboard・Themes の overview、Assets（`assets/logo.mdx`）、Guidelines（`guides/*.mdx`）の見出し「原則」の節。Demos の原則は `site/src/demos/DemosIndex.tsx`（lint の対象外） | R2・R9 | R5・R6・R10 ほか |
+| 分野の原則 | Style・アイコンのページ（`styles/*.mdx`・`icons.mdx`）と、Effects・Components・Dashboard・Themes の overview、Assets（`assets/logo.mdx`）、Guidelines（`guides/*.mdx`）の見出し「原則」の節 | R2・R9 | R5・R6・R10 ほか |
 | 部品ページの根拠 | 部品ページ（`components/*.mdx`・`dashboard/*.mdx`。overview を除く）の見出し「根拠」の節。「由来：」の行 = `` 値 ← [出典「言葉」](/…#obs-…) → `--nf-…` ``（1〜2項目。既定の Theme（components = Base、dashboard = Moss）と違う値は前に Theme 名。`check:pages` で検査） | R2・R9（根拠・参考にした DS の URL を書いてよい） | R5・R6・R10 ほか |
 
 ```mdx
@@ -141,7 +141,7 @@ voice: narrative
 
 ## 原則の節
 
-「分野の原則」と同じ場所（Style・アイコンのページ、Effects・Components・Dashboard・Themes の overview、Assets、Guidelines、Demos）の見出し「原則」。
+「分野の原則」と同じ場所（Style・アイコンのページ、Effects・Components・Dashboard・Themes の overview、Assets、Guidelines）の見出し「原則」。Demos には置かない（下の「読み手を決めてから型を当てる」）。
 
 | 項目 | 規則 |
 |---|---|
@@ -149,6 +149,21 @@ voice: narrative
 | 1項目 | 規則を短い1文で。値・トークン名は原則に書かず、表のある節に1回だけ書く。回数そのものが規則のもの（例：1ページに1回）は原則に書いてよい |
 | 原則へのリンク | 原則の考えを指す語（「同じ名前」「観察から」など）に付ける。ほかのもの（トークン・表・部品）を名指す語には付けない。「（原則 2）」の括弧にしない |
 | 続く見出し | 置かない（「問い」は R11） |
+
+## 読み手を決めてから型を当てる
+
+公開のサイトの読み手は、DS を使う人（デザイナー・ディレクターや企画の人・エンジニア）。作る側の決まり（どう作るか、何を許すか）は、PRODUCTION_FLOW.md・スキル・THEME_STRUCTURE.md など、内部の文書に書く。
+
+| 項目 | 規則 |
+|---|---|
+| 型を当てる前 | そのページの役割と読み手を1文で言う。言えない節、役割に合わない節は、型にあっても置かない |
+| 内部の決まり | 「デモの CSS に許すのは…」「制作役は…」のような作る側の決まりを、公開のページに書かない |
+| 見分け方 | 読んだ人が、その文で DS の使い方・選び方が分かるか。分からず、作る側だけに意味があるなら内部の文書へ |
+
+記録：Demos のページの「原則」は外した（2026-12-11、オーナーの指示）。
+- 作った理由：V1 の第1段階（9f310ea）で、各分野の入口のページにそろえて「原則」の節を置く文書の型を作り、Demos にも同じ型を当てた。
+- 外した理由：デモのページは、DS の部品で作ったページで、部品とスタイルを試す場であり、使い方の例を完成品として見せる場。原則の中身（同じ名前で使う、デモの CSS の例外）は作る側向けの決まりで、使う人の役に立たない。
+- これから：型をそろえるために、役割の違うページへ節を当てはめない。
 
 ## 禁止表現（`npm run lint:docs` で検出）
 
