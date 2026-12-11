@@ -66,8 +66,10 @@
   .doc-code { --doc-code-gutter: 44px; }
   .doc-code > pre { min-block-size: 44px; box-sizing: border-box; }
   .doc-code__copy { inset-block-start: 0; inset-inline-end: 0; inline-size: 44px; block-size: 44px; }
-  /* inline-block (not flex): the hyphen breaks stay inline; text on the label's top line (no centering), padding below reaches 44px */
-  .doc-copy-name { display: inline-block; vertical-align: top; padding-block: 0 max(0px, calc(44px - 1lh)); text-align: start; }
+  /* inline-block (not flex): the hyphen breaks stay inline; text on the label's top line (no centering). The button is as tall
+     as its text; an invisible ::before reaches 44px above and below (not counted in the row's height) */
+  .doc-copy-name { position: relative; display: inline-block; vertical-align: top; text-align: start; }
+  .doc-copy-name::before { content: ''; position: absolute; inset: min(0px, calc((100% - 44px) / 2)) 0; }
 }
 
 /* result */
