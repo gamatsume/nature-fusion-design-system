@@ -1290,8 +1290,10 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   /* links in running text and table cells (2.5.8 inline): the box reaches about 25px (the lines stay) */
   .site-main :is(p, li, dd, figcaption, .doc-cell, .doc-origin__keep) > a:not([class]) { padding-block: calc((24.5px - 1.15em) / 2); }
   .site-main :is(p, li, dd, figcaption):has(> a:not([class])), .site-main .doc-origin { line-height: max(1lh, 27px); }
-  /* a short link stays on one line (a broken one leaves a sliver under 24px) */
-  .site-main :is(p, li, dd, figcaption) > a:not([class]) { white-space: nowrap; }
+  /* a short link stays whole (a broken one leaves a sliver under 24px): it moves to the next line as one box; a link
+     longer than the line wraps inside its box. Its lines 1.15em apart: with the padding above, the box stays about 25px
+     (within the line: the lines of the text stay) */
+  .site-main :is(p, li, dd, figcaption) > a:not([class]) { display: inline-block; max-width: 100%; line-height: 1.15em; }
   /* table cells with links: lines 28px apart, so the boxes of links on two lines do not overlap */
   .doc-cell:has(> a) { line-height: max(1lh, 28px); }
   /* a cell with one link and no other text: the link is a 44px target */
