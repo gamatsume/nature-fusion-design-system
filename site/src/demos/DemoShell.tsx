@@ -173,10 +173,11 @@ export function DemoPauseToggle() {
 function DemoBack({ motion }: { motion?: boolean }) {
   return (
     <>
-      <Button size="s" variant="secondary" nativeButton={false} render={<RouterLink to="/demos" viewTransition />}>
+      {/* a link (it goes to another page) in the look of Button s (Button's render would add role="button") */}
+      <RouterLink to="/demos" viewTransition className="nf-button" data-size="s" data-variant="secondary">
         <ChevronLeftIcon />
         <span className="demo-back__label">デモ一覧へ</span>
-      </Button>
+      </RouterLink>
       {motion && <DemoPauseToggle />}
     </>
   );

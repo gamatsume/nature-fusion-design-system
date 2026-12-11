@@ -72,11 +72,12 @@
   .hd-toc { margin-block-start: calc(var(--nf-space-xl) - var(--nf-space-component-s)); }
 }
 .hd-sections .nf-section { scroll-margin-top: var(--nf-space-component-m); }
-/* below 375px: the six chapters in one row without scrolling (the last was cut in the fade, with no hint of more) —
-   less room around each word, the first word still on the column line */
+/* below 375px: the six chapters in one row without scrolling (the last was cut in the fade, with no hint of more):
+   the words alone (no padding, no 44px minimum width: the targets 44px high, at least 32px wide, 8px apart), 8px
+   between them, the first word on the column line */
 @media (max-width: 374px) {
-  .hd-toc .nf-anchor-nav__list { gap: 0; padding-inline: calc(var(--nf-grid-margin) - var(--nf-space-component-xs)) 0; }
-  .hd-toc .nf-anchor-nav__link { padding-inline: var(--nf-space-component-xs); }
+  .hd-toc .nf-anchor-nav__list { gap: var(--nf-space-component-s); padding-inline: var(--nf-grid-margin) 0; }
+  .hd-toc.nf-anchor-nav[data-orientation] .nf-anchor-nav__link { min-width: 0; padding-inline: 0; }
 }
 /* sp: the space between sections one step smaller */
 @media (max-width: 767px) {

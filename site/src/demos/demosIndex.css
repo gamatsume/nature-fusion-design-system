@@ -16,6 +16,8 @@
   .demo-index > li:last-child:nth-child(odd) > .demo-index__card {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--nf-space-xs); align-items: start;
   }
+  /* the rule on the picture's right (its box ends on the line); the words 1px in, as in a card above (its 1px border) */
+  .demo-index > li:last-child:nth-child(odd) .demo-index__body { border-left: 1px solid transparent; }
   .demo-index > li:last-child:nth-child(odd) .demo-index__thumb {
     border-bottom: 0; border-right: 1px solid var(--nf-color-outline-variant);
     border-radius: calc(var(--nf-shape-corner-m) - 1px) 0 0 calc(var(--nf-shape-corner-m) - 1px);
@@ -91,7 +93,8 @@
   background:
     linear-gradient(calc(180deg - var(--nf-light-angle)), color-mix(in oklab, var(--nf-color-scene-light) 28%, transparent), transparent 62%),
     linear-gradient(var(--nf-color-scene-sky), color-mix(in oklab, var(--nf-color-scene-earth), var(--nf-color-surface-fill) 35%));
-  color: var(--nf-color-on-surface);
+  /* the letters of the demo's own ground (its theme × mode; the page's letters were dark on the night sea) */
+  color: var(--nf-color-surface-on-fill);
 }
 .demo-index__scene {
   position: relative;

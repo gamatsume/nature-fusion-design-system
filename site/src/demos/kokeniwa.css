@@ -151,7 +151,14 @@
 
 /* デモ一覧へ: at the end of the status row (and the motion pause in dark mode); the floating link of the shell is not shown */
 .demo:has(.kokeniwa) .demo-back { display: none; }
-/* the status row: pc = the sync and the saved order (no panel says them) and デモ一覧へ; below pc a summary of the
+/* the top row on this page's own ground (no brighter panel above the header) */
+.demo:has(.kokeniwa) > .demo-bar { background: var(--nf-color-surface-container-low-fill); }
+/* 768–1023: the top row right of the rail (the rail runs from the top of the screen), its ‹ on the column of the
+   headings and panels */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .demo:has(.kokeniwa) > .demo-bar { margin-inline-start: var(--nf-nav-rail-compact-width); }
+}
+/* the status row: pc = the sync (no panel says it) and デモ一覧へ; below pc a summary of the
    panels (デモ一覧へ in the shell's top row); below 375px without the feed (one line) */
 @media (max-width: 1023px) { .kokeniwa :is(.kk-status--pc, .nf-status-bar__end) { display: none; } }
 @media (min-width: 1024px) { .kokeniwa .kk-status--sp { display: none; } }

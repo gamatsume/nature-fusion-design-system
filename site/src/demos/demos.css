@@ -80,12 +80,10 @@
   padding-block: var(--nf-space-component-s);
   padding-inline: var(--nf-grid-margin);
   border-bottom: 1px solid var(--nf-color-outline-variant);
-  /* a row outside the site: a ground clearly apart from the header's (Ocean: the dark sea's low container is apart already) */
-  background: var(--nf-color-surface-container-high-fill);
+  /* a row outside the site, quiet: the page's own ground (no panel brighter than the header, in light and dark), set
+     apart from the header by its rule and the space below it; muted letters (on-surface-variant: AA on the ground) */
+  background: var(--nf-color-surface-fill);
 }
-.demo[data-demo='ocean'] > .demo-bar { background: var(--nf-color-surface-container-low-fill); }
-/* the controls' muted color is for the page's ground: on the bar's own ground, its own letters (AA) */
-.demo:not([data-demo='ocean']) > .demo-bar .nf-button { color: var(--nf-color-surface-container-high-on-fill); }
 /* the shell's own controls, quieter than the page's: no frame, the muted color. Their ink on the lines of the header:
    no padding on the outer side, the box out by its 1px frame and the empty side of the mark only (the focus ring
    stays on the screen).

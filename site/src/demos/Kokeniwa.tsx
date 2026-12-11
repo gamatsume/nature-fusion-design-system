@@ -825,13 +825,10 @@ export default function Kokeniwa() {
                 </span>
               }
             >
-              {/* pc: what no panel says (the sync, the saved order); below pc a summary of the panels in one line
+              {/* pc: what no panel says (the sync; the saved order is in the note at the end); below pc a summary of the panels in one line
                   (below 375px without the feed). Every item with its dot. Which: kokeniwa.css (no switch after the first paint) */}
               <StatusItem className="kk-status--pc" label="同期" tone={sync === 'failed' ? 'warning' : 'success'}>
                 {sync === 'now' ? '今' : sync === 'failed' ? 'できなかった（昨日 21:40 まで）' : '昨日 21:40'}
-              </StatusItem>
-              <StatusItem className="kk-status--pc" label="並び順" tone={editing ? 'neutral' : 'success'}>
-                {editing ? '並び替え中' : 'このブラウザに保存'}
               </StatusItem>
               <StatusItem className="kk-status--sp kk-status--wide" label="フィード" tone={sync === 'failed' ? 'warning' : 'success'}>
                 {sync === 'now' ? '今更新' : sync === 'failed' ? '更新できず' : '昨日 21:40'}
