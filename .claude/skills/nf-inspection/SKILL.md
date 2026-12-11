@@ -78,7 +78,7 @@ r.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, sample: 
 | タッチの hover | 375・タッチで押した後に hover の色が残る（`@media (hover: hover)` の外の `:hover`） |
 | 拡大・強制カラー | 200% 拡大で切れない。`forced-colors: active` で境界とフォーカスが残る |
 | Theme の差 | Moss の密度・Ocean の dark だけで崩れる |
-| SP の整列 | 375 で、続けて並ぶ表・リスト・カードの左端と値の列がそろう（縦積みの表はラベルの列の幅が表ごとに変わらない）。`check:sp-align` で拾えない形は `getBoundingClientRect` で測る |
+| 整列 | 375・1280 で、続けて並ぶ見出し・本文・表・リスト・カードの左端と値の列がそろう（縦積みの表はラベルの列の幅が表ごとに変わらない）。`check:align` を通し、拾えない形は `getBoundingClientRect` で測る。外れてよいのは THEME_STRUCTURE.md の「整列」で宣言した部品（`data-nf-offgrid`）だけ |
 | 飾りか説明か | 英語と日本語、見出しと説明が同じことを重ねて言っていない。文字ごとに役割（説明か飾り）が言える（nf-art-direction の「文字の役割」） |
 
 ## 判定
