@@ -2,18 +2,23 @@
 //
 //   Pages:      the pages of site/src/nav.ts + the standalone routes of check-pages.mjs, served from site-dist
 //               (npm run site:build first, or SITE_DIST=<dir>) by the server of scripts/site-browser.mjs.
-//   Conditions: widths 375 and 1280 (height 900). Theme base (light) on every page; each Theme's page
-//               (/themes/<theme>) also in that Theme (its first mode). A demo applies its own Theme (DemoShell).
+//   Conditions: widths 375 (opened as a touch phone: mobile + touch emulation, so `pointer: coarse` matches) and 1280
+//               (height 900). Theme base (light) on every page; each Theme's page (/themes/<theme>) also in that Theme
+//               (its first mode). A demo applies its own Theme (DemoShell).
 //   Measure:
-//     1. Blocks in one column: in one parent, two blocks in a row of the flow (headings, text, lists, tables, cards,
-//        frames: any visible box that is not inline, not out of the flow, the second under the first) whose left
-//        edges differ by 2px or more. Not counted: two blocks both centred in the parent (a centred column), parents
-//        that lay their children out in columns (grid with more than one track, wrapping flex rows).
+//     1. Blocks of one parent (headings, text, lists, tables, cards, frames: any visible box that is not inline and
+//        not out of the flow), the second under the first, whose left edges differ by 2px or more.
+//        - A display: contents wrapper is seen through: its children are compared as children of the parent.
+//        - A grid with several columns: children that start in the same column track are compared.
+//        - Not counted: two blocks both centred in the parent, or one set in the centre on its own (justify-self /
+//          align-self: center); two blocks whose right edges line up in a parent that
+//          aligns to the right (flex-end / end / right); parents that wrap a flex row; the second axis of an offset
+//          layout ([data-axis="offset"]) and Prose bleed ([data-bleed], .nf-bleed), which sit on grid lines.
 //     2. Stacked tables (.doc-table[data-stack] with a label column, below 1024px): the left edge of the value column
 //        differs by 2px or more between the tables of one page.
 //   Off grid:   an element with the attribute data-nf-offgrid, and everything inside it, is not counted (a component
-//               that leaves the grid on purpose declares it: THEME_STRUCTURE.md).
-//   Verdict:    any finding fails.
+//               that leaves the grid on purpose declares it: THEME_STRUCTURE.md「整列」).
+//   Verdict:    any finding fails. The parents not counted are totalled by reason.
 //
 // Output: page, width, Theme, element (selector, under its parent) and the difference in px.
 // Chrome: CHROME_PATH, else the usual install paths. Exits 1 on a failure or when Chrome is missing.
@@ -37,6 +42,7 @@ const measure = `(async () => {
   await Promise.race([Promise.all(document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => null))), new Promise((r) => setTimeout(r, 3000))]);
   const TOL = ${TOLERANCE};
   const out = [];
+  const skipped = { offgrid: 0, 'wrapping flex row': 0, 'offset axis / bleed': 0, centred: 0, 'right-aligned': 0 };
   const name = (el) => {
     const parts = [];
     for (let e = el, i = 0; e && e !== document.body && i < 3; e = e.parentElement, i++) {
@@ -50,41 +56,68 @@ const measure = `(async () => {
     return parts.join(' > ');
   };
   const offgrid = (el) => !!el.closest('[data-nf-offgrid]');
-  const INLINE = /^inline|^contents$|^none$|^table-(row|cell|column|caption)|^ruby/;
+  const onLine = (el) => !!el.closest('[data-axis="offset"], [data-bleed], .nf-bleed');
+  const INLINE = /^inline|^none$|^table-(row|cell|column|caption)|^ruby/;
+  const px = (v) => parseFloat(v) || 0;
 
-  // 1. blocks in one column
+  // the blocks of a parent, seeing through display: contents wrappers
+  const blocksOf = (parent) => {
+    const list = [];
+    const walk = (node) => {
+      for (const el of node.children) {
+        if (el.hasAttribute('data-nf-offgrid')) { list.push(null); continue; }
+        const cs = getComputedStyle(el);
+        if (cs.display === 'contents') { walk(el); continue; }
+        if (INLINE.test(cs.display) || cs.position === 'absolute' || cs.position === 'fixed' || cs.float !== 'none' || cs.visibility === 'hidden') continue;
+        if (/^(SCRIPT|STYLE|TEMPLATE|svg|BR)$/i.test(el.tagName)) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width <= 1 || r.height <= 1) continue;
+        list.push({ el, r });
+      }
+    };
+    walk(parent);
+    return list;
+  };
+
   for (const parent of document.body.querySelectorAll('*')) {
-    if (parent.childElementCount < 2 || offgrid(parent)) continue;
+    if (parent.childElementCount < 1) continue;
     const ps = getComputedStyle(parent);
-    if (ps.display === 'none' || ps.display === 'contents') continue;
-    if (/grid/.test(ps.display) && ps.gridTemplateColumns.trim().split(/\\s+/).length > 1) continue;
-    if (/flex/.test(ps.display) && ps.flexDirection.startsWith('row') && ps.flexWrap !== 'nowrap') continue;
+    if (ps.display === 'none' || ps.display === 'contents' || INLINE.test(ps.display)) continue;
+    const blocks = blocksOf(parent);
+    if (blocks.filter(Boolean).length < 2) continue;
+    if (offgrid(parent)) { skipped.offgrid++; continue; }
+    if (/flex/.test(ps.display) && ps.flexDirection.startsWith('row') && ps.flexWrap !== 'nowrap') { skipped['wrapping flex row']++; continue; }
+    if (onLine(parent)) { skipped['offset axis / bleed']++; continue; }
     const pr = parent.getBoundingClientRect();
-    const padL = parseFloat(ps.paddingLeft) + parseFloat(ps.borderLeftWidth), padR = parseFloat(ps.paddingRight) + parseFloat(ps.borderRightWidth);
-    const inner = { left: pr.left + padL, right: pr.right - padR };
-    const blocks = [];
-    for (const el of parent.children) {
-      if (el.hasAttribute('data-nf-offgrid')) { blocks.push(null); continue; }
-      const cs = getComputedStyle(el);
-      if (INLINE.test(cs.display) || cs.position === 'absolute' || cs.position === 'fixed' || cs.float !== 'none' || cs.visibility === 'hidden') continue;
-      if (/^(SCRIPT|STYLE|TEMPLATE|svg|BR)$/.test(el.tagName)) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width <= 1 || r.height <= 1) continue;
-      blocks.push({ el, r });
-    }
-    for (let i = 1; i < blocks.length; i++) {
-      const a = blocks[i - 1], b = blocks[i];
-      if (!a || !b) continue;
-      if (b.r.top < a.r.bottom - 1) continue; // not one under the other
+    const inner = { left: pr.left + px(ps.paddingLeft) + px(ps.borderLeftWidth), right: pr.right - px(ps.paddingRight) - px(ps.borderRightWidth) };
+    // a grid with several columns: the track each block starts in (same track = compared)
+    const tracks = /grid/.test(ps.display) ? ps.gridTemplateColumns.trim().split(/\\s+/).filter((t) => !/^\\[|\\]$/.test(t)).map(px) : [0];
+    const gap = px(ps.columnGap);
+    const starts = [];
+    tracks.reduce((x, w) => { starts.push(x); return x + w + gap; }, inner.left);
+    const trackOf = (r) => tracks.length < 2 ? 0 : starts.reduce((best, x, i) => (r.left >= x - TOL ? i : best), 0);
+    const toRight = /end|right/.test(ps.alignItems + ps.justifyItems + ps.textAlign) && !/start|left/.test(ps.textAlign + ps.alignItems);
+    const centred = (r) => Math.abs((r.left - inner.left) - (inner.right - r.right)) < TOL;
+    const last = new Map();
+    for (const b of blocks) {
+      if (!b) { last.clear(); continue; }
+      const t = trackOf(b.r);
+      const a = last.get(t);
+      last.set(t, b);
+      if (!a || b.r.top < a.r.bottom - 1) continue; // not one under the other
       const d = Math.abs(b.r.left - a.r.left);
       if (d < TOL) continue;
-      const centred = (r) => Math.abs((r.left - inner.left) - (inner.right - r.right)) < TOL;
-      if (centred(a.r) && centred(b.r)) continue;
+      if (onLine(a.el) || onLine(b.el)) { skipped['offset axis / bleed']++; continue; }
+      if (centred(a.r) && centred(b.r)) { skipped.centred++; continue; }
+      // a block set in the centre on its own (justify-self / align-self: center), e.g. a caption under two items
+      const selfCentred = (x) => centred(x.r) && /center/.test(getComputedStyle(x.el).justifySelf + ' ' + getComputedStyle(x.el).alignSelf);
+      if (selfCentred(a) || selfCentred(b)) { skipped.centred++; continue; }
+      if (toRight && Math.abs(b.r.right - a.r.right) < TOL) { skipped['right-aligned']++; continue; }
       out.push({ el: name(b.el) + '  (after ' + name(a.el) + ')', d: Math.round(d * 10) / 10 });
     }
   }
 
-  // 2. stacked tables: the value column's left edge, per table
+  // stacked tables: the value column's left edge, per table
   const tables = [];
   for (const table of document.querySelectorAll('table.doc-table[data-stack]')) {
     if (offgrid(table)) continue;
@@ -101,36 +134,43 @@ const measure = `(async () => {
       if (d >= TOL) out.push({ el: 'stacked table values: ' + name(t.table) + ' (vs the first stacked table)', d: Math.round(d * 10) / 10 });
     }
   }
-  return out;
+  return { out, skipped };
 })()`;
 
 const site = await startSite('check:align');
 const failures = [];
+const skipped = {};
 let states = 0;
 const started = Date.now();
 try {
   await pool(site, runs, TABS, { width: WIDTHS[0], height: HEIGHT }, async ({ path, theme, mode }, page) => {
-    await page.resize(WIDTHS[0], HEIGHT);
-    const shown = await page.load(path, theme, mode);
-    if (!shown.ok) {
-      failures.push({ path, theme, width: '-', el: `(${shown.reason})`, d: '-' });
-      return;
-    }
     for (const width of WIDTHS) {
-      await page.resize(width, HEIGHT);
+      // 375: a touch phone (mobile metrics + touch: pointer coarse); opened again at each width
+      const phone = width < 768;
+      await page.send('Emulation.setDeviceMetricsOverride', { width, height: HEIGHT, deviceScaleFactor: 1, mobile: phone });
+      await page.send('Emulation.setTouchEmulationEnabled', phone ? { enabled: true, maxTouchPoints: 5 } : { enabled: false });
+      const shown = await page.load(path, theme, mode);
+      if (!shown.ok) {
+        failures.push({ path, theme, width, el: `(${shown.reason})`, d: '-' });
+        continue;
+      }
+      if (phone && !(await page.eval("matchMedia('(pointer: coarse)').matches"))) throw new Error('touch emulation did not give (pointer: coarse)');
       states++;
-      for (const f of await page.eval(measure)) failures.push({ path, theme: shown.theme, width, ...f });
+      const r = await page.eval(measure);
+      for (const [k, n] of Object.entries(r.skipped)) skipped[k] = (skipped[k] ?? 0) + n;
+      for (const f of r.out) failures.push({ path, theme: shown.theme, width, ...f });
     }
   });
 } finally {
   await site.close();
 }
 
+const notCounted = Object.entries(skipped).map(([k, n]) => `${k} ${n}`).join(', ');
 failures.sort((a, b) => a.path.localeCompare(b.path) || String(a.width).localeCompare(String(b.width)) || a.theme.localeCompare(b.theme));
 for (const f of failures) console.error(`FAIL ${f.path}  ${f.width}px  ${f.theme}  ${f.el}  ${f.d}px`);
 const secs = ((Date.now() - started) / 1000).toFixed(1);
 if (failures.length) {
-  console.error(`\ncheck:align: ${failures.length} finding(s) in ${states} states (${new Set(failures.map((f) => f.path)).size} page(s); ${secs}s)`);
+  console.error(`\ncheck:align: ${failures.length} finding(s) in ${states} states (${new Set(failures.map((f) => f.path)).size} page(s); not counted: ${notCounted}; ${secs}s)`);
   process.exit(1);
 }
-console.log(`check:align: ${states} states, left edges line up (${paths.length} pages in base + the Theme pages; widths ${WIDTHS.join(' / ')}; ${secs}s)`);
+console.log(`check:align: ${states} states, left edges line up (${paths.length} pages in base + the Theme pages; widths ${WIDTHS.join(' / ')}; not counted: ${notCounted}; ${secs}s)`);

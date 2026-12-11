@@ -550,14 +550,18 @@
   /* a chosen effect's heading lands under the sticky stage, not behind it */
   .pg-panel, .pg-panel .pg-heading { scroll-margin-top: calc(var(--site-header-h) + var(--pg-stage-sticky-sp) + var(--nf-space-s)); }
 }
-/* the fold button's mark (first visit, Playground.tsx foldHint): the accent edge and a ring that widens and fades, three times */
+/* the fold button's mark (first visit, Playground.tsx foldHint). The stage behind it may be dark or light (its backdrop), so the
+   mark is two rings: the page's surface, then the accent; one of the two always stands out from the stage.
+   The rings widen and fade three times, under 5s in every Theme (each at most 1.6s: 2.2.2), then stay still */
 .pg-workbench__stage .pg-stage-toggle[data-hint].nf-button[data-variant='secondary'] {
+  --pg-hint-ring: 0 0 0 2px var(--site-surface), 0 0 0 4px var(--nf-color-primary-fill);
   border-color: var(--nf-color-primary-fill);
-  animation: pg-fold-hint calc(var(--nf-motion-swell-duration) * 5) var(--nf-motion-swell-easing) 3;
+  box-shadow: var(--pg-hint-ring);
+  animation: pg-fold-hint min(calc(var(--nf-motion-swell-duration) * 5), 1600ms) var(--nf-motion-swell-easing) 3;
 }
 @keyframes pg-fold-hint {
-  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--nf-color-primary-fill) 48%, transparent); }
-  to { box-shadow: 0 0 0 var(--nf-space-3xs) transparent; }
+  from { box-shadow: var(--pg-hint-ring), 0 0 0 4px color-mix(in srgb, var(--site-surface) 72%, transparent); }
+  to { box-shadow: var(--pg-hint-ring), 0 0 0 var(--nf-space-xs) transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pg-workbench__stage .pg-stage-toggle[data-hint].nf-button[data-variant='secondary'] { animation: none; }

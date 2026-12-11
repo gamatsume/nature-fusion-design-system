@@ -17,7 +17,7 @@
 @media (min-width: 1024px) {
   .site-search__trigger {
     --site-search-pull: min(var(--nf-space-s), calc(var(--nf-size-control-s) * 10 / 9));
-    width: 36px; height: 36px; margin-inline-start: calc(4px - var(--site-search-pull));
+    min-width: 36px; min-height: 36px; padding: var(--site-icon-pad); margin-inline-start: calc(4px - var(--site-search-pull));
     border: 0;
   }
 }
@@ -33,7 +33,9 @@
    The menu button's pull cancels the header gap (site.css .site-header: space-s; 320–359: space-component-l) down to space-component-s. */
 @media (max-width: 1023px) {
   .site-search__trigger {
-    width: 44px; height: 44px; margin-left: auto;
+    /* the menu button's size (site.css --site-header-control; body-sm as the button's text), square */
+    font-size: var(--nf-typescale-body-sm-size);
+    min-width: var(--site-header-control); min-height: var(--site-header-control); padding: var(--site-icon-pad); margin-left: auto;
     border: var(--nf-size-line-surface) solid var(--site-border); border-radius: var(--nf-shape-menu-button);
     /* no line (Mist): a ground one step darker instead. The fill is sized by the line: 1px line = 0 wide (none), 0 = full */
     background-image: linear-gradient(var(--nf-color-surface-container-fill) 0 0); background-repeat: no-repeat;
@@ -41,7 +43,7 @@
   }
   .site-header__brand ~ .site-menu-button {
     --site-search-pull: min(var(--nf-space-s), calc(var(--nf-size-control-s) * 10 / 9));
-    display: inline-flex; align-items: center; min-height: 44px;
+    display: inline-flex; align-items: center; min-height: var(--site-header-control);
     margin-left: calc(var(--nf-space-component-s) - var(--site-search-pull));
   }
 }

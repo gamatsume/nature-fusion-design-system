@@ -232,7 +232,7 @@ export function Layout() {
               onClick={() => setMenuOpen((o) => !o)}
             >
               {/* large text on a narrow screen: the icon only (site.css), the label stays the button's name */}
-              {menuOpen ? <CloseIcon size={20} className="site-menu-button__icon" /> : <MenuIcon size={20} className="site-menu-button__icon" />}
+              {menuOpen ? <CloseIcon size={20} className="site-menu-button__icon site-header-icon" /> : <MenuIcon size={20} className="site-menu-button__icon site-header-icon" />}
               <span className="site-menu-button__label">{menuOpen ? '閉じる' : 'メニュー'}</span>
             </button>
             <nav ref={navRef} id="site-nav" className="site-sections" data-open={menuOpen} aria-label="セクション">

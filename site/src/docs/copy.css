@@ -41,7 +41,7 @@
 .doc-preview .doc-code { --doc-code-margin: 0px; }
 .doc-code::after {
   content: ''; position: absolute; inset-block: var(--doc-code-margin); inset-inline-end: var(--doc-code-gutter);
-  width: var(--nf-space-l); pointer-events: none; opacity: 0;
+  width: 2.5rem; pointer-events: none; opacity: 0;
   background: linear-gradient(to right, transparent, var(--site-code-bg));
   transition: opacity var(--nf-motion-surface-duration) var(--nf-motion-surface-easing);
 }
