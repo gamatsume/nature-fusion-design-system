@@ -125,6 +125,13 @@
 - Header のドロワーで、Tab がドロワーの外へ出ないことを確かめた（H-HDR-01）
 - `nav.ts` の Section の `description`（使われていなかった）を消した
 
+- 足さないと決めたもの（依頼6。要る場面が出たら足す）
+  - DeepWater・`webglField` を catalog・Playground に載せる（写真の URL の型が要る）
+  - Utakata `fit="width"` の JavaScript なしの幅合わせ（いまは `--nf-utakata-fit-compact-size` で読める）
+  - Footer の `logoVisibility="hidden"` を moss・mist に広げる（いまは standard・ocean だけ）
+  - photo の光の筋の位置の prop（`beam`）、Header ocean の全画面メニューの `linkHover`・`bubble`
+  - Hero の高さの選択肢（Whale Song の下層ページは、デモの側で `--nf-hero-ocean-height` を下げた）
+
 ### 移動
 - `webglField`・`useWebglField` を playground から `src/effects` へ移し、export した（[webglField](/effects/webgl-field)）。中身は同じ（上の修正を除く）で、サイトのトップの KV（bubble-net）の見た目は変わらない
 
