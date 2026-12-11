@@ -1,5 +1,5 @@
 'use client';
-import type { ReactElement, ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { Button } from '../Button';
 import { CloseIcon } from '../../icons';
@@ -32,6 +32,7 @@ export const DialogClose = BaseDialog.Close;
 /** Modal dialog. Focus is trapped while open; Esc and the close button dismiss it. */
 export function Dialog({ trigger, title, description, children, footer, size = 'm', open, defaultOpen, onOpenChange, onOpenChangeComplete }: DialogProps) {
   const { anchor, read, portalProps } = usePortalScope(open);
+  const titleId = useId();
   return (
     <BaseDialog.Root
       open={open}
@@ -47,9 +48,9 @@ export function Dialog({ trigger, title, description, children, footer, size = '
       <BaseDialog.Portal {...portalProps}>
         <BaseDialog.Backdrop className="nf-dialog__backdrop" data-size={size} />
         <BaseDialog.Popup className="nf-dialog__popup" data-size={size}>
-          <BaseDialog.Title className="nf-dialog__title">{title}</BaseDialog.Title>
+          <BaseDialog.Title id={titleId} className="nf-dialog__title">{title}</BaseDialog.Title>
           {description && <BaseDialog.Description className="nf-dialog__description">{description}</BaseDialog.Description>}
-          {children && <div className="nf-dialog__body">{children}</div>}
+          {children && <DialogBody labelledBy={titleId}>{children}</DialogBody>}
           <div className="nf-dialog__footer" {...{ [TOAST_AVOID_ATTRIBUTE]: 'band' }}>
             {footer ?? <BaseDialog.Close render={<Button variant="secondary" />}>閉じる</BaseDialog.Close>}
           </div>
@@ -59,5 +60,29 @@ export function Dialog({ trigger, title, description, children, footer, size = '
         </BaseDialog.Popup>
       </BaseDialog.Portal>
     </BaseDialog.Root>
+  );
+}
+
+/**
+ * The body. When its content scrolls, it is a focusable region named by the title, so the keyboard can scroll it
+ * (WCAG 2.1.1; axe scrollable-region-focusable). Otherwise a plain block.
+ */
+function DialogBody({ labelledBy, children }: { labelledBy: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => setScrolls(el.scrollHeight > el.clientHeight + 1);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    for (const c of el.children) ro.observe(c);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="nf-dialog__body" {...(scrolls ? { tabIndex: 0, role: 'region', 'aria-labelledby': labelledBy } : null)}>
+      {children}
+    </div>
   );
 }

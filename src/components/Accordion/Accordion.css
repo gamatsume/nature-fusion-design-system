@@ -12,10 +12,13 @@
 :root:has(.nf-header, .nf-app-header[data-sticky]) .nf-accordion__item { scroll-margin-top: 0; }
 .nf-accordion__header { margin: 0; }
 .nf-accordion__trigger {
-  box-sizing: border-box; width: 100%; min-height: var(--nf-accordion-height);
+  /* no surface or frame: the text sits on the column of the text around it. The inline padding stays (the hover
+     surface and the focus ring clear the text); the same negative margin moves only the text back onto the column */
+  box-sizing: border-box; width: calc(100% + 2 * var(--nf-space-component-s)); min-height: var(--nf-accordion-height);
+  margin-inline: calc(-1 * var(--nf-space-component-s));
   display: flex; align-items: center; justify-content: space-between; gap: var(--nf-space-component-l);
   padding: var(--nf-space-component-l) var(--nf-space-component-s);
-  border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
+  border: 0; border-radius: var(--nf-shape-corner-s); background: none; color: inherit; text-align: left; cursor: pointer;
   font: inherit;
   font-size: var(--nf-typescale-label-lg-size);
   line-height: var(--nf-typescale-label-lg-line-height);
@@ -31,6 +34,8 @@
 .nf-accordion__icon { flex-shrink: 0; transition: transform var(--nf-motion-current-duration) var(--nf-motion-current-easing); }
 .nf-accordion__trigger[data-panel-open] .nf-accordion__icon { transform: rotate(180deg); }
 .nf-accordion__panel {
+  /* as wide as the trigger (room for focus rings inside), the text on the column */
+  margin-inline: calc(-1 * var(--nf-space-component-s));
   height: var(--accordion-panel-height); overflow: hidden;
   transition: height var(--nf-motion-current-duration) var(--nf-motion-current-easing);
 }

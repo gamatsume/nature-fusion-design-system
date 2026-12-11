@@ -3,91 +3,82 @@ principles: [1, 2]
 from: [/styles/motion, /styles/color, /styles/light]
 ---
 import { PageHeader } from '../../docs';
+import { EffectList, HashTabs, PanelHeading, SubHeading } from '../../docs/effectsOverview';
+import { TabsPanel } from '@nf/components/Tabs';
+import { Accordion, AccordionItem } from '@nf/components/Accordion';
 
-<PageHeader title="Effects" status="beta" lead="自然の動きを足す装飾の層。" />
+<PageHeader title="Effects" status="beta" lead="背景に自然の動きを足す飾り。" />
 
-## 原則
+Effect を消しても、ページの内容と操作は変わらない。
 
-- Effect は2層：機能のプリミティブと、[観察した現象](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)の名前を付けた表現。
-- Effect は装飾。状態の意味を持たせず、消してもページの意味と操作は変わらない。
-- 色・Motion・光はトークンと[同じ名前](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)で受け取る。
+- [一覧](#一覧)：どれを使うか選ぶ
+- [使う前の決まり](#使う前の決まり)：置く前に守ること
+- [実装（エンジニア向け）](#実装-エンジニア向け)：組み込む
 
-## 構成
+## 一覧
 
-<div className="doc-tables">
+このページの見本は例外で、スマホでも出している。
 
-| 層 | 定義 | 例 |
-|---|---|---|
-| プリミティブ | 機能。値を CSS 変数・Canvas に出す | [pointerFollow](/effects/pointer-follow)・[particleField](/effects/particle-field)・[pointerRipple](/effects/pointer-ripple)・[ambientTimer](/effects/ambient-timer)・[displacementField](/effects/displacement-field)・[webglField](/effects/webgl-field) |
-| 名前付き Effect | プリミティブ＋表現。自然の名前 | [Noctiluca（夜光虫）](/effects/noctiluca)・[Komorebi（木漏れ日）](/effects/komorebi)・[Inazuma（稲妻）](/effects/inazuma)・[Yuki（雪）](/effects/yuki)・[Shigure（時雨）](/effects/shigure)・[Hotaru（蛍）](/effects/hotaru)・[Hanafubuki（花吹雪）](/effects/hanafubuki)・[Kagerou（陽炎）](/effects/kagerou)・[DeepWater（深い水）](/effects/deep-water) |
+### Theme ごとの Effect
 
-| 名前付き Effect | プリミティブ | 既定の Theme |
-|---|---|---|
-| `Noctiluca` | `pointerFollow` | ocean |
-| `Komorebi` | `pointerFollow` | base |
-| `Inazuma` | `particleField`・`ambientTimer`・`pointerFollow`・`pointerRipple` | — |
-| `Yuki` | `particleField`・`pointerFollow` | — |
-| `Shigure` | `particleField`・`pointerRipple`・`ambientTimer` | — |
-| `Hotaru` | `particleField`・`pointerFollow` | moss（dark） |
-| `Hanafubuki` | `particleField`・`pointerFollow` | — |
-| `Kagerou` | `displacementField` | — |
-| `DeepWater` | `webglField` | —（Ocean 向け） |
+その Theme を選ぶと、最初から付く。
 
-</div>
+<EffectList standard label="Theme ごとの Effect" />
 
-## 使い方
+### どの Theme にも置ける Effect
+
+<EffectList label="どの Theme にも置ける Effect" />
+
+## 使う前の決まり
+
+- Effect に意味を持たせない。状態・お知らせ・操作の手がかりは Effect の外で示す。
+- Effect を置くページに [Motion Pause Toggle](/components/motion-pause-toggle) を置く。
+- このボタンで止めたとき・端末の「動きを減らす」設定のとき・スマホとタブレットでは、Effect は出ない。深い水だけは止まった1枚を出す。
+- 本文の文字のコントラストは 4.5:1 以上を保つ。
+- 点滅は1秒に3回まで。
+
+## 実装（エンジニア向け）
+
+どの Effect も[観察した現象](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)から作り、色・動き・光はトークンと[同じ名前](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)で受け取る。
+
+<HashTabs
+  label="実装の項目"
+  items={[
+    { value: 'usage', label: '使い方', ids: ['使い方', 'パラメータ'] },
+    { value: 'mechanism', label: '仕組み', ids: ['仕組み'] },
+    { value: 'add', label: '新しい Effect を作る', ids: ['追加', 'effect-の追加'] },
+  ]}
+>
+<TabsPanel value="usage" keepMounted inset={false}>
+
+<PanelHeading id="使い方">使い方</PanelHeading>
+
+<SubHeading>置き方</SubHeading>
 
 ```tsx
 import { Hero } from '@nature-fusion/design-system';
-import { ThemeEffect } from '@nature-fusion/design-system/effects';
+import { ThemeEffect, Yuki } from '@nature-fusion/design-system/effects';
 
+// 今の Theme の標準の Effect
 <Hero title="…" effect={<ThemeEffect />} />
+
+// Effect を選んで置く
+<Hero title="…" effect={<Yuki />} />
 ```
 
-<div className="doc-tables">
+エントリ = `@nature-fusion/design-system/effects`。CSS は `styles.css` に含む。
+
+<SubHeading>API</SubHeading>
 
 | API | 定義 |
 |---|---|
-| `<ThemeEffect />` | 現在の Theme の既定 Effect（値 = `effectProps`）。なし・`effectModes` 外の Mode では何も出さない |
+| `<ThemeEffect />` | 今の Theme の標準の Effect を、Theme が決めた値（`effectProps`）で出す。Theme に Effect がないとき・Effect を出さない Mode（`effectModes` にない Mode）では何も出さない |
 | `useThemeEffect()` | `{ name, Component, props }` または `undefined` |
 | `effects` | 名前 → コンポーネント |
 | `effectCatalog` | 全 Effect の定義（`defineEffect`）。表示順 |
 | `getEffectDefinition(name)` | 定義 1 件、または `undefined` |
 
-</div>
-
-| エントリ | CSS |
-|---|---|
-| `@nature-fusion/design-system/effects` | `styles.css` に含む |
-
-## 共通ルール
-
-| 項目 | ルール |
-|---|---|
-| 無効 | `prefers-reduced-motion: reduce`・`pointer: coarse`（タッチ端末）・`<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)）。止め方はどれも同じ |
-| 一時停止（WCAG 2.2.2） | Effect を置くページに Motion Pause Toggle を置く |
-| 読み上げ | `aria-hidden="true"` |
-| 操作 | `pointer-events: none` |
-| 重なり | 本文の後ろ（Hero の `effect` の層） |
-| 明るさ | Hero 内では本文の列で 15% に弱める。本文のコントラスト 4.5:1 以上を保つ |
-| 停止 | 止まっているときと画面外では描画しない |
-| 動き | Motion トークンの duration で追従の遅れ・寿命を決める |
-| 色 | セマンティックカラーのロール名で指定（`effectColorRoles`）。生の色は受け取らない。変換は[色の決まり](#色の決まり)の範囲 |
-| 光 | 光を描く Effect は、向き・強さを `--nf-light-angle`・`--nf-light-intensity` から受け取る（[Light](/styles/light#向き)） |
-| 光 | 点滅は1秒に3回まで（WCAG 2.3.1） |
-| 見本 | `demo` = 仮のポインタが動く。`still` = 静止した1フレーム（動きを減らす設定でも表示） |
-| コントラストの計算 | 各層の最大の不透明度を重ねた色で計算。半径 3px 未満の点は数えない |
-| 例外 | `allowTouch`・`allowReducedMotion` で無効を解除。使う場所 = [Playground](/playground)・ドキュメントの見本・止めずに見せる場面（Footer の stage）。一時停止は解除しない |
-| catalog の外 | [DeepWater](/effects/deep-water) は catalog の外。`check:effects` の代わりに、上の文字のコントラストを静止の1フレームの画素で測る |
-
-### 色の決まり
-
-| 変換 | 範囲 |
-|---|---|
-| 明るさ | ロールの色 × 係数（暗く・明るく） |
-| 彩度 | ロールの色の彩度 × 3 まで。明るさ（輝度）は保つ（`saturate(rgb, k)`） |
-
-## パラメータ
+<SubHeading id="パラメータ">パラメータ</SubHeading>
 
 各 Effect の Props = params スキーマ。[Playground](/playground) のコントロールはスキーマから作る。
 
@@ -98,7 +89,30 @@ import { ThemeEffect } from '@nature-fusion/design-system/effects';
 | `motion` | `MotionName` | Motion の選択 |
 | `boolean` | `boolean` | スイッチ |
 
-## Effect の追加
+</TabsPanel>
+<TabsPanel value="mechanism" keepMounted inset={false}>
+
+<PanelHeading id="仕組み">仕組み</PanelHeading>
+
+<SubHeading>仕組みと使う Effect</SubHeading>
+
+仕組み（primitive）= 値を CSS 変数・Canvas に出す機能。Effect = 仕組み ＋ 自然の名前を付けた見た目。
+
+| 仕組み | すること | 使う Effect |
+|---|---|---|
+| [pointerFollow](/effects/pointer-follow) | ポインタ位置を滑らかに追う | Noctiluca・Komorebi・Inazuma・Yuki・Hotaru・Hanafubuki |
+| [particleField](/effects/particle-field) | 粒の生成・更新・描画（Canvas） | Inazuma・Yuki・Shigure・Hotaru・Hanafubuki |
+| [pointerRipple](/effects/pointer-ripple) | 押された位置を知らせる | Inazuma・Shigure |
+| [ambientTimer](/effects/ambient-timer) | 不規則な間隔のイベント | Inazuma・Shigure |
+| [displacementField](/effects/displacement-field) | 描画を行ごとに波でずらす | Kagerou |
+| [webglField](/effects/webgl-field) | WebGL2 の Canvas・止め方・色の読み出し | DeepWater |
+
+</TabsPanel>
+<TabsPanel value="add" keepMounted inset={false}>
+
+<PanelHeading id="追加">新しい Effect を作る</PanelHeading>
+
+<SubHeading id="effect-の追加">手順</SubHeading>
 
 1. `src/effects/<Name>.tsx`：`defineParams` で params、`EffectProps<typeof params>` で Props、`defineEffect` で定義（名前・和名・ひとこと・プリセット・`contrast`・`bestMode`）
 2. 同じファイルで `ThemeEffects` に名前を足す（`declare module`）
@@ -115,3 +129,57 @@ export const yukiParams = defineParams({
 });
 export type YukiProps = EffectProps<typeof yukiParams>;
 ```
+
+</TabsPanel>
+</HashTabs>
+
+### 共通ルール
+
+<Accordion multiple defaultValue={['stop']}>
+<AccordionItem value="stop" headingLevel={4} title="止まる条件">
+
+| 項目 | ルール |
+|---|---|
+| 無効 | `prefers-reduced-motion: reduce`・`pointer: coarse`（タッチ端末）・`<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)）。止め方はどれも同じ |
+| 一時停止（WCAG 2.2.2） | Effect を置くページに Motion Pause Toggle を置く |
+| 停止 | 止まっているときと画面外では描画しない |
+| 例外 | `allowTouch`・`allowReducedMotion` で無効を解除。使う場所 = [Playground](/playground)・ドキュメントの見本・止めずに見せる場面（Footer の stage）。一時停止は解除しない |
+
+</AccordionItem>
+<AccordionItem value="place" headingLevel={4} title="置き方">
+
+| 項目 | ルール |
+|---|---|
+| 読み上げ | `aria-hidden="true"` |
+| 操作 | `pointer-events: none` |
+| 重なり | 本文の後ろ（Hero の `effect` の層） |
+| 明るさ | Hero 内では本文の列で 15% に弱める。本文のコントラスト 4.5:1 以上を保つ |
+
+</AccordionItem>
+<AccordionItem value="look" headingLevel={4} title="色・光・動き">
+
+| 項目 | ルール |
+|---|---|
+| 色 | セマンティックカラーのロール名で指定（`effectColorRoles`）。生の色は受け取らない。変換は[色の決まり](#色の決まり)の範囲 |
+| 光の向き | 光を描く Effect は、向き・強さを `--nf-light-angle`・`--nf-light-intensity` から受け取る（[Light](/styles/light#向き)） |
+| 点滅 | 1秒に3回まで（WCAG 2.3.1） |
+| 動き | Motion トークンの duration で追従の遅れ・寿命を決める |
+
+</AccordionItem>
+<AccordionItem value="check" headingLevel={4} title="見本と検査">
+
+| 項目 | ルール |
+|---|---|
+| 見本 | `demo` = 仮のポインタで動かす。`still` = 止まった1枚を出す（動きを減らす設定でも出る） |
+| コントラストの計算 | 各層の最大の不透明度を重ねた色で計算。半径 3px 未満の点は数えない |
+| DeepWater | `effectCatalog` に入れていない。`check:effects` の代わりに、上の文字のコントラストを止まった1枚の画素で測る（[DeepWater](/effects/deep-water)） |
+
+</AccordionItem>
+</Accordion>
+
+### 色の決まり
+
+色 = ロールの色（`effectColorRoles`）。変換は次の2つまで。
+
+- 明るさ：ロールの色 × 係数（暗く・明るく）
+- 彩度：ロールの色の彩度 × 3 まで。明るさ（輝度）は保つ（`saturate(rgb, k)`）

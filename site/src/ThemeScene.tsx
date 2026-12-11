@@ -3,10 +3,29 @@ import { NatureTheme } from '@nf/themes';
 import type { ThemeName } from '@nf/tokens';
 import { pointCloud } from '@nf/effects/intro';
 import './themeScene.css';
-import oceanPhoto from './assets/images/home/h03-ocean-1456.webp';
+import oceanPhoto960 from './assets/images/home/h03-ocean-960.webp';
+import oceanPhoto1456 from './assets/images/home/h03-ocean-1456.webp';
 
-/** Photo layer of each scene (H-01〜05). Themes without a photo yet keep the drawn scene only. */
-const scenePhotos: Partial<Record<ThemeName, string>> = { ocean: oceanPhoto };
+/** Photo layer of each scene (H-01〜05): the widths of one photo. Themes without a photo yet keep the drawn scene only. */
+const scenePhotos: Partial<Record<ThemeName, { src: string; srcSet: string }>> = {
+  ocean: { src: oceanPhoto1456, srcSet: `${oceanPhoto960} 960w, ${oceanPhoto1456} 1456w` },
+};
+/**
+ * The photo's width on screen (object-fit: cover). Home: the band at the top in portrait up to 1023 (the screen's width);
+ * otherwise the photo covers a screen-high scene, wider than the screen, so the largest. Card: the column (at most 960px).
+ */
+const photoSizes = {
+  priority: '(max-width: 1023px) and (orientation: portrait) 100vw, 1456px',
+  lazy: 'min(100vw, 960px)',
+};
+
+/** The Theme pages' card: what the scene shows (the scene itself is decorative). */
+const sceneCaptions: Record<ThemeName, string> = {
+  base: '差し込む光の筋（トークンで描いた図）',
+  ocean: '水面下のクジラ（写真）',
+  mist: '霧の中の石（トークンで描いた図）',
+  moss: '手前でぼけた葉（トークンで描いた図）',
+};
 
 /** Point clouds of each scene (seeded SVG mask tiles, as in the Effects). */
 const sceneClouds: Record<ThemeName, () => Record<string, string>> = {
@@ -39,19 +58,21 @@ export function ThemeScene({ theme, photoLoading = 'priority' }: {
   photoLoading?: 'priority' | 'lazy';
 }) {
   const style = useMemo(() => sceneClouds[theme]() as CSSProperties, [theme]);
+  const photo = scenePhotos[theme];
   return (
     <div className="theme-scene" data-scene={theme} aria-hidden="true" style={style}>
       <div className="theme-scene__sky" />
-      {scenePhotos[theme] && (
-        <div className="theme-scene__photo">
+      {photo && (
+        <picture className="theme-scene__photo">
+          <source type="image/webp" srcSet={photo.srcSet} sizes={photoSizes[photoLoading]} />
           <img
-            src={scenePhotos[theme]}
+            src={photo.src}
             alt=""
             decoding="async"
             loading={photoLoading === 'lazy' ? 'lazy' : undefined}
             fetchPriority={photoLoading === 'priority' ? 'high' : undefined}
           />
-        </div>
+        </picture>
       )}
       <div className="theme-scene__shade" />
       <div className="theme-scene__light">
@@ -63,12 +84,15 @@ export function ThemeScene({ theme, photoLoading = 'priority' }: {
   );
 }
 
-/** Theme pages: the scene of `theme` as a still card, in that theme's tokens. */
+/** Theme pages: the scene of `theme` as a still card, in that theme's tokens, with one line on what it shows. */
 // Mode follows the page (Ocean only: fixed to dark).
 export function ThemeSceneCard({ theme }: { theme: ThemeName }) {
   return (
-    <NatureTheme theme={theme} scope="element" className="theme-scene-card">
-      <ThemeScene theme={theme} photoLoading="lazy" />
-    </NatureTheme>
+    <figure className="theme-scene-figure">
+      <NatureTheme theme={theme} scope="element" className="theme-scene-card">
+        <ThemeScene theme={theme} photoLoading="lazy" />
+      </NatureTheme>
+      <figcaption className="theme-scene-figure__caption">{sceneCaptions[theme]}</figcaption>
+    </figure>
   );
 }
