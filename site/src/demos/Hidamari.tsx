@@ -97,12 +97,12 @@ const motions: { name: MotionName; ja: string; use: string }[] = [
 
 function Block({ id, title, lead, children }: { id: string; title: string; lead?: string; children: ReactNode }) {
   return (
-    <section className="hd-block nf-reveal" id={id} aria-labelledby={`${id}-title`}>
-      <div className="hd-block__head">
+    <section className="nf-grid hd-block nf-reveal" id={id} aria-labelledby={`${id}-title`}>
+      <div className="nf-col-span-pc-4 hd-block__head">
         <h3 className="hd-block__title" id={`${id}-title`}>{title}</h3>
         {lead && <p className="hd-block__lead">{lead}</p>}
       </div>
-      {children}
+      <div className="nf-col-span-pc-8">{children}</div>
     </section>
   );
 }
@@ -177,9 +177,16 @@ const origins = [
   { label: '飛騨（岐阜）', value: 'hida' },
 ];
 
-function Part({ name, path, wide, children }: { name: string; path: string; wide?: boolean; children: ReactNode }) {
+/** Columns of the page grid: one part a column (2 / 2 / 3 a row); wide = the full row below wide pc, full = at every width. */
+const partSpan = {
+  normal: 'nf-col-span-tablet-4 nf-col-span-pc-6 nf-col-span-wide-4',
+  wide: 'nf-col-span-tablet-8 nf-col-span-pc-12 nf-col-span-wide-4',
+  full: 'nf-col-span-full',
+};
+
+function Part({ name, path, wide, full, children }: { name: string; path: string; wide?: boolean; full?: boolean; children: ReactNode }) {
   return (
-    <li className="hd-part nf-reveal" data-wide={wide || undefined}>
+    <li className={`${partSpan[full ? 'full' : wide ? 'wide' : 'normal']} hd-part nf-reveal`} data-wide={wide || full || undefined}>
       <h3 className="hd-part__name">
         <Link render={<RouterLink to={path} />}>{name}</Link>
       </h3>
@@ -192,7 +199,7 @@ function PartsGallery() {
   const [kind, setKind] = useState<string[]>(['utsuwa']);
   const [wrapped, setWrapped] = useState(false);
   return (
-    <ul className="hd-parts">
+    <ul className="nf-grid hd-parts">
       <Part name="Button" path="/components/button">
         <div className="hd-row">
           <Button>包む</Button>
@@ -281,7 +288,7 @@ function PartsGallery() {
           </AccordionItem>
         </Accordion>
       </Part>
-      <Part name="Alert" path="/components/alert" wide>
+      <Part name="Alert" path="/components/alert" full>
         <Alert title="窯出しは土曜の午後">冷めるまで3日。窯の前は熱いので、近づかない。</Alert>
       </Part>
     </ul>
@@ -381,9 +388,9 @@ export default function Hidamari() {
             <AnchorNav items={toc} title="見本帖" label="見本帖の目次" className="hd-toc" />
             <div className="hd-sections">
               <Section id="observe" number="01" eyebrow="観察" title="見たものから、はじめる。">
-                <ol className="hd-observe">
+                <ol className="nf-grid hd-observe">
                   {observations.map((o, i) => (
-                    <li key={o.scene} className="hd-observe__item nf-reveal" style={{ '--hd-i': i } as CSSProperties}>
+                    <li key={o.scene} className="nf-col-span-tablet-4 nf-col-span-pc-6 nf-col-span-wide-3 hd-observe__item nf-reveal" style={{ '--hd-i': i } as CSSProperties}>
                       <DemoImage scene={o.scene} ratio="4 / 5" caption={o.caption} meaningful />
                       <p className="hd-observe__seen">{o.seen}</p>
                       <p className="hd-observe__chain">
@@ -401,9 +408,9 @@ export default function Hidamari() {
               <Section id="words" number="02" eyebrow="言葉（Style）" title="言葉は、値になる。">
                 <div className="hd-words">
                   <Block id="color" title="色" lead="紺桔梗を基準に、役割で名付ける。面と文字は組で使う。">
-                    <ul className="hd-swatches">
+                    <ul className="nf-grid hd-swatches">
                       {swatches.map((s) => (
-                        <li key={s.role} className="hd-swatch" style={{ '--hd-fill': `var(--nf-color-${s.role}-fill)`, '--hd-on': `var(--nf-color-${s.role}-on-fill)` } as CSSProperties}>
+                        <li key={s.role} className="nf-col-span-2 nf-col-span-pc-3 hd-swatch" style={{ '--hd-fill': `var(--nf-color-${s.role}-fill)`, '--hd-on': `var(--nf-color-${s.role}-on-fill)` } as CSSProperties}>
                           <span className="hd-swatch__aa" aria-hidden="true">Aa</span>
                           <code>{s.label}</code>
                         </li>
@@ -483,9 +490,9 @@ export default function Hidamari() {
               </Section>
 
               <Section id="demos" number="06" eyebrow="デモ" title="情景を、サイトで。">
-                <ul className="hd-demos">
+                <ul className="nf-grid hd-demos">
                   {demoLinks.map((d) => (
-                    <li key={d.slug} className="nf-reveal">
+                    <li key={d.slug} className="nf-col-span-tablet-4 nf-col-span-pc-4 nf-reveal">
                       <Card
                         title={d.name}
                         headingLevel={3}

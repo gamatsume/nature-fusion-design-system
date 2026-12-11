@@ -1,3 +1,4 @@
+import { Badge } from '@nf/components/Badge';
 import { Button } from '@nf/components/Button';
 import { Link } from '@nf/components/Link';
 import { DemoImage } from '../DemoImage';
@@ -93,7 +94,7 @@ function ResearchFoot() {
               <li key={p.title}>
                 <p className="demo-news__meta">
                   <time>{p.date}</time>
-                  <span className="demo-tag">{p.kind}</span>
+                  <Badge>{p.kind}</Badge>
                 </p>
                 <p className="ws-papers__title">{p.title}</p>
               </li>

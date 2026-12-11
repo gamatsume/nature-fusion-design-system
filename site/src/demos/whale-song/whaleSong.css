@@ -34,7 +34,9 @@
 .ws-facts dt { color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height); font-weight: var(--nf-typescale-label-sm-weight); }
 .ws-facts dd { margin: 0; font-weight: var(--nf-font-weight-semibold); font-variant-numeric: tabular-nums; }
 
-/* intro of a sub-page: the surface of the top page (Hero ocean, one screen); the Effect fainter */
+/* intro of a sub-page: the surface of the top page (Hero ocean), lower than the top page's full screen so the title is in
+   the first view (the Hero's own floor, hero.ocean-min-height, stays); the Effect fainter */
+.ws-intro.nf-hero-ocean { --nf-hero-ocean-height: 64svh; }
 .ws-intro .nf-hero__effect { opacity: 0.5; mask-image: linear-gradient(to bottom, #000 50%, transparent); }
 .ws-intro.nf-hero-ocean .nf-hero__eyebrow { letter-spacing: var(--nf-letter-spacing-widest); text-transform: uppercase; color: var(--nf-color-tertiary-fill); }
 .ws-intro.nf-hero-ocean .nf-hero__title {
@@ -71,11 +73,9 @@
 @media (min-width: 1024px) {
   :root:has(.ws-depth[data-floating]) .ws-listen__plot { margin-inline-end: max(var(--nf-grid-margin), calc((100% - var(--nf-grid-max-width)) / 2)); }
 }
-/* the seabed (Footer ocean): room for the floating back link, as .demo .nf-footer__inner (demos.css) */
-.demo .nf-footer-ocean__inner { padding-bottom: calc(var(--nf-space-s) * 2 + 44px); }
-/* below pc the depth gauge holds the bottom edge: the back link floats above it (the gauge's link 44px + its top padding) */
-@media (max-width: 1023px) {
-  :root[data-demo='whale-song']:has(.ws-depth:not([data-away]), .ws-depth:focus-within) .demo-back { bottom: calc(44px + var(--nf-space-component-l) + var(--nf-space-2xs)); }
+/* the seabed (Footer ocean): room for the floating back link from pc, as .demo .nf-footer__inner (demos.css) */
+@media (min-width: 1024px) {
+  .demo .nf-footer-ocean__inner { padding-bottom: calc(var(--nf-space-s) * 2 + 44px); }
 }
 
 /* a quiet band: one line and one button */

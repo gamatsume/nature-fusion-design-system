@@ -27,7 +27,7 @@ import { ToastProvider, createToaster } from '@nf/components/Toast';
 import { Tooltip } from '@nf/components/Tooltip';
 import { storage } from '@nf/components/_shared/storage';
 import { ThemeEffect } from '@nf/effects';
-import { CalendarIcon, CheckIcon, EditIcon, HomeIcon, RefreshIcon, SortIcon } from '@nf/icons';
+import { CalendarIcon, CheckIcon, EditIcon, HomeIcon, Icon, RefreshIcon, SortIcon, type Glyph } from '@nf/icons';
 import type { Mode } from '@nf/tokens';
 import { DemoShell, useMediaQuery } from './DemoShell';
 import { DEMO_MODE_KEYS, demoStartMode } from './DemoLoading';
@@ -272,6 +272,10 @@ const SECTIONS: Record<string, string[]> = {
   memo: ['memo', 'quote'],
 };
 
+/** Pause / play marks for the motion pause as an icon (the icon set has none yet): the 24 grid of the icon frame. */
+const pauseGlyph: Glyph = { name: 'pause', meaning: '動きを止める', aliases: [], keyline: 'portrait', parts: [{ d: 'M9 6v12M15 6v12' }] };
+const playGlyph: Glyph = { name: 'play', meaning: '動かす', aliases: [], keyline: 'portrait', parts: [{ d: 'M8 5.5v13l10-6.5z' }] };
+
 /**
  * The section in view: of the sections whose panels span the bottom edge of the sticky header, the one that starts
  * lowest (the one the reader came to last; the grid packs panels in lanes, so sections overlap at wide widths).
@@ -291,8 +295,8 @@ function useSectionInView(sections: Record<string, string[]>) {
       if (pinned !== undefined) return setCurrent(pinned);
       if (window.scrollY < 8) return setCurrent(null);
       const line = (document.querySelector('.kokeniwa .nf-app-header')?.getBoundingClientRect().bottom ?? 0) + 1;
-      // the reader's eye: a little below the header (a section counts once its first panel's heading is in view)
-      const eye = line + 48;
+      // the reader's eye: the top third of the screen (a section counts once its first panel reaches it)
+      const eye = Math.max(line + 48, window.innerHeight / 3);
       let hit: string | null = null;
       let start = -Infinity;
       for (const [name, ids] of Object.entries(groups)) {
@@ -719,6 +723,7 @@ export default function Kokeniwa() {
   // one column (SP): 予定タスク right after 予定 (the tasks of the day picked there), on screen only.
   // The saved order is applied here (not by the grid), so it is never rewritten for SP; a move on SP saves what is shown.
   const oneColumn = useMediaQuery('(max-width: 767px)');
+  const tablet = useMediaQuery('(min-width: 768px) and (max-width: 1023px)');
   const savedOrder = useSyncExternalStore(storage.subscribe, () => storage.get(ORDER_KEY), () => null);
   // SP: the grid keeps a moved order in memory; an order set from outside (取り消す) starts it again
   const written = useRef<string | null>(null);
@@ -819,7 +824,17 @@ export default function Kokeniwa() {
               end={
                 // デモ一覧へ: in the row instead of floating over the panels (the shell's floating link is hidden for this demo)
                 <span className="kk-back">
-                  {mode === 'dark' && <MotionPauseToggle size="s" />}
+                  {mode === 'dark' &&
+                    (tablet ? (
+                      // 768–1023: the row keeps one line; the pause as an icon, its name for screen readers
+                      <MotionPauseToggle
+                        size="s"
+                        pauseLabel={<><Icon glyph={pauseGlyph} /><span className="nf-visually-hidden">動きを止める</span></>}
+                        playLabel={<><Icon glyph={playGlyph} /><span className="nf-visually-hidden">動かす</span></>}
+                      />
+                    ) : (
+                      <MotionPauseToggle size="s" />
+                    ))}
                   <Link className="kk-back__link" render={<RouterLink to="/demos" viewTransition />}>
                     デモ一覧へ
                   </Link>
@@ -839,7 +854,7 @@ export default function Kokeniwa() {
             </StatusBar>
           }
         >
-          <div className="kokeniwa__main">
+          <div className="nf-container kokeniwa__main">
             <DashboardGrid
               key={oneColumn ? gridKey : 'wide'}
               items={items}
@@ -854,8 +869,6 @@ export default function Kokeniwa() {
                   : undefined
               }
               editing={editing}
-              // the three lanes end on one line (the last panel of a lane grows to the lowest bottom)
-              fillColumns
             />
             {/* the fixed facts of the notebook and the note on the data: at the end of the page */}
             <p className="kk-note">週は月曜始まり。並び順はこのブラウザに保存する。{NOTE}</p>

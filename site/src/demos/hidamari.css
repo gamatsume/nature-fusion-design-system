@@ -78,9 +78,8 @@
 .hidamari p { word-break: auto-phrase; text-wrap: pretty; }
 
 /* ---------- 01 observation ---------- */
-.hd-observe { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--nf-space-s) var(--nf-space-xs); }
-@media (min-width: 768px) { .hd-observe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1280px) { .hd-observe { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* the page grid (nf-grid): 1 / 2 / 4 a row */
+.hd-observe { list-style: none; margin: 0; padding: 0; }
 .hd-observe__item { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: var(--nf-space-component-m); }
 .hd-observe__seen { align-self: start; }
 .hd-observe__chain { align-self: end; }
@@ -105,14 +104,14 @@
 
 /* ---------- 02 words (Style) ---------- */
 .hd-words { display: grid; gap: var(--nf-space-l); }
-.hd-block { display: grid; gap: var(--nf-space-s); scroll-margin-top: var(--nf-space-component-m); }
-@media (min-width: 1024px) { .hd-block { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--nf-space-m); } }
+/* the page grid (nf-grid): the title in 4 columns, the sample in 8 from pc */
+.hd-block { scroll-margin-top: var(--nf-space-component-m); }
 .hd-block__title { width: fit-content; margin: 0; font-size: var(--nf-typescale-title-lg-size); line-height: var(--nf-typescale-title-lg-line-height); font-weight: var(--nf-font-weight-bold); }
 .hd-block__lead { margin-block-start: var(--nf-space-component-s); color: var(--nf-color-on-surface-variant); max-width: 22em; }
 
 /* color */
-.hd-swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nf-space-component-m); }
-@media (min-width: 768px) { .hd-swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* the page grid (nf-grid): 2 / 4 a row */
+.hd-swatches { list-style: none; margin: 0; padding: 0; }
 .hd-swatch {
   display: grid; align-content: space-between; gap: var(--nf-space-component-l); min-height: calc(var(--nf-size-control-m) * 2.5);
   padding: var(--nf-space-component-m); border-radius: var(--nf-shape-corner-s);
@@ -218,16 +217,13 @@
 .hd-effect__name span { margin-inline-start: var(--nf-space-component-s); color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-font-weight-regular); }
 
 /* ---------- 04 parts ---------- */
-.hd-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--nf-space-component-l); }
-@media (min-width: 768px) { .hd-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1280px) { .hd-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* the page grid (nf-grid): 1 / 2 / 3 a row (Part: partSpan) */
+.hd-parts { list-style: none; margin: 0; padding: 0; }
 .hd-part {
   display: grid; grid-template-rows: auto 1fr; gap: var(--nf-space-component-l); min-width: 0;
   padding: var(--nf-space-component-xl); border-radius: var(--nf-shape-corner-m);
   border: 1px solid var(--nf-color-outline-variant); background: var(--nf-color-surface-fill);
 }
-@media (min-width: 768px) { .hd-part[data-wide] { grid-column: span 2; } }
-@media (min-width: 1280px) { .hd-part[data-wide] { grid-column: auto; } .hd-part[data-wide]:last-child { grid-column: 1 / -1; } }
 .hd-part__name { margin: 0; font-size: var(--nf-typescale-label-lg-size); line-height: var(--nf-typescale-label-lg-line-height); font-weight: var(--nf-font-weight-bold); letter-spacing: var(--nf-letter-spacing-wide); }
 .hd-part__body { display: grid; align-content: start; justify-items: start; gap: var(--nf-space-component-m); min-width: 0; }
 .hd-part[data-wide] .hd-part__body { justify-items: stretch; }
@@ -259,8 +255,8 @@
 .hd-theme__title { font-size: var(--nf-typescale-title-md-size); font-weight: var(--nf-font-weight-bold); }
 
 /* ---------- 06 demos ---------- */
-.hd-demos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--nf-space-component-l); }
-@media (min-width: 768px) { .hd-demos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* the page grid (nf-grid): 1 / 2 / 3 a row */
+.hd-demos { list-style: none; margin: 0; padding: 0; }
 .hd-demos > li { display: grid; }
 .hd-demo__ground {
   display: grid; place-items: center; height: 100%;

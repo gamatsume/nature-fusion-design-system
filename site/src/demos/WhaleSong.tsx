@@ -225,6 +225,8 @@ export default function WhaleSong() {
               { title: '財団について', links: [{ label: '年次報告', href: wsHref('about', 'report') }, { label: 'お問い合わせ', href: wsHref('about', 'contact') }] },
             ]}
             ambient="bubbles"
+            // the end of the dive: the outline of the seabed under the rows
+            seabed
             copyright={
               <>
                 © 2026 Whale Song Foundation<span className="demo-fiction">鯨の歌財団と、登場する団体・人物の名前はすべて架空です。Nature Fusion Design System のデモ。</span>

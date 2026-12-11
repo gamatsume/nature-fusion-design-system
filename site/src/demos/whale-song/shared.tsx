@@ -57,13 +57,17 @@ export const pageZones: Record<WsPage, Zone[]> = {
   about: ['surface', 'epi', 'meso', 'bathy'],
 };
 
-/** One band of the dive: darker toward the next band's depth (the last one stays at its own). */
+/**
+ * One band of the dive: darker toward the next band's depth (the last one stays at its own).
+ * The top page dives one screen a band; the sub-pages hold one study or one topic a band: as tall as their content
+ * (no empty water under a short band).
+ */
 export function Band({ zone, page, media, children }: { zone: Zone; page: WsPage; media?: ReactNode; children: ReactNode }) {
   const list = pageZones[page];
   const next = list[list.indexOf(zone) + 1];
   const z = zones[zone];
   return (
-    <DepthSection id={z.id} depth={z.depth} to={next ? zones[next].depth : z.depth} label={z.label} media={media}>
+    <DepthSection id={z.id} depth={z.depth} to={next ? zones[next].depth : z.depth} label={z.label} media={media} size={page === 'top' ? 'screen' : 'content'}>
       {children}
     </DepthSection>
   );

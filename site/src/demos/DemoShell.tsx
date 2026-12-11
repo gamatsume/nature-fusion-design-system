@@ -92,7 +92,7 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
     let last = window.scrollY;
     // controls near the bottom-right corner: the link steps aside while one is under it
     const AVOID = '.ws-listen__player, .nf-carousel__controls, .kikyo-process__pos, .nf-section-heading__actions, .nf-panel__actions, .nf-pager, .ws-support__actions, .kikyo-letter__form, .ws-letter__form, .ws-tour__body .nf-button';
-    const CONTROLS = '.demo :is(a[href], button, input, select, textarea, label, [role="combobox"], [role="tab"], [role="checkbox"], [role="radio"], .nf-field):not(.demo-back *, .nf-header *)';
+    const CONTROLS = '.demo :is(a[href], button, input, select, textarea, label, [role="combobox"], [role="tab"], [role="checkbox"], [role="radio"], .nf-field):not(.demo-back *, .demo-bar *, .nf-header *)';
     const overlapsControl = () => {
       // resting place of the link (offset* ignores the slide-away transform)
       const el = document.querySelector<HTMLElement>('.demo-back');
@@ -136,13 +136,14 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
       <SwitchWithoutTransition mode={mode ?? 'system'} theme={theme} />
       <NatureTheme theme={theme} mode={mode}>
         <div className="demo" data-demo={theme} data-thumb={thumb || undefined}>
+          {/* below pc: a row at the top of the page, in the flow (the bottom edge stays the page's: the depth gauge, the text) */}
+          {!thumb && <div className="demo-bar" {...(import.meta.env.DEV && { 'data-nf-devtools-ignore': '' })}>
+            <DemoBack motion={motion} />
+          </div>}
           {children}
+          {/* from pc: floating at the bottom-right */}
           {!thumb && <div className="demo-back" data-hidden={away || undefined} inert={away} {...(import.meta.env.DEV && { 'data-nf-devtools-ignore': '' })}>
-            {motion && <MotionPauseToggle size="s" />}
-            <Button size="s" variant="secondary" nativeButton={false} render={<RouterLink to="/demos" viewTransition />}>
-              <ChevronLeftIcon />
-              <span className="demo-back__label">デモ一覧へ</span>
-            </Button>
+            <DemoBack motion={motion} />
           </div>}
         </div>
       </NatureTheme>
@@ -151,6 +152,19 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
           <DevTools />
         </Suspense>
       )}
+    </>
+  );
+}
+
+/** Back to the demo list, and the motion pause when the page moves on its own. */
+function DemoBack({ motion }: { motion?: boolean }) {
+  return (
+    <>
+      <Button size="s" variant="secondary" nativeButton={false} render={<RouterLink to="/demos" viewTransition />}>
+        <ChevronLeftIcon />
+        <span className="demo-back__label">デモ一覧へ</span>
+      </Button>
+      {motion && <MotionPauseToggle size="s" />}
     </>
   );
 }

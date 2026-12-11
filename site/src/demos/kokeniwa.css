@@ -6,12 +6,8 @@
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
 }
-.kokeniwa__main {
-  box-sizing: border-box; width: 100%;
-  max-width: calc(var(--nf-grid-max-width) + var(--nf-grid-margin) * 2);
-  margin-inline: auto;
-  padding: var(--nf-space-s) var(--nf-grid-margin) var(--nf-space-l);
-}
+/* the page's container (nf-container): the space above and below the panels */
+.kokeniwa__main { padding-block: var(--nf-space-s) var(--nf-space-l); }
 
 /* rows: date / main / badge, divided by hairlines */
 .kk-rows > li {
@@ -128,9 +124,8 @@
 /* on the tint, the quiet texts take the body color (4.5:1) */
 .kk-plans > li[data-selected] :is(.kk-rows__date, .nf-meta-line) { color: var(--nf-color-on-surface); }
 
-/* 習慣 + 続き具合: one grid item, two panels a gutter apart (as between items); the last one fills the column */
+/* 習慣 + 続き具合: one grid item, two panels a gutter apart (as between items) */
 .kk-stack { display: flex; flex-direction: column; gap: var(--nf-grid-gutter); }
-.kk-stack > :last-child { flex: 1 1 auto; }
 
 /* 予定: the month and the list in one cell (the card is as tall as the taller one); the hidden one is inert */
 .kk-schedule-views { display: grid; }
@@ -155,7 +150,7 @@
 .kk-garden__words { margin: 0; word-break: auto-phrase; text-wrap: pretty; }
 
 /* デモ一覧へ: at the end of the status row (and the motion pause in dark mode); the floating link of the shell is not shown */
-.demo:has(.kokeniwa) .demo-back { display: none; }
+.demo:has(.kokeniwa) :is(.demo-back, .demo-bar) { display: none; }
 .kk-back { display: inline-flex; align-items: center; gap: var(--nf-space-component-s); white-space: nowrap; }
 .kk-back__link { display: inline-flex; align-items: center; min-height: var(--nf-size-control-s); }
 @media (pointer: coarse) { .kk-back__link { min-height: 44px; } }
