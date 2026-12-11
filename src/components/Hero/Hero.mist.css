@@ -23,6 +23,10 @@
   background: linear-gradient(to top, var(--nf-color-surface-fill) calc(100% - var(--nf-space-l)), transparent);
   pointer-events: none;
 }
+/* mist and mist-words: how the title and the lead wrap. Phrases kept whole (no break inside a word);
+   the title wraps (not balance), the lead avoids a short last line */
+.nf-hero:is([data-variant='mist'], [data-variant='mist-words']) .nf-hero__title { word-break: auto-phrase; text-wrap: wrap; }
+.nf-hero:is([data-variant='mist'], [data-variant='mist-words']) .nf-hero__lead { word-break: auto-phrase; text-wrap: pretty; }
 /* the words stand in Mist's column, in the middle (as mist-words and Kasumi); the scene stays full-bleed */
 .nf-hero[data-variant='mist'] .nf-hero__content { max-width: calc(var(--nf-hero-mist-column-width) + 2 * var(--nf-grid-margin)); }
 .nf-hero[data-variant='mist'] .nf-hero__title {

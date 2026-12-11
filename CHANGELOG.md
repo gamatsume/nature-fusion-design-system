@@ -41,7 +41,7 @@
 - Mist：Kirie（霧絵）。Media に霧・霞・光を重ねる（[Kirie](/components/kirie)）
   - `effect`：`'kiribare'`・`'kumorigarasu'`・`'togasumi'`・`'kobo'`。ほかの Props は Media と同じ
 - Mist：Kiribare（霧晴れ）。画面に入ったとき一度だけ、1字ずつ晴れて残る一文（[Kiribare](/components/kiribare)）
-  - 1字 = 1.8s（トークン `--nf-kiribare-text-duration`）、文字ごとの遅れ = 最大 0.6s（`KIRIBARE_SPREAD_MS`）。`blur`・`drift`（既定 = `--nf-kiribare-text-blur` 0.18em・`--nf-kiribare-text-drift` 0.25em）
+  - 1字 = 1.8s（トークン `--nf-kiribare-text-duration`）、文字ごとの遅れ = 最大 0.6s。`blur`・`drift`（既定 = `--nf-kiribare-text-blur` 0.18em・`--nf-kiribare-text-drift` 0.25em）
 - デモ Asagiri（朝霧、石庭の小さな美術館。Theme mist）
 - 素材の Effect（[素材の Effect](/effects/material)：文字・画像にかける霧・光）。入口 = `@nature-fusion/design-system/effects`
   - 文字：`Asamoya`（朝靄：24px 以上）・`Nijimi`（滲み：見出し）。`as` で要素

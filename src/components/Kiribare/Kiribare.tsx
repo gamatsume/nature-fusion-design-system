@@ -20,7 +20,7 @@ export interface KiribareProps {
 }
 
 /** Longest delay of a character (ms): the clearing spreads over this. */
-export const KIRIBARE_SPREAD_MS = 600;
+const KIRIBARE_SPREAD_MS = 600;
 
 /** Kana that ends a phrase (particles, okurigana). */
 const TAIL = /^[\p{Script=Hiragana}ー]+[、。，．・：；？！）」』】〉》…]*$/u;

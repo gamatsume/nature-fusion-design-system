@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { Asamoya, Nijimi, useMotionStill, type ImageEffectName } from '@nf/effects';
+import { Asamoya, Nijimi } from '@nf/effects';
+import { useMotionStill } from '@nf/effects/material/motion';
+import type { ImageEffectName } from '@nf/effects/material/catalog';
 import { Kiribare } from '@nf/components/Kiribare';
 import { Kirie } from '@nf/components/Kirie';
 import { Hero } from '@nf/components/Hero';

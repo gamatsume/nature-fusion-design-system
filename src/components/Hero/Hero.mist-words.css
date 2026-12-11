@@ -6,8 +6,7 @@
 .nf-hero[data-variant='mist-words'] :is(.nf-hero__background, .nf-hero__effect, .nf-hero__media) { display: none; }
 .nf-hero[data-variant='mist-words'] .nf-hero__content { max-width: calc(var(--nf-hero-mist-column-width) + 2 * var(--nf-grid-margin)); }
 .nf-hero[data-variant='mist-words'] .nf-hero__title {
-  /* phrases kept whole; text-wrap: wrap (not balance) */
-  word-break: auto-phrase; text-wrap: wrap;
+  /* how the title and the lead wrap: Hero.mist.css (shared with mist) */
   font-size: var(--nf-typescale-display-sm-size);
   line-height: var(--nf-typescale-display-sm-line-height);
   font-weight: var(--nf-typescale-display-sm-weight);
@@ -25,7 +24,7 @@
   }
 }
 .nf-hero[data-variant='mist-words'] .nf-hero__eyebrow { margin-bottom: var(--nf-space-2xs); }
-.nf-hero[data-variant='mist-words'] .nf-hero__lead { margin-top: var(--nf-space-s); word-break: auto-phrase; text-wrap: pretty; }
+.nf-hero[data-variant='mist-words'] .nf-hero__lead { margin-top: var(--nf-space-s); }
 .nf-hero[data-variant='mist-words'] .nf-hero__actions { margin-top: var(--nf-space-m); }
 
 /* the clearing: 4 × swell (Mist 1s); one step = 2 × swell. Reduced motion or the motion pause: shown at once */

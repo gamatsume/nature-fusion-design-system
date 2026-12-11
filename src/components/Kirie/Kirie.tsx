@@ -2,7 +2,9 @@
 import { useEffect, useRef } from 'react';
 import { cx } from '../_shared/cx';
 import { Media, type MediaProps } from '../Media';
-import { ImageEffectLayer, useReveal, type ImageEffectName } from '../../effects/material';
+import { ImageEffectLayer } from '../../effects/material/ImageEffectLayer';
+import { useReveal } from '../../effects/material/motion';
+import type { ImageEffectName } from '../../effects/material/catalog';
 import './Kirie.css';
 
 export type KirieEffect = ImageEffectName;

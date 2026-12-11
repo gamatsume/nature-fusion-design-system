@@ -69,7 +69,8 @@ try {
     }
   }
   // material effects: fog over / behind large text, at its strongest
-  const { materialEffectCatalog, effectColorRoles } = await server.ssrLoadModule(join(root, 'src/effects/index.ts'));
+  const { effectColorRoles } = await server.ssrLoadModule(join(root, 'src/effects/index.ts'));
+  const { materialEffectCatalog } = await server.ssrLoadModule(join(root, 'src/effects/material/catalog.ts'));
   for (const def of materialEffectCatalog) {
     if (!def.textFog) continue;
     for (const t of Object.values(themeDefinitions)) {
