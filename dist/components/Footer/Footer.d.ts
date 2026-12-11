@@ -52,7 +52,7 @@ export interface FooterProps {
     layout?: FooterLayout;
     /** stage only: decoration in the scene above the band (aria-hidden), set in the band's container, at its bottom. e.g. Utakata with drive="rise" and fit="width". */
     scene?: ReactNode;
-    /** stage only: an Effect layer under the whole footer (aria-hidden, behind the band). e.g. DeepWater. */
+    /** stage only: an Effect layer under the whole footer (aria-hidden, behind the band). e.g. Shinkai. */
     effect?: ReactNode;
     /** standard and ocean. Default: visible. */
     logoVisibility?: FooterLogoVisibility;

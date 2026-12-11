@@ -8,10 +8,12 @@ export declare const effectColorRoles: {
     readonly tertiary: "--nf-color-tertiary-fill";
     readonly 'primary-container': "--nf-color-primary-container-fill";
     readonly 'tertiary-container': "--nf-color-tertiary-container-fill";
+    readonly 'secondary-container': "--nf-color-secondary-container-fill";
     readonly 'effect-blossom': "--nf-color-effect-blossom";
     readonly 'effect-ember': "--nf-color-effect-ember";
     readonly 'effect-sunlight': "--nf-color-effect-sunlight";
     readonly surface: "--nf-color-surface-fill";
+    readonly 'surface-container-low': "--nf-color-surface-container-low-fill";
     readonly 'on-surface': "--nf-color-surface-on-fill";
     readonly 'on-surface-variant': "--nf-color-on-surface-variant";
     readonly 'inverse-primary': "--nf-color-inverse-primary";

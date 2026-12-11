@@ -127,10 +127,12 @@ var y = {
 	tertiary: "--nf-color-tertiary-fill",
 	"primary-container": "--nf-color-primary-container-fill",
 	"tertiary-container": "--nf-color-tertiary-container-fill",
+	"secondary-container": "--nf-color-secondary-container-fill",
 	"effect-blossom": "--nf-color-effect-blossom",
 	"effect-ember": "--nf-color-effect-ember",
 	"effect-sunlight": "--nf-color-effect-sunlight",
 	surface: "--nf-color-surface-fill",
+	"surface-container-low": "--nf-color-surface-container-low-fill",
 	"on-surface": "--nf-color-surface-on-fill",
 	"on-surface-variant": "--nf-color-on-surface-variant",
 	"inverse-primary": "--nf-color-inverse-primary",
@@ -586,7 +588,7 @@ function oe(e, t) {
 		i.current?.update(o.current);
 	}), [n, i];
 }
-function se([e, t, n], r) {
+function B([e, t, n], r) {
 	let i = Math.min(3, Math.max(0, r)), a = e * .2126 + t * .7152 + n * .0722;
 	return [
 		e,
@@ -594,7 +596,7 @@ function se([e, t, n], r) {
 		n
 	].map((e) => Math.min(1, Math.max(0, a + (e - a) * i)));
 }
-function B([e, t, n], r) {
+function V([e, t, n], r) {
 	return [
 		e,
 		t,
@@ -602,7 +604,7 @@ function B([e, t, n], r) {
 	].map((e) => Math.min(1, Math.max(0, e * r)));
 }
 // src/effects/intro.ts
-function V(e, t, n, r) {
+function H(e, t, n, r) {
 	let i = n, a = () => ((i = i * 16807 % 2147483647) - 1) / 2147483646, o = (t, n) => [
 		0,
 		...t - n < 0 ? [e] : [],
@@ -614,7 +616,7 @@ function V(e, t, n, r) {
 	}
 	return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${e}' height='${e}'>${s}</svg>`)}")`;
 }
-function ce(e, t, r = "swell", i = 4) {
+function se(e, t, r = "swell", i = 4) {
 	a(() => {
 		let a = e.current;
 		if (!a || !t || n() || p.some((e) => window.matchMedia(e).matches)) return;
@@ -647,7 +649,7 @@ function ce(e, t, r = "swell", i = 4) {
 	]);
 }
 // src/effects/Noctiluca.tsx
-var le = w({
+var ce = w({
 	follow: {
 		type: "motion",
 		default: "current",
@@ -683,7 +685,7 @@ var le = w({
 		label: "夜光虫の量"
 	}
 });
-function H({ follow: e = "current", trail: t = "swell", strength: n = 1, size: r = 1, density: i = 1, className: a, allowTouch: o, allowReducedMotion: l, demo: u, still: p }) {
+function U({ follow: e = "current", trail: t = "swell", strength: n = 1, size: r = 1, density: i = 1, className: a, allowTouch: o, allowReducedMotion: l, demo: u, still: p }) {
 	let m = c(null), h = v(m, {
 		follow: e,
 		trail: t,
@@ -692,10 +694,10 @@ function H({ follow: e = "current", trail: t = "swell", strength: n = 1, size: r
 		demo: u,
 		still: p
 	});
-	ce(m, h && !u && !p, "swell", 4);
+	se(m, h && !u && !p, "swell", 4);
 	let g = s(() => ({
-		"--nf-noctiluca-dots-a": V(293, Math.round(130 * i), 3, [.9, 2.4]),
-		"--nf-noctiluca-dots-b": V(409, Math.round(150 * i), 11, [.7, 1.8]),
+		"--nf-noctiluca-dots-a": H(293, Math.round(130 * i), 3, [.9, 2.4]),
+		"--nf-noctiluca-dots-b": H(409, Math.round(150 * i), 11, [.7, 1.8]),
 		"--nf-effect-strength": n,
 		"--nf-effect-size": r
 	}), [
@@ -720,13 +722,13 @@ function H({ follow: e = "current", trail: t = "swell", strength: n = 1, size: r
 		]
 	});
 }
-var ue = D({
+var le = D({
 	name: "noctiluca",
 	title: "Noctiluca",
 	nameJa: "夜光虫",
 	description: "ポインタがかき混ぜた水が光る。",
-	component: H,
-	params: le,
+	component: U,
+	params: ce,
 	presets: [
 		{
 			id: "nagisa",
@@ -760,7 +762,7 @@ var ue = D({
 	theme: "ocean",
 	bestMode: "dark",
 	primitives: ["pointerFollow"]
-}), de = w({
+}), ue = w({
 	follow: {
 		type: "motion",
 		default: "swell",
@@ -791,7 +793,7 @@ var ue = D({
 		label: "木漏れ日の量"
 	}
 });
-function U({ follow: e = "swell", strength: t = 1, size: n = 1, density: r = 1, className: i, allowTouch: a, allowReducedMotion: o, demo: l, still: u }) {
+function W({ follow: e = "swell", strength: t = 1, size: n = 1, density: r = 1, className: i, allowTouch: a, allowReducedMotion: o, demo: l, still: u }) {
 	let p = c(null), m = v(p, {
 		follow: e,
 		allowTouch: a,
@@ -799,10 +801,10 @@ function U({ follow: e = "swell", strength: t = 1, size: n = 1, density: r = 1, 
 		demo: l,
 		still: u
 	});
-	ce(p, m && !l && !u, "swell", 5);
+	se(p, m && !l && !u, "swell", 5);
 	let h = s(() => ({
-		"--nf-komorebi-flecks": V(331, Math.round(46 * r), 7, [3, 11]),
-		"--nf-komorebi-leaves": V(467, 38, 19, [10, 26]),
+		"--nf-komorebi-flecks": H(331, Math.round(46 * r), 7, [3, 11]),
+		"--nf-komorebi-leaves": H(467, 38, 19, [10, 26]),
 		"--nf-effect-strength": t,
 		"--nf-effect-size": n
 	}), [
@@ -827,13 +829,13 @@ function U({ follow: e = "swell", strength: t = 1, size: n = 1, density: r = 1, 
 		]
 	});
 }
-var fe = D({
+var de = D({
 	name: "komorebi",
 	title: "Komorebi",
 	nameJa: "木漏れ日",
 	description: "葉の影ごしの光がポインタを追う。dark では窯の灯り。",
-	component: U,
-	params: de,
+	component: W,
+	params: ue,
 	presets: [{
 		id: "gogo",
 		label: "午後",
@@ -856,7 +858,7 @@ var fe = D({
 	theme: "base",
 	bestMode: "dark",
 	primitives: ["pointerFollow"]
-}), W = w({
+}), G = w({
 	frequency: {
 		type: "range",
 		min: .1,
@@ -903,9 +905,9 @@ var fe = D({
 		default: "swell",
 		label: "光の減衰"
 	}
-}), pe = 1400, G = .1, me = .9, he = .9, K = 30, ge = { last: -Infinity }, _e = 2600, ve = .18, ye = (e) => Math.tan(Math.max(-Math.PI / 4, Math.min(Math.PI / 4, e)));
-function be(e, t, n, r, i, a = performance.now()) {
-	let o = ye(i), s = t * (.06 + Math.random() * .18), c = n ? n.x - o * (n.y - s) + (Math.random() - .5) * e * .1 : e * (.1 + Math.random() * .8), l = Array.from({ length: 5 }, () => [
+}), fe = 1400, K = .1, pe = .9, me = .9, q = 30, he = { last: -Infinity }, ge = 2600, _e = .18, ve = (e) => Math.tan(Math.max(-Math.PI / 4, Math.min(Math.PI / 4, e)));
+function ye(e, t, n, r, i, a = performance.now()) {
+	let o = ve(i), s = t * (.06 + Math.random() * .18), c = n ? n.x - o * (n.y - s) + (Math.random() - .5) * e * .1 : e * (.1 + Math.random() * .8), l = Array.from({ length: 5 }, () => [
 		(Math.random() - .5) * e * .35,
 		(Math.random() - .3) * t * .2,
 		60 + Math.random() * 140
@@ -915,13 +917,13 @@ function be(e, t, n, r, i, a = performance.now()) {
 			x: n.x + (Math.random() - .5) * 90,
 			y: Math.min(t, n.y + 10 + Math.random() * 50)
 		};
-		d = Se({
+		d = xe({
 			x: c,
 			y: s
 		}, e, r, !0);
 	} else if (Math.random() < .4) {
 		let n = t * (.35 + Math.random() * .3);
-		d = Se({
+		d = xe({
 			x: c,
 			y: s
 		}, {
@@ -938,7 +940,7 @@ function be(e, t, n, r, i, a = performance.now()) {
 		bolt: d
 	};
 }
-function xe(e, t, n, r) {
+function be(e, t, n, r) {
 	let i = [e, t], a = Math.hypot(t.x - e.x, t.y - e.y) * r;
 	for (let e = 0; e < n; e++) {
 		let e = [i[0]];
@@ -953,11 +955,11 @@ function xe(e, t, n, r) {
 	}
 	return i;
 }
-function Se(e, t, n, r) {
-	let i = xe(e, t, 6, .22), a = [], o = Math.round(n * (r ? 5 : 3));
+function xe(e, t, n, r) {
+	let i = be(e, t, 6, .22), a = [], o = Math.round(n * (r ? 5 : 3));
 	for (let n = 0; n < o; n++) {
 		let n = i[Math.floor((.15 + Math.random() * .6) * i.length)], r = Math.hypot(t.x - e.x, t.y - e.y) * (.15 + Math.random() * .3), o = t.x - e.x, s = Math.atan2(t.y - e.y, o) + (Math.random() < .5 ? -1 : 1) * (.4 + Math.random() * .6);
-		a.push(xe(n, {
+		a.push(be(n, {
 			x: n.x + Math.cos(s) * r,
 			y: n.y + Math.sin(s) * r
 		}, 4, .3));
@@ -968,8 +970,8 @@ function Se(e, t, n, r) {
 		near: r
 	};
 }
-function q({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...o }) {
-	let s = E(W, o), l = c(null), u = c([]), f = c(null), p = c(null), m = c(null), [h, g] = j(l, {
+function J({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...o }) {
+	let s = E(G, o), l = c(null), u = c([]), f = c(null), p = c(null), m = c(null), [h, g] = j(l, {
 		count: 0,
 		follow: s.interaction ? s.motion : !1,
 		allowTouch: t,
@@ -983,7 +985,7 @@ function q({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 			f.current = t;
 			let n = `${Math.round(t.width)}x${Math.round(t.height)}|${s.branches}|${t.light.angle}`;
 			if (t.still && p.current?.key !== n) {
-				let e = be(t.width, t.height, {
+				let e = ye(t.width, t.height, {
 					x: t.width * .7,
 					y: t.height * .6
 				}, s.branches, t.light.angle, 0);
@@ -992,9 +994,9 @@ function q({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 					key: n
 				};
 			}
-			let i = t.still && p.current ? p.current.t0 + K : performance.now(), a = t.duration(s.motion) * he, o = (e, t) => e.pulses.reduce((n, r) => {
+			let i = t.still && p.current ? p.current.t0 + q : performance.now(), a = t.duration(s.motion) * me, o = (e, t) => e.pulses.reduce((n, r) => {
 				let a = i - e.t0 - r;
-				return a < 0 ? n : Math.max(n, a < K ? a / K : Math.exp(-(a - K) / t));
+				return a < 0 ? n : Math.max(n, a < q ? a / q : Math.exp(-(a - q) / t));
 			}, 0), c = t.color(s.color), l = F(c, 0), d = t.still && p.current ? [p.current] : u.current = u.current.filter((e) => i - e.t0 < e.pulses[e.pulses.length - 1] + a * 7);
 			if (r) {
 				let e = [...d].reverse().find((e) => e.bolt);
@@ -1004,13 +1006,13 @@ function q({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 				let i = o(n, a);
 				if (i > .002) {
 					let r = Math.max(t.width, t.height) * .5;
-					e.globalAlpha = G * s.intensity * i * .5, e.drawImage(l, n.cx - r, n.cy - r, r * 2, r * 2);
-					for (let [t, r, a] of n.lumps) e.globalAlpha = G * s.intensity * i * .1, e.drawImage(l, n.cx + t - a, n.cy + r - a, a * 2, a * 2);
+					e.globalAlpha = K * s.intensity * i * .5, e.drawImage(l, n.cx - r, n.cy - r, r * 2, r * 2);
+					for (let [t, r, a] of n.lumps) e.globalAlpha = K * s.intensity * i * .1, e.drawImage(l, n.cx + t - a, n.cy + r - a, a * 2, a * 2);
 				}
 				if (n.bolt) {
-					let t = r && n === m.current ? Math.max(o(n, a * 1.8), ve) : o(n, a * 1.8);
+					let t = r && n === m.current ? Math.max(o(n, a * 1.8), _e) : o(n, a * 1.8);
 					if (t < .002) continue;
-					let i = me * s.intensity * t * (n.bolt.near ? 1 : .5);
+					let i = pe * s.intensity * t * (n.bolt.near ? 1 : .5);
 					e.strokeStyle = c, e.lineJoin = "round", e.lineCap = "round";
 					let l = (t, n, r) => {
 						e.globalAlpha = r, e.lineWidth = n, e.beginPath(), t.forEach((t, n) => n ? e.lineTo(t.x, t.y) : e.moveTo(t.x, t.y)), e.stroke();
@@ -1028,13 +1030,13 @@ function q({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 		if (!e || !h || i) return;
 		let a = (t) => {
 			let n = performance.now();
-			if (n - ge.last < pe) return;
-			ge.last = n;
+			if (n - he.last < fe) return;
+			he.last = n;
 			let { width: r, height: i } = e.getBoundingClientRect(), a = f.current;
-			u.current.push(be(r, i, t ?? (y && a?.pointer.active ? a.pointer : void 0), v, a?.light.angle ?? 0)), g.current?.wake();
+			u.current.push(ye(r, i, t ?? (y && a?.pointer.active ? a.pointer : void 0), v, a?.light.angle ?? 0)), g.current?.wake();
 		}, o, s = L({
-			mean: r ? _e : 9e3 - _ * 6800,
-			min: pe,
+			mean: r ? ge : 9e3 - _ * 6800,
+			min: fe,
 			onEvent: () => {
 				a(o), o = void 0;
 			}
@@ -1071,13 +1073,13 @@ function q({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 		"aria-hidden": "true"
 	});
 }
-var Ce = D({
+var Se = D({
 	name: "inazuma",
 	title: "Inazuma",
 	nameJa: "稲妻",
 	description: "遠くの雲間がときどき光り、ポインタの近くに稲光が走る。",
-	component: q,
-	params: W,
+	component: J,
+	params: G,
 	presets: [
 		{
 			id: "enrai",
@@ -1106,10 +1108,10 @@ var Ce = D({
 	],
 	contrast: (e) => [{
 		role: e.color,
-		alpha: G * e.intensity
+		alpha: K * e.intensity
 	}, {
 		role: e.color,
-		alpha: me * e.intensity
+		alpha: pe * e.intensity
 	}],
 	theme: "ocean",
 	bestMode: "dark",
@@ -1119,7 +1121,7 @@ var Ce = D({
 		"pointerFollow",
 		"pointerRipple"
 	]
-}), J = w({
+}), Y = w({
 	density: {
 		type: "range",
 		min: .05,
@@ -1182,10 +1184,10 @@ var Ce = D({
 		default: "current",
 		label: "ポインタの追従"
 	}
-}), we = 1900, Te = 700, Ee = 120, De = .45;
-function Y({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...a }) {
-	let o = E(J, a), s = c(null), l, u, f = !1, [p] = j(s, {
-		count: (e) => Math.min(Te, e.width * e.height / we * o.density),
+}), Ce = 1900, we = 700, Te = 120, Ee = .45;
+function X({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...a }) {
+	let o = E(Y, a), s = c(null), l, u, f = !1, [p] = j(s, {
+		count: (e) => Math.min(we, e.width * e.height / Ce * o.density),
 		follow: o.interaction ? o.motion : !1,
 		allowTouch: t,
 		allowReducedMotion: n,
@@ -1210,7 +1212,7 @@ function Y({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 		update: (e, t) => {
 			let { dt: n, pointer: r } = t;
 			if (e.phase += n * (.6 + e.depth * .5), o.interaction && r.active) {
-				let t = e.x - r.x, i = e.y - r.y, a = Math.hypot(t, i) || 1, o = Ee * (.6 + e.depth * .6);
+				let t = e.x - r.x, i = e.y - r.y, a = Math.hypot(t, i) || 1, o = Te * (.6 + e.depth * .6);
 				if (a < o) {
 					let s = (1 - a / o) ** 2;
 					e.vx += t / a * s * 900 * n + r.vx * s * 2.2 * n, e.vy += i / a * s * 500 * n + r.vy * s * 1.2 * n;
@@ -1225,7 +1227,7 @@ function Y({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 			if (!l) return;
 			let n = (.4 + t.depth * .6) * o.opacity, r = t.r * 2.4;
 			if (u) {
-				e.globalAlpha = n * De;
+				e.globalAlpha = n * Ee;
 				let i = r * 1.35;
 				e.drawImage(u, t.x - i, t.y - i + .5, i * 2, i * 2), e.globalAlpha = Math.min(1, n * 1.3);
 			} else e.globalAlpha = n;
@@ -1243,13 +1245,13 @@ function Y({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 		"aria-hidden": "true"
 	});
 }
-var Oe = D({
+var De = D({
 	name: "yuki",
 	title: "Yuki",
 	nameJa: "雪",
 	description: "大きさと速さの違う雪。ポインタの周りで風に流れる。",
-	component: Y,
-	params: J,
+	component: X,
+	params: Y,
 	presets: [
 		{
 			id: "konayuki",
@@ -1287,7 +1289,7 @@ var Oe = D({
 	],
 	contrast: (e, t) => t === "light" ? [{
 		role: e.color,
-		alpha: e.opacity * De
+		alpha: e.opacity * Ee
 	}] : [{
 		role: e.color,
 		alpha: e.opacity
@@ -1297,7 +1299,7 @@ var Oe = D({
 		mode: "dark"
 	},
 	primitives: ["particleField", "pointerFollow"]
-}), X = w({
+}), Oe = w({
 	density: {
 		type: "range",
 		min: .05,
@@ -1383,7 +1385,7 @@ var Oe = D({
 	return .2 + .8 * Math.min(1, Math.max(0, t * .5 + .55));
 };
 function Ie({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...o }) {
-	let s = E(X, o), l = c(null), u = c([]), f = s.angle * Math.PI / 180, p = {
+	let s = E(Oe, o), l = c(null), u = c([]), f = s.angle * Math.PI / 180, p = {
 		x: Math.sin(f),
 		y: Math.cos(f)
 	}, [m, h] = j(l, {
@@ -1479,7 +1481,7 @@ var Le = D({
 	nameJa: "時雨",
 	description: "細い雨筋と、押した場所に広がる波紋。",
 	component: Ie,
-	params: X,
+	params: Oe,
 	presets: [
 		{
 			id: "shigure",
@@ -2130,15 +2132,23 @@ var ut = D({
 		mode: "light"
 	},
 	primitives: ["displacementField"]
-}), dt = "#version 300 es\nin vec2 aPos;\nout vec2 vUv;\nvoid main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }", ft = "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 o;\nuniform vec2 uRes;\nuniform float uTime;\nuniform float uRise;\nuniform float uDpr;\nuniform sampler2D uImg;\nuniform vec2 uImgSize;\nuniform vec3 uPage;   // the page's ground (the top edge blends into it)\nuniform vec3 uWarm;   // warm color of the light motes\n\n// the beam's place (share of x, top edge → bottom edge): the beam in the bundled photo\nconst float BEAM_TOP = 0.515;\nconst float BEAM_BOTTOM = 0.43;\n\nfloat hash21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat noise2(vec2 p){\n  vec2 i = floor(p), f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(hash21(i), hash21(i + vec2(1, 0)), f.x),\n             mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), f.x), f.y);\n}\nfloat fbm(vec2 p){\n  float v = 0.0, a = 0.5;\n  for (int i = 0; i < 4; i++) { v += a * noise2(p); p = p * 2.03 + 17.1; a *= 0.5; }\n  return v;\n}\n\n// the photo covers the field (sides cut when wider; when taller the bottom is cut, the surface stays at the top)\nvec2 cover(vec2 uv){\n  float ca = uRes.x / uRes.y, ia = uImgSize.x / uImgSize.y;\n  vec2 s = ca > ia ? vec2(1.0, ia / ca) : vec2(ca / ia, 1.0);\n  return vec2((1.0 - s.x) * 0.5, 0.0) + uv * s;\n}\n\n// warm light motes: out-of-focus round lights that sink slowly, sway and twinkle\nfloat bokeh(vec2 px, float cell, float fall, float size, float density, float seed, float soft, float t){\n  vec2 g = (px - vec2(sin(t * 0.07 + seed) * cell * 0.3, t * fall * cell)) / cell;\n  vec2 id = floor(g);\n  vec2 f = fract(g);\n  float h = hash21(id + seed);\n  if (h > density) return 0.0;\n  vec2 pos = vec2(hash21(id + seed + 1.3), hash21(id + seed + 2.7)) * 0.6 + 0.2;\n  float s = size * mix(0.6, 1.5, hash21(id + seed + 4.1)) * uDpr;\n  float d = length((f - pos) * cell);\n  float twinkle = 0.5 + 0.5 * sin(t * (0.3 + h * 0.9) + h * 50.0);\n  return smoothstep(s, s * soft, d) * twinkle;\n}\n\nvoid main(){\n  vec2 uv = vec2(vUv.x, 1.0 - vUv.y);\n  vec2 px = uv * uRes;\n  float t = uTime;\n  float ia = uImgSize.x / uImgSize.y;\n\n  // --- ripples: the photo bends a little, more near the surface\n  float nearTop = 1.0 - smoothstep(0.0, 0.55, uv.y);\n  vec2 q = uv * vec2(uRes.x / uRes.y, 1.0);\n  vec2 w = vec2(fbm(q * vec2(2.5, 5.0) + vec2(t * 0.05, t * 0.03)),\n                fbm(q * vec2(2.5, 5.0) + vec2(4.7 - t * 0.04, 1.3 + t * 0.02))) - 0.5;\n  vec2 duv = uv + w * vec2(0.006, 0.01) * (0.35 + 1.3 * nearTop);\n  vec2 tc = cover(duv);\n\n  // --- the photo, edges softened a little\n  vec3 base = mix(texture(uImg, tc).rgb, textureLod(uImg, tc, 1.5).rgb, 0.3);\n\n  // --- glints: bright places twinkle, each on its own\n  float lum = dot(base, vec3(0.299, 0.587, 0.114));\n  float glint = smoothstep(0.2, 0.5, lum) * (1.0 - smoothstep(0.2, 0.5, tc.y));\n  float flick = 0.55 + 0.9 * noise2(tc * vec2(90.0, 45.0) + vec2(t * 0.8, -t * 0.6));\n  base *= 1.0 + glint * (flick - 1.0) * 0.9;\n\n  // --- glow: three reduced copies of the photo spread light out from the bright places\n  vec3 b1 = textureLod(uImg, tc, 3.0).rgb;\n  vec3 b2 = textureLod(uImg, cover(duv + w * 0.03), 5.0).rgb;\n  vec3 b3 = textureLod(uImg, cover(uv), 7.0).rgb;\n  // only the bright places (dark water is not lifted)\n  vec3 L = vec3(0.299, 0.587, 0.114);\n  vec3 glow = b1 * smoothstep(0.1, 0.35, dot(b1, L)) * 0.9\n            + b2 * smoothstep(0.07, 0.22, dot(b2, L)) * 1.3\n            + b3 * smoothstep(0.06, 0.16, dot(b3, L)) * 1.2;\n\n  // --- the beam: along the photo's beam, swaying slowly, breathing, with streaks flowing down\n  float by = smoothstep(0.25, 1.0, tc.y);\n  float bx = mix(BEAM_TOP, BEAM_BOTTOM, by) + sin(t * 0.13) * 0.006 + (fbm(vec2(tc.y * 3.0, t * 0.05)) - 0.5) * 0.025;\n  float bw = mix(0.018, 0.11, by);\n  float dx = (tc.x - bx) * ia;\n  float shaft = exp(-dx * dx / (bw * bw))\n              * smoothstep(0.2, 0.34, tc.y) * (1.0 - 0.6 * smoothstep(0.55, 1.0, tc.y));\n  shaft *= 0.6 + 0.6 * fbm(vec2(tc.y * 2.0 - t * 0.1, t * 0.07));\n  shaft *= 0.75 + 0.35 * noise2(vec2(dx * 35.0, tc.y * 3.0 - t * 0.15));\n  vec3 beamTone = textureLod(uImg, vec2(0.48, 0.45), 6.0).rgb;\n  beamTone = beamTone / max(max(beamTone.r, max(beamTone.g, beamTone.b)), 1e-3);\n\n  // --- motes: large blurred ones in front, small ones behind\n  float m = bokeh(px, 90.0 * uDpr, 0.05, 2.2, 0.28, 3.0, 0.15, t) * 0.7\n          + bokeh(px, 46.0 * uDpr, 0.08, 1.2, 0.3, 11.0, 0.3, t)\n          + bokeh(px, 170.0 * uDpr, 0.03, 6.0, 0.18, 29.0, 0.0, t) * 0.25;\n\n  // --- a tall (portrait, SP) field: the band's text runs far up it, so the beam and the motes fade from the band down\n  // (no lit pixel in the text boxes); 0 on a wide field (unchanged)\n  float tall = 1.0 - smoothstep(0.8, 1.2, uRes.x / uRes.y);\n  float band = tall * smoothstep(0.35, 0.6, uv.y);\n  shaft *= 1.0 - 0.6 * band;\n  m *= 1.0 - 0.85 * band;\n\n  vec3 col = base + glow * 0.5 + beamTone * shaft * 0.12;\n  col += uWarm * m * (0.18 + 0.9 * (shaft + glint * 2.0));\n\n  // --- amount of light (--nf-rise): dark while melted, the light returns as the words form\n  col *= mix(0.3, 1.0, uRise);\n  // top edge: blends from the page's ground. Bottom: sunk a little under the band's text\n  col = mix(uPage, col, smoothstep(0.0, 0.14, uv.y));\n  // (tall field: sunk more, from higher up)\n  col *= 1.0 - (0.35 + 0.15 * tall) * smoothstep(0.55 - 0.15 * tall, 1.0, uv.y);\n  // film grain\n  col += (hash21(px + fract(t * 7.0) * 113.0) - 0.5) * 0.03;\n  o = vec4(col, 1.0);\n}", pt = "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 o;\nuniform vec2 uRes;    // drawing size (px)\nuniform float uUnit;  // length unit: the scene's height (px)\nuniform float uDpr;\nuniform float uTime;\nuniform float uRise;  // 0 = melted (dim light), 1 = formed\nuniform vec3 uInk;    // water the light does not reach (near black)\nuniform vec3 uDeep;   // deep navy\nuniform vec3 uMid;    // blue of the light shafts\nuniform vec3 uHigh;   // light blue near the surface\nuniform vec3 uWhite;  // core of the light\nuniform float uAngle; // light angle (rad, --nf-light-angle): tilts the fan's center\nuniform float uGain;  // light strength (lightGain)\n\nfloat hash1(float x){ return fract(sin(x * 127.1) * 43758.5453); }\nfloat hash21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat noise1(float x){\n  float i = floor(x), f = fract(x);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(hash1(i), hash1(i + 1.0), f);\n}\nfloat noise2(vec2 p){\n  vec2 i = floor(p), f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(hash21(i), hash21(i + vec2(1, 0)), f.x),\n             mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), f.x), f.y);\n}\nfloat fbm(vec2 p){\n  float v = 0.0, a = 0.5;\n  for (int i = 0; i < 4; i++) { v += a * noise2(p); p = p * 2.03 + 17.1; a *= 0.5; }\n  return v;\n}\n\n// caustics: a net of thin light lines that drifts and changes shape\nfloat caustic(vec2 q, float t){\n  vec2 w = q + vec2(fbm(q * 0.7 + vec2(t * 0.06, 0.0)), fbm(q * 0.7 + vec2(7.3, -t * 0.05))) * 1.6;\n  float r1 = 1.0 - abs(noise2(w * 2.1) * 2.0 - 1.0);\n  float r2 = 1.0 - abs(noise2(w * 3.9 + 11.0 + t * 0.03) * 2.0 - 1.0);\n  return pow(r1, 7.0) * 0.75 + pow(r2, 10.0) * 0.55;\n}\n\n// one layer of marine snow: one particle per cell of the grid, sinking slowly and swaying\nfloat snow(vec2 px, float cell, float fall, float size, float density, float seed, float t){\n  vec2 g = (px - vec2(0.0, t * fall * cell)) / cell;\n  vec2 id = floor(g);\n  vec2 f = fract(g);\n  float h = hash21(id + seed);\n  if (h > density) return 0.0;\n  vec2 pos = vec2(hash21(id + seed + 1.3), hash21(id + seed + 2.7)) * 0.7 + 0.15;\n  pos.x += sin(t * 0.25 + h * 40.0) * 0.1;\n  float s = size * mix(0.6, 1.6, pow(hash21(id + seed + 4.1), 3.0)) * uDpr;\n  float d = length((f - pos) * cell);\n  float dot1 = smoothstep(s, s * 0.2, d);\n  float twinkle = 0.55 + 0.45 * sin(t * (0.4 + h * 1.3) + h * 60.0);\n  return dot1 * twinkle * (0.25 + 0.75 * pow(hash21(id + seed + 5.9), 2.0));\n}\n\n// maps brightness to the color steps: dark down to black, only the brightest to white\nvec3 ramp(float x){\n  vec3 c = uInk;\n  c = mix(c, uDeep, smoothstep(0.0, 0.14, x));\n  c = mix(c, uMid, smoothstep(0.1, 0.45, x));\n  c = mix(c, uHigh, smoothstep(0.42, 0.85, x));\n  c = mix(c, uWhite, smoothstep(0.8, 1.25, x));\n  return c;\n}\n\nvoid main(){\n  vec2 px = vec2(vUv.x, 1.0 - vUv.y) * uRes;       // top to bottom\n  vec2 p = vec2(px.x - uRes.x * 0.5, px.y) / uUnit; // center = 0, the scene's height = 1\n  float t = uTime;\n  float light = mix(0.18, 1.0, uRise) * uGain;\n\n  // --- light shafts: a fan from the bright surface above the field\n  vec2 d = p - vec2(0.0, -0.6);\n  float dist = length(d);\n  float ang = atan(d.x, d.y) - uAngle;\n  // the surface's motion sways the shafts in bundles, more toward the bottom\n  ang += (noise1(t * 0.05) - 0.5) * 0.04\n       + (fbm(vec2(ang * 3.0, t * 0.045)) - 0.5) * 0.07\n       + (noise2(vec2(ang * 7.0, dist * 1.5 - t * 0.12)) - 0.5) * 0.03 * smoothstep(0.3, 1.5, dist);\n  float broad = fbm(vec2(ang * 4.0 + 3.0, t * 0.03));\n  float bundle = fbm(vec2(ang * 13.0, t * 0.05 + dist * 0.12));\n  float thread = noise2(vec2(ang * 42.0, t * 0.08 - dist * 0.25));\n  float shafts = smoothstep(0.42, 0.78, broad) * 0.55\n               + pow(smoothstep(0.42, 0.85, bundle), 1.6) * 0.75\n               + pow(smoothstep(0.5, 0.95, thread), 2.0) * 0.4 * exp(-dist * 0.8);\n  // each shaft's brightness breathes slowly\n  shafts *= 0.45 + 0.9 * fbm(vec2(ang * 9.0 - 5.0, t * 0.07));\n  float fan = exp(-ang * ang / (2.0 * 0.3 * 0.3));\n  // deep sea: the shafts darken downward (nearly gone at the scene's bottom)\n  float reach = exp(-max(p.y, 0.0) * 1.35);\n  float rays = shafts * fan * reach;\n\n  // --- the surface: the scene's top edge, finer farther away (seen at a slant from below)\n  float sy = max(p.y, 0.0);\n  float z = 1.0 / (0.16 + sy * 1.4);\n  vec2 q = vec2(p.x * z * 0.9, z * 1.8);\n  float caus = caustic(q, t);\n  float band = smoothstep(0.5, 0.0, sy);\n  float sun = exp(-p.x * p.x * 3.2) * exp(-sy * 3.2);\n  float core = exp(-(p.x * p.x * 6.0 + (sy + 0.03) * (sy + 0.03) * 60.0));\n  float surface = band * (0.05 + caus * (0.12 + 2.0 * sun)) + core * (0.6 + 1.4 * caus);\n\n  // --- the water: a little bluer at the top, black below\n  float water = exp(-sy * 2.2) * 0.1 * (0.5 + 0.5 * fan);\n\n  float lum = (water + rays * 0.8 + surface) * light;\n  // darker at the sides\n  lum *= 1.0 - 0.55 * smoothstep(0.35, 1.0, abs(vUv.x - 0.5) * 2.0);\n\n  // --- particles: brighter inside the shafts\n  float motes = snow(px, 16.0 * uDpr, 0.35, 0.7, 0.5, 1.0, t) * 0.55\n              + snow(px, 31.0 * uDpr, 0.22, 0.8, 0.45, 9.0, t) * 0.8\n              + snow(px, 67.0 * uDpr, 0.12, 1.2, 0.35, 23.0, t);\n  float litMotes = motes * (0.3 + 2.6 * (rays + surface * 0.6)) * mix(0.35, 1.0, uRise);\n\n  vec3 col = ramp(lum) + mix(uHigh, uWhite, 0.4) * litMotes * 1.2;\n  // a very weak grain that hides the banding of the color steps\n  col += (hash21(px + fract(t * 7.0) * 113.0) - 0.5) * (2.0 / 255.0);\n  o = vec4(col, 1.0);\n}", mt = 16e5, ht = 1.5, gt = 42, _t = 2e4, vt = {
-	ink: (e) => B(e.rgb("surface"), .12),
-	deep: (e) => B(e.rgb("surface"), 2),
-	mid: (e) => se(B(e.rgb("inverse-primary"), 1.15), 2.6),
-	high: (e) => se(e.rgb("primary"), 1.9),
+}), dt = "#version 300 es\nin vec2 aPos;\nout vec2 vUv;\nvoid main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }", ft = "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 o;\nuniform vec2 uRes;\nuniform float uTime;\nuniform float uRise;\nuniform float uDpr;\nuniform sampler2D uImg;\nuniform vec2 uImgSize;\nuniform vec3 uPage;   // the page's ground (the top edge blends into it)\nuniform vec3 uWarm;   // warm color of the light motes\n\n// the beam's place (share of x, top edge → bottom edge): the beam in the bundled photo\nconst float BEAM_TOP = 0.515;\nconst float BEAM_BOTTOM = 0.43;\n\nfloat hash21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat noise2(vec2 p){\n  vec2 i = floor(p), f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(hash21(i), hash21(i + vec2(1, 0)), f.x),\n             mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), f.x), f.y);\n}\nfloat fbm(vec2 p){\n  float v = 0.0, a = 0.5;\n  for (int i = 0; i < 4; i++) { v += a * noise2(p); p = p * 2.03 + 17.1; a *= 0.5; }\n  return v;\n}\n\n// the photo covers the field (sides cut when wider; when taller the bottom is cut, the surface stays at the top)\nvec2 cover(vec2 uv){\n  float ca = uRes.x / uRes.y, ia = uImgSize.x / uImgSize.y;\n  vec2 s = ca > ia ? vec2(1.0, ia / ca) : vec2(ca / ia, 1.0);\n  return vec2((1.0 - s.x) * 0.5, 0.0) + uv * s;\n}\n\n// warm light motes: out-of-focus round lights that sink slowly, sway and twinkle\nfloat bokeh(vec2 px, float cell, float fall, float size, float density, float seed, float soft, float t){\n  vec2 g = (px - vec2(sin(t * 0.07 + seed) * cell * 0.3, t * fall * cell)) / cell;\n  vec2 id = floor(g);\n  vec2 f = fract(g);\n  float h = hash21(id + seed);\n  if (h > density) return 0.0;\n  vec2 pos = vec2(hash21(id + seed + 1.3), hash21(id + seed + 2.7)) * 0.6 + 0.2;\n  float s = size * mix(0.6, 1.5, hash21(id + seed + 4.1)) * uDpr;\n  float d = length((f - pos) * cell);\n  float twinkle = 0.5 + 0.5 * sin(t * (0.3 + h * 0.9) + h * 50.0);\n  return smoothstep(s, s * soft, d) * twinkle;\n}\n\nvoid main(){\n  vec2 uv = vec2(vUv.x, 1.0 - vUv.y);\n  vec2 px = uv * uRes;\n  float t = uTime;\n  float ia = uImgSize.x / uImgSize.y;\n\n  // --- ripples: the photo bends a little, more near the surface\n  float nearTop = 1.0 - smoothstep(0.0, 0.55, uv.y);\n  vec2 q = uv * vec2(uRes.x / uRes.y, 1.0);\n  vec2 w = vec2(fbm(q * vec2(2.5, 5.0) + vec2(t * 0.05, t * 0.03)),\n                fbm(q * vec2(2.5, 5.0) + vec2(4.7 - t * 0.04, 1.3 + t * 0.02))) - 0.5;\n  vec2 duv = uv + w * vec2(0.006, 0.01) * (0.35 + 1.3 * nearTop);\n  vec2 tc = cover(duv);\n\n  // --- the photo, edges softened a little\n  vec3 base = mix(texture(uImg, tc).rgb, textureLod(uImg, tc, 1.5).rgb, 0.3);\n\n  // --- glints: bright places twinkle, each on its own\n  float lum = dot(base, vec3(0.299, 0.587, 0.114));\n  float glint = smoothstep(0.2, 0.5, lum) * (1.0 - smoothstep(0.2, 0.5, tc.y));\n  float flick = 0.55 + 0.9 * noise2(tc * vec2(90.0, 45.0) + vec2(t * 0.8, -t * 0.6));\n  base *= 1.0 + glint * (flick - 1.0) * 0.9;\n\n  // --- glow: three reduced copies of the photo spread light out from the bright places\n  vec3 b1 = textureLod(uImg, tc, 3.0).rgb;\n  vec3 b2 = textureLod(uImg, cover(duv + w * 0.03), 5.0).rgb;\n  vec3 b3 = textureLod(uImg, cover(uv), 7.0).rgb;\n  // only the bright places (dark water is not lifted)\n  vec3 L = vec3(0.299, 0.587, 0.114);\n  vec3 glow = b1 * smoothstep(0.1, 0.35, dot(b1, L)) * 0.9\n            + b2 * smoothstep(0.07, 0.22, dot(b2, L)) * 1.3\n            + b3 * smoothstep(0.06, 0.16, dot(b3, L)) * 1.2;\n\n  // --- the beam: along the photo's beam, swaying slowly, breathing, with streaks flowing down\n  float by = smoothstep(0.25, 1.0, tc.y);\n  float bx = mix(BEAM_TOP, BEAM_BOTTOM, by) + sin(t * 0.13) * 0.006 + (fbm(vec2(tc.y * 3.0, t * 0.05)) - 0.5) * 0.025;\n  float bw = mix(0.018, 0.11, by);\n  float dx = (tc.x - bx) * ia;\n  float shaft = exp(-dx * dx / (bw * bw))\n              * smoothstep(0.2, 0.34, tc.y) * (1.0 - 0.6 * smoothstep(0.55, 1.0, tc.y));\n  shaft *= 0.6 + 0.6 * fbm(vec2(tc.y * 2.0 - t * 0.1, t * 0.07));\n  shaft *= 0.75 + 0.35 * noise2(vec2(dx * 35.0, tc.y * 3.0 - t * 0.15));\n  vec3 beamTone = textureLod(uImg, vec2(0.48, 0.45), 6.0).rgb;\n  beamTone = beamTone / max(max(beamTone.r, max(beamTone.g, beamTone.b)), 1e-3);\n\n  // --- motes: large blurred ones in front, small ones behind\n  float m = bokeh(px, 90.0 * uDpr, 0.05, 2.2, 0.28, 3.0, 0.15, t) * 0.7\n          + bokeh(px, 46.0 * uDpr, 0.08, 1.2, 0.3, 11.0, 0.3, t)\n          + bokeh(px, 170.0 * uDpr, 0.03, 6.0, 0.18, 29.0, 0.0, t) * 0.25;\n\n  // --- a tall (portrait, SP) field: the band's text runs far up it, so the beam and the motes fade from the band down\n  // (no lit pixel in the text boxes); 0 on a wide field (unchanged)\n  float tall = 1.0 - smoothstep(0.8, 1.2, uRes.x / uRes.y);\n  float band = tall * smoothstep(0.35, 0.6, uv.y);\n  shaft *= 1.0 - 0.6 * band;\n  m *= 1.0 - 0.85 * band;\n\n  vec3 col = base + glow * 0.5 + beamTone * shaft * 0.12;\n  col += uWarm * m * (0.18 + 0.9 * (shaft + glint * 2.0));\n\n  // --- amount of light (--nf-rise): dark while melted, the light returns as the words form\n  col *= mix(0.3, 1.0, uRise);\n  // top edge: blends from the page's ground. Bottom: sunk a little under the band's text\n  col = mix(uPage, col, smoothstep(0.0, 0.14, uv.y));\n  // (tall field: sunk more, from higher up)\n  col *= 1.0 - (0.35 + 0.15 * tall) * smoothstep(0.55 - 0.15 * tall, 1.0, uv.y);\n  // film grain\n  col += (hash21(px + fract(t * 7.0) * 113.0) - 0.5) * 0.03;\n  o = vec4(col, 1.0);\n}", pt = "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 o;\nuniform vec2 uRes;    // drawing size (px)\nuniform float uUnit;  // length unit: the scene's height (px)\nuniform float uDpr;\nuniform float uTime;\nuniform float uRise;  // 0 = melted (dim light), 1 = formed\nuniform vec3 uInk;    // water the light does not reach (near black)\nuniform vec3 uDeep;   // deep navy\nuniform vec3 uMid;    // blue of the light shafts\nuniform vec3 uHigh;   // light blue near the surface\nuniform vec3 uWhite;  // core of the light\nuniform float uAngle; // light angle (rad, --nf-light-angle): tilts the fan's center\nuniform float uGain;  // light strength (lightGain)\n\nfloat hash1(float x){ return fract(sin(x * 127.1) * 43758.5453); }\nfloat hash21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat noise1(float x){\n  float i = floor(x), f = fract(x);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(hash1(i), hash1(i + 1.0), f);\n}\nfloat noise2(vec2 p){\n  vec2 i = floor(p), f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(hash21(i), hash21(i + vec2(1, 0)), f.x),\n             mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), f.x), f.y);\n}\nfloat fbm(vec2 p){\n  float v = 0.0, a = 0.5;\n  for (int i = 0; i < 4; i++) { v += a * noise2(p); p = p * 2.03 + 17.1; a *= 0.5; }\n  return v;\n}\n\n// caustics: a net of thin light lines that drifts and changes shape\nfloat caustic(vec2 q, float t){\n  vec2 w = q + vec2(fbm(q * 0.7 + vec2(t * 0.06, 0.0)), fbm(q * 0.7 + vec2(7.3, -t * 0.05))) * 1.6;\n  float r1 = 1.0 - abs(noise2(w * 2.1) * 2.0 - 1.0);\n  float r2 = 1.0 - abs(noise2(w * 3.9 + 11.0 + t * 0.03) * 2.0 - 1.0);\n  return pow(r1, 7.0) * 0.75 + pow(r2, 10.0) * 0.55;\n}\n\n// one layer of marine snow: one particle per cell of the grid, sinking slowly and swaying\nfloat snow(vec2 px, float cell, float fall, float size, float density, float seed, float t){\n  vec2 g = (px - vec2(0.0, t * fall * cell)) / cell;\n  vec2 id = floor(g);\n  vec2 f = fract(g);\n  float h = hash21(id + seed);\n  if (h > density) return 0.0;\n  vec2 pos = vec2(hash21(id + seed + 1.3), hash21(id + seed + 2.7)) * 0.7 + 0.15;\n  pos.x += sin(t * 0.25 + h * 40.0) * 0.1;\n  float s = size * mix(0.6, 1.6, pow(hash21(id + seed + 4.1), 3.0)) * uDpr;\n  float d = length((f - pos) * cell);\n  float dot1 = smoothstep(s, s * 0.2, d);\n  float twinkle = 0.55 + 0.45 * sin(t * (0.4 + h * 1.3) + h * 60.0);\n  return dot1 * twinkle * (0.25 + 0.75 * pow(hash21(id + seed + 5.9), 2.0));\n}\n\n// maps brightness to the color steps: dark down to black, only the brightest to white\nvec3 ramp(float x){\n  vec3 c = uInk;\n  c = mix(c, uDeep, smoothstep(0.0, 0.14, x));\n  c = mix(c, uMid, smoothstep(0.1, 0.45, x));\n  c = mix(c, uHigh, smoothstep(0.42, 0.85, x));\n  c = mix(c, uWhite, smoothstep(0.8, 1.25, x));\n  return c;\n}\n\nvoid main(){\n  vec2 px = vec2(vUv.x, 1.0 - vUv.y) * uRes;       // top to bottom\n  vec2 p = vec2(px.x - uRes.x * 0.5, px.y) / uUnit; // center = 0, the scene's height = 1\n  float t = uTime;\n  float light = mix(0.18, 1.0, uRise) * uGain;\n\n  // --- light shafts: a fan from the bright surface above the field\n  vec2 d = p - vec2(0.0, -0.6);\n  float dist = length(d);\n  float ang = atan(d.x, d.y) - uAngle;\n  // the surface's motion sways the shafts in bundles, more toward the bottom\n  ang += (noise1(t * 0.05) - 0.5) * 0.04\n       + (fbm(vec2(ang * 3.0, t * 0.045)) - 0.5) * 0.07\n       + (noise2(vec2(ang * 7.0, dist * 1.5 - t * 0.12)) - 0.5) * 0.03 * smoothstep(0.3, 1.5, dist);\n  float broad = fbm(vec2(ang * 4.0 + 3.0, t * 0.03));\n  float bundle = fbm(vec2(ang * 13.0, t * 0.05 + dist * 0.12));\n  float thread = noise2(vec2(ang * 42.0, t * 0.08 - dist * 0.25));\n  float shafts = smoothstep(0.42, 0.78, broad) * 0.55\n               + pow(smoothstep(0.42, 0.85, bundle), 1.6) * 0.75\n               + pow(smoothstep(0.5, 0.95, thread), 2.0) * 0.4 * exp(-dist * 0.8);\n  // each shaft's brightness breathes slowly\n  shafts *= 0.45 + 0.9 * fbm(vec2(ang * 9.0 - 5.0, t * 0.07));\n  float fan = exp(-ang * ang / (2.0 * 0.3 * 0.3));\n  // deep sea: the shafts darken downward (nearly gone at the scene's bottom)\n  float reach = exp(-max(p.y, 0.0) * 1.35);\n  float rays = shafts * fan * reach;\n\n  // --- the surface: the scene's top edge, finer farther away (seen at a slant from below)\n  float sy = max(p.y, 0.0);\n  float z = 1.0 / (0.16 + sy * 1.4);\n  vec2 q = vec2(p.x * z * 0.9, z * 1.8);\n  float caus = caustic(q, t);\n  float band = smoothstep(0.5, 0.0, sy);\n  float sun = exp(-p.x * p.x * 3.2) * exp(-sy * 3.2);\n  float core = exp(-(p.x * p.x * 6.0 + (sy + 0.03) * (sy + 0.03) * 60.0));\n  float surface = band * (0.05 + caus * (0.12 + 2.0 * sun)) + core * (0.6 + 1.4 * caus);\n\n  // --- the water: a little bluer at the top, black below\n  float water = exp(-sy * 2.2) * 0.1 * (0.5 + 0.5 * fan);\n\n  float lum = (water + rays * 0.8 + surface) * light;\n  // darker at the sides\n  lum *= 1.0 - 0.55 * smoothstep(0.35, 1.0, abs(vUv.x - 0.5) * 2.0);\n\n  // --- particles: brighter inside the shafts\n  float motes = snow(px, 16.0 * uDpr, 0.35, 0.7, 0.5, 1.0, t) * 0.55\n              + snow(px, 31.0 * uDpr, 0.22, 0.8, 0.45, 9.0, t) * 0.8\n              + snow(px, 67.0 * uDpr, 0.12, 1.2, 0.35, 23.0, t);\n  float litMotes = motes * (0.3 + 2.6 * (rays + surface * 0.6)) * mix(0.35, 1.0, uRise);\n\n  vec3 col = ramp(lum) + mix(uHigh, uWhite, 0.4) * litMotes * 1.2;\n  // a very weak grain that hides the banding of the color steps\n  col += (hash21(px + fract(t * 7.0) * 113.0) - 0.5) * (2.0 / 255.0);\n  o = vec4(col, 1.0);\n}", mt = "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 o;\nuniform vec2 uRes;\nuniform float uDpr;\nuniform float uTime;\nuniform float uRise;\nuniform vec3 uInk;    // the water (navy, near black)\nuniform vec3 uDeep;   // navy near the surface\nuniform vec3 uMid;    // blue of the light shaft\nuniform vec3 uHigh;   // light blue of the glow\nuniform vec3 uWhite;  // core of the light\nuniform vec3 uWarm;   // warm color of the glints\nuniform vec3 uPage;   // the page's ground (the top edge blends into it)\n\nconst float A = 2.0;                 // the frame's aspect (width / height)\nconst vec2 SRC = vec2(0.515, 0.265); // the light source (place in the frame)\n\nfloat hash1(float x){ return fract(sin(x * 127.1) * 43758.5453); }\nfloat hash21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat noise1(float x){\n  float i = floor(x), f = fract(x);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(hash1(i), hash1(i + 1.0), f);\n}\nfloat noise2(vec2 p){\n  vec2 i = floor(p), f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(hash21(i), hash21(i + vec2(1, 0)), f.x),\n             mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), f.x), f.y);\n}\nfloat fbm(vec2 p){\n  float v = 0.0, a = 0.5;\n  for (int i = 0; i < 4; i++) { v += a * noise2(p); p = p * 2.03 + 17.1; a *= 0.5; }\n  return v;\n}\n\n// a 2:1 frame covering the field (too wide: the sides are cut; too tall: the bottom is cut; the top stays)\nvec2 frame(vec2 uv){\n  float ca = uRes.x / uRes.y;\n  vec2 s = ca > A ? vec2(1.0, A / ca) : vec2(ca / A, 1.0);\n  return vec2((1.0 - s.x) * 0.5, 0.0) + uv * s;\n}\n\n// the field of one ball of light (inverse square of the distance). sq squashes it across / down\nfloat ball(vec2 p, vec2 c, float r, vec2 sq){\n  vec2 d = (p - c) * vec2(A, 1.0) * sq;\n  return r * r / (dot(d, d) + 1e-6);\n}\n\n// glints around the source (metaballs): slowly circling balls whose fields add up, so near ones melt together\nfloat goo(vec2 p, float t){\n  float s = 0.0;\n  for (int i = 0; i < 14; i++) {\n    float fi = float(i);\n    float k = hash1(fi);\n    vec2 home = SRC + vec2((hash1(fi + 7.0) - 0.5) * mix(0.05, 0.11, k), -0.01 - k * 0.12);\n    vec2 drift = vec2(sin(t * (0.18 + 0.08 * hash1(fi + 2.0)) + fi * 2.1),\n                      cos(t * (0.22 + 0.08 * hash1(fi + 5.0)) + fi * 1.3)) * vec2(0.024, 0.008);\n    float r = mix(0.004, 0.009, hash1(fi + 3.0)) * mix(1.0, 0.6, k)\n            * (0.7 + 0.6 * noise1(t * 0.18 + fi * 4.0));\n    s += ball(p, home + drift, r, vec2(0.8, 3.2));\n  }\n  // two drops of light, stretched down, dripping from the surface\n  s += ball(p, vec2(0.512, 0.13 + sin(t * 0.15) * 0.008), 0.0045, vec2(2.6, 0.55));\n  s += ball(p, vec2(0.534, 0.145 + cos(t * 0.13) * 0.008), 0.004, vec2(2.2, 0.6));\n  return s;\n}\n\n// warm motes (bokeh): sink slowly, sway and twinkle\nfloat bokeh(vec2 px, float cell, float fall, float size, float density, float seed, float soft, float t){\n  vec2 g = (px - vec2(sin(t * 0.07 + seed) * cell * 0.3, t * fall * cell)) / cell;\n  vec2 id = floor(g);\n  vec2 f = fract(g);\n  float h = hash21(id + seed);\n  if (h > density) return 0.0;\n  vec2 pos = vec2(hash21(id + seed + 1.3), hash21(id + seed + 2.7)) * 0.6 + 0.2;\n  float s = size * mix(0.6, 1.5, hash21(id + seed + 4.1)) * uDpr;\n  float d = length((f - pos) * cell);\n  float twinkle = 0.5 + 0.5 * sin(t * (0.3 + h * 0.9) + h * 50.0);\n  return smoothstep(s, s * soft, d) * twinkle;\n}\n\nvoid main(){\n  vec2 uv = vec2(vUv.x, 1.0 - vUv.y);\n  vec2 px = uv * uRes;\n  vec2 f = frame(uv);\n  float t = uTime;\n\n  // --- melt: a slow domain warp over everything, stronger near the surface\n  float nearTop = 1.0 - smoothstep(0.0, 0.5, f.y);\n  vec2 wq = f * vec2(3.0, 4.5);\n  vec2 warp = vec2(fbm(wq + vec2(t * 0.05, -t * 0.035)),\n                   fbm(wq + vec2(5.2 - t * 0.04, 1.7 + t * 0.05))) - 0.5;\n  vec2 g = f + warp * vec2(0.01, 0.016) * (0.4 + 1.2 * nearTop);\n\n  // --- water: navy near black, its shading drifts slowly\n  vec3 col = mix(uInk, uDeep, 0.25 * fbm(g * vec2(2.0, 3.0) + t * 0.012));\n\n  // --- surface: the top band. Ripples finer further away (up); only near the source they shine\n  float band = smoothstep(0.02, 0.1, g.y) * (1.0 - smoothstep(0.2, 0.3, g.y));\n  float persp = 1.0 / (0.06 + g.y);\n  vec2 rq = vec2((g.x - SRC.x) * A * persp * 1.8, persp * 4.5);\n  rq += vec2(fbm(rq * 0.35 + t * 0.05), fbm(rq * 0.35 + 9.0 - t * 0.04)) * 1.1;\n  float ridge = pow(1.0 - abs(noise2(rq + vec2(t * 0.08, 0.0)) * 2.0 - 1.0), 3.0)\n              * smoothstep(0.3, 0.7, noise2(rq * vec2(0.6, 0.3) + 4.0 - t * 0.03));\n  float sx = (g.x - SRC.x) * A;\n  float near = exp(-sx * sx / 0.06) * exp(-pow(max(SRC.y - g.y, 0.0), 2.0) / 0.01);\n  float ripple = ridge * band * (0.02 + 1.0 * near);\n  col += mix(uMid, uHigh, near) * ripple * 0.2;\n  // the band is faintly bright\n  col += uDeep * 0.5 * band * (0.6 + 0.6 * fbm(vec2(g.x * 5.0 - t * 0.02, g.y * 9.0)));\n\n  // --- glints: the melted balls and the ripple crests near the source join and part\n  float field = goo(g, t) + ridge * near * band * 1.3;\n  float glint = smoothstep(0.55, 2.2, field);\n  float sheen = min(field, 2.5) * 0.14;\n\n  // --- core and glow: breathe slowly\n  float pulse = 0.85 + 0.3 * noise1(t * 0.12);\n  vec2 dc = (g - SRC) * vec2(A, 2.4);\n  float dd = dot(dc, dc);\n  float core = exp(-dd / 0.0016) * 0.75 * pulse;\n  float halo = (exp(-dd / 0.003) * 0.6 + exp(-dd / 0.025) * 0.4 + exp(-sqrt(dd) / 0.22) * 0.16) * pulse;\n\n  // --- shaft: from the source down to the left. It sways, its streaks flow, wider and fainter below\n  float by = clamp((g.y - SRC.y) / (1.0 - SRC.y), 0.0, 1.0);\n  float bx = mix(SRC.x, 0.39, by)\n           + (fbm(vec2(g.y * 2.2 - t * 0.035, t * 0.025)) - 0.5) * 0.04 * by\n           + sin(t * 0.11) * 0.004;\n  float bw = mix(0.03, 0.12, sqrt(by));\n  float dx = (g.x - bx) * A;\n  float shaft = exp(-dx * dx / (bw * bw))\n              * smoothstep(SRC.y - 0.04, SRC.y + 0.03, g.y)\n              * (1.0 - 0.75 * smoothstep(0.35, 1.0, g.y));\n  // a faint haze around the shaft\n  shaft += exp(-dx * dx / (bw * bw * 6.0)) * 0.3\n         * smoothstep(SRC.y - 0.02, SRC.y + 0.08, g.y) * (1.0 - 0.8 * smoothstep(0.3, 1.0, g.y));\n  shaft *= 0.65 + 0.5 * fbm(vec2(g.y * 1.6 - t * 0.07, t * 0.04));\n  shaft *= 0.75 + 0.4 * noise2(vec2(dx * 28.0, g.y * 2.5 - t * 0.12));\n\n  // --- blurred light on the far surface (upper right)\n  float smudge = 0.0;\n  smudge += exp(-pow((g.x - 0.935) * A / 0.07, 2.0) - pow((g.y - 0.058 + sin(t * 0.05) * 0.004) / 0.018, 2.0));\n  smudge += 0.45 * exp(-pow((g.x - 0.59) * A / 0.1, 2.0) - pow((g.y - 0.045) / 0.02, 2.0));\n  smudge += 0.3 * exp(-pow((g.x - 0.86) * A / 0.12, 2.0) - pow((g.y - 0.0) / 0.02, 2.0));\n  smudge *= 0.7 + 0.5 * fbm(vec2(g.x * 6.0 + t * 0.04, t * 0.03));\n\n  // --- warm bokeh discs drifting under the source\n  float disc = 0.0;\n  for (int i = 0; i < 4; i++) {\n    float fi = float(i);\n    vec2 c = SRC + vec2(-0.03 + hash1(fi + 11.0) * 0.05, 0.03 + hash1(fi + 13.0) * 0.05)\n           + vec2(sin(t * 0.09 + fi * 2.0), cos(t * 0.07 + fi * 3.0)) * 0.008;\n    vec2 d = (g - c) * vec2(A, 1.0);\n    float r = mix(0.004, 0.007, hash1(fi + 17.0));\n    disc += smoothstep(r, r * 0.55, length(d)) * (0.5 + 0.5 * sin(t * 0.4 + fi * 7.0));\n  }\n\n  // --- motes: large blurred ones in front, small ones behind\n  float m = bokeh(px, 90.0 * uDpr, 0.05, 2.0, 0.22, 3.0, 0.15, t) * 0.7\n          + bokeh(px, 46.0 * uDpr, 0.08, 1.1, 0.28, 11.0, 0.3, t)\n          + bokeh(px, 170.0 * uDpr, 0.03, 6.0, 0.14, 29.0, 0.0, t) * 0.2;\n\n  col += mix(uMid, uWhite, 0.15) * shaft * 0.4;\n  col += uHigh * halo * 0.5 + mix(uHigh, uWarm, 0.7) * sheen * 0.5;\n  col += uHigh * smudge * 0.22;\n  col += uWarm * glint * 0.5;\n  col += uWhite * core;\n  col += uWarm * disc * 0.35;\n  col += mix(uHigh, uWarm, 0.6) * m * (0.12 + 0.9 * (shaft + halo));\n\n  // --- amount of light (--nf-rise): dim while melted, back as it forms\n  col *= mix(0.3, 1.0, uRise);\n  // top edge: blends from the page's ground. Bottom: sunk a little (the text of the band over it)\n  col = mix(uPage, col, smoothstep(0.0, 0.1, uv.y));\n  col *= 1.0 - 0.3 * smoothstep(0.55, 1.0, uv.y);\n  // film grain\n  col += (hash21(px + fract(t * 7.0) * 113.0) - 0.5) * 0.025;\n  o = vec4(col, 1.0);\n}", ht = "nf-deep-water", gt = 16e5, _t = 1.5, vt = 42, yt = 2e4, bt = {
+	ink: (e) => V(e.rgb("surface"), .12),
+	deep: (e) => V(e.rgb("surface"), 2),
+	mid: (e) => B(V(e.rgb("inverse-primary"), 1.15), 2.6),
+	high: (e) => B(e.rgb("primary"), 1.9),
 	white: (e) => e.rgb("on-surface"),
 	page: (e) => e.rgb("surface"),
 	warm: (e) => e.rgb("effect-sunlight")
-}, yt = [
+}, xt = {
+	ink: (e) => B(V(e.rgb("surface"), .5), 1.2),
+	deep: (e) => B(V(e.rgb("surface-container-low"), .45), 1.3),
+	mid: (e) => B(e.rgb("secondary-container"), 1.3),
+	high: (e) => B(V(e.rgb("primary"), .8), 1.2),
+	white: (e) => e.rgb("on-surface"),
+	page: (e) => e.rgb("surface"),
+	warm: (e) => B(e.rgb("effect-sunlight"), 3)
+}, St = [
 	"uRes",
 	"uUnit",
 	"uDpr",
@@ -2148,20 +2158,20 @@ var ut = D({
 	"uGain",
 	"uImg",
 	"uImgSize",
-	...Object.keys(vt).map((e) => "u" + e[0].toUpperCase() + e.slice(1))
+	...Object.keys(bt).map((e) => "u" + e[0].toUpperCase() + e.slice(1))
 ];
-function bt(e, t) {
+function Ct(e, t) {
 	let n = parseFloat(getComputedStyle(e).getPropertyValue(t));
 	return Number.isFinite(n) ? n : void 0;
 }
-function xt(e) {
-	let { pattern: t = "deep", src: n } = e;
-	return /* @__PURE__ */ d(St, {
+function wt(e) {
+	let { pattern: t = "melt", src: n } = e;
+	return /* @__PURE__ */ d(Tt, {
 		...e,
 		pattern: t
 	}, `${t} ${n ?? ""}`);
 }
-function St({ pattern: e, src: t, rise: n, still: r, allowTouch: s, allowReducedMotion: u, className: f }) {
+function Tt({ pattern: e, src: t, rise: n, still: r, allowTouch: s, allowReducedMotion: u, className: f }) {
 	let p = c(null), [m, h] = l(!1);
 	o(() => {
 		h(!!p.current?.parentElement?.closest("[data-motion=\"paused\"]"));
@@ -2169,8 +2179,8 @@ function St({ pattern: e, src: t, rise: n, still: r, allowTouch: s, allowReduced
 	let g = c(n);
 	g.current = n;
 	let [_, v] = oe(p, {
-		maxPixels: mt,
-		maxDpr: ht,
+		maxPixels: gt,
+		maxDpr: _t,
 		maxFps: 30,
 		allowTouch: s,
 		allowReducedMotion: u,
@@ -2181,7 +2191,11 @@ function St({ pattern: e, src: t, rise: n, still: r, allowTouch: s, allowReduced
 				if (n.shaderSource(r, t), n.compileShader(r), !n.getShaderParameter(r, n.COMPILE_STATUS)) throw Error(n.getShaderInfoLog(r) ?? "shader");
 				return r;
 			}, a = n.createProgram();
-			if (n.attachShader(a, i(n.VERTEX_SHADER, dt)), n.attachShader(a, i(n.FRAGMENT_SHADER, e === "photo" ? ft : pt)), n.linkProgram(a), !n.getProgramParameter(a, n.LINK_STATUS)) throw Error("link");
+			if (n.attachShader(a, i(n.VERTEX_SHADER, dt)), n.attachShader(a, i(n.FRAGMENT_SHADER, {
+				melt: mt,
+				photo: ft,
+				deep: pt
+			}[e])), n.linkProgram(a), !n.getProgramParameter(a, n.LINK_STATUS)) throw Error("link");
 			n.useProgram(a);
 			let o = n.createBuffer();
 			n.bindBuffer(n.ARRAY_BUFFER, o), n.bufferData(n.ARRAY_BUFFER, new Float32Array([
@@ -2196,7 +2210,7 @@ function St({ pattern: e, src: t, rise: n, still: r, allowTouch: s, allowReduced
 			]), n.STATIC_DRAW);
 			let s = n.getAttribLocation(a, "aPos");
 			n.enableVertexAttribArray(s), n.vertexAttribPointer(s, 2, n.FLOAT, !1, 0, 0);
-			let c = Object.fromEntries(yt.map((e) => [e, n.getUniformLocation(a, e)])), l = {
+			let c = Object.fromEntries(St.map((e) => [e, n.getUniformLocation(a, e)])), l = {
 				prog: a,
 				buf: o,
 				tex: null,
@@ -2214,14 +2228,14 @@ function St({ pattern: e, src: t, rise: n, still: r, allowTouch: s, allowReduced
 			}
 			return l;
 		},
-		draw: (e, t, n) => {
-			if (!t.ready) return;
-			let r = p.current;
-			if (!r) return;
-			let i = t.u, a = g.current ?? bt(r, "--nf-rise") ?? 1, o = bt(r, "--nf-scene-unit") ?? n.height, s = x(r);
-			e.viewport(0, 0, n.pixelWidth, n.pixelHeight), e.uniform2f(i.uRes, n.pixelWidth, n.pixelHeight), e.uniform1f(i.uUnit, Math.max(o, 1) * n.dpr), e.uniform1f(i.uDpr, n.dpr), e.uniform1f(i.uTime, gt + (n.still ? 0 : n.time)), e.uniform1f(i.uRise, Math.min(1, Math.max(0, a))), e.uniform1f(i.uAngle, s.angle), e.uniform1f(i.uGain, S(s));
-			for (let [t, r] of Object.entries(vt)) e.uniform3fv(i["u" + t[0].toUpperCase() + t.slice(1)], r(n));
-			e.drawArrays(e.TRIANGLE_STRIP, 0, 4);
+		draw: (t, n, r) => {
+			if (!n.ready) return;
+			let i = p.current;
+			if (!i) return;
+			let a = n.u, o = g.current ?? Ct(i, "--nf-rise") ?? 1, s = Ct(i, "--nf-scene-unit") ?? r.height, c = x(i);
+			t.viewport(0, 0, r.pixelWidth, r.pixelHeight), t.uniform2f(a.uRes, r.pixelWidth, r.pixelHeight), t.uniform1f(a.uUnit, Math.max(s, 1) * r.dpr), t.uniform1f(a.uDpr, r.dpr), t.uniform1f(a.uTime, vt + (r.still ? 0 : r.time)), t.uniform1f(a.uRise, Math.min(1, Math.max(0, o))), t.uniform1f(a.uAngle, c.angle), t.uniform1f(a.uGain, S(c));
+			for (let [n, i] of Object.entries(e === "melt" ? xt : bt)) t.uniform3fv(a["u" + n[0].toUpperCase() + n.slice(1)], i(r));
+			t.drawArrays(t.TRIANGLE_STRIP, 0, 4);
 		},
 		dispose: (e, t) => {
 			t.disposed = !0, e.deleteTexture(t.tex), e.deleteBuffer(t.buf), e.deleteProgram(t.prog);
@@ -2247,7 +2261,7 @@ function St({ pattern: e, src: t, rise: n, still: r, allowTouch: s, allowReduced
 		}, l = (n) => {
 			t = 0;
 			let s = o?.getAttribute(i);
-			!(s === "rising" || s === "surface" && (bt(e, "--nf-rise") ?? 1) < .999) || n - a > _t ? v.current?.redraw() : (n - r >= 1e3 / 30 - 4 && (r = n, v.current?.redraw()), t = requestAnimationFrame(l));
+			!(s === "rising" || s === "surface" && (Ct(e, "--nf-rise") ?? 1) < .999) || n - a > yt ? v.current?.redraw() : (n - r >= 1e3 / 30 - 4 && (r = n, v.current?.redraw()), t = requestAnimationFrame(l));
 		}, u = (e) => {
 			o = e, e.getAttribute("data-nf-rise") === "rising" ? t ||= (a = performance.now(), requestAnimationFrame(l)) : t && e.getAttribute("data-nf-rise") === "surface" || c();
 		}, d = (t) => {
@@ -2270,36 +2284,40 @@ function St({ pattern: e, src: t, rise: n, still: r, allowTouch: s, allowReduced
 		v
 	]), /* @__PURE__ */ d("div", {
 		ref: p,
-		className: ["nf-deep-water", f].filter(Boolean).join(" "),
+		className: [
+			"nf-shinkai",
+			ht,
+			f
+		].filter(Boolean).join(" "),
 		"data-pattern": e,
 		"aria-hidden": "true"
 	});
 }
 // src/effects/registry.tsx
-var Ct = {
-	noctiluca: H,
-	komorebi: U,
-	inazuma: q,
-	yuki: Y,
+var Et = {
+	noctiluca: U,
+	komorebi: W,
+	inazuma: J,
+	yuki: X,
 	shigure: Ie,
 	hotaru: Ue,
 	hanafubuki: Xe,
 	kagerou: lt
-}, wt = [
-	ue,
-	fe,
-	Ce,
-	Oe,
+}, Dt = [
+	le,
+	de,
+	Se,
+	De,
 	Le,
 	We,
 	Ze,
 	ut
 ];
-function Tt(e) {
-	return wt.find((t) => t.name === e);
+function Ot(e) {
+	return Dt.find((t) => t.name === e);
 }
-var Et = "(prefers-color-scheme: dark)", Dt = (e) => {
-	let t = window.matchMedia(Et);
+var kt = "(prefers-color-scheme: dark)", At = (e) => {
+	let t = window.matchMedia(kt);
 	t.addEventListener("change", e);
 	let n = new MutationObserver(e);
 	return n.observe(document.documentElement, {
@@ -2308,20 +2326,22 @@ var Et = "(prefers-color-scheme: dark)", Dt = (e) => {
 	}), () => {
 		t.removeEventListener("change", e), n.disconnect();
 	};
-}, Ot = () => {
+}, jt = () => {
 	let e = document.documentElement.dataset.mode;
-	return e === "light" || e === "dark" ? e : window.matchMedia(Et).matches ? "dark" : "light";
+	return e === "light" || e === "dark" ? e : window.matchMedia(kt).matches ? "dark" : "light";
 };
-function kt() {
-	let { theme: t, resolvedMode: n } = e(), r = u(Dt, Ot, () => void 0), i = n ?? r;
+function Mt() {
+	let { theme: t, resolvedMode: n } = e(), r = u(At, jt, () => void 0), i = n ?? r;
 	if (t.effect && !(t.effectModes.length < t.modes.length && !(i && t.effectModes.includes(i)))) return {
 		name: t.effect,
-		Component: Ct[t.effect],
+		Component: Et[t.effect],
 		props: t.effectProps ?? {}
 	};
 }
-function At() {
-	let e = kt();
+function Nt() {
+	let e = Mt();
 	return e ? /* @__PURE__ */ d(e.Component, { ...e.props }) : null;
 }
-export { xt as DeepWater, Xe as Hanafubuki, Ue as Hotaru, q as Inazuma, lt as Kagerou, U as Komorebi, H as Noctiluca, p as POINTER_FOLLOW_OFF, Ie as Shigure, At as ThemeEffect, Y as Yuki, L as ambientTimer, D as defineEffect, w as defineParams, ee as displacementField, wt as effectCatalog, y as effectColorRoles, Ct as effects, Tt as getEffectDefinition, F as glowSprite, Ge as hanafubukiParams, Re as hotaruParams, W as inazumaParams, n as isMotionPaused, Qe as kagerouParams, de as komorebiParams, C as motionNames, m as motionOffQueries, le as noctilucaParams, T as paramDefaults, A as particleField, _ as pointerFollow, I as pointerRipple, se as saturate, X as shigureParams, R as shimmer, t as subscribeMotionPaused, te as useDisplacementField, j as useParticleField, v as usePointerFollow, kt as useThemeEffect, oe as useWebglField, ae as webglField, E as withDefaults, J as yukiParams };
+// src/effects/index.ts
+var Pt = wt;
+export { Pt as DeepWater, Xe as Hanafubuki, Ue as Hotaru, J as Inazuma, lt as Kagerou, W as Komorebi, U as Noctiluca, p as POINTER_FOLLOW_OFF, Ie as Shigure, wt as Shinkai, Nt as ThemeEffect, X as Yuki, L as ambientTimer, D as defineEffect, w as defineParams, ee as displacementField, Dt as effectCatalog, y as effectColorRoles, Et as effects, Ot as getEffectDefinition, F as glowSprite, Ge as hanafubukiParams, Re as hotaruParams, G as inazumaParams, n as isMotionPaused, Qe as kagerouParams, ue as komorebiParams, C as motionNames, m as motionOffQueries, ce as noctilucaParams, T as paramDefaults, A as particleField, _ as pointerFollow, I as pointerRipple, B as saturate, Oe as shigureParams, R as shimmer, t as subscribeMotionPaused, te as useDisplacementField, j as useParticleField, v as usePointerFollow, Mt as useThemeEffect, oe as useWebglField, ae as webglField, E as withDefaults, Y as yukiParams };
