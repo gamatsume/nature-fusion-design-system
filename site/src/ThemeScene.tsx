@@ -1,4 +1,4 @@
-import { useMemo, type CSSProperties } from 'react';
+import { useId, useMemo, type CSSProperties } from 'react';
 import { NatureTheme } from '@nf/themes';
 import type { ThemeName } from '@nf/tokens';
 import { pointCloud } from '@nf/effects/intro';
@@ -22,7 +22,7 @@ const photoSizes = {
 /** The Theme pages' card: what the scene shows (the scene itself is decorative). */
 const sceneCaptions: Record<ThemeName, string> = {
   base: '木漏れ日の光の筋と塵（トークンで描いた図）',
-  ocean: 'クジラの写真に夜光虫の航跡を重ねた図',
+  ocean: 'クジラの写真（Ocean の情景）',
   mist: '霧の中の石とその影（トークンで描いた図）',
   moss: '手前でぼけた葉と雫（トークンで描いた図）',
 };
@@ -87,12 +87,13 @@ export function ThemeScene({ theme, photoLoading = 'priority' }: {
 /** Theme pages: the scene of `theme` as a still card, in that theme's tokens, with one line on what it shows. */
 // Mode follows the page (Ocean only: fixed to dark).
 export function ThemeSceneCard({ theme }: { theme: ThemeName }) {
+  const captionId = useId();
   return (
-    <figure className="theme-scene-figure">
+    <figure className="theme-scene-figure" aria-labelledby={captionId}>
       <NatureTheme theme={theme} scope="element" className="theme-scene-card">
         <ThemeScene theme={theme} photoLoading="lazy" />
       </NatureTheme>
-      <figcaption className="theme-scene-figure__caption">{sceneCaptions[theme]}</figcaption>
+      <figcaption id={captionId} className="theme-scene-figure__caption">{sceneCaptions[theme]}</figcaption>
     </figure>
   );
 }

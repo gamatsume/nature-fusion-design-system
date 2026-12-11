@@ -19,7 +19,6 @@ export interface Group {
 export interface Section {
   id: string;
   label: string;
-  description: string;
   groups: Group[];
 }
 
@@ -32,7 +31,6 @@ export const sections: Section[] = [
   {
     id: 'principles',
     label: 'Principles',
-    description: 'デザイン原則',
     groups: [
       {
         pages: [
@@ -48,7 +46,6 @@ export const sections: Section[] = [
   {
     id: 'styles',
     label: 'Style',
-    description: '色・文字・形・動き',
     groups: [
       {
         pages: [
@@ -69,13 +66,11 @@ export const sections: Section[] = [
   {
     id: 'icons',
     label: 'Icons',
-    description: '線のアイコン',
     groups: [{ pages: [{ path: '/assets/icons', title: 'Icons', load: () => import('./pages/assets/icons.mdx') }] }],
   },
   {
     id: 'effects',
     label: 'Effects',
-    description: '自然の動きの装飾',
     groups: [
       {
         pages: [
@@ -112,7 +107,6 @@ export const sections: Section[] = [
   {
     id: 'components',
     label: 'Components',
-    description: '画面の部品',
     groups: [
       {
         label: 'サイト用',
@@ -191,7 +185,6 @@ export const sections: Section[] = [
   {
     id: 'themes',
     label: 'Themes',
-    description: '情景ごとの Theme',
     groups: [
       {
         pages: [
@@ -207,13 +200,11 @@ export const sections: Section[] = [
   {
     id: 'assets',
     label: 'Assets',
-    description: 'ロゴ',
     groups: [{ pages: [{ path: '/assets/logo', title: 'Logo', load: () => import('./pages/assets/logo.mdx') }] }],
   },
   {
     id: 'guidelines',
     label: 'Guidelines',
-    description: '導入と連携',
     groups: [{ pages: [{ path: '/guides/tailwind', title: 'Tailwind で使う', load: () => import('./pages/guides/tailwind.mdx') }, { path: '/guides/forms', title: 'フォームのエラー', load: () => import('./pages/guides/forms.mdx') }, { path: '/guides/page-layout', title: 'ページの組み', load: () => import('./pages/guides/page-layout.mdx') }, { path: '/guides/ai', title: 'AI で使う', load: () => import('./pages/guides/ai.mdx') }] }],
   },
 ];

@@ -18,7 +18,7 @@
  *   - 写真の層（Ocean：H-03）
  *     - mask の位置：全面 #000 68% → 透明 96%、上の帯（タブレット・SP）#000 45% → 透明
  *     - スクリム（--nf-color-scene-sky の混合率と止まりの位置）：PC 横 94%（0%）→ 78%（max(50%, 720px)：文字の列の幅）→ 透明（max(74%, 960px)）、
- *       1024 以下の横長 94%（0%）→ 78%（50%）→ 透明（85%）、カード 下だけ 透明 55% → 50%
+ *       1024 以下の横長 94%（0%）→ 78%（max(50%, リードの右端 = トップの余白 + 34em)）→ 透明（max(85%, リードの右端 + 10%)）、カード 下だけ 透明 55% → 50%
  *     - 上の帯（縦長のときだけ）の高さ：タブレット 54cqw・SP 64cqw（写真の比率に合わせる）。home.css の文字の上の余白も同じ値（vw）
  *     - object-position：PC・カード 72% 38%、上の帯 60% 70%（出典：写真の方針 §1）
  */
@@ -55,10 +55,14 @@
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(90deg, color-mix(in oklab, var(--nf-color-scene-sky) 94%, transparent) 0%, color-mix(in oklab, var(--nf-color-scene-sky) 78%, transparent) max(50%, 720px), transparent max(74%, 960px));
 }
-/* 1024 or narrower, landscape (900 × 700, 1024 × 768, 812 × 375): the scrim clears from the middle, so the whale shows on the right half; the text keeps AA */
+/*
+ * 1024 or narrower, landscape (900 × 700, 1024 × 768, 812 × 375): 78% to the lead's right edge at most (the home's margin + its
+ * 34em), at least half the screen; clear soon after, so the whale shows on the right. The text keeps AA under every stroke
+ */
 @container (max-width: 1024px) and (orientation: landscape) {
   .theme-scene__photo::after {
-    background: linear-gradient(90deg, color-mix(in oklab, var(--nf-color-scene-sky) 94%, transparent) 0%, color-mix(in oklab, var(--nf-color-scene-sky) 78%, transparent) 50%, transparent 85%);
+    --scene-text-end: calc(var(--home-margin, 0px) + 34em);
+    background: linear-gradient(90deg, color-mix(in oklab, var(--nf-color-scene-sky) 94%, transparent) 0%, color-mix(in oklab, var(--nf-color-scene-sky) 78%, transparent) max(50%, var(--scene-text-end)), transparent max(85%, calc(var(--scene-text-end) + 10%)));
   }
 }
 @container (max-width: 1023px) and (orientation: portrait) {

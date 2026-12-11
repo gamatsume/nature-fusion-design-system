@@ -85,10 +85,12 @@ function LayerLink({ id }: { id: string }) {
       {/* data-initial: the first letter's bearing taken back (home.css) */}
       <span className="home-layer__label" data-initial={label[0]}>
         {label}
-        {beta && <span className="site-sections__beta">Beta</span>}
+        {/* the space: a pause when read out, and the place to go under the name on a narrow row */}
+        {beta && <> <span className="site-sections__beta">Beta</span></>}
       </span>
       {sample && (
-        <span className="home-layer__sample" aria-hidden="true">
+        // inert: the sample's Button stays out of the link's name and out of reach
+        <span className="home-layer__sample" aria-hidden="true" inert>
           {sample}
         </span>
       )}
