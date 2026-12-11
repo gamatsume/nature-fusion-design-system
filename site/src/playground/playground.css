@@ -540,7 +540,11 @@
 .pg-stage-toggle { display: none; justify-self: start; }
 @media (max-width: 1023px) {
   /* over the stage's top right corner (the text column leaves it clear); folded: a row of its own */
-  .pg-stage-toggle { display: inline-flex; position: absolute; z-index: 1; top: var(--nf-space-2xs); right: var(--nf-space-xs); margin: var(--nf-space-3xs); }
+  /* the same space (space-2xs) above it and to its right, inside the stage's frame (the frame: the stage's padding in) */
+  .pg-stage-toggle {
+    display: inline-flex; position: absolute; z-index: 1;
+    top: calc(var(--nf-space-3xs) + var(--nf-space-2xs)); right: calc(var(--site-main-pad) + var(--nf-space-2xs)); margin: 0;
+  }
   .pg-workbench__stage .pg-stage-toggle.nf-button[data-variant='secondary'] { background: var(--site-surface); color: var(--site-text); border-color: var(--nf-color-outline); }
   @media (hover: hover) {
     .pg-workbench__stage .pg-stage-toggle.nf-button[data-variant='secondary']:hover { background: var(--site-surface); color: var(--site-text); border-color: var(--nf-color-outline); }
@@ -550,18 +554,17 @@
   /* a chosen effect's heading lands under the sticky stage, not behind it */
   .pg-panel, .pg-panel .pg-heading { scroll-margin-top: calc(var(--site-header-h) + var(--pg-stage-sticky-sp) + var(--nf-space-s)); }
 }
-/* the fold button's mark (first visit, Playground.tsx foldHint). The stage behind it may be dark or light (its backdrop), so the
-   mark is two rings: the page's surface, then the accent; one of the two always stands out from the stage.
-   The rings widen and fade three times, under 5s in every Theme (each at most 1.6s: 2.2.2), then stay still */
+/* the fold button's mark (first visit, Playground.tsx foldHint): an accent edge inside the button (on its own surface, so it
+   stands out over a dark or a light stage), and a ring of the page's surface that widens and fades three times, under 5s in
+   every Theme (each at most 1.6s: 2.2.2). The ring stops at half the space to the frame: it stays inside the stage */
 .pg-workbench__stage .pg-stage-toggle[data-hint].nf-button[data-variant='secondary'] {
-  --pg-hint-ring: 0 0 0 2px var(--site-surface), 0 0 0 4px var(--nf-color-primary-fill);
   border-color: var(--nf-color-primary-fill);
-  box-shadow: var(--pg-hint-ring);
+  box-shadow: inset 0 0 0 2px var(--nf-color-primary-fill);
   animation: pg-fold-hint min(calc(var(--nf-motion-swell-duration) * 5), 1600ms) var(--nf-motion-swell-easing) 3;
 }
 @keyframes pg-fold-hint {
-  from { box-shadow: var(--pg-hint-ring), 0 0 0 4px color-mix(in srgb, var(--site-surface) 72%, transparent); }
-  to { box-shadow: var(--pg-hint-ring), 0 0 0 var(--nf-space-xs) transparent; }
+  from { box-shadow: inset 0 0 0 2px var(--nf-color-primary-fill), 0 0 0 0 color-mix(in srgb, var(--site-surface) 72%, transparent); }
+  to { box-shadow: inset 0 0 0 2px var(--nf-color-primary-fill), 0 0 0 calc(var(--nf-space-2xs) / 2) transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pg-workbench__stage .pg-stage-toggle[data-hint].nf-button[data-variant='secondary'] { animation: none; }

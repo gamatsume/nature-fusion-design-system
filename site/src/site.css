@@ -86,9 +86,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   padding: 0 min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 2 / 3));
   /* the menu button's padding above and below */
   --site-menu-pad-y: var(--nf-space-4xs);
-  /* below pc: the search and the menu button are one size: 44px, or with large text the icon + its space, or the menu's
-     text line + padding + line (1lh: read on each button, both set in body-sm) */
-  --site-header-control: max(44px, calc(1.25rem + var(--site-icon-pad) * 2), calc(1lh + var(--site-menu-pad-y) * 2 + var(--nf-size-line-surface) * 2));
+  /* below pc: the search and the menu button are one size: 44px, or with large text the icon + its space + line, or the
+     menu's text line + padding + line (1lh: read on each button, both set in body-sm) */
+  --site-header-control: max(44px, calc(1.25rem + var(--site-icon-pad) * 2 + var(--nf-size-line-surface) * 2), calc(1lh + var(--site-menu-pad-y) * 2 + var(--nf-size-line-surface) * 2));
   /* material (operation layer): translucent, blurred, lit edge */
   background: color-mix(in srgb, var(--site-surface) var(--nf-material-opacity), transparent);
   backdrop-filter: blur(var(--nf-material-blur));
@@ -872,6 +872,11 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
     min-width: 0; overflow-wrap: break-word; word-break: auto-phrase;
   }
   .doc-table[data-stack] .doc-cell { min-width: 0; overflow-wrap: anywhere; }
+  /* a token name that copies (copy.css: a top-aligned 44px button on touch): the name's own line is the cell's first line,
+     so the label sits on the name's baseline (not on the cell's taller line) */
+  .doc-table[data-stack] .doc-cell > code.doc-name:only-child:has(> .doc-copy-name) { display: block; }
+  /* a sample row (見本): the sample has no text line, so the label sits at the middle of the sample */
+  .doc-table[data-stack] td[data-label^='見本']::before { align-self: center; }
   .doc-table [data-only='pc'] { display: none !important; }
   .doc-table[data-stack] tr > :first-child:nth-last-child(2) { width: auto; }
   /* two columns (key / value): the key as the row's heading, the value under it; no repeated column labels */

@@ -13,7 +13,8 @@
 //        - Not counted: two blocks both centred in the parent, or one set in the centre on its own (justify-self /
 //          align-self: center); two blocks whose right edges line up in a parent that
 //          aligns to the right (flex-end / end / right); parents that wrap a flex row; the second axis of an offset
-//          layout ([data-axis="offset"]) and Prose bleed ([data-bleed], .nf-bleed), which sit on grid lines.
+//          layout ([data-axis="offset"]) and Prose bleed ([data-bleed], .nf-bleed): the direct children of such a
+//          container, and an offset or bleed block itself, sit on grid lines (blocks further in are counted).
 //     2. Stacked tables (.doc-table[data-stack] with a label column, below 1024px): the left edge of the value column
 //        differs by 2px or more between the tables of one page.
 //   Off grid:   an element with the attribute data-nf-offgrid, and everything inside it, is not counted (a component
@@ -56,7 +57,10 @@ const measure = `(async () => {
     return parts.join(' > ');
   };
   const offgrid = (el) => !!el.closest('[data-nf-offgrid]');
-  const onLine = (el) => !!el.closest('[data-axis="offset"], [data-bleed], .nf-bleed');
+  // the second axis of an offset layout and Prose bleed: the direct children of such a container (and an offset or bleed
+  // block itself) sit on a grid line; blocks further in are counted as usual
+  const lineBox = (el) => el.matches('[data-axis="offset"], [data-bleed]');
+  const onLine = (el) => el.matches('[data-axis="offset"], .nf-bleed');
   const INLINE = /^inline|^none$|^table-(row|cell|column|caption)|^ruby/;
   const px = (v) => parseFloat(v) || 0;
 
@@ -87,7 +91,7 @@ const measure = `(async () => {
     if (blocks.filter(Boolean).length < 2) continue;
     if (offgrid(parent)) { skipped.offgrid++; continue; }
     if (/flex/.test(ps.display) && ps.flexDirection.startsWith('row') && ps.flexWrap !== 'nowrap') { skipped['wrapping flex row']++; continue; }
-    if (onLine(parent)) { skipped['offset axis / bleed']++; continue; }
+    if (lineBox(parent)) { skipped['offset axis / bleed']++; continue; }
     const pr = parent.getBoundingClientRect();
     const inner = { left: pr.left + px(ps.paddingLeft) + px(ps.borderLeftWidth), right: pr.right - px(ps.paddingRight) - px(ps.borderRightWidth) };
     // a grid with several columns: the track each block starts in (same track = compared)
@@ -96,7 +100,8 @@ const measure = `(async () => {
     const starts = [];
     tracks.reduce((x, w) => { starts.push(x); return x + w + gap; }, inner.left);
     const trackOf = (r) => tracks.length < 2 ? 0 : starts.reduce((best, x, i) => (r.left >= x - TOL ? i : best), 0);
-    const toRight = /end|right/.test(ps.alignItems + ps.justifyItems + ps.textAlign) && !/start|left/.test(ps.textAlign + ps.alignItems);
+    // a parent that sets its blocks to the right: flex by align-items, grid by justify-items, a block by text-align
+    const toRight = /flex/.test(ps.display) ? /end|right/.test(ps.alignItems) : /grid/.test(ps.display) ? /end|right/.test(ps.justifyItems) : /^(right|end)$/.test(ps.textAlign);
     const centred = (r) => Math.abs((r.left - inner.left) - (inner.right - r.right)) < TOL;
     const last = new Map();
     for (const b of blocks) {
