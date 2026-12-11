@@ -6,7 +6,7 @@ import { Button } from '@nf/components/Button';
 import { TextField } from '@nf/components/TextField';
 import { MotionPauseToggle } from '@nf/components/MotionPreference';
 import { anchorTarget, useAnchorLanding } from '@nf/motion';
-import { ChevronLeftIcon } from '@nf/icons';
+import { ChevronLeftIcon, PauseIcon, PlayIcon } from '@nf/icons';
 import type { Mode, ThemeName } from '@nf/tokens';
 import { SwitchWithoutTransition } from '../Appearance';
 import { demoArrived, demoLeft } from './demoFocus';
@@ -70,6 +70,8 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
     };
   }, [name]);
 
+  // the top row below 360px: the pause as an icon (the two words do not fit in one row)
+  const narrow = useMediaQuery('(max-width: 359px)');
   // Back link: hidden while scrolling down and at the very bottom (it would cover the text); back when scrolling up
   const [hidden, setHidden] = useState(false);
   // focus on the link, or in the footer just before it (Tab order): never hide or make inert
@@ -137,9 +139,9 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
       <NatureTheme theme={theme} mode={mode}>
         <div className="demo" data-demo={theme} data-thumb={thumb || undefined}>
           {/* below pc: a row at the top of the page, in the flow (the bottom edge stays the page's: the depth gauge, the text) */}
-          {!thumb && <div className="demo-bar" {...(import.meta.env.DEV && { 'data-nf-devtools-ignore': '' })}>
-            <DemoBack motion={motion} />
-          </div>}
+          {!thumb && <nav className="demo-bar" aria-label="デモ" {...(import.meta.env.DEV && { 'data-nf-devtools-ignore': '' })}>
+            <DemoBack motion={motion} narrow={narrow} />
+          </nav>}
           {children}
           {/* from pc: floating at the bottom-right */}
           {!thumb && <div className="demo-back" data-hidden={away || undefined} inert={away} {...(import.meta.env.DEV && { 'data-nf-devtools-ignore': '' })}>
@@ -156,15 +158,28 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
   );
 }
 
+/** The motion pause; icon = the marks only, their names for screen readers (a row with no room for the words). */
+export function DemoPauseToggle({ icon }: { icon?: boolean }) {
+  if (!icon) return <MotionPauseToggle size="s" />;
+  return (
+    <MotionPauseToggle
+      size="s"
+      className="demo-pause"
+      pauseLabel={<><PauseIcon className="demo-pause__mark" /><span className="nf-visually-hidden">動きを止める</span></>}
+      playLabel={<><PlayIcon className="demo-pause__mark" /><span className="nf-visually-hidden">動かす</span></>}
+    />
+  );
+}
+
 /** Back to the demo list, and the motion pause when the page moves on its own. */
-function DemoBack({ motion }: { motion?: boolean }) {
+function DemoBack({ motion, narrow }: { motion?: boolean; narrow?: boolean }) {
   return (
     <>
       <Button size="s" variant="secondary" nativeButton={false} render={<RouterLink to="/demos" viewTransition />}>
         <ChevronLeftIcon />
         <span className="demo-back__label">デモ一覧へ</span>
       </Button>
-      {motion && <MotionPauseToggle size="s" />}
+      {motion && <DemoPauseToggle icon={narrow} />}
     </>
   );
 }

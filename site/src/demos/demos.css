@@ -82,6 +82,17 @@
   border-bottom: 1px solid var(--nf-color-outline-variant);
   background: var(--nf-color-surface-container-low-fill);
 }
+/* the shell's own controls, quieter than the page's: no frame, the muted color. Their marks and words on the column
+   lines (the box reaches out by its padding, as the Mist menu button) */
+.demo-bar .nf-button { border-color: transparent; color: var(--nf-color-on-surface-variant); }
+.demo-bar > :first-child { margin-inline-start: calc(-1 * var(--nf-space-component-l)); }
+.demo-bar > :last-child { margin-inline-end: calc(-1 * var(--nf-space-component-l)); }
+/* the header's first controls a component-s below the row in every Theme (the header's own space above them
+   taken off: Ocean (bar − menu button) / 2, Mist component-xs; Base: the same 8px already) */
+.demo[data-demo='ocean'] > .demo-bar { margin-bottom: calc(var(--nf-space-component-s) - (var(--nf-header-ocean-height) - var(--nf-size-menu-button)) / 2); }
+.demo[data-demo='mist'] > .demo-bar { margin-bottom: calc(var(--nf-space-component-s) - var(--nf-space-component-xs)); }
+/* the pause as an icon: the mark as a block (no line box around it: the button keeps control-s) */
+.demo-pause__mark { display: block; }
 .demo-back {
   position: fixed; right: var(--nf-space-2xs); bottom: var(--nf-space-s); z-index: 50;
   display: flex; gap: var(--nf-space-component-xs);
@@ -261,6 +272,8 @@
 .kikyo-promise { --kikyo-band: var(--nf-color-primary-fill); --kikyo-on-band: var(--nf-color-primary-on-fill); background: var(--kikyo-band); color: var(--kikyo-on-band); }
 [data-mode='dark'] .kikyo-promise { --kikyo-band: var(--nf-color-primary-container-fill); --kikyo-on-band: var(--nf-color-primary-container-on-fill); }
 .kikyo-promise .demo-heading { margin-bottom: var(--nf-space-m); }
+/* the heading on the band: the band's own letters */
+.kikyo-promise .nf-section-heading :is(.nf-section-heading__title, .nf-section-heading__eyebrow) { color: var(--kikyo-on-band); }
 .kikyo-promise__list { row-gap: var(--nf-space-s); }
 .kikyo-promise__item { padding-top: var(--nf-space-2xs); border-top: 1px solid color-mix(in srgb, var(--kikyo-on-band) 32%, transparent); }
 .demo .kikyo-promise__number {
@@ -328,7 +341,8 @@
   .kikyo-visit { display: block; min-height: 0; }
   .kikyo-visit__image { position: relative; inset: auto; z-index: auto; aspect-ratio: 4 / 3; }
   .kikyo-visit__inner { padding-block: 0 var(--nf-space-xl); }
-  .kikyo-visit__panel { max-width: none; margin-top: var(--nf-space-xs); box-shadow: none; }
+  /* the panel's ground is the page's here: no panel, the words on the column line */
+  .kikyo-visit__panel { max-width: none; margin-top: var(--nf-space-xs); padding: 0; background: none; box-shadow: none; }
 }
 
 /* faq */
@@ -383,7 +397,8 @@
   .kikyo-hero .nf-hero__title { max-width: none; }
   .kikyo-hero .kikyo-hero__mark { width: 44vw; right: auto; left: -12vw; bottom: -22vw; }
 
-  .kikyo-intro__title { writing-mode: vertical-rl; margin: 0; line-height: var(--nf-typescale-body-md-line-height); }
+  /* vertical: the half leading of the last column taken back (the text box 1.15em wide), so the letters start on the column line */
+  .kikyo-intro__title { writing-mode: vertical-rl; margin: 0; line-height: var(--nf-typescale-body-md-line-height); margin-left: calc((1.15em - 1lh) / 2); }
   .kikyo-intro .nf-grid { align-items: center; }
 
   .kikyo-process__track {

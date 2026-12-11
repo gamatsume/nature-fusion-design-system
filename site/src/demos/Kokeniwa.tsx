@@ -12,7 +12,6 @@ import { DashboardGrid, type DashboardGridItem } from '@nf/components/DashboardG
 import { DateGrid, type DateLevel } from '@nf/components/DateGrid';
 import { ActivityGrid, activityDateKey, activityRange } from '@nf/components/ActivityGrid';
 import { Link } from '@nf/components/Link';
-import { MotionPauseToggle } from '@nf/components/MotionPreference';
 import { MetaLine } from '@nf/components/MetaLine';
 import { ModeToggle } from '@nf/components/ModeToggle';
 import { NavRail } from '@nf/components/NavRail';
@@ -27,9 +26,9 @@ import { ToastProvider, createToaster } from '@nf/components/Toast';
 import { Tooltip } from '@nf/components/Tooltip';
 import { storage } from '@nf/components/_shared/storage';
 import { ThemeEffect } from '@nf/effects';
-import { CalendarIcon, CheckIcon, EditIcon, HomeIcon, Icon, RefreshIcon, SortIcon, type Glyph } from '@nf/icons';
+import { CalendarIcon, CheckIcon, EditIcon, HomeIcon, RefreshIcon, SortIcon } from '@nf/icons';
 import type { Mode } from '@nf/tokens';
-import { DemoShell, useMediaQuery } from './DemoShell';
+import { DemoPauseToggle, DemoShell, useMediaQuery } from './DemoShell';
 import { DEMO_MODE_KEYS, demoStartMode } from './DemoLoading';
 import { DemoImage } from './DemoImage';
 import { BedsPanel, MemoPanel, initialBeds, initialMemos, isDry, type Bed, type Memo } from './kokeniwaGarden';
@@ -271,10 +270,6 @@ const SECTIONS: Record<string, string[]> = {
   subs: ['subs'],
   memo: ['memo', 'quote'],
 };
-
-/** Pause / play marks for the motion pause as an icon (the icon set has none yet): the 24 grid of the icon frame. */
-const pauseGlyph: Glyph = { name: 'pause', meaning: '動きを止める', aliases: [], keyline: 'portrait', parts: [{ d: 'M9 6v12M15 6v12' }] };
-const playGlyph: Glyph = { name: 'play', meaning: '動かす', aliases: [], keyline: 'portrait', parts: [{ d: 'M8 5.5v13l10-6.5z' }] };
 
 /**
  * The section in view: of the sections whose panels span the bottom edge of the sticky header, the one that starts
@@ -724,6 +719,7 @@ export default function Kokeniwa() {
   // The saved order is applied here (not by the grid), so it is never rewritten for SP; a move on SP saves what is shown.
   const oneColumn = useMediaQuery('(max-width: 767px)');
   const tablet = useMediaQuery('(min-width: 768px) and (max-width: 1023px)');
+  const tabletNarrow = useMediaQuery('(min-width: 768px) and (max-width: 795px)');
   const savedOrder = useSyncExternalStore(storage.subscribe, () => storage.get(ORDER_KEY), () => null);
   // SP: the grid keeps a moved order in memory; an order set from outside (取り消す) starts it again
   const written = useRef<string | null>(null);
@@ -824,17 +820,8 @@ export default function Kokeniwa() {
               end={
                 // デモ一覧へ: in the row instead of floating over the panels (the shell's floating link is hidden for this demo)
                 <span className="kk-back">
-                  {mode === 'dark' &&
-                    (tablet ? (
-                      // 768–1023: the row keeps one line; the pause as an icon, its name for screen readers
-                      <MotionPauseToggle
-                        size="s"
-                        pauseLabel={<><Icon glyph={pauseGlyph} /><span className="nf-visually-hidden">動きを止める</span></>}
-                        playLabel={<><Icon glyph={playGlyph} /><span className="nf-visually-hidden">動かす</span></>}
-                      />
-                    ) : (
-                      <MotionPauseToggle size="s" />
-                    ))}
+                  {/* 768–1023: the row keeps one line; the pause as an icon */}
+                  {mode === 'dark' && <DemoPauseToggle icon={tablet} />}
                   <Link className="kk-back__link" render={<RouterLink to="/demos" viewTransition />}>
                     デモ一覧へ
                   </Link>
@@ -850,7 +837,8 @@ export default function Kokeniwa() {
               <StatusItem label="乾き" tone={dryBeds ? 'warning' : 'success'}>
                 {dryBeds ? `${dryBeds}区画` : 'なし'}
               </StatusItem>
-              <StatusItem label="次の請求">{`${nextBill.name.join('')} ${nextBill.next}日後`}</StatusItem>
+              {/* 768–795: no room for it in the one row (the subscriptions panel has it) */}
+              {!tabletNarrow && <StatusItem label="次の請求">{`${nextBill.name.join('')} ${nextBill.next}日後`}</StatusItem>}
             </StatusBar>
           }
         >

@@ -10,7 +10,7 @@
   font-size: var(--nf-typescale-title-md-size); line-height: var(--nf-typescale-title-md-line-height); font-weight: var(--nf-font-weight-bold);
   letter-spacing: var(--nf-letter-spacing-wide);
 }
-.hd-logo__mark { width: var(--nf-size-icon-m); height: var(--nf-size-icon-m); fill: var(--nf-color-primary-fill); }
+.hd-logo__mark { flex-shrink: 0; width: var(--nf-size-icon-m); height: var(--nf-size-icon-m); fill: var(--nf-color-primary-fill); }
 .hd-logo__en {
   color: var(--nf-color-on-surface-variant);
   font-size: var(--nf-typescale-label-sm-size); font-weight: var(--nf-font-weight-medium); letter-spacing: var(--nf-letter-spacing-widest);
@@ -233,6 +233,8 @@
 
 /* ---------- 05 themes: the same card in each theme (Ocean = a dark island in the page) ---------- */
 .hd-themes { margin-top: var(--nf-space-component-s); }
+/* the sample's frame from the tabs' words to the column's end (the panel's inset on the right taken back) */
+.hd-themes .hd-theme { margin-inline-end: calc(-1 * var(--nf-space-component-l)); }
 .hd-theme {
   display: grid; gap: var(--nf-space-s); padding: var(--nf-space-m);
   border-radius: var(--nf-shape-corner-l);

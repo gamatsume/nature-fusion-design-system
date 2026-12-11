@@ -153,7 +153,7 @@
 .demo:has(.kokeniwa) :is(.demo-back, .demo-bar) { display: none; }
 .kk-back { display: inline-flex; align-items: center; gap: var(--nf-space-component-s); white-space: nowrap; }
 .kk-back__link { display: inline-flex; align-items: center; min-height: var(--nf-size-control-s); }
-@media (pointer: coarse) { .kk-back__link { min-height: 44px; } }
+@media (pointer: coarse) { .kk-back__link, .kk-back .nf-button { min-height: 44px; } }
 
 
 /* the fixed facts and the note on the data: under the panels */
