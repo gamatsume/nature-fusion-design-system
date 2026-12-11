@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 const CHECKS = [
   'tokens', 'check:ai-docs', 'check:private', 'check:contrast', 'check:effects', 'check:icons', 'typecheck', 'lint:docs',
   'check:deprecated-names', 'check:demo-motion', 'check:hover-gating', 'site:build', 'check:pages', 'check:devtools-excluded',
-  'check:theme-nesting', 'check:tap-targets', 'check:a11y', 'check:overflow', 'check:perf', 'build', 'build-storybook',
+  'check:theme-nesting', 'check:tap-targets', 'check:a11y', 'check:overflow', 'check:align', 'check:perf', 'build', 'build-storybook',
 ];
 const skip = new Set((process.env.SKIP ?? '').split(',').filter(Boolean));
 const dir = process.env.CHECK_LOG_DIR || tmpdir();

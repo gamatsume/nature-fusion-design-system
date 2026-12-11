@@ -57,6 +57,14 @@
   - Effect の色はトークンの役割から読み、明るさを保って彩度だけ上げてよい（上限 ×3）
   - 深い色のトークンは足さない
 - 動きの長さの決め方：rise の長さ = 現在の動きの長さ × 12（Ocean 4.8s）
+- `--nf-size-menu-button`：Header のメニュー・閉じるボタンの高さ（48px。Moss = `--nf-size-control-s` 28px。押せる範囲は 48 × 48px のまま）
+- `--nf-icon-info-fill`：info のアイコンの円の塗り（既定 1。Mist = 0 で線のアイコン）
+- Footer の ocean・stage の場面の高さの割合（値はこれまでと同じ）
+  - `--nf-footer-scene-min` 0.36・`--nf-footer-scene-max` 0.54・`--nf-footer-scene-compact` 0.96
+- DepthSection の `size`（`screen`・`content`。`content` = 中身の高さ）、Footer ocean の `seabed`（海底の輪郭）、`CalendarLabels.legend`（凡例の名前）。`CalendarLabels` は必須の項目が1つ増えた（型を全部書いて作っている場合は足す）
+- 整列の検査 `check:align`（375・1280 で左端のずれを数える。`check:all` に入れた）
+  - グリッドから外す部品は `data-nf-offgrid` で宣言する（THEME_STRUCTURE.md「整列」）
+  - いまの宣言は Ocean の DepthGauge（pc の `floating`）だけ
 
 ### 変更
 - Moss：Header の既定 = `variant="moss"`（1段の低い帯、44px。ドロワー・全画面メニューなし）、Footer の既定 = `variant="moss"`（細い1行、36px）。`variant="standard"` で今までの作りに戻る
@@ -81,8 +89,41 @@
   - `--nf-color-surface-on-fill`・`surface-container-low`・`surface-container`・`surface-container-high`・`surface-overlay` の `on-fill`：250-95（`surface-container-high` は 250-98）→ gray-98
   - `on-surface-variant` は 250-75 のまま。強い文字は白、弱い文字は海の青
 
+- 値の変更（R-1211b）
+  - `--nf-calendar-count-size`：0.5625rem → 0.6875rem（11px で固定）。丸に収まらないとき（Moss の 28px の丸、狭い箱、文字を大きくしたとき）は点で出す。件数は日の名前で読み上げる
+  - Calendar：点・件数のある月は、全部の日の数字を上げて行の上端をそろえる（点 0.1em、件数 0.3em）
+  - Card `plain` の hover：画像に重ねる色 8% → 12%
+  - Header：Moss の `standard` のメニュー・閉じるボタンの高さ 48px → 28px（`icon` も 28px の正方形）
+  - Header：枠の太さ 1px → `--nf-size-line-surface`（Mist では枠なし）
+  - Header：344px 未満の箱では、ラベル付きのボタンがアイコンだけになる。`.nf-header` は inline-size のコンテナ
+  - Mist：info のアイコンが線になる
+  - Footer ocean の `ambient="bubbles"`：3つ → 5つ、小さく薄く
+  - DepthGauge（pc の `floating`）：現在の区画の名前を常に小さく出す
+  - DeepWater：縦長の場（幅 / 高さ < 1.2）では、下の帯の筋と粒を弱め、下の沈みを強めた
+  - Accordion：見出しと中身の字を、周りの本文の列にそろえた（trigger・panel に `margin-inline: -space-component-s`）。hover の面とフォーカスの輪は字の外に出る。trigger の角 = `--nf-shape-corner-s`
+  - Dialog：本文がスクロールするときだけ、本文に `tabIndex=0`・`role="region"`・題の名前を付ける（キーボードでスクロールできる）
+- [Effect の概要](/effects/overview)を読み手で分けた：一覧（SP は行、PC は Card。押すと Dialog）→ 使う前の決まり → 実装（エンジニア向け。Tabs と共通ルールの Accordion）
+- サイトのトップの「構造」
+  - 名前の下の日本語の説明を外した。名前は headline、見出し「構造」は本文の大きさのラベル
+  - 見本は枠に入った小さな標本にし、どの幅でも名前・見本・矢印の列をそろえた
+  - Demos と Assets はどの幅でも1行ずつ。320px では見本を隠す（Moss を除く）
+- サイトのトップ（Ocean）の横長で低い画面
+  - 写真を最初の画面の高さにして、クジラを入れた
+  - スクリムをリードの右端まで保つ（文字は AA）
+- Theme のページ：情景のカードに、何の図かを1行付けた。SP ではカードを 200px にした
+- サイトの SP の縦積みの表：ラベルの列を 5rem にそろえ、ラベルを値の1行目（見本の行は見本の中央）に置く
+- サイトの細部
+  - Playground の SP の高さと「たたむ」の印
+  - コードの右端のフェード
+  - 目次の隠し方（フォーカスがあるあいだは隠さない）
+  - 文字を大きくしたときのヘッダーのボタン
+- `check:overflow` の 320・390、`check:tap-targets` の 375 は、タッチの SP として開く（スクロールバーは計測中だけ隠す）
+
 ### 修正
 - `webglField`：`maxFps` が 30 のとき最初のフレームが描かれない不具合を直した（60fps の動きは変わらない）
+
+- Header のドロワーで、Tab がドロワーの外へ出ないことを確かめた（H-HDR-01）
+- `nav.ts` の Section の `description`（使われていなかった）を消した
 
 ### 移動
 - `webglField`・`useWebglField` を playground から `src/effects` へ移し、export した（[webglField](/effects/webgl-field)）。中身は同じ（上の修正を除く）で、サイトのトップの KV（bubble-net）の見た目は変わらない
