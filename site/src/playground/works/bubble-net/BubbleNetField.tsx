@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { EffectBaseProps } from '@nf/effects';
-import { useWebglField, type WebglFieldStatus } from '../../webgl/webglField';
+import { useWebglField, type EffectBaseProps, type WebglFieldStatus } from '@nf/effects';
 import { resolve, type BubbleNetValues } from './params';
 import { bubbleNetScene } from './scene';
 import './bubble-net.css';

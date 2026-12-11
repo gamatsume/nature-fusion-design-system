@@ -11,6 +11,9 @@ export { ambientTimer } from './ambientTimer';
 export { displacementField, useDisplacementField, shimmer } from './displacementField';
 export type { DisplacementField, DisplacementFieldOptions } from './displacementField';
 export type { AmbientTimer, AmbientTimerOptions } from './ambientTimer';
+export { webglField, useWebglField } from './webglField';
+export type { Rgb, WebglField, WebglFieldOptions, WebglFieldState, WebglFieldStatus } from './webglField';
+export { saturate } from './color';
 export { defineEffect, defineParams, paramDefaults, withDefaults, effectColorRoles, motionNames } from './params';
 export type {
   BooleanParam,
@@ -35,6 +38,8 @@ export { Shigure, shigureParams } from './Shigure';
 export { Hotaru, hotaruParams } from './Hotaru';
 export { Hanafubuki, hanafubukiParams } from './Hanafubuki';
 export { Kagerou, kagerouParams } from './Kagerou';
+export { DeepWater } from './DeepWater';
+export type { DeepWaterPattern, DeepWaterProps } from './DeepWater';
 export type { NoctilucaProps } from './Noctiluca';
 export type { KomorebiProps } from './Komorebi';
 export type { InazumaProps } from './Inazuma';

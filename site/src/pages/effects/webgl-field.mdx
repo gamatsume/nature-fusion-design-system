@@ -1,0 +1,90 @@
+---
+principles: [2]
+from: [/styles/motion, /styles/color]
+aliases: [WebGL, シェーダ]
+revision: 1
+updated: 2026-12-11
+---
+import { PageHeader } from '../../docs';
+
+
+<PageHeader title="webglField" status="beta" lead="WebGL2 の Canvas と、止め方・色の読み出し。" />
+
+## 使い方
+
+### 使用例
+
+```tsx
+const ref = useRef<HTMLDivElement>(null);
+const [status, field] = useWebglField(ref, {
+  maxFps: 30,
+  setup: (gl) => createProgram(gl),
+  draw: (gl, prog, f) => {
+    gl.viewport(0, 0, f.pixelWidth, f.pixelHeight);
+    gl.uniform1f(gl.getUniformLocation(prog, 'uTime'), f.time);
+    gl.uniform3fv(gl.getUniformLocation(prog, 'uColor'), f.rgb('primary'));
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  },
+});
+
+<div ref={ref} style={{ position: 'absolute', inset: 0 }} aria-hidden="true" />
+```
+
+### コールバック
+
+| Option | Type | 定義 |
+|---|---|---|
+| `setup` | `(gl, field) => R` | リソースを作る。context の復帰のあとにも呼ぶ。例外 = `unsupported` |
+| `draw` | `(gl, res, field) => void` | 1フレームを描く |
+| `resize` | `(gl, res, field) => void` | 大きさが変わったあと |
+| `dispose` | `(gl, res) => void` | 片付け |
+| `requires` | `(string \| string[])[]` | 要る拡張。内側の配列 = どれか1つ。無い = `unsupported` |
+| `maxPixels` | `number` | 描画の画素数の上限。既定 1280 × 720 |
+| `maxDpr` | `number` | 解像度の上限。既定 2 |
+| `maxFps` | `30 \| 60` | 既定 60 |
+| `allowTouch` / `allowReducedMotion` | `boolean` | タッチ端末 / 動きを減らす設定でも動かす。既定 `false` |
+| `still` | `boolean` | 1フレームだけ描いて止まる |
+
+### field
+
+| 値 | 定義 |
+|---|---|
+| `width` / `height` | 要素の大きさ（px） |
+| `pixelWidth` / `pixelHeight` / `dpr` | 描画の大きさ（`maxPixels`・`maxDpr` で抑えた値） |
+| `dt` / `time` | 前のフレームからの秒（最大 0.05、静止の1フレームは 0）/ 開始からの秒 |
+| `rgb(role)` | セマンティックカラーの sRGB 0〜1（Theme・Mode に追従。0.5 秒ごとに読み直す） |
+| `still` / `running` | 静止の1フレームか / 動いているか |
+| `canvas` | 足した Canvas |
+
+### 状態
+
+| `status` | 定義 |
+|---|---|
+| `running` | 動いている |
+| `still` | 無効（動きを減らす設定・タッチ端末・一時停止・`still`）。静止の1フレームを描いて止まる |
+| `idle` | 画面外・タブが非表示。描画しない（初めて画面外に出たときは静止の1フレームを描く） |
+| `unsupported` | WebGL2・要る拡張が無い、`setup` の失敗。Canvas は空（透明） |
+| `lost` | context を失った。復帰で `setup` からやり直す |
+
+### API
+
+| 形 | 定義 |
+|---|---|
+| `webglField(element, options)` | 要素の中に Canvas を足す。戻り値 = `{ update, redraw, destroy }`。`redraw()` = 止まっているときに静止の1フレームを描き直す |
+| `useWebglField(ref, options)` | React。戻り値 = `[status, 制御の ref]`。`maxPixels`・`maxDpr`・`maxFps`・`allowTouch`・`allowReducedMotion`・`still` が変わると作り直す |
+
+使う Effect：[DeepWater](/effects/deep-water)。
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 動き | `prefers-reduced-motion: reduce` で静止の1フレーム（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| 一時停止 | `<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)）で静止の1フレーム。`allowReducedMotion` でも解除しない | 2.2.2 |
+| タッチ端末 | `pointer: coarse` で静止の1フレーム（`allowTouch` で解除） | — |
+| 停止 | 画面外・タブが非表示のときは描画しない | — |
+
+| 使う側 | 定義 |
+|---|---|
+| 要素 | 装飾なので `aria-hidden="true"` を付ける（足す Canvas には付く） |
+| WebGL2 が無いとき | Canvas は空。要素の CSS の背景が見える |

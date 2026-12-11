@@ -1,5 +1,5 @@
 {
-  "$description": "Utakata (a sentence that forms out of a blur and melts away on scroll). Shares of the font size, in em. Utakata's blur / drift props override them.",
+  "$description": "Utakata (a sentence that forms out of a blur and melts away on scroll, or forms with the light --nf-rise). Shares of the font size, in em. Utakata's blur / drift props override them.",
   "utakata": {
     "$type": "dimension",
     "blur": {
@@ -9,6 +9,18 @@
     "drift": {
       "$value": "0.25em",
       "$description": "How far a word rises while it forms and while it melts away: a bubble rising to the surface."
+    },
+    "rise-blur": {
+      "$value": "0.09em",
+      "$description": "Largest blur of a word with drive=\"rise\" (the sentence sunk in deep water, formed by the light)."
+    },
+    "rise-drift": {
+      "$value": "0.15em",
+      "$description": "How far a word rises while it forms with drive=\"rise\"."
+    },
+    "fit-compact-size": {
+      "$value": "21cqi",
+      "$description": "Font size with fit=\"width\" below 768px (words wrap), as a share of Utakata's own width."
     }
   }
 }

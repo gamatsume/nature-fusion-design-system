@@ -90,6 +90,7 @@ export const sections: Section[] = [
           { path: '/effects/pointer-ripple', title: 'pointerRipple', load: () => import('./pages/effects/pointer-ripple.mdx') },
           { path: '/effects/ambient-timer', title: 'ambientTimer', load: () => import('./pages/effects/ambient-timer.mdx') },
           { path: '/effects/displacement-field', title: 'displacementField', load: () => import('./pages/effects/displacement-field.mdx') },
+          { path: '/effects/webgl-field', title: 'webglField', load: () => import('./pages/effects/webgl-field.mdx') },
         ],
       },
       {
@@ -103,6 +104,7 @@ export const sections: Section[] = [
           { path: '/effects/hotaru', title: 'Hotaru', load: () => import('./pages/effects/hotaru.mdx') },
           { path: '/effects/hanafubuki', title: 'Hanafubuki', load: () => import('./pages/effects/hanafubuki.mdx') },
           { path: '/effects/kagerou', title: 'Kagerou', load: () => import('./pages/effects/kagerou.mdx') },
+          { path: '/effects/deep-water', title: 'DeepWater', load: () => import('./pages/effects/deep-water.mdx') },
         ],
       },
       {
@@ -330,6 +332,7 @@ export const anchorRedirects: Record<string, string> = {
   '/effects/hotaru#accessibility': '/effects/hotaru#アクセシビリティ',
   '/effects/hanafubuki#accessibility': '/effects/hanafubuki#アクセシビリティ',
   '/effects/kagerou#accessibility': '/effects/kagerou#アクセシビリティ',
+  '/effects/deep-water#accessibility': '/effects/deep-water#アクセシビリティ',
   '/effects/material#accessibility': '/effects/material#アクセシビリティ',
   // headings of 0.1.0 that were renamed or moved (scripts/anchors-0.1.0.json, checked by check:pages)
   '/effects/pointer-follow#無効-停止':

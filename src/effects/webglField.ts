@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { effectColorRoles, type EffectColorRole } from '@nf/effects';
-import { motionOffQueries } from '@nf/effects/pointerFollow';
+import { effectColorRoles, type EffectColorRole } from './params';
+import { motionOffQueries } from './pointerFollow';
 
 /**
- * WebGL2 field (playground only; the shape of a future effect primitive, V5-03).
+ * WebGL2 field: a canvas the caller draws with WebGL2 (bubble-net, DeepWater).
  * Same on / off rules as particleField: draws only while enabled, on screen and the tab is visible;
  * off under reduced motion and on touch devices (unless allowed) and while motion is paused (<html data-motion="paused">).
  * Off: one still frame (field.still = true) instead of a blank canvas.
@@ -183,7 +183,8 @@ export function webglField<R>(element: HTMLElement, initial: WebglFieldOptions<R
     frame = 0;
     if (!running()) return;
     const step = (opts.maxFps ?? 60) === 30 ? 1 / 30 : 0;
-    const gap = last ? (now - last) / 1000 : 1 / 60;
+    // first frame: paint now (at 30 fps, 1 / 60 alone never reached the step and `last` stayed 0)
+    const gap = last ? (now - last) / 1000 : step || 1 / 60;
     if (gap + 0.004 < step) {
       frame = requestAnimationFrame(tick);
       return;

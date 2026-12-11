@@ -66,6 +66,26 @@
     - 使い分け：背景の Effect・部品の飾りの繰り返し = `--nf-motion-ambient-duration`、霧・霞・滲みの流れ = `drift`
 - `effectColorRoles` に `effect-veil`・`scene-light`・`scene-glint`
 - `check:effects`：朝靄・滲みの霧の最も濃い所で、大きい文字 3:1 以上（全 Theme・Mode × surface の3段）
+- Footer `ocean` の場面（[Footer](/components/footer)）。既定の見た目は変わらない
+  - `layout`（`stack`・`stage`。既定 `stack`）：`stage` = 帯の背後に水の場面を敷く
+  - `scene`・`effect`（場面の中身と Effect）、`logoVisibility`（`visible`・`hidden`。`hidden` = ロゴを隠し、フォーカスで出す。効くのは standard・ocean（stack・stage）で、moss・mist では効かない）、`credit`・`mark`
+  - `linkHover`（`underline`・`bubble`）：リンクに触れたときの見え方。ocean だけで効き、stage の既定 = `bubble`、stack の既定 = `underline`
+  - `BubblesIcon`（`mark` 用）
+  - 場面の高さの割合は CSS の部品の中の変数。トークンにはしていない
+- Header の `surface`（`default`・`transparent`・`veil`。既定 `default`）
+  - 効くのは `standard`・`ocean`
+  - `veil` = スクロールに合わせて帳が敷かれる。`animation-timeline: scroll()` のあるブラウザだけ
+- Utakata の `drive`（`scroll`・`rise`。既定 `scroll`）と `fit`（`none`・`width`。既定 `none`）
+  - トークン `--nf-utakata-rise-blur`・`--nf-utakata-rise-drift`・`--nf-utakata-fit-compact-size`
+- モーション：`riseOnView`・`useRiseOnView`（画面に入ったときに一度だけ溶けた状態から結ぶ）と `--nf-rise`（`@property`、0〜1）・`--nf-rise-duration`（現在の動きの長さ × 12。Ocean 4.8s、Base・Mist 2.4s、Moss 1.8s）（[Motion](/styles/motion)）
+- Effect：[DeepWater](/effects/deep-water)（Beta）。深い水から水面の光を見上げる
+  - `pattern`・`src`・`rise`・`still`・`allowTouch`・`allowReducedMotion`
+  - `webglField` の上に作り、catalog（Playground・`ThemeEffect`）には出さない。名前は仮
+- Effect：`saturate`（彩度を上げる。上限 3 倍）
+- 色の決まり（[Effect の概要](/effects/overview)）
+  - Effect の色はトークンの役割から読み、明るさを保って彩度だけ上げてよい（上限 ×3）
+  - 深い色のトークンは足さない
+- 動きの長さの決め方：rise の長さ = 現在の動きの長さ × 12（Ocean 4.8s）
 
 ### 変更
 - Moss：Header の既定 = `variant="moss"`（1段の低い帯、44px。ドロワー・全画面メニューなし）、Footer の既定 = `variant="moss"`（細い1行、36px）。`variant="standard"` で今までの作りに戻る
@@ -89,6 +109,12 @@
 - Ocean の地の文字色を、青みのない白（gray-98）にした（[Ocean「波頭の泡」](/themes/ocean#obs-ocean-whitecap)）
   - `--nf-color-surface-on-fill`・`surface-container-low`・`surface-container`・`surface-container-high`・`surface-overlay` の `on-fill`：250-95（`surface-container-high` は 250-98）→ gray-98
   - `on-surface-variant` は 250-75 のまま。強い文字は白、弱い文字は海の青
+
+### 修正
+- `webglField`：`maxFps` が 30 のとき最初のフレームが描かれない不具合を直した（60fps の動きは変わらない）
+
+### 移動
+- `webglField`・`useWebglField` を playground から `src/effects` へ移し、export した（[webglField](/effects/webgl-field)）。中身は同じ（上の修正を除く）で、サイトのトップの KV（bubble-net）の見た目は変わらない
 
 ## 0.3.0 - 2026-12-10
 

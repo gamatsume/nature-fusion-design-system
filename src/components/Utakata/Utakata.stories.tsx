@@ -1,5 +1,7 @@
+import { useRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Utakata } from './Utakata';
+import { useRiseOnView } from '../../motion';
+import { Utakata, type UtakataProps } from './Utakata';
 
 const big = {
   margin: 0,
@@ -26,3 +28,29 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Japanese: Story = { args: { text: '冷たい海でクジラが歌い、潜ったあとも歌が残る。' } };
 export const Stays: Story = { args: { vanish: false } };
+
+/** drive="rise": the light (--nf-rise) rises once when the sentence is 60% in view, and melts back while out of view. */
+function RiseScene(args: UtakataProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  useRiseOnView(ref);
+  return (
+    <div>
+      <div style={{ height: '100vh' }}>下へスクロール</div>
+      <div ref={ref} style={{ paddingBlock: 'var(--nf-space-3xl)' }}>
+        <Utakata {...args} style={big} />
+      </div>
+      <div style={{ height: '120vh' }} />
+    </div>
+  );
+}
+
+export const Rise: Story = { args: { text: 'Into the deep', drive: 'rise' }, render: (args) => <RiseScene {...args} /> };
+export const RiseJapanese: Story = {
+  args: { text: '冷たい海でクジラが歌い、潜ったあとも歌が残る。', drive: 'rise' },
+  render: (args) => <RiseScene {...args} />,
+};
+/** fit="width": one line as wide as Utakata from 768px; below, the words wrap. */
+export const FitWidth: Story = {
+  args: { text: 'Into the deep', drive: 'rise', fit: 'width' },
+  render: (args) => <RiseScene {...args} />,
+};

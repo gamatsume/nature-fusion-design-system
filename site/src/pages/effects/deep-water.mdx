@@ -1,0 +1,143 @@
+---
+principles: [1, 2]
+from: [/styles/color, /styles/light, /styles/motion, /effects/webgl-field]
+aliases: [深海, 水中, 水の光]
+revision: 1
+updated: 2026-12-11
+---
+import { PageHeader, Preview, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
+import { EffectStage } from '../../docs/samples';
+import { DeepWater } from '@nf/effects';
+import waterPhoto from '../../assets/images/footer/water.webp';
+
+<PageHeader title="DeepWater" status="beta" lead="深い水の中から、遠い水面の光を見上げる。" />
+
+<Preview flush theme="ocean">
+  <EffectStage>
+    <DeepWater />
+  </EffectStage>
+</Preview>
+
+## 概要
+
+| 項目 | 値 |
+|---|---|
+| プリミティブ | [`webglField`](/effects/webgl-field) |
+| 既定の Theme | なし（Ocean 向け。ほかの Theme での見た目は合わせていない） |
+| 向く Mode | dark |
+| 描画 | WebGL2。30fps、描画の画素数の上限 1600 × 1000、解像度の上限 1.5 |
+| 光 | deep：扇の光の筋の中心 = [`--nf-light-angle`](/styles/light#向き) の向き（Ocean 8deg）。光の量 × (0.7 + 0.3 × [`--nf-light-intensity`](/styles/light#light))。photo：写真に写った光のまま（向き・強さを変えない） |
+| catalog | 外（Playground・`ThemeEffect` に出ない） |
+
+### 由来
+
+<ObservationNote>
+  <NoteObservation>
+    深い海の中から見上げると、水面だけが明るく、揺れる網目の光が流れている。そこから光の筋が扇に降り、筋の中で細かな粒が光る。
+  </NoteObservation>
+  <NoteWords>
+    見上げる・網目・扇・粒。深いほど青が濃く、光の届かない水は黒に近い。
+  </NoteWords>
+  <NoteValues>
+    - 色の段（暗 → 明。[色の決まり](/effects/overview#色の決まり)）= `surface` × 0.12・`surface` × 2・`inverse-primary` × 1.15 彩度 × 2.6・`primary` 彩度 × 1.9・`on-surface`
+    - 光の量 = 0.18〜1（[`--nf-rise`](#光の量)）
+    - 筋の届く深さ = exp(−1.35 × 深さ)。深さの単位 = [`--nf-scene-unit`](#長さの単位)
+  </NoteValues>
+</ObservationNote>
+
+## 使い方
+
+### 使用例
+
+```tsx
+import { DeepWater } from '@nature-fusion/design-system/effects';
+
+<div style={{ position: 'relative' }}>
+  <DeepWater pattern="photo" src={waterPhoto} />
+  …
+</div>
+```
+
+### pattern
+
+| 値 | 定義 |
+|---|---|
+| `deep`（既定） | 写真なし。水面の網目の光（コースティクス）、扇の光の筋、漂う粒（3層）、5段の色。左右の端を暗く |
+| `photo` | 水中の写真（`src`）に、水の揺らぎ・水面のきらめき・明るいところのにじみ・光の筋・暖かい光の粒（`effect-sunlight`、3層）を足す。上の端 = `surface` から溶け込む、下 = 35% 沈める |
+
+<Preview flush theme="ocean">
+  <EffectStage>
+    <DeepWater pattern="photo" src={waterPhoto} />
+  </EffectStage>
+</Preview>
+
+### 光の量
+
+| 値 | 定義 |
+|---|---|
+| `rise` | 指定 = 光の量を固定（0〜1） |
+| `--nf-rise` | `rise` が無いとき、要素の位置の値。0 = 暗い、1 = 完成。無い・数でない = 1 |
+| deep | 光 × (0.18〜1)、粒 × (0.35〜1) |
+| photo | 色 × (0.3〜1) |
+
+描くたび（静止の1フレームも）に読む。
+
+### 長さの単位
+
+| 値 | 定義 |
+|---|---|
+| `--nf-scene-unit` | 長さの単位（px）。deep の網目・光の筋・粒の届く深さ = この長さを 1 として描く |
+| 無いとき | 要素の高さ |
+
+### 止めたとき
+
+| 条件 | 動き |
+|---|---|
+| [無効](/effects/overview#共通ルール)・祖先の `data-motion="paused"`・`still` | 静止の1フレーム（時刻 42 秒、光の量 = `rise` または `--nf-rise`）を次のフレームで描いて止まる。祖先の `data-nf-rise` が変わると描き直す（`rising` のあいだは 30fps で） |
+| 画面外・タブが非表示 | 描画しない |
+| 写真の読み込み中 | Canvas を隠し、代わりの背景を見せる。読めたら `surface` の Motion で出す |
+| WebGL2 が無い | Canvas は空。代わりの背景 |
+
+<Preview flush theme="ocean">
+  <EffectStage>
+    <DeepWater still />
+  </EffectStage>
+</Preview>
+
+代わりの背景（WebGL2 が無いとき）= 上 `surface` → `--nf-footer-scene-height`（無いとき 50%）で `surface` に `scrim` 80%。
+
+<Preview flush theme="ocean">
+  <EffectStage>
+    <div className="nf-deep-water" aria-hidden="true" />
+  </EffectStage>
+</Preview>
+
+### Props
+
+| Prop | Type | 既定 | 定義 |
+|---|---|---|---|
+| `pattern` | `'deep' \| 'photo'` | `'deep'` | 描き方 |
+| `src` | `string` | — | photo の写真の URL。無いとき photo は描かない。別オリジンは CORS が要る |
+| `rise` | `number` | — | 光の量を固定（0〜1） |
+| `still` | `boolean` | `false` | 静止の1フレーム |
+| `allowTouch` | `boolean` | `false` | タッチ端末でも動かす |
+| `allowReducedMotion` | `boolean` | `false` | 動きを減らす設定でも動かす |
+| `className` | `string` | — | |
+
+## アクセシビリティ
+
+[Effects の共通ルール](/effects/overview)。
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 読み上げ | `aria-hidden="true"`（装飾） | 1.1.1 |
+| 操作 | `pointer-events: none` | — |
+| 動き | `prefers-reduced-motion: reduce` で静止の1フレーム（`allowReducedMotion` で解除） | 2.3.3（AAA） |
+| 一時停止 | `<html data-motion="paused">`（[Motion Pause Toggle](/components/motion-pause-toggle)）・祖先の `data-motion="paused"` で静止の1フレーム。`allowReducedMotion` でも解除しない | 2.2.2 |
+| タッチ端末 | `pointer: coarse` で静止の1フレーム（`allowTouch` で解除） | — |
+| 明滅 | 1秒に 1.4 回以下（photo のきらめき） | 2.3.1 |
+
+| 使う側 | 定義 |
+|---|---|
+| 上の文字 | 静止の1フレームの画素で 4.5:1 以上（`check:effects` の対象外） |
+| 写真 | 光の筋の位置は見本の写真に合わせた値。`src` がほかの写真だと筋がずれる |

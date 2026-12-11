@@ -261,6 +261,9 @@ Theme ごとの差 = トークンの値だけ（[Theme ごとの動き](#theme-�
 | `startViewTransition(update)` | `update` を View Transition で行う。`<html data-nf-view-transition>` の間、ページ = `settle` → `surface`、名前つきの要素 = `swell` |
 | `VIEW_TRANSITION_ATTRIBUTE` | `data-nf-view-transition`。ルーターが自分で View Transition を始めるとき（React Router の `viewTransition`）は `<html>` に常に付ける |
 | `motionAllowed()` | `prefers-reduced-motion` でなく、一時停止でもない |
+| `useRiseOnView(ref, options?)` | 要素の `--nf-rise`（0 = 溶けている、1 = 結んだ）を、画面に入ったときに一度だけ 0 → 1 にする。マウント中だけ。`options` = `target`・`threshold`（0.6）・`onSettle` |
+| `riseOnView(root, options?)` | 同上（React なし）。戻り値 = 解除。動きを減らす設定・一時停止では属性を付けず、`--nf-rise` は 1 のまま |
+| `--nf-rise` | 0〜1 の数（`@property`）。動きの長さ = `--nf-rise-duration`（現在の動きの長さ × 12。Ocean 4.8s、Base・Mist 2.4s、Moss 1.8s）。読む側は `var(--nf-rise, 1)` と代わりの値を書く |
 
 | `options` | 型 | 既定 | 定義 |
 |---|---|---|---|

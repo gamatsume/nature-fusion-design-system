@@ -26,6 +26,9 @@ export type HeaderMenuButton = 'label' | 'icon';
 /** outlined = a line around it. plain = no line or fill; only the state layer on hover / press. tonal = a light fill of the text color. */
 export type HeaderMenuButtonVariant = 'outlined' | 'plain' | 'tonal';
 
+/** default = the variant's own ground. transparent = no ground, blur, edge line or shadow. veil = transparent, plus (scrolling down) a ground of the surface color laid from the top, fading to transparent below the bar. */
+export type HeaderSurface = 'default' | 'transparent' | 'veil';
+
 declare module '../../themes/defineTheme' {
   interface ThemeComponentVariants {
     Header: HeaderVariant;
@@ -35,8 +38,10 @@ declare module '../../themes/defineTheme' {
 export interface HeaderProps {
   /** Default: the theme's default (standard). */
   variant?: HeaderVariant;
-  /** standard: the bar in the material (translucent, blurred, lit edge). ocean: ignored. Default: false. */
+  /** standard: the bar in the material (translucent, blurred, lit edge). ocean: ignored. Ignored when `surface` is not default. Default: false. */
   material?: boolean;
+  /** The bar's ground. standard and ocean only (moss, mist: ignored). veil needs scroll-linked animation (`animation-timeline`); elsewhere it stays transparent. Default: default. */
+  surface?: HeaderSurface;
   /** Site logo / name, usually a link to the top page. */
   logo: ReactNode;
   /** `<Navigation items={…} />`. responsive: in the bar from pc, in the drawer below pc or when the bar has no room for it. always: in the full-screen menu. */
@@ -76,6 +81,7 @@ export function Header(props: HeaderProps) {
 function HeaderStandard({
   variant,
   material,
+  surface = 'default',
   logo,
   navigation,
   menu = 'responsive',
@@ -91,6 +97,7 @@ function HeaderStandard({
   menuClassName,
 }: HeaderProps) {
   const resolved = useThemeVariant('Header', variant, 'standard');
+  const groundless = resolved === 'standard' && surface !== 'default';
   ({ menu, actions, drawerActions } = mistHeaderProps(resolved, { menu, actions, drawerActions, navigation }));
   const always = menu === 'always';
   const iconOnly = menuButton === 'icon';
@@ -205,7 +212,8 @@ function HeaderStandard({
       ref={headerRef}
       className={cx('nf-header', className)}
       data-variant={resolved}
-      data-material={material || undefined}
+      data-material={(material && !groundless) || undefined}
+      data-surface={groundless ? surface : undefined}
       data-menu={always ? 'always' : undefined}
       data-folded={folded || undefined}
     >

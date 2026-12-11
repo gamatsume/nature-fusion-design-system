@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ReactElement } from 'react';
 import { Button } from '../Button';
 import { Navigation } from '../Navigation';
 import { Header } from './Header';
@@ -25,6 +26,7 @@ const meta = {
     variant: { control: 'inline-radio', options: [undefined, 'standard', 'ocean'] },
     menu: { control: 'inline-radio', options: ['responsive', 'always'] },
     menuButton: { control: 'inline-radio', options: ['label', 'icon'] },
+    surface: { control: 'inline-radio', options: ['default', 'transparent', 'veil'] },
   },
 } satisfies Meta<typeof Header>;
 export default meta;
@@ -33,6 +35,19 @@ type Story = StoryObj<typeof meta>;
 export const Standard: Story = { args: { variant: 'standard' } };
 export const Ocean: Story = { args: { variant: 'ocean' }, globals: { theme: 'ocean' } };
 export const StandardMaterial: Story = { args: { variant: 'standard', material: true } };
+/** Over a tall page, so veil can be seen by scrolling. */
+const tall = [
+  (Story: () => ReactElement) => (
+    <>
+      <Story />
+      <div style={{ height: '200vh', background: 'linear-gradient(to bottom, var(--nf-color-surface-container-low-fill), var(--nf-color-secondary-container-fill))' }} />
+    </>
+  ),
+];
+export const StandardTransparent: Story = { args: { variant: 'standard', surface: 'transparent' }, decorators: tall };
+export const StandardVeil: Story = { args: { variant: 'standard', surface: 'veil' }, decorators: tall };
+export const OceanTransparent: Story = { args: { variant: 'ocean', surface: 'transparent' }, globals: { theme: 'ocean' }, decorators: tall };
+export const OceanVeil: Story = { args: { variant: 'ocean', surface: 'veil' }, globals: { theme: 'ocean' }, decorators: tall };
 export const ThemeDefault: Story = {};
 export const SP: Story = { globals: { viewport: { value: 'sp' } } };
 export const DrawerActions: Story = {

@@ -179,6 +179,19 @@ Ocean で `variant="standard"` = Base の作り。
 | reduced motion・ページの動きの停止 | 移動なし（すぐ隠れる・出る） |
 | 使わない Props | `menu`・`material`・`actions` |
 
+### 地
+
+| `surface` | 見た目 |
+|---|---|
+| `default` | variant の地（`standard` = 面と下線、`ocean` = scrim と1画面より下の地） |
+| `transparent` | 地・ぼかし・縁の線・影なし |
+| `veil` | `transparent` ＋ 下へスクロールしたときだけ、`surface` 85% を上から敷き、バーの下 `--nf-space-m` で透明にする（縁なし） |
+
+- 対象の variant = `standard`・`ocean`（`moss`・`mist` は使わない）。
+- `ocean` の `veil` と `transparent` は scrim と1画面より下の地を出さない。潜ると隠れる動きは変わらない。
+- `veil` の濃さ = スクロールの量（0 〜 バーの高さの 2 倍）に結びついた不透明度。`animation-timeline` を使えないブラウザでは敷かない。
+- reduced motion・ページの動きの停止でも止めない（スクロールに結びついた不透明度）。
+
 ### メニュー
 
 | `menu` | ナビの置き場所 | 用途 |
@@ -309,7 +322,8 @@ Ocean で `variant="standard"` = Base の作り。
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `variant` | `'standard' \| 'ocean' \| 'moss' \| 'mist'` | Theme の既定 | 作り（[ocean](#ocean)） |
-| `material` | `boolean` | `false` | `standard`・`moss` のバーを [Material](/styles/material) にする（`ocean` は使わない） |
+| `material` | `boolean` | `false` | `standard`・`moss` のバーを [Material](/styles/material) にする（`ocean` は使わない。`surface` が `default` 以外のときも使わない） |
+| `surface` | `'default' \| 'transparent' \| 'veil'` | `default` | バーの地（[地](#地)）。`standard`・`ocean` だけ |
 | `logo` | `ReactNode` | — | サイト名。トップページへのリンク |
 | `navigation` | `ReactElement<NavigationProps>` | — | `<Navigation>` |
 | `menu` | `'responsive' \| 'always'` | `responsive` | ナビの置き場所（[メニュー](#メニュー)）。`ocean` は常に全画面のメニュー。`moss` では使わない |
@@ -364,4 +378,5 @@ Ocean で `variant="standard"` = Base の作り。
 |---|---|
 | `skipTo` | 本文の `id`（`#main`）を指定 |
 | リンクのラベル | 行き先が分かる言葉 |
+| `surface` | `transparent`・`veil` では、バーの下に来る面（写真・Hero）とロゴ・ボタンの文字が 4.5:1 を満たすこと |
 | `menuLabel`・`aria-label` | 複数の `<nav>` を置くときは名前を変える |

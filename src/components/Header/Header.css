@@ -20,6 +20,28 @@
 @media (prefers-reduced-transparency: reduce), print {
   .nf-header[data-material] { background-image: none; }
 }
+/* surface (standard and ocean): no ground, blur, edge line or shadow */
+.nf-header[data-surface] {
+  background: none; background-image: none;
+  backdrop-filter: none; box-shadow: none; border-bottom: 0;
+}
+/* veil: the page's surface color laid from the top once scrolled, fading out below the bar (no edge).
+   Without scroll-linked animation it stays at opacity 0: transparent. A scroll-linked opacity is not motion, so reduced motion and a paused page keep it. */
+.nf-header[data-surface='veil']::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0 0 calc(var(--nf-space-m) * -1);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--nf-color-surface-fill) 85%, transparent), transparent);
+  opacity: 0;
+}
+@supports (animation-timeline: scroll()) {
+  .nf-header[data-surface='veil']::before {
+    animation: nf-header-veil var(--nf-motion-linear-easing) both;
+    animation-timeline: scroll(root);
+    animation-range: 0 calc(var(--nf-header-height) * 2);
+  }
+  .nf-header-ocean[data-surface='veil']::before { animation-range: 0 calc(var(--nf-header-ocean-height) * 2); }
+}
+@keyframes nf-header-veil { to { opacity: 1; } }
 .nf-header__inner {
   display: flex; align-items: center; gap: var(--nf-size-header-gap);
   height: var(--nf-header-height);

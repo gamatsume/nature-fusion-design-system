@@ -1,6 +1,6 @@
 import { Children, cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { MistSceneImage } from './mistEffects';
-import { ThemeEffect, usePointerFollow } from '@nf/effects';
+import { DeepWater, ThemeEffect, usePointerFollow, type DeepWaterPattern } from '@nf/effects';
 import { Button } from '@nf/components/Button';
 import { Card, type CardVariant } from '@nf/components/Card';
 import { Carousel } from '@nf/components/Carousel';
@@ -13,6 +13,9 @@ import { Reveal } from '@nf/components/Reveal';
 import { SectionHeading } from '@nf/components/SectionHeading';
 import { ToggleButton, ToggleButtonGroup } from '@nf/components/ToggleButton';
 import { Link } from '@nf/components/Link';
+import { Utakata } from '@nf/components/Utakata';
+import { BubblesIcon } from '@nf/icons';
+import waterPhoto from '../assets/images/footer/water.webp';
 
 /* Example content shared by the component pages and the theme pages. Links stay on the page (#…). */
 
@@ -93,6 +96,29 @@ export function SampleFooter({
         { title: 'サポート', links: [{ label: 'お問い合わせ', href: '#sample-contact' }, { label: 'プライバシー', href: '#sample-privacy' }] },
       ]}
       copyright="© 2026 Nature Fusion"
+    />
+  );
+}
+
+/** Footer, ocean, layout="stage": the words sunk in the scene, the water under it (DeepWater; runs on touch too). */
+export function SampleFooterStage({ pattern = 'photo', still, navigationLabel }: { pattern?: DeepWaterPattern; still?: boolean; navigationLabel?: string }) {
+  return (
+    <Footer
+      variant="ocean"
+      layout="stage"
+      navigationLabel={navigationLabel}
+      logo={<a href="#sample-home">Nature Fusion</a>}
+      logoVisibility="hidden"
+      description="Nature, fused into design"
+      groups={[
+        { title: 'サービス', links: [{ label: '制作', href: '#sample-make' }, { label: '運用', href: '#sample-run' }] },
+        { title: '会社', links: [{ label: '会社概要', href: '#sample-about' }, { label: '採用', href: '#sample-jobs' }] },
+      ]}
+      copyright="© 2026 Nature Fusion"
+      mark={[0, 1, 2].map((i) => <BubblesIcon key={i} size={24} />)}
+      credit={<>Built with <a href="#sample-home">Nature Fusion Design System</a></>}
+      scene={<Utakata text="Into the deep" drive="rise" fit="width" />}
+      effect={<DeepWater pattern={pattern} src={pattern === 'photo' ? waterPhoto : undefined} still={still} allowTouch />}
     />
   );
 }
