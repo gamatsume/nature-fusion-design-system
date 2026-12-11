@@ -37,7 +37,7 @@ export interface UtakataProps {
 }
 
 /** Words at spaces; text without spaces (Japanese) by Intl.Segmenter's words, punctuation kept on the word before it. */
-function splitWords(text: string): { words: string[]; spaced: boolean } {
+export function splitWords(text: string): { words: string[]; spaced: boolean } {
   const spaced = text.split(/\s+/).filter(Boolean);
   if (spaced.length > 1 || typeof Intl === 'undefined' || !('Segmenter' in Intl)) return { words: spaced, spaced: true };
   const out: string[] = [];

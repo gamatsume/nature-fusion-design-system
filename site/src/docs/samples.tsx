@@ -1,4 +1,5 @@
 import { Children, cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { MistSceneImage } from './mistEffects';
 import { DeepWater, ThemeEffect, usePointerFollow, type DeepWaterPattern } from '@nf/effects';
 import { Button } from '@nf/components/Button';
 import { Card, type CardVariant } from '@nf/components/Card';
@@ -66,6 +67,7 @@ export function SampleHero({ variant, effect, words = 'ocean' }: { variant?: Her
       title={heroWords[words].title}
       lead={heroWords[words].lead}
       effect={effect}
+      background={words === 'mist' ? <MistSceneImage /> : undefined}
       actions={
         <>
           <Button>はじめる</Button>

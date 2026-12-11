@@ -1,0 +1,97 @@
+---
+principles: [1, 2]
+from: [/themes/mist, /effects/material, /components/utakata]
+aliases: [霧晴れ, 一度だけ晴れる, 見出しの現れ方]
+revision: 1
+updated: 2026-12-10
+---
+import { PageHeader, Preview, Usage } from '../../docs';
+import { Kiribare } from '@nf/components/Kiribare';
+import { KiribareSample } from '../../docs/mistEffects';
+
+<PageHeader title="Kiribare" status="beta" lead="画面に入ったとき一度だけ、1字ずつ霧から晴れる一文。" />
+
+Mist 用。ほかの Theme での見た目は保証しない。
+
+<Preview column theme="mist" code={`<Kiribare as="h2" text="霧が晴れて、輪郭が戻る" />`}>
+  <KiribareSample />
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={['Mist のページの頭の見出し（Hero の mist の見出し）', '節の頭の短い一文']}
+  avoid={['本文・操作の文言', 'スクロールに結ぶ文（Utakata）', 'Mist 以外の Theme']}
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Utakata](/components/utakata) | スクロールに結ぶ。語が結び、上へ溶けて消える |
+| [Kirie](/components/kirie) | 画像の霧晴れ（`effect="kiribare"`） |
+| [素材の Effect](/effects/material#kiribare-霧晴れ) | 霧晴れの値と由来 |
+
+### 根拠
+
+- 霧は一度に晴れない。輪郭は、ところどころから戻る。
+
+由来：1.8s ← [Mist「近づくと見える」](/themes/mist#obs-mist-near) → `--nf-kiribare-text-duration`
+
+## 使い方
+
+### 現れ方
+
+| 項目 | 定義 |
+|---|---|
+| 始まり | 初めて画面に入ったとき。スクロールには結ばない |
+| 動き | 1字ずつ、ぼけ（`blur` × 1.8。既定 0.32em）→ 0、`drift` ÷ 4 下から浮く。`--nf-kiribare-text-duration`（1.8s）、`swell` の easing |
+| 順番 | 文字ごとに最大 0.6s の遅れ（読む順 30% ＋ ばらつき 70%） |
+| 晴れた後 | そのまま残る。繰り返さない |
+| 改行 | 語の間だけ。日本語は、かなの語尾・助詞を前の語に付ける（8字まで） |
+
+### 止めたとき
+
+くっきり表示のまま止まる：
+
+- 動きを減らす設定
+- ページの動きの停止（`<html data-motion="paused">`）と、祖先の `data-motion="paused"`
+- 印刷
+- JavaScript のない環境
+
+<Preview column theme="mist">
+  <div data-motion="paused">
+    <Kiribare text="霧が晴れて、輪郭が戻る" className="nf-typescale-display-sm" style={{ margin: 0 }} />
+  </div>
+</Preview>
+
+### 文字
+
+文字の大きさと太さは置く側が決める。大きな文字に向く。
+
+日本語の文（空白なし）は `Intl.Segmenter` で語に分ける（Utakata と同じ）。
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `text` | `string` | — | 一文 |
+| `as` | `ElementType` | `p` | 要素 |
+| `blur` | `number` | `--nf-kiribare-text-blur`（0.18em） | 晴れる前のぼけ（文字の大きさに対する割合。始まりは × 1.8） |
+| `drift` | `number` | `--nf-kiribare-text-drift`（0.25em） | 晴れる間に浮く距離（÷ 4） |
+| `className` | `string` | — | |
+| `style` | `CSSProperties` | — | |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 読み上げ | 元の文を1回だけ読む（見えない写し）。分けた文字は `aria-hidden` | 1.3.1 |
+| 動き | 動きを減らす設定・`data-motion="paused"` で、くっきり表示のまま | 2.3.3 |
+| 自動の動き | 画面に入ったとき 2.4s 以内で終わり、繰り返さない | 2.2.2 |
+
+| 使う側 | 定義 |
+|---|---|
+| 見出し | 見出しにするときは `as="h1"`・`as="h2"` |

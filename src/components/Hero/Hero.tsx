@@ -4,14 +4,16 @@ import { cx } from '../_shared/cx';
 import '../_shared/shared.css';
 import './Hero.css';
 import { HeroOcean } from './Hero.ocean';
-import './Hero.mist.css';
+import { HeroMist } from './Hero.mist';
+import './Hero.mist-words.css';
 
 /**
  * standard = container surface. ocean = the water's surface: one full screen, the title at the bottom, a link to dive (Hero.ocean.tsx).
  * split = text + media (media): media on top below pc, on the right half (to the edge) from pc.
- * mist = words only (no background, effect or media) in one narrow column (--nf-hero-mist-text-width).
+ * mist = a scene in mist: haze and rays over the background, the title clears once (Hero.mist.tsx).
+ * mist-words = words only (no background, effect or media) in one narrow column (--nf-hero-mist-column-width).
  */
-export type HeroVariant = 'standard' | 'ocean' | 'split' | 'mist';
+export type HeroVariant = 'standard' | 'ocean' | 'split' | 'mist' | 'mist-words';
 
 declare module '../../themes/defineTheme' {
   interface ThemeComponentVariants {
@@ -45,9 +47,10 @@ export interface HeroProps {
   className?: string;
 }
 
-/** Top-of-page section: heading, lead, CTAs over a background. ocean: Hero.ocean.tsx. */
+/** Top-of-page section: heading, lead, CTAs over a background. ocean: Hero.ocean.tsx. mist: Hero.mist.tsx. */
 export function Hero(props: HeroProps) {
   const resolved = useThemeVariant('Hero', props.variant, 'standard');
+  if (resolved === 'mist') return <HeroMist {...props} />;
   return resolved === 'ocean' ? <HeroOcean {...props} /> : <HeroStandard {...props} />;
 }
 

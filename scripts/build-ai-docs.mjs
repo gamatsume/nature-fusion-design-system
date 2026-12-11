@@ -192,7 +192,7 @@ const designDoc = (name) => {
     .map(([k, v]) => `| \`${k}\` | ${at(v.duration, modes[0])} | \`${at(v.easing, modes[0])}\` | ${at(v.distance, modes[0])} |`)
     .join('\n');
   const light = all.light;
-  const effect = meta.effect ? `[${cap(meta.effect)}](${SITE}/effects/${meta.effect})${meta.effectModes ? `（${meta.effectModes.join(' / ')} のみ）` : ''}` : 'なし';
+  const effect = meta.effect ? `[${cap(meta.effect)}](${SITE}/effects/${meta.effect})${meta.effectModes ? `（${meta.effectModes.join(' / ')} のみ）` : ''}` : (c.effect ?? 'なし');
   const attr = name === 'base' ? '属性なし / `<NatureTheme theme="base">`' : `\`<html data-theme="${name}">\` / \`<NatureTheme theme="${name}">\``;
   return `---
 ${head}

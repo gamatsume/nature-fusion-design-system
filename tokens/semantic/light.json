@@ -6,6 +6,16 @@
       "$type": "number",
       "$value": { "light": 0.35, "dark": 1 }
     },
-    "softness": { "$type": "number", "$value": 1 }
+    "softness": { "$type": "number", "$value": 1 },
+    "ray-strength": {
+      "$type": "number",
+      "$value": { "light": 0.45, "dark": 0.6 },
+      "$description": "Rays of light drawn over a scene (Kobo): × the brightness of the rays."
+    },
+    "ray-shade": {
+      "$type": "number",
+      "$value": { "light": 0.12, "dark": 0 },
+      "$description": "Rays of light (Kobo): alpha of the shade (surface on-fill) laid outside the rays. 0 = none."
+    }
   }
 }

@@ -49,3 +49,4 @@ export type { HotaruProps } from './Hotaru';
 export type { HanafubukiProps } from './Hanafubuki';
 export type { KagerouProps } from './Kagerou';
 export { effects, effectCatalog, getEffectDefinition, useThemeEffect, ThemeEffect } from './registry';
+export * from './material';

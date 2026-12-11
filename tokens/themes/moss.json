@@ -314,6 +314,12 @@
         "dark": "{color.moss-gray.20}"
       }
     },
+    "effect-veil": {
+      "$value": {
+        "light": "{color.gray.98}",
+        "dark": "{color.moss-gray.25}"
+      }
+    },
     "scene-light": {
       "$value": "{color.primary-container.fill}"
     },

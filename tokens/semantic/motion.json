@@ -122,5 +122,26 @@
     "duration": {
       "$value": "12000ms"
     }
+  },
+  "motion-drift": {
+    "$description": "Long flows of air (fog, haze): one loop of a material effect (src/effects/material). Loops of background effects and of decorations on components use motion-ambient instead. s = a band of fog over text, m / l = two layers of haze. Linear, looped. Under prefers-reduced-motion or <html data-motion=\"paused\"> the effects stand still.",
+    "s": {
+      "duration": {
+        "$value": "{duration.36000}"
+      }
+    },
+    "m": {
+      "duration": {
+        "$value": "{duration.72000}"
+      }
+    },
+    "l": {
+      "duration": {
+        "$value": "{duration.108000}"
+      }
+    },
+    "easing": {
+      "$value": "{easing.linear}"
+    }
   }
 }

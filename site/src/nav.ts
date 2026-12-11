@@ -107,6 +107,10 @@ export const sections: Section[] = [
           { path: '/effects/deep-water', title: 'DeepWater', load: () => import('./pages/effects/deep-water.mdx') },
         ],
       },
+      {
+        label: '文字・画像',
+        pages: [{ path: '/effects/material', title: '素材の Effect', load: () => import('./pages/effects/material.mdx') }],
+      },
     ],
   },
   {
@@ -184,7 +188,11 @@ export const sections: Section[] = [
       },
       {
         label: 'Mist 用',
-        pages: [{ path: '/components/kasumi', title: 'Kasumi', load: () => import('./pages/components/kasumi.mdx') }],
+        pages: [
+          { path: '/components/kasumi', title: 'Kasumi', load: () => import('./pages/components/kasumi.mdx') },
+          { path: '/components/kirie', title: 'Kirie', load: () => import('./pages/components/kirie.mdx') },
+          { path: '/components/kiribare', title: 'Kiribare', load: () => import('./pages/components/kiribare.mdx') },
+        ],
       },
     ],
   },
@@ -325,6 +333,7 @@ export const anchorRedirects: Record<string, string> = {
   '/effects/hanafubuki#accessibility': '/effects/hanafubuki#アクセシビリティ',
   '/effects/kagerou#accessibility': '/effects/kagerou#アクセシビリティ',
   '/effects/deep-water#accessibility': '/effects/deep-water#アクセシビリティ',
+  '/effects/material#accessibility': '/effects/material#アクセシビリティ',
   // headings of 0.1.0 that were renamed or moved (scripts/anchors-0.1.0.json, checked by check:pages)
   '/effects/pointer-follow#無効-停止':
     '/effects/pointer-follow#アクセシビリティ',

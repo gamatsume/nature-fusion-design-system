@@ -276,7 +276,10 @@ export const ref = {
     "400": "400ms",
     "500": "500ms",
     "600": "600ms",
-    "800": "800ms"
+    "800": "800ms",
+    "36000": "36000ms",
+    "72000": "72000ms",
+    "108000": "108000ms"
   },
   "easing": {
     "linear": "cubic-bezier(0, 0, 1, 1)",
@@ -632,6 +635,10 @@ export const tokens = {
       "dark": "#F7A392"
     },
     "effect-sunlight": "#F7CCAB",
+    "effect-veil": {
+      "light": "#F9F9F9",
+      "dark": "color-mix(in oklab, #3B3B3B, #6A6A6A 45%)"
+    },
     "focus-ring": {
       "light": "#211E55",
       "dark": "#DBCEFF"
@@ -745,7 +752,15 @@ export const tokens = {
       "light": 0.35,
       "dark": 1
     },
-    "softness": 1
+    "softness": 1,
+    "ray-strength": {
+      "light": 0.45,
+      "dark": 0.6
+    },
+    "ray-shade": {
+      "light": 0.12,
+      "dark": 0
+    }
   },
   "material": {
     "blur": "12px",
@@ -821,6 +836,18 @@ export const tokens = {
   },
   "motion-ambient": {
     "duration": "12000ms"
+  },
+  "motion-drift": {
+    "s": {
+      "duration": "36000ms"
+    },
+    "m": {
+      "duration": "72000ms"
+    },
+    "l": {
+      "duration": "108000ms"
+    },
+    "easing": "cubic-bezier(0, 0, 1, 1)"
   },
   "opacity": {
     "scrim": {
@@ -1142,14 +1169,23 @@ export const tokens = {
   "hero": {
     "ocean-height": "100svh",
     "ocean-min-height": "560px",
-    "mist-text-width": "32rem",
-    "mist-title-compact-size": "40px"
+    "mist-column-width": "32rem",
+    "mist-words-title-compact-size": "40px"
   },
   "kasumi": {
     "text-width": "32rem",
     "media-width": "48rem",
     "layer-min-height": "88svh",
     "layer-short-min-height": "56svh"
+  },
+  "kiribare": {
+    "blur": "22px",
+    "contrast": 0.6,
+    "brightness": 1.15,
+    "scale": 1.05,
+    "text-duration": "1800ms",
+    "text-blur": "0.18em",
+    "text-drift": "0.25em"
   },
   "nav-rail": {
     "width": "168px",
@@ -1918,6 +1954,10 @@ export const themeTokens = {
         "light": "#234318",
         "dark": "#B9DFAC"
       },
+      "effect-veil": {
+        "light": "#F9F9F9",
+        "dark": "#383C39"
+      },
       "focus-ring": {
         "light": "#3A5A2F",
         "dark": "#9FC390"
@@ -2255,6 +2295,7 @@ export const themeTokens = {
       "inverse-primary": "#345765",
       "effect-blossom": "#FEC2F6",
       "effect-sunlight": "#FFEDDF",
+      "effect-veil": "#1C3F53",
       "focus-ring": "#B3DAEC",
       "scene-light": "#B1DDD9",
       "scene-sky": "color-mix(in oklab, #19404E 70%, #011321)",
@@ -2578,6 +2619,7 @@ export const vars = {
     "effect-blossom": "var(--nf-color-effect-blossom)",
     "effect-ember": "var(--nf-color-effect-ember)",
     "effect-sunlight": "var(--nf-color-effect-sunlight)",
+    "effect-veil": "var(--nf-color-effect-veil)",
     "focus-ring": "var(--nf-color-focus-ring)",
     "scene-light": "var(--nf-color-scene-light)",
     "scene-sky": "var(--nf-color-scene-sky)",
@@ -2634,7 +2676,9 @@ export const vars = {
   "light": {
     "angle": "var(--nf-light-angle)",
     "intensity": "var(--nf-light-intensity)",
-    "softness": "var(--nf-light-softness)"
+    "softness": "var(--nf-light-softness)",
+    "ray-strength": "var(--nf-light-ray-strength)",
+    "ray-shade": "var(--nf-light-ray-shade)"
   },
   "material": {
     "blur": "var(--nf-material-blur)",
@@ -2689,6 +2733,18 @@ export const vars = {
   },
   "motion-ambient": {
     "duration": "var(--nf-motion-ambient-duration)"
+  },
+  "motion-drift": {
+    "s": {
+      "duration": "var(--nf-motion-drift-s-duration)"
+    },
+    "m": {
+      "duration": "var(--nf-motion-drift-m-duration)"
+    },
+    "l": {
+      "duration": "var(--nf-motion-drift-l-duration)"
+    },
+    "easing": "var(--nf-motion-drift-easing)"
   },
   "opacity": {
     "scrim": "var(--nf-opacity-scrim)"
@@ -2897,14 +2953,23 @@ export const vars = {
   "hero": {
     "ocean-height": "var(--nf-hero-ocean-height)",
     "ocean-min-height": "var(--nf-hero-ocean-min-height)",
-    "mist-text-width": "var(--nf-hero-mist-text-width)",
-    "mist-title-compact-size": "var(--nf-hero-mist-title-compact-size)"
+    "mist-column-width": "var(--nf-hero-mist-column-width)",
+    "mist-words-title-compact-size": "var(--nf-hero-mist-words-title-compact-size)"
   },
   "kasumi": {
     "text-width": "var(--nf-kasumi-text-width)",
     "media-width": "var(--nf-kasumi-media-width)",
     "layer-min-height": "var(--nf-kasumi-layer-min-height)",
     "layer-short-min-height": "var(--nf-kasumi-layer-short-min-height)"
+  },
+  "kiribare": {
+    "blur": "var(--nf-kiribare-blur)",
+    "contrast": "var(--nf-kiribare-contrast)",
+    "brightness": "var(--nf-kiribare-brightness)",
+    "scale": "var(--nf-kiribare-scale)",
+    "text-duration": "var(--nf-kiribare-text-duration)",
+    "text-blur": "var(--nf-kiribare-text-blur)",
+    "text-drift": "var(--nf-kiribare-text-drift)"
   },
   "nav-rail": {
     "width": "var(--nf-nav-rail-width)",

@@ -34,9 +34,38 @@
   - トークン `--nf-kasumi-text-width`・`media-width`・`layer-min-height`・`layer-short-min-height`
 - Mist：Header・Footer・Hero の `variant="mist"`
   - Header = ロゴとメニューボタンだけ。下へのスクロールで退く
-  - Footer = 1段。Hero = 文字だけで、順に現れる
-  - トークン `--nf-header-mist-menu-button-min-width`・`--nf-hero-mist-text-width`・`--nf-hero-mist-title-compact-size`
+  - Footer = 1段
+  - Hero の `mist`（Mist の既定）= 全幅の霧の情景。`background` の上に遠霞と光芒、見出し（`title` が文字列）は Kiribare。`background` なし = 霞と光だけ
+  - Hero の `mist-words` = 文字だけで、題・リード・操作が順に現れる
+  - トークン `--nf-header-mist-menu-button-min-width`・`--nf-hero-mist-column-width`（Mist の柱の幅。`--nf-kasumi-text-width` と同じ 32rem）・`--nf-hero-mist-words-title-compact-size`
+- Mist：Kirie（霧絵）。Media に霧・霞・光を重ねる（[Kirie](/components/kirie)）
+  - `effect`：`'kiribare'`・`'kumorigarasu'`・`'togasumi'`・`'kobo'`。ほかの Props は Media と同じ
+- Mist：Kiribare（霧晴れ）。画面に入ったとき一度だけ、1字ずつ晴れて残る一文（[Kiribare](/components/kiribare)）
+  - 1字 = 1.8s（トークン `--nf-kiribare-text-duration`）、文字ごとの遅れ = 最大 0.6s。`blur`・`drift`（既定 = `--nf-kiribare-text-blur` 0.18em・`--nf-kiribare-text-drift` 0.25em）
 - デモ Asagiri（朝霧、石庭の小さな美術館。Theme mist）
+- 素材の Effect（[素材の Effect](/effects/material)：文字・画像にかける霧・光）。入口 = `@nature-fusion/design-system/effects`
+  - 文字：`Asamoya`（朝靄：24px 以上）・`Nijimi`（滲み：見出し）。`as` で要素
+  - 層だけの `Togasumi`・`Kobo`・`Kumorigarasu`（画像に重ねるのは Mist 用の Kirie）
+  - Kirie の `'kumorigarasu'` は装飾の画像だけ（`decorative`、または `children` なしで `alt=""`・`label` なし）。ほかの画像では付かない
+  - 曇り硝子の水滴：light 220個・不透明度 8〜30% / dark 70個・4〜12%
+  - 曇り硝子の曇り直し：1.8s 晴れたまま、半分曇るまで約 5.5s、約 14s で元に戻る
+  - 朝靄の帯：light = `surface-container-high` 20% / dark = `effect-veil` 45%
+  - 滲み：light はずらさず文字の周りへ広げる。dark は光の進む向きへずれる
+  - 画像の霧晴れの霧の姿：トークン `--nf-kiribare-blur`（22px）・`-contrast`（0.6）・`-brightness`（1.15）・`-scale`（1.05）
+  - 印刷 = 晴れた姿。霧・霞・光の層は出さない
+  - 背景の Effect（`effectCatalog`・`ThemeEffect`・Playground）には入らない
+  - 止めたとき（`prefers-reduced-motion`・`<html data-motion="paused">`）= 静止した最後の姿
+- トークン
+  - 霧の色 `--nf-color-effect-veil`
+    - Base・Mist = light gray 98 / dark gray 25 ＋ 45（45%）
+    - Moss = dark moss-gray 25、Ocean = 250-25
+  - 光の筋（Kobo）
+    - Mode ごとの強さ `--nf-light-ray-strength`：light 0.45 / dark 0.6
+    - 筋の外の陰 `--nf-light-ray-shade`：light 0.12 / dark 0
+  - 長い流れ `--nf-motion-drift-s-duration`（36s）・`-m-`（72s）・`-l-`（108s）・`--nf-motion-drift-easing`（linear）。primitive に `--nf-ref-duration-36000`・`-72000`・`-108000`
+    - 使い分け：背景の Effect・部品の飾りの繰り返し = `--nf-motion-ambient-duration`、霧・霞・滲みの流れ = `drift`
+- `effectColorRoles` に `effect-veil`・`scene-light`・`scene-glint`
+- `check:effects`：朝靄・滲みの霧の最も濃い所で、大きい文字 3:1 以上（全 Theme・Mode × surface の3段）
 - Footer `ocean` の場面（[Footer](/components/footer)）。既定の見た目は変わらない
   - `layout`（`stack`・`stage`。既定 `stack`）：`stage` = 帯の背後に水の場面を敷く
   - `scene`・`effect`（場面の中身と Effect）、`logoVisibility`（`visible`・`hidden`。`hidden` = ロゴを隠し、フォーカスで出す。効くのは standard・ocean（stack・stage）で、moss・mist では効かない）、`credit`・`mark`
@@ -68,7 +97,7 @@
   - 3つの列の下端をそろえた（`fillColumns`）。「デモ一覧へ」は状態の行の右端に置いた
 - Panel：`quiet` の左右の余白を `default` と同じにした（今までは 4px ずれた）
 - Dashboard Grid：詰めた並び（`fillColumns`）を、描く前に測るようにした。読み込みのあとに区画が動かない
-- Mist の既定コンポーネント：Header・Footer・Hero = `mist`（前は `standard`）。`variant="standard"` で前の作りに戻る
+- Mist の既定コンポーネント：Header・Footer・Hero = `mist`（前は `standard`。Hero は霧の情景、[Mist の構造](/themes/mist#構造)）。`variant="standard"` で前の作りに戻る
 - Section Heading の眉（`eyebrow`）と Anchor Nav の題：大文字と広い字間（`--nf-letter-spacing-wider`）をやめた（オーナーの決定 O-01）
 - Ocean の既定の Header・Footer・Hero を、深く潜る物語の構造に作り直した。`variant="standard"` で Base の作りに戻る（[Ocean › 構造](/themes/ocean#構造)）
   - Header `ocean`：56px（`--nf-header-ocean-height`）、面と線なし、ロゴとメニューボタンだけ（ナビは常に全画面のメニュー）。下へのスクロールで隠れ、上へで戻る。`menu`・`material`・`actions` を使わない

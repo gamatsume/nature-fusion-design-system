@@ -40,6 +40,8 @@ import = `import { … } from '@nature-fusion/design-system'`。CSS = `import '@
 | [Utakata](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/utakata) | `Utakata` | スクロールで語が結び、上へ溶けて消える一文。 | ページに1つだけの、大きく見せる一文（サイトの言葉・作品の紹介の頭） | 本文・説明・操作の文言（代わりに Reveal） / 1ページに2つ以上 |
 | [Motion Pause Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/motion-pause-toggle) | `MotionPreference`・`MotionPauseToggle`・`MOTION_ATTRIBUTE`・`MOTION_PAUSED` | ページの動きの一時停止と保存。 | Effect・ループのアニメーションを置くページのヘッダー・表示の設定 | 動画・音声の再生（それぞれの再生ボタン） / Mode・Theme の切り替え |
 | [Kasumi](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/kasumi) | `Kasumi`・`KasumiLayer` | 画面に入ったところから霧が晴れる、1段の柱。 | Mist のページの本文：1画面に1つ（見出し＋短い文、または写真1枚）を置き、順に見せる | 表・数字・フォームなど一覧で比べる中身 / Mist 以外の Theme（代わりに Reveal） |
+| [Kirie](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/kirie) | `Kirie` | 霧・霞・光を重ねた画像。中身は Media。 | Mist の写真・絵に霧・霞・光を足す / 装飾の画像を曇り硝子にする | 図・表・読ませる文字の入った画像 / Mist 以外の Theme（代わりに Media） |
+| [Kiribare](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/kiribare) | `Kiribare` | 画面に入ったとき一度だけ、1字ずつ霧から晴れる一文。 | Mist のページの頭の見出し（Hero の mist の見出し） / 節の頭の短い一文 | 本文・操作の文言 / スクロールに結ぶ文（Utakata） / Mist 以外の Theme |
 
 ## ダッシュボード用（Moss と組む）
 

@@ -299,6 +299,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   display: block; padding: var(--nf-space-4xs) var(--nf-space-3xs);
   border-inline-start: 2px solid var(--site-border);
   color: var(--site-muted); text-decoration: none;
+  /* breaks between phrases (no 1–2 characters left at a line end: 曇り硝子 stays whole) */
+  word-break: auto-phrase;
   transition: color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing),
     border-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
@@ -660,8 +662,8 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   text-align: left; padding: max(var(--nf-space-3xs), var(--site-doc-table-pad)) max(min(var(--nf-space-component-m), calc(var(--nf-size-control-s) / 3)), var(--site-doc-table-pad));
   border-bottom: 1px solid var(--site-border); white-space: nowrap;
 }
-/* cells wrap at spaces / between Japanese characters; code (names, values) stays on one line */
-.doc-table td { white-space: normal; }
+/* cells wrap at spaces / between Japanese phrases (no 1–2 characters left alone); code (names, values) stays on one line */
+.doc-table td { white-space: normal; word-break: auto-phrase; }
 .doc-table th { color: var(--site-muted); font-weight: 600; }
 .doc-size-bar {
   display: inline-block; height: 12px; vertical-align: middle;

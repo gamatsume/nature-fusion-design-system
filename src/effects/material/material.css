@@ -1,0 +1,125 @@
+/* Material effects: fog, haze and light on text and images (src/effects/material).
+   Times: --nf-motion-drift-* (one loop of a drift; the one-time clearing of an image = a share of drift-s).
+   Text that clears once: Utakata play="once" (components/Utakata).
+   Stopped (prefers-reduced-motion, <html data-motion="paused">): the final look, standing still. */
+
+/* the theme's light: the way it travels (+x = right, +y = down), from --nf-light-angle (as .nf-effect) */
+.nf-nijimi {
+  --nf-material-light-x: 0;
+  --nf-material-light-y: 1;
+}
+@supports (width: calc(1px * sin(1deg))) {
+  .nf-nijimi {
+    --nf-material-light-x: sin(var(--nf-light-angle, 0deg));
+    --nf-material-light-y: cos(var(--nf-light-angle, 0deg));
+  }
+}
+
+/* a layer over an image: fills the positioned parent, never in the way */
+.nf-material-layer { position: absolute; inset: 0; pointer-events: none; }
+
+/* ---------- Asamoya 朝靄: a wide band of mist drifts over large text (strongest light 20% / dark 45%) ---------- */
+.nf-asamoya { position: relative; display: inline-block; isolation: isolate; }
+.nf-asamoya::after {
+  content: ''; position: absolute; inset: -45% -35%; pointer-events: none;
+  /* ASAMOYA_VEIL / ASAMOYA_FOG (Asamoya.tsx): light = surface-container-high 20% (a step darker than the ground) / dark = effect-veil 45% */
+  background: light-dark(
+    color-mix(in srgb, var(--nf-color-surface-container-high-fill) 20%, transparent),
+    color-mix(in srgb, var(--nf-color-effect-veil) 45%, transparent)
+  );
+  /* the band of noise, faded out at its four edges (no box) */
+  mask-image:
+    var(--nf-asamoya-fog),
+    linear-gradient(to right, transparent, #000 22%, #000 78%, transparent),
+    linear-gradient(transparent, #000 25%, #000 75%, transparent);
+  mask-size: 1600px 550px, 100% 100%, 100% 100%;
+  mask-repeat: repeat, no-repeat, no-repeat;
+  mask-composite: intersect;
+  animation: nf-asamoya var(--nf-motion-drift-s-duration) var(--nf-motion-drift-easing) infinite;
+}
+/* 1600px in 36s (drift-s) */
+@keyframes nf-asamoya { to { mask-position: 1600px 0, 0 0, 0 0; } }
+
+/* ---------- Nijimi 滲み: the edges bleed toward where the light travels, and breathe ---------- */
+@property --nf-nijimi-breath {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+.nf-nijimi {
+  /* NIJIMI_HALO (Nijimi.tsx): light 22% / dark 18% of the text color */
+  --nf-nijimi-halo: light-dark(
+    color-mix(in srgb, currentColor 22%, transparent),
+    color-mix(in srgb, currentColor 18%, transparent)
+  );
+  --nf-nijimi-glow: color-mix(in srgb, var(--nf-nijimi-halo) calc(var(--nf-nijimi-breath) * 100%), transparent);
+  /* dark: the bleed leans toward where the light travels. light: no shift, it spreads evenly around the strokes.
+     Two halos at most in either mode (check:effects) */
+  text-shadow:
+    calc(var(--nf-material-light-x) * 0.05em) calc(var(--nf-material-light-y) * 0.05em) 0.3em light-dark(transparent, var(--nf-nijimi-halo)),
+    calc(var(--nf-material-light-x) * 0.12em) calc(var(--nf-material-light-y) * 0.12em) 0.5em light-dark(transparent, var(--nf-nijimi-glow)),
+    0 0 1em light-dark(transparent, var(--nf-nijimi-glow)),
+    0 0 0.25em light-dark(var(--nf-nijimi-halo), transparent),
+    0 0 0.7em light-dark(var(--nf-nijimi-glow), transparent);
+  /* 8s with drift-s 36s, back and forth */
+  animation: nf-nijimi calc(var(--nf-motion-drift-s-duration) / 4.5) var(--nf-motion-current-easing) infinite alternate;
+}
+@keyframes nf-nijimi {
+  from { --nf-nijimi-breath: 0.25; }
+  to { --nf-nijimi-breath: 1; }
+}
+
+/* ---------- Togasumi 遠霞: two layers of haze drift the opposite way; the bottom melts into the ground ---------- */
+.nf-togasumi__haze {
+  position: absolute; inset: 0;
+  background: var(--nf-color-effect-veil);
+  mask-image: var(--nf-togasumi-near), linear-gradient(to top, #000 8%, transparent 80%);
+  mask-size: 900px 300px, 100% 100%;
+  mask-composite: intersect;
+  animation: nf-togasumi-near var(--nf-motion-drift-m-duration) var(--nf-motion-drift-easing) infinite;
+}
+.nf-togasumi__haze[data-far] {
+  opacity: 0.75;
+  mask-image: var(--nf-togasumi-far), linear-gradient(to top, #000 0%, transparent 60%);
+  mask-size: 1400px 420px, 100% 100%;
+  animation: nf-togasumi-far var(--nf-motion-drift-l-duration) var(--nf-motion-drift-easing) infinite reverse;
+}
+@keyframes nf-togasumi-near { to { mask-position: 900px 0, 0 0; } }
+@keyframes nf-togasumi-far { to { mask-position: 1400px 0, 0 0; } }
+.nf-togasumi[data-ground]::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, var(--nf-color-surface-fill), transparent 38%);
+}
+
+/* ---------- Kobo 光芒 / Kumorigarasu 曇り硝子: canvas layers ---------- */
+.nf-kobo > canvas { display: block; }
+/* the canvas never takes the pointer (links and controls under it stay reachable): the trail is read on the
+   Media root (or the positioned parent) */
+.nf-kumorigarasu { display: block; width: 100%; height: 100%; }
+
+/* ---------- Kiribare 霧晴れ (image): the fog that slides away (the picture's clearing: Kirie.css) ---------- */
+.nf-kiribare-veil {
+  background: var(--nf-color-effect-veil); opacity: 0;
+  mask-image: var(--nf-kiribare-veil);
+  mask-size: 700px 260px;
+}
+
+/* ---------- stopped: the final look, standing still ---------- */
+:root[data-motion='paused'] .nf-asamoya::after,
+:root[data-motion='paused'] .nf-nijimi,
+:root[data-motion='paused'] .nf-togasumi__haze { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .nf-asamoya::after,
+  .nf-nijimi,
+  .nf-togasumi__haze { animation: none; }
+}
+
+/* ---------- print: the cleared, still look; no fog, haze or light layers ---------- */
+@media print {
+  .nf-kiribare-veil,
+  .nf-togasumi,
+  .nf-kobo,
+  .nf-kumorigarasu,
+  .nf-asamoya::after { display: none !important; }
+  .nf-nijimi { animation: none; }
+}

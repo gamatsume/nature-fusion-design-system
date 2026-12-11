@@ -84,6 +84,8 @@
 - [Depth Section](https://nature-fusion-design-system.ga-matsu-me.workers.dev/ocean/depth-section): 深さの順に並ぶ全画面の区画。
 - [Depth Gauge](https://nature-fusion-design-system.ga-matsu-me.workers.dev/ocean/depth-gauge): 区画への移動と、いまの深さ。
 - [Kasumi](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/kasumi): 画面に入ったところから霧が晴れる、1段の柱。
+- [Kirie](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/kirie): 霧・霞・光を重ねた画像。中身は Media。
+- [Kiribare](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/kiribare): 画面に入ったとき一度だけ、1字ずつ霧から晴れる一文。
 - [部品の選び方](https://github.com/gamatsume/nature-fusion-design-system/blob/main/skills/use-nfds/references/components.md)
 
 ## Optional

@@ -11,7 +11,7 @@ import { DemoImage } from './DemoImage';
 import './asagiri.css';
 
 /*
- * Asagiri (朝霧): a fictional small museum of a stone garden. Theme: mist (Header / Hero / Footer mist, Kasumi).
+ * Asagiri (朝霧): a fictional small museum of a stone garden. Theme: mist (Header / Footer mist, Hero mist-words, Kasumi).
  * One narrow column; one thing per screen; each layer clears out of the mist by the time it reaches 2/3 of the screen
  * from the top.
  * Grounds: no two neighbouring layers share one (low → surface → container → low → surface → container; the Hero
@@ -51,7 +51,9 @@ export default function Asagiri() {
         />
 
         <main id="ag-main" tabIndex={-1} className="demo-main">
+          {/* words only (mist-words): the column of the words is the column of Kasumi below (32rem) */}
           <Hero
+            variant="mist-words"
             eyebrow="石庭の小さな美術館"
             title={
               /* the three phrases kept whole at every width (320px: one per line) */

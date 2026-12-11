@@ -1,6 +1,6 @@
 ---
 principles: [1, 2]
-from: [/styles/color, /styles/dimension, /styles/grid, /components/alert]
+from: [/styles/color, /styles/dimension, /styles/grid, /components/alert, /effects/material, /components/hero]
 ---
 import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable, ObservationNote, NoteObservation, NoteItem, NoteWords, NoteValues } from '../../docs';
 import { ThemeSceneCard } from '../../ThemeScene';
@@ -57,7 +57,9 @@ import { Alert } from '@nf/components/Alert';
     - [`surface`](#motion)・[`settle`](#motion) の移動 = 2px、[`swell`](#motion) = 8px（Base 4px・16px）
     - [`--nf-material-edge-color`](/styles/material) = `transparent`、`grain` = `none`（光の縁と粒なし）。`opacity` = light 94% / dark 80%
     - [Kasumi](/components/kasumi)：晴れ終わりの線 = 画面の上から 2/3。ぼかし = [`swell`](#motion) の移動 8px。段ごと晴れる時間 = swell × 2（0.5s）
-    - [Hero](/components/hero) `mist`：題・リード・操作が順に現れる時間 = swell × 4（1s）、1つの遅れ = swell × 2
+    - [Hero](/components/hero) `mist`：全幅の霧の情景（`ocean` の最小の高さの 70%）。見出し = [Kiribare](/components/kiribare)（1字 1.8s、遅れ最大 0.6s）。情景の下端 = 24% で `surface`、74% まで溶かす
+    - [Hero](/components/hero) `mist-words`（文字だけ）：題・リード・操作が現れる時間 = swell × 4（1s）。1つの遅れ = swell × 2
+    - [素材の Effect](/effects/material)：霧の色 [`--nf-color-effect-veil`](#color) = light gray 98 / dark gray 25 ＋ 45（45%）。霞の流れ = [`drift-m`・`drift-l`](/styles/motion#drift-霧の流れ)（72s・108s）
     - [Header](/components/header) `mist`：高さ 60px・ロゴとメニューボタンの2つ。下へのスクロールで退く。[Footer](/components/footer) `mist`：1段・リンク3つまで
   </NoteValues>
 </ObservationNote>
@@ -122,13 +124,21 @@ info と success は同じ段。区別 = アイコンの形と見出し。
 
 | 項目 | Mist | Base |
 |---|---|---|
-| <span className="doc-nowrap">ページの骨組み</span> | 1段の狭い柱（文字 32rem・写真 48rem、中央）。1画面に1つ。段の間 = 地の灰色の段 | コンテナ全幅の格子 |
+| <span className="doc-nowrap">ページの骨組み</span> | 頭 = 全幅の霧の情景（Hero `mist`）。その下 = 1段の狭い柱（文字 32rem・写真 48rem、中央）。1画面に1つ。段の間 = 地の灰色の段 | コンテナ全幅の格子 |
 | <span className="doc-nowrap">Header</span> | 60px・1段・ロゴとメニューボタンの2つ。線も地もない。下へのスクロールで退き、上へのスクロール・フォーカスで戻る | 65px（下の線 1px を含む）・1段・ロゴ＋ナビ（pc）＋操作。スクロールしても残る |
 | <span className="doc-nowrap">Footer</span> | 1段（375px では縦に3段）・名前・リンク3つまで・著作権。線なし。高さ 100px（1440px）/ 188px（375px） | 列の見出しつきの多段。高さ 283px（1440px）/ 572px（375px） |
 | <span className="doc-nowrap">ナビ</span> | どの幅でもメニューボタン → 全画面のメニュー。項目 `display-sm`（375px：32px、1440px：64px） | pc：バーの中。pc 未満：右からのドロワー（16px） |
-| <span className="doc-nowrap">部品のセット</span> | 専用：[Kasumi](/components/kasumi)。Mist の作り：Header・Footer・Hero の `mist`。合わない：Carousel・Dashboard Grid・Activity Grid・Stat の並び・Utakata・色で系列を分ける Chart | すべての部品 |
+| <span className="doc-nowrap">部品のセット</span> | 専用：[Kasumi](/components/kasumi)・[Kirie](/components/kirie)・[Kiribare](/components/kiribare)。Mist の作り：Header・Footer・Hero の `mist`（Hero は文字だけの `mist-words` も）。合わない：Carousel・Dashboard Grid・Activity Grid・Stat の並び・Utakata・色で系列を分ける Chart | すべての部品 |
 | <span className="doc-nowrap">中身の形</span> | 見出しと短い文、写真1枚 | 表と数字・長い文と画像 |
 | <span className="doc-nowrap">密度</span> | 1画面に 2.8 項目 | 1画面に 5.9〜7.1 項目 |
+
+| 構造の向き | 効く値 |
+|---|---|
+| 近づくと<span className="doc-nowrap">見えてくる</span> | 見出し = [Kiribare](/components/kiribare)（1.8s、遅れ最大 0.6s）。画像 = [Kirie](/components/kirie) の `effect="kiribare"`（2.6s）。本文 = [Kasumi](/components/kasumi) |
+| 情報を<span className="doc-nowrap">段階的に出す</span> | Hero：情景（霞・光）→ 晴れる見出し → リード・CTA の順に、上から下へ置く |
+| 輪郭の薄い区切り | 情景の下端を地に溶かす（24% = `surface`、74% まで）。区切りの線 = 0px |
+| 広い余白 | 情景の高さのうち、文字の上 = 70% − `--nf-space-xl` |
+| 少ない部品 | Hero の層 = 背景・遠霞・光芒（塵 16）・文字だけ。`effect`（背景の Effect）を置かない |
 
 ## 既定コンポーネント
 
@@ -143,4 +153,16 @@ info と success は同じ段。区別 = アイコンの形と見出し。
 
 ## Effect
 
-なし。
+背景の Effect：なし。
+
+[素材の Effect](/effects/material)（文字・画像にかける）を使う。
+
+| Effect | 既定で使う場所 |
+|---|---|
+| [Togasumi](/effects/material#togasumi-遠霞) 遠霞 | Hero の背景 |
+| [Kobo](/effects/material#kobo-光芒) 光芒 | Hero の背景（筋の強さ 0.8、塵 16） |
+| [Kiribare](/components/kiribare) 霧晴れ（文字） | Hero の見出し |
+| [Kiribare](/effects/material#kiribare-霧晴れ) 霧晴れ（画像） | 画像（[Kirie](/components/kirie) の `effect="kiribare"`）。使う側が選ぶ |
+| [Asamoya](/effects/material#asamoya-朝靄) 朝靄・[Nijimi](/effects/material#nijimi-滲み) 滲み・[Kumorigarasu](/effects/material#kumorigarasu-曇り硝子) 曇り硝子 | 使う側が選ぶ |
+
+霧・光・水滴の色 = 灰色のロールだけ（`effect-veil`・`scene-light`・`scene-glint`）。

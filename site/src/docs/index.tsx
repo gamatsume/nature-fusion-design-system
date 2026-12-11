@@ -471,6 +471,7 @@ const colorGroups: Record<string, ColorRow[]> = {
     { role: 'effect-blossom', use: 'Effect の装飾：桜の淡い紅（Hanafubuki）' },
     { role: 'effect-ember', use: 'Effect の装飾：窯の灯り・熾火の橙（Komorebi の dark）' },
     { role: 'effect-sunlight', use: 'Effect の装飾：暖かい日の光（Komorebi の light）' },
+    { role: 'effect-veil', use: '素材の Effect：文字・画像にかかる霧と霞（Asamoya・Togasumi・Kumorigarasu・画像の Kiribare）' },
   ],
   link: [
     { role: 'primary', part: 'fill', use: 'リンク（未訪問）', textOn: 'surface' },
@@ -954,6 +955,13 @@ const componentTokenUse: Record<string, string> = {
   'sheet-sink-easing': 'Sheet の段の切り替え（半分へ）の緩急。Ocean だけ。ほかの Theme は `surface`',
   'sheet-rise-easing': 'Sheet の段の切り替え（全体へ）の緩急。Ocean だけ。ほかの Theme は `surface`',
   'anchor-nav-width': 'Anchor Nav の縦の目次の幅（pc）',
+  'kiribare-text-duration': '文字の霧晴れ（Kiribare）：1字が晴れる時間（字ごとの遅れ 最大 0.6s は別）',
+  'kiribare-text-blur': '文字の霧晴れ（Kiribare）：晴れる前のぼけ（始まりは × 1.8）',
+  'kiribare-text-drift': '文字の霧晴れ（Kiribare）：晴れる間に浮く距離（÷ 4）',
+  'kiribare-blur': '画像の霧晴れ（Kirie の `effect="kiribare"`）：霧の中の画像のぼかし',
+  'kiribare-contrast': '画像の霧晴れ：霧の中の画像のコントラスト',
+  'kiribare-brightness': '画像の霧晴れ：霧の中の画像の明るさ',
+  'kiribare-scale': '画像の霧晴れ：霧の中の画像の拡大。晴れると 1',
 };
 
 /** Component tokens (--nf-<component>-*): sample, token, use, value, source. */
@@ -972,7 +980,7 @@ export function ComponentTokenTable() {
           <code className="doc-name">{breakable(`--nf-${key}`)}</code>,
           <Use>{withCode(componentTokenUse[key] ?? '—')}</Use>,
           px(value),
-          src.startsWith('{') ? <Ref>{refName(src)}</Ref> : <span className="doc-muted">—</span>,
+          String(src).startsWith('{') ? <Ref>{refName(String(src))}</Ref> : <span className="doc-muted">—</span>,
         ];
       })}
     />
@@ -1043,6 +1051,8 @@ const lightDef: Record<keyof typeof tokens.light, string> = {
   angle: '光の向き = 画面の上方向から左への回転（方位）。負 = 右へ。光の高さは全 Theme 共通',
   intensity: '光の強さ（0〜1）= 影の濃さ',
   softness: '光の柔らかさ = 影のぼかし',
+  'ray-strength': '光の筋（Kobo）の明るさの倍率',
+  'ray-shade': '光の筋（Kobo）の外に重ねる陰の濃さ（surface on-fill の不透明度）。0 = なし',
 };
 
 /** Value of a token that may differ by mode: "L 0.35 / D 1" or one value. */

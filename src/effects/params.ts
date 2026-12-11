@@ -13,6 +13,10 @@ export const effectColorRoles = {
   'effect-blossom': '--nf-color-effect-blossom',
   'effect-ember': '--nf-color-effect-ember',
   'effect-sunlight': '--nf-color-effect-sunlight',
+  'effect-veil': '--nf-color-effect-veil',
+  // the light and its brightest point (material effects: Kobo, Kumorigarasu)
+  'scene-light': '--nf-color-scene-light',
+  'scene-glint': '--nf-color-scene-glint',
   surface: '--nf-color-surface-fill',
   'on-surface': '--nf-color-surface-on-fill',
   'on-surface-variant': '--nf-color-on-surface-variant',

@@ -13,6 +13,10 @@ const ICONS = 'src/icons/';
 /** Drawings that are not icons. svg = number of inline <svg> allowed; stroke = may set stroke-width. */
 const ALLOW = {
   'src/effects/intro.ts': { kind: 'Effect の描画', svg: 1 },
+  'src/effects/material/noise.ts': { kind: 'Effect の描画（霧の模様）', svg: 1 },
+  'src/effects/material/Material.stories.tsx': { kind: 'デモの絵', svg: 1 },
+  'src/components/Kirie/Kirie.stories.tsx': { kind: 'デモの絵', svg: 1 },
+  'site/src/docs/mistEffects.tsx': { kind: 'デモの絵（霧の情景・窓の外の枝）', svg: 1, stroke: true },
   'src/components/Chart/Sparkline.tsx': { kind: 'Chart', svg: 1 },
   'src/components/Chart/Chart.css': { kind: 'Chart', stroke: true },
   'src/components/Utakata/Utakata.tsx': { kind: 'フィルターの定義（Utakata の溶け合い）', svg: 1 },
