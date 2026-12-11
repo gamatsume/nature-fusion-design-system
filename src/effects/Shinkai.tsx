@@ -27,6 +27,9 @@ export interface ShinkaiProps {
   className?: string;
 }
 
+/** @deprecated The old class (DeepWater), kept on the host for styles that target it. Removed in V2. */
+const DEPRECATED_CLASS = 'nf-deep-water';
+
 /** Cap of drawing buffer pixels and DPR (keeps the grain, lighter). */
 const MAX_PIXELS = 1600 * 1000;
 const MAX_DPR = 1.5;
@@ -255,5 +258,5 @@ function ShinkaiField({ pattern, src, rise, still, allowTouch, allowReducedMotio
     };
   }, [status, rise, controller]);
 
-  return <div ref={ref} className={['nf-shinkai', className].filter(Boolean).join(' ')} data-pattern={pattern} aria-hidden="true" />;
+  return <div ref={ref} className={['nf-shinkai', DEPRECATED_CLASS, className].filter(Boolean).join(' ')} data-pattern={pattern} aria-hidden="true" />;
 }

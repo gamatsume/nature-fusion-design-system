@@ -1,6 +1,7 @@
 /* Shinkai: the host is the fallback water (no WebGL2, photo loading): deep navy at the top, near black below.
-   The canvas (webglField) fades in once it can draw (data-ready). */
-.nf-shinkai {
+   The canvas (webglField) fades in once it can draw (data-ready).
+   .nf-deep-water: the old class (DeepWater), deprecated, removed in V2. */
+:is(.nf-shinkai, .nf-deep-water) {
   position: absolute; inset: 0; overflow: hidden;
   pointer-events: none;
   background: linear-gradient(
@@ -9,8 +10,8 @@
     color-mix(in srgb, var(--nf-color-surface-fill), var(--nf-color-scrim) 80%) var(--nf-footer-scene-height, 50%)
   );
 }
-.nf-shinkai > canvas {
+:is(.nf-shinkai, .nf-deep-water) > canvas {
   opacity: 0;
   transition: opacity var(--nf-motion-surface-duration) var(--nf-motion-surface-easing);
 }
-.nf-shinkai[data-ready] > canvas { opacity: 1; }
+:is(.nf-shinkai, .nf-deep-water)[data-ready] > canvas { opacity: 1; }

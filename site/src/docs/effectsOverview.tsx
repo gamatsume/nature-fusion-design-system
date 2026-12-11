@@ -44,6 +44,8 @@ type Entry = {
    * frame's width in sample widths. Its light is small in the whole frame; the crop keeps it readable as a picture.
    */
   focus?: { x: number; y: number; zoom: number };
+  /** Touch: the dialog's sample is a still frame too (the effect shows one still frame on phones and tablets). */
+  stillOnTouch?: boolean;
   path: string;
 };
 
@@ -74,6 +76,7 @@ const notes: Record<string, Omit<Entry, 'name' | 'title' | 'nameJa' | 'line' | '
     touch: '止まった1枚を出す（作る側の設定で動かせる）',
     // the source (0.515, 0.265 of the frame) a little above the center, the top of the shaft below it
     focus: { x: 0.49, y: 0.3, zoom: 2.8 },
+    stillOnTouch: true,
   },
 };
 
@@ -117,11 +120,7 @@ function Sample({ entry: e, live = false, thumb = false }: { entry: Entry; live?
   const scale = thumb ? 4 : 2;
   const body = live && !reduced ? (
     <div className="doc-effect-dialog-sample" data-edge={e.backdrop ? undefined : ''}>
-      <EffectStage>
-        <Focus focus={e.focus}>
-          <e.Component />
-        </Focus>
-      </EffectStage>
+      <EffectStage>{e.focus || e.stillOnTouch ? <Framed entry={e} /> : <e.Component />}</EffectStage>
     </div>
   ) : (
     <div className="doc-effect-sample" data-edge={e.backdrop ? undefined : ''} aria-hidden="true">
@@ -130,9 +129,7 @@ function Sample({ entry: e, live = false, thumb = false }: { entry: Entry; live?
           <e.Component still {...e.thumb} />
         </DenseThumb>
       ) : (
-        <Focus focus={e.focus}>
-          <e.Component still />
-        </Focus>
+        e.focus ? <Framed entry={e} still /> : <e.Component still />
       )}
     </div>
   );
@@ -145,16 +142,28 @@ function Sample({ entry: e, live = false, thumb = false }: { entry: Entry; live?
   );
 }
 
-/** The effect in a 2:1 box larger than the sample, moved so `focus` sits at the center (Entry.focus). */
-function Focus({ focus, children }: { focus?: Entry['focus']; children: ReactNode }) {
-  if (!focus) return children;
-  const style = { '--doc-effect-focus-x': focus.x, '--doc-effect-focus-y': focus.y, '--doc-effect-focus-zoom': focus.zoom } as CSSProperties;
+/**
+ * The effect with the props it gets (EffectStage's demo / allowTouch / still are passed on), for an entry with
+ * `focus` (in a 2:1 box larger than the sample, moved so the point sits at the center) or `stillOnTouch`.
+ */
+function Framed({ entry: e, ...props }: { entry: Entry } & Record<string, unknown>) {
+  const touch = useSyncExternalStore(subscribeTouch, () => window.matchMedia(touchQuery).matches, () => false);
+  const effect = <e.Component {...props} {...(e.stillOnTouch && touch ? { still: true } : {})} />;
+  if (!e.focus) return effect;
+  const style = { '--doc-effect-focus-x': e.focus.x, '--doc-effect-focus-y': e.focus.y, '--doc-effect-focus-zoom': e.focus.zoom } as CSSProperties;
   return (
     <div className="doc-effect-sample__focus" style={style}>
-      {children}
+      {effect}
     </div>
   );
 }
+
+const touchQuery = '(pointer: coarse)';
+const subscribeTouch = (onChange: () => void) => {
+  const mq = window.matchMedia(touchQuery);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+};
 
 /**
  * A field drawn at four times the thumbnail's size (four times the particles: their count follows the area), then
