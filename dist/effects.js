@@ -1,127 +1,127 @@
 "use client";
-import { c as e, i as t, o as n, r } from "./motionPause-D_l2ngfs.js";
-import { useEffect as i, useMemo as a, useRef as o, useState as s, useSyncExternalStore as c } from "react";
-import { jsx as l, jsxs as u } from "react/jsx-runtime";
+import { d as e, l as t, o as n, s as r, t as i } from "./riseOnView-DJjOijf9.js";
+import { useEffect as a, useLayoutEffect as o, useMemo as s, useRef as c, useState as l, useSyncExternalStore as u } from "react";
+import { jsx as d, jsxs as f } from "react/jsx-runtime";
 // src/effects/pointerFollow.ts
-var d = ["(prefers-reduced-motion: reduce)", "(pointer: coarse)"];
-function f({ allowReducedMotion: e = !1, allowTouch: n = !1 } = {}) {
-	return [...d.filter((t) => t.includes("reduced") ? !e : !n).map((e) => window.matchMedia(e)), t()];
+var p = ["(prefers-reduced-motion: reduce)", "(pointer: coarse)"];
+function m({ allowReducedMotion: e = !1, allowTouch: t = !1 } = {}) {
+	return [...p.filter((n) => n.includes("reduced") ? !e : !t).map((e) => window.matchMedia(e)), r()];
 }
-var p = .5, m = 200;
-function h(e, { follow: t = "current", trail: n, onEnabledChange: r, onPointer: i, allowTouch: a = !1, allowReducedMotion: o = !1, demo: s = !1, still: c = !1 } = {}) {
+var h = .5, g = 200;
+function _(e, { follow: t = "current", trail: n, onEnabledChange: r, onPointer: i, allowTouch: a = !1, allowReducedMotion: o = !1, demo: s = !1, still: c = !1 } = {}) {
 	if (typeof window > "u" || !window.matchMedia) return () => {};
-	let l = c ? [] : f({
+	let l = c ? [] : m({
 		allowReducedMotion: o,
 		allowTouch: a
-	}), u = !1, d = e.style, h = {
+	}), u = !1, d = e.style, f = {
 		x: 0,
 		y: 0
-	}, g = {
+	}, p = {
 		x: 0,
 		y: 0
 	}, _ = {
 		x: 0,
 		y: 0
 	}, v = 0, y = 0, b = !1, x = !0, S = !1, C = () => {
-		d.setProperty("--nf-pointer-x", `${g.x.toFixed(1)}px`), d.setProperty("--nf-pointer-y", `${g.y.toFixed(1)}px`), n && (d.setProperty("--nf-pointer-trail-x", `${_.x.toFixed(1)}px`), d.setProperty("--nf-pointer-trail-y", `${_.y.toFixed(1)}px`)), i?.({
-			x: g.x,
-			y: g.y,
+		d.setProperty("--nf-pointer-x", `${p.x.toFixed(1)}px`), d.setProperty("--nf-pointer-y", `${p.y.toFixed(1)}px`), n && (d.setProperty("--nf-pointer-trail-x", `${_.x.toFixed(1)}px`), d.setProperty("--nf-pointer-trail-y", `${_.y.toFixed(1)}px`)), i?.({
+			x: p.x,
+			y: p.y,
 			active: u
 		});
 	}, w = (e) => {
 		d.setProperty("--nf-pointer-active", e ? "1" : "0"), e !== u && (u = e, i?.({
-			x: g.x,
-			y: g.y,
+			x: p.x,
+			y: p.y,
 			active: u
 		}));
 	}, T = (t) => {
 		let n = getComputedStyle(e).getPropertyValue(`--nf-motion-${t}-duration`), r = parseFloat(n);
-		return (Number.isFinite(r) && r > 0 ? r : m) / 3;
-	}, ee = (e) => {
+		return (Number.isFinite(r) && r > 0 ? r : g) / 3;
+	}, E = (e) => {
 		let r = y ? e - y : 16;
 		y = e;
 		let i = 1 - Math.exp(-r / T(t));
-		if (g = {
-			x: g.x + (h.x - g.x) * i,
-			y: g.y + (h.y - g.y) * i
+		if (p = {
+			x: p.x + (f.x - p.x) * i,
+			y: p.y + (f.y - p.y) * i
 		}, n) {
 			let e = 1 - Math.exp(-r / T(n));
 			_ = {
-				x: _.x + (g.x - _.x) * e,
-				y: _.y + (g.y - _.y) * e
+				x: _.x + (p.x - _.x) * e,
+				y: _.y + (p.y - _.y) * e
 			};
 		}
-		let a = (e) => Math.abs(h.x - e.x) < p && Math.abs(h.y - e.y) < p;
-		a(g) && (!n || a(_)) ? (g = { ...h }, _ = { ...h }, C(), v = 0) : (C(), v = requestAnimationFrame(ee));
-	}, E = () => {
-		v ||= (y = 0, requestAnimationFrame(ee));
+		let a = (e) => Math.abs(f.x - e.x) < h && Math.abs(f.y - e.y) < h;
+		a(p) && (!n || a(_)) ? (p = { ...f }, _ = { ...f }, C(), v = 0) : (C(), v = requestAnimationFrame(E));
 	}, D = () => {
+		v ||= (y = 0, requestAnimationFrame(E));
+	}, O = () => {
 		v && cancelAnimationFrame(v), v = 0;
-	}, O = (t) => {
+	}, k = (t) => {
 		if (t.pointerType === "touch" && !a) return;
 		let n = e.getBoundingClientRect(), r = t.clientX - n.left, i = t.clientY - n.top, o = r >= 0 && i >= 0 && r <= n.width && i <= n.height;
-		w(o), o && (h = {
+		w(o), o && (f = {
 			x: r,
 			y: i
-		}, E());
-	}, k = () => w(!1), A = (e) => {
+		}, D());
+	}, A = () => w(!1), j = (e) => {
 		e.pointerType === "touch" && w(!1);
-	}, j = 0, M = (t) => {
+	}, M = 0, N = (t) => {
 		let n = e.getBoundingClientRect(), r = t / 1e3;
-		h = {
+		f = {
 			x: n.width * (.5 + .34 * Math.sin(r * .31)),
 			y: n.height * (.5 + .3 * Math.sin(r * .47 + 1.2))
-		}, w(!0), E(), j = requestAnimationFrame(M);
-	}, N = (e) => {
-		e && !j && (j = requestAnimationFrame(M)), !e && j && (cancelAnimationFrame(j), j = 0, D());
+		}, w(!0), D(), M = requestAnimationFrame(N);
 	}, P = (e) => {
-		if (s) return N(e);
-		e !== S && (S = e, e ? (window.addEventListener("pointermove", O, { passive: !0 }), document.documentElement.addEventListener("pointerleave", k), a && window.addEventListener("pointerdown", O, { passive: !0 }), a && window.addEventListener("pointerup", A, { passive: !0 })) : (window.removeEventListener("pointerdown", O), window.removeEventListener("pointerup", A), window.removeEventListener("pointermove", O), document.documentElement.removeEventListener("pointerleave", k), D(), w(!1)));
-	}, F = () => {
+		e && !M && (M = requestAnimationFrame(N)), !e && M && (cancelAnimationFrame(M), M = 0, O());
+	}, F = (e) => {
+		if (s) return P(e);
+		e !== S && (S = e, e ? (window.addEventListener("pointermove", k, { passive: !0 }), document.documentElement.addEventListener("pointerleave", A), a && window.addEventListener("pointerdown", k, { passive: !0 }), a && window.addEventListener("pointerup", j, { passive: !0 })) : (window.removeEventListener("pointerdown", k), window.removeEventListener("pointerup", j), window.removeEventListener("pointermove", k), document.documentElement.removeEventListener("pointerleave", A), O(), w(!1)));
+	}, I = () => {
 		let t = !l.some((e) => e.matches);
-		t !== b && (b = t, e.dataset.pointerFollow = b ? "on" : "off", r?.(b)), P(b && x);
+		t !== b && (b = t, e.dataset.pointerFollow = b ? "on" : "off", r?.(b)), F(b && x);
 	};
 	e.dataset.pointerFollow = "off";
-	let I = e.getBoundingClientRect();
-	if (h = g = _ = {
-		x: I.width / 2,
-		y: I.height / 2
-	}, C(), w(!1), c) return h = g = _ = {
-		x: I.width * .68,
-		y: I.height * .45
+	let L = e.getBoundingClientRect();
+	if (f = p = _ = {
+		x: L.width / 2,
+		y: L.height / 2
+	}, C(), w(!1), c) return f = p = _ = {
+		x: L.width * .68,
+		y: L.height * .45
 	}, b = !0, e.dataset.pointerFollow = "on", r?.(!0), C(), w(!0), () => {};
-	let L = typeof IntersectionObserver > "u" ? void 0 : new IntersectionObserver(([e]) => {
-		x = e.isIntersecting, F();
+	let R = typeof IntersectionObserver > "u" ? void 0 : new IntersectionObserver(([e]) => {
+		x = e.isIntersecting, I();
 	});
-	return L?.observe(e), l.forEach((e) => e.addEventListener("change", F)), F(), () => {
-		L?.disconnect(), l.forEach((e) => e.removeEventListener("change", F)), P(!1);
+	return R?.observe(e), l.forEach((e) => e.addEventListener("change", I)), I(), () => {
+		R?.disconnect(), l.forEach((e) => e.removeEventListener("change", I)), F(!1);
 	};
 }
-function g(e, t = {}) {
-	let [n, r] = s(!1), { follow: a, trail: o, allowTouch: c, allowReducedMotion: l, demo: u, still: d } = t;
-	return i(() => {
+function v(e, t = {}) {
+	let [n, r] = l(!1), { follow: i, trail: o, allowTouch: s, allowReducedMotion: c, demo: u, still: d } = t;
+	return a(() => {
 		let t = e.current;
-		if (t) return h(t, {
-			follow: a,
+		if (t) return _(t, {
+			follow: i,
 			trail: o,
-			allowTouch: c,
-			allowReducedMotion: l,
+			allowTouch: s,
+			allowReducedMotion: c,
 			demo: u,
 			still: d,
 			onEnabledChange: r
 		});
 	}, [
 		e,
-		a,
+		i,
 		o,
+		s,
 		c,
-		l,
 		u,
 		d
 	]), n;
 }
 // src/effects/params.ts
-var _ = {
+var y = {
 	primary: "--nf-color-primary-fill",
 	secondary: "--nf-color-secondary-fill",
 	tertiary: "--nf-color-tertiary-fill",
@@ -135,45 +135,45 @@ var _ = {
 	"on-surface-variant": "--nf-color-on-surface-variant",
 	"inverse-primary": "--nf-color-inverse-primary",
 	outline: "--nf-color-outline"
-}, v = {
+}, b = {
 	angle: 0,
 	intensity: 1
 };
-function y(e) {
-	if (typeof getComputedStyle > "u") return v;
-	let t = getComputedStyle(e), n = t.getPropertyValue("--nf-light-angle").trim(), r = parseFloat(n), i = Number.isFinite(r) ? n.endsWith("rad") ? r : r * Math.PI / 180 : v.angle, a = parseFloat(t.getPropertyValue("--nf-light-intensity"));
+function x(e) {
+	if (typeof getComputedStyle > "u") return b;
+	let t = getComputedStyle(e), n = t.getPropertyValue("--nf-light-angle").trim(), r = parseFloat(n), i = Number.isFinite(r) ? n.endsWith("rad") ? r : r * Math.PI / 180 : b.angle, a = parseFloat(t.getPropertyValue("--nf-light-intensity"));
 	return {
 		angle: i,
-		intensity: Number.isFinite(a) ? Math.min(1, Math.max(0, a)) : v.intensity
+		intensity: Number.isFinite(a) ? Math.min(1, Math.max(0, a)) : b.intensity
 	};
 }
-var b = (e) => .7 + .3 * e.intensity, x = [
+var S = (e) => .7 + .3 * e.intensity, C = [
 	"shimmer",
 	"surface",
 	"swell",
 	"settle",
 	"current"
 ];
-function S(e) {
+function w(e) {
 	return e;
 }
-function C(e) {
+function T(e) {
 	return Object.fromEntries(Object.entries(e).map(([e, t]) => [e, t.default]));
 }
-function w(e, t) {
-	let n = C(e);
+function E(e, t) {
+	let n = T(e);
 	for (let r of Object.keys(e)) {
 		let e = t[r];
 		e !== void 0 && (n[r] = e);
 	}
 	return n;
 }
-function T(e) {
+function D(e) {
 	return e;
 }
 // src/effects/particleField.ts
-var ee = .5, E = 200;
-function D(e, t) {
+var O = .5, k = 200;
+function A(e, t) {
 	let n = t, r = {
 		update: () => {},
 		wake: () => {},
@@ -184,7 +184,7 @@ function D(e, t) {
 	i.style.cssText = "position:absolute;inset:0;width:100%;height:100%", e.appendChild(i);
 	let a = i.getContext("2d");
 	if (!a) return i.remove(), r;
-	let o = n.still ? [] : f(n), s = /* @__PURE__ */ new Map(), c = /* @__PURE__ */ new Map(), l = -Infinity, u = () => getComputedStyle(e), d = {
+	let o = n.still ? [] : m(n), s = /* @__PURE__ */ new Map(), c = /* @__PURE__ */ new Map(), l = -Infinity, u = () => getComputedStyle(e), d = {
 		width: 0,
 		height: 0,
 		dt: 0,
@@ -198,75 +198,75 @@ function D(e, t) {
 		},
 		color: (e) => {
 			let t = s.get(e);
-			return t === void 0 && (t = u().getPropertyValue(_[e]).trim() || "currentColor", s.set(e, t)), t;
+			return t === void 0 && (t = u().getPropertyValue(y[e]).trim() || "currentColor", s.set(e, t)), t;
 		},
 		mode: "light",
-		light: y(e),
+		light: x(e),
 		still: !!n.still,
 		duration: (e) => {
 			let t = c.get(e);
 			if (t === void 0) {
 				let n = parseFloat(u().getPropertyValue(`--nf-motion-${e}-duration`));
-				t = Number.isFinite(n) && n > 0 ? n : E, c.set(e, t);
+				t = Number.isFinite(n) && n > 0 ? n : k, c.set(e, t);
 			}
 			return t;
 		}
-	}, p = [], m = {
+	}, f = [], p = {
 		x: 0,
 		y: 0
-	}, g = {
+	}, h = {
 		x: 0,
 		y: 0
-	}, v = 0, b = 0, x = !1, S = !0, C = !1, w = () => {
+	}, g = 0, v = 0, b = !1, S = !0, C = !1, w = () => {
 		let t = e.getBoundingClientRect(), r = Math.min(window.devicePixelRatio || 1, n.maxDpr ?? 2);
-		d.width = t.width, d.height = t.height, i.width = Math.max(1, Math.round(t.width * r)), i.height = Math.max(1, Math.round(t.height * r)), a.setTransform(r, 0, 0, r, 0, 0), !C && t.width > 0 && t.height > 0 && (C = !0, p = Array.from({ length: T() }, () => n.create(d, !0)));
-	}, T = () => Math.max(0, Math.round(typeof n.count == "function" ? n.count(d) : n.count)), D = () => x && S && !document.hidden, O = (t) => {
-		if (v = 0, !D()) return;
-		let r = Math.min(.05, b ? (t - b) / 1e3 : 1 / 60);
-		b = t, d.dt = r, d.time += r, (d.time - l > ee || l < 0) && (s.clear(), c.clear(), l = d.time, d.mode = A(u().getPropertyValue("--nf-color-surface-fill")) < .4 ? "dark" : "light", d.light = y(e));
+		d.width = t.width, d.height = t.height, i.width = Math.max(1, Math.round(t.width * r)), i.height = Math.max(1, Math.round(t.height * r)), a.setTransform(r, 0, 0, r, 0, 0), !C && t.width > 0 && t.height > 0 && (C = !0, f = Array.from({ length: T() }, () => n.create(d, !0)));
+	}, T = () => Math.max(0, Math.round(typeof n.count == "function" ? n.count(d) : n.count)), E = () => b && S && !document.hidden, D = (t) => {
+		if (g = 0, !E()) return;
+		let r = Math.min(.05, v ? (t - v) / 1e3 : 1 / 60);
+		v = t, d.dt = r, d.time += r, (d.time - l > O || l < 0) && (s.clear(), c.clear(), l = d.time, d.mode = N(u().getPropertyValue("--nf-color-surface-fill")) < .4 ? "dark" : "light", d.light = x(e));
 		let i = d.pointer;
-		i.x = m.x, i.y = m.y, i.vx += ((i.x - g.x) / r - i.vx) * .25, i.vy += ((i.y - g.y) / r - i.vy) * .25, g = {
+		i.x = p.x, i.y = p.y, i.vx += ((i.x - h.x) / r - i.vx) * .25, i.vy += ((i.y - h.y) / r - i.vy) * .25, h = {
 			x: i.x,
 			y: i.y
 		};
 		let o = T();
-		for (p.length > o && (p.length = o); p.length < o;) p.push(n.create(d, !0));
+		for (f.length > o && (f.length = o); f.length < o;) f.push(n.create(d, !0));
 		a.clearRect(0, 0, d.width, d.height), n.before?.(a, d);
-		for (let e = 0; e < p.length; e++) n.update(p[e], d) || (p[e] = n.create(d, !1)), n.draw(a, p[e], d);
+		for (let e = 0; e < f.length; e++) n.update(f[e], d) || (f[e] = n.create(d, !1)), n.draw(a, f[e], d);
 		a.globalAlpha = 1, a.globalCompositeOperation = "source-over";
-		let f = n.after?.(a, d) === !0;
-		n.still || (p.length > 0 || f || Math.abs(i.vx) + Math.abs(i.vy) > 1 ? v = requestAnimationFrame(O) : b = 0);
-	}, k = () => {
-		!v && D() && (v = requestAnimationFrame(O));
+		let m = n.after?.(a, d) === !0;
+		n.still || (f.length > 0 || m || Math.abs(i.vx) + Math.abs(i.vy) > 1 ? g = requestAnimationFrame(D) : v = 0);
+	}, A = () => {
+		!g && E() && (g = requestAnimationFrame(D));
 	}, j = () => {
-		v && cancelAnimationFrame(v), v = 0, b = 0;
+		g && cancelAnimationFrame(g), g = 0, v = 0;
 	}, M = () => {
 		let e = !o.some((e) => e.matches);
-		e !== x && (x = e, n.onEnabledChange?.(x), x || a.clearRect(0, 0, d.width, d.height)), D() ? k() : j();
-	}, N = typeof ResizeObserver > "u" ? void 0 : new ResizeObserver(() => {
-		w(), n.still && k();
+		e !== b && (b = e, n.onEnabledChange?.(b), b || a.clearRect(0, 0, d.width, d.height)), E() ? A() : j();
+	}, P = typeof ResizeObserver > "u" ? void 0 : new ResizeObserver(() => {
+		w(), n.still && A();
 	});
-	N?.observe(e), w();
-	let P = typeof IntersectionObserver > "u" ? void 0 : new IntersectionObserver(([e]) => {
+	P?.observe(e), w();
+	let F = typeof IntersectionObserver > "u" ? void 0 : new IntersectionObserver(([e]) => {
 		S = e.isIntersecting, M();
 	});
-	P?.observe(e), document.addEventListener("visibilitychange", M), o.forEach((e) => e.addEventListener("change", M));
-	let F, I = () => {
-		F?.(), d.pointer.active = !1, F = n.follow === !1 ? void 0 : h(e, {
+	F?.observe(e), document.addEventListener("visibilitychange", M), o.forEach((e) => e.addEventListener("change", M));
+	let I, L = () => {
+		I?.(), d.pointer.active = !1, I = n.follow === !1 ? void 0 : _(e, {
 			follow: n.follow ?? "current",
 			allowTouch: n.allowTouch,
 			allowReducedMotion: n.allowReducedMotion,
 			demo: n.demo,
 			still: n.still,
 			onPointer: (e) => {
-				m = {
+				p = {
 					x: e.x,
 					y: e.y
-				}, d.pointer.active = e.active, k();
+				}, d.pointer.active = e.active, A();
 			}
 		});
 	};
-	return I(), m = g = {
+	return L(), p = h = {
 		x: d.width / 2,
 		y: d.height / 2
 	}, M(), {
@@ -275,43 +275,43 @@ function D(e, t) {
 			n = {
 				...n,
 				...e
-			}, t && I(), k();
+			}, t && L(), A();
 		},
-		wake: k,
+		wake: A,
 		destroy() {
-			j(), N?.disconnect(), P?.disconnect(), F?.(), document.removeEventListener("visibilitychange", M), o.forEach((e) => e.removeEventListener("change", M)), i.remove();
+			j(), P?.disconnect(), F?.disconnect(), I?.(), document.removeEventListener("visibilitychange", M), o.forEach((e) => e.removeEventListener("change", M)), i.remove();
 		}
 	};
 }
-function O(e, t) {
-	let [n, r] = s(!1), a = o(null), c = o(t);
-	c.current = t;
-	let { maxDpr: l, allowTouch: u, allowReducedMotion: d, still: f } = t;
-	return i(() => {
+function j(e, t) {
+	let [n, r] = l(!1), i = c(null), o = c(t);
+	o.current = t;
+	let { maxDpr: s, allowTouch: u, allowReducedMotion: d, still: f } = t;
+	return a(() => {
 		let t = e.current;
 		if (!t) return;
-		let n = D(t, {
-			...c.current,
+		let n = A(t, {
+			...o.current,
 			onEnabledChange: r
 		});
-		return a.current = n, () => {
-			n.destroy(), a.current = null;
+		return i.current = n, () => {
+			n.destroy(), i.current = null;
 		};
 	}, [
 		e,
-		l,
+		s,
 		u,
 		d,
 		f
-	]), i(() => {
-		a.current?.update(c.current);
-	}), [n, a];
+	]), a(() => {
+		i.current?.update(o.current);
+	}), [n, i];
 }
-var k;
-function A(e) {
-	if (k ??= document.createElement("canvas").getContext("2d"), !k) return 1;
-	k.fillStyle = "#fff", k.fillStyle = e.trim() || "#fff";
-	let t = String(k.fillStyle), n = /^#([0-9a-f]{6})$/i.exec(t);
+var M;
+function N(e) {
+	if (M ??= document.createElement("canvas").getContext("2d"), !M) return 1;
+	M.fillStyle = "#fff", M.fillStyle = e.trim() || "#fff";
+	let t = String(M.fillStyle), n = /^#([0-9a-f]{6})$/i.exec(t);
 	if (!n) return 1;
 	let r = parseInt(n[1], 16), i = [
 		r >> 16 & 255,
@@ -323,20 +323,20 @@ function A(e) {
 	});
 	return .2126 * i[0] + .7152 * i[1] + .0722 * i[2];
 }
-var j = /* @__PURE__ */ new Map();
-function M(e, t = .2) {
-	let n = `${e}|${t}`, r = j.get(n);
+var P = /* @__PURE__ */ new Map();
+function F(e, t = .2) {
+	let n = `${e}|${t}`, r = P.get(n);
 	if (r) return r;
 	r = document.createElement("canvas"), r.width = r.height = 64;
 	let i = r.getContext("2d");
 	i.fillStyle = e, i.fillRect(0, 0, 64, 64), i.globalCompositeOperation = "destination-in";
 	let a = i.createRadialGradient(32, 32, 0, 32, 32, 32);
-	return a.addColorStop(0, "#000"), a.addColorStop(t, "#000"), a.addColorStop(1, "rgb(0 0 0 / 0)"), i.fillStyle = a, i.fillRect(0, 0, 64, 64), j.size > 64 && j.clear(), j.set(n, r), r;
+	return a.addColorStop(0, "#000"), a.addColorStop(t, "#000"), a.addColorStop(1, "rgb(0 0 0 / 0)"), i.fillStyle = a, i.fillRect(0, 0, 64, 64), P.size > 64 && P.clear(), P.set(n, r), r;
 }
 // src/effects/pointerRipple.ts
-function N(e, { onRipple: t, allowTouch: n = !1, allowReducedMotion: r = !1 }) {
+function I(e, { onRipple: t, allowTouch: n = !1, allowReducedMotion: r = !1 }) {
 	if (typeof window > "u" || !window.matchMedia) return () => {};
-	let i = f({
+	let i = m({
 		allowReducedMotion: r,
 		allowTouch: n
 	}), a = (r) => {
@@ -350,12 +350,12 @@ function N(e, { onRipple: t, allowTouch: n = !1, allowReducedMotion: r = !1 }) {
 	return window.addEventListener("pointerdown", a, { passive: !0 }), () => window.removeEventListener("pointerdown", a);
 }
 // src/effects/ambientTimer.ts
-function P({ mean: e, min: t, onEvent: n }) {
+function L({ mean: e, min: t, onEvent: r }) {
 	let i, a = !1, o = -Infinity, s = () => t + -Math.log(1 - Math.random()) * Math.max(0, e - t), c = (e = s()) => {
 		clearTimeout(i), i = setTimeout(() => {
 			if (a) {
-				if (r()) return c();
-				o = performance.now(), n(), c();
+				if (n()) return c();
+				o = performance.now(), r(), c();
 			}
 		}, e);
 	};
@@ -370,22 +370,22 @@ function P({ mean: e, min: t, onEvent: n }) {
 			n.mean !== void 0 && (e = n.mean), n.min !== void 0 && (t = n.min);
 		},
 		fire() {
-			return r() || performance.now() - o < t ? !1 : (o = performance.now(), n(), a && c(), !0);
+			return n() || performance.now() - o < t ? !1 : (o = performance.now(), r(), a && c(), !0);
 		}
 	};
 }
 // src/effects/displacementField.ts
-var F = (e, t, n) => {
+var R = (e, t, n) => {
 	let r = Math.PI * 2 / n;
 	return Math.sin(e * r + t * 2.1) * .55 + Math.sin(e * r * 2.73 - t * 3.7 + 1.3) * .3 + Math.sin(e * r * .41 + t * 1.1 + 4.2) * .15;
 };
-function I(e, t) {
+function ee(e, t) {
 	let n = t;
 	if (typeof document > "u") return {
 		update: () => {},
 		destroy: () => {}
 	};
-	let r = document.createElement("canvas"), i = r.getContext("2d"), a = document.createElement("canvas"), o = a.getContext("2d"), s = 1, c = D(e, {
+	let r = document.createElement("canvas"), i = r.getContext("2d"), a = document.createElement("canvas"), o = a.getContext("2d"), s = 1, c = A(e, {
 		count: 0,
 		follow: !1,
 		create: () => void 0,
@@ -401,12 +401,12 @@ function I(e, t) {
 			o.setTransform(1, 0, 0, 1, 0, 0), o.clearRect(0, 0, c, l);
 			let _ = Math.round(h * s);
 			for (let e = 0; e < t.height; e += h) {
-				let n = g((e + h / 2) / t.height), i = n > 0 ? F(e, u, p) * d * n : 0;
+				let n = g((e + h / 2) / t.height), i = n > 0 ? R(e, u, p) * d * n : 0;
 				o.drawImage(r, 0, Math.round(e * s), c, _, Math.round((i - d) * s), Math.round(e * s), c + Math.round(2 * d * s), _);
 			}
 			e.save(), e.setTransform(1, 0, 0, 1, 0, 0), e.globalAlpha = 1;
 			for (let n = 0; n < t.width; n += h) {
-				let t = f > 0 ? F(n + p * .5, u * .8 + 2, m) * f : 0;
+				let t = f > 0 ? R(n + p * .5, u * .8 + 2, m) * f : 0;
 				e.drawImage(a, Math.round(n * s), 0, _, l, Math.round(n * s), Math.round((t - f) * s), _, l + Math.round(2 * f * s));
 			}
 			return e.restore(), !t.still;
@@ -428,31 +428,181 @@ function I(e, t) {
 		}
 	};
 }
-function L(e, t) {
-	let [n, r] = s(!1), a = o(null), c = o(t);
-	c.current = t;
-	let { allowTouch: l, allowReducedMotion: u, still: d } = t;
-	return i(() => {
+function te(e, t) {
+	let [n, r] = l(!1), i = c(null), o = c(t);
+	o.current = t;
+	let { allowTouch: s, allowReducedMotion: u, still: d } = t;
+	return a(() => {
 		let t = e.current;
 		if (!t) return;
-		let n = I(t, {
-			...c.current,
+		let n = ee(t, {
+			...o.current,
 			onEnabledChange: r
 		});
-		return a.current = n, () => {
-			n.destroy(), a.current = null;
+		return i.current = n, () => {
+			n.destroy(), i.current = null;
 		};
 	}, [
 		e,
-		l,
+		s,
 		u,
 		d
-	]), i(() => {
-		a.current?.update(c.current);
+	]), a(() => {
+		i.current?.update(o.current);
 	}), n;
 }
+// src/effects/webglField.ts
+var ne = .5, re = .05, z;
+function ie(e) {
+	if (z === void 0) {
+		let e = document.createElement("canvas");
+		e.width = e.height = 1, z = e.getContext("2d", { willReadFrequently: !0 });
+	}
+	if (!z) return [
+		0,
+		0,
+		0
+	];
+	z.clearRect(0, 0, 1, 1), z.fillStyle = "#000", z.fillStyle = e, z.fillRect(0, 0, 1, 1);
+	let [t, n, r] = z.getImageData(0, 0, 1, 1).data;
+	return [
+		t / 255,
+		n / 255,
+		r / 255
+	];
+}
+function ae(e, t) {
+	let n = t, r = {
+		update: () => {},
+		redraw: () => {},
+		destroy: () => {}
+	};
+	if (typeof window > "u" || !window.matchMedia) return r;
+	let i = document.createElement("canvas");
+	i.setAttribute("aria-hidden", "true"), i.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block", e.appendChild(i);
+	let a, o = (e) => {
+		e !== a && (a = e, n.onStatusChange?.(e));
+	}, s = /* @__PURE__ */ new Map(), c = -Infinity, l = {
+		width: 0,
+		height: 0,
+		pixelWidth: 1,
+		pixelHeight: 1,
+		dpr: 1,
+		dt: 0,
+		time: 0,
+		still: !!n.still,
+		running: !1,
+		canvas: i,
+		rgb: (t) => {
+			let n = s.get(t);
+			return n || (n = ie(getComputedStyle(e).getPropertyValue(y[t]).trim() || "#000"), s.set(t, n)), n;
+		}
+	}, u = i.getContext("webgl2", {
+		antialias: !1,
+		premultipliedAlpha: !1,
+		powerPreference: "low-power"
+	}), d, f = () => {
+		if (d = void 0, !u) return !1;
+		for (let e of n.requires ?? []) if (!(typeof e == "string" ? [e] : e).some((e) => u.getExtension(e))) return !1;
+		try {
+			return d = n.setup(u, l), !0;
+		} catch {
+			return !1;
+		}
+	}, p = n.still ? [] : m(n), h = !p.some((e) => e.matches), g = !0, _ = 0, v = 0, b = !1, x = !1, S = () => {
+		let t = e.getBoundingClientRect(), r = Math.max(1, t.width), a = Math.max(1, t.height), o = Math.min(window.devicePixelRatio || 1, n.maxDpr ?? 2, Math.sqrt((n.maxPixels ?? 921600) / (r * a)));
+		l.width = r, l.height = a, l.dpr = o, l.pixelWidth = i.width = Math.max(1, Math.round(r * o)), l.pixelHeight = i.height = Math.max(1, Math.round(a * o)), u && d !== void 0 && !b && n.resize?.(u, d, l);
+	}, C = () => {
+		(l.time - c > ne || c < 0 || l.still) && (s.clear(), c = l.time);
+	}, w = (e, t) => {
+		u && d !== void 0 && !b && (l.dt = e, l.time += e, l.still = t, l.running = !t, C(), n.draw(u, d, l), x = !0);
+	}, T = () => h && !n.still && g && !document.hidden && d !== void 0 && !b, E = (e) => {
+		if (_ = 0, !T()) return;
+		let t = (n.maxFps ?? 60) === 30 ? 1 / 30 : 0, r = v ? (e - v) / 1e3 : t || 1 / 60;
+		r + .004 < t || (v = e, w(Math.min(re, r), !1)), _ = requestAnimationFrame(E);
+	}, D = () => {
+		_ && cancelAnimationFrame(_), _ = 0, v = 0, l.running = !1;
+	}, O = () => {
+		D(), w(0, !0);
+	}, k = () => {
+		h = !p.some((e) => e.matches), d === void 0 || b || (!h || n.still ? (O(), o("still")) : T() ? (_ ||= requestAnimationFrame(E), o("running")) : (D(), x || w(0, !0), o("idle")));
+	}, A = (e) => {
+		e.preventDefault(), b = !0, D(), o("lost");
+	}, j = () => {
+		b = !1, x = !1, f() ? (S(), k()) : o("unsupported");
+	};
+	if (i.addEventListener("webglcontextlost", A), i.addEventListener("webglcontextrestored", j), !f()) return o("unsupported"), {
+		...r,
+		destroy() {
+			i.removeEventListener("webglcontextlost", A), i.removeEventListener("webglcontextrestored", j), i.remove();
+		}
+	};
+	S();
+	let M = typeof ResizeObserver > "u" ? void 0 : new ResizeObserver(() => {
+		S(), T() || w(0, !0);
+	});
+	M?.observe(e);
+	let N = typeof IntersectionObserver > "u" ? void 0 : new IntersectionObserver(([e]) => {
+		g = e.isIntersecting, k();
+	});
+	return N?.observe(e), document.addEventListener("visibilitychange", k), p.forEach((e) => e.addEventListener("change", k)), k(), {
+		update(e) {
+			n = {
+				...n,
+				...e
+			};
+		},
+		redraw() {
+			T() || w(0, !0);
+		},
+		destroy() {
+			D(), M?.disconnect(), N?.disconnect(), document.removeEventListener("visibilitychange", k), p.forEach((e) => e.removeEventListener("change", k)), i.removeEventListener("webglcontextlost", A), i.removeEventListener("webglcontextrestored", j), u && d !== void 0 && !b && n.dispose?.(u, d), u?.getExtension("WEBGL_lose_context")?.loseContext(), i.remove();
+		}
+	};
+}
+function oe(e, t) {
+	let [n, r] = l(), i = c(null), o = c(t);
+	o.current = t;
+	let { maxPixels: s, maxDpr: u, maxFps: d, allowTouch: f, allowReducedMotion: p, still: m } = t;
+	return a(() => {
+		let t = e.current;
+		if (!t) return;
+		let n = ae(t, {
+			...o.current,
+			onStatusChange: r
+		});
+		return i.current = n, () => {
+			n.destroy(), i.current = null;
+		};
+	}, [
+		e,
+		s,
+		u,
+		d,
+		f,
+		p,
+		m
+	]), a(() => {
+		i.current?.update(o.current);
+	}), [n, i];
+}
+function se([e, t, n], r) {
+	let i = Math.min(3, Math.max(0, r)), a = e * .2126 + t * .7152 + n * .0722;
+	return [
+		e,
+		t,
+		n
+	].map((e) => Math.min(1, Math.max(0, a + (e - a) * i)));
+}
+function B([e, t, n], r) {
+	return [
+		e,
+		t,
+		n
+	].map((e) => Math.min(1, Math.max(0, e * r)));
+}
 // src/effects/intro.ts
-function R(e, t, n, r) {
+function V(e, t, n, r) {
 	let i = n, a = () => ((i = i * 16807 % 2147483647) - 1) / 2147483646, o = (t, n) => [
 		0,
 		...t - n < 0 ? [e] : [],
@@ -464,40 +614,40 @@ function R(e, t, n, r) {
 	}
 	return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${e}' height='${e}'>${s}</svg>`)}")`;
 }
-function te(e, t, n = "swell", a = 4) {
-	i(() => {
-		let i = e.current;
-		if (!i || !t || r() || d.some((e) => window.matchMedia(e).matches)) return;
+function ce(e, t, r = "swell", i = 4) {
+	a(() => {
+		let a = e.current;
+		if (!a || !t || n() || p.some((e) => window.matchMedia(e).matches)) return;
 		let o = 0, s = !1, c = () => {
-			s || (s = !0, cancelAnimationFrame(o), delete i.dataset.intro, window.removeEventListener("pointermove", c));
+			s || (s = !0, cancelAnimationFrame(o), delete a.dataset.intro, window.removeEventListener("pointermove", c));
 		}, l = () => {
-			let e = (parseFloat(getComputedStyle(i).getPropertyValue(`--nf-motion-${n}-duration`)) || 600) * a, { width: t, height: r } = i.getBoundingClientRect(), l = parseFloat(getComputedStyle(i).getPropertyValue("--nf-hero-text-end")) || 0, u = Math.max(t * .58, l + t * .08), d = t * .94;
+			let e = (parseFloat(getComputedStyle(a).getPropertyValue(`--nf-motion-${r}-duration`)) || 600) * i, { width: t, height: n } = a.getBoundingClientRect(), l = parseFloat(getComputedStyle(a).getPropertyValue("--nf-hero-text-end")) || 0, u = Math.max(t * .58, l + t * .08), d = t * .94;
 			if (d - u < t * .1 || window.matchMedia("(max-width: 1023px)").matches) return c();
 			let f = performance.now();
-			i.dataset.intro = "";
-			let p = (n) => {
+			a.dataset.intro = "";
+			let p = (r) => {
 				if (s) return;
-				let a = Math.min(1, (n - f) / e), l = a < .5 ? 2 * a * a : 1 - (-2 * a + 2) ** 2 / 2, m = u + (d - u) * l, h = r * (.7 - .4 * Math.sin(l * Math.PI));
-				for (let e of ["x", "trail-x"]) i.style.setProperty(`--nf-pointer-${e}`, `${(e === "x" ? m : m - t * .08).toFixed(1)}px`);
-				for (let e of ["y", "trail-y"]) i.style.setProperty(`--nf-pointer-${e}`, `${h.toFixed(1)}px`);
-				i.style.setProperty("--nf-pointer-active", a < 1 ? "1" : "0"), a < 1 ? o = requestAnimationFrame(p) : c();
+				let i = Math.min(1, (r - f) / e), l = i < .5 ? 2 * i * i : 1 - (-2 * i + 2) ** 2 / 2, m = u + (d - u) * l, h = n * (.7 - .4 * Math.sin(l * Math.PI));
+				for (let e of ["x", "trail-x"]) a.style.setProperty(`--nf-pointer-${e}`, `${(e === "x" ? m : m - t * .08).toFixed(1)}px`);
+				for (let e of ["y", "trail-y"]) a.style.setProperty(`--nf-pointer-${e}`, `${h.toFixed(1)}px`);
+				a.style.setProperty("--nf-pointer-active", i < 1 ? "1" : "0"), i < 1 ? o = requestAnimationFrame(p) : c();
 			};
 			o = requestAnimationFrame(p);
 		}, u = new IntersectionObserver(([e]) => {
 			e.isIntersecting && (u.disconnect(), window.addEventListener("pointermove", c, { passive: !0 }), l());
 		});
-		return u.observe(i), () => {
+		return u.observe(a), () => {
 			u.disconnect(), c();
 		};
 	}, [
 		e,
 		t,
-		n,
-		a
+		r,
+		i
 	]);
 }
 // src/effects/Noctiluca.tsx
-var ne = S({
+var le = w({
 	follow: {
 		type: "motion",
 		default: "current",
@@ -533,19 +683,19 @@ var ne = S({
 		label: "夜光虫の量"
 	}
 });
-function z({ follow: e = "current", trail: t = "swell", strength: n = 1, size: r = 1, density: i = 1, className: s, allowTouch: c, allowReducedMotion: d, demo: f, still: p }) {
-	let m = o(null), h = g(m, {
+function H({ follow: e = "current", trail: t = "swell", strength: n = 1, size: r = 1, density: i = 1, className: a, allowTouch: o, allowReducedMotion: l, demo: u, still: p }) {
+	let m = c(null), h = v(m, {
 		follow: e,
 		trail: t,
-		allowTouch: c,
-		allowReducedMotion: d,
-		demo: f,
+		allowTouch: o,
+		allowReducedMotion: l,
+		demo: u,
 		still: p
 	});
-	te(m, h && !f && !p, "swell", 4);
-	let _ = a(() => ({
-		"--nf-noctiluca-dots-a": R(293, Math.round(130 * i), 3, [.9, 2.4]),
-		"--nf-noctiluca-dots-b": R(409, Math.round(150 * i), 11, [.7, 1.8]),
+	ce(m, h && !u && !p, "swell", 4);
+	let g = s(() => ({
+		"--nf-noctiluca-dots-a": V(293, Math.round(130 * i), 3, [.9, 2.4]),
+		"--nf-noctiluca-dots-b": V(409, Math.round(150 * i), 11, [.7, 1.8]),
 		"--nf-effect-strength": n,
 		"--nf-effect-size": r
 	}), [
@@ -553,30 +703,30 @@ function z({ follow: e = "current", trail: t = "swell", strength: n = 1, size: r
 		n,
 		r
 	]);
-	return /* @__PURE__ */ u("div", {
+	return /* @__PURE__ */ f("div", {
 		ref: m,
 		className: [
 			"nf-effect",
 			"nf-noctiluca",
-			s
+			a
 		].filter(Boolean).join(" "),
-		style: _,
+		style: g,
 		"data-enabled": h || void 0,
 		"aria-hidden": "true",
 		children: [
-			/* @__PURE__ */ l("div", { className: "nf-noctiluca__afterglow" }),
-			/* @__PURE__ */ l("div", { className: "nf-noctiluca__glow" }),
-			/* @__PURE__ */ l("div", { className: "nf-noctiluca__plankton" })
+			/* @__PURE__ */ d("div", { className: "nf-noctiluca__afterglow" }),
+			/* @__PURE__ */ d("div", { className: "nf-noctiluca__glow" }),
+			/* @__PURE__ */ d("div", { className: "nf-noctiluca__plankton" })
 		]
 	});
 }
-var re = T({
+var ue = D({
 	name: "noctiluca",
 	title: "Noctiluca",
 	nameJa: "夜光虫",
 	description: "ポインタがかき混ぜた水が光る。",
-	component: z,
-	params: ne,
+	component: H,
+	params: le,
 	presets: [
 		{
 			id: "nagisa",
@@ -610,7 +760,7 @@ var re = T({
 	theme: "ocean",
 	bestMode: "dark",
 	primitives: ["pointerFollow"]
-}), ie = S({
+}), de = w({
 	follow: {
 		type: "motion",
 		default: "swell",
@@ -641,18 +791,18 @@ var re = T({
 		label: "木漏れ日の量"
 	}
 });
-function B({ follow: e = "swell", strength: t = 1, size: n = 1, density: r = 1, className: i, allowTouch: s, allowReducedMotion: c, demo: d, still: f }) {
-	let p = o(null), m = g(p, {
+function U({ follow: e = "swell", strength: t = 1, size: n = 1, density: r = 1, className: i, allowTouch: a, allowReducedMotion: o, demo: l, still: u }) {
+	let p = c(null), m = v(p, {
 		follow: e,
-		allowTouch: s,
-		allowReducedMotion: c,
-		demo: d,
-		still: f
+		allowTouch: a,
+		allowReducedMotion: o,
+		demo: l,
+		still: u
 	});
-	te(p, m && !d && !f, "swell", 5);
-	let h = a(() => ({
-		"--nf-komorebi-flecks": R(331, Math.round(46 * r), 7, [3, 11]),
-		"--nf-komorebi-leaves": R(467, 38, 19, [10, 26]),
+	ce(p, m && !l && !u, "swell", 5);
+	let h = s(() => ({
+		"--nf-komorebi-flecks": V(331, Math.round(46 * r), 7, [3, 11]),
+		"--nf-komorebi-leaves": V(467, 38, 19, [10, 26]),
 		"--nf-effect-strength": t,
 		"--nf-effect-size": n
 	}), [
@@ -660,7 +810,7 @@ function B({ follow: e = "swell", strength: t = 1, size: n = 1, density: r = 1, 
 		t,
 		n
 	]);
-	return /* @__PURE__ */ u("div", {
+	return /* @__PURE__ */ f("div", {
 		ref: p,
 		className: [
 			"nf-effect",
@@ -671,19 +821,19 @@ function B({ follow: e = "swell", strength: t = 1, size: n = 1, density: r = 1, 
 		"data-enabled": m || void 0,
 		"aria-hidden": "true",
 		children: [
-			/* @__PURE__ */ l("div", { className: "nf-komorebi__leaves" }),
-			/* @__PURE__ */ l("div", { className: "nf-komorebi__light" }),
-			/* @__PURE__ */ l("div", { className: "nf-komorebi__flecks" })
+			/* @__PURE__ */ d("div", { className: "nf-komorebi__leaves" }),
+			/* @__PURE__ */ d("div", { className: "nf-komorebi__light" }),
+			/* @__PURE__ */ d("div", { className: "nf-komorebi__flecks" })
 		]
 	});
 }
-var ae = T({
+var fe = D({
 	name: "komorebi",
 	title: "Komorebi",
 	nameJa: "木漏れ日",
 	description: "葉の影ごしの光がポインタを追う。dark では窯の灯り。",
-	component: B,
-	params: ie,
+	component: U,
+	params: de,
 	presets: [{
 		id: "gogo",
 		label: "午後",
@@ -706,7 +856,7 @@ var ae = T({
 	theme: "base",
 	bestMode: "dark",
 	primitives: ["pointerFollow"]
-}), V = S({
+}), W = w({
 	frequency: {
 		type: "range",
 		min: .1,
@@ -753,9 +903,9 @@ var ae = T({
 		default: "swell",
 		label: "光の減衰"
 	}
-}), oe = 1400, se = .1, ce = .9, le = .9, H = 30, ue = { last: -Infinity }, de = 2600, fe = .18, pe = (e) => Math.tan(Math.max(-Math.PI / 4, Math.min(Math.PI / 4, e)));
-function me(e, t, n, r, i, a = performance.now()) {
-	let o = pe(i), s = t * (.06 + Math.random() * .18), c = n ? n.x - o * (n.y - s) + (Math.random() - .5) * e * .1 : e * (.1 + Math.random() * .8), l = Array.from({ length: 5 }, () => [
+}), pe = 1400, G = .1, me = .9, he = .9, K = 30, ge = { last: -Infinity }, _e = 2600, ve = .18, ye = (e) => Math.tan(Math.max(-Math.PI / 4, Math.min(Math.PI / 4, e)));
+function be(e, t, n, r, i, a = performance.now()) {
+	let o = ye(i), s = t * (.06 + Math.random() * .18), c = n ? n.x - o * (n.y - s) + (Math.random() - .5) * e * .1 : e * (.1 + Math.random() * .8), l = Array.from({ length: 5 }, () => [
 		(Math.random() - .5) * e * .35,
 		(Math.random() - .3) * t * .2,
 		60 + Math.random() * 140
@@ -765,13 +915,13 @@ function me(e, t, n, r, i, a = performance.now()) {
 			x: n.x + (Math.random() - .5) * 90,
 			y: Math.min(t, n.y + 10 + Math.random() * 50)
 		};
-		d = ge({
+		d = Se({
 			x: c,
 			y: s
 		}, e, r, !0);
 	} else if (Math.random() < .4) {
 		let n = t * (.35 + Math.random() * .3);
-		d = ge({
+		d = Se({
 			x: c,
 			y: s
 		}, {
@@ -788,7 +938,7 @@ function me(e, t, n, r, i, a = performance.now()) {
 		bolt: d
 	};
 }
-function he(e, t, n, r) {
+function xe(e, t, n, r) {
 	let i = [e, t], a = Math.hypot(t.x - e.x, t.y - e.y) * r;
 	for (let e = 0; e < n; e++) {
 		let e = [i[0]];
@@ -803,11 +953,11 @@ function he(e, t, n, r) {
 	}
 	return i;
 }
-function ge(e, t, n, r) {
-	let i = he(e, t, 6, .22), a = [], o = Math.round(n * (r ? 5 : 3));
+function Se(e, t, n, r) {
+	let i = xe(e, t, 6, .22), a = [], o = Math.round(n * (r ? 5 : 3));
 	for (let n = 0; n < o; n++) {
 		let n = i[Math.floor((.15 + Math.random() * .6) * i.length)], r = Math.hypot(t.x - e.x, t.y - e.y) * (.15 + Math.random() * .3), o = t.x - e.x, s = Math.atan2(t.y - e.y, o) + (Math.random() < .5 ? -1 : 1) * (.4 + Math.random() * .6);
-		a.push(he(n, {
+		a.push(xe(n, {
 			x: n.x + Math.cos(s) * r,
 			y: n.y + Math.sin(s) * r
 		}, 4, .3));
@@ -818,50 +968,50 @@ function ge(e, t, n, r) {
 		near: r
 	};
 }
-function U({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: a, ...s }) {
-	let c = w(V, s), u = o(null), d = o([]), f = o(null), p = o(null), m = o(null), [h, g] = O(u, {
+function q({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...o }) {
+	let s = E(W, o), l = c(null), u = c([]), f = c(null), p = c(null), m = c(null), [h, g] = j(l, {
 		count: 0,
-		follow: c.interaction ? c.motion : !1,
+		follow: s.interaction ? s.motion : !1,
 		allowTouch: t,
 		allowReducedMotion: n,
 		demo: r,
-		still: a,
+		still: i,
 		create: () => void 0,
 		update: () => !0,
 		draw: () => {},
 		after: (e, t) => {
 			f.current = t;
-			let n = `${Math.round(t.width)}x${Math.round(t.height)}|${c.branches}|${t.light.angle}`;
+			let n = `${Math.round(t.width)}x${Math.round(t.height)}|${s.branches}|${t.light.angle}`;
 			if (t.still && p.current?.key !== n) {
-				let e = me(t.width, t.height, {
+				let e = be(t.width, t.height, {
 					x: t.width * .7,
 					y: t.height * .6
-				}, c.branches, t.light.angle, 0);
+				}, s.branches, t.light.angle, 0);
 				e.pulses = [0], p.current = {
 					...e,
 					key: n
 				};
 			}
-			let i = t.still && p.current ? p.current.t0 + H : performance.now(), a = t.duration(c.motion) * le, o = (e, t) => e.pulses.reduce((n, r) => {
+			let i = t.still && p.current ? p.current.t0 + K : performance.now(), a = t.duration(s.motion) * he, o = (e, t) => e.pulses.reduce((n, r) => {
 				let a = i - e.t0 - r;
-				return a < 0 ? n : Math.max(n, a < H ? a / H : Math.exp(-(a - H) / t));
-			}, 0), s = t.color(c.color), l = M(s, 0), u = t.still && p.current ? [p.current] : d.current = d.current.filter((e) => i - e.t0 < e.pulses[e.pulses.length - 1] + a * 7);
+				return a < 0 ? n : Math.max(n, a < K ? a / K : Math.exp(-(a - K) / t));
+			}, 0), c = t.color(s.color), l = F(c, 0), d = t.still && p.current ? [p.current] : u.current = u.current.filter((e) => i - e.t0 < e.pulses[e.pulses.length - 1] + a * 7);
 			if (r) {
-				let e = [...u].reverse().find((e) => e.bolt);
-				e && (m.current = e), m.current && !u.includes(m.current) && u.unshift(m.current);
+				let e = [...d].reverse().find((e) => e.bolt);
+				e && (m.current = e), m.current && !d.includes(m.current) && d.unshift(m.current);
 			}
-			for (let n of u) {
+			for (let n of d) {
 				let i = o(n, a);
 				if (i > .002) {
 					let r = Math.max(t.width, t.height) * .5;
-					e.globalAlpha = se * c.intensity * i * .5, e.drawImage(l, n.cx - r, n.cy - r, r * 2, r * 2);
-					for (let [t, r, a] of n.lumps) e.globalAlpha = se * c.intensity * i * .1, e.drawImage(l, n.cx + t - a, n.cy + r - a, a * 2, a * 2);
+					e.globalAlpha = G * s.intensity * i * .5, e.drawImage(l, n.cx - r, n.cy - r, r * 2, r * 2);
+					for (let [t, r, a] of n.lumps) e.globalAlpha = G * s.intensity * i * .1, e.drawImage(l, n.cx + t - a, n.cy + r - a, a * 2, a * 2);
 				}
 				if (n.bolt) {
-					let t = r && n === m.current ? Math.max(o(n, a * 1.8), fe) : o(n, a * 1.8);
+					let t = r && n === m.current ? Math.max(o(n, a * 1.8), ve) : o(n, a * 1.8);
 					if (t < .002) continue;
-					let i = ce * c.intensity * t * (n.bolt.near ? 1 : .5);
-					e.strokeStyle = s, e.lineJoin = "round", e.lineCap = "round";
+					let i = me * s.intensity * t * (n.bolt.near ? 1 : .5);
+					e.strokeStyle = c, e.lineJoin = "round", e.lineCap = "round";
 					let l = (t, n, r) => {
 						e.globalAlpha = r, e.lineWidth = n, e.beginPath(), t.forEach((t, n) => n ? e.lineTo(t.x, t.y) : e.moveTo(t.x, t.y)), e.stroke();
 					}, u = n.bolt.near ? 1 : .6;
@@ -870,39 +1020,39 @@ function U({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 					l(n.bolt.main, 2.2 * u, i);
 				}
 			}
-			return !t.still && u.some((e) => e !== m.current || i - e.t0 < e.pulses[e.pulses.length - 1] + a * 7);
+			return !t.still && d.some((e) => e !== m.current || i - e.t0 < e.pulses[e.pulses.length - 1] + a * 7);
 		}
-	}), { frequency: _, branches: v, interaction: y } = c;
-	return i(() => {
-		let e = u.current;
-		if (!e || !h || a) return;
-		let i = (t) => {
+	}), { frequency: _, branches: v, interaction: y } = s;
+	return a(() => {
+		let e = l.current;
+		if (!e || !h || i) return;
+		let a = (t) => {
 			let n = performance.now();
-			if (n - ue.last < oe) return;
-			ue.last = n;
+			if (n - ge.last < pe) return;
+			ge.last = n;
 			let { width: r, height: i } = e.getBoundingClientRect(), a = f.current;
-			d.current.push(me(r, i, t ?? (y && a?.pointer.active ? a.pointer : void 0), v, a?.light.angle ?? 0)), g.current?.wake();
-		}, o, s = P({
-			mean: r ? de : 9e3 - _ * 6800,
-			min: oe,
+			u.current.push(be(r, i, t ?? (y && a?.pointer.active ? a.pointer : void 0), v, a?.light.angle ?? 0)), g.current?.wake();
+		}, o, s = L({
+			mean: r ? _e : 9e3 - _ * 6800,
+			min: pe,
 			onEvent: () => {
-				i(o), o = void 0;
+				a(o), o = void 0;
 			}
 		});
 		s.start(), r && s.fire();
-		let c = y ? N(e, {
+		let c = y ? I(e, {
 			allowTouch: t,
 			allowReducedMotion: n,
 			onRipple: (e) => {
 				o = e, s.fire() || (o = void 0);
 			}
-		}) : void 0, l = new IntersectionObserver(([e]) => e.isIntersecting ? s.start() : s.stop());
-		return l.observe(e), () => {
-			s.stop(), c?.(), l.disconnect();
+		}) : void 0, d = new IntersectionObserver(([e]) => e.isIntersecting ? s.start() : s.stop());
+		return d.observe(e), () => {
+			s.stop(), c?.(), d.disconnect();
 		};
 	}, [
 		h,
-		a,
+		i,
 		r,
 		_,
 		v,
@@ -910,8 +1060,8 @@ function U({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 		t,
 		n,
 		g
-	]), /* @__PURE__ */ l("div", {
-		ref: u,
+	]), /* @__PURE__ */ d("div", {
+		ref: l,
 		className: [
 			"nf-effect",
 			"nf-inazuma",
@@ -921,13 +1071,13 @@ function U({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 		"aria-hidden": "true"
 	});
 }
-var _e = T({
+var Ce = D({
 	name: "inazuma",
 	title: "Inazuma",
 	nameJa: "稲妻",
 	description: "遠くの雲間がときどき光り、ポインタの近くに稲光が走る。",
-	component: U,
-	params: V,
+	component: q,
+	params: W,
 	presets: [
 		{
 			id: "enrai",
@@ -956,10 +1106,10 @@ var _e = T({
 	],
 	contrast: (e) => [{
 		role: e.color,
-		alpha: se * e.intensity
+		alpha: G * e.intensity
 	}, {
 		role: e.color,
-		alpha: ce * e.intensity
+		alpha: me * e.intensity
 	}],
 	theme: "ocean",
 	bestMode: "dark",
@@ -969,7 +1119,7 @@ var _e = T({
 		"pointerFollow",
 		"pointerRipple"
 	]
-}), W = S({
+}), J = w({
 	density: {
 		type: "range",
 		min: .05,
@@ -1032,17 +1182,17 @@ var _e = T({
 		default: "current",
 		label: "ポインタの追従"
 	}
-}), ve = 1900, ye = 700, be = 120, xe = .45;
-function G({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...a }) {
-	let s = w(W, a), c = o(null), u, d, f = !1, [p] = O(c, {
-		count: (e) => Math.min(ye, e.width * e.height / ve * s.density),
-		follow: s.interaction ? s.motion : !1,
+}), we = 1900, Te = 700, Ee = 120, De = .45;
+function Y({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...a }) {
+	let o = E(J, a), s = c(null), l, u, f = !1, [p] = j(s, {
+		count: (e) => Math.min(Te, e.width * e.height / we * o.density),
+		follow: o.interaction ? o.motion : !1,
 		allowTouch: t,
 		allowReducedMotion: n,
 		demo: r,
 		still: i,
 		create: (e, t) => {
-			let n = Math.random() ** 1.6, r = (.8 + n * 2.6) * s.size;
+			let n = Math.random() ** 1.6, r = (.8 + n * 2.6) * o.size;
 			return {
 				x: Math.random() * (e.width + 80) - 40,
 				y: t ? Math.random() * e.height : -r * 3 - Math.random() * 40,
@@ -1055,12 +1205,12 @@ function G({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 			};
 		},
 		before: (e, t) => {
-			f = t.mode === "light", u = M(t.color(f ? "surface" : s.color), .35), d = f ? M(t.color(s.color), .1) : void 0;
+			f = t.mode === "light", l = F(t.color(f ? "surface" : o.color), .35), u = f ? F(t.color(o.color), .1) : void 0;
 		},
 		update: (e, t) => {
 			let { dt: n, pointer: r } = t;
-			if (e.phase += n * (.6 + e.depth * .5), s.interaction && r.active) {
-				let t = e.x - r.x, i = e.y - r.y, a = Math.hypot(t, i) || 1, o = be * (.6 + e.depth * .6);
+			if (e.phase += n * (.6 + e.depth * .5), o.interaction && r.active) {
+				let t = e.x - r.x, i = e.y - r.y, a = Math.hypot(t, i) || 1, o = Ee * (.6 + e.depth * .6);
 				if (a < o) {
 					let s = (1 - a / o) ** 2;
 					e.vx += t / a * s * 900 * n + r.vx * s * 2.2 * n, e.vy += i / a * s * 500 * n + r.vy * s * 1.2 * n;
@@ -1068,22 +1218,22 @@ function G({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 			}
 			let i = Math.exp(-n * 1.6);
 			e.vx *= i, e.vy *= i;
-			let a = (16 + e.depth * 46) * s.speed, o = s.wind * 70 * (.5 + e.depth) * s.speed;
-			return e.x += (o + Math.cos(e.phase) * e.sway * .6 + e.vx) * n, e.y += (a + e.vy) * n, e.x < -40 ? e.x += t.width + 80 : e.x > t.width + 40 && (e.x -= t.width + 80), e.y < t.height + e.r * 3 && e.y > -t.height;
+			let a = (16 + e.depth * 46) * o.speed, s = o.wind * 70 * (.5 + e.depth) * o.speed;
+			return e.x += (s + Math.cos(e.phase) * e.sway * .6 + e.vx) * n, e.y += (a + e.vy) * n, e.x < -40 ? e.x += t.width + 80 : e.x > t.width + 40 && (e.x -= t.width + 80), e.y < t.height + e.r * 3 && e.y > -t.height;
 		},
 		draw: (e, t) => {
-			if (!u) return;
-			let n = (.4 + t.depth * .6) * s.opacity, r = t.r * 2.4;
-			if (d) {
-				e.globalAlpha = n * xe;
+			if (!l) return;
+			let n = (.4 + t.depth * .6) * o.opacity, r = t.r * 2.4;
+			if (u) {
+				e.globalAlpha = n * De;
 				let i = r * 1.35;
-				e.drawImage(d, t.x - i, t.y - i + .5, i * 2, i * 2), e.globalAlpha = Math.min(1, n * 1.3);
+				e.drawImage(u, t.x - i, t.y - i + .5, i * 2, i * 2), e.globalAlpha = Math.min(1, n * 1.3);
 			} else e.globalAlpha = n;
-			e.drawImage(u, t.x - r, t.y - r, r * 2, r * 2);
+			e.drawImage(l, t.x - r, t.y - r, r * 2, r * 2);
 		}
 	});
-	return /* @__PURE__ */ l("div", {
-		ref: c,
+	return /* @__PURE__ */ d("div", {
+		ref: s,
 		className: [
 			"nf-effect",
 			"nf-yuki",
@@ -1093,13 +1243,13 @@ function G({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 		"aria-hidden": "true"
 	});
 }
-var Se = T({
+var Oe = D({
 	name: "yuki",
 	title: "Yuki",
 	nameJa: "雪",
 	description: "大きさと速さの違う雪。ポインタの周りで風に流れる。",
-	component: G,
-	params: W,
+	component: Y,
+	params: J,
 	presets: [
 		{
 			id: "konayuki",
@@ -1137,7 +1287,7 @@ var Se = T({
 	],
 	contrast: (e, t) => t === "light" ? [{
 		role: e.color,
-		alpha: e.opacity * xe
+		alpha: e.opacity * De
 	}] : [{
 		role: e.color,
 		alpha: e.opacity
@@ -1147,7 +1297,7 @@ var Se = T({
 		mode: "dark"
 	},
 	primitives: ["particleField", "pointerFollow"]
-}), K = S({
+}), X = w({
 	density: {
 		type: "range",
 		min: .05,
@@ -1224,24 +1374,24 @@ var Se = T({
 		default: "swell",
 		label: "波紋の速さ"
 	}
-}), Ce = 2200, we = 500, Te = 10, Ee = [
+}), ke = 2200, Ae = 500, je = 10, Me = [
 	0,
 	.16,
 	.32
-], De = 1.6, q = (e) => e === "light" ? 1.4 : 1, Oe = (e) => {
+], Ne = 1.6, Pe = (e) => e === "light" ? 1.4 : 1, Fe = (e) => {
 	let t = Math.sin(e * .41) * .5 + Math.sin(e * .17 + 1.3) * .35 + Math.sin(e * .07 + 4) * .15;
 	return .2 + .8 * Math.min(1, Math.max(0, t * .5 + .55));
 };
-function J({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: a, ...s }) {
-	let c = w(K, s), u = o(null), d = o([]), f = c.angle * Math.PI / 180, p = {
+function Ie({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...o }) {
+	let s = E(X, o), l = c(null), u = c([]), f = s.angle * Math.PI / 180, p = {
 		x: Math.sin(f),
 		y: Math.cos(f)
-	}, [m, h] = O(u, {
-		count: (e) => Math.min(we, e.width * e.height / Ce * c.density),
+	}, [m, h] = j(l, {
+		count: (e) => Math.min(Ae, e.width * e.height / ke * s.density),
 		follow: !1,
 		allowTouch: t,
 		allowReducedMotion: n,
-		still: a,
+		still: i,
 		create: (e, t) => {
 			let n = Math.random(), r = e.height * Math.abs(p.x / p.y);
 			return {
@@ -1252,50 +1402,50 @@ function J({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 			};
 		},
 		before: (e, t) => {
-			e.strokeStyle = t.color(c.color), e.lineCap = "round";
+			e.strokeStyle = t.color(s.color), e.lineCap = "round";
 		},
 		update: (e, t) => {
-			let n = (560 + e.depth * 720) * c.speed * t.dt;
+			let n = (560 + e.depth * 720) * s.speed * t.dt;
 			return e.x += p.x * n, e.y += p.y * n, e.y < t.height + 60;
 		},
 		draw: (e, t, n) => {
-			let r = c.intermittent ? Oe(n.time) : 1, i = Math.min(1, (r - t.k) * 6);
+			let r = s.intermittent ? Fe(n.time) : 1, i = Math.min(1, (r - t.k) * 6);
 			if (i <= 0) return;
-			let a = (10 + t.depth * 24) * c.length;
-			e.globalAlpha = Math.min(1, (.3 + t.depth * .7) * c.opacity * i * q(n.mode)), e.lineWidth = .6 + t.depth * .8, e.beginPath(), e.moveTo(t.x, t.y), e.lineTo(t.x - p.x * a, t.y - p.y * a), e.stroke();
+			let a = (10 + t.depth * 24) * s.length;
+			e.globalAlpha = Math.min(1, (.3 + t.depth * .7) * s.opacity * i * Pe(n.mode)), e.lineWidth = .6 + t.depth * .8, e.beginPath(), e.moveTo(t.x, t.y), e.lineTo(t.x - p.x * a, t.y - p.y * a), e.stroke();
 		},
 		after: (e, t) => {
-			let n = performance.now(), r = t.duration(c.motion) * Te, i = d.current = d.current.filter((e) => n - e.t0 < r * 1.4);
-			e.strokeStyle = t.color(c.color), e.lineWidth = 1;
-			for (let a of i) for (let i of Ee) {
+			let n = performance.now(), r = t.duration(s.motion) * je, i = u.current = u.current.filter((e) => n - e.t0 < r * 1.4);
+			e.strokeStyle = t.color(s.color), e.lineWidth = 1;
+			for (let a of i) for (let i of Me) {
 				let o = (n - a.t0) / r - i;
 				if (o <= 0 || o >= 1) continue;
-				let s = (6 + (1 - (1 - o) ** 3) * 90) * a.scale;
-				e.globalAlpha = (1 - o) ** 2 * Math.min(1, c.opacity * De * q(t.mode)) * (1 - i), e.beginPath(), e.ellipse(a.x, a.y, s, s * .4, 0, 0, Math.PI * 2), e.stroke();
+				let c = (6 + (1 - (1 - o) ** 3) * 90) * a.scale;
+				e.globalAlpha = (1 - o) ** 2 * Math.min(1, s.opacity * Ne * Pe(t.mode)) * (1 - i), e.beginPath(), e.ellipse(a.x, a.y, c, c * .4, 0, 0, Math.PI * 2), e.stroke();
 			}
 			return i.length > 0;
 		}
-	}), g = c.puddle, _ = c.ripple;
-	return i(() => {
-		let e = u.current;
-		if (!e || !m || a) return;
-		let i = (e, t, n) => {
-			d.current.push({
+	}), g = s.puddle, _ = s.ripple;
+	return a(() => {
+		let e = l.current;
+		if (!e || !m || i) return;
+		let a = (e, t, n) => {
+			u.current.push({
 				x: e,
 				y: t,
 				t0: performance.now(),
 				scale: n
 			}), h.current?.wake();
-		}, o = _ ? N(e, {
+		}, o = _ ? I(e, {
 			allowTouch: t,
 			allowReducedMotion: n,
-			onRipple: ({ x: e, y: t }) => i(e, t, 1)
-		}) : void 0, s = g > 0 ? P({
+			onRipple: ({ x: e, y: t }) => a(e, t, 1)
+		}) : void 0, s = g > 0 ? L({
 			mean: (r ? 900 : 2600) / g,
 			min: 280,
 			onEvent: () => {
 				let { width: t, height: n } = e.getBoundingClientRect();
-				i(Math.random() * t, n * (.45 + Math.random() * .5), .35 + Math.random() * .35);
+				a(Math.random() * t, n * (.45 + Math.random() * .5), .35 + Math.random() * .35);
 			}
 		}) : void 0;
 		s?.start();
@@ -1305,15 +1455,15 @@ function J({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 		};
 	}, [
 		m,
-		a,
+		i,
 		r,
 		g,
 		_,
 		t,
 		n,
 		h
-	]), /* @__PURE__ */ l("div", {
-		ref: u,
+	]), /* @__PURE__ */ d("div", {
+		ref: l,
 		className: [
 			"nf-effect",
 			"nf-shigure",
@@ -1323,13 +1473,13 @@ function J({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 		"aria-hidden": "true"
 	});
 }
-var ke = T({
+var Le = D({
 	name: "shigure",
 	title: "Shigure",
 	nameJa: "時雨",
 	description: "細い雨筋と、押した場所に広がる波紋。",
-	component: J,
-	params: K,
+	component: Ie,
+	params: X,
 	presets: [
 		{
 			id: "shigure",
@@ -1365,7 +1515,7 @@ var ke = T({
 	],
 	contrast: (e, t) => [{
 		role: e.color,
-		alpha: Math.min(1, e.opacity * De * q(t))
+		alpha: Math.min(1, e.opacity * Ne * Pe(t))
 	}],
 	gallery: {
 		theme: "ocean",
@@ -1376,7 +1526,7 @@ var ke = T({
 		"pointerRipple",
 		"ambientTimer"
 	]
-}), Y = S({
+}), Re = w({
 	count: {
 		type: "range",
 		min: 3,
@@ -1451,39 +1601,39 @@ var ke = T({
 		default: "swell",
 		label: "ポインタの追従"
 	}
-}), X = Math.PI * 2, Ae = .4, je = 2.6, Me = (e) => e === "light" ? 1.6 : 1, Z = 40, Ne = (e) => {
+}), Z = Math.PI * 2, ze = .4, Be = 2.6, Ve = (e) => e === "light" ? 1.6 : 1, Q = 40, He = (e) => {
 	let t = (e) => e * e * (3 - 2 * e);
 	return e < .18 ? t(e / .18) : e < .55 ? 1 - t((e - .18) / .37) : 0;
 };
-function Q({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...a }) {
-	let s = w(Y, a), c = o(null), u, d, f = {
+function Ue({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...a }) {
+	let o = E(Re, a), s = c(null), l, u, f = {
 		r: 0,
 		psi: 0
-	}, p = [], [m] = O(c, {
-		count: s.count,
-		follow: s.motion,
+	}, p = [], [m] = j(s, {
+		count: o.count,
+		follow: o.motion,
 		allowTouch: t,
 		allowReducedMotion: n,
 		demo: r,
 		still: i,
 		create: (e) => ({
-			x: Z + Math.random() * Math.max(1, e.width - 80),
-			y: Z + Math.random() * Math.max(1, e.height - 80),
+			x: Q + Math.random() * Math.max(1, e.width - 80),
+			y: Q + Math.random() * Math.max(1, e.height - 80),
 			vx: 0,
 			vy: 0,
-			heading: Math.random() * X,
+			heading: Math.random() * Z,
 			turn: 0,
 			phase: Math.random(),
 			rate: .85 + Math.random() * .3,
-			orbit: Math.random() * X,
+			orbit: Math.random() * Z,
 			orbitR: 36 + Math.random() * 70,
 			glow: 0
 		}),
 		before: (e, t) => {
-			let n = t.color(s.color);
-			u = M(n, .02), d = M(n, .45);
+			let n = t.color(o.color);
+			l = F(n, .02), u = F(n, .45);
 			let r = 0, i = 0;
-			for (let e of p) r += Math.cos(e.phase * X), i += Math.sin(e.phase * X);
+			for (let e of p) r += Math.cos(e.phase * Z), i += Math.sin(e.phase * Z);
 			let a = p.length || 1;
 			f = {
 				r: Math.hypot(r, i) / a,
@@ -1493,28 +1643,28 @@ function Q({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 		update: (e, t) => {
 			let { dt: n, pointer: r } = t;
 			p.push(e);
-			let i = s.sync * 1.6 * f.r * Math.sin(f.psi - e.phase * X);
-			e.phase = (e.phase + n * (e.rate / s.blink + i / X)) % 1, e.phase < 0 && (e.phase += 1), e.glow = t.still ? .3 + (e.rate - .85) / .3 * .7 : Ne(e.phase), e.turn += (Math.random() - .5) * n * 6, e.turn *= Math.exp(-n * 1.5), e.heading += e.turn * n;
-			let a = 16 * s.speed, o = Math.cos(e.heading) * a, c = Math.sin(e.heading) * a * .7;
-			if (s.attraction > 0 && r.active) {
-				e.orbit += n * (.35 + s.speed * .3);
-				let t = r.x + Math.cos(e.orbit) * e.orbitR - e.x, i = r.y + Math.sin(e.orbit) * e.orbitR * .7 - e.y, a = Math.hypot(t, i) || 1, l = Math.min(a * .9, 70 * (.5 + s.speed)) * s.attraction;
-				o = o * (1 - s.attraction * .6) + t / a * l, c = c * (1 - s.attraction * .6) + i / a * l;
+			let i = o.sync * 1.6 * f.r * Math.sin(f.psi - e.phase * Z);
+			e.phase = (e.phase + n * (e.rate / o.blink + i / Z)) % 1, e.phase < 0 && (e.phase += 1), e.glow = t.still ? .3 + (e.rate - .85) / .3 * .7 : He(e.phase), e.turn += (Math.random() - .5) * n * 6, e.turn *= Math.exp(-n * 1.5), e.heading += e.turn * n;
+			let a = 16 * o.speed, s = Math.cos(e.heading) * a, c = Math.sin(e.heading) * a * .7;
+			if (o.attraction > 0 && r.active) {
+				e.orbit += n * (.35 + o.speed * .3);
+				let t = r.x + Math.cos(e.orbit) * e.orbitR - e.x, i = r.y + Math.sin(e.orbit) * e.orbitR * .7 - e.y, a = Math.hypot(t, i) || 1, l = Math.min(a * .9, 70 * (.5 + o.speed)) * o.attraction;
+				s = s * (1 - o.attraction * .6) + t / a * l, c = c * (1 - o.attraction * .6) + i / a * l;
 			}
-			e.x < Z && (o += (Z - e.x) * .8), e.x > t.width - Z && (o -= (e.x - t.width + Z) * .8), e.y < Z && (c += (Z - e.y) * .8), e.y > t.height - Z && (c -= (e.y - t.height + Z) * .8);
+			e.x < Q && (s += (Q - e.x) * .8), e.x > t.width - Q && (s -= (e.x - t.width + Q) * .8), e.y < Q && (c += (Q - e.y) * .8), e.y > t.height - Q && (c -= (e.y - t.height + Q) * .8);
 			let l = Math.min(1, n * 1.4);
-			return e.vx += (o - e.vx) * l, e.vy += (c - e.vy) * l, e.x += e.vx * n, e.y += e.vy * n, !0;
+			return e.vx += (s - e.vx) * l, e.vy += (c - e.vy) * l, e.x += e.vx * n, e.y += e.vy * n, !0;
 		},
 		draw: (e, t, n) => {
-			if (!u || !d) return;
-			let r = t.glow * b(n.light), i = 22 * s.size * (.6 + .4 * r);
-			e.globalAlpha = Math.min(1, Ae * r * s.opacity * Me(n.mode)), e.drawImage(u, t.x - i, t.y - i, i * 2, i * 2);
-			let a = je * s.size;
-			e.globalAlpha = (.12 + .88 * r) * s.opacity, e.drawImage(d, t.x - a, t.y - a, a * 2, a * 2);
+			if (!l || !u) return;
+			let r = t.glow * S(n.light), i = 22 * o.size * (.6 + .4 * r);
+			e.globalAlpha = Math.min(1, ze * r * o.opacity * Ve(n.mode)), e.drawImage(l, t.x - i, t.y - i, i * 2, i * 2);
+			let a = Be * o.size;
+			e.globalAlpha = (.12 + .88 * r) * o.opacity, e.drawImage(u, t.x - a, t.y - a, a * 2, a * 2);
 		}
 	});
-	return /* @__PURE__ */ l("div", {
-		ref: c,
+	return /* @__PURE__ */ d("div", {
+		ref: s,
 		className: [
 			"nf-effect",
 			"nf-hotaru",
@@ -1524,13 +1674,13 @@ function Q({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still:
 		"aria-hidden": "true"
 	});
 }
-var Pe = T({
+var We = D({
 	name: "hotaru",
 	title: "Hotaru",
 	nameJa: "蛍",
 	description: "ゆっくり明滅しながら漂い、ポインタに寄ってくる光。",
-	component: Q,
-	params: Y,
+	component: Ue,
+	params: Re,
 	presets: [
 		{
 			id: "yoi",
@@ -1562,15 +1712,15 @@ var Pe = T({
 	],
 	contrast: (e, t) => [{
 		role: e.color,
-		alpha: Math.min(1, Ae * e.opacity * Me(t))
-	}, ...je * e.size >= 3 ? [{
+		alpha: Math.min(1, ze * e.opacity * Ve(t))
+	}, ...Be * e.size >= 3 ? [{
 		role: e.color,
 		alpha: e.opacity
 	}] : []],
 	theme: "ocean",
 	bestMode: "dark",
 	primitives: ["particleField", "pointerFollow"]
-}), Fe = S({
+}), Ge = w({
 	density: {
 		type: "range",
 		min: .05,
@@ -1641,25 +1791,25 @@ var Pe = T({
 		default: "current",
 		label: "ポインタの追従"
 	}
-}), Ie = 4200, Le = 320, Re = 140;
-function ze(e) {
+}), Ke = 4200, qe = 320, Je = 140;
+function Ye(e) {
 	e.beginPath(), e.moveTo(0, 0), e.bezierCurveTo(.25, -.42, .78, -.4, .94, -.12), e.lineTo(.84, 0), e.lineTo(.94, .12), e.bezierCurveTo(.78, .4, .25, .42, 0, 0), e.closePath();
 }
-function Be({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...a }) {
-	let s = w(Fe, a), c = o(null), [u] = O(c, {
-		count: (e) => Math.min(Le, e.width * e.height / Ie * s.density),
-		follow: s.interaction ? s.motion : !1,
+function Xe({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...a }) {
+	let o = E(Ge, a), s = c(null), [l] = j(s, {
+		count: (e) => Math.min(qe, e.width * e.height / Ke * o.density),
+		follow: o.interaction ? o.motion : !1,
 		allowTouch: t,
 		allowReducedMotion: n,
 		demo: r,
 		still: i,
 		create: (e, t) => {
-			let n = Math.random() ** 1.3, r = Math.min(e.width, Math.abs(s.wind) * e.height * 1.2);
+			let n = Math.random() ** 1.3, r = Math.min(e.width, Math.abs(o.wind) * e.height * 1.2);
 			return {
-				x: t ? Math.random() * e.width : Math.random() * (e.width + r) - (s.wind >= 0 ? r : 0),
+				x: t ? Math.random() * e.width : Math.random() * (e.width + r) - (o.wind >= 0 ? r : 0),
 				y: t ? Math.random() * e.height : -20 - Math.random() * 40,
 				depth: n,
-				len: (9 + n * 11) * s.size,
+				len: (9 + n * 11) * o.size,
 				angle: Math.random() * Math.PI * 2,
 				spin: (Math.random() - .5) * 2.4,
 				flip: Math.random() * Math.PI * 2,
@@ -1670,45 +1820,45 @@ function Be({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still
 			};
 		},
 		before: (e, t) => {
-			e.fillStyle = t.color(s.color);
+			e.fillStyle = t.color(o.color);
 		},
 		update: (e, t) => {
-			let { dt: n, pointer: r } = t, i = s.flutter;
-			if (e.phase += n * (.8 + e.depth * .6), e.angle += e.spin * n * (.4 + i), e.flip += e.flipRate * n * (.3 + i), s.interaction && r.active) {
+			let { dt: n, pointer: r } = t, i = o.flutter;
+			if (e.phase += n * (.8 + e.depth * .6), e.angle += e.spin * n * (.4 + i), e.flip += e.flipRate * n * (.3 + i), o.interaction && r.active) {
 				let t = e.x - r.x, i = e.y - r.y, a = Math.hypot(t, i) || 1;
-				if (a < Re) {
-					let o = (1 - a / Re) ** 2;
+				if (a < Je) {
+					let o = (1 - a / Je) ** 2;
 					e.vx += (r.vx * 2.4 - i / a * 220 + t / a * 160) * o * n, e.vy += (r.vy * 2.4 + t / a * 220 + i / a * 100 - 120) * o * n, e.spin += (Math.random() - .5) * o * 6 * n;
 				}
 			}
 			let a = Math.exp(-n * 1.2);
 			e.vx *= a, e.vy *= a;
-			let o = Math.abs(Math.cos(e.flip)), c = (22 + e.depth * 34) * s.speed * (.55 + .45 * (1 - o)), l = s.wind * 90 * (.5 + e.depth) * s.speed, u = Math.sin(e.phase) * 18 * i;
+			let s = Math.abs(Math.cos(e.flip)), c = (22 + e.depth * 34) * o.speed * (.55 + .45 * (1 - s)), l = o.wind * 90 * (.5 + e.depth) * o.speed, u = Math.sin(e.phase) * 18 * i;
 			return e.x += (l + u + e.vx) * n, e.y += (c + e.vy) * n, e.x < -t.width * .4 - 40 || e.x > t.width * 1.4 + 40 ? !1 : e.y < t.height + 40 && e.y > -t.height;
 		},
 		draw: (e, t) => {
 			let n = Math.cos(t.flip);
-			e.globalAlpha = (.45 + t.depth * .55) * s.opacity * (n < 0 ? .75 : 1), e.save(), e.translate(t.x, t.y), e.rotate(t.angle), e.scale(t.len, t.len * Math.max(.15, Math.abs(n))), ze(e), e.fill(), e.restore();
+			e.globalAlpha = (.45 + t.depth * .55) * o.opacity * (n < 0 ? .75 : 1), e.save(), e.translate(t.x, t.y), e.rotate(t.angle), e.scale(t.len, t.len * Math.max(.15, Math.abs(n))), Ye(e), e.fill(), e.restore();
 		}
 	});
-	return /* @__PURE__ */ l("div", {
-		ref: c,
+	return /* @__PURE__ */ d("div", {
+		ref: s,
 		className: [
 			"nf-effect",
 			"nf-hanafubuki",
 			e
 		].filter(Boolean).join(" "),
-		"data-enabled": u || void 0,
+		"data-enabled": l || void 0,
 		"aria-hidden": "true"
 	});
 }
-var Ve = T({
+var Ze = D({
 	name: "hanafubuki",
 	title: "Hanafubuki",
 	nameJa: "花吹雪",
 	description: "風に舞う花びら。ポインタの風で巻き上がる。",
-	component: Be,
-	params: Fe,
+	component: Xe,
+	params: Ge,
 	presets: [
 		{
 			id: "chirisome",
@@ -1747,7 +1897,7 @@ var Ve = T({
 		mode: "dark"
 	},
 	primitives: ["particleField", "pointerFollow"]
-}), He = S({
+}), Qe = w({
 	horizon: {
 		type: "range",
 		min: .3,
@@ -1834,14 +1984,14 @@ var Ve = T({
 		default: !1,
 		label: "逃げ水（地面の光る帯）"
 	}
-}), Ue = [[-.05, 1], [.4, .5]], We = [
+}), $e = [[-.05, 1], [.4, .5]], et = [
 	[-.4, .08],
 	[-.12, .14],
 	[.22, .2]
-], Ge = .7, Ke = {
+], tt = .7, nt = {
 	light: 1.2,
 	dark: 1
-}, qe = 24, Je = .6, Ye = .9, Xe = 1.2, Ze = (e, t, n) => {
+}, rt = 24, it = .6, at = .9, ot = 1.2, st = (e, t, n) => {
 	if (!/^#[0-9a-f]{6}$/i.test(e) || !/^#[0-9a-f]{6}$/i.test(t)) return e;
 	let r = (e, t) => parseInt(e.slice(1 + t * 2, 3 + t * 2), 16);
 	return "#" + [
@@ -1849,23 +1999,23 @@ var Ve = T({
 		1,
 		2
 	].map((i) => Math.round(r(e, i) * (1 - n) + r(t, i) * n).toString(16).padStart(2, "0")).join("");
-}, Qe = (e) => e === "light" ? "surface" : "effect-sunlight", $ = (e, t) => /^#[0-9a-f]{6}$/i.test(e) ? `${e}${Math.round(Math.min(1, Math.max(0, t)) * 255).toString(16).padStart(2, "0")}` : e;
-function $e({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...a }) {
-	let s = w(He, a), c = o(null), u = (e, t) => t.color(e), d = L(c, {
+}, ct = (e) => e === "light" ? "surface" : "effect-sunlight", $ = (e, t) => /^#[0-9a-f]{6}$/i.test(e) ? `${e}${Math.round(Math.min(1, Math.max(0, t)) * 255).toString(16).padStart(2, "0")}` : e;
+function lt({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still: i, ...a }) {
+	let o = E(Qe, a), s = c(null), l = (e, t) => t.color(e), u = te(s, {
 		allowTouch: t,
 		allowReducedMotion: n,
 		still: i,
-		amplitude: s.amplitude,
-		amplitudeY: s.amplitude * .6,
-		wavelengthY: 180 * s.scale,
-		wavelength: 44 * s.scale,
-		speed: s.speed * (r ? 1.2 : 1),
+		amplitude: o.amplitude,
+		amplitudeY: o.amplitude * .6,
+		wavelengthY: 180 * o.scale,
+		wavelength: 44 * o.scale,
+		speed: o.speed * (r ? 1.2 : 1),
 		profile: (e) => {
-			let t = Math.abs(e - s.horizon) / Math.max(.05, s.band);
+			let t = Math.abs(e - o.horizon) / Math.max(.05, o.band);
 			return Math.max(0, 1 - t * t);
 		},
 		source: (e, t) => {
-			let n = t.height * s.horizon, r = t.height * s.band / 2, i = e.createLinearGradient(0, n - r, 0, Math.min(t.height, n + r)), a = Ze(u(s.color, t), u("effect-ember", t), s.warmth), o = Math.min(1, s.opacity * Ke[t.mode]);
+			let n = t.height * o.horizon, r = t.height * o.band / 2, i = e.createLinearGradient(0, n - r, 0, Math.min(t.height, n + r)), a = st(l(o.color, t), l("effect-ember", t), o.warmth), s = Math.min(1, o.opacity * nt[t.mode]);
 			for (let [e, t] of [
 				[0, 0],
 				[.2, .12],
@@ -1875,49 +2025,49 @@ function $e({ className: e, allowTouch: t, allowReducedMotion: n, demo: r, still
 				[.78, .6],
 				[.9, .18],
 				[1, 0]
-			]) i.addColorStop(e, $(a, o * t));
+			]) i.addColorStop(e, $(a, s * t));
 			e.fillStyle = i, e.fillRect(0, n - r, t.width, 2 * r);
-			let c = u(Qe(t.mode), t), l = b(t.light), d = Math.sin(t.light.angle), f = t.width / qe;
-			for (let [t, i] of We) {
-				let a = n + t * r, o = Math.max(2, i * r), u = e.createLinearGradient(0, a - o, 0, a + o);
-				u.addColorStop(0, $(c, 0)), u.addColorStop(.5, $(c, Math.min(1, s.opacity * Ge))), u.addColorStop(1, $(c, 0)), e.fillStyle = u;
-				for (let t = 0; t < qe; t++) {
-					let n = (t + .5) / qe;
-					e.globalAlpha = l * (1 - Je * Math.abs(d) * (d >= 0 ? n : 1 - n)), e.fillRect(t * f, a - o, f + .5, 2 * o);
+			let c = l(ct(t.mode), t), u = S(t.light), d = Math.sin(t.light.angle), f = t.width / rt;
+			for (let [t, i] of et) {
+				let a = n + t * r, s = Math.max(2, i * r), l = e.createLinearGradient(0, a - s, 0, a + s);
+				l.addColorStop(0, $(c, 0)), l.addColorStop(.5, $(c, Math.min(1, o.opacity * tt))), l.addColorStop(1, $(c, 0)), e.fillStyle = l;
+				for (let t = 0; t < rt; t++) {
+					let n = (t + .5) / rt;
+					e.globalAlpha = u * (1 - it * Math.abs(d) * (d >= 0 ? n : 1 - n)), e.fillRect(t * f, a - s, f + .5, 2 * s);
 				}
 				e.globalAlpha = 1;
 			}
-			e.fillStyle = u(s.lines, t);
-			for (let [i, a] of Ue) {
-				let o = n + i * r;
-				o < 0 || o > t.height || (e.globalAlpha = Math.min(1, s.opacity * Ye * a), e.fillRect(0, Math.round(o), t.width, 1));
+			e.fillStyle = l(o.lines, t);
+			for (let [i, a] of $e) {
+				let s = n + i * r;
+				s < 0 || s > t.height || (e.globalAlpha = Math.min(1, o.opacity * at * a), e.fillRect(0, Math.round(s), t.width, 1));
 			}
-			if (s.mirage) {
-				e.globalAlpha = Math.min(1, s.opacity * Xe) * l, e.fillStyle = u("effect-sunlight", t);
+			if (o.mirage) {
+				e.globalAlpha = Math.min(1, o.opacity * ot) * u, e.fillStyle = l("effect-sunlight", t);
 				let i = n + r * .18, a = Math.max(2, r * .1);
 				for (let n = -40; n < t.width; n += 260) e.fillRect(n + 30, i, 180, a);
 			}
 			e.globalAlpha = 1;
 		}
 	});
-	return /* @__PURE__ */ l("div", {
-		ref: c,
+	return /* @__PURE__ */ d("div", {
+		ref: s,
 		className: [
 			"nf-effect",
 			"nf-kagerou",
 			e
 		].filter(Boolean).join(" "),
-		"data-enabled": d || void 0,
+		"data-enabled": u || void 0,
 		"aria-hidden": "true"
 	});
 }
-var et = T({
+var ut = D({
 	name: "kagerou",
 	title: "Kagerou",
 	nameJa: "陽炎",
 	description: "地平の上の空気が揺らぎ、線がゆがむ。逃げ水も。",
-	component: $e,
-	params: He,
+	component: lt,
+	params: Qe,
 	presets: [
 		{
 			id: "haru",
@@ -1954,23 +2104,23 @@ var et = T({
 	contrast: (e, t) => [
 		{
 			role: e.color,
-			alpha: Math.min(1, e.opacity * Ke[t]) * (1 - e.warmth)
+			alpha: Math.min(1, e.opacity * nt[t]) * (1 - e.warmth)
 		},
 		{
 			role: "effect-ember",
-			alpha: Math.min(1, e.opacity * Ke[t]) * e.warmth
+			alpha: Math.min(1, e.opacity * nt[t]) * e.warmth
 		},
 		{
-			role: Qe(t),
-			alpha: Math.min(1, e.opacity * Ge)
+			role: ct(t),
+			alpha: Math.min(1, e.opacity * tt)
 		},
 		{
 			role: e.lines,
-			alpha: Math.min(1, e.opacity * Ye)
+			alpha: Math.min(1, e.opacity * at)
 		},
 		...e.mirage ? [{
 			role: "effect-sunlight",
-			alpha: Math.min(1, e.opacity * Xe)
+			alpha: Math.min(1, e.opacity * ot)
 		}] : []
 	],
 	theme: "base",
@@ -1980,30 +2130,176 @@ var et = T({
 		mode: "light"
 	},
 	primitives: ["displacementField"]
-}), tt = {
-	noctiluca: z,
-	komorebi: B,
-	inazuma: U,
-	yuki: G,
-	shigure: J,
-	hotaru: Q,
-	hanafubuki: Be,
-	kagerou: $e
-}, nt = [
-	re,
-	ae,
-	_e,
-	Se,
-	ke,
-	Pe,
-	Ve,
-	et
+}), dt = "#version 300 es\nin vec2 aPos;\nout vec2 vUv;\nvoid main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }", ft = "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 o;\nuniform vec2 uRes;\nuniform float uTime;\nuniform float uRise;\nuniform float uDpr;\nuniform sampler2D uImg;\nuniform vec2 uImgSize;\nuniform vec3 uPage;   // the page's ground (the top edge blends into it)\nuniform vec3 uWarm;   // warm color of the light motes\n\n// the beam's place (share of x, top edge → bottom edge): the beam in the bundled photo\nconst float BEAM_TOP = 0.515;\nconst float BEAM_BOTTOM = 0.43;\n\nfloat hash21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat noise2(vec2 p){\n  vec2 i = floor(p), f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(hash21(i), hash21(i + vec2(1, 0)), f.x),\n             mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), f.x), f.y);\n}\nfloat fbm(vec2 p){\n  float v = 0.0, a = 0.5;\n  for (int i = 0; i < 4; i++) { v += a * noise2(p); p = p * 2.03 + 17.1; a *= 0.5; }\n  return v;\n}\n\n// the photo covers the field (sides cut when wider; when taller the bottom is cut, the surface stays at the top)\nvec2 cover(vec2 uv){\n  float ca = uRes.x / uRes.y, ia = uImgSize.x / uImgSize.y;\n  vec2 s = ca > ia ? vec2(1.0, ia / ca) : vec2(ca / ia, 1.0);\n  return vec2((1.0 - s.x) * 0.5, 0.0) + uv * s;\n}\n\n// warm light motes: out-of-focus round lights that sink slowly, sway and twinkle\nfloat bokeh(vec2 px, float cell, float fall, float size, float density, float seed, float soft, float t){\n  vec2 g = (px - vec2(sin(t * 0.07 + seed) * cell * 0.3, t * fall * cell)) / cell;\n  vec2 id = floor(g);\n  vec2 f = fract(g);\n  float h = hash21(id + seed);\n  if (h > density) return 0.0;\n  vec2 pos = vec2(hash21(id + seed + 1.3), hash21(id + seed + 2.7)) * 0.6 + 0.2;\n  float s = size * mix(0.6, 1.5, hash21(id + seed + 4.1)) * uDpr;\n  float d = length((f - pos) * cell);\n  float twinkle = 0.5 + 0.5 * sin(t * (0.3 + h * 0.9) + h * 50.0);\n  return smoothstep(s, s * soft, d) * twinkle;\n}\n\nvoid main(){\n  vec2 uv = vec2(vUv.x, 1.0 - vUv.y);\n  vec2 px = uv * uRes;\n  float t = uTime;\n  float ia = uImgSize.x / uImgSize.y;\n\n  // --- ripples: the photo bends a little, more near the surface\n  float nearTop = 1.0 - smoothstep(0.0, 0.55, uv.y);\n  vec2 q = uv * vec2(uRes.x / uRes.y, 1.0);\n  vec2 w = vec2(fbm(q * vec2(2.5, 5.0) + vec2(t * 0.05, t * 0.03)),\n                fbm(q * vec2(2.5, 5.0) + vec2(4.7 - t * 0.04, 1.3 + t * 0.02))) - 0.5;\n  vec2 duv = uv + w * vec2(0.006, 0.01) * (0.35 + 1.3 * nearTop);\n  vec2 tc = cover(duv);\n\n  // --- the photo, edges softened a little\n  vec3 base = mix(texture(uImg, tc).rgb, textureLod(uImg, tc, 1.5).rgb, 0.3);\n\n  // --- glints: bright places twinkle, each on its own\n  float lum = dot(base, vec3(0.299, 0.587, 0.114));\n  float glint = smoothstep(0.2, 0.5, lum) * (1.0 - smoothstep(0.2, 0.5, tc.y));\n  float flick = 0.55 + 0.9 * noise2(tc * vec2(90.0, 45.0) + vec2(t * 0.8, -t * 0.6));\n  base *= 1.0 + glint * (flick - 1.0) * 0.9;\n\n  // --- glow: three reduced copies of the photo spread light out from the bright places\n  vec3 b1 = textureLod(uImg, tc, 3.0).rgb;\n  vec3 b2 = textureLod(uImg, cover(duv + w * 0.03), 5.0).rgb;\n  vec3 b3 = textureLod(uImg, cover(uv), 7.0).rgb;\n  // only the bright places (dark water is not lifted)\n  vec3 L = vec3(0.299, 0.587, 0.114);\n  vec3 glow = b1 * smoothstep(0.1, 0.35, dot(b1, L)) * 0.9\n            + b2 * smoothstep(0.07, 0.22, dot(b2, L)) * 1.3\n            + b3 * smoothstep(0.06, 0.16, dot(b3, L)) * 1.2;\n\n  // --- the beam: along the photo's beam, swaying slowly, breathing, with streaks flowing down\n  float by = smoothstep(0.25, 1.0, tc.y);\n  float bx = mix(BEAM_TOP, BEAM_BOTTOM, by) + sin(t * 0.13) * 0.006 + (fbm(vec2(tc.y * 3.0, t * 0.05)) - 0.5) * 0.025;\n  float bw = mix(0.018, 0.11, by);\n  float dx = (tc.x - bx) * ia;\n  float shaft = exp(-dx * dx / (bw * bw))\n              * smoothstep(0.2, 0.34, tc.y) * (1.0 - 0.6 * smoothstep(0.55, 1.0, tc.y));\n  shaft *= 0.6 + 0.6 * fbm(vec2(tc.y * 2.0 - t * 0.1, t * 0.07));\n  shaft *= 0.75 + 0.35 * noise2(vec2(dx * 35.0, tc.y * 3.0 - t * 0.15));\n  vec3 beamTone = textureLod(uImg, vec2(0.48, 0.45), 6.0).rgb;\n  beamTone = beamTone / max(max(beamTone.r, max(beamTone.g, beamTone.b)), 1e-3);\n\n  // --- motes: large blurred ones in front, small ones behind\n  float m = bokeh(px, 90.0 * uDpr, 0.05, 2.2, 0.28, 3.0, 0.15, t) * 0.7\n          + bokeh(px, 46.0 * uDpr, 0.08, 1.2, 0.3, 11.0, 0.3, t)\n          + bokeh(px, 170.0 * uDpr, 0.03, 6.0, 0.18, 29.0, 0.0, t) * 0.25;\n\n  vec3 col = base + glow * 0.5 + beamTone * shaft * 0.12;\n  col += uWarm * m * (0.18 + 0.9 * (shaft + glint * 2.0));\n\n  // --- amount of light (--nf-rise): dark while melted, the light returns as the words form\n  col *= mix(0.3, 1.0, uRise);\n  // top edge: blends from the page's ground. Bottom: sunk a little under the band's text\n  col = mix(uPage, col, smoothstep(0.0, 0.14, uv.y));\n  col *= 1.0 - 0.35 * smoothstep(0.55, 1.0, uv.y);\n  // film grain\n  col += (hash21(px + fract(t * 7.0) * 113.0) - 0.5) * 0.03;\n  o = vec4(col, 1.0);\n}", pt = "#version 300 es\nprecision highp float;\nin vec2 vUv;\nout vec4 o;\nuniform vec2 uRes;    // drawing size (px)\nuniform float uUnit;  // length unit: the scene's height (px)\nuniform float uDpr;\nuniform float uTime;\nuniform float uRise;  // 0 = melted (dim light), 1 = formed\nuniform vec3 uInk;    // water the light does not reach (near black)\nuniform vec3 uDeep;   // deep navy\nuniform vec3 uMid;    // blue of the light shafts\nuniform vec3 uHigh;   // light blue near the surface\nuniform vec3 uWhite;  // core of the light\nuniform float uAngle; // light angle (rad, --nf-light-angle): tilts the fan's center\nuniform float uGain;  // light strength (lightGain)\n\nfloat hash1(float x){ return fract(sin(x * 127.1) * 43758.5453); }\nfloat hash21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat noise1(float x){\n  float i = floor(x), f = fract(x);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(hash1(i), hash1(i + 1.0), f);\n}\nfloat noise2(vec2 p){\n  vec2 i = floor(p), f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(hash21(i), hash21(i + vec2(1, 0)), f.x),\n             mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), f.x), f.y);\n}\nfloat fbm(vec2 p){\n  float v = 0.0, a = 0.5;\n  for (int i = 0; i < 4; i++) { v += a * noise2(p); p = p * 2.03 + 17.1; a *= 0.5; }\n  return v;\n}\n\n// caustics: a net of thin light lines that drifts and changes shape\nfloat caustic(vec2 q, float t){\n  vec2 w = q + vec2(fbm(q * 0.7 + vec2(t * 0.06, 0.0)), fbm(q * 0.7 + vec2(7.3, -t * 0.05))) * 1.6;\n  float r1 = 1.0 - abs(noise2(w * 2.1) * 2.0 - 1.0);\n  float r2 = 1.0 - abs(noise2(w * 3.9 + 11.0 + t * 0.03) * 2.0 - 1.0);\n  return pow(r1, 7.0) * 0.75 + pow(r2, 10.0) * 0.55;\n}\n\n// one layer of marine snow: one particle per cell of the grid, sinking slowly and swaying\nfloat snow(vec2 px, float cell, float fall, float size, float density, float seed, float t){\n  vec2 g = (px - vec2(0.0, t * fall * cell)) / cell;\n  vec2 id = floor(g);\n  vec2 f = fract(g);\n  float h = hash21(id + seed);\n  if (h > density) return 0.0;\n  vec2 pos = vec2(hash21(id + seed + 1.3), hash21(id + seed + 2.7)) * 0.7 + 0.15;\n  pos.x += sin(t * 0.25 + h * 40.0) * 0.1;\n  float s = size * mix(0.6, 1.6, pow(hash21(id + seed + 4.1), 3.0)) * uDpr;\n  float d = length((f - pos) * cell);\n  float dot1 = smoothstep(s, s * 0.2, d);\n  float twinkle = 0.55 + 0.45 * sin(t * (0.4 + h * 1.3) + h * 60.0);\n  return dot1 * twinkle * (0.25 + 0.75 * pow(hash21(id + seed + 5.9), 2.0));\n}\n\n// maps brightness to the color steps: dark down to black, only the brightest to white\nvec3 ramp(float x){\n  vec3 c = uInk;\n  c = mix(c, uDeep, smoothstep(0.0, 0.14, x));\n  c = mix(c, uMid, smoothstep(0.1, 0.45, x));\n  c = mix(c, uHigh, smoothstep(0.42, 0.85, x));\n  c = mix(c, uWhite, smoothstep(0.8, 1.25, x));\n  return c;\n}\n\nvoid main(){\n  vec2 px = vec2(vUv.x, 1.0 - vUv.y) * uRes;       // top to bottom\n  vec2 p = vec2(px.x - uRes.x * 0.5, px.y) / uUnit; // center = 0, the scene's height = 1\n  float t = uTime;\n  float light = mix(0.18, 1.0, uRise) * uGain;\n\n  // --- light shafts: a fan from the bright surface above the field\n  vec2 d = p - vec2(0.0, -0.6);\n  float dist = length(d);\n  float ang = atan(d.x, d.y) - uAngle;\n  // the surface's motion sways the shafts in bundles, more toward the bottom\n  ang += (noise1(t * 0.05) - 0.5) * 0.04\n       + (fbm(vec2(ang * 3.0, t * 0.045)) - 0.5) * 0.07\n       + (noise2(vec2(ang * 7.0, dist * 1.5 - t * 0.12)) - 0.5) * 0.03 * smoothstep(0.3, 1.5, dist);\n  float broad = fbm(vec2(ang * 4.0 + 3.0, t * 0.03));\n  float bundle = fbm(vec2(ang * 13.0, t * 0.05 + dist * 0.12));\n  float thread = noise2(vec2(ang * 42.0, t * 0.08 - dist * 0.25));\n  float shafts = smoothstep(0.42, 0.78, broad) * 0.55\n               + pow(smoothstep(0.42, 0.85, bundle), 1.6) * 0.75\n               + pow(smoothstep(0.5, 0.95, thread), 2.0) * 0.4 * exp(-dist * 0.8);\n  // each shaft's brightness breathes slowly\n  shafts *= 0.45 + 0.9 * fbm(vec2(ang * 9.0 - 5.0, t * 0.07));\n  float fan = exp(-ang * ang / (2.0 * 0.3 * 0.3));\n  // deep sea: the shafts darken downward (nearly gone at the scene's bottom)\n  float reach = exp(-max(p.y, 0.0) * 1.35);\n  float rays = shafts * fan * reach;\n\n  // --- the surface: the scene's top edge, finer farther away (seen at a slant from below)\n  float sy = max(p.y, 0.0);\n  float z = 1.0 / (0.16 + sy * 1.4);\n  vec2 q = vec2(p.x * z * 0.9, z * 1.8);\n  float caus = caustic(q, t);\n  float band = smoothstep(0.5, 0.0, sy);\n  float sun = exp(-p.x * p.x * 3.2) * exp(-sy * 3.2);\n  float core = exp(-(p.x * p.x * 6.0 + (sy + 0.03) * (sy + 0.03) * 60.0));\n  float surface = band * (0.05 + caus * (0.12 + 2.0 * sun)) + core * (0.6 + 1.4 * caus);\n\n  // --- the water: a little bluer at the top, black below\n  float water = exp(-sy * 2.2) * 0.1 * (0.5 + 0.5 * fan);\n\n  float lum = (water + rays * 0.8 + surface) * light;\n  // darker at the sides\n  lum *= 1.0 - 0.55 * smoothstep(0.35, 1.0, abs(vUv.x - 0.5) * 2.0);\n\n  // --- particles: brighter inside the shafts\n  float motes = snow(px, 16.0 * uDpr, 0.35, 0.7, 0.5, 1.0, t) * 0.55\n              + snow(px, 31.0 * uDpr, 0.22, 0.8, 0.45, 9.0, t) * 0.8\n              + snow(px, 67.0 * uDpr, 0.12, 1.2, 0.35, 23.0, t);\n  float litMotes = motes * (0.3 + 2.6 * (rays + surface * 0.6)) * mix(0.35, 1.0, uRise);\n\n  vec3 col = ramp(lum) + mix(uHigh, uWhite, 0.4) * litMotes * 1.2;\n  // a very weak grain that hides the banding of the color steps\n  col += (hash21(px + fract(t * 7.0) * 113.0) - 0.5) * (2.0 / 255.0);\n  o = vec4(col, 1.0);\n}", mt = 16e5, ht = 1.5, gt = 42, _t = 2e4, vt = {
+	ink: (e) => B(e.rgb("surface"), .12),
+	deep: (e) => B(e.rgb("surface"), 2),
+	mid: (e) => se(B(e.rgb("inverse-primary"), 1.15), 2.6),
+	high: (e) => se(e.rgb("primary"), 1.9),
+	white: (e) => e.rgb("on-surface"),
+	page: (e) => e.rgb("surface"),
+	warm: (e) => e.rgb("effect-sunlight")
+}, yt = [
+	"uRes",
+	"uUnit",
+	"uDpr",
+	"uTime",
+	"uRise",
+	"uAngle",
+	"uGain",
+	"uImg",
+	"uImgSize",
+	...Object.keys(vt).map((e) => "u" + e[0].toUpperCase() + e.slice(1))
 ];
-function rt(e) {
-	return nt.find((t) => t.name === e);
+function bt(e, t) {
+	let n = parseFloat(getComputedStyle(e).getPropertyValue(t));
+	return Number.isFinite(n) ? n : void 0;
 }
-var it = "(prefers-color-scheme: dark)", at = (e) => {
-	let t = window.matchMedia(it);
+function xt(e) {
+	let { pattern: t = "deep", src: n } = e;
+	return /* @__PURE__ */ d(St, {
+		...e,
+		pattern: t
+	}, `${t} ${n ?? ""}`);
+}
+function St({ pattern: e, src: t, rise: n, still: r, allowTouch: s, allowReducedMotion: u, className: f }) {
+	let p = c(null), [m, h] = l(!1);
+	o(() => {
+		h(!!p.current?.parentElement?.closest("[data-motion=\"paused\"]"));
+	}, []);
+	let g = c(n);
+	g.current = n;
+	let [_, v] = oe(p, {
+		maxPixels: mt,
+		maxDpr: ht,
+		maxFps: 30,
+		allowTouch: s,
+		allowReducedMotion: u,
+		still: r || m,
+		setup: (n) => {
+			let r = p.current, i = (e, t) => {
+				let r = n.createShader(e);
+				if (n.shaderSource(r, t), n.compileShader(r), !n.getShaderParameter(r, n.COMPILE_STATUS)) throw Error(n.getShaderInfoLog(r) ?? "shader");
+				return r;
+			}, a = n.createProgram();
+			if (n.attachShader(a, i(n.VERTEX_SHADER, dt)), n.attachShader(a, i(n.FRAGMENT_SHADER, e === "photo" ? ft : pt)), n.linkProgram(a), !n.getProgramParameter(a, n.LINK_STATUS)) throw Error("link");
+			n.useProgram(a);
+			let o = n.createBuffer();
+			n.bindBuffer(n.ARRAY_BUFFER, o), n.bufferData(n.ARRAY_BUFFER, new Float32Array([
+				-1,
+				-1,
+				1,
+				-1,
+				-1,
+				1,
+				1,
+				1
+			]), n.STATIC_DRAW);
+			let s = n.getAttribLocation(a, "aPos");
+			n.enableVertexAttribArray(s), n.vertexAttribPointer(s, 2, n.FLOAT, !1, 0, 0);
+			let c = Object.fromEntries(yt.map((e) => [e, n.getUniformLocation(a, e)])), l = {
+				prog: a,
+				buf: o,
+				tex: null,
+				u: c,
+				ready: e !== "photo",
+				disposed: !1
+			};
+			if (r.toggleAttribute("data-ready", l.ready), e === "photo" && t) {
+				let e = new Image();
+				e.decoding = "async", new URL(t, location.href).origin !== location.origin && (e.crossOrigin = "anonymous"), e.onload = () => {
+					if (l.disposed || n.isContextLost()) return;
+					let t = n.createTexture();
+					n.activeTexture(n.TEXTURE0), n.bindTexture(n.TEXTURE_2D, t), n.texImage2D(n.TEXTURE_2D, 0, n.RGBA, n.RGBA, n.UNSIGNED_BYTE, e), n.generateMipmap(n.TEXTURE_2D), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_MIN_FILTER, n.LINEAR_MIPMAP_LINEAR), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_MAG_FILTER, n.LINEAR), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_WRAP_S, n.CLAMP_TO_EDGE), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_WRAP_T, n.CLAMP_TO_EDGE), n.uniform1i(c.uImg, 0), n.uniform2f(c.uImgSize, e.naturalWidth, e.naturalHeight), l.tex = t, l.ready = !0, r.setAttribute("data-ready", ""), v.current?.redraw();
+				}, e.src = t;
+			}
+			return l;
+		},
+		draw: (e, t, n) => {
+			if (!t.ready) return;
+			let r = p.current;
+			if (!r) return;
+			let i = t.u, a = g.current ?? bt(r, "--nf-rise") ?? 1, o = bt(r, "--nf-scene-unit") ?? n.height, s = x(r);
+			e.viewport(0, 0, n.pixelWidth, n.pixelHeight), e.uniform2f(i.uRes, n.pixelWidth, n.pixelHeight), e.uniform1f(i.uUnit, Math.max(o, 1) * n.dpr), e.uniform1f(i.uDpr, n.dpr), e.uniform1f(i.uTime, gt + (n.still ? 0 : n.time)), e.uniform1f(i.uRise, Math.min(1, Math.max(0, a))), e.uniform1f(i.uAngle, s.angle), e.uniform1f(i.uGain, S(s));
+			for (let [t, r] of Object.entries(vt)) e.uniform3fv(i["u" + t[0].toUpperCase() + t.slice(1)], r(n));
+			e.drawArrays(e.TRIANGLE_STRIP, 0, 4);
+		},
+		dispose: (e, t) => {
+			t.disposed = !0, e.deleteTexture(t.tex), e.deleteBuffer(t.buf), e.deleteProgram(t.prog);
+		}
+	});
+	return a(() => {
+		if (_ !== "still" && _ !== "idle") return;
+		let e = requestAnimationFrame(() => v.current?.redraw());
+		return () => cancelAnimationFrame(e);
+	}, [
+		_,
+		n,
+		v
+	]), a(() => {
+		let e = p.current;
+		if (_ !== "still" || n !== void 0 || !e || typeof MutationObserver > "u") return;
+		let t = 0, r = 0, a = 0, o = null, s = () => {
+			t && cancelAnimationFrame(t), t = 0;
+		}, c = () => {
+			s(), t = requestAnimationFrame(() => {
+				t = 0, v.current?.redraw();
+			});
+		}, l = (n) => {
+			t = 0;
+			let s = o?.getAttribute(i);
+			!(s === "rising" || s === "surface" && (bt(e, "--nf-rise") ?? 1) < .999) || n - a > _t ? v.current?.redraw() : (n - r >= 1e3 / 30 - 4 && (r = n, v.current?.redraw()), t = requestAnimationFrame(l));
+		}, u = (e) => {
+			o = e, e.getAttribute("data-nf-rise") === "rising" ? t ||= (a = performance.now(), requestAnimationFrame(l)) : t && e.getAttribute("data-nf-rise") === "surface" || c();
+		}, d = (t) => {
+			t.propertyName === "--nf-rise" && t.target instanceof Element && t.target.contains(e) && c();
+		}, f = new MutationObserver((t) => {
+			for (let n of t) n.target instanceof Element && n.target.contains(e) && u(n.target);
+		});
+		f.observe(document.documentElement, {
+			subtree: !0,
+			attributes: !0,
+			attributeFilter: [i]
+		});
+		let m = e.closest(`[${i}]`);
+		return m && u(m), document.addEventListener("transitionend", d, !0), () => {
+			s(), f.disconnect(), document.removeEventListener("transitionend", d, !0);
+		};
+	}, [
+		_,
+		n,
+		v
+	]), /* @__PURE__ */ d("div", {
+		ref: p,
+		className: ["nf-deep-water", f].filter(Boolean).join(" "),
+		"data-pattern": e,
+		"aria-hidden": "true"
+	});
+}
+// src/effects/registry.tsx
+var Ct = {
+	noctiluca: H,
+	komorebi: U,
+	inazuma: q,
+	yuki: Y,
+	shigure: Ie,
+	hotaru: Ue,
+	hanafubuki: Xe,
+	kagerou: lt
+}, wt = [
+	ue,
+	fe,
+	Ce,
+	Oe,
+	Le,
+	We,
+	Ze,
+	ut
+];
+function Tt(e) {
+	return wt.find((t) => t.name === e);
+}
+var Et = "(prefers-color-scheme: dark)", Dt = (e) => {
+	let t = window.matchMedia(Et);
 	t.addEventListener("change", e);
 	let n = new MutationObserver(e);
 	return n.observe(document.documentElement, {
@@ -2012,20 +2308,20 @@ var it = "(prefers-color-scheme: dark)", at = (e) => {
 	}), () => {
 		t.removeEventListener("change", e), n.disconnect();
 	};
-}, ot = () => {
+}, Ot = () => {
 	let e = document.documentElement.dataset.mode;
-	return e === "light" || e === "dark" ? e : window.matchMedia(it).matches ? "dark" : "light";
+	return e === "light" || e === "dark" ? e : window.matchMedia(Et).matches ? "dark" : "light";
 };
-function st() {
-	let { theme: t, resolvedMode: n } = e(), r = c(at, ot, () => void 0), i = n ?? r;
+function kt() {
+	let { theme: t, resolvedMode: n } = e(), r = u(Dt, Ot, () => void 0), i = n ?? r;
 	if (t.effect && !(t.effectModes.length < t.modes.length && !(i && t.effectModes.includes(i)))) return {
 		name: t.effect,
-		Component: tt[t.effect],
+		Component: Ct[t.effect],
 		props: t.effectProps ?? {}
 	};
 }
-function ct() {
-	let e = st();
-	return e ? /* @__PURE__ */ l(e.Component, { ...e.props }) : null;
+function At() {
+	let e = kt();
+	return e ? /* @__PURE__ */ d(e.Component, { ...e.props }) : null;
 }
-export { Be as Hanafubuki, Q as Hotaru, U as Inazuma, $e as Kagerou, B as Komorebi, z as Noctiluca, d as POINTER_FOLLOW_OFF, J as Shigure, ct as ThemeEffect, G as Yuki, P as ambientTimer, T as defineEffect, S as defineParams, I as displacementField, nt as effectCatalog, _ as effectColorRoles, tt as effects, rt as getEffectDefinition, M as glowSprite, Fe as hanafubukiParams, Y as hotaruParams, V as inazumaParams, r as isMotionPaused, He as kagerouParams, ie as komorebiParams, x as motionNames, f as motionOffQueries, ne as noctilucaParams, C as paramDefaults, D as particleField, h as pointerFollow, N as pointerRipple, K as shigureParams, F as shimmer, n as subscribeMotionPaused, L as useDisplacementField, O as useParticleField, g as usePointerFollow, st as useThemeEffect, w as withDefaults, W as yukiParams };
+export { xt as DeepWater, Xe as Hanafubuki, Ue as Hotaru, q as Inazuma, lt as Kagerou, U as Komorebi, H as Noctiluca, p as POINTER_FOLLOW_OFF, Ie as Shigure, At as ThemeEffect, Y as Yuki, L as ambientTimer, D as defineEffect, w as defineParams, ee as displacementField, wt as effectCatalog, y as effectColorRoles, Ct as effects, Tt as getEffectDefinition, F as glowSprite, Ge as hanafubukiParams, Re as hotaruParams, W as inazumaParams, n as isMotionPaused, Qe as kagerouParams, de as komorebiParams, C as motionNames, m as motionOffQueries, le as noctilucaParams, T as paramDefaults, A as particleField, _ as pointerFollow, I as pointerRipple, se as saturate, X as shigureParams, R as shimmer, t as subscribeMotionPaused, te as useDisplacementField, j as useParticleField, v as usePointerFollow, kt as useThemeEffect, oe as useWebglField, ae as webglField, E as withDefaults, J as yukiParams };

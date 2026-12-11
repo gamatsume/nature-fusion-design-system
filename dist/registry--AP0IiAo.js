@@ -1216,7 +1216,10 @@ var e = {
 	tooltip: { "max-width": "220px" },
 	utakata: {
 		blur: "0.18em",
-		drift: "0.25em"
+		drift: "0.25em",
+		"rise-blur": "0.09em",
+		"rise-drift": "0.15em",
+		"fit-compact-size": "21cqi"
 	},
 	spacing: {
 		"4xs": "4px",
@@ -2873,7 +2876,10 @@ var e = {
 	tooltip: { "max-width": "var(--nf-tooltip-max-width)" },
 	utakata: {
 		blur: "var(--nf-utakata-blur)",
-		drift: "var(--nf-utakata-drift)"
+		drift: "var(--nf-utakata-drift)",
+		"rise-blur": "var(--nf-utakata-rise-blur)",
+		"rise-drift": "var(--nf-utakata-rise-drift)",
+		"fit-compact-size": "var(--nf-utakata-fit-compact-size)"
 	},
 	spacing: {
 		"4xs": "var(--nf-spacing-4xs)",

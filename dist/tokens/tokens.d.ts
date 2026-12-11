@@ -1219,6 +1219,9 @@ export declare const tokens: {
     readonly utakata: {
         readonly blur: "0.18em";
         readonly drift: "0.25em";
+        readonly "rise-blur": "0.09em";
+        readonly "rise-drift": "0.15em";
+        readonly "fit-compact-size": "21cqi";
     };
     /** @deprecated V1 alias of `tokens.space`. Removed in V2. */
     readonly spacing: {
@@ -2969,6 +2972,9 @@ export declare const vars: {
     readonly utakata: {
         readonly blur: "var(--nf-utakata-blur)";
         readonly drift: "var(--nf-utakata-drift)";
+        readonly "rise-blur": "var(--nf-utakata-rise-blur)";
+        readonly "rise-drift": "var(--nf-utakata-rise-drift)";
+        readonly "fit-compact-size": "var(--nf-utakata-fit-compact-size)";
     };
     /** @deprecated V1 alias of `vars.space`. Removed in V2. */
     readonly spacing: {

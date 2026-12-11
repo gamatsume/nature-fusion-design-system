@@ -557,6 +557,9 @@
   --nf-tooltip-max-width: var(--nf-ref-dimension-220);
   --nf-utakata-blur: 0.18em;
   --nf-utakata-drift: 0.25em;
+  --nf-utakata-rise-blur: 0.09em;
+  --nf-utakata-rise-drift: 0.15em;
+  --nf-utakata-fit-compact-size: 21cqi;
 }
 
 /* Mode: light (default) */

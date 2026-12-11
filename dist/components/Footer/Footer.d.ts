@@ -7,6 +7,12 @@ export type FooterCompactLayout = 'columns' | 'stack';
 export type FooterDensity = 'default' | 'airy';
 /** none = still. bubbles = three outlined bubbles rise slowly at the end (motion.ambient); stopped under reduced motion or the page's motion pause. */
 export type FooterAmbient = 'none' | 'bubbles';
+/** ocean only. stack = the seabed (low). stage = a scene above (one screen with the band when the page ends), the band of information below (Footer.ocean.stage.tsx). */
+export type FooterLayout = 'stack' | 'stage';
+/** ocean only. underline = the link is underlined. bubble = a small bubble ring before the link; the other links fade. */
+export type FooterLinkHover = 'underline' | 'bubble';
+/** hidden = out of sight, still read aloud; shown while focus is inside. standard and ocean. */
+export type FooterLogoVisibility = 'visible' | 'hidden';
 declare module '../../themes/defineTheme' {
     interface ThemeComponentVariants {
         Footer: FooterVariant;
@@ -40,8 +46,22 @@ export interface FooterProps {
     density?: FooterDensity;
     /** A large, faint name sunk to the bottom, cut by the bottom and end edges. true = the logo's text. Not read aloud. */
     wordmark?: ReactNode | boolean;
-    /** Slow decoration in the background. Default: none. */
+    /** Slow decoration in the background. Default: none. stage: not used. */
     ambient?: FooterAmbient;
+    /** ocean only. Default: stack. */
+    layout?: FooterLayout;
+    /** stage only: decoration in the scene above the band (aria-hidden), set in the band's container, at its bottom. e.g. Utakata with drive="rise" and fit="width". */
+    scene?: ReactNode;
+    /** stage only: an Effect layer under the whole footer (aria-hidden, behind the band). e.g. DeepWater. */
+    effect?: ReactNode;
+    /** standard and ocean. Default: visible. */
+    logoVisibility?: FooterLogoVisibility;
+    /** ocean only: e.g. "Built with …" with a link. stage: the end of the last row. stack: after the copyright. */
+    credit?: ReactNode;
+    /** stage only: a mark in the middle of the last row (aria-hidden), e.g. icons. */
+    mark?: ReactNode;
+    /** ocean only. Default: stage = bubble, stack = underline. */
+    linkHover?: FooterLinkHover;
     className?: string;
 }
 /** Site footer: logo, link groups, copyright. ocean: Footer.ocean.tsx. moss: Footer.moss.tsx. */
