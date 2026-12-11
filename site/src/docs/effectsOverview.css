@@ -14,6 +14,7 @@
   padding: 0; border: 0; background: none; color: inherit;
   font: inherit; text-align: left; cursor: pointer;
 }
+.doc-effect-en--block { display: block; }
 .doc-effect-en {
   color: var(--nf-color-on-surface-variant);
   font-size: var(--nf-typescale-body-sm-size);
@@ -27,17 +28,27 @@
 }
 .doc-effect-rows > li { border-bottom: var(--nf-size-line-rule) solid var(--nf-color-outline-variant); }
 .doc-effect-row {
-  box-sizing: border-box; width: 100%;
   display: grid; grid-template-columns: calc(var(--nf-size-control-m) * 2) minmax(0, 1fr); align-items: center;
   gap: var(--nf-space-component-l);
   padding: var(--nf-space-component-m) 0;
-  border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+/* the state layer and the focus ring: outside the column (the text stays on it), clear of the thumbnail's edge */
+.doc-effect-row { position: relative; isolation: isolate; }
+.doc-effect-row::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: var(--nf-space-4xs) calc(-1 * var(--nf-space-3xs));
+  border-radius: var(--nf-shape-corner-s);
 }
 @media (hover: hover) {
-  .doc-effect-row:hover { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+  .doc-effect-row:has(.doc-effect-row__name:hover)::before { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
 }
-.doc-effect-row:active { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 12%, transparent); }
-.doc-effect-row:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }
+.doc-effect-row:has(.doc-effect-row__name:active)::before { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 12%, transparent); }
+.doc-effect-row:has(.doc-effect-row__name:focus-visible)::before { outline: 2px solid var(--nf-color-focus-ring); }
+/* the button: the names; its ::after covers the row */
+.doc-effect-row__name {
+  padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; outline: none;
+}
+.doc-effect-row__name::after { content: ''; position: absolute; inset: 0; }
 .doc-effect-row__thumb { border-radius: var(--nf-shape-corner-s); overflow: hidden; }
 .doc-effect-row__text { display: flex; flex-direction: column; gap: var(--nf-space-4xs); min-width: 0; }
 .doc-effect-row__name {
@@ -60,9 +71,14 @@
   background: var(--nf-color-surface-container-low-fill); color: var(--nf-color-surface-on-fill);
 }
 .doc-effect-row__thumb .doc-effect-sample { aspect-ratio: 4 / 3; }
+/* fine particles in a thumbnail: drawn at four times the size, scaled down (more of them in view) */
+.doc-effect-sample__dense { position: absolute; top: 0; left: 0; width: 400%; height: 400%; transform-origin: 0 0; visibility: hidden; }
+.doc-effect-sample__dense[data-scaled] { transform: scale(0.25); visibility: visible; }
 /* a light haze (Kagerou) on the page's own mode: on surface-container, with a hairline inside the edge */
 .doc-effect-sample[data-edge] { background: var(--nf-color-surface-container-fill); }
 .doc-effect-dialog-sample { position: relative; }
+/* the dialog's sample: 16:9, so the facts below stay in view on a phone */
+.doc-effect-dialog-sample .doc-effect-stage { min-height: 0; aspect-ratio: 16 / 9; }
 .doc-effect-dialog-sample[data-edge] .doc-effect-stage { background: var(--nf-color-surface-container-fill); }
 :is(.doc-effect-sample, .doc-effect-dialog-sample)[data-edge]::after {
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -73,12 +89,22 @@
 /* sp: the term above its value; tablet and up: two columns */
 .doc-effect-facts {
   display: grid; gap: 0 var(--nf-space-component-l);
-  margin: var(--nf-space-component-l) 0 0;
+  margin: var(--nf-space-component-m) 0 0;
 }
 .doc-effect-facts dt { color: var(--nf-color-on-surface-variant); }
-.doc-effect-facts dd + dt { margin-top: var(--nf-space-component-s); }
+.doc-effect-facts dd + dt { margin-top: var(--nf-space-component-xs); }
 @media (min-width: 768px) {
   .doc-effect-facts { grid-template-columns: max-content minmax(0, 1fr); gap: var(--nf-space-component-xs) var(--nf-space-component-l); }
   .doc-effect-facts dd + dt { margin-top: 0; }
 }
 .doc-effect-facts dd { margin: 0; }
+
+/* headings inside the tab panels (h4: the h3 of a panel is hidden, it repeats the tab's name) */
+.doc-effect-h4 {
+  margin: var(--nf-space-xs) 0 var(--nf-space-component-m);
+  font-size: var(--nf-typescale-title-sm-size);
+  line-height: var(--nf-typescale-title-sm-line-height);
+  font-weight: var(--nf-typescale-title-sm-weight);
+  scroll-margin-top: calc(var(--site-header-h) + var(--nf-space-xs));
+}
+.nf-tabs__panel > .doc-effect-h4:first-of-type { margin-top: 0; }

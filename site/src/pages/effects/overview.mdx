@@ -3,7 +3,7 @@ principles: [1, 2]
 from: [/styles/motion, /styles/color, /styles/light]
 ---
 import { PageHeader } from '../../docs';
-import { EffectList, HashTabs, PanelHeading } from '../../docs/effectsOverview';
+import { EffectList, HashTabs, PanelHeading, SubHeading } from '../../docs/effectsOverview';
 import { TabsPanel } from '@nf/components/Tabs';
 import { Accordion, AccordionItem } from '@nf/components/Accordion';
 
@@ -30,8 +30,9 @@ Effect を消しても、ページの内容と操作は変わらない。
 ## 使う前の決まり
 
 - Effect に意味を持たせない。状態・お知らせ・操作の手がかりは Effect の外で示す。
-- Effect を置くページに [Motion Pause Toggle](/components/motion-pause-toggle) を置く。Effect はこのボタンと端末の「動きを減らす」設定で止まる。
-- スマホ・タブレットでは止まる。このページの見本は例外で、止めずに動かしている。
+- Effect を置くページに [Motion Pause Toggle](/components/motion-pause-toggle) を置く。
+- このボタンで止めたとき・端末の「動きを減らす」設定のとき・スマホとタブレットでは、Effect は出ない。深い水だけは止まった1枚を出す。
+- このページの見本は例外で、スマホでも動かしている。
 - 本文の文字のコントラストは 4.5:1 以上を保つ。
 - 点滅は1秒に3回まで。
 
@@ -51,6 +52,8 @@ Effect を消しても、ページの内容と操作は変わらない。
 
 <PanelHeading id="使い方">使い方</PanelHeading>
 
+<SubHeading>置き方</SubHeading>
+
 ```tsx
 import { Hero } from '@nature-fusion/design-system';
 import { ThemeEffect, Yuki } from '@nature-fusion/design-system/effects';
@@ -64,6 +67,8 @@ import { ThemeEffect, Yuki } from '@nature-fusion/design-system/effects';
 
 エントリ = `@nature-fusion/design-system/effects`。CSS は `styles.css` に含む。
 
+<SubHeading>API</SubHeading>
+
 | API | 定義 |
 |---|---|
 | `<ThemeEffect />` | 今の Theme の標準の Effect を、Theme が決めた値（`effectProps`）で出す。Theme に Effect がないとき・Effect を出さない Mode（`effectModes` にない Mode）では何も出さない |
@@ -76,6 +81,8 @@ import { ThemeEffect, Yuki } from '@nature-fusion/design-system/effects';
 <TabsPanel value="mechanism" keepMounted inset={false}>
 
 <PanelHeading id="仕組み">仕組み</PanelHeading>
+
+<SubHeading>仕組みと使う Effect</SubHeading>
 
 仕組み（primitive）= 値を CSS 変数・Canvas に出す機能。Effect = 仕組み ＋ 自然の名前を付けた見た目。
 
@@ -91,7 +98,9 @@ import { ThemeEffect, Yuki } from '@nature-fusion/design-system/effects';
 </TabsPanel>
 <TabsPanel value="add" keepMounted inset={false}>
 
-### パラメータ
+<PanelHeading id="追加">追加</PanelHeading>
+
+<SubHeading id="パラメータ">パラメータ</SubHeading>
 
 各 Effect の Props = params スキーマ。[Playground](/playground) のコントロールはスキーマから作る。
 
@@ -102,7 +111,7 @@ import { ThemeEffect, Yuki } from '@nature-fusion/design-system/effects';
 | `motion` | `MotionName` | Motion の選択 |
 | `boolean` | `boolean` | スイッチ |
 
-### Effect の追加
+<SubHeading id="effect-の追加">Effect の追加</SubHeading>
 
 1. `src/effects/<Name>.tsx`：`defineParams` で params、`EffectProps<typeof params>` で Props、`defineEffect` で定義（名前・和名・ひとこと・プリセット・`contrast`・`bestMode`）
 2. 同じファイルで `ThemeEffects` に名前を足す（`declare module`）

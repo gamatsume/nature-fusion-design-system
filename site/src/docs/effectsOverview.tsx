@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router';
 import { Badge } from '@nf/components/Badge';
 import { Button } from '@nf/components/Button';
@@ -20,7 +20,7 @@ type Entry = {
   nameJa: string;
   /** One line (the card, the row, the dialog). */
   line: string;
-  Component: ComponentType<{ still?: boolean }>;
+  Component: ComponentType<{ still?: boolean } & Record<string, unknown>>;
   /** Backdrop of the sample. undefined = the page's own Theme and mode (a light haze shows on both). */
   backdrop?: { theme: ThemeName; mode: Mode };
   /** The natural scene it comes from (the observation note of its page). */
@@ -34,35 +34,38 @@ type Entry = {
   noStandard?: string;
   /** On phones and tablets (touch). */
   touch: string;
-  /** Things to keep in mind; '—' when none. */
-  caution: string;
+  /** Things to keep in mind (the row is left out when there is none). */
+  caution?: string;
+  /** Values for the 96px thumbnail (sp rows): fine particles would leave it blank. */
+  thumb?: Record<string, unknown>;
   path: string;
 };
 
-const HIDDEN_ON_TOUCH = '出ない（指でなぞって動かす設定にもできる）';
+const HIDDEN_ON_TOUCH = '出ない（指で動かす設定もある）';
+/** Thumbnails of fine particles: more and larger, drawn at four times the size and scaled down. */
+const DENSE = { density: 1, size: 2, opacity: 1 };
 
 /** Per effect: from the effect pages (observation notes, the overview table of each page) and src/themes. */
 const notes: Record<string, Omit<Entry, 'name' | 'title' | 'nameJa' | 'line' | 'Component' | 'backdrop' | 'bestMode' | 'path'> & { line?: string }> = {
-  noctiluca: { source: '夜の海で、波や船がかき混ぜた水だけが青白く光る。', scene: '夜の海・水辺', standard: 'Ocean', touch: HIDDEN_ON_TOUCH, caution: '—' },
+  noctiluca: { source: '夜の海で、波や船がかき混ぜた水だけが青白く光る。', scene: '夜の海・水辺', standard: 'Ocean', touch: HIDDEN_ON_TOUCH },
   komorebi: {
     line: '葉の影ごしの光がポインタを追う。暗い画面では焼き物の窯の灯り。',
     source: '木の葉のすき間から落ちる日の光。夜は焼き物の窯の灯りのように小さく揺らぐ。',
     scene: '森・庭・木陰',
     standard: 'Base',
     touch: HIDDEN_ON_TOUCH,
-    caution: '明るい画面と暗い画面で姿が変わる（木漏れ日／窯の灯り）',
   },
-  inazuma: { source: '遠い雷雨の夜。雲の中が光り、稲光が走る。', scene: '雷雨の夜', touch: HIDDEN_ON_TOUCH, caution: '光が点滅する（1回の落雷で2回まで）' },
-  yuki: { source: '降る雪。手前の粒ほど大きく速い。', scene: '冬', touch: HIDDEN_ON_TOUCH, caution: '—' },
-  shigure: { source: '晩秋から初冬の、降ったりやんだりする通り雨。', scene: '晩秋から初冬の雨', touch: HIDDEN_ON_TOUCH, caution: '—' },
+  inazuma: { source: '遠い雷雨の夜。雲の中が光り、稲光が走る。', scene: '雷雨の夜', touch: HIDDEN_ON_TOUCH, caution: '点滅する（落雷1回に2回まで）' },
+  yuki: { source: '降る雪。手前の粒ほど大きく速い。', scene: '冬', touch: HIDDEN_ON_TOUCH, thumb: DENSE },
+  shigure: { source: '晩秋から初冬の、降ったりやんだりする通り雨。', scene: '晩秋から初冬の雨', touch: HIDDEN_ON_TOUCH, thumb: { density: 1, opacity: 0.8, length: 2, intermittent: false } },
   hotaru: { source: '初夏の水辺の蛍。ゆっくり光って消える。', scene: '初夏の夜の水辺', standard: 'Moss', touch: HIDDEN_ON_TOUCH, caution: 'Moss の標準では暗い画面だけに出る' },
-  hanafubuki: { source: '散りぎわの桜。風で花びらがまとめて舞う。', scene: '春・桜の散るころ', touch: HIDDEN_ON_TOUCH, caution: '—' },
-  kagerou: { source: '晴れた日の地面の上で、空気が揺らぐ。', scene: '夏の晴れた道・遠くの地平', touch: HIDDEN_ON_TOUCH, caution: '—' },
+  hanafubuki: { source: '散りぎわの桜。風で花びらがまとめて舞う。', scene: '春・桜の散るころ', touch: HIDDEN_ON_TOUCH, thumb: DENSE },
+  kagerou: { source: '晴れた日の地面の上で、空気が揺らぐ。', scene: '夏の晴れた道・遠くの地平', touch: HIDDEN_ON_TOUCH },
   deepWater: {
     source: '深い海の中から見上げると、水面だけが明るく、光の筋が扇に降りる。',
     scene: '深い海・水の中',
     noStandard: 'なし。Ocean に合わせて作り、ほかの Theme では見た目を合わせていない',
-    touch: '止まった1枚を出す（動かす設定にもできる）',
+    touch: '止まった1枚を出す（動かす設定もある）',
     caution: 'WebGL2 で描く（30fps）',
   },
 };
@@ -79,7 +82,7 @@ const entries: Entry[] = [
     title,
     nameJa,
     line: description,
-    Component: component as ComponentType<{ still?: boolean }>,
+    Component: component as Entry['Component'],
     backdrop: onPage.has(name) ? undefined : (gallery ?? backdropOf(theme, bestMode)),
     bestMode,
     path: `/effects/${name}`,
@@ -90,7 +93,7 @@ const entries: Entry[] = [
     title: 'DeepWater',
     nameJa: '深い水',
     line: '深い水の中から、遠い水面の光を見上げる。',
-    Component: DeepWater,
+    Component: DeepWater as Entry['Component'],
     backdrop: { theme: 'ocean', mode: 'dark' },
     bestMode: 'dark',
     path: '/effects/deep-water',
@@ -101,7 +104,8 @@ const entries: Entry[] = [
 const modeLabel = (m: Mode | undefined) => (m === 'dark' ? '暗い画面' : m === 'light' ? '明るい画面' : '明るい画面・暗い画面');
 
 /** A still frame of the effect, on its backdrop. */
-function Sample({ entry: e, live = false }: { entry: Entry; live?: boolean }) {
+function Sample({ entry: e, live = false, thumb = false }: { entry: Entry; live?: boolean; thumb?: boolean }) {
+  const dense = thumb && e.thumb;
   const body = live ? (
     <div className="doc-effect-dialog-sample" data-edge={e.backdrop ? undefined : ''}>
       <EffectStage>
@@ -110,7 +114,13 @@ function Sample({ entry: e, live = false }: { entry: Entry; live?: boolean }) {
     </div>
   ) : (
     <div className="doc-effect-sample" data-edge={e.backdrop ? undefined : ''} aria-hidden="true">
-      <e.Component still />
+      {dense ? (
+        <DenseThumb>
+          <e.Component still {...e.thumb} />
+        </DenseThumb>
+      ) : (
+        <e.Component still />
+      )}
     </div>
   );
   return e.backdrop ? (
@@ -119,6 +129,23 @@ function Sample({ entry: e, live = false }: { entry: Entry; live?: boolean }) {
     </NatureTheme>
   ) : (
     body
+  );
+}
+
+/**
+ * A field drawn at four times the thumbnail's size (four times the particles: their count follows the area), then
+ * scaled down. The scale is set after the effect has measured its box (a transform does not resize it).
+ */
+function DenseThumb({ children }: { children: ReactNode }) {
+  const [scaled, setScaled] = useState(false);
+  useEffect(() => {
+    let id = requestAnimationFrame(() => (id = requestAnimationFrame(() => setScaled(true))));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  return (
+    <div className="doc-effect-sample__dense" data-scaled={scaled || undefined}>
+      {children}
+    </div>
   );
 }
 
@@ -141,23 +168,7 @@ export function EffectList({ standard = false, label }: { standard?: boolean; la
       <ul className="doc-effect-rows" aria-label={label}>
         {list.map((e) => (
           <li key={e.name}>
-            <EffectDialog
-              entry={e}
-              trigger={
-                <button type="button" className="doc-effect-row">
-                  <span className="doc-effect-row__thumb">
-                    <Sample entry={e} />
-                  </span>
-                  <span className="doc-effect-row__text">
-                    <span className="doc-effect-row__name">
-                      {e.nameJa}
-                      <span className="doc-effect-en">{e.title}</span>
-                    </span>
-                    <span className="doc-effect-row__line">{e.line}</span>
-                  </span>
-                </button>
-              }
-            />
+            <EffectRow entry={e} />
           </li>
         ))}
       </ul>
@@ -182,6 +193,35 @@ export function EffectList({ standard = false, label }: { standard?: boolean; la
   );
 }
 
+/**
+ * A row (sp). The button holds the names (its name = what it shows); its ::after covers the row, so the whole row
+ * opens the dialog. The one line describes it.
+ */
+function EffectRow({ entry: e }: { entry: Entry }) {
+  const id = useId();
+  return (
+    <div className="doc-effect-row">
+      <span className="doc-effect-row__thumb">
+        <Sample entry={e} thumb />
+      </span>
+      <span className="doc-effect-row__text">
+        <EffectDialog
+          entry={e}
+          trigger={
+            <button type="button" className="doc-effect-row__name" aria-describedby={id}>
+              {e.nameJa}
+              <span className="doc-effect-en">{e.title}</span>
+            </button>
+          }
+        />
+        <span id={id} className="doc-effect-row__line">
+          {e.line}
+        </span>
+      </span>
+    </div>
+  );
+}
+
 /** The card's heading as the dialog's trigger (Card gives it the link class and the title). */
 function CardTrigger({ entry, className, children }: { entry: Entry; className?: string; children?: ReactNode }) {
   return (
@@ -200,8 +240,13 @@ function EffectDialog({ entry: e, trigger }: { entry: Entry; trigger: React.Reac
   return (
     <Dialog
       trigger={trigger}
-      title={`${e.nameJa}（${e.title}）`}
-      description={e.line}
+      title={e.nameJa}
+      description={
+        <>
+          <span className="doc-effect-en doc-effect-en--block">{e.title}</span>
+          {e.line}
+        </>
+      }
       footer={
         <Button nativeButton={false} render={<RouterLink to={e.path} />}>
           ページを開く
@@ -210,18 +255,22 @@ function EffectDialog({ entry: e, trigger }: { entry: Entry; trigger: React.Reac
     >
       <Sample entry={e} live />
       <dl className="doc-effect-facts">
-        <dt>もとにした現象</dt>
-        <dd>{e.source}</dd>
+        {e.caution && (
+          <>
+            <dt>気をつけること</dt>
+            <dd>{e.caution}</dd>
+          </>
+        )}
+        <dt>スマホ・タブレット</dt>
+        <dd>{e.touch}</dd>
         <dt>合う場面</dt>
         <dd>{e.scene}</dd>
         <dt>画面の明るさ</dt>
         <dd>{modeLabel(e.bestMode)}</dd>
         <dt>標準の Theme</dt>
         <dd>{e.standard ?? e.noStandard ?? 'なし'}</dd>
-        <dt>スマホ・タブレット</dt>
-        <dd>{e.touch}</dd>
-        <dt>気をつけること</dt>
-        <dd>{e.caution}</dd>
+        <dt>もとにした現象</dt>
+        <dd>{e.source}</dd>
       </dl>
     </Dialog>
   );
@@ -233,6 +282,15 @@ export function PanelHeading({ id, children }: { id: string; children: ReactNode
     <h3 id={id} className="nf-visually-hidden">
       {children}
     </h3>
+  );
+}
+
+/** A heading inside a tab panel (under its hidden h3); the id is a link target (#id opens the tab). */
+export function SubHeading({ id, children }: { id?: string; children: ReactNode }) {
+  return (
+    <h4 id={id} className="doc-effect-h4">
+      {children}
+    </h4>
   );
 }
 
