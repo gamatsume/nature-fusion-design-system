@@ -34,6 +34,19 @@
 /* The copy button sits in a gutter that belongs to no text: a transparent border keeps the pre's background but ends
    the scrolling area before the button, so a long one-line block never runs under the icon (padding would only help at the end of the scroll). */
 .doc-code > pre { padding-inline-end: var(--nf-space-2xs); border-inline-end: var(--doc-code-gutter) solid transparent; }
+/* more code to the right (data-more, docs/index.tsx): a fade at the end of the scrolling area, before the copy button's gutter.
+   The pre's margin is set here (= 1em of its body-sm text, the UA's), so the fade spans the pre's box only */
+.doc-code { --doc-code-margin: var(--nf-typescale-body-sm-size); }
+.doc-code > pre { margin-block: var(--doc-code-margin); }
+.doc-preview .doc-code { --doc-code-margin: 0px; }
+.doc-code::after {
+  content: ''; position: absolute; inset-block: var(--doc-code-margin); inset-inline-end: var(--doc-code-gutter);
+  width: var(--nf-space-l); pointer-events: none; opacity: 0;
+  background: linear-gradient(to right, transparent, var(--site-code-bg));
+  transition: opacity var(--nf-motion-surface-duration) var(--nf-motion-surface-easing);
+}
+.doc-code[data-more]::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .doc-code::after { transition: none; } }
 .doc-code__copy {
   position: absolute; inset-block-start: var(--nf-space-3xs); inset-inline-end: var(--nf-space-3xs);
   display: inline-flex; align-items: center; justify-content: center;

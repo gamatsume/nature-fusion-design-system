@@ -85,4 +85,6 @@
 .doc-icon-theme__text { display: inline-flex; align-items: center; gap: var(--nf-space-component-s); margin: 0; }
 .doc-icon-theme__text svg { flex-shrink: 0; }
 .doc-icon-theme__meta, .doc-icon-theme__shape { margin: 0; color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); font-variant-numeric: tabular-nums; }
+/* Moss: the space its density leaves under the column holds one line on it, at the bottom */
+.doc-icon-theme__note { margin: auto 0 0; color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-body-sm-size); }
 .doc-icon-theme__shape { padding-top: var(--nf-space-component-s); border-top: 1px solid var(--nf-color-outline-variant); }

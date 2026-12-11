@@ -38,6 +38,33 @@ export function PageToc({ main }: { main: React.RefObject<HTMLElement | null> })
     return () => mo.disconnect();
   }, [main]);
 
+  // a sample with its own contents ([data-sample-toc], e.g. the Anchor Nav gallery) on screen: the page's contents step aside,
+  // so two contents never stand side by side
+  const [sampleInView, setSampleInView] = useState(false);
+  useEffect(() => {
+    const root = main.current;
+    if (!root) return;
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver(
+      (list) => {
+        for (const e of list) {
+          if (e.isIntersecting) seen.add(e.target);
+          else seen.delete(e.target);
+        }
+        setSampleInView(seen.size > 0);
+      },
+      { rootMargin: `-${getComputedStyle(root).getPropertyValue('--site-header-h').trim() || '64px'} 0px 0px 0px` },
+    );
+    const watch = () => root.querySelectorAll('[data-sample-toc]').forEach((el) => io.observe(el));
+    watch();
+    const mo = new MutationObserver(watch);
+    mo.observe(root, { childList: true, subtree: true });
+    return () => {
+      mo.disconnect();
+      io.disconnect();
+    };
+  }, [main]);
+
   // current section: the last heading above the upper quarter of the viewport (the same spy as AnchorNav)
   const current = useAnchorSpy(
     entries.map((e) => e.id),
@@ -46,7 +73,7 @@ export function PageToc({ main }: { main: React.RefObject<HTMLElement | null> })
 
   if (entries.length < 3) return null;
   return (
-    <nav className="site-toc" aria-label="このページの目次">
+    <nav className="site-toc" aria-label="このページの目次" data-aside={sampleInView || undefined}>
       <p className="site-toc__title">目次</p>
       <ul>
         {entries.map((e) => (

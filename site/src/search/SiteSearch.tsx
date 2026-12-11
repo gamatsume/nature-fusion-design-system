@@ -190,7 +190,7 @@ export function SiteSearch() {
         onPointerEnter={() => void loadIndex()}
         onFocus={() => void loadIndex()}
       >
-        <SearchIcon size={20} />
+        <SearchIcon size={20} className="site-header-icon" />
         <span className="site-search__label">検索</span>
       </button>
       <Dialog
