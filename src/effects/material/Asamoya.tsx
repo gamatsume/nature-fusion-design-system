@@ -15,7 +15,7 @@ export interface AsamoyaProps {
 /** Color of the fog per mode. Light: surface-container-high (a step darker than the ground). Dark: the veil. */
 export const ASAMOYA_VEIL = { light: '--nf-color-surface-container-high-fill', dark: '--nf-color-effect-veil' } as const;
 /** Strongest fog over the text per mode (alpha of ASAMOYA_VEIL). Large text keeps 3:1 (check:effects). */
-export const ASAMOYA_FOG = { light: 0.26, dark: 0.45 } as const;
+export const ASAMOYA_FOG = { light: 0.2, dark: 0.45 } as const;
 
 /**
  * 朝靄 (Asamoya): a mottled band of morning mist drifts slowly across large text (`motion-drift-s`, looped).

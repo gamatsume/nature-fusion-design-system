@@ -1,10 +1,10 @@
 /* Hero variant="mist-words" (Mist, words only): no background, effect or media, in the widest spacing, in one narrow column in the
-   middle (--nf-hero-mist-words-text-width: the same 32rem as the column of Kasumi). The title, then the lead, then the actions clear out of
+   middle (--nf-hero-mist-column-width: the same 32rem as the column of Kasumi). The title, then the lead, then the actions clear out of
    the mist one after another (on load) */
 /* padding: xl above and below */
 .nf-hero[data-variant='mist-words'] { padding-block: var(--nf-space-xl); }
 .nf-hero[data-variant='mist-words'] :is(.nf-hero__background, .nf-hero__effect, .nf-hero__media) { display: none; }
-.nf-hero[data-variant='mist-words'] .nf-hero__content { max-width: calc(var(--nf-hero-mist-words-text-width) + 2 * var(--nf-grid-margin)); }
+.nf-hero[data-variant='mist-words'] .nf-hero__content { max-width: calc(var(--nf-hero-mist-column-width) + 2 * var(--nf-grid-margin)); }
 .nf-hero[data-variant='mist-words'] .nf-hero__title {
   /* phrases kept whole; text-wrap: wrap (not balance) */
   word-break: auto-phrase; text-wrap: wrap;

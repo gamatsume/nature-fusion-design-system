@@ -538,7 +538,7 @@
   --nf-header-ocean-height: var(--nf-ref-dimension-56);
   --nf-hero-ocean-height: 100svh;
   --nf-hero-ocean-min-height: var(--nf-ref-dimension-560);
-  --nf-hero-mist-words-text-width: 32rem;
+  --nf-hero-mist-column-width: 32rem;
   --nf-hero-mist-words-title-compact-size: var(--nf-ref-font-size-40);
   --nf-kasumi-text-width: 32rem;
   --nf-kasumi-media-width: 48rem;

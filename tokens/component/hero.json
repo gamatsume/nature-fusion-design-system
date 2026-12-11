@@ -10,9 +10,9 @@
       "$value": "{dimension.560}",
       "$description": "Least height of the Ocean Hero."
     },
-    "mist-words-text-width": {
+    "mist-column-width": {
       "$value": "32rem",
-      "$description": "variant=\"mist-words\": width of the column of the words. Same value as kasumi.text-width."
+      "$description": "variant=\"mist\" and \"mist-words\": width of the column of the words: Mist's column. Same value as kasumi.text-width (a component token cannot refer to another component's)."
     },
     "mist-words-title-compact-size": {
       "$value": "{font-size.40}",

@@ -1169,7 +1169,7 @@ export const tokens = {
   "hero": {
     "ocean-height": "100svh",
     "ocean-min-height": "560px",
-    "mist-words-text-width": "32rem",
+    "mist-column-width": "32rem",
     "mist-words-title-compact-size": "40px"
   },
   "kasumi": {
@@ -2950,7 +2950,7 @@ export const vars = {
   "hero": {
     "ocean-height": "var(--nf-hero-ocean-height)",
     "ocean-min-height": "var(--nf-hero-ocean-min-height)",
-    "mist-words-text-width": "var(--nf-hero-mist-words-text-width)",
+    "mist-column-width": "var(--nf-hero-mist-column-width)",
     "mist-words-title-compact-size": "var(--nf-hero-mist-words-title-compact-size)"
   },
   "kasumi": {

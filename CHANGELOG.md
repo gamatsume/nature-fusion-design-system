@@ -37,7 +37,7 @@
   - Footer = 1段
   - Hero の `mist`（Mist の既定）= 全幅の霧の情景。`background` の上に遠霞と光芒、見出し（`title` が文字列）は Kiribare。`background` なし = 霞と光だけ
   - Hero の `mist-words` = 文字だけで、題・リード・操作が順に現れる
-  - トークン `--nf-header-mist-menu-button-min-width`・`--nf-hero-mist-words-text-width`・`--nf-hero-mist-words-title-compact-size`
+  - トークン `--nf-header-mist-menu-button-min-width`・`--nf-hero-mist-column-width`（Mist の柱の幅。`--nf-kasumi-text-width` と同じ 32rem）・`--nf-hero-mist-words-title-compact-size`
 - Mist：Kirie（霧絵）。Media に霧・霞・光を重ねる（[Kirie](/components/kirie)）
   - `effect`：`'kiribare'`・`'kumorigarasu'`・`'togasumi'`・`'kobo'`。ほかの Props は Media と同じ
 - Mist：Kiribare（霧晴れ）。画面に入ったとき一度だけ、1字ずつ晴れて残る一文（[Kiribare](/components/kiribare)）
@@ -49,7 +49,7 @@
   - Kirie の `'kumorigarasu'` は装飾の画像だけ（`decorative`、または `children` なしで `alt=""`・`label` なし）。ほかの画像では付かない
   - 曇り硝子の水滴：light 220個・不透明度 8〜30% / dark 70個・4〜12%
   - 曇り硝子の曇り直し：1.8s 晴れたまま、半分曇るまで約 5.5s、約 14s で元に戻る
-  - 朝靄の帯：light = `surface-container-high` 26% / dark = `effect-veil` 45%
+  - 朝靄の帯：light = `surface-container-high` 20% / dark = `effect-veil` 45%
   - 滲み：light はずらさず文字の周りへ広げる。dark は光の進む向きへずれる
   - 画像の霧晴れの霧の姿：トークン `--nf-kiribare-blur`（22px）・`-contrast`（0.6）・`-brightness`（1.15）・`-scale`（1.05）
   - 印刷 = 晴れた姿。霧・霞・光の層は出さない

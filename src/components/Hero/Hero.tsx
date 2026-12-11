@@ -11,7 +11,7 @@ import './Hero.mist-words.css';
  * standard = container surface. ocean = the water's surface: one full screen, the title at the bottom, a link to dive (Hero.ocean.tsx).
  * split = text + media (media): media on top below pc, on the right half (to the edge) from pc.
  * mist = a scene in mist: haze and rays over the background, the title clears once (Hero.mist.tsx).
- * mist-words = words only (no background, effect or media) in one narrow column (--nf-hero-mist-words-text-width).
+ * mist-words = words only (no background, effect or media) in one narrow column (--nf-hero-mist-column-width).
  */
 export type HeroVariant = 'standard' | 'ocean' | 'split' | 'mist' | 'mist-words';
 
