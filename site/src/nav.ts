@@ -252,6 +252,8 @@ export const anchorRedirects: Record<string, string> = {
   '/assets/icons#3つの-theme': '/assets/icons#4つの-theme',
   '/components/overview#インストール': '/principles/getting-started#入れ方',
   '/components/overview#原則': '/components/overview',
+  '/effects/overview#構成': '/effects/overview#一覧',
+  '/effects/overview#原則': '/effects/overview',
   '/styles/motion#light': '/styles/light#light',
   '/guides/tailwind#注意': '/guides/tailwind#使うときに気をつけること',
   '/styles/motion#elevation': '/styles/light#elevation',
