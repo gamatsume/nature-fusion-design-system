@@ -39,6 +39,11 @@ type Entry = {
   caution?: string;
   /** Values for the 96px thumbnail (sp rows): fine particles would leave it blank. */
   thumb?: Record<string, unknown>;
+  /**
+   * A crop of a field drawn in a 2:1 frame (Shinkai): the point (share of the frame) put at the sample's center, the
+   * frame's width in sample widths. Its light is small in the whole frame; the crop keeps it readable as a picture.
+   */
+  focus?: { x: number; y: number; zoom: number };
   path: string;
 };
 
@@ -63,10 +68,12 @@ const notes: Record<string, Omit<Entry, 'name' | 'title' | 'nameJa' | 'line' | '
   hanafubuki: { line: 'ポインタの風で舞い上がる花びら。', source: '散りぎわの桜。風で花びらがまとめて舞う。', scene: '春・桜の散るころ', touch: HIDDEN_ON_TOUCH, thumb: DENSE },
   kagerou: { line: '地平の上の空気が揺らぎ、線がゆがむ。', source: '晴れた日の地面の上で、空気が揺らぐ。', scene: '夏の晴れた道・遠くの地平', touch: HIDDEN_ON_TOUCH },
   shinkai: {
-    source: '明るい水面と、扇に降る光の筋。',
+    source: '遠い水面の光と、そこから降る光の筋。',
     scene: '深い海・水の中',
     noStandard: 'なし（Ocean に合わせて作った）',
     touch: '止まった1枚を出す（作る側の設定で動かせる）',
+    // the source (0.515, 0.265 of the frame) a little above the center, the top of the shaft below it
+    focus: { x: 0.49, y: 0.3, zoom: 2.8 },
   },
 };
 
@@ -111,7 +118,9 @@ function Sample({ entry: e, live = false, thumb = false }: { entry: Entry; live?
   const body = live && !reduced ? (
     <div className="doc-effect-dialog-sample" data-edge={e.backdrop ? undefined : ''}>
       <EffectStage>
-        <e.Component />
+        <Focus focus={e.focus}>
+          <e.Component />
+        </Focus>
       </EffectStage>
     </div>
   ) : (
@@ -121,7 +130,9 @@ function Sample({ entry: e, live = false, thumb = false }: { entry: Entry; live?
           <e.Component still {...e.thumb} />
         </DenseThumb>
       ) : (
-        <e.Component still />
+        <Focus focus={e.focus}>
+          <e.Component still />
+        </Focus>
       )}
     </div>
   );
@@ -131,6 +142,17 @@ function Sample({ entry: e, live = false, thumb = false }: { entry: Entry; live?
     </NatureTheme>
   ) : (
     body
+  );
+}
+
+/** The effect in a 2:1 box larger than the sample, moved so `focus` sits at the center (Entry.focus). */
+function Focus({ focus, children }: { focus?: Entry['focus']; children: ReactNode }) {
+  if (!focus) return children;
+  const style = { '--doc-effect-focus-x': focus.x, '--doc-effect-focus-y': focus.y, '--doc-effect-focus-zoom': focus.zoom } as CSSProperties;
+  return (
+    <div className="doc-effect-sample__focus" style={style}>
+      {children}
+    </div>
   );
 }
 
