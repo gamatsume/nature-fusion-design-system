@@ -79,6 +79,7 @@ PageHeader（title・status・lead）＋ 代表の Preview
 3. 該当ページをブラウザで開き、ライト / ダーク・SP / pc で崩れがないか見る
    - 整列を測る：375 と 1280 で、見出し・本文・リスト・表・カード・枠の左端を `getBoundingClientRect` で取り、本文の列かグリッドの列の線に乗っているかを確かめる。続けて並ぶ表・カードは値の列もそろえる。`npm run check:align` を通す
    - グリッドから外すのは、その Theme が THEME_STRUCTURE.md の「整列」の表で宣言した部品だけ（`data-nf-offgrid`）。宣言のない外れは直してから報告する。外したいときは、理由を付けて報告に書き、指揮官の判断を待つ
+   - デモ（`site/src/demos/`）の CSS は装飾（図・写真の置き方）だけ。整列・余白・幅・列は部品の props・Theme のトークン・Stack・Section で作り、デモだけのレイアウトの例外を作らない
 4. 文章を書いたら `npm run lint:docs`
 
 ## 報告形式
