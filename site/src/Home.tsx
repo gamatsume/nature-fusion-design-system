@@ -83,7 +83,7 @@ function LayerLink({ id }: { id: string }) {
   return (
     <Link to={to} className="home-layer__link">
       {/* data-initial: the first letter's bearing taken back (home.css) */}
-      <span className="home-layer__label" data-initial={label[0]}>
+      <span className="home-layer__label" data-initial={label[0]} lang="en">
         {label}
         {/* the space: a pause when read out, and the place to go under the name on a narrow row */}
         {beta && <> <span className="site-sections__beta">Beta</span></>}

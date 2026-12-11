@@ -1,4 +1,4 @@
-import { useId, useMemo, type CSSProperties } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 import { NatureTheme } from '@nf/themes';
 import type { ThemeName } from '@nf/tokens';
 import { pointCloud } from '@nf/effects/intro';
@@ -87,13 +87,12 @@ export function ThemeScene({ theme, photoLoading = 'priority' }: {
 /** Theme pages: the scene of `theme` as a still card, in that theme's tokens, with one line on what it shows. */
 // Mode follows the page (Ocean only: fixed to dark).
 export function ThemeSceneCard({ theme }: { theme: ThemeName }) {
-  const captionId = useId();
   return (
-    <figure className="theme-scene-figure" aria-labelledby={captionId}>
+    <figure className="theme-scene-figure">
       <NatureTheme theme={theme} scope="element" className="theme-scene-card">
         <ThemeScene theme={theme} photoLoading="lazy" />
       </NatureTheme>
-      <figcaption id={captionId} className="theme-scene-figure__caption">{sceneCaptions[theme]}</figcaption>
+      <figcaption className="theme-scene-figure__caption">{sceneCaptions[theme]}</figcaption>
     </figure>
   );
 }
