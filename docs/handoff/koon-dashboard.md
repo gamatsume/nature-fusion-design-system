@@ -339,3 +339,11 @@ ISSUES の片付け（R-1211b）の公開。koon が今入れている dist ce45
 値が同じで、koon の見た目が変わらないもの：Header の枠の太さ `1px` → `--nf-size-line-surface`（Moss は 1px）。
 
 koon の側の作業：4 は Card の hover を使う画面で確かめる。ほかは koon で使っていないか、追加だけ。
+
+## 17. dist fa0c3c3 → 18db1a8 で koon に効く変更（2026-12-11）
+
+koon の見た目が変わる変更はない。
+
+- Effect `DeepWater` を `Shinkai`（深海）に改名した。`DeepWater`・`DeepWaterProps`・`DeepWaterPattern`・`.nf-deep-water` は非推奨の別名として残る。既定の `pattern` は `deep` から `melt` に変わった。koon は使っていない
+- `effectColorRoles` に `secondary-container`・`surface-container-low` を足した。追加だけ
+- サイトのヘッダーの検索ボタンの面（サイトだけの変更）
