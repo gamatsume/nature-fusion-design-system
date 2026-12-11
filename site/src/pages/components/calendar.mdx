@@ -140,7 +140,7 @@ const [month, setMonth] = useState(today);
 | `eventDisplay` | 見た目 |
 |---|---|
 | `dots`（既定） | 数字の下に点（数字の位置は予定のない日と同じ）。1件 = 1点、最大3点。色 = `tone`。凡例 = `legend` |
-| `count` | 数字を 0.3em 上げ、下に件数（`--nf-calendar-count-size` 0.5625rem = 既定の文字の大きさで 9px、間 `--nf-calendar-count-gap` 1px。`--nf-color-primary-fill`、選択中は丸の文字の色）。文字を大きくして丸に収まらないとき（Moss の 28px の丸では root の文字の大きさが約 17px から）、件数は点に変わる |
+| `count` | 数字を 0.3em 上げ、下に件数（`--nf-calendar-count-size` 0.6875rem = 既定の文字の大きさで 11px。丸の中の空きが上限で、Moss は約 9.4px。間 `--nf-calendar-count-gap` 1px。`--nf-color-primary-fill`、選択中は丸の文字の色）。文字を大きくして丸に収まらないとき（Moss の 28px の丸では root の文字の大きさが約 17px から）、件数は点に変わる |
 
 | `tone` | 用途 | 点の色 |
 |---|---|---|
@@ -219,7 +219,7 @@ const [month, setMonth] = useState(today);
 | 日の当たり判定 | 幅 = 列の幅、高さ = 丸と同じ。`pointer: coarse` は高さ `--nf-calendar-target-coarse`（44px） |
 | 月の送りのボタン | `--nf-size-control-s`。`pointer: coarse` では 44px |
 | 予定の点 | `--nf-calendar-dot-size`（5px）。位置 = 丸の下から 8%（選択中の日 = 11%、数字は 0.1em 上） |
-| 予定の件数 | 文字 `--nf-calendar-count-size`（0.5625rem。既定で 9px）、数字との間 `--nf-calendar-count-gap`（1px）。Typography の最小の段（`label-xs`）より小さい例外。件数は日の名前でも読み上げる |
+| 予定の件数 | 文字 `--nf-calendar-count-size`（0.6875rem。既定で 11px。丸の中の空きが上限で、Moss は約 9.4px）、数字との間 `--nf-calendar-count-gap`（1px）。Moss では Typography の最小の段（`label-xs`）より小さい例外。件数は日の名前でも読み上げる |
 
 ### Moss のダッシュボード
 
