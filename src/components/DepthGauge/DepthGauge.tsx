@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';
+import { breakpoints } from '../../tokens';
 import { cx } from '../_shared/cx';
 import '../_shared/shared.css';
 import './DepthGauge.css';
@@ -23,6 +24,8 @@ export interface DepthGaugeProps {
   className?: string;
 }
 
+const PC_QUERY = `(min-width: ${breakpoints.pc})`;
+
 /** The band the reader is in: its top has passed this share of the screen's height. */
 const READ_LINE = 0.4;
 /** Below pc, near the top (the surface: within this share of a screen) the gauge sinks out of the way. */
@@ -41,6 +44,15 @@ interface Position {
 /** Ocean only. Links to the page's DepthSections and the current depth. Not guaranteed in other Themes. */
 export function DepthGauge({ items, label = '深さ', floating = true, className }: DepthGaugeProps) {
   const [pos, setPos] = useState<Position>({ current: 0, depth: items[0]?.depth ?? 0, away: true });
+  // pc: the floating gauge is the vertical scale at the screen's right edge (declared off the grid below)
+  const [pc, setPc] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(PC_QUERY);
+    const sync = () => setPc(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
   const key = items.map((i) => `${i.id}:${i.depth}`).join(',');
   useEffect(() => {
     let frame = 0;
@@ -77,6 +89,9 @@ export function DepthGauge({ items, label = '深さ', floating = true, className
       aria-label={label}
       data-floating={floating || undefined}
       data-away={(floating && pos.away) || undefined}
+      // off the page's grid by design, only as the vertical scale at the screen's right edge (floating, pc): its marks and
+      // depths line up at their end (THEME_STRUCTURE.md 整列). In the flow and the band below pc it stays on the grid
+      data-nf-offgrid={floating && pc ? '' : undefined}
     >
       {/* the depth now: shown, not read (the current link carries aria-current) */}
       <p className="nf-depth-gauge__now" aria-hidden="true">

@@ -1,0 +1,5 @@
+/* Tone icons (ToneIcon): info drawn as the outline where the Theme sets --nf-icon-info-fill to 0 (Mist), so it differs
+   from the filled success icon by more than its inner shape. 1 (default) = filled like the other tones.
+   The circle's fill fades out, the cut details (line, dot) come back as lines (src/icons/Icon.tsx) */
+svg[data-tone-icon][data-icon='info'][data-filled] path[mask] { fill-opacity: var(--nf-icon-info-fill); }
+svg[data-tone-icon][data-icon='info'][data-filled] path[opacity] { opacity: calc(1 - var(--nf-icon-info-fill)); }

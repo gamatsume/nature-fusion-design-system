@@ -180,7 +180,7 @@ export const stageCode = `
 | `wordmark={…}` | 名前を大きく薄く底に沈める。下端と右端で切れる。読み上げない |
 | `wordmark`（`true`） | `logo` の文字を沈める |
 | `ambient="none"`（既定） | 動かない |
-| `ambient="bubbles"` | 輪郭だけの泡が3つ、右端をゆっくり上る（1周 = [`--nf-motion-ambient-duration`](/styles/motion#背景の動き)。Base 12s・Ocean 15s） |
+| `ambient="bubbles"` | 輪郭だけの泡が3つ（`ocean` は小さく薄い泡が5つ）、右端をゆっくり上る（1周 = [`--nf-motion-ambient-duration`](/styles/motion#背景の動き)。Base 12s・Ocean 15s） |
 
 泡は動きを減らす設定と、ページの動きを止める操作（`data-motion="paused"`）で止まる。止まった泡は上る途中の高さに残る。
 
@@ -212,6 +212,7 @@ export const stageCode = `
 | `wordmark` | `ReactNode \| boolean` | — | 底に沈める名前。`true` = `logo` の文字（[沈めた名前と泡](#沈めた名前と泡)）。`moss`・stage では使わない |
 | `ambient` | `'none' \| 'bubbles'` | `none` | ゆっくり動く背景の飾り。`moss`・stage では使わない |
 | `layout` | `'stack' \| 'stage'` | `stack` | `ocean` だけ。`stage` = 場面と帯（[stage](#stage)） |
+| `seabed` | `boolean` | `false` | `ocean` の `stack` だけ。下端に海底の地形の輪郭を引く（飾り。`aria-hidden`） |
 | `scene` | `ReactNode` | — | stage の場面に置く飾り（`aria-hidden`）。例：Utakata（`drive="rise"`・`fit="width"`） |
 | `effect` | `ReactNode` | — | stage のフッター全体に敷く Effect（`aria-hidden`）。例：[DeepWater](/effects/deep-water) |
 | `logoVisibility` | `'visible' \| 'hidden'` | `visible` | `hidden` = 見た目から隠す（読み上げに残す）。中にフォーカスがあるあいだは見せる。`standard`・`ocean` |

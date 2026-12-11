@@ -635,6 +635,9 @@
     },
     "card-plain-row-gap": {
       "$value": "{space.m}"
+    },
+    "menu-button": {
+      "$value": "{size.control-s}"
     }
   },
   "light": {

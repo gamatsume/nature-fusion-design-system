@@ -78,9 +78,11 @@
 .nf-header__menu-button,
 .nf-header__close {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--nf-space-component-s);
-  min-height: 48px; padding: 0 var(--nf-size-header-button-padding);
-  /* shape by Theme: corner-m (a rounded square: base 12 / ocean 16 / moss 6 / mist 4px) */
-  border: 1px solid var(--nf-color-outline); border-radius: var(--nf-shape-menu-button);
+  /* height by Theme: size.menu-button (48px; Moss = control-s 28px, the s Buttons in actions) */
+  position: relative; min-height: var(--nf-size-menu-button); padding: 0 var(--nf-size-header-button-padding);
+  /* shape by Theme: corner-m (a rounded square: base 12 / ocean 16 / moss 6 / mist 4px).
+     The line is line-surface wide: none where the Theme draws no outline (Mist) */
+  border: var(--nf-size-line-surface) solid var(--nf-color-outline); border-radius: var(--nf-shape-menu-button);
   flex-shrink: 0; white-space: nowrap;
   background: none; color: inherit; cursor: pointer;
   font: inherit;
@@ -90,6 +92,17 @@
   --nf-icon-weight: var(--nf-typescale-label-lg-weight);
   transition: background-color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
+/* a button lower than 48px (Moss): the hit area still reaches 48px high (48 × 48px for the square icon button).
+   The pseudo-element sits inside the border: the border width (line-surface) is added back. A label button wider than
+   48px reaches no further sideways (no overlap with the actions beside it) */
+.nf-header__menu-button,
+.nf-header__close { --_hit: calc(min(0px, (var(--nf-size-menu-button) - 48px) / 2) - var(--nf-size-line-surface)); }
+.nf-header__menu-button::before,
+.nf-header__close::before {
+  content: ''; position: absolute;
+  inset: var(--_hit) calc(-1 * var(--nf-size-line-surface));
+}
+:is(.nf-header__menu-button, .nf-header__close)[data-icon]::before { inset: var(--_hit); }
 @media (hover: hover) {
   .nf-header__menu-button:hover,
   .nf-header__close:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
@@ -106,8 +119,8 @@
 /* menuButton="icon": a square of the same height, the icon only, corners from shape.menu-button (menu and close buttons alike) */
 :is(.nf-header__menu-button, .nf-header__close)[data-icon] {
   box-sizing: border-box; padding: 0;
-  width: var(--nf-header-menu-button-icon-size);
-  min-height: var(--nf-header-menu-button-icon-size);
+  width: var(--nf-size-menu-button);
+  min-height: var(--nf-size-menu-button);
 }
 
 /* menuButtonVariant: plain = no line or fill (the state layer above only); tonal = a light fill, the state layer on top */
@@ -123,7 +136,27 @@
 }
 /* plain + icon: the icon's edge on the content edge (the 48px target reaches past it) */
 :is(.nf-header__menu-button, .nf-header__close)[data-icon][data-look='plain']:not([data-spot]) {
-  margin-inline-end: calc((var(--nf-size-icon-l) - var(--nf-header-menu-button-icon-size)) / 2);
+  margin-inline-end: calc((var(--nf-size-icon-l) - var(--nf-size-menu-button)) / 2);
+}
+
+/* a narrow box (about 320; under 21.5rem = 344px): the menu and close buttons show the icon only, so the logo keeps its room
+   (an ellipsis on the logo is the last resort). The label stays in the button, visually hidden: it still names it.
+   Mist has its own (below tablet, Header.mist.css) */
+.nf-header, .nf-header__menu { container: nf-header / inline-size; }
+@container nf-header (width < 21.5rem) {
+  :is(.nf-header, .nf-header__menu):not([data-variant='mist']) .nf-header__menu-button:not([data-icon]) {
+    width: var(--nf-size-menu-button); min-width: 0; padding: 0; justify-content: center;
+  }
+  :is(.nf-header, .nf-header__menu):not([data-variant='mist']) .nf-header__menu-button:not([data-icon])::before { inset: var(--_hit); }
+  :is(.nf-header, .nf-header__menu):not([data-variant='mist']) .nf-header__menu-button:not([data-icon]):is([data-look='plain'], [data-look='tonal']) > svg {
+    width: var(--nf-size-icon-l); height: var(--nf-size-icon-l);
+  }
+  :is(.nf-header, .nf-header__menu):not([data-variant='mist']) .nf-header__menu-button:not([data-icon])[data-look='plain']:not([data-spot]) {
+    margin-inline-end: calc((var(--nf-size-icon-l) - var(--nf-size-menu-button)) / 2);
+  }
+  :is(.nf-header, .nf-header__menu):not([data-variant='mist']) .nf-header__menu-button:not([data-icon]) > .nf-header__menu-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
 }
 
 @media (min-width: 1024px) {

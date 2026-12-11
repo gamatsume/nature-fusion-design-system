@@ -219,8 +219,8 @@ Ocean で `variant="standard"` = Base の作り。
 
 | `menuButton` | 見た目 | 名前（読み上げ） |
 |---|---|---|
-| `label` | アイコン＋`menuLabel`。角 = `--nf-shape-menu-button` | 表示の文字 |
-| `icon` | アイコンだけの正方形（`--nf-header-menu-button-icon-size` = 48 × 48px）。角 = `--nf-shape-menu-button`（Base 12px・Ocean 16px・Moss 6px・Mist 4px） | `aria-label` = `menuLabel` |
+| `label` | アイコン＋`menuLabel`。高さ = `--nf-size-menu-button`、角 = `--nf-shape-menu-button`。幅が 344px 未満の箱ではアイコンだけ（`menuLabel` は見えなくして残す） | 表示の文字 |
+| `icon` | アイコンだけの正方形（`--nf-size-menu-button` = 48 × 48px。Moss 28 × 28px）。角 = `--nf-shape-menu-button`（Base 12px・Ocean 16px・Moss 6px・Mist 4px） | `aria-label` = `menuLabel` |
 
 `icon` の閉じるボタン = メニューボタンと同じ形に CloseIcon。名前 = `closeLabel`（ドロワー・全画面のメニュー）。
 
@@ -255,7 +255,7 @@ Ocean で `variant="standard"` = Base の作り。
 | `plain` | 線も塗りもない | `outlined` と同じ |
 | `tonal` | 文字の色を 8% 敷く | hover 16%・押した 20%（敷いた 8% を含む） |
 
-`icon` と `plain`・`tonal` を組むと、アイコンは単独の大きさ（`--nf-size-icon-l` = Base 24px・Moss 20px）になる。押せる範囲は 48 × 48px のまま。
+`icon` と `plain`・`tonal` を組むと、アイコンは単独の大きさ（`--nf-size-icon-l` = Base 24px・Moss 20px）になる。押せる範囲は 48 × 48px のまま（Moss の 28px のボタンも同じ）。
 
 `plain` の `icon` はアイコンの端を内容の端にそろえる。押せる範囲はその外にはみ出す。
 
@@ -292,8 +292,9 @@ Ocean で `variant="standard"` = Base の作り。
 | SP・tablet（〜1023px） | メニューボタン → 右端のドロワー（Dialog） |
 | pc（1024px〜） | 横並び。ロゴ・ナビ・操作が1行に入らなければ、メニューボタン → ドロワー |
 | `menu="always"` | 全画面のメニュー（Dialog）。閉じるボタン = 開いたときのメニューボタンと同じ位置・同じ最小幅（`--nf-header-menu-button-min-width`） |
-| 高さ | バー = `--nf-header-height`（64px）、リンク・メニューボタン 48px |
-| メニューボタンの形 | `--nf-shape-menu-button` = `corner-m` の角丸の四角（閉じるボタンも同じ）。Base 12px・Ocean 16px・Moss 6px・Mist 4px |
+| 高さ | バー = `--nf-header-height`（64px）、リンク 48px、メニューボタン `--nf-size-menu-button`（48px。Moss 28px = actions の s のボタンと同じ。押せる範囲は 48 × 48px） |
+| 幅 | ヘッダーは親の幅に合わせる（ヘッダー全体が inline-size のコンテナ）。幅が 344px 未満の箱では、メニュー・閉じるボタンがアイコンだけになる（`mist` は画面の幅 768px 未満から） |
+| メニューボタンの形 | `--nf-shape-menu-button` = `corner-m` の角丸の四角（閉じるボタンも同じ）。Base 12px・Ocean 16px・Moss 6px・Mist 4px。枠の太さ = `--nf-size-line-surface`（Mist は 0 で枠なし） |
 | 固定 | `position: sticky`。ルートに `scroll-padding-top` = `--nf-header-height` + `--nf-space-component-m` |
 
 | 動き | Motion |
@@ -371,7 +372,7 @@ Ocean で `variant="standard"` = Base の作り。
 | メニューボタン | `aria-expanded`・`aria-haspopup="dialog"`。`menuButton="icon"` = `aria-label`（`menuLabel`・`closeLabel`）、アイコンは `aria-hidden` | 4.1.2 |
 | 固定 | ルートに `scroll-padding-top`（バーの高さ + 余白） | 2.4.11 |
 | `ocean` の隠れたバー | フォーカスが中に入ると出る | 2.4.7・2.4.11 |
-| 大きさ | リンク・メニューボタン・閉じるボタン 48px 以上（`icon` = 48 × 48px）。スキップリンク 44px。`pointer: coarse` はロゴのリンクの高さ 44px | 2.5.8 |
+| 大きさ | リンク・メニューボタン・閉じるボタンの押せる範囲 48px 以上（`icon` = 48 × 48px。Moss の 28px のボタンも、押せる範囲は 48 × 48px）。スキップリンク 44px。`pointer: coarse` はロゴのリンクの高さ 44px | 2.5.8 |
 | フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
 
 | 使う側 | 定義 |

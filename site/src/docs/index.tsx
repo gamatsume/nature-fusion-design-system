@@ -883,6 +883,7 @@ const componentSizeUse: Record<string, string> = {
   'header-gap': 'Header のロゴ・ナビ・操作の間',
   'header-actions-gap': 'Header の操作どうしの間',
   'header-button-padding': 'Header のメニュー・閉じるボタンの横の内側',
+  'menu-button': 'Header のメニュー・閉じるボタンの高さ（アイコンだけのときは正方形）。押せる範囲は 48 × 48px のまま（Moss = `control-s` 28px：actions の s のボタンと同じ）',
   'footer-link-column-min': 'Footer のリンク列の最小幅（768px 以上。0 = なし。Mist = 96px）',
   'effect-glow': 'Effect：ポインター周りの光の半径',
   'effect-afterglow': 'Effect：残光の半径',
@@ -955,7 +956,7 @@ const componentTokenUse: Record<string, string> = {
   'date-grid-ring-width': 'Date Grid の記録のない日の点線の輪の線幅（アイコンの線 regular と同値）',
   'calendar-target-coarse': 'Calendar の日の当たり判定の高さ・月の送りのボタンの大きさ（`pointer: coarse`）',
   'calendar-dot-size': 'Calendar の予定の点の直径',
-  'calendar-count-size': 'Calendar の予定の件数の文字の大きさ（`eventDisplay="count"`。Moss の 28px の丸に数字と収める）',
+  'calendar-count-size': 'Calendar の予定の件数の文字の大きさ（`eventDisplay="count"`。最小の文字の段。丸に収まらないときは点）',
   'calendar-count-gap': 'Calendar の日の数字と件数の間',
   'table-row-header-min-width': 'Table の行見出しの最小幅',
   'switch-travel': 'Switch のつまみの移動距離。溝の幅 = `size-icon-l` + travel',
@@ -973,6 +974,9 @@ const componentTokenUse: Record<string, string> = {
   'sheet-sink-easing': 'Sheet の段の切り替え（半分へ）の緩急。Ocean だけ。ほかの Theme は `surface`',
   'sheet-rise-easing': 'Sheet の段の切り替え（全体へ）の緩急。Ocean だけ。ほかの Theme は `surface`',
   'anchor-nav-width': 'Anchor Nav の縦の目次の幅（pc）',
+  'footer-scene-min': 'Footer（ocean・stage）の場面の高さの下限 = 帯の内容の幅 × この割合（768px 以上）',
+  'footer-scene-max': 'Footer（ocean・stage）の場面の高さの上限 = 帯の内容の幅 × この割合（768px 以上）。間は、場面と帯で1画面',
+  'footer-scene-compact': 'Footer（ocean・stage）の場面の高さ = 帯の内容の幅 × この割合（768px 未満）',
 };
 
 /** Component tokens (--nf-<component>-*): sample, token, use, value, source. */

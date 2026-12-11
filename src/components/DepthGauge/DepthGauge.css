@@ -2,7 +2,8 @@
  * DepthGauge (Ocean): links to the bands of the page and the depth now.
  * In the flow and below pc: one row of links (the name over the depth, a mark above each). floating below pc: fixed to the
  * bottom edge; it sinks away at the surface and past the last band (DepthGauge.tsx), and comes back on focus.
- * floating from pc: fixed to the right edge, vertical; the depth now on top, the names of other bands shown on hover / focus.
+ * floating from pc: fixed to the right edge, vertical; the depth now on top, the current band's name always (small), the names
+ * of other bands shown on hover / focus.
  */
 .nf-depth-gauge {
   font-family: var(--nf-font-family-base);
@@ -99,6 +100,14 @@
     border-radius: var(--nf-shape-corner-full);
     background: color-mix(in srgb, var(--nf-color-surface-fill), var(--nf-color-scrim) 40%);
     white-space: nowrap;
+  }
+  /* the current band: its name, small, always shown in place of its depth (no hole in the list; shown without hover,
+     e.g. a tablet held sideways). No ground: it is not the hover label */
+  .nf-depth-gauge[data-floating] .nf-depth-gauge__link[aria-current] .nf-depth-gauge__label {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none;
+    padding: 0; background: none;
+    font-size: var(--nf-typescale-label-xs-size);
+    line-height: var(--nf-typescale-label-xs-line-height);
   }
 }
 @media (min-width: 1024px) and (hover: hover) {

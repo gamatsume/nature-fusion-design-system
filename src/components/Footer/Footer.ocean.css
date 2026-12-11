@@ -36,13 +36,45 @@
   overflow: hidden;
   mask-image: linear-gradient(to bottom, transparent, #000 var(--nf-space-xs));
 }
+/* the bubbles here: five, small and faint (a ring with a small lit spot, no gray fill), so a still moment shows a few
+   bubbles, not one gray ball (Footer.css draws three larger ones) */
+.nf-footer-ocean .nf-footer__bubbles > span {
+  border-color: color-mix(in srgb, var(--nf-color-on-surface-variant) 40%, transparent);
+  background: radial-gradient(circle at 32% 30%, color-mix(in srgb, currentColor 30%, transparent), transparent 30%);
+}
+.nf-footer-ocean .nf-footer__bubbles > span:nth-child(1) { inset-inline-end: 12%; bottom: 14%; width: var(--nf-space-2xs); height: var(--nf-space-2xs); }
+.nf-footer-ocean .nf-footer__bubbles > span:nth-child(2) { inset-inline-end: 50%; bottom: 40%; width: var(--nf-space-3xs); height: var(--nf-space-3xs); }
+.nf-footer-ocean .nf-footer__bubbles > span:nth-child(3) { inset-inline-end: 28%; bottom: 70%; width: var(--nf-space-4xs); height: var(--nf-space-4xs); }
+.nf-footer-ocean .nf-footer__bubbles > span:nth-child(4) { inset-inline-end: 66%; bottom: 22%; width: var(--nf-space-4xs); height: var(--nf-space-4xs); }
+.nf-footer-ocean .nf-footer__bubbles > span:nth-child(5) { inset-inline-end: 38%; bottom: 55%; width: var(--nf-space-3xs); height: var(--nf-space-3xs); }
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-motion='paused'])) .nf-footer-ocean .nf-footer__bubbles > span:nth-child(n) { bottom: 0; }
+  :where(:root:not([data-motion='paused'])) .nf-footer-ocean .nf-footer__bubbles > span:nth-child(4) {
+    animation-duration: calc(var(--nf-motion-ambient-duration) * 1.1); animation-delay: calc(var(--nf-motion-ambient-duration) * -0.7);
+  }
+  :where(:root:not([data-motion='paused'])) .nf-footer-ocean .nf-footer__bubbles > span:nth-child(5) {
+    animation-duration: calc(var(--nf-motion-ambient-duration) * 0.95); animation-delay: calc(var(--nf-motion-ambient-duration) * -0.1);
+  }
+}
 .nf-footer-ocean__base:has(.nf-footer__bubbles) .nf-footer-ocean__copyright { padding-inline-end: calc(var(--nf-space-l) + var(--nf-space-component-m)); }
-/* from 1280px: the logo and the links on one row (the links at the end); below, as SP: the links under the logo */
+/* from 1280px (breakpoint wide, as NavRail): the logo and the links on one row (the links at the end); below, as SP: the links under the logo.
+   The widths here are the breakpoints written as in Footer.css and Header.css: min-width 768px / 1024px / 1280px, max-width 767px */
 @media (min-width: 1280px) {
   .nf-footer-ocean__inner { grid-template-columns: max-content minmax(0, 1fr); align-items: center; column-gap: var(--nf-space-s); }
   .nf-footer-ocean__links { justify-content: flex-end; }
   .nf-footer-ocean__base { grid-column: 1 / -1; }
 }
+/* seabed (layout stack): the terrain's outline along the bottom edge, behind the rows (they paint over it: positioned,
+   later in the order). The ground under the line is the deepest water; the line is the outline color */
+.nf-footer-ocean__seabed {
+  position: absolute; inset-inline: 0; bottom: 0; z-index: 0;
+  display: block; width: 100%; height: var(--nf-space-l);
+  pointer-events: none;
+}
+.nf-footer-ocean__seabed-ground { fill: color-mix(in srgb, var(--nf-color-surface-fill), var(--nf-color-scrim) 88%); }
+.nf-footer-ocean__seabed-line { fill: none; stroke: var(--nf-color-outline-variant); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.nf-footer-ocean[data-seabed] .nf-footer-ocean__inner { position: relative; }
+.nf-footer-ocean[data-seabed]:not([data-wordmark]) .nf-footer-ocean__inner { padding-bottom: calc(var(--nf-space-s) + var(--nf-space-l) / 2); }
 /* wordmark: room under the rows for the part of the name that shows (Footer.css) */
 .nf-footer-ocean[data-wordmark] .nf-footer-ocean__inner { padding-bottom: calc(var(--nf-space-s) + var(--_wordmark-size) * 0.6); }
 /* pc, with a floating DepthGauge on the page: the links end on the bands' line (DepthSection gauge-room) */
@@ -56,18 +88,15 @@
 .nf-footer-ocean[data-layout='stage'] {
   overflow: clip;
   container-type: inline-size;
-  /* the scene's height as shares of the band's content width: from 768px least 2.4 and most 3.6 × the size of the scene's
-     words at full width (Into the deep: 0.149 of the width); below 768px a fixed share. Unitless shares, so not in tokens/component */
-  --_scene-min: 0.36;
-  --_scene-max: 0.54;
-  --_scene-compact: 0.96;
+  /* the scene's height as shares of the band's content width (tokens/component/footer.json): from 768px between
+     footer-scene-min and -max (2.4 and 3.6 × the scene's words at full width); below 768px footer-scene-compact */
   --nf-footer-band: calc(var(--nf-space-4xl) * 2);
   --nf-footer-content: min(100cqi - var(--nf-grid-margin) * 2, var(--nf-grid-max-width));
   /* from 768px: scene + band = one screen when the page ends, bounded by shares of the content width */
   --nf-footer-scene-height: clamp(
-    calc(var(--nf-footer-content) * var(--_scene-min)),
+    calc(var(--nf-footer-content) * var(--nf-footer-scene-min)),
     calc(100svh - var(--nf-footer-band) - var(--nf-space-m)),
-    calc(var(--nf-footer-content) * var(--_scene-max))
+    calc(var(--nf-footer-content) * var(--nf-footer-scene-max))
   );
   /* the water without the Effect (or until it draws): deep navy at the top, near black below (DeepWater's fallback) */
   background: linear-gradient(
@@ -77,7 +106,7 @@
   );
 }
 @media (max-width: 767px) {
-  .nf-footer-ocean[data-layout='stage'] { --nf-footer-scene-height: calc(var(--nf-footer-content) * var(--_scene-compact)); }
+  .nf-footer-ocean[data-layout='stage'] { --nf-footer-scene-height: calc(var(--nf-footer-content) * var(--nf-footer-scene-compact)); }
   /* the last row sits low in the water: the scrim sinks the light motes behind it (label-sm 4.5:1 on every pixel) */
   .nf-footer-ocean[data-layout='stage']::after {
     content: ''; position: absolute; z-index: 1; inset-inline: 0; bottom: 0;

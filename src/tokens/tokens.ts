@@ -722,7 +722,8 @@ export const tokens = {
   "icon": {
     "weight": 400,
     "line-cap": "round",
-    "line-join": "round"
+    "line-join": "round",
+    "info-fill": "1"
   },
   "layer": {
     "sticky": 40,
@@ -901,6 +902,7 @@ export const tokens = {
     "header-gap": "16px",
     "header-actions-gap": "8px",
     "header-button-padding": "16px",
+    "menu-button": "48px",
     "footer-link-column-min": "0px",
     "card-padding": "24px",
     "banner-stack-gap": "0px",
@@ -1112,7 +1114,7 @@ export const tokens = {
   "calendar": {
     "target-coarse": "44px",
     "dot-size": "5px",
-    "count-size": "0.5625rem",
+    "count-size": "0.6875rem",
     "count-gap": "1px"
   },
   "date-grid": {
@@ -1130,6 +1132,11 @@ export const tokens = {
     "edge": "32px",
     "width-s": "400px",
     "width-l": "800px"
+  },
+  "footer": {
+    "scene-min": "0.36",
+    "scene-max": "0.54",
+    "scene-compact": "0.96"
   },
   "header": {
     "height": "64px",
@@ -1512,6 +1519,9 @@ export const themeTokens = {
         "pc": "104px",
         "wide": "104px"
       }
+    },
+    "icon": {
+      "info-fill": "0"
     },
     "material": {
       "opacity": {
@@ -2065,6 +2075,7 @@ export const themeTokens = {
       "header-gap": "12px",
       "header-actions-gap": "6px",
       "header-button-padding": "12px",
+      "menu-button": "28px",
       "card-padding": "16px"
     },
     "space": {
@@ -2614,7 +2625,8 @@ export const vars = {
   "icon": {
     "weight": "var(--nf-icon-weight)",
     "line-cap": "var(--nf-icon-line-cap)",
-    "line-join": "var(--nf-icon-line-join)"
+    "line-join": "var(--nf-icon-line-join)",
+    "info-fill": "var(--nf-icon-info-fill)"
   },
   "layer": {
     "sticky": "var(--nf-layer-sticky)",
@@ -2741,6 +2753,7 @@ export const vars = {
     "header-gap": "var(--nf-size-header-gap)",
     "header-actions-gap": "var(--nf-size-header-actions-gap)",
     "header-button-padding": "var(--nf-size-header-button-padding)",
+    "menu-button": "var(--nf-size-menu-button)",
     "footer-link-column-min": "var(--nf-size-footer-link-column-min)",
     "card-padding": "var(--nf-size-card-padding)",
     "banner-stack-gap": "var(--nf-size-banner-stack-gap)",
@@ -2885,6 +2898,11 @@ export const vars = {
     "edge": "var(--nf-dialog-edge)",
     "width-s": "var(--nf-dialog-width-s)",
     "width-l": "var(--nf-dialog-width-l)"
+  },
+  "footer": {
+    "scene-min": "var(--nf-footer-scene-min)",
+    "scene-max": "var(--nf-footer-scene-max)",
+    "scene-compact": "var(--nf-footer-scene-compact)"
   },
   "header": {
     "height": "var(--nf-header-height)",

@@ -107,6 +107,13 @@ void main(){
           + bokeh(px, 46.0 * uDpr, 0.08, 1.2, 0.3, 11.0, 0.3, t)
           + bokeh(px, 170.0 * uDpr, 0.03, 6.0, 0.18, 29.0, 0.0, t) * 0.25;
 
+  // --- a tall (portrait, SP) field: the band's text runs far up it, so the beam and the motes fade from the band down
+  // (no lit pixel in the text boxes); 0 on a wide field (unchanged)
+  float tall = 1.0 - smoothstep(0.8, 1.2, uRes.x / uRes.y);
+  float band = tall * smoothstep(0.35, 0.6, uv.y);
+  shaft *= 1.0 - 0.6 * band;
+  m *= 1.0 - 0.85 * band;
+
   vec3 col = base + glow * 0.5 + beamTone * shaft * 0.12;
   col += uWarm * m * (0.18 + 0.9 * (shaft + glint * 2.0));
 
@@ -114,7 +121,8 @@ void main(){
   col *= mix(0.3, 1.0, uRise);
   // top edge: blends from the page's ground. Bottom: sunk a little under the band's text
   col = mix(uPage, col, smoothstep(0.0, 0.14, uv.y));
-  col *= 1.0 - 0.35 * smoothstep(0.55, 1.0, uv.y);
+  // (tall field: sunk more, from higher up)
+  col *= 1.0 - (0.35 + 0.15 * tall) * smoothstep(0.55 - 0.15 * tall, 1.0, uv.y);
   // film grain
   col += (hash21(px + fract(t * 7.0) * 113.0) - 0.5) * 0.03;
   o = vec4(col, 1.0);

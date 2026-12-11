@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Card } from './Card';
+import waterPhoto from '../../../site/src/assets/images/footer/water.webp';
+import whalePhoto from '../../../site/src/assets/images/home/h03-ocean-1456.webp';
 import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
 /** Demo picture: the 160×90 wave fills the slot; a plain w×h block (Stress) keeps its shape. */
@@ -82,3 +84,26 @@ export const PlainGrid: Story = {
   ),
 };
 export const PlainGridWithoutMedia: Story = { ...PlainGrid, args: { variant: 'plain', media: undefined } };
+
+/** Plain cards over photos (hover: the 12% state layer on the picture; check it on light and dark photos). */
+const photos = [whalePhoto, waterPhoto];
+export const PlainPhotoGrid: Story = {
+  ...PlainGrid,
+  render: (args) => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))',
+        columnGap: 'var(--nf-space-xs)',
+        rowGap: 'var(--nf-size-card-plain-row-gap)',
+        width: 'min(960px, 90vw)',
+      }}
+    >
+      {items.map((it, i) => (
+        <Card key={it.title} {...args} title={it.title} meta={it.meta} href={`#photo-${i + 1}`} media={<img src={photos[i % photos.length]} alt="" />}>
+          <p>{it.text}</p>
+        </Card>
+      ))}
+    </div>
+  ),
+};
