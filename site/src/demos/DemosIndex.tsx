@@ -5,7 +5,6 @@ import { motionAllowed } from '@nf/motion';
 import { PageHeader } from '../docs';
 import { demos, type DemoEntry } from './list';
 import { demoStartMode } from './DemoLoading';
-import { principleLinks } from '../nav';
 import { INDEX_PATH, demoFocus, demoSlugOf, onLeaveDemos, pathOf } from './demoFocus';
 import './demosIndex.css';
 
@@ -301,20 +300,6 @@ export function DemosIndex() {
   return (
     <>
       <PageHeader title="Demos" lead="Theme ごとのサイト・ダッシュボードのサンプル。" />
-      {/* field principles: same block as the .mdx pages (h2「原則」+ list) */}
-      <div className="doc-heading-row" data-level="h2">
-        <h2 id="原則" className="doc-heading">
-          原則
-        </h2>
-      </div>
-      <ul>
-        <li>
-          デモは1つの Theme の<RouterLink to={principleLinks[1]}>情景</RouterLink>を1つのサイトで通して見せる。
-        </li>
-        <li>
-          部品と Effect はライブラリのものを<RouterLink to={principleLinks[2]}>同じ名前</RouterLink>のまま使う。デモの CSS に許すのは装飾とレイアウトの例外だけ。
-        </li>
-      </ul>
       <ul className="demo-index">
         {demos.map((d) => (
           <li key={d.slug}>

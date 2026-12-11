@@ -1,3 +1,4 @@
+import { Badge } from '@nf/components/Badge';
 import { Button } from '@nf/components/Button';
 import { Link } from '@nf/components/Link';
 import { DemoImage } from '../DemoImage';
@@ -42,7 +43,7 @@ const papers = [
 export function ResearchPage() {
   return (
     <>
-      <PageIntro label="Research" title="聴いて、見分けて、追いかける。" lead="三つの研究で、鯨の暮らしと海の変化を記録しています。" />
+      <PageIntro label="Research" title={<>聴いて、見分けて、<span className="ws-nobr">追いかける。</span></>} lead="三つの研究で、鯨の暮らしと海の変化を記録しています。" />
 
       {research.map((r, i) => (
         <Band
@@ -93,7 +94,7 @@ function ResearchFoot() {
               <li key={p.title}>
                 <p className="demo-news__meta">
                   <time>{p.date}</time>
-                  <span className="demo-tag">{p.kind}</span>
+                  <Badge>{p.kind}</Badge>
                 </p>
                 <p className="ws-papers__title">{p.title}</p>
               </li>

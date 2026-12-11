@@ -10,11 +10,13 @@
   font-size: var(--nf-typescale-title-md-size); line-height: var(--nf-typescale-title-md-line-height); font-weight: var(--nf-font-weight-bold);
   letter-spacing: var(--nf-letter-spacing-wide);
 }
-.hd-logo__mark { width: var(--nf-size-icon-m); height: var(--nf-size-icon-m); fill: var(--nf-color-primary-fill); }
+.hd-logo__mark { flex-shrink: 0; width: var(--nf-size-icon-m); height: var(--nf-size-icon-m); fill: var(--nf-color-primary-fill); }
 .hd-logo__en {
   color: var(--nf-color-on-surface-variant);
   font-size: var(--nf-typescale-label-sm-size); font-weight: var(--nf-font-weight-medium); letter-spacing: var(--nf-letter-spacing-widest);
 }
+/* below 360px the Latin name has no room (it was cut): the Japanese name stays */
+@media (max-width: 359px) { .hd-logo__en { display: none; } }
 .hd-logo:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; border-radius: var(--nf-shape-corner-xs); }
 @media (max-width: 767px) { .hd-mode__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 
@@ -23,25 +25,26 @@
   box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end;
   min-height: calc(100svh - var(--nf-header-height)); padding-block: var(--nf-space-l);
 }
-/* a wash of the ground over the image, on the text side */
+/* a wash of the ground over the image, on the text side: the ground itself under the text column (the shelf's band
+   does not run under the lead), clearing before the bowl */
 .hd-hero .nf-hero__background::after {
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(
     to right,
-    color-mix(in srgb, var(--nf-color-surface-fill) 90%, transparent) 0%,
-    color-mix(in srgb, var(--nf-color-surface-fill) 70%, transparent) 44%,
+    var(--nf-color-surface-fill) 0%,
+    var(--nf-color-surface-fill) 48%,
     transparent 62%
   );
 }
 .hd-hero__image { position: absolute; inset: 0; }
 /* below pc: the picture stands in the upper part, unwashed; the text sits under it on the ground */
 @media (max-width: 1023px) {
-  .hd-hero.nf-hero { --hd-hero-media: 44svh; padding-block-start: calc(var(--hd-hero-media) - var(--nf-space-m)); }
+  /* the text from under the picture (below the shelf's band and the caption at its bottom-right) */
+  .hd-hero.nf-hero { --hd-hero-media: 44svh; padding-block-start: calc(var(--hd-hero-media) + var(--nf-space-s)); }
   .hd-hero .nf-hero__background::after { content: none; }
-  .hd-hero .hd-hero__image {
-    inset: 0 0 auto; height: var(--hd-hero-media);
-    mask-image: linear-gradient(to bottom, #000 82%, transparent);
-  }
+  .hd-hero .hd-hero__image { inset: 0 0 auto; height: var(--hd-hero-media); }
+  /* the picture fades out at its foot; the caption stays */
+  .hd-hero .hd-hero__image svg { mask-image: linear-gradient(to bottom, #000 82%, transparent); }
 }
 @media (min-width: 768px) and (max-width: 1023px) { .hd-hero.nf-hero { --hd-hero-media: 50svh; } }
 /* below pc: closer to the bowl and the flower (the right third of the shelf) */
@@ -69,6 +72,13 @@
   .hd-toc { margin-block-start: calc(var(--nf-space-xl) - var(--nf-space-component-s)); }
 }
 .hd-sections .nf-section { scroll-margin-top: var(--nf-space-component-m); }
+/* below 375px: the six chapters in one row without scrolling (the last was cut in the fade, with no hint of more):
+   the words alone (no padding, no 44px minimum width: the targets 44px high, at least 32px wide, 8px apart), 8px
+   between them, the first word on the column line */
+@media (max-width: 374px) {
+  .hd-toc .nf-anchor-nav__list { gap: var(--nf-space-component-s); padding-inline: var(--nf-grid-margin) 0; }
+  .hd-toc.nf-anchor-nav[data-orientation] .nf-anchor-nav__link { min-width: 0; padding-inline: 0; }
+}
 /* sp: the space between sections one step smaller */
 @media (max-width: 767px) {
   .hd-sections .nf-section { padding-block: var(--nf-space-l); }
@@ -78,9 +88,8 @@
 .hidamari p { word-break: auto-phrase; text-wrap: pretty; }
 
 /* ---------- 01 observation ---------- */
-.hd-observe { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--nf-space-s) var(--nf-space-xs); }
-@media (min-width: 768px) { .hd-observe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1280px) { .hd-observe { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* the page grid (nf-grid): 1 / 2 / 4 a row */
+.hd-observe { list-style: none; margin: 0; padding: 0; }
 .hd-observe__item { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: var(--nf-space-component-m); }
 .hd-observe__seen { align-self: start; }
 .hd-observe__chain { align-self: end; }
@@ -105,14 +114,14 @@
 
 /* ---------- 02 words (Style) ---------- */
 .hd-words { display: grid; gap: var(--nf-space-l); }
-.hd-block { display: grid; gap: var(--nf-space-s); scroll-margin-top: var(--nf-space-component-m); }
-@media (min-width: 1024px) { .hd-block { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--nf-space-m); } }
+/* the page grid (nf-grid): the title in 4 columns, the sample in 8 from pc */
+.hd-block { scroll-margin-top: var(--nf-space-component-m); }
 .hd-block__title { width: fit-content; margin: 0; font-size: var(--nf-typescale-title-lg-size); line-height: var(--nf-typescale-title-lg-line-height); font-weight: var(--nf-font-weight-bold); }
 .hd-block__lead { margin-block-start: var(--nf-space-component-s); color: var(--nf-color-on-surface-variant); max-width: 22em; }
 
 /* color */
-.hd-swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nf-space-component-m); }
-@media (min-width: 768px) { .hd-swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* the page grid (nf-grid): 2 / 4 a row */
+.hd-swatches { list-style: none; margin: 0; padding: 0; }
 .hd-swatch {
   display: grid; align-content: space-between; gap: var(--nf-space-component-l); min-height: calc(var(--nf-size-control-m) * 2.5);
   padding: var(--nf-space-component-m); border-radius: var(--nf-shape-corner-s);
@@ -218,16 +227,13 @@
 .hd-effect__name span { margin-inline-start: var(--nf-space-component-s); color: var(--nf-color-on-surface-variant); font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-font-weight-regular); }
 
 /* ---------- 04 parts ---------- */
-.hd-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--nf-space-component-l); }
-@media (min-width: 768px) { .hd-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1280px) { .hd-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* the page grid (nf-grid): 1 / 2 / 3 a row (Part: partSpan) */
+.hd-parts { list-style: none; margin: 0; padding: 0; }
 .hd-part {
   display: grid; grid-template-rows: auto 1fr; gap: var(--nf-space-component-l); min-width: 0;
   padding: var(--nf-space-component-xl); border-radius: var(--nf-shape-corner-m);
   border: 1px solid var(--nf-color-outline-variant); background: var(--nf-color-surface-fill);
 }
-@media (min-width: 768px) { .hd-part[data-wide] { grid-column: span 2; } }
-@media (min-width: 1280px) { .hd-part[data-wide] { grid-column: auto; } .hd-part[data-wide]:last-child { grid-column: 1 / -1; } }
 .hd-part__name { margin: 0; font-size: var(--nf-typescale-label-lg-size); line-height: var(--nf-typescale-label-lg-line-height); font-weight: var(--nf-font-weight-bold); letter-spacing: var(--nf-letter-spacing-wide); }
 .hd-part__body { display: grid; align-content: start; justify-items: start; gap: var(--nf-space-component-m); min-width: 0; }
 .hd-part[data-wide] .hd-part__body { justify-items: stretch; }
@@ -237,6 +243,8 @@
 
 /* ---------- 05 themes: the same card in each theme (Ocean = a dark island in the page) ---------- */
 .hd-themes { margin-top: var(--nf-space-component-s); }
+/* the sample's frame from the tabs' words to the column's end (the panel's inset on the right taken back) */
+.hd-themes .hd-theme { margin-inline-end: calc(-1 * var(--nf-space-component-l)); }
 .hd-theme {
   display: grid; gap: var(--nf-space-s); padding: var(--nf-space-m);
   border-radius: var(--nf-shape-corner-l);
@@ -259,8 +267,8 @@
 .hd-theme__title { font-size: var(--nf-typescale-title-md-size); font-weight: var(--nf-font-weight-bold); }
 
 /* ---------- 06 demos ---------- */
-.hd-demos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--nf-space-component-l); }
-@media (min-width: 768px) { .hd-demos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* the page grid (nf-grid): 1 / 2 / 3 a row */
+.hd-demos { list-style: none; margin: 0; padding: 0; }
 .hd-demos > li { display: grid; }
 .hd-demo__ground {
   display: grid; place-items: center; height: 100%;

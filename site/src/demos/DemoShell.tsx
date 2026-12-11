@@ -6,7 +6,7 @@ import { Button } from '@nf/components/Button';
 import { TextField } from '@nf/components/TextField';
 import { MotionPauseToggle } from '@nf/components/MotionPreference';
 import { anchorTarget, useAnchorLanding } from '@nf/motion';
-import { ChevronLeftIcon } from '@nf/icons';
+import { ChevronLeftIcon, PauseIcon, PlayIcon } from '@nf/icons';
 import type { Mode, ThemeName } from '@nf/tokens';
 import { SwitchWithoutTransition } from '../Appearance';
 import { demoArrived, demoLeft } from './demoFocus';
@@ -92,7 +92,7 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
     let last = window.scrollY;
     // controls near the bottom-right corner: the link steps aside while one is under it
     const AVOID = '.ws-listen__player, .nf-carousel__controls, .kikyo-process__pos, .nf-section-heading__actions, .nf-panel__actions, .nf-pager, .ws-support__actions, .kikyo-letter__form, .ws-letter__form, .ws-tour__body .nf-button';
-    const CONTROLS = '.demo :is(a[href], button, input, select, textarea, label, [role="combobox"], [role="tab"], [role="checkbox"], [role="radio"], .nf-field):not(.demo-back *, .nf-header *)';
+    const CONTROLS = '.demo :is(a[href], button, input, select, textarea, label, [role="combobox"], [role="tab"], [role="checkbox"], [role="radio"], .nf-field):not(.demo-back *, .demo-bar *, .nf-header *)';
     const overlapsControl = () => {
       // resting place of the link (offset* ignores the slide-away transform)
       const el = document.querySelector<HTMLElement>('.demo-back');
@@ -136,14 +136,15 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
       <SwitchWithoutTransition mode={mode ?? 'system'} theme={theme} />
       <NatureTheme theme={theme} mode={mode}>
         <div className="demo" data-demo={theme} data-thumb={thumb || undefined}>
+          {/* below pc: a row at the top of the page, in the flow (the bottom edge stays the page's: the depth gauge, the text) */}
+          {!thumb && <nav className="demo-bar" aria-label="デモ" {...(import.meta.env.DEV && { 'data-nf-devtools-ignore': '' })}>
+            <DemoBack motion={motion} />
+          </nav>}
           {children}
-          {!thumb && <div className="demo-back" data-hidden={away || undefined} inert={away} {...(import.meta.env.DEV && { 'data-nf-devtools-ignore': '' })}>
-            {motion && <MotionPauseToggle size="s" />}
-            <Button size="s" variant="secondary" nativeButton={false} render={<RouterLink to="/demos" viewTransition />}>
-              <ChevronLeftIcon />
-              <span className="demo-back__label">デモ一覧へ</span>
-            </Button>
-          </div>}
+          {/* from pc: floating at the bottom-right */}
+          {!thumb && <nav aria-label="デモ" className="demo-back" data-hidden={away || undefined} inert={away} {...(import.meta.env.DEV && { 'data-nf-devtools-ignore': '' })}>
+            <DemoBack motion={motion} />
+          </nav>}
         </div>
       </NatureTheme>
       {DevTools && !thumb && (
@@ -151,6 +152,33 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
           <DevTools />
         </Suspense>
       )}
+    </>
+  );
+}
+
+/** The motion pause with both its words and its mark: CSS shows one (demos.css: the mark alone in the top row
+ *  below 360px, the words then for screen readers only). No switch after the first paint. */
+export function DemoPauseToggle() {
+  return (
+    <MotionPauseToggle
+      size="s"
+      className="demo-pause"
+      pauseLabel={<><PauseIcon className="demo-pause__mark" /><span className="demo-pause__text">動きを止める</span></>}
+      playLabel={<><PlayIcon className="demo-pause__mark" /><span className="demo-pause__text">動かす</span></>}
+    />
+  );
+}
+
+/** Back to the demo list, and the motion pause when the page moves on its own. */
+function DemoBack({ motion }: { motion?: boolean }) {
+  return (
+    <>
+      {/* a link (it goes to another page) in the look of Button s (Button's render would add role="button") */}
+      <RouterLink to="/demos" viewTransition className="nf-button" data-size="s" data-variant="secondary">
+        <ChevronLeftIcon />
+        <span className="demo-back__label">デモ一覧へ</span>
+      </RouterLink>
+      {motion && <DemoPauseToggle />}
     </>
   );
 }

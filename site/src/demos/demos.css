@@ -25,17 +25,6 @@
 .demo-heading { margin-bottom: var(--nf-space-s); }
 .demo-heading-inline { margin-bottom: var(--nf-space-2xs); }
 
-/* tag: secondary-container (default) / tertiary-container (highlight) */
-.demo-tag {
-  display: inline-flex; align-items: center;
-  padding: 0 var(--nf-space-component-s);
-  border-radius: var(--nf-shape-corner-full);
-  background: var(--nf-color-secondary-container-fill); color: var(--nf-color-secondary-container-on-fill);
-  font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height);
-  font-weight: var(--nf-typescale-label-sm-weight);
-}
-.demo-tag[data-tone='tertiary'] { background: var(--nf-color-tertiary-container-fill); color: var(--nf-color-tertiary-container-on-fill); }
-
 /* image placeholder. The glaze indigo stays deep in dark mode. */
 /* on :root so portaled dialogs get them too */
 :root:has(.demo) { --demo-ground-light: var(--nf-color-surface-container-low-fill); --demo-ground-deep: var(--nf-color-surface-container-high-fill); --demo-indigo: var(--nf-color-primary-fill); --demo-indigo-soft: var(--nf-color-primary-container-fill); --demo-porcelain: var(--nf-color-surface-fill); }
@@ -82,9 +71,44 @@
 /* fictional-organization note in the footer */
 .demo-fiction { display: block; margin-top: var(--nf-space-component-xs); }
 
-/* room for the floating back link at the end of the page (its touch height + its offset, twice) */
-.demo .nf-footer__inner { padding-bottom: calc(var(--nf-space-s) * 2 + 44px); }
-/* back to the demo list: fixed bottom-right; slides away while scrolling down */
+/* back to the demo list (and the motion pause): below pc a row at the top of the page (.demo-bar, in the flow);
+   from pc fixed at the bottom-right (.demo-back), sliding away while scrolling down */
+.demo-bar {
+  /* over the header's skip link while it is hidden (it waits just above the header) */
+  position: relative; z-index: var(--nf-layer-header);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--nf-space-component-s);
+  padding-block: var(--nf-space-component-s);
+  padding-inline: var(--nf-grid-margin);
+  border-bottom: 1px solid var(--nf-color-outline-variant);
+  /* a row outside the site, quiet: the page's own ground (no panel brighter than the header, in light and dark), set
+     apart from the header by its rule and the space below it; muted letters (on-surface-variant: AA on the ground) */
+  background: var(--nf-color-surface-fill);
+}
+/* the shell's own controls, quieter than the page's: no frame, the muted color. Their ink on the lines of the header:
+   no padding on the outer side, the box out by its 1px frame and the empty side of the mark only (the focus ring
+   stays on the screen).
+   --demo-bar-end: how far the header's last ink stands inside the column line (Mist: the ≡ mark, 4/24 of icon-l).
+   The marks are 16px (Icon's size): the chevron's ink starts 9/24 in, the pause's ends 8/24 before its right */
+.demo-bar { --demo-bar-end: 0px; }
+.demo[data-demo='mist'] > .demo-bar { --demo-bar-end: calc(var(--nf-size-icon-l) * 4 / 24); }
+.demo-bar .nf-button { border-color: transparent; color: var(--nf-color-on-surface-variant); }
+.demo-bar > :first-child { padding-inline-start: 0; margin-inline-start: calc(-1 * (1px + 16px * 9 / 24)); }
+.demo-bar > :last-child { padding-inline-end: 0; margin-inline-end: calc(var(--demo-bar-end) - 1px); }
+/* the motion pause (DemoPauseToggle): the words; in the top row below 360px the mark alone (the words for screen
+   readers): a 44px square, the mark at its right end */
+.demo-pause .demo-pause__mark { display: none; }
+@media (max-width: 359px) {
+  .demo-bar > .demo-pause { box-sizing: border-box; width: 44px; min-width: 44px; padding-inline: 0; justify-content: end; }
+  .demo-bar > .demo-pause:last-child { margin-inline-end: calc(var(--demo-bar-end) - 1px - 16px * 8 / 24); }
+  .demo-bar .demo-pause .demo-pause__mark { display: block; }
+  .demo-bar .demo-pause .demo-pause__text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
+/* the header's first controls a component-s below the row in every Theme (the header's own space above them
+   taken off: Ocean (bar − menu button) / 2, Mist component-xs; Base: the same 8px already) */
+.demo[data-demo='ocean'] > .demo-bar { margin-bottom: calc(var(--nf-space-component-s) - (var(--nf-header-ocean-height) - var(--nf-size-menu-button)) / 2); }
+.demo[data-demo='mist'] > .demo-bar { margin-bottom: calc(var(--nf-space-component-s) - var(--nf-space-component-xs)); }
 .demo-back {
   position: fixed; right: var(--nf-space-2xs); bottom: var(--nf-space-s); z-index: 50;
   display: flex; gap: var(--nf-space-component-xs);
@@ -94,6 +118,12 @@
   transition:
     translate var(--nf-motion-surface-duration) var(--nf-motion-surface-easing),
     opacity var(--nf-motion-surface-duration) var(--nf-motion-surface-easing);
+}
+@media (max-width: 1023px) { .demo-back { display: none; } }
+@media (min-width: 1024px) {
+  .demo-bar { display: none; }
+  /* room for the floating back link at the end of the page (its touch height + its offset, twice) */
+  .demo .nf-footer__inner { padding-bottom: calc(var(--nf-space-s) * 2 + 44px); }
 }
 .demo-back__label { white-space: nowrap; }
 /* a dialog is open: the back link stays under its backdrop and out of sight */
@@ -179,10 +209,11 @@
 .kikyo-process { background: var(--kikyo-bg-low); }
 .kikyo-process__days { display: block; color: var(--nf-color-on-surface-variant); font-weight: var(--nf-font-weight-regular); }
 .kikyo-process__track {
-  list-style: none; margin: 0;
+  list-style: none; margin-block: 0;
   display: grid; grid-auto-flow: column; grid-auto-columns: calc((100vw - var(--nf-grid-margin) * 2) * 0.78);
   gap: var(--nf-grid-gutter);
-  padding: 0 var(--nf-grid-margin) var(--nf-space-3xs);
+  /* the page's container (nf-container): its margins; room under the steps for the focus ring */
+  padding-bottom: var(--nf-space-3xs);
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--nf-grid-margin);
 }
 .kikyo-process__track:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
@@ -257,6 +288,8 @@
 .kikyo-promise { --kikyo-band: var(--nf-color-primary-fill); --kikyo-on-band: var(--nf-color-primary-on-fill); background: var(--kikyo-band); color: var(--kikyo-on-band); }
 [data-mode='dark'] .kikyo-promise { --kikyo-band: var(--nf-color-primary-container-fill); --kikyo-on-band: var(--nf-color-primary-container-on-fill); }
 .kikyo-promise .demo-heading { margin-bottom: var(--nf-space-m); }
+/* the heading on the band: the band's own letters */
+.kikyo-promise .nf-section-heading :is(.nf-section-heading__title, .nf-section-heading__eyebrow) { color: var(--kikyo-on-band); }
 .kikyo-promise__list { row-gap: var(--nf-space-s); }
 .kikyo-promise__item { padding-top: var(--nf-space-2xs); border-top: 1px solid color-mix(in srgb, var(--kikyo-on-band) 32%, transparent); }
 .demo .kikyo-promise__number {
@@ -301,7 +334,7 @@
 /* journal + news: cards and the news list start on the same line */
 .kikyo-journal { background: var(--kikyo-bg-low); }
 .kikyo-journal__grid { row-gap: var(--nf-space-m); }
-.kikyo-journal__cards { display: grid; gap: var(--nf-grid-gutter); align-content: start; }
+.kikyo-journal__cards { align-content: start; }
 /* asymmetric: one large story, one small */
 .kikyo-news__title {
   margin: 0 0 var(--nf-space-2xs);
@@ -324,7 +357,8 @@
   .kikyo-visit { display: block; min-height: 0; }
   .kikyo-visit__image { position: relative; inset: auto; z-index: auto; aspect-ratio: 4 / 3; }
   .kikyo-visit__inner { padding-block: 0 var(--nf-space-xl); }
-  .kikyo-visit__panel { max-width: none; margin-top: var(--nf-space-xs); box-shadow: none; }
+  /* the panel's ground is the page's here: no panel, the words on the column line */
+  .kikyo-visit__panel { max-width: none; margin-top: var(--nf-space-xs); padding: 0; background: none; box-shadow: none; }
 }
 
 /* faq */
@@ -342,7 +376,6 @@
 .kikyo-letter__form .nf-field { flex: 1 1 auto; }
 
 @media (max-width: 767px) {
-  .demo-back .nf-button { min-height: 36px; padding-inline: var(--nf-space-component-s); }
   /* the label stays on SP: a bare ‹ over a panel's edge read as part of the panel */
   .nf-header .kikyo-logo__en { display: none; }
   .kikyo-mode__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -368,7 +401,7 @@
 }
 
 @media (min-width: 768px) {
-  .kikyo-journal__cards { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; }
+  .kikyo-journal__cards { align-items: end; }
   .kikyo-journal__lead .nf-card__title { font-size: var(--nf-typescale-title-lg-size); line-height: var(--nf-typescale-title-lg-line-height); }
   .kikyo-process__track { grid-auto-columns: calc((100vw - var(--nf-grid-margin) * 2 - var(--nf-grid-gutter)) * 0.46); }
 }
@@ -380,13 +413,11 @@
   .kikyo-hero .nf-hero__title { max-width: none; }
   .kikyo-hero .kikyo-hero__mark { width: 44vw; right: auto; left: -12vw; bottom: -22vw; }
 
-  .kikyo-intro__title { writing-mode: vertical-rl; margin: 0; line-height: var(--nf-typescale-body-md-line-height); }
+  /* vertical: the half leading of the last column taken back (the text box 1.15em wide), so the letters start on the column line */
+  .kikyo-intro__title { writing-mode: vertical-rl; margin: 0; line-height: var(--nf-typescale-body-md-line-height); margin-left: calc((1.15em - 1lh) / 2); }
   .kikyo-intro .nf-grid { align-items: center; }
-  .kikyo-intro__body { grid-column: 5 / span 4; }
-  .kikyo-intro .nf-grid > :last-child { grid-column: 9 / -1; }
 
   .kikyo-process__track {
-    box-sizing: border-box; width: 100%; max-width: calc(var(--nf-grid-max-width) + var(--nf-grid-margin) * 2); margin-inline: auto;
     grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; cursor: auto;
   }
   .kikyo-process__pos { display: none; }
@@ -575,6 +606,15 @@
 .ws-letter__form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--nf-space-component-l); margin-top: var(--nf-space-xs); }
 .ws-letter__form .nf-field { flex: 1 1 auto; }
 
+/* tablet: the band lower and larger, near the text below it */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ws-hero-whale { top: calc(var(--nf-header-ocean-height) + var(--nf-space-l)); height: calc(var(--nf-space-4xl) * 0.9); }
+}
+/* wide pc: a larger whale, the band a little higher (the text below keeps its distance) */
+@media (min-width: 1440px) {
+  .ws-hero-whale { top: calc(var(--nf-header-ocean-height) + var(--nf-space-2xs)); height: calc(var(--nf-space-4xl) * 0.8); }
+}
+
 @media (max-width: 767px) {
   .ws-listen__plot { min-width: calc(var(--nf-space-4xl) * 3.5); }
   .nf-header .ws-logo__ja { display: none; }
@@ -602,6 +642,6 @@
 
 /* touch (pointer: coarse): 44px targets */
 @media (pointer: coarse) {
-  .demo-back .nf-button { min-height: 44px; min-width: 44px; }
+  :is(.demo-back, .demo-bar) .nf-button { min-height: 44px; min-width: 44px; }
   .demo-news__link, .kikyo-letter__past > .nf-link, .kikyo-intro__more > .nf-link, .ws-support__actions > .nf-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
 }

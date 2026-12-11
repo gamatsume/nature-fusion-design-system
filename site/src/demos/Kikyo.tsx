@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent,
 import { Field } from '@base-ui/react/field';
 import { Form } from '@base-ui/react/form';
 import { Accordion, AccordionItem } from '@nf/components/Accordion';
+import { Badge } from '@nf/components/Badge';
 import { Button } from '@nf/components/Button';
 import { Card } from '@nf/components/Card';
 import { Carousel } from '@nf/components/Carousel';
@@ -84,7 +85,7 @@ function ToolGrid({ items, onOpen }: { items: Tool[]; onOpen: (t: Tool) => void 
               <>
                 <DemoImage scene={t.scene} caption={t.caption} fill />
                 {/* the tag sits on the image, so every card keeps the same height */}
-                {t.tag && <span className="demo-tag kikyo-tool__tag">{t.tag}</span>}
+                {t.tag && <Badge className="kikyo-tool__tag">{t.tag}</Badge>}
               </>
             }
           >
@@ -341,12 +342,12 @@ export default function Kikyo() {
           {/* intro */}
           <section className="demo-section kikyo-intro" aria-labelledby="kikyo-intro-title">
             <div className="nf-container nf-grid">
-              <div className="kikyo-intro__head nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-3 nf-reveal">
+              <div className="kikyo-intro__head nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">
                 <h2 id="kikyo-intro-title" className="kikyo-intro__title">
                   道具は、<br />季節とともに育つ。
                 </h2>
               </div>
-              <div className="kikyo-intro__body nf-col-span-4 nf-col-span-tablet-5 nf-col-span-pc-5 nf-reveal">
+              <div className="kikyo-intro__body nf-col-span-4 nf-col-span-tablet-5 nf-col-span-pc-4 nf-reveal">
                 <p className="demo-lead">土を挽き、藍を建て、木を割る。桔梗の道具は、どれも自然の素材が持つ時間から生まれます。</p>
                 <p>使うほどに手になじみ、欠けたら直して、また使う。100年先の食卓まで残る道具を、工房の人たちと一緒に考えています。</p>
                 <p className="kikyo-intro__more">
@@ -368,7 +369,7 @@ export default function Kikyo() {
             </div>
             <ol
               ref={track.ref}
-              className="kikyo-process__track"
+              className="nf-container kikyo-process__track"
               tabIndex={0}
               aria-label="器ができるまでの工程（横にスクロール）"
               {...track.handlers}
@@ -471,11 +472,11 @@ export default function Kikyo() {
             <div className="nf-container">
               <Heading id="kikyo-journal-title" label="読みもの">工房をたずねて</Heading>
               <div className="nf-grid kikyo-journal__grid">
-                <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-7 kikyo-journal__cards nf-reveal">
-                  <Card className="kikyo-journal__lead" title="藍は、生きている" href="#journal" meta="工房をたずねて｜徳島" media={<DemoImage scene="vat" caption="仮の図：藍甕の水面" fill />}>
+                <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-7 nf-grid kikyo-journal__cards nf-reveal">
+                  <Card className="nf-col-span-tablet-5 nf-col-span-pc-7 kikyo-journal__lead" title="藍は、生きている" href="#journal" meta="工房をたずねて｜徳島" media={<DemoImage scene="vat" caption="仮の図：藍甕の水面" fill />}>
                     <p>すくもを発酵させ、毎朝かき混ぜる。藍屋はなだの一日。</p>
                   </Card>
-                  <Card title="金継ぎのある食卓" href="#journal" meta="使い手の声" media={<DemoImage scene="kintsugi" caption="仮の図：金継ぎした飯碗" fill />}>
+                  <Card className="nf-col-span-tablet-3 nf-col-span-pc-5" title="金継ぎのある食卓" href="#journal" meta="使い手の声" media={<DemoImage scene="kintsugi" caption="仮の図：金継ぎした飯碗" fill />}>
                     <p>割れた飯碗が、家族でいちばん好きな器になるまで。</p>
                   </Card>
                 </div>
@@ -487,7 +488,7 @@ export default function Kikyo() {
                         <p className="demo-news__meta">
                           <time dateTime={n.date.replace(/\./g, '-')}>{n.date}</time>
                           <span>{n.label}</span>
-                          {n.fresh && <span className="demo-tag" data-tone="tertiary">NEW</span>}
+                          {n.fresh && <Badge tone="accent">NEW</Badge>}
                         </p>
                         <Link href="#journal" className="demo-news__link">{n.title}</Link>
                       </li>

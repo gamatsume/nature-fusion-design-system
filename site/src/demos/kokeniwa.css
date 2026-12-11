@@ -6,12 +6,8 @@
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
 }
-.kokeniwa__main {
-  box-sizing: border-box; width: 100%;
-  max-width: calc(var(--nf-grid-max-width) + var(--nf-grid-margin) * 2);
-  margin-inline: auto;
-  padding: var(--nf-space-s) var(--nf-grid-margin) var(--nf-space-l);
-}
+/* the page's container (nf-container): the space above and below the panels */
+.kokeniwa__main { padding-block: var(--nf-space-s) var(--nf-space-l); }
 
 /* rows: date / main / badge, divided by hairlines */
 .kk-rows > li {
@@ -128,9 +124,8 @@
 /* on the tint, the quiet texts take the body color (4.5:1) */
 .kk-plans > li[data-selected] :is(.kk-rows__date, .nf-meta-line) { color: var(--nf-color-on-surface); }
 
-/* 習慣 + 続き具合: one grid item, two panels a gutter apart (as between items); the last one fills the column */
+/* 習慣 + 続き具合: one grid item, two panels a gutter apart (as between items) */
 .kk-stack { display: flex; flex-direction: column; gap: var(--nf-grid-gutter); }
-.kk-stack > :last-child { flex: 1 1 auto; }
 
 /* 予定: the month and the list in one cell (the card is as tall as the taller one); the hidden one is inert */
 .kk-schedule-views { display: grid; }
@@ -156,9 +151,23 @@
 
 /* デモ一覧へ: at the end of the status row (and the motion pause in dark mode); the floating link of the shell is not shown */
 .demo:has(.kokeniwa) .demo-back { display: none; }
+/* the top row on this page's own ground (no brighter panel above the header) */
+.demo:has(.kokeniwa) > .demo-bar { background: var(--nf-color-surface-container-low-fill); }
+/* 768–1023: the top row right of the rail (the rail runs from the top of the screen), its ‹ on the column of the
+   headings and panels */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .demo:has(.kokeniwa) > .demo-bar { margin-inline-start: var(--nf-nav-rail-compact-width); }
+}
+/* the status row: pc = the sync (no panel says it) and デモ一覧へ; below pc a summary of the
+   panels (デモ一覧へ in the shell's top row); below 375px without the feed (one line) */
+@media (max-width: 1023px) { .kokeniwa :is(.kk-status--pc, .nf-status-bar__end) { display: none; } }
+@media (min-width: 1024px) { .kokeniwa .kk-status--sp { display: none; } }
+@media (max-width: 374px) { .kokeniwa .kk-status--wide { display: none; } }
 .kk-back { display: inline-flex; align-items: center; gap: var(--nf-space-component-s); white-space: nowrap; }
 .kk-back__link { display: inline-flex; align-items: center; min-height: var(--nf-size-control-s); }
-@media (pointer: coarse) { .kk-back__link { min-height: 44px; } }
+/* the motion pause: no frame, as the shell's controls of the other demos (DemoShell .demo-bar) */
+.kk-back .nf-button { border-color: transparent; color: var(--nf-color-on-surface-variant); }
+@media (pointer: coarse) { .kk-back__link, .kk-back .nf-button { min-height: 44px; } }
 
 
 /* the fixed facts and the note on the data: under the panels */

@@ -4,8 +4,9 @@
 //               (npm run site:build first, or SITE_DIST=<dir>) by the server of scripts/site-browser.mjs.
 //   Conditions: widths 320 / 390 / 768 / 1024 / 1440 / 1920 (height 900). Theme base on every page (light); the other
 //               Themes (their first mode) on REPRESENTATIVE only. A demo applies its own Theme: checked once, in it.
-//               Each page is loaded once per Theme at 320px and then resized; at each width the run waits for two
-//               frames and for every finite animation to finish (3s at most).
+//               320 and 390 are opened as a touch phone (mobile metrics + touch emulation, so `pointer: coarse` matches;
+//               resizing alone does not give it), each loaded again. 768 and up: loaded once at 768 without them, then
+//               resized. At each width the run waits for two frames and for every finite animation to finish (3s at most).
 //   Measure:    the page scrolls sideways when document.documentElement.scrollWidth > clientWidth.
 //               The elements shown are the outermost ones whose box passes the right (or left) edge of the viewport
 //               and that no ancestor clips (overflow-x other than visible); up to 5 per state.
@@ -16,6 +17,8 @@
 import { only, pool, sitePaths, startSite, themeModes } from './site-browser.mjs';
 
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
+/** Widths opened as a touch phone (as check-align.mjs at 375). */
+const PHONE = 768;
 const HEIGHT = 900;
 const TABS = Number(process.env.TABS || 4);
 const REPRESENTATIVE = ['/', '/components/button', '/components/header', '/dashboard/table', '/dashboard/chart', '/themes/overview', '/playground'];
@@ -73,20 +76,32 @@ let states = 0;
 const started = Date.now();
 try {
   await pool(site, runs, TABS, { width: WIDTHS[0], height: HEIGHT }, async ({ path, theme, mode }, page) => {
-    await page.resize(WIDTHS[0], HEIGHT);
-    const shown = await page.load(path, theme, mode);
-    if (!shown.ok) {
-      failures.push({ path, theme, width: '-', detail: `(${shown.reason})` });
-      return;
-    }
-    const key = `${path}|${shown.theme}`;
-    if (seen.has(key)) return;
-    seen.add(key);
+    let key;
+    let loadedDesktop = false;
     for (const width of WIDTHS) {
-      await page.resize(width, HEIGHT);
+      const phone = width < PHONE;
+      if (phone || !loadedDesktop) {
+        // a phone: mobile + touch, loaded again at each width; the first wider width: both off, loaded once
+        await page.send('Emulation.setDeviceMetricsOverride', { width, height: HEIGHT, deviceScaleFactor: 1, mobile: phone });
+        await page.send('Emulation.setTouchEmulationEnabled', phone ? { enabled: true, maxTouchPoints: 5 } : { enabled: false });
+        const shown = await page.load(path, theme, mode);
+        if (!shown.ok) {
+          failures.push({ path, theme, width, detail: `(${shown.reason})` });
+          return;
+        }
+        if (!key) {
+          key = `${path}|${shown.theme}`;
+          if (seen.has(key)) return;
+          seen.add(key);
+        }
+        if (phone && !(await page.eval("matchMedia('(pointer: coarse)').matches"))) throw new Error('touch emulation did not give (pointer: coarse)');
+        if (!phone) loadedDesktop = true;
+      } else {
+        await page.resize(width, HEIGHT);
+      }
       const r = await page.eval(measure);
       states++;
-      if (r) failures.push({ path, theme: shown.theme, width, detail: `scrollWidth ${r.scrollWidth} > ${r.clientWidth}: ${r.elements.join(', ') || '(no element found)'}` });
+      if (r) failures.push({ path, theme: key.split('|')[1], width, detail: `scrollWidth ${r.scrollWidth} > ${r.clientWidth}: ${r.elements.join(', ') || '(no element found)'}` });
     }
   });
 } finally {
@@ -100,4 +115,4 @@ if (failures.length) {
   console.error(`\ncheck:overflow: ${failures.length} state(s) scroll sideways, in ${states} states (${paths.length} pages; ${secs}s)`);
   process.exit(1);
 }
-console.log(`check:overflow: ${states} states passed, no horizontal scrolling (${paths.length} pages in base, ${REPRESENTATIVE.length} in ${themes.filter((t) => t !== 'base').join(' / ') || '-'}; widths ${WIDTHS.join(' / ')}; ${secs}s)`);
+console.log(`check:overflow: ${states} states passed, no horizontal scrolling (${paths.length} pages in base, ${REPRESENTATIVE.length} in ${themes.filter((t) => t !== 'base').join(' / ') || '-'}; widths ${WIDTHS.join(' / ')}, below ${PHONE} as a touch phone; ${secs}s)`);

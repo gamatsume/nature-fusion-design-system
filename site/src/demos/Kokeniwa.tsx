@@ -12,7 +12,6 @@ import { DashboardGrid, type DashboardGridItem } from '@nf/components/DashboardG
 import { DateGrid, type DateLevel } from '@nf/components/DateGrid';
 import { ActivityGrid, activityDateKey, activityRange } from '@nf/components/ActivityGrid';
 import { Link } from '@nf/components/Link';
-import { MotionPauseToggle } from '@nf/components/MotionPreference';
 import { MetaLine } from '@nf/components/MetaLine';
 import { ModeToggle } from '@nf/components/ModeToggle';
 import { NavRail } from '@nf/components/NavRail';
@@ -29,7 +28,7 @@ import { storage } from '@nf/components/_shared/storage';
 import { ThemeEffect } from '@nf/effects';
 import { CalendarIcon, CheckIcon, EditIcon, HomeIcon, RefreshIcon, SortIcon } from '@nf/icons';
 import type { Mode } from '@nf/tokens';
-import { DemoShell, useMediaQuery } from './DemoShell';
+import { DemoPauseToggle, DemoShell, useMediaQuery } from './DemoShell';
 import { DEMO_MODE_KEYS, demoStartMode } from './DemoLoading';
 import { DemoImage } from './DemoImage';
 import { BedsPanel, MemoPanel, initialBeds, initialMemos, isDry, type Bed, type Memo } from './kokeniwaGarden';
@@ -291,8 +290,8 @@ function useSectionInView(sections: Record<string, string[]>) {
       if (pinned !== undefined) return setCurrent(pinned);
       if (window.scrollY < 8) return setCurrent(null);
       const line = (document.querySelector('.kokeniwa .nf-app-header')?.getBoundingClientRect().bottom ?? 0) + 1;
-      // the reader's eye: a little below the header (a section counts once its first panel's heading is in view)
-      const eye = line + 48;
+      // the reader's eye: the top third of the screen (a section counts once its first panel reaches it)
+      const eye = Math.max(line + 48, window.innerHeight / 3);
       let hit: string | null = null;
       let start = -Infinity;
       for (const [name, ids] of Object.entries(groups)) {
@@ -775,7 +774,6 @@ export default function Kokeniwa() {
   // the status row: the garden now, from the page's data
   const mustLeft = mustTasks(beds).filter((t) => !t.done).length;
   const dryBeds = beds.filter(isDry).length;
-  const nextBill = subs[0];
   return (
     <DemoShell theme="moss" mode={mode} motion={mode === 'dark'} title="苔庭の手帳 — Moss のダッシュボード">
       <ToastProvider toaster={kkToaster} label="苔庭の手帳の通知">
@@ -817,29 +815,34 @@ export default function Kokeniwa() {
             <StatusBar
               label="手帳の状態"
               end={
-                // デモ一覧へ: in the row instead of floating over the panels (the shell's floating link is hidden for this demo)
+                // pc: デモ一覧へ in the row (the shell's floating link is hidden for this demo); below pc the shell's top row
+                // has it (kokeniwa.css)
                 <span className="kk-back">
-                  {mode === 'dark' && <MotionPauseToggle size="s" />}
+                  {mode === 'dark' && <DemoPauseToggle />}
                   <Link className="kk-back__link" render={<RouterLink to="/demos" viewTransition />}>
                     デモ一覧へ
                   </Link>
                 </span>
               }
             >
-              <StatusItem label="フィード" tone={sync === 'failed' ? 'warning' : 'success'}>
-                {sync === 'now' ? '今更新した' : sync === 'failed' ? '更新できなかった（昨日 21:40 の時点）' : '昨日 21:40'}
+              {/* pc: what no panel says (the sync; the saved order is in the note at the end); below pc a summary of the panels in one line
+                  (below 375px without the feed). Every item with its dot. Which: kokeniwa.css (no switch after the first paint) */}
+              <StatusItem className="kk-status--pc" label="同期" tone={sync === 'failed' ? 'warning' : 'success'}>
+                {sync === 'now' ? '今' : sync === 'failed' ? 'できなかった（昨日 21:40 まで）' : '昨日 21:40'}
               </StatusItem>
-              <StatusItem label="マスト" tone={mustLeft ? 'warning' : 'success'}>
+              <StatusItem className="kk-status--sp kk-status--wide" label="フィード" tone={sync === 'failed' ? 'warning' : 'success'}>
+                {sync === 'now' ? '今更新' : sync === 'failed' ? '更新できず' : '昨日 21:40'}
+              </StatusItem>
+              <StatusItem className="kk-status--sp" label="マスト" tone={mustLeft ? 'warning' : 'success'}>
                 {mustLeft ? `のこり ${mustLeft}` : 'すべて済み'}
               </StatusItem>
-              <StatusItem label="乾き" tone={dryBeds ? 'warning' : 'success'}>
+              <StatusItem className="kk-status--sp" label="乾き" tone={dryBeds ? 'warning' : 'success'}>
                 {dryBeds ? `${dryBeds}区画` : 'なし'}
               </StatusItem>
-              <StatusItem label="次の請求">{`${nextBill.name.join('')} ${nextBill.next}日後`}</StatusItem>
             </StatusBar>
           }
         >
-          <div className="kokeniwa__main">
+          <div className="nf-container kokeniwa__main">
             <DashboardGrid
               key={oneColumn ? gridKey : 'wide'}
               items={items}
@@ -854,8 +857,6 @@ export default function Kokeniwa() {
                   : undefined
               }
               editing={editing}
-              // the three lanes end on one line (the last panel of a lane grows to the lowest bottom)
-              fillColumns
             />
             {/* the fixed facts of the notebook and the note on the data: at the end of the page */}
             <p className="kk-note">週は月曜始まり。並び順はこのブラウザに保存する。{NOTE}</p>

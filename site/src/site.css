@@ -1287,11 +1287,13 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   :is(.home-scene__actions, .doc-preview__stage) > .nf-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
   /* a short link in a sentence: 5px of room on each side (the box reaches 24px across) */
   .site-main :is(p, li, dd, figcaption, .doc-cell, .doc-origin__keep) > a:not([class]) { padding-inline: 5px; }
-  /* links in running text and table cells (2.5.8 inline): the box reaches about 25px (the lines stay) */
-  .site-main :is(p, li, dd, figcaption, .doc-cell, .doc-origin__keep) > a:not([class]) { padding-block: calc((24.5px - 1.15em) / 2); }
+  /* links in table cells (2.5.8 inline): the box reaches about 25px (the lines stay) */
+  .site-main :is(.doc-cell, .doc-origin__keep) > a:not([class]) { padding-block: calc((24.5px - 1.15em) / 2); }
   .site-main :is(p, li, dd, figcaption):has(> a:not([class])), .site-main .doc-origin { line-height: max(1lh, 27px); }
-  /* a short link stays on one line (a broken one leaves a sliver under 24px) */
-  .site-main :is(p, li, dd, figcaption) > a:not([class]) { white-space: nowrap; }
+  /* links in running text (2.5.8 inline): a short link stays whole (a broken one leaves a sliver under 24px): it moves
+     to the next line as one box; a link longer than the line wraps inside its box, its lines as far apart as the text's.
+     The box is one line of the text (27px at least: the line-height below), so the lines of the text stay */
+  .site-main :is(p, li, dd, figcaption) > a:not([class]) { display: inline-block; max-width: 100%; }
   /* table cells with links: lines 28px apart, so the boxes of links on two lines do not overlap */
   .doc-cell:has(> a) { line-height: max(1lh, 28px); }
   /* a cell with one link and no other text: the link is a 44px target */
