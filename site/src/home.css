@@ -10,7 +10,7 @@
  * 層の名前の頭の字も同じ（regular：「P」「I」「E」「D」0.114em・「C」「G」0.052em・「S」0.047em。「T」「A」は 0.2px 以下で打ち消さない）。
  * 節のラベル「構造」の「構」0.031em（regular）。
  * 文言（題・リード・注・ロゴ・節のラベル・層の名前）を変えたら、`node scripts/measure-home-ink.mjs` で字の打ち消しを測り直す。
- * 層の見本を隠す幅：いちばん長い名前 Components の幅 6.95em（名前の大きさ）＋ 矢印 1em ＋ 見本の列 ＋ 間 2つ（1280 から：名前 × 4/3 ＋ 間 3つ）。
+ * 層の見本を隠す幅：いちばん長い名前 Components の幅 6.95em（名前の大きさ）＋ 矢印 1em ＋ 見本の列 ＋ 間 2つ（1024 から：名前 × 6/5 ＋ 間 3つ）。
  * 行の em（body-md）で書く（SP 10.12em / 11.43em ＋ 144px、Moss 12.92em ＋ 99px、768 から 14.9em（Ocean 16.44em）＋ 228px、Moss 12.92em ＋ 164px）。
  * 層の間と見本の上限 = control-s の 2/3・10/9・2/9
  */
@@ -43,7 +43,8 @@
 .site:has(.home) {
   --home-margin: max(var(--nf-grid-margin), 4vw);
   /* the sample's frame (from 768): control-s high (--home-frame), five times as wide; every sample fits in it */
-  --home-sample-w: calc(var(--nf-size-control-s) * 5);
+  /* the samples' text grows with the reader's text size and the control does not: 8rem keeps the widest sample (Button + Badge) in its column at 200% (below the control's 5 at 100%) */
+  --home-sample-w: max(calc(var(--nf-size-control-s) * 5), 8rem);
   /*
    * the layers' column gap and the samples' pieces: the Theme's step, capped by a fixed share of control-s
    * (2/3 = 24px, 10/9 = 40px, 2/9 = 8px with control-s 36). Base / Ocean / Moss stay on their own step (all under
@@ -287,16 +288,14 @@
   .home-layer__link:hover .home-layer__arrow { color: var(--site-accent); }
   .home-layer__link:hover .home-layer__arrow { translate: var(--nf-motion-surface-distance) 0; }
 }
-/* from 768: the samples in one column of their own (768–1023: from its left line; from 1024: to the right line) */
+/* from 768: the samples in one column of their own, every sample from the column's left line (one line down the rows); the arrows on the right line */
 @media (min-width: 768px) {
   .home-layer__link { grid-template-columns: minmax(0, 1fr) var(--home-sample-w) var(--home-arrow-w); }
-}
-@media (min-width: 768px) and (max-width: 1023px) {
   .home-layer__sample { justify-content: flex-start; }
 }
-/* from 1280: the samples' column starts at about 60% of the row (the name 3 : the room after the samples 1), so the row reads as one */
-@media (min-width: 1280px) {
-  .home-layer__link { grid-template-columns: minmax(0, 3fr) var(--home-sample-w) minmax(0, 1fr) var(--home-arrow-w); }
+/* from 1024: the samples' line comes in to about 2/3 of the row (the name 5 : the room after the samples 1), so the name and the sample read as one row */
+@media (min-width: 1024px) {
+  .home-layer__link { grid-template-columns: minmax(0, 5fr) var(--home-sample-w) minmax(0, 1fr) var(--home-arrow-w); }
 }
 /* Demos / Assets: one under the other, with the same rule between them as between the rows */
 .home-layer__inner > .home-layer__link + .home-layer__link {
@@ -353,17 +352,17 @@
     .home[data-scene='moss'] .home-layer__label { grid-column: 1 / -2; }
   }
 }
-/* from 1280 the name has 3/4 of the row less the sample, the arrow and three gaps: the longest name × 4/3 */
-@media (min-width: 1280px) {
-  @container (max-width: calc(19.53em + 252px)) {
+/* from 1024 the name has 5/6 of the row less the sample, the arrow and three gaps: the longest name × 6/5 */
+@media (min-width: 1024px) {
+  @container (max-width: calc(17.68em + 252px)) {
     .home:is([data-scene='base'], [data-scene='mist']) .home-layer__sample { display: none; }
     .home:is([data-scene='base'], [data-scene='mist']) .home-layer__label { grid-column: 1 / -2; }
   }
-  @container (max-width: calc(21.59em + 252px)) {
+  @container (max-width: calc(19.53em + 252px)) {
     .home[data-scene='ocean'] .home-layer__sample { display: none; }
     .home[data-scene='ocean'] .home-layer__label { grid-column: 1 / -2; }
   }
-  @container (max-width: calc(16.89em + 176px)) {
+  @container (max-width: calc(15.3em + 176px)) {
     .home[data-scene='moss'] .home-layer__sample { display: none; }
     .home[data-scene='moss'] .home-layer__label { grid-column: 1 / -2; }
   }
