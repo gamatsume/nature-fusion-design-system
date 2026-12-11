@@ -321,3 +321,21 @@ koon が今入れている dist ce4572a（main 84e59b2）から aff50a4（main 6
 koon の側の作業：1 と 5 は見た目が変わるので、入れたあとにダッシュボードと設定（Panel の控えめ）で確かめる。
 
 これからの連絡では、「koon に効く変更」を、koon が今入れている dist からの差で書く（前回の公開からの差だけにしない）。
+
+## 16. dist aff50a4 → fa0c3c3 で koon に効く変更（2026-12-11）
+
+ISSUES の片付け（R-1211b）の公開。koon が今入れている dist ce4572a からは、15 節の変更に続けて次が効く。Ocean・Mist だけの変更は省く。
+
+| # | 部品 | 前 → 後 | 意図 |
+|---|---|---|---|
+| 1 | Calendar `eventDisplay="count"` | `--nf-calendar-count-size` 0.5625rem → 0.6875rem（11px）。丸に収まらないときは点で出す（Moss の 28px の丸では常に点） | 件数を読める大きさにする。koon は `count` を使っていないので見た目は変わらない |
+| 2 | Calendar（点・件数のある月） | 全部の日の数字を上げて、行の上端をそろえる（点 0.1em、件数 0.3em） | 点のある日とない日で数字の高さがずれないように |
+| 3 | `CalendarLabels` | `legend`（既定「凡例」）を足した | 凡例の一覧の名前を差し替えられるように。追加だけ |
+| 4 | Card `plain` の hover | 画像に重ねる色 8% → 12% | 写真の上でも hover が分かるように |
+| 5 | Header `variant="standard"`（Moss） | メニュー・閉じるボタンの高さ 48px → 28px（`--nf-size-menu-button`、押せる範囲は 48 × 48px のまま）。344px 未満の箱ではラベル付きのボタンがアイコンだけ | actions の s のボタンと高さをそろえる。koon は Header を使っていない |
+| 6 | Accordion | trigger・panel に `margin-inline: -space-component-s`。trigger の角 = `corner-s` | 字を周りの本文の列にそろえる。koon は Accordion を使っていない |
+| 7 | アイコン | `PauseIcon`・`PlayIcon` を足した（47 個に） | 追加だけ。既にある名前は変わらない |
+
+値が同じで、koon の見た目が変わらないもの：Header の枠の太さ `1px` → `--nf-size-line-surface`（Moss は 1px）。
+
+koon の側の作業：4 は Card の hover を使う画面で確かめる。ほかは koon で使っていないか、追加だけ。
