@@ -14,18 +14,17 @@ import './home.css';
 interface Entry {
   to: string;
   label: string;
-  description: string;
   beta?: boolean;
 }
 
 const extra: Record<string, Entry> = {
-  demos: { to: '/demos', label: 'Demos', description: 'サイトの見本' },
-  playground: { to: '/playground', label: 'Playground', description: 'Effect の実験室', beta: true },
+  demos: { to: '/demos', label: 'Demos' },
+  playground: { to: '/playground', label: 'Playground', beta: true },
 };
 
 const entry = (key: string): Entry => {
   const s = sections.find((x) => x.id === key);
-  return s ? { to: sectionHome(s), label: s.label, description: s.description } : extra[key];
+  return s ? { to: sectionHome(s), label: s.label } : extra[key];
 };
 
 /** The layers, from the top: principles → Style → icons → Effects → Components → Themes → Demos / Assets. */
@@ -41,7 +40,8 @@ const themeChips = (kind: 'chip' | 'sky') =>
 
 /** A small piece of each layer, decorative (the whole layer is the link). */
 const samples: Record<string, ReactNode> = {
-  principles: <span className="home-sample__word">自然</span>,
+  // a type specimen: one large letter in the frame of Style's Aa
+  principles: <span className="home-sample__glyph">自</span>,
   styles: (
     <>
       <span className="home-sample__pair" data-role="primary">Aa</span>
@@ -71,26 +71,24 @@ const samples: Record<string, ReactNode> = {
   ),
   themes: themeChips('chip'),
   demos: themeChips('sky'),
-  assets: (
-    <span className="home-sample__wordmark">
-      <span>Nature</span> <span>Fusion</span>
-    </span>
-  ),
+  // a mark (a figure, one line at every width): the monogram in a tile
+  assets: <span className="home-sample__mark">NF</span>,
 };
 
 function LayerLink({ id }: { id: string }) {
-  const { to, label, description, beta } = entry(id);
+  const { to, label, beta } = entry(id);
   const sample = samples[id];
   return (
     <Link to={to} className="home-layer__link">
       {/* data-initial: the first letter's bearing taken back (home.css) */}
-      <span className="home-layer__label" data-initial={label[0]}>
+      <span className="home-layer__label" data-initial={label[0]} lang="en">
         {label}
-        {beta && <span className="site-sections__beta">Beta</span>}
+        {/* the space: a pause when read out, and the place to go under the name on a narrow row */}
+        {beta && <> <span className="site-sections__beta">Beta</span></>}
       </span>
-      <span className="home-layer__description">{description}</span>
       {sample && (
-        <span className="home-layer__sample" aria-hidden="true">
+        // inert: the sample's Button stays out of the link's name and out of reach
+        <span className="home-layer__sample" aria-hidden="true" inert>
           {sample}
         </span>
       )}
