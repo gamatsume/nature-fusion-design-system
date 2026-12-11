@@ -21,10 +21,10 @@ const photoSizes = {
 
 /** The Theme pages' card: what the scene shows (the scene itself is decorative). */
 const sceneCaptions: Record<ThemeName, string> = {
-  base: '木漏れ日の光の筋と塵（トークンで描いた図）',
-  ocean: 'クジラの写真（Ocean の情景）',
-  mist: '霧の中の石とその影（トークンで描いた図）',
-  moss: '手前でぼけた葉と雫（トークンで描いた図）',
+  base: '差し込む光の筋（トークンで描いた図）',
+  ocean: '水面下のクジラ（写真）',
+  mist: '霧の中の石（トークンで描いた図）',
+  moss: '手前でぼけた葉（トークンで描いた図）',
 };
 
 /** Point clouds of each scene (seeded SVG mask tiles, as in the Effects). */

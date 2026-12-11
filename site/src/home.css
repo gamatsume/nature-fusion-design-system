@@ -10,7 +10,7 @@
  * 層の名前の頭の字も同じ（regular：「P」「I」「E」「D」0.114em・「C」「G」0.052em・「S」0.047em。「T」「A」は 0.2px 以下で打ち消さない）。
  * 節のラベル「構造」の「構」0.031em（regular）。
  * 文言（題・リード・注・ロゴ・節のラベル・層の名前）を変えたら、`node scripts/measure-home-ink.mjs` で字の打ち消しを測り直す。
- * 層の見本を隠す幅：いちばん長い名前 Components の幅 6.95em（名前の大きさ）＋ 矢印 1em ＋ 見本の列 ＋ 間 2つ。
+ * 層の見本を隠す幅：いちばん長い名前 Components の幅 6.95em（名前の大きさ）＋ 矢印 1em ＋ 見本の列 ＋ 間 2つ（1280 から：名前 × 4/3 ＋ 間 3つ）。
  * 行の em（body-md）で書く（SP 10.12em / 11.43em ＋ 144px、Moss 12.92em ＋ 99px、768 から 14.9em（Ocean 16.44em）＋ 228px、Moss 12.92em ＋ 164px）。
  * 層の間と見本の上限 = control-s の 2/3・10/9・2/9
  */
@@ -93,9 +93,10 @@
   .home .theme-scene__photo { inset: 0 0 auto; height: 100svh; mask-image: linear-gradient(#000 68%, transparent 96%); }
   .home .theme-scene__photo img { object-position: 72% 60%; }
   .home .theme-scene__photo::after {
-    --scene-text-end: calc(var(--home-margin) + 34em);
+    /* the first screen holds the title (7em of its size); the lead runs below the photo, on the scene's sky */
+    --scene-text-end: calc(var(--home-margin) + 7 * var(--home-title-size));
     content: '';
-    background: linear-gradient(90deg, color-mix(in oklab, var(--nf-color-scene-sky) 94%, transparent) 0%, color-mix(in oklab, var(--nf-color-scene-sky) 78%, transparent) max(50%, var(--scene-text-end)), transparent max(85%, calc(var(--scene-text-end) + 10%)));
+    background: linear-gradient(90deg, color-mix(in oklab, var(--nf-color-scene-sky) 94%, transparent) 0%, color-mix(in oklab, var(--nf-color-scene-sky) 78%, transparent) max(40%, var(--scene-text-end)), transparent max(70%, calc(var(--scene-text-end) + 15%)));
   }
 }
 
@@ -243,8 +244,11 @@
   display: grid; grid-template-columns: minmax(0, 1fr) auto var(--home-arrow-w); grid-template-rows: minmax(var(--home-frame), auto); align-items: center;
   gap: 0 var(--home-gap);
   padding-block: var(--nf-space-xs);
+  /* room for the focus ring inside the row: the box reaches past the lines, its content stays on them */
+  margin-inline: calc(-1 * var(--nf-space-2xs)); padding-inline: var(--nf-space-2xs);
   color: inherit; text-decoration: none;
 }
+.home-layer__link:focus-visible { outline-offset: -2px; }
 .home-layer__label {
   grid-column: 1; grid-row: 1;
   font-size: var(--home-name-size); font-weight: var(--nf-font-weight-regular);
@@ -252,9 +256,10 @@
   /* large text on a narrow screen: a name longer than the row breaks at a syllable (lang="en" in Home.tsx: Princi-ples);
      anywhere only as the last resort */
   hyphens: auto; overflow-wrap: anywhere;
+  transition: color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
 /* a row without a sample (Guidelines, Playground): the name takes the sample's column too */
-.home-layer__link:not(:has(> .home-layer__sample)) .home-layer__label { grid-column: 1 / 3; }
+.home-layer__link:not(:has(> .home-layer__sample)) .home-layer__label { grid-column: 1 / -2; }
 /* the first letter's ink on the left line (the bearing taken back, per letter: see the header comment) */
 .home-layer__label:is([data-initial='P'], [data-initial='I'], [data-initial='E'], [data-initial='D']) { margin-inline-start: -0.114em; }
 .home-layer__label:is([data-initial='C'], [data-initial='G']) { margin-inline-start: -0.052em; }
@@ -272,12 +277,13 @@
 }
 .home-layer__sample > * { flex: none; }
 .home-layer__arrow {
-  grid-column: 3; grid-row: 1; text-align: end;
+  grid-column: -2; grid-row: 1; text-align: end;
   color: var(--site-muted);
   transition: translate var(--nf-motion-surface-duration) var(--nf-motion-surface-easing), color var(--nf-motion-shimmer-duration) var(--nf-motion-shimmer-easing);
 }
 @media (hover: hover) {
-  .home-layer__link:hover .home-layer__label,
+  /* the name a step lighter (the accent is too close to the text in Base, and the same in Mist); the arrow takes the accent */
+  .home-layer__link:hover .home-layer__label { color: var(--site-muted); }
   .home-layer__link:hover .home-layer__arrow { color: var(--site-accent); }
   .home-layer__link:hover .home-layer__arrow { translate: var(--nf-motion-surface-distance) 0; }
 }
@@ -287,6 +293,10 @@
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .home-layer__sample { justify-content: flex-start; }
+}
+/* from 1280: the samples' column starts at about 60% of the row (the name 3 : the room after the samples 1), so the row reads as one */
+@media (min-width: 1280px) {
+  .home-layer__link { grid-template-columns: minmax(0, 3fr) var(--home-sample-w) minmax(0, 1fr) var(--home-arrow-w); }
 }
 /* Demos / Assets: one under the other, with the same rule between them as between the rows */
 .home-layer__inner > .home-layer__link + .home-layer__link {
@@ -343,11 +353,38 @@
     .home[data-scene='moss'] .home-layer__label { grid-column: 1 / -2; }
   }
 }
+/* from 1280 the name has 3/4 of the row less the sample, the arrow and three gaps: the longest name × 4/3 */
+@media (min-width: 1280px) {
+  @container (max-width: calc(19.53em + 252px)) {
+    .home:is([data-scene='base'], [data-scene='mist']) .home-layer__sample { display: none; }
+    .home:is([data-scene='base'], [data-scene='mist']) .home-layer__label { grid-column: 1 / -2; }
+  }
+  @container (max-width: calc(21.59em + 252px)) {
+    .home[data-scene='ocean'] .home-layer__sample { display: none; }
+    .home[data-scene='ocean'] .home-layer__label { grid-column: 1 / -2; }
+  }
+  @container (max-width: calc(16.89em + 176px)) {
+    .home[data-scene='moss'] .home-layer__sample { display: none; }
+    .home[data-scene='moss'] .home-layer__label { grid-column: 1 / -2; }
+  }
+}
 
 /* ---------- samples (decorative) ---------- */
-.home-sample__word {
-  font-size: min(var(--nf-typescale-title-lg-size), var(--home-frame)); line-height: 1; letter-spacing: var(--nf-letter-spacing-wide);
-  color: var(--site-muted);
+.home-sample__glyph, .home-sample__mark {
+  /* the frame of Style's Aa (a control-s square, growing with its line only at large text), so they read as samples, not as words */
+  display: inline-grid; place-items: center; flex: none;
+  min-inline-size: var(--nf-size-control-s); block-size: max(var(--nf-size-control-s), 1lh); padding-inline: var(--nf-space-4xs);
+  border-radius: var(--nf-shape-corner-s); white-space: nowrap;
+}
+/* Principles: one large letter, outlined (a type specimen) */
+.home-sample__glyph {
+  border: 1px solid var(--nf-color-outline-variant); color: var(--site-text);
+  font-size: min(var(--nf-typescale-title-lg-size), calc(var(--nf-size-control-s) * 2 / 3)); line-height: 1;
+}
+/* Assets: the monogram in a tile (a figure; one line at every width) */
+.home-sample__mark {
+  background: var(--nf-color-primary-container-fill); color: var(--nf-color-primary-container-on-fill);
+  font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-font-weight-semibold); letter-spacing: var(--nf-letter-spacing-tight);
 }
 .home-sample__pair {
   /* a control-s square; with large text (200%) it widens instead of letting "Aa" out, and keeps the frame's height */
@@ -393,16 +430,9 @@
   border: 1px solid var(--nf-color-outline-variant);
   background: linear-gradient(var(--nf-color-primary-container-fill), var(--nf-color-surface-fill) 75%);
 }
-.home-sample__wordmark {
-  /* medium: no heavier than the names */
-  font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-font-weight-medium);
-  letter-spacing: var(--nf-letter-spacing-wide); color: var(--site-text);
-}
 @media (max-width: 767px) {
   /* SP: fewer pieces */
   .home-sample__type, .home-sample__pair[data-role='secondary'], .home-layer__sample .nf-badge { display: none; }
-  /* Principles keeps its sample (every row has one): one step smaller, still inside the frame */
-  .home-sample__word { font-size: min(var(--nf-typescale-title-md-size), var(--home-frame)); }
 }
 
 /* outside the layers: dashed rules from the left line to the right line (no side edges: the text stays on the lines) */
@@ -440,6 +470,4 @@
     --home-tile-w: calc((var(--home-sample-sp-w) - 3 * min(var(--nf-space-3xs), calc(var(--nf-size-control-s) * 2 / 9))) / 4);
     --home-chip: min(var(--home-gap), var(--home-tile-w));
   }
-  /* the wordmark on two lines, so the logo fits the column */
-  .home-sample__wordmark { display: flex; flex-direction: column; line-height: 1.1; }
 }

@@ -40,7 +40,8 @@ const themeChips = (kind: 'chip' | 'sky') =>
 
 /** A small piece of each layer, decorative (the whole layer is the link). */
 const samples: Record<string, ReactNode> = {
-  principles: <span className="home-sample__word">自然</span>,
+  // a type specimen: one large letter in the frame of Style's Aa
+  principles: <span className="home-sample__glyph">自</span>,
   styles: (
     <>
       <span className="home-sample__pair" data-role="primary">Aa</span>
@@ -70,11 +71,8 @@ const samples: Record<string, ReactNode> = {
   ),
   themes: themeChips('chip'),
   demos: themeChips('sky'),
-  assets: (
-    <span className="home-sample__wordmark">
-      <span>Nature</span> <span>Fusion</span>
-    </span>
-  ),
+  // a mark (a figure, one line at every width): the monogram in a tile
+  assets: <span className="home-sample__mark">NF</span>,
 };
 
 function LayerLink({ id }: { id: string }) {
