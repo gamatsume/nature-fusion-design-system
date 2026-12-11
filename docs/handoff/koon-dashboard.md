@@ -298,3 +298,26 @@ Moss で詰めてよい最小の値を決め、下回る所を直した（Moss �
 | Header | 使っていない | ドロワーの閉じるボタンがアイコン＋文字に（koon への影響なし） |
 
 - 確かめ方：koon のコピーに入れて 375px・タッチで撮って比べた。ホーム（習慣のカードは「今日」）の高さ +60px（AppHeader・Pager の行）。「推移」のカレンダーは 5行の月で +70px、6行の月で +84px（DateGrid の行。koon が dist b0cbdec で測った実測は +80px）
+
+## 15. dist ce4572a → aff50a4 で koon に効く変更（2026-12-11）
+
+koon が今入れている dist ce4572a（main 84e59b2）から aff50a4（main 600ae13）までに、Moss と共通の部品で値が変わったもの。koon が dist を宣言ごとに比べて見つけ、こちらで元のコミットを確かめた。Ocean・Mist だけの変更は koon で使っていないので省く。
+
+| # | 部品 | 前 → 後 | 意図 | 元のコミット |
+|---|---|---|---|---|
+| 1 | Panel `emphasis="quiet"` | `padding-inline: var(--nf-space-component-l)` を消し、枠のある Panel と同じ余白に（Moss で左右 12 → 16px） | 仕様の変更。同じ列で、quiet の文字を上下の枠のある Panel の中身にそろえる（審査員の指摘） | e8adb10 |
+| 2 | Pager | `.nf-pager` の `flex-wrap` nowrap → wrap。`.nf-pager__select` の `display` inline-flex → inline-grid、`flex` 0 auto → none | 仕様の変更。320px で子が折り返せるように | 457dc8f・b86441a |
+| 3 | BarChart | 行の列 `minmax(3em,auto) 1fr minmax(3em,auto)` → `fit-content(40%) 1fr minmax(3em,auto)`。`.nf-bar-chart__value` の `white-space: nowrap` → `min-width: 0` | 仕様の変更。長いラベル・値でもはみ出さない（Stress の見本） | b86441a |
+| 4 | Badge・Tag | `display` inline-flex → inline-grid | 仕様の変更。長い文字で折り返せるように（Stress の見本） | b86441a |
+| 5 | DashboardGrid（並べ替えの最中） | 操作の帯を、カードの上に重ねる位置から、各項目の枠の上に足した帯の右上へ（項目が帯のぶん高くなる）。`.nf-dashboard-grid__step` の塗り（`surface-fill`）を消した | 仕様の変更。帯がカードの題の行（actions）と1つ上の項目を隠さないように | 6e4eff8 |
+| 6 | Header | `--nf-header-menu-button-min-width` 8.5em → 7.75em | 仕様の変更（Mist の作り直しのとき、全 Theme 共通）。koon は Header を使っていない | 57c022d |
+| 7 | Button（`size` m・s） | `padding` の上下に clamp を足した | 仕様の変更。ラベルが折り返したときの上下の余白。1行なら高さは変わらない | b86441a |
+
+値が同じで、koon の見た目が変わらないもの：
+- `1px solid` → `var(--nf-size-line-surface|rule) solid`（Moss は 1px）
+- Moss の `--nf-typescale-headline-size`（全幅で 24px のまま）
+- `:hover` を `@media (hover: hover)` の中へ移した（タッチ端末でホバーが残らない）
+
+koon の側の作業：1 と 5 は見た目が変わるので、入れたあとにダッシュボードと設定（Panel の控えめ）で確かめる。
+
+これからの連絡では、「koon に効く変更」を、koon が今入れている dist からの差で書く（前回の公開からの差だけにしない）。
