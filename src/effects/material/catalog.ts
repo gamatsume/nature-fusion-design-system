@@ -2,7 +2,7 @@ import type { EffectColorRole } from '../params';
 import { ASAMOYA_FOG, ASAMOYA_VEIL } from './Asamoya';
 import { NIJIMI_HALO } from './Nijimi';
 
-/** Effects that go on an image (Media `effect`). */
+/** Effects that go on an image (Kirie `effect`). */
 export type ImageEffectName = 'kiribare' | 'kumorigarasu' | 'togasumi' | 'kobo';
 export const imageEffectNames = ['kiribare', 'kumorigarasu', 'togasumi', 'kobo'] as const satisfies readonly ImageEffectName[];
 
@@ -31,7 +31,7 @@ export interface MaterialEffectDefinition {
 
 /** The material effects: on text and images (not backgrounds; not in effectCatalog). */
 export const materialEffectCatalog = [
-  // text clearing once = Utakata play="once" (components)
+  // text clearing once = the Kiribare component (Mist)
   { title: 'Kiribare', nameJa: '霧晴れ', target: 'image', description: 'ぼかしと霧が晴れて形が戻る。一度だけ。' },
   {
     title: 'Asamoya',

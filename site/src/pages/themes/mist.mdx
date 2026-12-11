@@ -32,13 +32,17 @@ import { Alert } from '@nf/components/Alert';
     <NoteItem id="obs-mist-edge">霧の中の形に輪郭の線はない。地との濃さの違いだけで形が分かる。</NoteItem>
 
     <NoteItem id="obs-mist-still">霧はほとんど動かない。日が差しても、濃さがわずかに変わるだけ。</NoteItem>
+
+    <NoteItem id="obs-mist-near">霧の庭を歩くと、遠い塀や松は隠れたまま、近づいた石から順に形が見えてくる。見えてくるのは1つずつ。</NoteItem>
   </NoteObservation>
   <NoteWords>
-    灰色・少ない・広い間・線のない境・ほとんど動かない。
+    灰色・少ない・広い間・線のない境・ほとんど動かない・近づくと見える・遠いものから隠れる。
 
     色 = 無彩色だけ（彩度 0）、区別 = 形と濃さ。余白 = 全 Theme でいちばん広く。
 
-    霧が遠いものから隠す。
+    構造 = 1画面に1つを置く1段の柱。画面に入ったところから霧が晴れる。
+
+    案内（ナビ）も、近づく（上へ戻す・フォーカスする）と現れる。
   </NoteWords>
   <NoteValues>
     - [Color](#color) = gray の段と white・black だけ。gray 35・5 は使わない（わずかに色を持つ）
@@ -52,8 +56,11 @@ import { Alert } from '@nf/components/Alert';
     - [`--nf-size-field-error-icon`](#spacing) = 16px（入力欄のエラー文の頭に記号）。[`--nf-size-control-focus-offset`](#spacing) = 2px（フォーカスの輪を欄から離す）
     - [`surface`](#motion)・[`settle`](#motion) の移動 = 2px、[`swell`](#motion) = 8px（Base 4px・16px）
     - [`--nf-material-edge-color`](/styles/material) = `transparent`、`grain` = `none`（光の縁と粒なし）。`opacity` = light 94% / dark 80%
-    - [構造](#構造)：Hero = `mist`（`ocean` の最小の高さの 70%）。見出し = Utakata `play="once"`（1.8s）。情景の下端 = 24% で `surface`、74% まで溶かす
-    - [Hero](#既定コンポーネント) = `mist`。霧の色 [`--nf-color-effect-veil`](#color) = light gray 98 / dark gray 25 ＋ 45（45%）。霞の流れ = [`drift-m`・`drift-l`](/styles/motion#drift-霧の流れ)（72s・108s）
+    - [Kasumi](/components/kasumi)：晴れ終わりの線 = 画面の上から 2/3。ぼかし = [`swell`](#motion) の移動 8px。段ごと晴れる時間 = swell × 2（0.5s）
+    - [Hero](/components/hero) `mist`：全幅の霧の情景（`ocean` の最小の高さの 70%）。見出し = [Kiribare](/components/kiribare)（1字 1.8s、遅れ最大 0.6s）。情景の下端 = 24% で `surface`、74% まで溶かす
+    - [Hero](/components/hero) `mist-words`（文字だけ）：題・リード・操作が現れる時間 = swell × 4（1s）。1つの遅れ = swell × 2
+    - [素材の Effect](/effects/material)：霧の色 [`--nf-color-effect-veil`](#color) = light gray 98 / dark gray 25 ＋ 45（45%）。霞の流れ = [`drift-m`・`drift-l`](/styles/motion#drift-霧の流れ)（72s・108s）
+    - [Header](/components/header) `mist`：高さ 60px・ロゴとメニューボタンの2つ。下へのスクロールで退く。[Footer](/components/footer) `mist`：1段・リンク3つまで
   </NoteValues>
 </ObservationNote>
 
@@ -115,20 +122,20 @@ info と success は同じ段。区別 = アイコンの形と見出し。
 
 ## 構造
 
-| 項目 | Base | Mist |
+| 項目 | Mist | Base |
 |---|---|---|
-| ページの骨組み | 1段 | 1段。頭 = 全幅の霧の情景（Hero `mist`、`ocean` の最小の高さの 70%）、文字は情景の下の地 |
-| Header | 線あり | 組みは Base と同じ。線なし（`--nf-size-line-rule` 0） |
-| Footer | 線あり | 組みは Base と同じ。線なし |
-| ナビ | 上 | 上（Base と同じ） |
-| 部品のセット | 背景の Effect あり | 背景の Effect なし。[素材の Effect](/effects/material)（遠霞・光芒・霧晴れ）を Hero と画像にだけ |
-| 中身の形 | 見出し・本文・部品 | 写真・作品・長い文。見出しは見えたときに一度だけ晴れる |
-| 密度 | 基準 | 低い。余白 = 全段で Base 以上 |
+| <span className="doc-nowrap">ページの骨組み</span> | 頭 = 全幅の霧の情景（Hero `mist`）。その下 = 1段の狭い柱（文字 32rem・写真 48rem、中央）。1画面に1つ。段の間 = 地の灰色の段 | コンテナ全幅の格子 |
+| <span className="doc-nowrap">Header</span> | 60px・1段・ロゴとメニューボタンの2つ。線も地もない。下へのスクロールで退き、上へのスクロール・フォーカスで戻る | 65px（下の線 1px を含む）・1段・ロゴ＋ナビ（pc）＋操作。スクロールしても残る |
+| <span className="doc-nowrap">Footer</span> | 1段（375px では縦に3段）・名前・リンク3つまで・著作権。線なし。高さ 100px（1440px）/ 188px（375px） | 列の見出しつきの多段。高さ 283px（1440px）/ 572px（375px） |
+| <span className="doc-nowrap">ナビ</span> | どの幅でもメニューボタン → 全画面のメニュー。項目 `display-sm`（375px：32px、1440px：64px） | pc：バーの中。pc 未満：右からのドロワー（16px） |
+| <span className="doc-nowrap">部品のセット</span> | 専用：[Kasumi](/components/kasumi)・[Kirie](/components/kirie)・[Kiribare](/components/kiribare)。Mist の作り：Header・Footer・Hero の `mist`（Hero は文字だけの `mist-words` も）。合わない：Carousel・Dashboard Grid・Activity Grid・Stat の並び・Utakata・色で系列を分ける Chart | すべての部品 |
+| <span className="doc-nowrap">中身の形</span> | 見出しと短い文、写真1枚 | 表と数字・長い文と画像 |
+| <span className="doc-nowrap">密度</span> | 1画面に 2.8 項目 | 1画面に 5.9〜7.1 項目 |
 
 | 構造の向き | 効く値 |
 |---|---|
-| 近づくと<span className="doc-keep">見えてくる</span> | 見出し = [Utakata](/components/utakata#一度だけ晴れる) の `play="once"`（1.8s、遅れ最大 0.6s）。画像 = [Media](/components/media) の `effect="kiribare"`（2.6s） |
-| 情報を<span className="doc-keep">段階的に出す</span> | Hero：情景（霞・光）→ 晴れる見出し → リード・CTA の順に、上から下へ置く |
+| 近づくと<span className="doc-nowrap">見えてくる</span> | 見出し = [Kiribare](/components/kiribare)（1.8s、遅れ最大 0.6s）。画像 = [Kirie](/components/kirie) の `effect="kiribare"`（2.6s）。本文 = [Kasumi](/components/kasumi) |
+| 情報を<span className="doc-nowrap">段階的に出す</span> | Hero：情景（霞・光）→ 晴れる見出し → リード・CTA の順に、上から下へ置く |
 | 輪郭の薄い区切り | 情景の下端を地に溶かす（24% = `surface`、74% まで）。区切りの線 = 0px |
 | 広い余白 | 情景の高さのうち、文字の上 = 70% − `--nf-space-xl` |
 | 少ない部品 | Hero の層 = 背景・遠霞・光芒（塵 16）・文字だけ。`effect`（背景の Effect）を置かない |
@@ -137,8 +144,12 @@ info と success は同じ段。区別 = アイコンの形と見出し。
 
 | コンポーネント | 既定のバリアント |
 |---|---|
-| [Hero](/components/hero) | `mist`（遠霞＋光芒＋一度だけ晴れる見出し） |
+| [Header](/components/header) | `mist` |
+| [Footer](/components/footer) | `mist` |
+| [Hero](/components/hero) | `mist` |
 | ほか | `standard` |
+
+`variant="standard"` で Base の作りに戻る。
 
 ## Effect
 
@@ -150,8 +161,8 @@ info と success は同じ段。区別 = アイコンの形と見出し。
 |---|---|
 | [Togasumi](/effects/material#togasumi-遠霞) 遠霞 | Hero の背景 |
 | [Kobo](/effects/material#kobo-光芒) 光芒 | Hero の背景（筋の強さ 0.8、塵 16） |
-| [Utakata](/components/utakata#一度だけ晴れる)（`play="once"`） | Hero の見出し |
-| [Kiribare](/effects/material#kiribare-霧晴れ) 霧晴れ | 画像（`Media effect="kiribare"`）。使う側が選ぶ |
+| [Kiribare](/components/kiribare) 霧晴れ（文字） | Hero の見出し |
+| [Kiribare](/effects/material#kiribare-霧晴れ) 霧晴れ（画像） | 画像（[Kirie](/components/kirie) の `effect="kiribare"`）。使う側が選ぶ |
 | [Asamoya](/effects/material#asamoya-朝靄) 朝靄・[Nijimi](/effects/material#nijimi-滲み) 滲み・[Kumorigarasu](/effects/material#kumorigarasu-曇り硝子) 曇り硝子 | 使う側が選ぶ |
 
 霧・光・水滴の色 = 灰色のロールだけ（`effect-veil`・`scene-light`・`scene-glint`）。

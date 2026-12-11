@@ -117,6 +117,7 @@ const router = createBrowserRouter(
     { path: 'demos/whale-song/about', element: demoPage('whale-song') },
     { path: 'demos/kokeniwa', element: demoPage('kokeniwa') },
     { path: 'demos/hidamari', element: demoPage('hidamari') },
+    { path: 'demos/asagiri', element: demoPage('asagiri') },
   ],
   { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' },
 );

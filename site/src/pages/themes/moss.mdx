@@ -38,6 +38,8 @@ import { MossSample } from '../../docs/dashboard';
     <NoteItem id="obs-moss-relief">苔の面は低く波打ち、起伏は小さい。</NoteItem>
 
     <NoteItem id="obs-moss-firefly">夕暮れから夜、湿った苔の上を蛍が低く、ゆっくり飛ぶ。朝の苔庭には出ない。</NoteItem>
+
+    <NoteItem id="obs-moss-work">苔庭の手入れでは、毎朝、同じ場所に屈んで区画を順に見て回る。道具は手元の低い位置に置き、目は地面から離さない。</NoteItem>
   </NoteObservation>
   <NoteWords>
     低い・小さい・密・平ら。色 = 無彩色の地＋苔の緑1系統、動き = 短く、わずかに。
@@ -45,6 +47,10 @@ import { MossSample } from '../../docs/dashboard';
     横の動き = 摩擦、照り = 短く、起伏 = 小さく。形 = 小さな丸み。
 
     光 = 近く・小さく・湿って弱い。夜だけ。
+
+    手元・順に見て回る。行き先（区画）は脇に並べて常に見せ、上の帯は低くして道具だけを置く。
+
+    画面 = 横のナビ＋低いヘッダー＋区画の格子＋細い状態の行。大きな絵の区画と大きな Footer は持たない。
   </NoteWords>
   <NoteValues>
     - [`--nf-color-primary-fill`](#色の役割) = light 130-35 / dark 130-75。secondary・tertiary = gray
@@ -61,6 +67,10 @@ import { MossSample } from '../../docs/dashboard';
     - [`current`](#motion) = 150ms・`out-friction`（地面の摩擦：一定の割合で遅くなって止まる。[Motion](/styles/motion#摩擦の近似)。Base 200ms・`in-out`）
     - [`--nf-shape-card`](#shape) = 8px・`control` = 6px・`button` = 6px・`inner` = 4px（Base 12px・8px・全丸・4px）
     - [`--nf-grid-max-width`](#grid) = 1600px、列 = 1 / 2 / 3 / 6
+    - [Nav Rail](/dashboard/nav-rail) の幅：`--nf-nav-rail-width` = 168px、`--nf-nav-rail-compact-width` = 84px（768〜1279px）
+    - [Header](/components/header) `moss` = 44px（`--nf-size-control-m` 32px ＋ 上下 `--nf-space-component-s` 6px）。Base 64px
+    - [Footer](/components/footer) `moss`・[Status Bar](/dashboard/status-bar) = 36px（`--nf-size-control-s` 28px ＋ 上下 `--nf-space-component-xs` 4px）
+    - 「構造」の密度の Base = 同じページに Base のトークン（`data-theme="base"`）を当てて数えた値
     - 苔の上の蛍 → [Hotaru](/effects/hotaru)（[`color`](/effects/hotaru#props) = `primary`・`opacity` 0.4・`size` 0.8・`count` 12・`speed` 0.4。既定 `tertiary`・0.85・1・16・0.6）。Mode = dark のみ
   </NoteValues>
 </ObservationNote>
@@ -167,14 +177,34 @@ Moss にしかない段：`display-xl`・`headline-sm`・`title-xl`・`title-sm`
 
 <GridTable theme="moss" />
 
+## 構造
+
+| 項目 | Base | Moss |
+|---|---|---|
+| ページの骨組み | 1段：Header・本文・Footer を縦に積む | [App Shell](/dashboard/app-shell)：左にナビの列、右に Header・本文の格子・状態の行。375 = Header・本文・状態の行・下のナビ |
+| Header | 1段、65px（1440・375 とも） | `moss`：1段、45px（44px ＋ 線 1px。1440・375 とも）。ナビは帯の中で横にスクロール。ドロワー・全画面メニューなし |
+| App Header（デモ） | — | [苔庭の手帳](/demos/kokeniwa)：1440 = 1段、45px。375 = 2段、57px |
+| Footer | ロゴ・説明・リンクの列・著作権表示。283px（1440）・572px（375） | 1行の細い帯。37px（36px ＋ 線 1px）。375 = 折り返し |
+| ナビ | 上の Header の中。1024px 未満はドロワー | 1440 = 左の縦の帯（168px、画面の高さ）。768〜1279 = 細い帯（84px）。375 = 画面の下の帯（53px、項目 44px） |
+| 部品のセット | サイト用の部品 | Moss だけ = App Shell・Nav Rail・Status Bar。使わない = Hero・Carousel・Reveal（[既定コンポーネント](#既定コンポーネント)） |
+| 中身の形 | 長い文と画像 | 表と数字・短い言葉 |
+| 密度 | 5 枚（一部が見えるもの 7 枚） | 8 枚（一部が見えるもの 11 枚） |
+
+密度 = [苔庭の手帳](/demos/kokeniwa)の最初の1画面（1440 × 900）に全体が入る Panel の数。
+
 ## 既定コンポーネント
 
 | コンポーネント | 既定 |
 |---|---|
 | [Button](/components/button) | `size="s"`（28px） |
+| [Header](/components/header) | `variant="moss"`（1段の低い帯） |
+| [Footer](/components/footer) | `variant="moss"`（細い状態の行） |
 
 | 部品セット | 定義 |
 |---|---|
+| [App Shell](/dashboard/app-shell) | ナビ・ヘッダー・本文・状態の行の骨組み |
+| [Nav Rail](/dashboard/nav-rail) | 左の縦の帯か画面の下の帯に並べるナビ |
+| [Status Bar](/dashboard/status-bar) | 最終更新・同期・件数の細い行 |
 | [App Header](/dashboard/app-header) | 薄いヘッダー |
 | [Mode Toggle](/dashboard/mode-toggle) | light / dark の切り替え |
 | [Panel](/dashboard/panel) | カード枠。優先度3段・空の表示 |
@@ -187,6 +217,14 @@ Moss にしかない段：`display-xl`・`headline-sm`・`title-xl`・`title-sm`
 | [Stat](/dashboard/stat) | 数字と見出し |
 | [Empty State](/dashboard/empty-state) | 空の表示 |
 | [Prose](/dashboard/prose) | Markdown の本文 |
+
+| 使わない部品 | 代わり |
+|---|---|
+| [Hero](/components/hero)（飾りの大きな区画） | 格子の中の Panel |
+| [Carousel](/components/carousel) | Panel の中の Pager・Tabs |
+| 大きな [Footer](/components/footer) | Footer `moss`・Status Bar |
+| [Reveal](/components/reveal)（スクロールで出る演出） | なし |
+| [Section](/components/section) の大きなリズム | Dashboard Grid の間 |
 
 ## Effect
 

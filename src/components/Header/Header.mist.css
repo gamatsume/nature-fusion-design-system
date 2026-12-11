@@ -1,0 +1,93 @@
+/* Header variant="mist" (Header.mist.tsx): no line, no ground; the logo and the menu button only.
+   The bar = the menu button (48px) + room for its focus ring above and below (Mist 60px; Base 64px) */
+.nf-header[data-variant='mist'] {
+  background: none; border: 0;
+}
+.nf-header[data-variant='mist'] .nf-header__inner { height: calc(var(--nf-header-menu-button-icon-size) + 2 * var(--nf-space-component-xs)); }
+/* the page under the bar: the ground of the page behind the bar, fading out below it (no edge) */
+.nf-header[data-variant='mist']::before {
+  content: ''; position: absolute; inset: 0 0 calc(-1 * var(--nf-space-s)); z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, var(--nf-color-surface-fill) calc(100% - var(--nf-space-s)), transparent);
+  opacity: 0;
+}
+.nf-header[data-variant='mist'][data-scrolled]::before { opacity: 1; }
+/* landed on an anchor (data-landed, Header.mist.tsx): the bar is back, with no ground; it sits on the landed layer's own
+   top space. A Kasumi layer lands with its top on the top of the screen (the scroll-padding of the sticky Header,
+   Header.css, taken back), so no band of the layer before it shows above */
+.nf-header[data-variant='mist'][data-landed]::before { opacity: 0; }
+:root:has(.nf-header[data-variant='mist']) .nf-kasumi__layer { scroll-margin-top: calc(-1 * (var(--nf-header-height) + var(--nf-space-component-m))); }
+/* scrolled down: moves up (translate only). Back with :focus-visible inside */
+.nf-header[data-variant='mist'][data-away]:not(:has(:focus-visible)) {
+  translate: 0 calc(-100% - var(--nf-space-s)); pointer-events: none;
+}
+/* the withdrawing and its fading ground move only without reduced motion or the motion pause (as Kasumi and Hero mist):
+   otherwise the bar is simply gone or back */
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-motion='paused'])) .nf-header[data-variant='mist'] {
+    transition-property: translate;
+    transition-duration: calc(var(--nf-motion-swell-duration) * 2);
+    transition-timing-function: var(--nf-motion-swell-easing);
+  }
+  :where(:root:not([data-motion='paused'])) .nf-header[data-variant='mist']::before {
+    transition: opacity var(--nf-motion-swell-duration) var(--nf-motion-swell-easing);
+  }
+  :where(:root:not([data-motion='paused'])) .nf-header[data-variant='mist'][data-away]:not(:has(:focus-visible)) {
+    transition-duration: calc(var(--nf-motion-settle-duration) * 3);
+    transition-timing-function: var(--nf-motion-settle-easing);
+  }
+}
+/* the menu and close buttons: no line; icon after the label (row-reverse), its end on the content edge; both buttons
+   --nf-header-mist-menu-button-min-width; target 48px */
+:is(.nf-header[data-variant='mist'], .nf-header__menu[data-variant='mist']) .nf-header__menu-button { border-color: transparent; }
+:is(.nf-header[data-variant='mist'], .nf-header__menu[data-variant='mist']) .nf-header__menu-button:not([data-icon]) {
+  flex-direction: row-reverse;
+  min-width: var(--nf-header-mist-menu-button-min-width);
+}
+:is(.nf-header[data-variant='mist'], .nf-header__menu[data-variant='mist']) .nf-header__menu-button:not([data-icon]):not([data-spot]) {
+  margin-inline-end: calc(-1 * var(--nf-size-header-button-padding));
+}
+:is(.nf-header[data-variant='mist'], .nf-header__menu[data-variant='mist']) .nf-header__menu-button[data-icon] > svg {
+  width: var(--nf-size-icon-l); height: var(--nf-size-icon-l);
+}
+:is(.nf-header[data-variant='mist'], .nf-header__menu[data-variant='mist']) .nf-header__menu-button[data-icon]:not([data-spot]) {
+  margin-inline-end: calc((var(--nf-size-icon-l) - var(--nf-header-menu-button-icon-size)) / 2);
+}
+/* below tablet: the icon only (48px square; label visually hidden) */
+@media (max-width: 767px) {
+  :is(.nf-header[data-variant='mist'], .nf-header__menu[data-variant='mist']) .nf-header__menu-button:not([data-icon]) {
+    box-sizing: border-box; width: var(--nf-header-menu-button-icon-size); min-width: 0; padding: 0; justify-content: center;
+  }
+  :is(.nf-header[data-variant='mist'], .nf-header__menu[data-variant='mist']) .nf-header__menu-button:not([data-icon]):not([data-spot]) {
+    margin-inline-end: calc((var(--nf-size-icon-l) - var(--nf-header-menu-button-icon-size)) / 2);
+  }
+  :is(.nf-header[data-variant='mist'], .nf-header__menu[data-variant='mist']) .nf-header__menu-button:not([data-icon]) > svg {
+    width: var(--nf-size-icon-l); height: var(--nf-size-icon-l);
+  }
+  :is(.nf-header[data-variant='mist'], .nf-header__menu[data-variant='mist']) .nf-header__menu-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
+
+/* full-screen menu: the ground one gray step down; few links, large, in one column */
+.nf-header__menu[data-variant='mist'] {
+  background: var(--nf-color-surface-container-low-fill); color: var(--nf-color-surface-container-low-on-fill);
+}
+.nf-header__menu[data-variant='mist'] .nf-header__menu-head { height: calc(var(--nf-header-menu-button-icon-size) + 2 * var(--nf-space-component-xs)); }
+.nf-header__menu[data-variant='mist'] .nf-header__menu-title { color: var(--nf-color-on-surface-variant); }
+.nf-header__menu[data-variant='mist'] .nf-header__menu-body { justify-content: center; padding-block: var(--nf-space-m) var(--nf-space-xl); }
+.nf-header__menu[data-variant='mist'] .nf-navigation__list { gap: var(--nf-space-2xs); }
+.nf-header__menu[data-variant='mist'] .nf-navigation__link {
+  font-size: var(--nf-typescale-display-sm-size);
+  line-height: var(--nf-typescale-display-sm-line-height);
+  font-weight: var(--nf-typescale-display-sm-weight);
+  letter-spacing: var(--nf-letter-spacing-heading);
+}
+.nf-header__menu[data-variant='mist'] .nf-header__menu-actions { margin-top: var(--nf-space-m); }
+/* the links come out of the mist one by one: twice the usual step */
+.nf-header__menu[data-variant='mist'] :is(.nf-navigation__item, .nf-header__menu-actions) {
+  transition-duration: calc(var(--nf-motion-swell-duration) * 2);
+  transition-delay: calc(var(--_step, 0) * var(--nf-motion-shimmer-duration) * 2 / 3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-header__menu[data-variant='mist'] :is(.nf-navigation__item, .nf-header__menu-actions) { transition-delay: 0s; }
+}

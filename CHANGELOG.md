@@ -14,11 +14,13 @@
 ## Unreleased
 
 ### 追加
+- Moss 用の部品（ほかの Theme での見た目は保証しない）
+  - [App Shell](/dashboard/app-shell)：ナビ・ヘッダー・本文・状態の行の骨組み
+  - [Nav Rail](/dashboard/nav-rail)：左の縦の帯 / 画面の下の帯のナビ。トークン `--nf-nav-rail-width`（168px、1280px 以上）・`--nf-nav-rail-compact-width`（84px、768〜1279px）
+  - [Status Bar](/dashboard/status-bar)（`StatusItem`）：細い状態の行
 - Utakata：スクロールに合わせて、語がぼけた塊から結び、上へ溶けて消える一文（[Utakata](/components/utakata)）
   - `blur`・`drift`（既定 = トークン `--nf-utakata-blur` 0.18em・`--nf-utakata-drift` 0.25em）、`appear`・`vanish`（`false` = 消えない）・`stagger`
   - 動きを減らす設定・ページの動きを止める操作・JavaScript なし：くっきり表示のまま止まる
-  - `play`：`'scroll'`（既定）・`'once'`（スクロールに結ばず、画面に入ったとき一度だけ1字ずつ晴れて残る。[一度だけ晴れる](/components/utakata#一度だけ晴れる)）
-    - `once` = 1.8s（トークン `--nf-utakata-once-duration`）、文字ごとの遅れ = 最大 0.6s（`UTAKATA_ONCE_SPREAD_MS`）
 - Header の `menuButtonVariant`（`outlined`・`plain`・`tonal`）と `menuClassName`（ドロワー・全画面のメニューのクラス）。ボタンの文字の span にクラス `nf-header__menu-label` を付けた
 - Footer の `compactLayout`（`columns`・`stack`）・`density`（`default`・`airy`）・`wordmark`・`ambient`（`none`・`bubbles`）
 - `--nf-motion-ambient-duration`：ゆっくり繰り返す背景の動きの1周（Base 12s・Ocean 15s）
@@ -27,10 +29,24 @@
   - `axis`：Stack（`start`・`offset`）、Section（`start`・`offset`・`side`）、Prose（`start`・`offset`）。クラス `.nf-axis-offset`
   - `bleed`：Prose（`first`・`all`）・Media（`boolean`）。クラス `.nf-bleed`、幅の変数 `--nf-bleed-width`
   - `.nf-page-title`：ページの h1。一覧・人 = pc で display-xl、作品（`data-kind="detail"`）= pc で display-md
+- Mist：Kasumi（霞）。画面に入ったところから霧が晴れる、1段の柱（[Kasumi](/components/kasumi)）
+  - `KasumiLayer` の `ground`・`width`・`size`。子要素の `data-kasumi-plain` = 霧に入れない
+  - トークン `--nf-kasumi-text-width`・`media-width`・`layer-min-height`・`layer-short-min-height`
+- Mist：Header・Footer・Hero の `variant="mist"`
+  - Header = ロゴとメニューボタンだけ。下へのスクロールで退く
+  - Footer = 1段
+  - Hero の `mist`（Mist の既定）= 全幅の霧の情景。`background` の上に遠霞と光芒、見出し（`title` が文字列）は Kiribare。`background` なし = 霞と光だけ
+  - Hero の `mist-words` = 文字だけで、題・リード・操作が順に現れる
+  - トークン `--nf-header-mist-menu-button-min-width`・`--nf-hero-mist-words-text-width`・`--nf-hero-mist-words-title-compact-size`
+- Mist：Kirie（霧絵）。Media に霧・霞・光を重ねる（[Kirie](/components/kirie)）
+  - `effect`：`'kiribare'`・`'kumorigarasu'`・`'togasumi'`・`'kobo'`。ほかの Props は Media と同じ
+- Mist：Kiribare（霧晴れ）。画面に入ったとき一度だけ、1字ずつ晴れて残る一文（[Kiribare](/components/kiribare)）
+  - 1字 = 1.8s（トークン `--nf-kiribare-text-duration`）、文字ごとの遅れ = 最大 0.6s（`KIRIBARE_SPREAD_MS`）。`blur`・`drift`（既定 = `--nf-kiribare-text-blur` 0.18em・`--nf-kiribare-text-drift` 0.25em）
+- デモ Asagiri（朝霧、石庭の小さな美術館。Theme mist）
 - 素材の Effect（[素材の Effect](/effects/material)：文字・画像にかける霧・光）。入口 = `@nature-fusion/design-system/effects`
   - 文字：`Asamoya`（朝靄：24px 以上）・`Nijimi`（滲み：見出し）。`as` で要素
-  - 画像：`Media` の `effect`（`'kiribare'`・`'kumorigarasu'`・`'togasumi'`・`'kobo'`）。層だけの `Togasumi`・`Kobo`・`Kumorigarasu`
-  - `'kumorigarasu'` は装飾の画像だけ（`decorative`、または `children` なしで `alt=""`・`label` なし）。ほかの画像では付かない
+  - 層だけの `Togasumi`・`Kobo`・`Kumorigarasu`（画像に重ねるのは Mist 用の Kirie）
+  - Kirie の `'kumorigarasu'` は装飾の画像だけ（`decorative`、または `children` なしで `alt=""`・`label` なし）。ほかの画像では付かない
   - 曇り硝子の水滴：light 220個・不透明度 8〜30% / dark 70個・4〜12%
   - 曇り硝子の曇り直し：1.8s 晴れたまま、半分曇るまで約 5.5s、約 14s で元に戻る
   - 朝靄の帯：light = `surface-container-high` 26% / dark = `effect-veil` 45%
@@ -39,7 +55,6 @@
   - 印刷 = 晴れた姿。霧・霞・光の層は出さない
   - 背景の Effect（`effectCatalog`・`ThemeEffect`・Playground）には入らない
   - 止めたとき（`prefers-reduced-motion`・`<html data-motion="paused">`）= 静止した最後の姿
-- Hero の `variant="mist"`：背景に遠霞と光芒、見出し（`title` が文字列）は Utakata の `play="once"`。`background` なし = 霞と光だけ
 - トークン
   - 霧の色 `--nf-color-effect-veil`
     - Base・Mist = light gray 98 / dark gray 25 ＋ 45（45%）
@@ -53,11 +68,27 @@
 - `check:effects`：朝靄・滲みの霧の最も濃い所で、大きい文字 3:1 以上（全 Theme・Mode × surface の3段）
 
 ### 変更
+- Moss：Header の既定 = `variant="moss"`（1段の低い帯、44px。ドロワー・全画面メニューなし）、Footer の既定 = `variant="moss"`（細い1行、36px）。`variant="standard"` で今までの作りに戻る
+- Pager：最新へ戻るボタン（`resetLabel`）を ‹ の左に移した。DOM の順も同じ
+- Dashboard Grid：並び替え中の取っ手と ‹ › を、区画の中央から枠の上端の帯（右端）に移した
+- Moss：デモ[苔庭の手帳](/demos/kokeniwa)を App Shell・Nav Rail・Status Bar で組み直した。「今朝の庭」の帯は格子の中の Panel にした
+  - 区画の順を Nav Rail の順（ホーム → 予定 → 習慣 → サブスク → ノート）にそろえた。今日のマストと苔の区画は `primary`、今週と格言は `quiet`
+  - 状態の行は庭の今（フィード・のこりのマスト・乾いた区画・次の請求）。週の始まりと保存先はページ末の注記へ
+  - 3つの列の下端をそろえた（`fillColumns`）。「デモ一覧へ」は状態の行の右端に置いた
+- Panel：`quiet` の左右の余白を `default` と同じにした（今までは 4px ずれた）
+- Dashboard Grid：詰めた並び（`fillColumns`）を、描く前に測るようにした。読み込みのあとに区画が動かない
+- Mist の既定コンポーネント：Header・Footer・Hero = `mist`（前は `standard`。Hero は霧の情景、[Mist の構造](/themes/mist#構造)）。`variant="standard"` で前の作りに戻る
 - Section Heading の眉（`eyebrow`）と Anchor Nav の題：大文字と広い字間（`--nf-letter-spacing-wider`）をやめた（オーナーの決定 O-01）
+- Ocean の既定の Header・Footer・Hero を、深く潜る物語の構造に作り直した。`variant="standard"` で Base の作りに戻る（[Ocean › 構造](/themes/ocean#構造)）
+  - Header `ocean`：56px（`--nf-header-ocean-height`）、面と線なし、ロゴとメニューボタンだけ（ナビは常に全画面のメニュー）。下へのスクロールで隠れ、上へで戻る。`menu`・`material`・`actions` を使わない
+  - Footer `ocean`：ロゴ・リンク1行（`groups` を平らに）・著作権表示。`description`・`compactLayout`・`density` を使わない
+  - Hero `ocean`：高さ 100svh（床 560px。`--nf-hero-ocean-height`・`--nf-hero-ocean-min-height`）、題は下寄せ。追加の props：`id`・`diveHref`・`diveLabel`
+  - Ocean 用の部品：[Depth Section](/ocean/depth-section)・[Depth Gauge](/ocean/depth-gauge)。トークン `--nf-depth-section-min-height`・`--nf-depth-section-gauge-room`・`--nf-depth-gauge-tick`
+  - 共通の Header.css・Hero.css・Footer.css から、使わなくなった Ocean の古い作り（素材のバー、ドロワーの塗り、深海の Hero、波線の Footer）を消した
+  - AI 用ドキュメント・`check:pages`・`lint:docs` が `/ocean/*` のページも見る
 - Ocean の地の文字色を、青みのない白（gray-98）にした（[Ocean「波頭の泡」](/themes/ocean#obs-ocean-whitecap)）
   - `--nf-color-surface-on-fill`・`surface-container-low`・`surface-container`・`surface-container-high`・`surface-overlay` の `on-fill`：250-95（`surface-container-high` は 250-98）→ gray-98
   - `on-surface-variant` は 250-75 のまま。強い文字は白、弱い文字は海の青
-- Mist の既定：Hero = `mist`（[Mist の構造](/themes/mist#構造)）。背景の Effect は今までどおりなし
 
 ## 0.3.0 - 2026-12-10
 

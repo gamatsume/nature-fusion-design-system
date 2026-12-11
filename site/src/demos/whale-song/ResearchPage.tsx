@@ -1,9 +1,12 @@
 import { Button } from '@nf/components/Button';
 import { Link } from '@nf/components/Link';
 import { DemoImage } from '../DemoImage';
-import { Heading, PageIntro, research, wsHref } from './shared';
+import { Band, Heading, IntroMedia, PageIntro, research, wsHref, type Zone } from './shared';
 
-/* Whale Song — research: the three studies in depth, then the papers. */
+/* Whale Song — research: the three studies in depth (one band each), then the papers at the bottom of the deep band. */
+
+/** Band of each study, in order. */
+const studyZones: Zone[] = ['epi', 'meso', 'bathy'];
 
 const details: Record<string, { body: string[]; facts: [string, string][] }> = {
   song: {
@@ -39,38 +42,47 @@ const papers = [
 export function ResearchPage() {
   return (
     <>
-      <PageIntro
-        label="Research"
-        title="聴いて、見分けて、追いかける。"
-        lead="三つの研究で、鯨の暮らしと海の変化を記録しています。"
-        scene="buoy"
-        caption="仮の図：夜明け前の調査船から、水中マイクを海へ下ろす"
-      />
+      <PageIntro label="Research" title="聴いて、見分けて、追いかける。" lead="三つの研究で、鯨の暮らしと海の変化を記録しています。" />
 
       {research.map((r, i) => (
-        <section key={r.id} id={r.id} className="demo-section ws-study" aria-labelledby={`ws-study-${r.id}`} data-side={i % 2 ? 'end' : 'start'}>
-          <div className="nf-container nf-grid ws-study__grid">
-            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-6 ws-study__media nf-reveal">
-              <DemoImage scene={r.scene} ratio="16 / 9" caption={r.caption} />
-            </div>
-            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-6 ws-study__body nf-reveal">
-              <p className="ws-study__meta">{r.meta}</p>
-              <h2 id={`ws-study-${r.id}`} className="ws-study__title">{r.title}</h2>
-              {details[r.id].body.map((t) => (
-                <p key={t}>{t}</p>
-              ))}
-              <dl className="ws-facts">
-                {details[r.id].facts.map(([k, v]) => (
-                  <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+        <Band
+          key={r.id}
+          zone={studyZones[i]}
+          page="research"
+          media={i === 0 ? <IntroMedia scene="buoy" caption="仮の図：夜明け前の調査船から、水中マイクを海へ下ろす" /> : undefined}
+        >
+          <section id={r.id} className="demo-section ws-study" aria-labelledby={`ws-study-${r.id}`} data-side={i % 2 ? 'end' : 'start'}>
+            <div className="nf-container nf-grid ws-study__grid">
+              <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-6 ws-study__media nf-reveal">
+                <DemoImage scene={r.scene} ratio="16 / 9" caption={r.caption} />
+              </div>
+              <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-6 ws-study__body nf-reveal">
+                <p className="ws-study__meta">{r.meta}</p>
+                <h2 id={`ws-study-${r.id}`} className="ws-study__title">{r.title}</h2>
+                {details[r.id].body.map((t) => (
+                  <p key={t}>{t}</p>
                 ))}
-              </dl>
-              {r.id === 'song' && <p className="ws-more"><Link href={wsHref('', 'listen')}>歌を聴く</Link></p>}
-              {r.id === 'catalog' && <p className="ws-more"><Link href={wsHref('whales')}>尾びれの図鑑</Link></p>}
+                <dl className="ws-facts">
+                  {details[r.id].facts.map(([k, v]) => (
+                    <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+                  ))}
+                </dl>
+                {r.id === 'song' && <p className="ws-more"><Link href={wsHref('', 'listen')}>歌を聴く</Link></p>}
+                {r.id === 'catalog' && <p className="ws-more"><Link href={wsHref('whales')}>尾びれの図鑑</Link></p>}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+          {i === research.length - 1 && <ResearchFoot />}
+        </Band>
       ))}
+    </>
+  );
+}
 
+/** The bottom of the deep band: the papers, then a line about support. */
+function ResearchFoot() {
+  return (
+    <>
       <section id="papers" className="demo-section ws-papers" aria-labelledby="ws-papers-title">
         <div className="nf-container nf-grid">
           <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 nf-reveal">

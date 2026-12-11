@@ -1,0 +1,43 @@
+/* Kirie: a Media with a material effect in its frame. The root (.nf-kirie) takes no box (display: contents), so the
+   Media inside it is laid out as a plain Media (fill, bleed, grid places); it carries data-effect and data-reveal. */
+.nf-kirie { display: contents; }
+
+/* Kumorigarasu: the trail is read on the Media root; a vertical swipe still scrolls the page */
+.nf-kirie[data-effect='kumorigarasu'] .nf-media { touch-action: pan-y; }
+.nf-kirie[data-effect='kumorigarasu'] .nf-media__frame { cursor: crosshair; }
+
+/* ---------- Kiribare 霧晴れ: the picture clears and the fog slides away, once, when it comes into view ---------- */
+/* the picture in the fog (--nf-kiribare-*): before it clears, and where the clearing starts */
+.nf-kirie[data-reveal] {
+  --nf-kiribare-fog: blur(var(--nf-kiribare-blur)) contrast(var(--nf-kiribare-contrast)) brightness(var(--nf-kiribare-brightness));
+}
+.nf-kirie[data-reveal='wait'] .nf-media__frame > :not(.nf-material-layer) { filter: var(--nf-kiribare-fog); transform: scale(var(--nf-kiribare-scale)); }
+.nf-kirie[data-reveal='wait'] .nf-media__frame > .nf-kiribare-veil { opacity: 1; }
+.nf-kirie[data-reveal='play'] .nf-media__frame > :not(.nf-material-layer) {
+  /* 2.6s with drift-s 36s */
+  animation: nf-kiribare-image calc(var(--nf-motion-drift-s-duration) / 14) var(--nf-motion-swell-easing) both;
+}
+.nf-kirie[data-reveal='play'] .nf-media__frame > .nf-kiribare-veil {
+  animation: nf-kiribare-veil calc(var(--nf-motion-drift-s-duration) / 14) var(--nf-motion-swell-easing) both;
+}
+@keyframes nf-kiribare-image {
+  from { filter: var(--nf-kiribare-fog); transform: scale(var(--nf-kiribare-scale)); }
+  to { filter: none; transform: none; }
+}
+@keyframes nf-kiribare-veil {
+  from { opacity: 1; mask-position: 0 0; }
+  to { opacity: 0; mask-position: 520px 0; }
+}
+
+/* ---------- stopped (the page's pause or reduced motion): the cleared look ---------- */
+:root[data-motion='paused'] .nf-kirie[data-reveal] .nf-media__frame > :not(.nf-material-layer) { animation: none; opacity: 1; filter: none; transform: none; }
+:root[data-motion='paused'] .nf-kirie[data-reveal] .nf-media__frame > .nf-kiribare-veil { animation: none; opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .nf-kirie[data-reveal] .nf-media__frame > :not(.nf-material-layer) { animation: none; opacity: 1; filter: none; transform: none; }
+  .nf-kirie[data-reveal] .nf-media__frame > .nf-kiribare-veil { animation: none; opacity: 0; }
+}
+
+/* ---------- print: the cleared picture (the layers are hidden by the material effects' CSS) ---------- */
+@media print {
+  .nf-kirie[data-reveal] .nf-media__frame > :not(.nf-material-layer) { animation: none !important; opacity: 1 !important; filter: none !important; transform: none !important; }
+}

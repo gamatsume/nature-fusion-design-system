@@ -1,0 +1,107 @@
+---
+principles: [1, 2]
+from: [/themes/ocean, /ocean/depth-section]
+aliases: [深さのナビ, 深度計, ページ内ナビ]
+revision: 1
+updated: 2026-12-10
+---
+import { PageHeader, Preview, Usage } from '../../docs';
+import { DepthGauge } from '@nf/components/DepthGauge';
+
+export const items = [
+  { id: 'doc-surface', label: '水面', depth: 0 },
+  { id: 'doc-epi', label: '表層', depth: 100 },
+  { id: 'doc-meso', label: '中深層', depth: 400 },
+  { id: 'doc-bathy', label: '深層', depth: 1000 },
+];
+
+export const code = `
+<DepthGauge
+  items={[
+    { id: 'surface', label: '水面', depth: 0 },
+    { id: 'epi', label: '表層', depth: 100 },
+    { id: 'meso', label: '中深層', depth: 400 },
+    { id: 'bathy', label: '深層', depth: 1000 },
+  ]}
+/>
+`;
+
+<PageHeader title="Depth Gauge" status="beta" lead="区画への移動と、いまの深さ。" />
+
+Ocean 用。ほかの Theme での見た目は保証しない。
+
+<Preview theme="ocean" code={code} column>
+  <DepthGauge items={items} floating={false} label="深さ（見本）" />
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={['Depth Section を並べた Ocean のページ（1ページに1つ）']}
+  avoid={['Ocean 以外の Theme', '区画が1つのページ', 'ページの間の移動（Header）']}
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Depth Section](/ocean/depth-section) | 行き先の区画 |
+| [Anchor Nav](/components/anchor-nav) | ページ内の目次。Ocean ではこの部品が代わり |
+| [Header](/components/header#バリアント) | `ocean` = ページの間の移動（全画面のメニュー） |
+
+### 根拠
+
+由来：0 → 1000m ← [Ocean「深い・静か」](/themes/ocean#obs-ocean-depth) → `--nf-depth-gauge-tick`
+
+## 使い方
+
+### 置き場所
+
+| `floating` | 幅 | 置き場所 |
+|---|---|---|
+| `true` | pc | 右端の中ほど、縦。上にいまの深さ、下に区画の深さの目盛り。いまの区画の深さは上の数字だけ（一覧では読み上げのみ）。名前は hover・フォーカスで出る |
+| `true` | pc 未満 | 下端、1行。名前と深さ。水面（画面の 50% まで）と最後の区画の後では下へ隠れる。フォーカスが入ると出る |
+| `false` | 全幅 | 流れの中、1行（見本・目次） |
+
+### いまの深さ
+
+| 項目 | 値 |
+|---|---|
+| いまの区画 | 上端が画面の高さ 40% を過ぎた最後の区画 |
+| 深さ | いまの区画の `depth`。次の区画の上端が読む線を越えるまで変わらない。単位の前に空きなし（`1000m`、区画の印と同じ） |
+| 印 | いまの区画のリンク：目盛りが `primary`、文字が `surface-on-fill` |
+
+### 動き
+
+| 項目 | 値 |
+|---|---|
+| 出る | `surface`（Ocean = `spring-buoyant`） |
+| 隠れる | `settle` |
+| reduced motion・ページの動きの停止 | 移動なし（すぐ隠れる・出る） |
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `{ id, label, depth }[]` | — | 区画（上から順）。`id` = Depth Section・Hero の id、`depth` = m |
+| `label` | `string` | `'深さ'` | `<nav>` の名前 |
+| `floating` | `boolean` | `true` | 画面に固定する。`false` = 流れの中に1行 |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 構造 | `<nav aria-label>` の中に `<ol>`。リンクの名前 = 区画の名前と深さ | 1.3.1・2.4.4 |
+| いまの区画 | `aria-current="location"` | 1.3.1 |
+| いまの深さ | 表示だけ（`aria-hidden`）。変わるたびに読み上げない | 4.1.3 |
+| 触れる大きさ | リンクの高さ 44px | 2.5.8 |
+| 隠れているとき | フォーカスが入ると出る | 2.4.7 |
+| フォーカス | 2px の輪 | 2.4.7 |
+
+| 使う側 | 定義 |
+|---|---|
+| `items` | 区画の名前は見出しと同じ語か深さの名前 |
+| `label` | 1ページに `<nav>` が複数あるときは区別できる名前に |
+| 置く位置（DOM） | `floating` は `<main>` の後ろ（Tab で本文の後に来る）。見た目は固定の位置のまま |

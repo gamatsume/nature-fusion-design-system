@@ -1,0 +1,22 @@
+{
+  "$description": "Hero dimensions.",
+  "hero": {
+    "$type": "dimension",
+    "ocean-height": {
+      "$value": "100svh",
+      "$description": "Height of the Ocean Hero (Hero.ocean): one full screen."
+    },
+    "ocean-min-height": {
+      "$value": "{dimension.560}",
+      "$description": "Least height of the Ocean Hero."
+    },
+    "mist-words-text-width": {
+      "$value": "32rem",
+      "$description": "variant=\"mist-words\": width of the column of the words. Same value as kasumi.text-width."
+    },
+    "mist-words-title-compact-size": {
+      "$value": "{font-size.40}",
+      "$description": "variant=\"mist-words\" below 768px: size of the title."
+    }
+  }
+}

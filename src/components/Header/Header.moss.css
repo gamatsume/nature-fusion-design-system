@@ -1,0 +1,70 @@
+/* Header variant="moss": one low row. Height = control-m + component-s above and below (Moss: 32 + 6 × 2 = 44px).
+   --_bar: the row's height; the navigation links fill it (a 44px target in Moss without growing on touch). */
+.nf-header-moss {
+  --_bar: calc(var(--nf-size-control-m) + var(--nf-space-component-s) * 2);
+  position: sticky; top: 0; z-index: var(--nf-layer-sticky);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
+  background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
+  border-bottom: var(--nf-size-line-rule) solid var(--nf-color-outline-variant);
+}
+/* sticky: in-page links and focused elements land below the bar (2.4.11) */
+:root:has(.nf-header-moss) { scroll-padding-top: calc(var(--nf-size-control-m) + var(--nf-space-component-s) * 2 + var(--nf-space-component-m)); }
+/* material: translucent surface, blurred backdrop, lit edge */
+.nf-header-moss[data-material] {
+  background: color-mix(in srgb, var(--nf-color-surface-fill) var(--nf-material-opacity), transparent);
+  backdrop-filter: blur(var(--nf-material-blur));
+  box-shadow: var(--nf-material-edge);
+  background-image: var(--nf-material-grain);
+}
+@media (prefers-reduced-transparency: reduce), print {
+  .nf-header-moss[data-material] { background-image: none; }
+}
+.nf-header-moss__inner {
+  box-sizing: border-box; display: flex; align-items: center; gap: var(--nf-space-component-l);
+  min-height: var(--_bar);
+  padding-inline: var(--nf-grid-margin);
+}
+.nf-header-moss__logo {
+  /* the logo keeps its width; only the navigation shrinks (and scrolls sideways) */
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: var(--nf-typescale-title-sm-size);
+  line-height: var(--nf-typescale-title-sm-line-height);
+  font-weight: var(--nf-typescale-title-sm-weight);
+}
+.nf-header-moss__logo a { color: inherit; text-decoration: none; border-radius: var(--nf-shape-corner-xs); }
+.nf-header-moss__logo a:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+/* the navigation takes the room left; links that do not fit scroll sideways (Navigation, placement bar) */
+.nf-header-moss__nav { flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; }
+.nf-header-moss__nav > .nf-navigation { min-width: 0; }
+.nf-header-moss .nf-navigation__link {
+  min-height: var(--_bar); padding-block: 0; padding-inline: var(--nf-space-component-m);
+  font-size: var(--nf-typescale-label-md-size);
+  line-height: var(--nf-typescale-label-md-line-height);
+}
+.nf-header-moss .nf-navigation[data-placement='bar'] .nf-navigation__link:is([aria-current='page'], [aria-current='location'])::after {
+  left: var(--nf-space-component-m); right: var(--nf-space-component-m); bottom: 0;
+}
+.nf-header-moss__actions { display: flex; align-items: center; gap: var(--nf-space-component-s); margin-left: auto; flex: 0 0 auto; }
+/* no navigation: the actions still sit at the end */
+.nf-header-moss__logo:has(+ .nf-header-moss__actions) { margin-right: auto; }
+
+/* skip link: visible on focus, a 44px target */
+.nf-header-moss__skip {
+  position: absolute; left: var(--nf-space-component-l); top: var(--nf-space-component-s); z-index: 1;
+  box-sizing: border-box; display: inline-flex; align-items: center; min-height: 44px;
+  padding: var(--nf-space-component-s) var(--nf-space-component-l);
+  border-radius: var(--nf-shape-corner-s);
+  background: var(--nf-color-primary-fill); color: var(--nf-color-primary-on-fill);
+  font-size: var(--nf-typescale-label-lg-size); font-weight: var(--nf-typescale-label-lg-weight);
+  translate: 0 -200%;
+}
+.nf-header-moss__skip:focus { translate: 0 0; outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
+
+/* touch: the logo link is 44px tall; the actions sit (44 - control-s) apart so their 44px areas (Button) do not overlap */
+@media (pointer: coarse) {
+  .nf-header-moss__logo > a { display: inline-block; padding-block: max(0px, (44px - 1lh) / 2); }
+  .nf-header-moss__actions { gap: max(var(--nf-space-component-s), 44px - var(--nf-size-control-s)); }
+}
+/* a short label (2 letters) still gives a 44px wide target */
+.nf-header-moss .nf-navigation__link { min-width: 44px; justify-content: center; }

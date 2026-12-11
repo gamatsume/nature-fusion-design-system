@@ -1,0 +1,14 @@
+{
+  "$description": "DepthSection (Ocean): one full-screen band of a dive.",
+  "depth-section": {
+    "$type": "dimension",
+    "min-height": {
+      "$value": "100svh",
+      "$description": "Least height of a band: one full screen."
+    },
+    "gauge-room": {
+      "$value": "{dimension.48}",
+      "$description": "From pc: room kept at the inline end of the band's content for the floating DepthGauge (its marks and depths, beyond the grid margin)."
+    }
+  }
+}

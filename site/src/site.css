@@ -862,14 +862,14 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .doc-observation dd ul { padding-left: 1.2em; }
 .site-main .doc-observation :not(pre) > code { background: none; padding: 0; color: inherit; }
 .doc-observation dd li + li { margin-top: var(--nf-space-4xs); }
+/* a long token name (a nowrap link) may break inside the narrow value column (SP), instead of running past the page */
+.site-main .doc-observation dd :is(a, code) { white-space: normal; overflow-wrap: anywhere; }
 .doc-observation__item { scroll-margin-top: calc(var(--site-header-h) + var(--nf-space-xs)); }
 .doc-observation dd > .doc-observation__item { margin-block: 0; --nf-landing-spread: 2px; }
 .doc-observation dd > .doc-observation__item + .doc-observation__item { margin-block-start: var(--nf-space-4xs); }
 /* 由来：below 768px one item per line; the「value ←」is not broken, the「→」stays after the link.
    A token moves to the next line whole, and breaks inside only when it is wider than the line */
 .doc-origin__keep { white-space: nowrap; }
-/* a phrase kept on one line (a short label in a table: no 1–2 characters left at a line end, in any browser) */
-.doc-keep { white-space: nowrap; }
 .doc-origin__src { white-space: normal; }
 .doc-origin code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; text-indent: 0; }
 @media (max-width: 767px) {
@@ -1040,6 +1040,16 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 }
 .doc-sample-site { width: 100%; background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill); }
 .doc-sample-site__section { padding-block: var(--nf-space-m); }
+/* Mist: the Hero's narrow column starts on the logo's line in the sample frame (centred, it sits off the logo by a gap that reads as a mistake) */
+.doc-sample-site .nf-hero[data-variant='mist'] .nf-hero__content { margin-inline: 0; }
+/* at tablet the frame beside the side nav is about 480px, not the screen: the tablet step-up (display-md) leaves 「庭は」 alone
+   on a line there, so the sample keeps display-sm */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .doc-sample-site .nf-hero[data-variant='mist'] .nf-hero__title {
+    font-size: var(--nf-typescale-display-sm-size);
+    line-height: var(--nf-typescale-display-sm-line-height);
+  }
+}
 
 /* ---------- effect samples ---------- */
 .doc-playground-link { margin: var(--nf-space-2xs) 0 0; font-weight: var(--nf-font-weight-semibold); }
@@ -1075,6 +1085,9 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 .doc-dash { display: flex; flex-direction: column; gap: var(--nf-grid-gutter); width: 100%; background: var(--nf-color-surface-container-low-fill); padding-bottom: var(--nf-grid-gutter); }
 .doc-dash > .doc-dash-row { padding-inline: var(--nf-grid-margin); }
 .doc-dash-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--nf-grid-gutter); width: 100%; align-items: start; }
+/* Nav Rail sample: the content area as pale blocks (empty: the shell takes the full width) */
+.doc-rail-shell { width: 100%; }
+.doc-rail-block { min-height: 7.5rem; border-radius: var(--nf-shape-card); background: var(--nf-color-surface-container-fill); }
 
 /* stacked tables: code in a cell wraps instead of being cut */
 @media (max-width: 1023px) {

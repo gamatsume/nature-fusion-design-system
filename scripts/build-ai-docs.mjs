@@ -83,7 +83,7 @@ const exportsOf = (dir) => {
   return [...names];
 };
 const componentDirs = [...read('src/index.ts').matchAll(/from '\.\/components\/([^']+)'/g)].map((m) => m[1]);
-const pageList = [...nav.matchAll(/\{ path: '(\/(?:components|dashboard)\/[^']+)', title: '([^']+)'/g)]
+const pageList = [...nav.matchAll(/\{ path: '(\/(?:components|dashboard|ocean)\/[^']+)', title: '([^']+)'/g)]
   .map((m) => ({ path: m[1], title: m[2] }))
   .filter((p) => !p.path.endsWith('/overview'));
 const strings = (s) => [...(s ?? '').matchAll(/'((?:[^'\\]|\\.)*)'/g)].map((m) => m[1]);
@@ -325,6 +325,10 @@ ${compTable(group('/components/'))}
 ## ダッシュボード用（Moss と組む）
 
 ${compTable(group('/dashboard/'))}
+
+## Ocean 用（Theme ocean と組む）
+
+${compTable(group('/ocean/'))}
 ${unpaged.length ? `\n## ページのない export\n\n${unpaged.map((u) => `- ${u.dir}：${code(u.names)}`).join('\n')}\n` : ''}`;
 
 /* ---------- llms.txt ---------- */

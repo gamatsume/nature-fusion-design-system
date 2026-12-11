@@ -1,5 +1,9 @@
 import { useState } from 'react';
 import { AppHeader, AppHeaderLink } from '@nf/components/AppHeader';
+import { AppShell } from '@nf/components/AppShell';
+import { NavRail, type NavRailItem } from '@nf/components/NavRail';
+import { StatusBar, StatusItem } from '@nf/components/StatusBar';
+import { CalendarIcon, CheckIcon, EditIcon, HomeIcon, RefreshIcon } from '@nf/icons';
 import { Badge } from '@nf/components/Badge';
 import { BarChart } from '@nf/components/Chart';
 import { Checklist, ChecklistItem } from '@nf/components/Checklist';
@@ -13,9 +17,9 @@ import { Stat, StatGroup } from '@nf/components/Stat';
 
 /* Samples for the Dashboard pages (fictional data). */
 
-export function PagerSample({ withExtra, caption }: { withExtra?: boolean; /** Sample name above the Pager (one figure per sample). */ caption?: string }) {
-  const labels = ['11月30日', '11月29日', '11月27日', '11月26日'];
-  const [i, setI] = useState(0);
+export function PagerSample({ withExtra, caption, short, start = 0 }: { withExtra?: boolean; /** Sample name: the Pager goes into the actions of a Panel with this title (where the page places it). */ caption?: string; /** Short labels (11/30) for a narrow panel. */ short?: boolean; /** Index shown first (1 = 最新へ visible). */ start?: number }) {
+  const labels = short ? ['11/30', '11/29', '11/27', '11/26'] : ['11月30日', '11月29日', '11月27日', '11月26日'];
+  const [i, setI] = useState(start);
   const pager = (
     <Pager labels={labels} index={i} onIndexChange={setI} unit="日" resetLabel="今日">
       {withExtra ? `${labels.length - i} / ${labels.length}` : undefined}
@@ -23,10 +27,9 @@ export function PagerSample({ withExtra, caption }: { withExtra?: boolean; /** S
   );
   if (!caption) return pager;
   return (
-    <figure className="doc-sample">
-      <figcaption className="doc-sample__caption">{caption}</figcaption>
-      {pager}
-    </figure>
+    <Panel title={caption} actions={pager}>
+      <p style={{ margin: 0 }}>{labels[i]}の記録</p>
+    </Panel>
   );
 }
 
@@ -162,32 +165,79 @@ export function DateGridStatesSample() {
 
 export const dailyBars = [3, 2, 3, 1, 0, 3, 2, 3, 3, 1, 2, 3, 2, 3].map((value, i) => ({ label: `11/${i + 16}`, value }));
 
-/** Moss in one panel row: header, primary panel, stats, chart. */
-export function MossSample() {
+export const railItems: NavRailItem[] = [
+  { label: 'ホーム', href: '#rail-home', icon: <HomeIcon />, current: true },
+  { label: '予定', href: '#rail-schedule', icon: <CalendarIcon />, badge: 2, badgeLabel: '今日の予定2件' },
+  { label: '習慣', href: '#rail-habit', icon: <CheckIcon /> },
+  { label: 'サブスク', href: '#rail-subs', icon: <RefreshIcon /> },
+  { label: 'ノート', href: '#rail-memo', icon: <EditIcon /> },
+];
+
+export function NavRailSample({ label = 'メイン（見本）' }: { label?: string }) {
+  return <NavRail aria-label={label} items={railItems} />;
+}
+
+/** The rail in an App Shell with the content area as pale blocks (the same scale as the App Shell sample). */
+export function NavRailFrameSample() {
   return (
-    <div className="doc-dash">
-      <SampleHeader />
-      <div className="doc-dash-row">
-        <Panel title="今日のマスト" emphasis="primary" meta="1 / 3">
-          <Checklist>
-            <ChecklistItem done>苔玉の水やり</ChecklistItem>
-            <ChecklistItem meta={<Badge tone="error">今日まで</Badge>}>見積もりの返事</ChecklistItem>
-            <ChecklistItem>落ち葉拾い</ChecklistItem>
-          </Checklist>
-        </Panel>
-        <Panel title="習慣" actions={<PagerSample />}>
-          <StatGroup>
-            <Stat label="達成率" value="72" unit="%" meter={0.72} />
-            <Stat label="連続" value="4" unit="日" />
-          </StatGroup>
-        </Panel>
-        <Panel title="日ごとの回数">
-          <BarChart data={dailyBars} label="日ごとの回数（直近14日）" max={3} />
-        </Panel>
+    <AppShell className="doc-rail-shell" height="auto" mainAs="div" nav={<NavRailSample />}>
+      <div className="doc-dash" style={{ paddingTop: 'var(--nf-grid-gutter)' }} aria-hidden="true">
+        <div className="doc-dash-row">
+          <div className="doc-rail-block" />
+          <div className="doc-rail-block" />
+          <div className="doc-rail-block" />
+        </div>
       </div>
-      <div className="doc-dash-row">
-        <Panel title="予定タスク" empty="今日の予定タスクなし">{[]}</Panel>
-      </div>
-    </div>
+    </AppShell>
   );
+}
+
+export function StatusBarSample() {
+  return (
+    <StatusBar label="手帳の状態（見本）" end="データはすべて架空">
+      <StatusItem label="フィード" tone="success">
+        昨日 21:40
+      </StatusItem>
+      <StatusItem label="マスト" tone="warning">
+        のこり 2
+      </StatusItem>
+      <StatusItem label="乾き" tone="warning">
+        1区画
+      </StatusItem>
+      <StatusItem label="次の請求">音楽の配信 3日後</StatusItem>
+    </StatusBar>
+  );
+}
+
+/** The Moss frame: NavRail + AppHeader + panels + StatusBar (a preview: no <main>, nothing sticks to the screen). */
+export function ShellSample({ navLabel = 'メイン（見本）' }: { navLabel?: string }) {
+  return (
+    <AppShell height="auto" mainAs="div" nav={<NavRailSample label={navLabel} />} header={<AppHeader headingLevel={2} title="苔庭の手帳" subtitle="11月30日（月）" tools={<ModeToggle storageKey="nf-docs-sample-mode" />} />} status={<StatusBarSample />}>
+      <div className="doc-dash" style={{ paddingTop: 'var(--nf-grid-gutter)' }}>
+        <div className="doc-dash-row">
+          <Panel title="今日のマスト" emphasis="primary" meta="1 / 3">
+            <Checklist>
+              <ChecklistItem done>苔玉の水やり</ChecklistItem>
+              <ChecklistItem meta={<Badge tone="error">今日まで</Badge>}>見積もりの返事</ChecklistItem>
+              <ChecklistItem>落ち葉拾い</ChecklistItem>
+            </Checklist>
+          </Panel>
+          <Panel title="習慣" actions={<PagerSample short />}>
+            <StatGroup>
+              <Stat label="達成率" value="72" unit="%" meter={0.72} />
+              <Stat label="連続" value="4" unit="日" />
+            </StatGroup>
+          </Panel>
+          <Panel title="日ごとの回数">
+            <BarChart data={dailyBars} label="日ごとの回数（直近14日）" max={3} />
+          </Panel>
+        </div>
+      </div>
+    </AppShell>
+  );
+}
+
+/** Moss in one frame: rail, header, panels, status row. */
+export function MossSample() {
+  return <ShellSample navLabel="メイン（Moss の見本）" />;
 }

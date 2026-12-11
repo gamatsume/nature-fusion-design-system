@@ -1,12 +1,11 @@
 ---
 principles: [1, 2]
-from: [/styles/motion, /components/reveal, /themes/ocean, /effects/material]
-aliases: [うたかた, 溶ける文字, スクロールで溶ける, テキストアニメーション, 霧晴れ]
+from: [/styles/motion, /components/reveal, /themes/ocean]
+aliases: [うたかた, 溶ける文字, スクロールで溶ける, テキストアニメーション]
 revision: 1
 updated: 2026-12-10
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
-import { UtakataOnceSample } from '../../docs/mistEffects';
 import { Utakata } from '@nf/components/Utakata';
 
 export const code = `
@@ -17,9 +16,6 @@ export const code = `
 
 // stays once formed (no melting away)
 <Utakata text="…" vanish={false} />
-
-// clears once when it comes into view (not tied to scrolling)
-<Utakata as="h1" text="…" play="once" />
 `;
 
 <PageHeader title="Utakata" status="beta" lead="スクロールで語が結び、上へ溶けて消える一文。" />
@@ -33,7 +29,7 @@ export const code = `
 ### 使いどころ
 
 <Usage
-  use={['ページに1つだけの、大きく見せる一文（サイトの言葉・作品の紹介の頭）', 'ページの頭の見出し（`play="once"`。Hero の `mist` の見出し）']}
+  use={['ページに1つだけの、大きく見せる一文（サイトの言葉・作品の紹介の頭）']}
   avoid={['本文・説明・操作の文言（代わりに Reveal）', '1ページに2つ以上']}
 />
 
@@ -42,7 +38,6 @@ export const code = `
 | 部品 | 違い |
 |---|---|
 | [Reveal](/components/reveal) | 1回だけ下から現れ、そのまま残る。中身は何でもよい |
-| [素材の Effect](/effects/material) | 文字・画像にかける霧と光。画像の霧晴れは Media の `effect="kiribare"` |
 | [Motion Pause Toggle](/components/motion-pause-toggle) | ページの動きを止める操作。止めると Utakata はくっきり表示のまま |
 
 ### 根拠
@@ -69,25 +64,9 @@ export const code = `
 - 同じ行では、左の語が少し先に動く（`stagger`）。
 - ぼけている間だけ、隣の語の輪郭をつなぐ SVG フィルターをかける。
 
-### 一度だけ晴れる
-
-`play="once"`：スクロールに結ばない。初めて画面に入ったとき、1字ずつぼけから晴れて、そのまま残る。
-
-<Preview column theme="mist">
-  <UtakataOnceSample />
-</Preview>
-
-| 項目 | 定義 |
-|---|---|
-| 動き | 1字ずつ、ぼけ（`blur` × 1.8。既定 0.32em）→ 0、`drift` ÷ 4 下から浮く。`--nf-utakata-once-duration`（1.8s）、`swell` の easing |
-| 順番 | 文字ごとに最大 0.6s の遅れ（読む順 30% ＋ ばらつき 70%） |
-| 改行 | 語の間だけ。日本語は、かなの語尾・助詞を前の語に付ける（8字まで） |
-| 使わない Props | `appear`・`vanish`・`stagger` |
-| 使う場所 | [Hero](/components/hero#バリアント) の `mist` の見出し（`title` が文字列のとき） |
-
 ### 止めたとき
 
-動きを減らす設定、ページの動きを止める操作（`<html data-motion="paused">`）、祖先の `data-motion="paused"`、JavaScript なしのときは、くっきり表示のまま止まる。印刷もくっきり表示。
+動きを減らす設定、ページの動きを止める操作（`<html data-motion="paused">`）、祖先の `data-motion="paused"`、JavaScript なしのときは、くっきり表示のまま止まる。
 
 <Preview column>
   <div data-motion="paused">
@@ -112,7 +91,6 @@ export const code = `
 | `appear` | `[number, number]` | `[0.05, 0.35]` | 結ぶ区間（画面の下端 = 0・上端 = 1） |
 | `vanish` | `[number, number] \| false` | `[0.68, 0.95]` | 消える区間。`false` = 消えない |
 | `stagger` | `number` | `0.08` | 行の左端の語が右端の語より先に進む量（画面の高さに対する割合） |
-| `play` | `'scroll' \| 'once'` | `'scroll'` | `scroll` = スクロールに結ぶ。`once` = 画面に入ったとき一度だけ晴れる |
 
 ## アクセシビリティ
 
@@ -121,4 +99,4 @@ export const code = `
 | 読み上げ | 文全体を視覚的に隠して置き、語の要素は `aria-hidden` | 1.3.1 |
 | 動き | `prefers-reduced-motion: reduce`・`data-motion="paused"`（html か祖先）で止め、くっきり表示 | 2.3.3 |
 | 文字のコントラスト | ぼけの途中の語は薄いが `aria-hidden`。読む文は隠した全文と、止まったときのくっきりした語 | 1.4.3 |
-| 自動の動き | `scroll` = スクロールにだけ連動。`once` = 画面に入ったとき 2.4s 以内で終わり、繰り返さない | 2.2.2 |
+| 自動の動き | 動きはスクロールにだけ連動し、自動で動き続けない | 2.2.2 |

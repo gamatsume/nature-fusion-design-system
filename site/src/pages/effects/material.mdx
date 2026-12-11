@@ -1,12 +1,12 @@
 ---
 principles: [1, 2]
-from: [/styles/motion, /styles/color, /styles/light, /themes/mist, /components/utakata]
+from: [/styles/motion, /styles/color, /styles/light, /themes/mist, /components/kirie, /components/kiribare]
 aliases: [霧晴れ, 朝靄, 滲み, 曇り硝子, 遠霞, 光芒, 霧]
 revision: 1
 updated: 2026-12-10
 ---
 import { PageHeader, Preview, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
-import { UtakataOnceSample, AsamoyaSample, NijimiSample, MediaEffectSample, PhotoMediaSample, MistHeroSample } from '../../docs/mistEffects';
+import { KiribareSample, AsamoyaSample, NijimiSample, KirieSample, PhotoKirieSample, MistHeroSample } from '../../docs/mistEffects';
 
 <PageHeader title="素材の Effect" status="beta" lead="文字と画像にかける霧・光・空気。" />
 
@@ -18,7 +18,7 @@ import { UtakataOnceSample, AsamoyaSample, NijimiSample, MediaEffectSample, Phot
 
 | Effect | かける先 | 動き | 止めたとき |
 |---|---|---|---|
-| [`Kiribare`](#kiribare-霧晴れ) 霧晴れ | 画像（文字 = [Utakata](/components/utakata#一度だけ晴れる) の `play="once"`） | 一度だけ。ぼかしが晴れる | 晴れた姿 |
+| [`Kiribare`](#kiribare-霧晴れ) 霧晴れ | 画像（文字 = [Kiribare](/components/kiribare)） | 一度だけ。ぼかしが晴れる | 晴れた姿 |
 | [`Asamoya`](#asamoya-朝靄) 朝靄 | 24px 以上の文字 | 霧の帯が流れ続ける | 帯が止まる |
 | [`Nijimi`](#nijimi-滲み) 滲み | 見出し | 縁の滲みが満ち引きする | 滲みが残り、止まる |
 | [`Kumorigarasu`](#kumorigarasu-曇り硝子) 曇り硝子 | 装飾の画像だけ | なぞった跡が晴れ、また曇る | 霧なし（晴れた姿） |
@@ -32,7 +32,7 @@ import { UtakataOnceSample, AsamoyaSample, NijimiSample, MediaEffectSample, Phot
 | 霧の色 | `--nf-color-effect-veil`（[Color](/styles/color#effect)） |
 | 光 | 向き = [`--nf-light-angle`](/styles/light#向き)、強さ = 0.7 + 0.3 × [`--nf-light-intensity`](/styles/light#light)（`lightGain`） |
 | 時間 | [`--nf-motion-drift-*`](/styles/motion#drift-霧の流れ)。背景の Effect・部品の飾りの繰り返し = `--nf-motion-ambient-duration`、霧・霞の流れ = `drift` |
-| 入口 | `@nature-fusion/design-system/effects`。画像は `Media` の `effect`、Hero は `variant="mist"` |
+| 入口 | `@nature-fusion/design-system/effects`。画像 = Mist 用の [Kirie](/components/kirie) の `effect`、文字の霧晴れ = [Kiribare](/components/kiribare)、Hero = `variant="mist"` |
 
 ### 由来
 
@@ -48,7 +48,7 @@ import { UtakataOnceSample, AsamoyaSample, NijimiSample, MediaEffectSample, Phot
   <NoteValues>
     - 霧の色 = [`--nf-color-effect-veil`](/styles/color#effect)：Mist light gray 98 / dark gray 25 ＋ 45（45%）
     - 霧の模様 = 雲状のノイズ（SVG の fractal noise）を mask に使う。タイル 640 × 220（朝靄は 1600 × 550 に広げる）・900 × 300・1400 × 420px
-    - 霧晴れの遅れ（文字 = Utakata の `play="once"`）= 文字ごとに最大 0.6s（読む順 30% ＋ ばらつき 70%）
+    - 霧晴れの遅れ（文字 = Kiribare）= 文字ごとに最大 0.6s（読む順 30% ＋ ばらつき 70%）
     - 霞の流れ = [`drift-m`](/styles/motion#drift-霧の流れ)（72s）と `drift-l`（108s、逆向き）
     - 光芒の向き = [`--nf-light-angle`](/styles/light#向き)（Mist 27deg）、筋 7本、塵 = 筋の中でだけ光る
   </NoteValues>
@@ -57,34 +57,34 @@ import { UtakataOnceSample, AsamoyaSample, NijimiSample, MediaEffectSample, Phot
 ## 使い方
 
 ```tsx
-import { Hero, Media, Utakata } from '@nature-fusion/design-system';
+import { Hero, Kirie, Kiribare } from '@nature-fusion/design-system';
 import { Asamoya, Nijimi } from '@nature-fusion/design-system/effects';
 
-<Utakata as="h1" text="霧の中で、形が浮かぶ" play="once" />
-<Media src="/lake.jpg" alt="湖と遠い山" effect="togasumi" />
+<Kiribare as="h1" text="霧の中で、形が浮かぶ" />
+<Kirie src="/lake.jpg" alt="湖と遠い山" effect="togasumi" />
 <Hero variant="mist" title="…" background={<img src="/ridge.jpg" alt="" />} />
 ```
 
 ### Kiribare 霧晴れ
 
-<Preview theme="mist" code={`<Media src="/lake.jpg" alt="湖と遠い山" effect="kiribare" />`}>
-  <MediaEffectSample effect="kiribare" />
+<Preview theme="mist" code={`<Kirie src="/lake.jpg" alt="湖と遠い山" effect="kiribare" />`}>
+  <KirieSample effect="kiribare" />
 </Preview>
 
-<Preview theme="mist" code={`<Media src="/whale.jpg" alt="…" effect="kiribare" />`}>
-  <PhotoMediaSample effect="kiribare" />
+<Preview theme="mist" code={`<Kirie src="/whale.jpg" alt="…" effect="kiribare" />`}>
+  <PhotoKirieSample effect="kiribare" />
 </Preview>
 
 Mist の写真 = `grayscale(1)`。
 
-<Preview theme="mist" code={`<Utakata as="h2" text="霧が晴れて、輪郭が戻る" play="once" />`}>
-  <UtakataOnceSample />
+<Preview theme="mist" code={`<Kiribare as="h2" text="霧が晴れて、輪郭が戻る" />`}>
+  <KiribareSample />
 </Preview>
 
 | 項目 | 定義 |
 |---|---|
-| 画像（`Media effect="kiribare"`） | 見えたときに一度だけ。霧の姿（`--nf-kiribare-blur` 22px・`-contrast` 0.6・`-brightness` 1.15・`-scale` 1.05）から晴れ、霧の層が横へ抜ける。2.6s（`drift-s` ÷ 14）、`swell` の easing |
-| 文字 | [Utakata](/components/utakata#一度だけ晴れる) の `play="once"`。1字ずつ、1.8s（`--nf-utakata-once-duration`）、遅れは最大 0.6s |
+| 画像（`Kirie effect="kiribare"`） | 見えたときに一度だけ。霧の姿（`--nf-kiribare-blur` 22px・`-contrast` 0.6・`-brightness` 1.15・`-scale` 1.05）から晴れ、霧の層が横へ抜ける。2.6s（`drift-s` ÷ 14）、`swell` の easing |
+| 文字 | [Kiribare](/components/kiribare)。1字ずつ、1.8s（`--nf-kiribare-text-duration`）、遅れは最大 0.6s |
 | 本文 | 使わない |
 
 ### Asamoya 朝靄
@@ -123,13 +123,13 @@ Mist の写真 = `grayscale(1)`。
 
 ### Kumorigarasu 曇り硝子
 
-<Preview theme="mist" code={`<Media src="/window.jpg" alt="" effect="kumorigarasu" />`}>
-  <MediaEffectSample effect="kumorigarasu" />
+<Preview theme="mist" code={`<Kirie src="/window.jpg" alt="" effect="kumorigarasu" />`}>
+  <KirieSample effect="kumorigarasu" />
 </Preview>
 
 | 項目 | 定義 |
 |---|---|
-| 使う画像 | 装飾の画像だけ（Media の `decorative`、または `children` なしで `alt=""`・`label` なし）。ほかの画像では付かない（開発時に警告） |
+| 使う画像 | 装飾の画像だけ（Kirie の `decorative`、または `children` なしで `alt=""`・`label` なし）。ほかの画像では付かない（開発時に警告） |
 | 曇り | Canvas。画像を 1/16 に縮めて戻したぼかし ＋ `effect-veil` 50% ＋ 水滴（`scene-glint`）= light 220個・不透明度 8〜30% / dark 70個・4〜12% |
 | 晴れる | ポインタ・指でなぞった跡（Media の root で受ける。Canvas はポインタを受けない）。最初に見えたとき、一筆だけ自動で晴れる |
 | 曇り直す | なぞってから 1.8s は晴れたまま。その後 100ms ごとに 1.86% 曇る。半分曇るまで約 5.5s、約 14s で元に戻る |
@@ -138,8 +138,8 @@ Mist の写真 = `grayscale(1)`。
 
 ### Togasumi 遠霞
 
-<Preview theme="mist" code={`<Media src="/ridge.jpg" alt="霞む山並み" effect="togasumi" />`}>
-  <MediaEffectSample effect="togasumi" />
+<Preview theme="mist" code={`<Kirie src="/ridge.jpg" alt="霞む山並み" effect="togasumi" />`}>
+  <KirieSample effect="togasumi" />
 </Preview>
 
 | 項目 | 定義 |
@@ -149,8 +149,8 @@ Mist の写真 = `grayscale(1)`。
 
 ### Kobo 光芒
 
-<Preview theme="mist" code={`<Media src="/forest.jpg" alt="霧の森" effect="kobo" />`}>
-  <MediaEffectSample effect="kobo" />
+<Preview theme="mist" code={`<Kirie src="/forest.jpg" alt="霧の森" effect="kobo" />`}>
+  <KirieSample effect="kobo" />
 </Preview>
 
 | 項目 | 定義 |
@@ -161,7 +161,7 @@ Mist の写真 = `grayscale(1)`。
 | 塵 | 90個（Hero 16個）。色 = `--nf-color-scene-glint`。筋の中でだけ光る |
 | 描画 | Canvas（[`particleField`](/effects/particle-field)）。解像度 = devicePixelRatio（上限 2）。タッチ端末でも動く |
 
-### Media の effect
+### Kirie の effect
 
 | 値 | Effect |
 |---|---|
@@ -172,7 +172,7 @@ Mist の写真 = `grayscale(1)`。
 
 | 部品 | 定義 |
 |---|---|
-| `<Togasumi />`・`<Kobo />`・`<Kumorigarasu />` | 層だけ。位置を持つ親いっぱいに広がる（Media の外の画像に重ねるとき） |
+| `<Togasumi />`・`<Kobo />`・`<Kumorigarasu />` | 層だけ。位置を持つ親いっぱいに広がる（Kirie の外の画像に重ねるとき） |
 | `useMotionStill()` | 動きを減らす設定か一時停止のとき `true` |
 
 ### 止めたとき
@@ -188,7 +188,7 @@ Mist の写真 = `grayscale(1)`。
 
 | 項目 | 定義 | 達成基準 |
 |---|---|---|
-| 文字 | 本物の文字のまま（選べる・読み上げられる）。文字の霧晴れ（Utakata）は元の文を読み上げ、分けた文字は `aria-hidden` | 1.3.1 |
+| 文字 | 本物の文字のまま（選べる・読み上げられる）。文字の霧晴れ（Kiribare）は元の文を読み上げ、分けた文字は `aria-hidden` | 1.3.1 |
 | 霧の濃さ | 朝靄・滲みの最も濃い所で、大きい文字 3:1 以上（全 Theme・Mode × surface の3段。`check:effects`） | 1.4.3 |
 | 画像の層 | 霞・光・曇りは `aria-hidden`。画像の代替テキストはそのまま読まれる | 1.1.1 |
 | 曇り硝子 | 装飾の画像にだけ付く。層はポインタを受けず、下のリンク・操作に届く | 2.1.1 |

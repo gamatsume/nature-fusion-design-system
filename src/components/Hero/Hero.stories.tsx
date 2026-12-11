@@ -47,7 +47,7 @@ export const MistDark: Story = { args: { variant: 'mist' }, globals: { theme: 'm
 /** Long eyebrow / title / lead / action; variant by arg. */
 export const Stress = stressStory({
   args: { variant: 'standard' },
-  argTypes: { variant: { name: 'variant', control: 'inline-radio', options: ['standard', 'ocean', 'split', 'mist'] } },
+  argTypes: { variant: { name: 'variant', control: 'inline-radio', options: ['standard', 'ocean', 'split', 'mist', 'mist-words'] } },
   cases: (a) => contentCases((t) => (
     <Hero
       variant={a.variant as 'standard'}
@@ -59,3 +59,5 @@ export const Stress = stressStory({
     />
   ), ['short', 'ja', 'jaWord', 'url']),
 });
+/** Mist, words only: no background, effect or media; the title, lead and actions clear one after another. */
+export const MistWords: Story = { args: { variant: 'mist-words' }, globals: { theme: 'mist' } };

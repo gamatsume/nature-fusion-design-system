@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Hero } from '../../components/Hero';
-import { Media, type MediaEffect } from '../../components/Media';
+import { Kirie, type KirieEffect } from '../../components/Kirie';
 import { Asamoya } from './Asamoya';
 import { Nijimi } from './Nijimi';
 
@@ -26,20 +26,20 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// text that clears once: Utakata play="once" (Components/Utakata)
+// text that clears once: Kiribare (Components/Kiribare)
 export const AsamoyaText: Story = { render: () => <p style={big}><Asamoya>Morning mist</Asamoya></p> };
 export const NijimiText: Story = { render: () => <h1 style={big}><Nijimi>光が滲む</Nijimi></h1> };
 export const NijimiDark: Story = { ...NijimiText, globals: { mode: 'dark' } };
 
-const images: MediaEffect[] = ['kiribare', 'kumorigarasu', 'togasumi', 'kobo'];
+const images: KirieEffect[] = ['kiribare', 'kumorigarasu', 'togasumi', 'kobo'];
 export const ImageEffects: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--nf-space-m)', gridTemplateColumns: 'repeat(auto-fit, minmax(18rem, 1fr))' }}>
       {images.map((e) => (
         // kumorigarasu: decorative images only
-        <Media key={e} ratio="16 / 10" effect={e} caption={e} {...(e === 'kumorigarasu' ? { decorative: true } : { label: `丘の絵（${e}）` })}>
+        <Kirie key={e} ratio="16 / 10" effect={e} caption={e} {...(e === 'kumorigarasu' ? { decorative: true } : { label: `丘の絵（${e}）` })}>
           {scene}
-        </Media>
+        </Kirie>
       ))}
     </div>
   ),
@@ -52,6 +52,6 @@ export const HeroMist: Story = {
 };
 export const HeroMistNoImage: Story = {
   parameters: { layout: 'fullscreen' },
-  render: () => <Hero variant="mist" title="霞と光だけ" lead="background なし。" />,
+  render: () => <Hero variant="mist" title="霞と光だけ" lead="画像を置かないとき：霞と光だけ" />,
 };
 export const HeroMistDark: Story = { ...HeroMist, globals: { mode: 'dark' } };

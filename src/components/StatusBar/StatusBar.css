@@ -1,0 +1,43 @@
+/* StatusBar (Moss only): one thin row, the same look as Footer variant="moss".
+   Height = control-s + component-xs above and below (Moss: 28 + 4 × 2 = 36px); it wraps when the items do not fit. */
+.nf-status-bar {
+  box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 0 var(--nf-space-component-xl);
+  padding: var(--nf-space-component-xs) var(--nf-grid-margin);
+  font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
+  background: var(--nf-color-surface-container-low-fill); color: var(--nf-color-on-surface-variant);
+  border-top: var(--nf-size-line-rule) solid var(--nf-color-outline-variant);
+  font-size: var(--nf-typescale-label-sm-size);
+  line-height: var(--nf-typescale-label-sm-line-height);
+}
+.nf-status-bar__items {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--nf-space-component-xl);
+  margin: 0; padding: 0; list-style: none; min-width: 0;
+}
+.nf-status-bar__item {
+  display: flex; align-items: center; gap: var(--nf-space-component-s);
+  min-height: var(--nf-size-control-s);
+}
+/* items: a thin line between them (as between Footer moss groups) */
+.nf-status-bar__item + .nf-status-bar__item {
+  padding-inline-start: var(--nf-space-component-xl);
+  border-inline-start: var(--nf-size-line-rule) solid var(--nf-color-outline-variant);
+}
+.nf-status-bar__value { color: var(--nf-color-surface-on-fill); font-variant-numeric: tabular-nums; }
+.nf-status-bar__dot {
+  flex-shrink: 0; width: var(--nf-space-component-s); height: var(--nf-space-component-s);
+  border-radius: var(--nf-shape-corner-full);
+  background: var(--nf-color-outline);
+}
+.nf-status-bar__item[data-tone='success'] .nf-status-bar__dot { background: var(--nf-color-primary-fill); }
+.nf-status-bar__item[data-tone='warning'] .nf-status-bar__dot { background: var(--nf-color-warning-fill); }
+.nf-status-bar__item[data-tone='error'] .nf-status-bar__dot { background: var(--nf-color-error-fill); }
+.nf-status-bar__end { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--nf-space-component-l); min-height: var(--nf-size-control-s); margin-inline-start: auto; }
+/* below 768px the row wraps: no lines between items (a line would start a wrapped row) */
+@media (max-width: 767px) {
+  .nf-status-bar__item + .nf-status-bar__item { padding-inline-start: 0; border-inline-start: 0; }
+}
+/* forced colors: the dot is a background (forced away); keep it as a filled CanvasText dot */
+@media (forced-colors: active) {
+  .nf-status-bar__item[data-tone] .nf-status-bar__dot { forced-color-adjust: none; background: CanvasText; border: 1px solid CanvasText; box-sizing: border-box; }
+}

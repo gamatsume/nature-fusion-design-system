@@ -522,8 +522,8 @@ components:
 | keywords | 霧・灰色・無彩色・余白・平ら・線のない面 |
 | 向く | 写真・作品・文章を主役にするページ（ポートフォリオ・展示・読み物） / 色を持ち込まない画面（モノクロの印刷・ほかのブランドの中に置く画面） |
 | 向かない | 情報量の多い画面（→ Moss） / 状態の色（赤・緑）で即座に見分けたい画面（→ Base） |
-| Effect | 背景なし。素材の Effect（文字・画像）= Hero `mist` の Togasumi・Kobo、見出し = Utakata `play="once"` |
-| 既定のバリアント | Hero = `mist` |
+| Effect | 背景なし。素材の Effect（文字・画像）= Hero `mist` の Togasumi・Kobo、見出し = Kiribare |
+| 既定のバリアント | Header = `mist`・Footer = `mist`・Hero = `mist` |
 | ページ | https://nature-fusion-design-system.ga-matsu-me.workers.dev/themes/mist |
 
 ## 名前つきのルール
@@ -546,7 +546,7 @@ components:
 |---|---|
 | 色 | gray の段（98・95・85・75・65・55・45・25・15）と white・black。gray 35・5 は使わない（わずかに色を持つ） |
 | 余白 | `--nf-space-*`（レイアウト）と `--nf-space-component-*`（部品の中）の段 |
-| Effect | 背景の Effect はなし。素材の Effect（文字・画像にかける霧と光）：Hero = 遠霞・光芒＋見出しは Utakata の `play="once"`（既定）、朝靄・滲み・曇り硝子・画像の霧晴れは使う側が選ぶ。霧・光・水滴の色は灰色のロールだけ（`--nf-color-effect-veil`・`scene-light`・`scene-glint`） |
+| Effect | 背景の Effect はなし。素材の Effect（文字・画像にかける霧と光）：Hero = 遠霞・光芒＋見出しは Kiribare（既定）、朝靄・滲み・画像の曇り硝子・霧晴れ（Kirie）は使う側が選ぶ。霧・光・水滴の色は灰色のロールだけ（`--nf-color-effect-veil`・`scene-light`・`scene-glint`） |
 
 ## 色
 

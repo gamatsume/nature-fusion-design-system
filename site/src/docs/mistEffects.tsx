@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Asamoya, Nijimi, useMotionStill, type ImageEffectName } from '@nf/effects';
-import { Utakata } from '@nf/components/Utakata';
-import { Media } from '@nf/components/Media';
+import { Kiribare } from '@nf/components/Kiribare';
+import { Kirie } from '@nf/components/Kirie';
 import { Hero } from '@nf/components/Hero';
 import { Button } from '@nf/components/Button';
 import oceanPhoto from '../assets/images/home/h03-ocean-1456.webp';
@@ -205,13 +205,13 @@ function Replay({ children, label }: { children: (key: number) => ReactNode; lab
   );
 }
 
-/** Text that clears once (Utakata play="once"), with a replay. */
-export function UtakataOnceSample({ text = '霧が晴れて、輪郭が戻る' }: { text?: string }) {
+/** Text that clears once (Kiribare), with a replay. */
+export function KiribareSample({ text = '霧が晴れて、輪郭が戻る' }: { text?: string }) {
   return (
     <Replay label="一度だけ晴れる文">
       {(k) => (
         <div key={k} className="doc-mist-text" data-size="l" data-align="start">
-          <Utakata text={text} play="once" style={{ margin: 0 }} />
+          <Kiribare text={text} style={{ margin: 0 }} />
         </div>
       )}
     </Replay>
@@ -246,15 +246,15 @@ const imageSamples: Record<ImageEffectName, { kind: SceneKind; seed: number; alt
   kobo: { kind: 'forest', seed: 5, alt: '霧の森（仮の図）' },
 };
 
-/** Media with a material effect over a placeholder scene. */
-export function MediaEffectSample({ effect }: { effect: ImageEffectName }) {
+/** Kirie (a Media with a material effect) over a placeholder scene. */
+export function KirieSample({ effect }: { effect: ImageEffectName }) {
   const ref = useRef<HTMLDivElement>(null);
   const { kind, seed, alt } = imageSamples[effect];
   const src = useMistScene(ref, kind, seed);
   const still = useMotionStill();
   // motion stopped: no fog, so nothing to trace
   const caption = effect === 'kumorigarasu' && !still ? '画像をなぞると晴れる。スマホは指で' : undefined;
-  const media = (k?: number) => <Media key={k} src={src} alt={alt} ratio="16 / 10" effect={effect} caption={caption} loading="eager" />;
+  const media = (k?: number) => <Kirie key={k} src={src} alt={alt} ratio="16 / 10" effect={effect} caption={caption} loading="eager" />;
   return (
     <div ref={ref} className="doc-mist-media">
       {src && (effect === 'kiribare' ? <Replay label="霧晴れ（画像）">{media}</Replay> : media())}
@@ -265,9 +265,9 @@ export function MediaEffectSample({ effect }: { effect: ImageEffectName }) {
 /** The repository's photograph (a humpback whale under the surface, mountains far below), in grays. */
 const PHOTO_ALT = '水面の下を泳ぐザトウクジラと、遠くの山並み';
 
-/** Media with a material effect over a photograph, in grays (Mist has no hue). */
-export function PhotoMediaSample({ effect }: { effect: ImageEffectName }) {
-  const media = (k?: number) => <Media key={k} src={oceanPhoto} alt={PHOTO_ALT} ratio="16 / 9" effect={effect} />;
+/** Kirie over a photograph, in grays (Mist has no hue). */
+export function PhotoKirieSample({ effect }: { effect: ImageEffectName }) {
+  const media = (k?: number) => <Kirie key={k} src={oceanPhoto} alt={PHOTO_ALT} ratio="16 / 9" effect={effect} />;
   return <div className="doc-mist-media doc-mist-photo">{effect === 'kiribare' ? <Replay label="霧晴れ（写真）">{media}</Replay> : media()}</div>;
 }
 

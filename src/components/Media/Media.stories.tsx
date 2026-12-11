@@ -24,9 +24,6 @@ export const CaptionOverlay: Story = { args: { captionPlacement: 'overlay', roun
 export const Placeholder: Story = { args: { children: undefined, label: undefined, caption: '画像なし' } };
 export const Wide: Story = { args: { ratio: '16 / 9' } };
 export const Dark: Story = { globals: { mode: 'dark' } };
-/** Material effects on the media (Effects/Material has all four). */
-export const EffectTogasumi: Story = { args: { effect: 'togasumi' }, globals: { theme: 'mist' } };
-export const EffectKobo: Story = { args: { effect: 'kobo' }, globals: { theme: 'mist', mode: 'dark' } };
 
 /** Long caption below / over; no image; tall ratio; an image that does not load. */
 export const Stress = stressStory({

@@ -499,7 +499,7 @@ components:
 | 向く | ダッシュボード・管理画面など情報量の多い画面 / 数値・表・グラフ・日付の格子を並べる画面 |
 | 向かない | Hero で始まるサイト・物語のページ（→ Base / Ocean） / 長い読み物だけの画面（→ Base） |
 | Effect | [Hotaru](https://nature-fusion-design-system.ga-matsu-me.workers.dev/effects/hotaru)（dark のみ） |
-| 既定のバリアント | Button = `s` |
+| 既定のバリアント | Button = `s`・Header = `moss`・Footer = `moss` |
 | ページ | https://nature-fusion-design-system.ga-matsu-me.workers.dev/themes/moss |
 
 ## 名前つきのルール

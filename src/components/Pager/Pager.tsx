@@ -42,6 +42,23 @@ export function Pager({ labels, index, onIndexChange, order = 'timeline', unit =
   const atReset = index === resetTo;
   return (
     <div className={cx('nf-pager', className)} role="group" aria-label={`${unit}の切り替え`} data-order={order}>
+      {showReset && (
+        // before ‹ (› stays at the end of the row); kept in the layout (hidden + inert) at resetTo, so the arrows stay put
+        <button
+          type="button"
+          className="nf-pager__reset"
+          data-hidden={atReset || undefined}
+          inert={atReset}
+          aria-hidden={atReset || undefined}
+          onClick={() => {
+            // the button hides at resetTo: focus moves to the select first
+            select.current?.focus();
+            onIndexChange(resetTo);
+          }}
+        >
+          {resetLabel}
+        </button>
+      )}
       {/* at the ends: aria-disabled (not disabled) so focus stays on the button */}
       <button type="button" className="nf-pager__step" aria-label={`前の${unit}`} aria-disabled={!inRange(prevTarget) || undefined} onClick={() => inRange(prevTarget) && onIndexChange(prevTarget)}>
         <ChevronLeftIcon />
@@ -59,23 +76,6 @@ export function Pager({ labels, index, onIndexChange, order = 'timeline', unit =
       <button type="button" className="nf-pager__step" aria-label={`次の${unit}`} aria-disabled={!inRange(nextTarget) || undefined} onClick={() => inRange(nextTarget) && onIndexChange(nextTarget)}>
         <ChevronRightIcon />
       </button>
-      {showReset && (
-        // kept in the layout (hidden + inert) at resetTo, so the arrows stay put
-        <button
-          type="button"
-          className="nf-pager__reset"
-          data-hidden={atReset || undefined}
-          inert={atReset}
-          aria-hidden={atReset || undefined}
-          onClick={() => {
-            // the button hides at resetTo: focus moves to the select first
-            select.current?.focus();
-            onIndexChange(resetTo);
-          }}
-        >
-          {resetLabel}
-        </button>
-      )}
       {children && <span className="nf-pager__extra">{children}</span>}
     </div>
   );

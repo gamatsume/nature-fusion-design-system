@@ -1,0 +1,45 @@
+/*
+ * Header of the Ocean Theme (Header.ocean.tsx): the water's surface laid over the page.
+ * Shares .nf-header (sticky, color) and the parts of Header.css (logo, menu button, skip link, full-screen menu).
+ */
+/* in-page links land below the bar */
+:root:has(.nf-header-ocean) { scroll-padding-top: calc(var(--nf-header-ocean-height) + var(--nf-space-component-m)); }
+.nf-header-ocean {
+  /* over the content below it (sticky: it stays inside its container, also in a preview frame) */
+  margin-bottom: calc(-1 * var(--nf-header-ocean-height));
+  /* no surface and no line: a scrim from the top edge */
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--nf-color-scrim) var(--nf-opacity-scrim), transparent), transparent);
+  /* surfacing: the surface duration on the swell curve (no overshoot: Ocean's surface spring would pass the top edge
+     and show the page above the bar); diving: settle */
+  transition:
+    translate var(--nf-motion-surface-duration) var(--nf-motion-swell-easing),
+    background-color var(--nf-motion-swell-duration) var(--nf-motion-swell-easing);
+}
+/* below the first screen: a ground under the scrim */
+.nf-header-ocean[data-under] {
+  background-color: color-mix(in srgb, var(--nf-color-surface-fill) 88%, transparent);
+}
+.nf-header-ocean[data-hidden]:not(:focus-within) {
+  translate: 0 -100%;
+  transition-duration: var(--nf-motion-settle-duration);
+  transition-timing-function: var(--nf-motion-settle-easing);
+}
+/* reduced motion, the page's motion pause: hidden and shown at once */
+@media (prefers-reduced-motion: reduce) {
+  .nf-header-ocean { transition: none; }
+}
+:root[data-motion='paused'] .nf-header-ocean { transition: none; }
+.nf-header-ocean__inner {
+  display: flex; align-items: center; gap: var(--nf-size-header-gap);
+  height: var(--nf-header-ocean-height);
+}
+/* the full-screen menu: its head row as low as the bar (the title on the logo's line) */
+.nf-header__menu[data-variant='ocean'] .nf-header__menu-head { height: var(--nf-header-ocean-height); }
+/* the close button as wide as the menu button (both edges on the same spot) */
+.nf-header__menu[data-variant='ocean'] .nf-header__menu-button[data-spot] { box-sizing: border-box; width: var(--_spot-width); }
+/* pc, with a floating DepthGauge on the page: the bar's content ends on the bands' line (DepthSection gauge-room) */
+@media (min-width: 1024px) {
+  :root:has(.nf-depth-gauge[data-floating]) :is(.nf-header-ocean, .nf-header__menu[data-variant='ocean'] .nf-header__menu-head, .nf-header__menu[data-variant='ocean'] .nf-header__menu-body) {
+    box-sizing: border-box; padding-inline-end: var(--nf-depth-section-gauge-room);
+  }
+}

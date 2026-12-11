@@ -27,9 +27,15 @@ export function Bellflower() {
   );
 }
 
-/** Humpback whale silhouette (about 330 × 90). */
+/**
+ * Humpback whale from the side, head to the left (360 × 96): a stout body tapering to a thin tail stock, the flukes
+ * horizontal (seen edge-on: a thin blade), a small dorsal hump, a long pectoral fin under the body, the mouth line along
+ * the jaw (a cut: draw with fill-rule evenodd).
+ */
 export const whalePath =
-  'M0 40C10 18 60 6 120 8c60 2 110 18 150 24 14-14 32-24 56-26-8 10-12 20-12 30 12 4 22 12 30 24-22 2-40-4-54-12-40 30-110 46-190 42C40 88 0 66 0 40z';
+  'M4 44C20 36 50 30 90 28C150 24 200 26 236 32L248 27 256 34C280 38 300 40 320 40L330 39C342 37 352 36 360 37C352 41 342 43 332 43L320 44C300 46 270 50 230 58C200 66 150 70 110 68C70 66 30 60 4 44Z' +
+  'M98 66C130 76 172 86 214 94C182 94 136 86 120 70Z' +
+  'M8 46C30 51 58 55 88 55C58 58 30 55 8 46Z';
 
 /** Humpback fluke above the water line (y = 200): serrated trailing edge, notch in the middle. */
 const flukePath =
@@ -467,8 +473,8 @@ const scenes = {
       {sky(id, 'primary-container-fill', 'surface-fill')}
       <rect width="400" height="300" fill={`url(#${id})`} />
       <path d="M150 0h40l70 300H90zM260 0h16l50 300h-60z" fill={c('primary-fill')} opacity="0.07" />
-      <path d={whalePath} transform="translate(30 130)" fill={c('secondary-fill')} opacity="0.55" />
-      <path d={whalePath} transform="translate(210 96) scale(0.45)" fill={c('secondary-fill')} opacity="0.7" />
+      <path d={whalePath} fillRule="evenodd" transform="translate(30 130)" fill={c('secondary-fill')} opacity="0.55" />
+      <path d={whalePath} fillRule="evenodd" transform="translate(210 96) scale(0.45)" fill={c('secondary-fill')} opacity="0.7" />
     </>
   ),
   cape: (id) => (

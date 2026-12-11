@@ -48,3 +48,4 @@ export const Stress = stressStory({
     ),
   ],
 });
+export const Mist: Story = { args: { variant: 'mist' }, globals: { theme: 'mist' } };

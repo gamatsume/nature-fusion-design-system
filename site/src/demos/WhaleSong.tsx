@@ -1,14 +1,15 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { anchorTarget, landOnAnchor, startViewTransition } from '@nf/motion';
 import { Button } from '@nf/components/Button';
 import { Footer } from '@nf/components/Footer';
+import { DepthGauge } from '@nf/components/DepthGauge';
 import { Header } from '@nf/components/Header';
 import { useReveal } from '@nf/components/Reveal';
 import { Navigation } from '@nf/components/Navigation';
 import { ToastProvider, createToaster } from '@nf/components/Toast';
 import { DemoShell } from './DemoShell';
-import { pageOf, pages, wsHref, wsPath, WS_ROOT, type WsPage } from './whale-song/shared';
+import { pageOf, pageZones, pages, wsHref, wsPath, WS_ROOT, zones, type WsPage } from './whale-song/shared';
 import { TopPage } from './whale-song/TopPage';
 import { ResearchPage } from './whale-song/ResearchPage';
 import { WhalesPage } from './whale-song/WhalesPage';
@@ -23,45 +24,6 @@ import './whale-song/whaleSong.css';
  */
 
 const wsToaster = createToaster();
-
-/** Depth gauge: scroll progress shown as depth (decorative). */
-const MAX_DEPTH = 1000;
-function DepthGauge() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [depth, setDepth] = useState(0);
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      ref.current?.style.setProperty('--ws-depth', String(p));
-      setDepth(Math.round((p * MAX_DEPTH) / 10) * 10);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
-  const zone = depth < 200 ? '表層' : depth < 600 ? '中深層' : '深層';
-  return (
-    <div ref={ref} className="ws-depth" aria-hidden="true">
-      <span className="ws-depth__value">{depth}<small>m</small></span>
-      <span className="ws-depth__track"><span className="ws-depth__thumb" /></span>
-      <span className="ws-depth__zone">{zone}</span>
-      {/* SP: a thin progress bar under the header, with the depth */}
-      <span className="ws-depth__bar" />
-      <span className="ws-depth__bar-value">{depth}m</span>
-    </div>
-  );
-}
 
 /** Sections of the former one-page site that moved to another page: old links (#support) still arrive. */
 const moved: Record<string, string> = {
@@ -224,9 +186,9 @@ export default function WhaleSong() {
     <DemoShell theme="ocean" motion name="whale-song" title={current.title}>
       <ToastProvider toaster={wsToaster} label="鯨の歌財団の通知">
         <div className="ws" data-page={page}>
+          {/* Header ocean: the surface over the page (logo and the menu) */}
           <Header
             className="ws-header"
-            menu="always"
             logo={
               <a href={wsHref()} className="ws-logo" aria-current={page === 'top' ? 'page' : undefined}>
                 Whale Song<span className="ws-logo__ja">鯨の歌財団</span>
@@ -237,12 +199,9 @@ export default function WhaleSong() {
                 items={pages.map((p) => ({ label: p.label, href: wsHref(p.slug), current: p.page === page }))}
               />
             }
-            actions={<Button size="s" nativeButton={false} render={<a href={wsHref('tours', 'reserve')} />}>予約</Button>}
             drawerActions={<Button nativeButton={false} render={<a href={wsHref('tours', 'reserve')} />}>ウォッチングを予約</Button>}
             skipTo="#ws-main"
           />
-          <DepthGauge />
-
           <main id="ws-main" tabIndex={-1} className="demo-main">
             <PageBody key={page}>
               {page === 'top' && <TopPage />}
@@ -252,6 +211,8 @@ export default function WhaleSong() {
               {page === 'about' && <AboutPage />}
             </PageBody>
           </main>
+          {/* DepthGauge: the bands of this page. Fixed on screen; in the tab order after the page's content */}
+          <DepthGauge className="ws-depth" items={pageZones[page].map((z) => zones[z])} />
 
           <Footer
             logo={
@@ -259,12 +220,11 @@ export default function WhaleSong() {
                 Whale Song<span className="ws-logo__ja">鯨の歌財団</span>
               </a>
             }
-            description="鯨の声を聴き、記録し、海に返す。"
             groups={[
-              { title: '活動', links: [{ label: '歌を聴く', href: wsHref('', 'listen') }, { label: '研究', href: wsHref('research') }, { label: '尾びれの図鑑', href: wsHref('whales') }, { label: 'ウォッチング', href: wsHref('tours') }] },
               { title: '参加する', links: [{ label: '支援する', href: wsHref('about', 'support') }, { label: '海からの便り', href: wsHref('', 'letter') }, { label: 'ボランティア', href: wsHref('about', 'volunteer') }] },
-              { title: '財団について', links: [{ label: '財団について', href: wsHref('about') }, { label: '年次報告', href: wsHref('about', 'report') }, { label: 'お問い合わせ', href: wsHref('about', 'contact') }] },
+              { title: '財団について', links: [{ label: '年次報告', href: wsHref('about', 'report') }, { label: 'お問い合わせ', href: wsHref('about', 'contact') }] },
             ]}
+            ambient="bubbles"
             copyright={
               <>
                 © 2026 Whale Song Foundation<span className="demo-fiction">鯨の歌財団と、登場する団体・人物の名前はすべて架空です。Nature Fusion Design System のデモ。</span>

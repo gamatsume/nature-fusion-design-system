@@ -1,0 +1,102 @@
+---
+principles: [1, 2]
+from: [/themes/mist, /effects/material, /components/media]
+aliases: [霧絵, 霧の画像, 霧晴れ, 曇り硝子, 遠霞, 光芒]
+revision: 1
+updated: 2026-12-10
+---
+import { PageHeader, Preview, Usage } from '../../docs';
+import { KirieSample, PhotoKirieSample } from '../../docs/mistEffects';
+
+<PageHeader title="Kirie" status="beta" lead="霧・霞・光を重ねた画像。中身は Media。" />
+
+Mist 用。ほかの Theme での見た目は保証しない。
+
+<Preview theme="mist" code={`<Kirie src="/whale.jpg" alt="…" effect="kiribare" />`}>
+  <PhotoKirieSample effect="kiribare" />
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={['Mist の写真・絵に霧・霞・光を足す', '装飾の画像を曇り硝子にする']}
+  avoid={['図・表・読ませる文字の入った画像', 'Mist 以外の Theme（代わりに Media）']}
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Media](/components/media) | 画像の枠。Kirie はその上に層を重ねる |
+| [Kiribare](/components/kiribare) | 文字の霧晴れ |
+| [素材の Effect](/effects/material) | 各 Effect の値と由来 |
+
+### 根拠
+
+- 霧の中の形は、ぼけて淡い。近づくと輪郭と濃さが戻る。
+
+由来：22px ← [Mist「近づくと見える」](/themes/mist#obs-mist-near) → `--nf-kiribare-blur`
+
+## 使い方
+
+### effect
+
+| `effect` | 層 | 見本 |
+|---|---|---|
+| `'kiribare'` | [霧晴れ](/effects/material#kiribare-霧晴れ)。見えたときに一度だけ、霧から晴れる | 上 |
+| `'kumorigarasu'` | [曇り硝子](/effects/material#kumorigarasu-曇り硝子)。なぞった跡が晴れ、また曇る。装飾の画像だけ | 下 |
+| `'togasumi'` | [遠霞](/effects/material#togasumi-遠霞)。霞2枚が逆向きに流れ、下は地に溶ける | 下 |
+| `'kobo'` | [光芒](/effects/material#kobo-光芒)。光の筋が揺れ、筋の中で塵が光る | 下 |
+| なし | Media のまま | — |
+
+<Preview theme="mist" code={`<Kirie src="/window.jpg" alt="" effect="kumorigarasu" />`}>
+  <KirieSample effect="kumorigarasu" />
+</Preview>
+
+<Preview theme="mist" code={`<Kirie src="/ridge.jpg" alt="霞む山並み" effect="togasumi" />`}>
+  <KirieSample effect="togasumi" />
+</Preview>
+
+<Preview theme="mist" code={`<Kirie src="/forest.jpg" alt="霧の森" effect="kobo" />`}>
+  <KirieSample effect="kobo" />
+</Preview>
+
+### 組み立て
+
+| 要素 | 定義 |
+|---|---|
+| 枠 | [Media](/components/media)。比率・`fill`・`bleed`・キャプションは Media と同じ |
+| 層 | 枠の中、画像の上。キャプションには重ねない |
+| 根 | `display: contents` の `div`（`data-effect`・`data-reveal`）。並べ方は Media のまま |
+
+### 止めたとき
+
+| 条件 | 姿 |
+|---|---|
+| 動きを減らす設定・`<html data-motion="paused">` | 霧晴れ = 晴れた姿、遠霞 = 止まった霞、光芒 = 静止した1枚、曇り硝子 = 霧なし |
+| 印刷 | 晴れた画像。層は出さない |
+| JavaScript のない環境 | 晴れた画像 |
+
+### Props
+
+Media の Props をすべて渡せる（[Media › Props](/components/media#props)）。
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `effect` | `'kiribare' \| 'kumorigarasu' \| 'togasumi' \| 'kobo'` | — | 重ねる層。なし = Media のまま |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 画像 | 代替テキストは Media と同じ（`alt`・`label`・`decorative`） | 1.1.1 |
+| 層 | 霧・霞・光・曇りは `aria-hidden` | 1.1.1 |
+| 曇り硝子 | 装飾の画像にだけ付く（`decorative`、または `children` なしで `alt=""`・`label` なし）。ほかの画像では付かない（開発時に警告）。層はポインタを受けない | 2.1.1 |
+| 動き | 動きを減らす設定・`data-motion="paused"` で止まる | 2.2.2・2.3.3 |
+| 点滅 | なし | 2.3.1 |
+
+| 使う側 | 定義 |
+|---|---|
+| 意味のある画像 | `alt` を書く。曇り硝子は使わない |

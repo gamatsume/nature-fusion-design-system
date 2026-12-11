@@ -8,22 +8,6 @@
   background: var(--nf-color-surface-container-low-fill); color: var(--nf-color-surface-container-low-on-fill);
   border-top: var(--nf-size-line-rule) solid var(--nf-color-outline-variant);
 }
-/* ocean: the seabed — starts at the page surface and sinks into the scrim; a darker wave line on top */
-.nf-footer[data-variant='ocean'] {
-  background: linear-gradient(
-    to bottom,
-    var(--nf-color-surface-fill),
-    color-mix(in srgb, var(--nf-color-surface-fill), var(--nf-color-scrim) 60%)
-  );
-  color: var(--nf-color-surface-on-fill);
-}
-.nf-footer__wave {
-  position: absolute; left: 0; top: 0;
-  display: block; width: 100%; height: var(--nf-space-s);
-  fill: none;
-  stroke: color-mix(in srgb, var(--nf-color-surface-fill), var(--nf-color-scrim) 70%);
-  stroke-width: 2px;
-}
 .nf-footer__inner {
   display: grid; gap: var(--nf-space-s);
   padding-block: var(--nf-space-m) var(--nf-space-s);

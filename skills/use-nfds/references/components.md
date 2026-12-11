@@ -37,14 +37,20 @@ import = `import { … } from '@nature-fusion/design-system'`。CSS = `import '@
 | [Card](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/card) | `Card` | 1件の内容の要約と詳細へのリンク。 | 記事・事例・商品の一覧 | 1件だけの強調（代わりに Hero・本文） |
 | [Carousel](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/carousel) | `Carousel` | 同列の内容を1枚ずつ切り替える。 | 画像中心の事例・お知らせを少数（3〜6枚）見せる | すべて読ませたい内容（一覧・Card を並べる） / 重要な情報を2枚目以降に置く |
 | [Reveal](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/reveal) | `Reveal` | スクロールで現れる。 | 節・カードの最初の表示 | 操作の結果の表示（その場で出す） / ページ冒頭（最初から見えている内容） |
-| [Utakata](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/utakata) | `Utakata` | スクロールで語が結び、上へ溶けて消える一文。 | ページに1つだけの、大きく見せる一文（サイトの言葉・作品の紹介の頭） / ページの頭の見出し（`play="once"`。Hero の `mist` の見出し） | 本文・説明・操作の文言（代わりに Reveal） / 1ページに2つ以上 |
+| [Utakata](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/utakata) | `Utakata` | スクロールで語が結び、上へ溶けて消える一文。 | ページに1つだけの、大きく見せる一文（サイトの言葉・作品の紹介の頭） | 本文・説明・操作の文言（代わりに Reveal） / 1ページに2つ以上 |
 | [Motion Pause Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/motion-pause-toggle) | `MotionPreference`・`MotionPauseToggle`・`MOTION_ATTRIBUTE`・`MOTION_PAUSED` | ページの動きの一時停止と保存。 | Effect・ループのアニメーションを置くページのヘッダー・表示の設定 | 動画・音声の再生（それぞれの再生ボタン） / Mode・Theme の切り替え |
+| [Kasumi](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/kasumi) | `Kasumi`・`KasumiLayer` | 画面に入ったところから霧が晴れる、1段の柱。 | Mist のページの本文：1画面に1つ（見出し＋短い文、または写真1枚）を置き、順に見せる | 表・数字・フォームなど一覧で比べる中身 / Mist 以外の Theme（代わりに Reveal） |
+| [Kirie](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/kirie) | `Kirie` | 霧・霞・光を重ねた画像。中身は Media。 | Mist の写真・絵に霧・霞・光を足す / 装飾の画像を曇り硝子にする | 図・表・読ませる文字の入った画像 / Mist 以外の Theme（代わりに Media） |
+| [Kiribare](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/kiribare) | `Kiribare` | 画面に入ったとき一度だけ、1字ずつ霧から晴れる一文。 | Mist のページの頭の見出し（Hero の mist の見出し） / 節の頭の短い一文 | 本文・操作の文言 / スクロールに結ぶ文（Utakata） / Mist 以外の Theme |
 
 ## ダッシュボード用（Moss と組む）
 
 | 部品 | export | 定義 | 使う | 使わない |
 |---|---|---|---|---|
 | [App Header](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/app-header) | `AppHeader`・`AppHeaderLink` | タイトル・ナビ・ツール群の薄いヘッダー。 | ダッシュボード・管理画面の全ページ共通のヘッダー | ウェブサイトのヘッダー（代わりに Header） |
+| [App Shell](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/app-shell) | `AppShell` | ナビ・ヘッダー・本文・状態の行の骨組み。 | ダッシュボード・管理画面のページ全体の枠 | ウェブサイトのページ（代わりに Header・Footer を直に置く） / ページの一部の区画 |
+| [Nav Rail](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/nav-rail) | `NavRail` | 左の縦の帯か画面の下の帯に並べる、アプリのナビ。 | ダッシュボード・管理画面のページの切り替え（App Shell の `nav`） / 1ページのアプリの節への移動（`current="location"`） | ウェブサイトのナビ（代わりに Header の Navigation） / 6つ以上の行き先（768px 未満の帯に入らない） |
+| [Status Bar](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/status-bar) | `StatusBar`・`StatusItem` | 最終更新・同期・件数を並べる細い行。 | ダッシュボードの下端の状態（App Shell の `status`） | 操作の結果の一時的な知らせ（代わりに Toast） / 失敗の説明と再試行（代わりに Alert） / サイトのリンク群（代わりに Footer） |
 | [Mode Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/mode-toggle) | `ModeToggle` | light / dark の切り替えと保存。 | AppHeader の tools | Theme の選択（Theme 用の切り替えを隣に並べる） |
 | [Panel](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/panel) | `Panel` | 見出し・操作・本文・脚のカード枠。 | ダッシュボードの1区画（タスク・予定・フィード・表） | 一覧の1件とその詳細へのリンク（代わりに Card） |
 | [Dashboard Grid](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/dashboard-grid) | `DashboardGrid` | 幅 1〜6 の区画を高さを詰めて並べる。 | Panel を並べるダッシュボードの本体 | ページの段組み（代わりに Grid の .nf-grid） |
@@ -59,6 +65,13 @@ import = `import { … } from '@nature-fusion/design-system'`。CSS = `import '@
 | [Meta Line](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/meta-line) | `MetaLine` | 出典・日付などメタ情報の1行。 | 出典・日付・作者・所要時間など、記事や項目のメタ情報 | 本文・要約（Prose） / 状態・分類の印（代わりに Badge） |
 | [Checklist](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/checklist) | `Checklist`・`ChecklistItem` | チェック項目の行（表示のみ）。 | 読み込んだタスクの表示（Markdown のチェックボックスなど） | チェックの入力（代わりに Checkbox） |
 | [Prose](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/prose) | `Prose` | Markdown を描いた本文の見た目。 | Panel の中のノート本文・説明 / サイトの記事・作品の本文（Markdown から作った HTML） | ページの見出し（代わりに .nf-page-title） |
+
+## Ocean 用（Theme ocean と組む）
+
+| 部品 | export | 定義 | 使う | 使わない |
+|---|---|---|---|---|
+| [Depth Section](https://nature-fusion-design-system.ga-matsu-me.workers.dev/ocean/depth-section) | `DepthSection` | 深さの順に並ぶ全画面の区画。 | Ocean のページの本文を、深さの順の区画に分ける / Depth Gauge の行き先 | Ocean 以外の Theme / ページの中の小さな区切り（代わりに Section） |
+| [Depth Gauge](https://nature-fusion-design-system.ga-matsu-me.workers.dev/ocean/depth-gauge) | `DepthGauge` | 区画への移動と、いまの深さ。 | Depth Section を並べた Ocean のページ（1ページに1つ） | Ocean 以外の Theme / 区画が1つのページ / ページの間の移動（Header） |
 
 ## ページのない export
 

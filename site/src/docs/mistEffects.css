@@ -19,10 +19,10 @@
 /* the replay button: bottom-left of every sample */
 .doc-mist-replay > .nf-button { align-self: flex-start; }
 .doc-mist-media { width: 100%; }
-.doc-mist-media .doc-mist-replay > .nf-media { width: 100%; }
+.doc-mist-media .doc-mist-replay .nf-media { width: 100%; }
 .doc-mist-hero { width: 100%; }
 .doc-mist-text[data-align='start'] { text-align: start; }
-.doc-mist-text[data-align='start'] .nf-utakata__words { justify-content: flex-start; }
+.doc-mist-text[data-align='start'] .nf-kiribare__words { justify-content: flex-start; }
 /* photographs in Mist: grays only (on the frame, so the clearing's own filter stays on the image) */
 .doc-mist-photo .nf-media__frame,
 .doc-mist-gray { filter: grayscale(1); }

@@ -50,43 +50,9 @@
 .nf-hero[data-variant='standard'] { padding-block: var(--nf-space-xl); }
 .nf-hero[data-variant='standard'] .nf-hero__background { background: var(--nf-color-surface-container-low-fill); }
 
-/* ocean: full-bleed deep sea; light falls from the surface above */
-.nf-hero[data-variant='ocean'] {
-  display: flex; align-items: center;
-  min-height: min(var(--nf-size-hero-height), var(--nf-size-hero-max-height));
-  /* room for the ocean Header that overlaps the top */
-  padding-block: calc(var(--nf-header-height) + var(--nf-space-xl)) var(--nf-space-2xl);
-}
-.nf-hero[data-variant='ocean'] .nf-hero__background {
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--nf-color-primary-fill) 12%, transparent), transparent 70%),
-    linear-gradient(
-      to bottom,
-      var(--nf-color-surface-container-fill),
-      var(--nf-color-surface-container-low-fill) 40%,
-      var(--nf-color-surface-fill) 85%
-    );
-}
-/* light shafts along --nf-light-angle (from the upper left when positive), fading with depth */
-.nf-hero[data-variant='ocean'] .nf-hero__background::before {
-  content: ''; position: absolute; inset: 0;
-  background: repeating-linear-gradient(
-    calc(90deg - var(--nf-light-angle)),
-    transparent 0 6%,
-    color-mix(in srgb, var(--nf-color-primary-fill) 5%, transparent) 6% 9%,
-    transparent 9% 15%
-  );
-  mask-image: linear-gradient(to bottom, #000, transparent 75%);
-}
 /* a custom background replaces the variant's own */
 .nf-hero[data-has-background] .nf-hero__background { background: none; }
 .nf-hero[data-has-background] .nf-hero__background::before { content: none; }
-.nf-hero[data-variant='ocean'] .nf-hero__content { width: 100%; }
-.nf-hero[data-variant='ocean'] .nf-hero__title {
-  font-size: var(--nf-typescale-display-md-size);
-  line-height: var(--nf-typescale-display-md-line-height);
-  font-weight: var(--nf-typescale-display-md-weight);
-}
 
 /* split: text + media. Below pc: media on top (full width, 62% / tablet 52% of the width tall), text under it.
    pc: media on the right 52% (to the edge), text in the left 40% */

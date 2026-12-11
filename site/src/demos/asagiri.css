@@ -1,0 +1,85 @@
+/* Asagiri (朝霧): a small museum of a stone garden, Theme mist. One narrow column (Kasumi). Semantic tokens only. */
+.asagiri {
+  font-size: var(--nf-typescale-body-lg-size);
+  line-height: var(--nf-typescale-body-lg-line-height);
+}
+.ag-logo {
+  display: inline-flex; align-items: baseline; gap: var(--nf-space-component-s);
+  letter-spacing: var(--nf-letter-spacing-wide);
+}
+.ag-logo__en {
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-sm-size);
+  font-weight: var(--nf-typescale-label-sm-weight);
+  letter-spacing: var(--nf-letter-spacing-widest);
+  text-transform: uppercase;
+}
+
+/* layers: a heading and a short text; the next layer one gray step down */
+.ag-kasumi h2 {
+  font-size: var(--nf-typescale-headline-size);
+  line-height: var(--nf-typescale-headline-line-height);
+  font-weight: var(--nf-typescale-headline-weight);
+  letter-spacing: var(--nf-letter-spacing-heading); font-feature-settings: var(--nf-font-feature-heading);
+}
+.ag-eyebrow,
+.ag-note {
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-label-lg-size);
+  line-height: var(--nf-typescale-label-lg-line-height);
+}
+.ag-eyebrow { letter-spacing: var(--nf-letter-spacing-wider); }
+/* the hero title: its three phrases never break inside (Asagiri.tsx) */
+.ag-phrase { white-space: nowrap; }
+
+/* garden: the words sink to the foot of the layer, toward the picture below (a large space above, a small one below) */
+.ag-kasumi .ag-layer--garden { align-items: flex-end; padding-block: var(--nf-space-2xl) var(--nf-space-m); }
+/* visit: the hours at their own height, the least space of all the layers */
+.ag-kasumi .ag-layer--visit { padding-block: var(--nf-space-m); }
+
+/* stones: one large dark stone near, two small ones far. The grays are the layer's letters mixed into its ground
+   (container): near = the letters, the middle 2/3, the far 1/3 (one step nearer the ground) */
+.ag-stones {
+  --_ink: var(--nf-color-surface-container-on-fill); --_ground: var(--nf-color-surface-container-fill);
+  display: flex; align-items: baseline; gap: var(--nf-space-m);
+  margin-block: var(--nf-space-m) var(--nf-space-s);
+  font-weight: var(--nf-typescale-display-lg-weight); line-height: var(--nf-typescale-display-lg-line-height);
+}
+.ag-stone--near { font-size: var(--nf-typescale-display-lg-size); }
+.ag-stone--mid { font-size: var(--nf-typescale-display-sm-size); color: color-mix(in oklab, var(--_ink) calc(100% * 2 / 3), var(--_ground)); }
+.ag-stone--far { font-size: var(--nf-typescale-display-sm-size); color: color-mix(in oklab, var(--_ink) calc(100% / 3), var(--_ground)); }
+
+/* exhibit: six hanging papers dyed in even steps from the layer's ground (surface-container-low) to its letters: paper k
+   = the letters k/6 into the ground. Even in both modes; the first one step off the ground, the last the letters' gray */
+.ag-bands {
+  --_ink: var(--nf-color-surface-container-low-on-fill); --_ground: var(--nf-color-surface-container-low-fill);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  height: var(--nf-space-2xl); margin-block: var(--nf-space-s);
+}
+.ag-bands > * { background: color-mix(in oklab, var(--_ink) calc(100% * var(--_k) / 6), var(--_ground)); }
+.ag-bands > :nth-child(1) { --_k: 1; }
+.ag-bands > :nth-child(2) { --_k: 2; }
+.ag-bands > :nth-child(3) { --_k: 3; }
+.ag-bands > :nth-child(4) { --_k: 4; }
+.ag-bands > :nth-child(5) { --_k: 5; }
+.ag-bands > :nth-child(6) { --_k: 6; }
+
+/* pictures: wide from tablet, upright on a phone (a 16:9 strip is a quarter of the screen there). The drawing fills its
+   frame; its own grounds (surface-container-*) hold its edge on the white / black layer */
+.asagiri .ag-photo { --nf-media-ratio: 16 / 9; }
+.asagiri .ag-photo > .nf-media__caption { word-break: auto-phrase; text-wrap: pretty; }
+@media (max-width: 767px) {
+  .asagiri .ag-photo { --nf-media-ratio: 4 / 5; }
+  /* upright, the garden's band of stones (42–58% down the drawing) is a thin line under a tall misty sky: zoomed in on it */
+  .asagiri .ag-photo--garden > .nf-media__frame > svg { scale: 1.6; transform-origin: 50% 58%; }
+}
+
+/* dapple: the patches of light are drawn in effect-sunlight, which in Mist light is the ground's own gray (212): there they
+   vanish. Drawn instead in scene-light (light white / dark gray 85, lighter than the ground in both modes), a little stronger */
+.asagiri .ag-photo--dapple ellipse[opacity='0.55'] { fill: var(--nf-color-scene-light); opacity: 0.8; }
+
+/* opening hours: label and value on one line */
+.ag-hours { display: grid; gap: var(--nf-space-2xs); }
+.ag-hours > div { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: var(--nf-space-2xs); }
+.ag-hours dt { color: var(--nf-color-on-surface-variant); }
+.ag-hours dd { margin: 0; }

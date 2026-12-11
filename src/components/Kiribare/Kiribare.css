@@ -1,0 +1,31 @@
+/* Kiribare: each character clears out of the blur once, when it first comes into view, and stays
+   (blur × 1.8 → 0 rising by drift ÷ 4; delays up to KIRIBARE_SPREAD_MS, set per character). The sentence is read
+   aloud once from the visually hidden copy. Text size and weight come from the page. */
+.nf-kiribare { position: relative; overflow-wrap: normal; }
+.nf-kiribare__text {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.nf-kiribare__words { display: flex; flex-wrap: wrap; column-gap: 0.25em; }
+.nf-kiribare__words[data-split='word'] { column-gap: 0; }
+.nf-kiribare__word,
+.nf-kiribare__char { display: inline-block; }
+.nf-kiribare[data-reveal='wait'] .nf-kiribare__char { opacity: 0; filter: blur(calc(var(--nf-kiribare-text-blur) * 1.8)); }
+.nf-kiribare[data-reveal='play'] .nf-kiribare__char {
+  animation: nf-kiribare var(--nf-kiribare-text-duration) var(--nf-motion-swell-easing) both;
+  animation-delay: var(--nf-kiribare-delay, 0ms);
+}
+@keyframes nf-kiribare {
+  from { opacity: 0; filter: blur(calc(var(--nf-kiribare-text-blur) * 1.8)); transform: translateY(calc(var(--nf-kiribare-text-drift) / 4)) scale(1.04); }
+  55% { opacity: 0.85; }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+/* stopped (the page's pause, an ancestor's, or reduced motion): sharp and still */
+[data-motion='paused'] .nf-kiribare .nf-kiribare__char { animation: none; opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .nf-kiribare .nf-kiribare__char { animation: none; opacity: 1; filter: none; transform: none; }
+}
+/* print: sharp and still, whatever the screen showed (waiting or clearing) */
+@media print {
+  .nf-kiribare__char { animation: none !important; opacity: 1 !important; filter: none !important; transform: none !important; }
+}

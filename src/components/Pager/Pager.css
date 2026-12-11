@@ -1,6 +1,7 @@
 .nf-pager {
-  /* one row: the select shrinks, the arrows stay beside it */
-  display: flex; flex-wrap: nowrap; align-items: center; gap: var(--nf-space-component-xs); min-width: 0;
+  /* one row: no part shrinks; a row with no room for the Pager puts it on the next line (e.g. Panel actions wrap).
+     Still no room: the children (extra) wrap under the arrows, at the end */
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-component-xs); min-width: 0;
   font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
   font-size: var(--nf-typescale-label-md-size);
   line-height: var(--nf-typescale-label-md-line-height);
@@ -27,7 +28,7 @@
 .nf-pager__reset { color: var(--nf-color-primary-fill); white-space: normal; max-width: 50%; }
 .nf-pager__select {
   /* track minmax(0, max-content): as wide as the longest option, but no minimum (the row decides) */
-  position: relative; display: inline-grid; grid-template-columns: minmax(0, max-content); align-items: center; flex: 0 1 auto; min-width: 0;
+  position: relative; display: inline-grid; grid-template-columns: minmax(0, max-content); align-items: center; flex: 0 0 auto; min-width: 0;
 }
 .nf-pager__select select {
   box-sizing: border-box; appearance: none; max-width: 100%; min-width: 4em; text-overflow: ellipsis;
@@ -43,16 +44,16 @@
   .nf-pager__select select:hover { border-color: var(--nf-color-surface-on-fill); }
 }
 .nf-pager :is(button, select):focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
-.nf-pager__extra { margin-left: auto; min-width: 0; color: var(--nf-color-on-surface-variant); font-variant-numeric: tabular-nums; }
+.nf-pager__extra { margin-left: auto; flex-shrink: 0; white-space: nowrap; color: var(--nf-color-on-surface-variant); font-variant-numeric: tabular-nums; }
 .nf-pager__reset[data-hidden] { visibility: hidden; }
 
 /* touch: every control is a 44px target; the look stays control-s.
    Arrows and reset: an invisible 44 × 44px area. The select sits (44 - control-s) / 2 from each arrow and the reset
-   (44 - control-s) from the arrow, so the areas stop at the neighbour (the extra text keeps the usual gap).
+   (before ‹) (44 - control-s) from it, so the areas stop at the neighbour (the extra text keeps the usual gap).
    Select: the element itself is 44px tall and clear; its box (border, fill, focus ring) is drawn behind it at control-s. */
 @media (pointer: coarse) {
   .nf-pager__select { margin-inline: max(0px, (44px - var(--nf-size-control-s)) / 2 - var(--nf-space-component-xs)); }
-  .nf-pager__reset { margin-inline-start: max(0px, 44px - var(--nf-size-control-s) - var(--nf-space-component-xs)); }
+  .nf-pager__reset { margin-inline-end: max(0px, 44px - var(--nf-size-control-s) - var(--nf-space-component-xs)); }
   .nf-pager__step, .nf-pager__reset { position: relative; }
   .nf-pager__step::before, .nf-pager__reset::before {
     content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%;

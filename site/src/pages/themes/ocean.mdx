@@ -4,7 +4,36 @@ from: [/styles/color, /styles/light, /styles/grid, /effects/noctiluca, /componen
 ---
 import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable, ObservationNote, NoteObservation, NoteItem, NoteWords, NoteValues } from '../../docs';
 import { ThemeSceneCard } from '../../ThemeScene';
-import { SampleSite, SampleCarousel } from '../../docs/samples';
+import { SampleCards, SampleCarousel, SampleFooter, navItems } from '../../docs/samples';
+import { Header } from '@nf/components/Header';
+import { Hero } from '@nf/components/Hero';
+import { Navigation } from '@nf/components/Navigation';
+import { DepthSection } from '@nf/components/DepthSection';
+import { DepthGauge } from '@nf/components/DepthGauge';
+import { SectionHeading } from '@nf/components/SectionHeading';
+import { ThemeEffect } from '@nf/effects';
+
+export const bands = [
+  { id: 'ocean-sample-surface', label: '水面', depth: 0 },
+  { id: 'ocean-sample-epi', label: '表層', depth: 100 },
+];
+
+export function OceanSample() {
+  return (
+    <div className="doc-sample-site">
+      <Header logo={<a href="#ocean-sample-surface">Nature Fusion</a>} navigation={<Navigation items={navItems} aria-label="メイン（Ocean の見本）" />} skipTo="#ocean-sample-epi" />
+      <Hero id="ocean-sample-surface" headingLevel={2} eyebrow="Nature Fusion" title="大きく、静かな海へ" lead="自然の情景をウェブサイトに溶け込ませる。" effect={<ThemeEffect />} diveHref="#ocean-sample-epi" />
+      <DepthGauge items={bands} floating={false} label="深さ（Ocean の見本）" />
+      <DepthSection id="ocean-sample-epi" depth={100} to={400} label="表層" labelledBy="ocean-sample-epi-title">
+        <div className="nf-container" style={{ display: 'grid', gap: 'var(--nf-space-s)' }}>
+          <SectionHeading id="ocean-sample-epi-title" title="海の記録" />
+          <SampleCards count={3} headingLevel={3} />
+        </div>
+      </DepthSection>
+      <SampleFooter navigationLabel="フッター（Ocean の見本）" />
+    </div>
+  );
+}
 
 <PageHeader title="Ocean" status="beta" lead="クジラが泳ぐ、大きく冷たい海。" />
 
@@ -14,6 +43,7 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
 |---|---|
 | 指定 | `<html data-theme="ocean">` / `<NatureTheme theme="ocean">` |
 | Mode | dark のみ |
+| デモ | [Whale Song](/demos/whale-song) |
 
 ## 由来
 
@@ -51,6 +81,14 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
     文字の色 = 地の文字は波頭のように青みのない白。弱い文字だけが海の青を帯び、色みでも強弱を分ける。
 
     選択の塗り = 水位のように底から満ちる。
+
+    構造 = 深く潜る物語。深くなるほど光と音が遠のく → ページは深さの順の区画で、下ほど地が暗い。
+
+    海は大きく、水平線は横に続く → 区画は画面いっぱいの高さと幅。
+
+    光は真上から届く → Header は水面。本文に重なって薄く、潜ると隠れ、浮上すると戻る。
+
+    長く潜ってから浮上する → ナビ = 深さ（いまの深さと区画への移動）。深いほど静か → 底の Footer は低く、部品が少ない。
   </NoteWords>
   <NoteValues>
     - [`--nf-color-primary-fill`](#color) = 235-85、[`--nf-color-surface-fill`](#color) = 250-5（冷たい青の色相）。Mode = dark のみ
@@ -60,7 +98,6 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
     - [`surface`](#motion) = 400ms・`spring-buoyant`（スプリングの近似：16% 行き過ぎて、沈んで戻る。[Motion](/styles/motion#スプリングの近似)）
     - [`settle`](#motion) = 300ms・`in-terminal`（水の中の終端速度：すぐ一定の速さになる。[Motion](/styles/motion#終端速度の近似)）
     - 選択の塗り（Checkbox・Radio Group・Switch・Toggle Button）= 下から満ちる・[`current`](#motion) の easing（Base・Moss = 中心から広がる・`surface`）
-    - Footer の `ocean` = `surface-fill` → [`--nf-color-scrim`](#color) 60%（海底）
     - [`--nf-grid-max-width`](#grid) = 1440px（Base 1200px）
     - [`--nf-typescale-headline-size`](#typography) = 40px・`weight` = 500（Base 32px・700）。`headline-sm` も同じ値
     - `title-lg`・`title-md` の `weight` = 500（Base 700。`title-xl`・`title-sm` も従う）。`display-*`（ページの題 H1）は 700 のまま
@@ -75,6 +112,14 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
     - 夜の海の光 → [Noctiluca](/effects/noctiluca)
     - [`--nf-motion-ambient-duration`](#motion) = 15s（Base 12s）
     - 浮かんで消える泡 → [Utakata](/components/utakata)：`--nf-utakata-drift` = 0.25em・`--nf-utakata-blur` = 0.18em
+    - 深さの区画 → [Depth Section](/ocean/depth-section)：`--nf-depth-section-min-height` = 100svh
+    - 深いほど暗い地 → Depth Section の地：`surface-container-low` ＋ `scrim`（深さ ÷ 1000m × 85%）
+    - 光は深くまで届かない → Depth Section の光の筋：濃さ = 1 − 深さ ÷ 400m
+    - 区画への移動といまの深さ → [Depth Gauge](/ocean/depth-gauge)：いまの区画 = 上端が画面の高さ 40% を過ぎた区画
+    - 水面の Header → [Header の `ocean`](/components/header#バリアント)：`--nf-header-ocean-height` = 56px（Base 64px）、地 = `scrim` → 透明
+    - 潜ると隠れる Header：隠れる = [`settle`](#motion)、戻る = [`surface`](#motion) の時間と [`swell`](#motion) の曲線（行き過ぎない）。1画面より下は `surface` 88% の地
+    - 水面の区画 → [Hero の `ocean`](/components/hero#バリアント)：`--nf-hero-ocean-height` = 100svh・床 `--nf-hero-ocean-min-height` = 560px
+    - 海底 → [Footer の `ocean`](/components/footer#バリアント)：ロゴ・リンク1行・著作権、地 = `surface` ＋ [`--nf-color-scrim`](#color) 60% → 75%
   </NoteValues>
 </ObservationNote>
 
@@ -130,18 +175,49 @@ import { SampleSite, SampleCarousel } from '../../docs/samples';
 
 <GridTable theme="ocean" />
 
+## 構造
+
+| 項目 | Base | Ocean |
+|---|---|---|
+| ページの骨組み | Header → Hero → 節 → Footer（1段） | 水面（Hero）→ 深さの区画（[Depth Section](/ocean/depth-section)、各 100svh 以上、境ごとに一段暗い）→ 海底（Footer） |
+| Header | 64px（＋下の線 1px）・1段・ロゴ＋ナビ（pc）＋メニュー。sticky、本文の上 | 1段・ロゴ＋メニューだけ。面と線なし（上端の scrim）、本文に重なる。下へのスクロールで隠れ、上へで戻る |
+| Header の高さ（375 / 1440） | 65 / 65px | 56 / 56px |
+| Hero の高さ（375 / 1440） | 400 / 455px | 812 / 900px（100svh、床 560px）。題は下寄せ、下に「潜る」 |
+| Footer | ロゴと説明・リンクの列（見出しつき）・著作権 | ロゴ・リンク1行・著作権 |
+| Footer の高さ（375 / 1440） | 572 / 283px・3段 / 2段 | 196 / 141px・3段 / 2段 |
+| ナビ | pc：バー、pc 未満：ドロワー | ページの間：全画面のメニュー。ページの中：[Depth Gauge](/ocean/depth-gauge)（pc 右端の縦、pc 未満は下端） |
+| 部品のセット | 共通の部品 | ＋ Depth Section・Depth Gauge |
+| 中身の形 | 節ごとの文・カード・画像 | 長い文と大きな画像。区画ごとに見出しと中身 |
+| 密度 | 1画面 = Header＋Hero＋次の節の上端（1440 × 900） | 1画面 = 1区画 |
+
+高さ = 見本の実測（375 × 812・1440 × 900）。
+
 ## 既定コンポーネント
 
 | コンポーネント | 既定のバリアント |
 |---|---|
-| [Header](/components/header) | `ocean` |
-| [Footer](/components/footer) | `ocean` |
-| [Hero](/components/hero) | `ocean` |
+| [Header](/components/header#バリアント) | `ocean`（水面のバー） |
+| [Footer](/components/footer#バリアント) | `ocean`（海底） |
+| [Hero](/components/hero#バリアント) | `ocean`（水面の区画） |
+| [Depth Section](/ocean/depth-section) | Ocean 用 |
+| [Depth Gauge](/ocean/depth-gauge) | Ocean 用 |
 | [Card](/components/card) | `standard` |
 | [Carousel](/components/carousel) | `standard` |
 
+`variant="standard"` = Base の作り。
+
+### 合わない部品
+
+| 部品 | 代わり |
+|---|---|
+| [ダッシュボード用](/dashboard/overview)の部品 | Depth Section の中の表・文 |
+| [Header](/components/header) の `menu="responsive"`（バーにナビを並べる） | 全画面のメニュー（`ocean` は常に） |
+| [Anchor Nav](/components/anchor-nav) | [Depth Gauge](/ocean/depth-gauge) |
+| [Hero](/components/hero) の `split` | `ocean`（画像は `background`） |
+| [Footer](/components/footer) の列（`groups` の見出し） | 1行のリンク（`ocean` は常に） |
+
 <Preview flush theme="ocean">
-  <SampleSite />
+  <OceanSample />
 </Preview>
 
 <Preview column theme="ocean">

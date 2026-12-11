@@ -2,9 +2,12 @@ import { cloneElement, useLayoutEffect, useEffect, useRef, useState, type ReactE
 import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
 import './Footer.css';
+import { FooterMoss } from './Footer.moss';
+import { FooterOcean } from './Footer.ocean';
+import { FooterMist } from './Footer.mist';
 
-/** standard = container surface. ocean = deep seabed with a wave edge. */
-export type FooterVariant = 'standard' | 'ocean';
+/** standard = container surface. ocean = the seabed: low, the logo, one line of links, the copyright (Footer.ocean.tsx). moss = one thin status row: logo, links, copyright (Footer.moss.tsx). mist = one row: name, up to 3 links, copyright (Footer.mist.tsx). */
+export type FooterVariant = 'standard' | 'ocean' | 'moss' | 'mist';
 
 /** Below 768px: columns = the link groups side by side as they fit (two at 390px). stack = one column. */
 export type FooterCompactLayout = 'columns' | 'stack';
@@ -39,17 +42,17 @@ export interface FooterProps {
   /** Default: the theme's default (standard). */
   variant?: FooterVariant;
   logo?: ReactNode;
-  /** Short text under the logo. */
+  /** Short text under the logo. ocean: not shown. */
   description?: ReactNode;
-  /** Link groups. Rendered in a <nav>. */
+  /** Link groups. Rendered in a <nav>. ocean: one line of links (groups flattened, titles dropped). */
   groups?: FooterGroup[];
   /** Accessible name of the link <nav>. Default: フッター. */
   navigationLabel?: string;
   /** e.g. "© 2026 Example". */
   copyright?: ReactNode;
-  /** Link groups below 768px. Default: columns. */
+  /** Link groups below 768px. Default: columns. ocean: ignored. */
   compactLayout?: FooterCompactLayout;
-  /** Default: default. */
+  /** Default: default. ocean: ignored. */
   density?: FooterDensity;
   /** A large, faint name sunk to the bottom, cut by the bottom and end edges. true = the logo's text. Not read aloud. */
   wordmark?: ReactNode | boolean;
@@ -71,8 +74,15 @@ const FooterAnchor = ({ link }: { link: FooterLink }) => {
   );
 };
 
-/** Site footer: logo, link groups, copyright. */
-export function Footer({
+/** Site footer: logo, link groups, copyright. ocean: Footer.ocean.tsx. moss: Footer.moss.tsx. */
+export function Footer(props: FooterProps) {
+  const resolved = useThemeVariant('Footer', props.variant, 'standard');
+  if (resolved === 'moss') return <FooterMoss {...props} />;
+  if (resolved === 'ocean') return <FooterOcean {...props} />;
+  return <FooterStandard {...props} />;
+}
+
+function FooterStandard({
   variant,
   logo,
   description,
@@ -93,6 +103,7 @@ export function Footer({
     if (wordmark === true) setLogoText(logoRef.current?.textContent?.trim() ?? '');
   }, [wordmark, logo]);
   const mark = wordmark === true ? logoText : wordmark === false ? null : wordmark;
+  if (resolved === 'mist') return <FooterMist logo={logo} groups={groups} navigationLabel={navigationLabel} copyright={copyright} className={className} />;
   return (
     <footer
       className={cx('nf-footer', className)}
@@ -101,11 +112,6 @@ export function Footer({
       data-density={density === 'airy' ? 'airy' : undefined}
       data-wordmark={mark ? '' : undefined}
     >
-      {resolved === 'ocean' && (
-        <svg className="nf-footer__wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path d="M0 24C180 4 360 4 540 22S900 44 1080 26 1350 6 1440 18" vectorEffect="non-scaling-stroke" />
-        </svg>
-      )}
       <div className="nf-container nf-footer__inner">
         {(logo || description) && (
           <div className="nf-footer__brand">

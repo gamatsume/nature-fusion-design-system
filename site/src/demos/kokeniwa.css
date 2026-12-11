@@ -2,7 +2,6 @@
 :root:has(.kokeniwa) body { background: var(--nf-color-surface-container-low-fill); }
 .demo:has(.kokeniwa) { background: var(--nf-color-surface-container-low-fill); }
 .kokeniwa {
-  min-height: 100vh;
   background: var(--nf-color-surface-container-low-fill);
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
@@ -11,13 +10,7 @@
   box-sizing: border-box; width: 100%;
   max-width: calc(var(--nf-grid-max-width) + var(--nf-grid-margin) * 2);
   margin-inline: auto;
-  padding: var(--nf-space-s) var(--nf-grid-margin) var(--nf-space-2xl);
-}
-.kokeniwa__note {
-  margin-top: var(--nf-space-s);
-  color: var(--nf-color-on-surface-variant);
-  font-size: var(--nf-typescale-body-sm-size);
-  line-height: var(--nf-typescale-body-sm-line-height);
+  padding: var(--nf-space-s) var(--nf-grid-margin) var(--nf-space-l);
 }
 
 /* rows: date / main / badge, divided by hairlines */
@@ -77,14 +70,13 @@
 
 /* 続き具合: the grid (koon's cell size) and the summary beside it; narrow panels put the summary below */
 .kk-streak { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--nf-space-component-m) var(--nf-space-component-l); }
-.kk-streak > .nf-activity-grid { flex: 0 0 auto; }
+.kk-streak > .nf-activity-grid { flex: 0 1 auto; min-width: 0; }
 .kk-streak__stats.nf-stat-group { flex: 1 1 5.5em; flex-direction: column; gap: var(--nf-space-component-l); }
 /* every summary stat: the label above the value (one arrangement for the three) */
 .kk-streak__stats .nf-stat[data-size='s'] { flex-direction: column; align-items: flex-start; }
 /* narrow: the summary goes under the grid, the three side by side */
 .kk-streak-wrap { container-type: inline-size; }
 @container (max-width: 360px) {
-  .kk-streak { justify-content: center; }
   .kk-streak__stats.nf-stat-group { flex: 1 1 100%; flex-direction: row; gap: var(--nf-space-component-s) var(--nf-space-component-xl); }
 }
 
@@ -151,51 +143,39 @@
   line-height: var(--nf-typescale-body-sm-line-height);
 }
 
-/* 今朝の庭 / 夕暮れの庭: a strip above the panels. Words on the ground at the start, the garden fading in from the end.
-   sp: a thin garden on top (its caption under it), the words under that (one line at 375) */
-.kk-scene {
-  --kk-scene-garden: calc(var(--nf-size-control-m) * 1.75);
-  position: relative; display: flex; flex-direction: column; overflow: hidden;
-  margin-bottom: var(--nf-grid-gutter);
-  background: var(--nf-color-surface-fill); color: var(--nf-color-surface-on-fill);
-  border: 1px solid var(--nf-color-outline-variant); border-radius: var(--nf-shape-card);
-}
-.kk-scene__words {
-  position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--nf-space-component-xs) var(--nf-space-component-m);
-  margin: 0; padding: var(--nf-space-component-l) var(--nf-space-component-xl);
-  font-size: var(--nf-typescale-body-lg-size); line-height: var(--nf-typescale-body-lg-line-height);
-  word-break: auto-phrase; text-wrap: balance;
-}
-.kk-scene__label {
-  color: var(--nf-color-on-surface-variant);
-  font-size: var(--nf-typescale-label-md-size); line-height: var(--nf-typescale-label-md-line-height); letter-spacing: var(--nf-letter-spacing-wider);
-}
-@media (max-width: 767px) {
-  .kk-scene__words {
-    padding-block: var(--nf-space-component-l) var(--nf-space-component-m);
-    font-size: var(--nf-typescale-body-md-size); line-height: var(--nf-typescale-body-md-line-height);
-  }
-  .kk-scene .kk-scene__image { order: -1; height: auto; }
-  .kk-scene .kk-scene__image > .nf-media__frame { flex: none; height: var(--kk-scene-garden); }
-  .kk-scene .kk-scene__image .nf-media__caption {
-    margin-top: var(--nf-space-component-xs); padding-inline: var(--nf-space-component-xl); text-align: end;
-    font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height);
-  }
-}
-@media (min-width: 768px) {
-  .kk-scene { flex-direction: row; align-items: center; min-height: calc(var(--nf-size-control-m) * 3); }
-  .kk-scene__words { flex: 0 1 auto; max-width: 38%; }
-  .kk-scene .kk-scene__image {
-    position: absolute; inset: 0 0 0 auto; width: 64%; height: auto;
-    mask-image: linear-gradient(to right, transparent, #000 32%);
-  }
-}
-
 /* sheet: the close-up of the bed at the head */
 .kk-detail .kk-detail__image { width: 100%; }
 .kk-detail__image .nf-media__frame { border-radius: var(--nf-shape-corner-s); }
-/* the Effect stays over the garden, not under the words */
-.kk-scene .nf-effect { inset: 0 0 auto; height: var(--kk-scene-garden); }
-@media (min-width: 768px) {
-  .kk-scene .nf-effect { inset: 0 0 0 auto; width: 64%; height: auto; mask-image: linear-gradient(to right, transparent, #000 32%); }
+
+/* 今朝の庭 / 夕暮れの庭: one panel of the grid. The picture with its caption, the Theme's Effect over the picture only */
+.kk-garden { display: flex; flex-direction: column; gap: var(--nf-space-component-m); }
+.kk-garden__picture { position: relative; }
+.kk-garden__picture .nf-media__frame { border-radius: var(--nf-shape-corner-s); }
+.kk-garden__picture .nf-effect { inset: 0 0 auto; aspect-ratio: 16 / 7; height: auto; border-radius: var(--nf-shape-corner-s); }
+.kk-garden__words { margin: 0; word-break: auto-phrase; text-wrap: pretty; }
+
+/* デモ一覧へ: at the end of the status row (and the motion pause in dark mode); the floating link of the shell is not shown */
+.demo:has(.kokeniwa) .demo-back { display: none; }
+.kk-back { display: inline-flex; align-items: center; gap: var(--nf-space-component-s); white-space: nowrap; }
+.kk-back__link { display: inline-flex; align-items: center; min-height: var(--nf-size-control-s); }
+@media (pointer: coarse) { .kk-back__link { min-height: 44px; } }
+
+
+/* the fixed facts and the note on the data: under the panels */
+.kk-note {
+  margin: var(--nf-space-s) 0 0;
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}
+
+
+/* サブスク「次の請求」: the badge keeps its words (its column grows to them; the name column gives way) */
+#subs td[data-width='fit'] .nf-badge { grid-auto-columns: max-content; }
+/* the name keeps its words (クラウド保存 is not cut): a floor for its column */
+#subs tbody th[scope='row'] { min-width: 6em; }
+
+/* narrow panels (below 375px, and the lanes at 768–1279px): the monthly share of a yearly plan goes under the price (the table fits its panel) */
+@media (max-width: 374px), (min-width: 768px) and (max-width: 1279px) {
+  .kk-sub-per { display: block; margin-inline-start: 0; }
 }

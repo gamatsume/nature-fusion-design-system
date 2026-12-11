@@ -45,6 +45,7 @@ try {
   const { default: WhaleSong } = await load('site/src/demos/WhaleSong.tsx');
   const { default: Kokeniwa } = await load('site/src/demos/Kokeniwa.tsx');
   const { default: Hidamari } = await load('site/src/demos/Hidamari.tsx');
+  const { default: Asagiri } = await load('site/src/demos/Asagiri.tsx');
   const { default: Playground } = await load('site/src/playground/Playground.tsx');
   const { default: BubbleNet } = await load('site/src/playground/works/bubble-net/BubbleNet.tsx');
   const { default: Terminal } = await load('site/src/playground/works/terminal/Terminal.tsx');
@@ -53,7 +54,7 @@ try {
 
   // ---- links ----
   /** Routes of main.tsx that are not docs pages. Keep in sync: every literal `path: '…'` there must be here. */
-  const STANDALONE = ['/', '/demos', '/playground', '/playground/bubble-net', '/playground/terminal', '/playground/friction', '/demos/kikyo', '/demos/whale-song', '/demos/whale-song/research', '/demos/whale-song/whales', '/demos/whale-song/tours', '/demos/whale-song/about', '/demos/kokeniwa', '/demos/hidamari'];
+  const STANDALONE = ['/', '/demos', '/playground', '/playground/bubble-net', '/playground/terminal', '/playground/friction', '/demos/kikyo', '/demos/whale-song', '/demos/whale-song/research', '/demos/whale-song/whales', '/demos/whale-song/tours', '/demos/whale-song/about', '/demos/kokeniwa', '/demos/hidamari', '/demos/asagiri'];
   /** Files served next to the site: written by the build, or copied as is from site/public (e.g. /llms.txt). */
   const STATIC = ['/licenses.txt', ...readdirSync(join(root, 'site/public')).map((f) => `/${f}`)];
   const mainSrc = readFileSync(join(root, 'site/src/main.tsx'), 'utf8');
@@ -169,7 +170,7 @@ try {
       }
     }
     // component pages: a「根拠」section. A「参考：」line is optional and must name a source (no「参考：なし」)
-    if (/^\/(components|dashboard)\/(?!overview$)/.test(path)) {
+    if (/^\/(components|dashboard|ocean)\/(?!overview$)/.test(path)) {
       const page = pages.find((p) => p.path === path);
       const src = page ? readFileSync(join(root, 'site/src/pages', `${path.slice(1)}.mdx`), 'utf8') : '';
       const section = src.match(/^### 根拠\n([\s\S]*?)(?=^## )/m)?.[1];
@@ -185,7 +186,7 @@ try {
       }
     }
     // component and Effect pages: 別名・改訂 (frontmatter aliases / revision / updated)
-    if (/^\/(components|dashboard|effects)\/(?!overview$)/.test(path)) {
+    if (/^\/(components|dashboard|ocean|effects)\/(?!overview$)/.test(path)) {
       if (!Array.isArray(meta?.aliases) || !meta.aliases.length) problems.push(`${where}: aliases not set`);
       if (typeof meta?.revision !== 'number') problems.push(`${where}: revision not set`);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(String(meta?.updated ?? ''))) problems.push(`${where}: updated not set (YYYY-MM-DD)`);
@@ -253,6 +254,7 @@ try {
   for (const page of ['research', 'whales', 'tours', 'about']) render(`/demos/whale-song/${page}`, h(WhaleSong), true);
   render('/demos/kokeniwa', h(Kokeniwa), true);
   render('/demos/hidamari', h(Hidamari), true);
+  render('/demos/asagiri', h(Asagiri), true);
   for (const page of pages) {
     const path = page.path;
     try {

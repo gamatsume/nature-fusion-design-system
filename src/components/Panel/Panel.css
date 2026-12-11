@@ -54,8 +54,7 @@
 /* quiet: no fill, on the page background; hairlines above and below mark its extent; muted title */
 .nf-panel[data-emphasis='quiet'] {
   background: transparent; border-color: var(--nf-color-outline-variant) transparent; border-radius: 0;
-  /* the text lines up with the content of the panels beside it (Moss: 12px, D2) */
-  padding-inline: var(--nf-space-component-l);
+  /* the same padding and (transparent) side borders as a framed panel: in a lane, its text lines up with the panels above and below */
 }
 .nf-panel[data-emphasis='quiet'] .nf-panel__title {
   color: var(--nf-color-on-surface-variant);

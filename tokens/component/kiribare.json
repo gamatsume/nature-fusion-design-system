@@ -1,5 +1,5 @@
 {
-  "$description": "Kiribare on an image (Media effect=\"kiribare\"): the fogged look before the picture clears. Effect strengths (raw values).",
+  "$description": "Kiribare (Mist): a sentence that clears once (Kiribare) and a picture that clears once (Kirie effect=\"kiribare\"): the fogged look before it clears.",
   "kiribare": {
     "blur": {
       "$type": "dimension",
@@ -20,6 +20,21 @@
       "$type": "number",
       "$value": 1.05,
       "$description": "Scale of the picture in the fog: it settles to 1 as it clears."
+    },
+    "text-duration": {
+      "$type": "duration",
+      "$value": "1800ms",
+      "$description": "Kiribare (text): how long one character takes to clear out of the blur (delays of up to 600ms come on top)."
+    },
+    "text-blur": {
+      "$type": "dimension",
+      "$value": "0.18em",
+      "$description": "Kiribare (text): blur of a character before it clears (× 1.8 at the start). Same as utakata.blur."
+    },
+    "text-drift": {
+      "$type": "dimension",
+      "$value": "0.25em",
+      "$description": "Kiribare (text): how far a character settles while it clears (÷ 4). Same as utakata.drift."
     }
   }
 }

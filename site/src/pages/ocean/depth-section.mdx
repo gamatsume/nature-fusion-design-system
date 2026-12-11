@@ -1,0 +1,108 @@
+---
+principles: [1, 2]
+from: [/themes/ocean, /styles/color]
+aliases: [深さの区画, 全画面の区画, セクション]
+revision: 1
+updated: 2026-12-10
+---
+import { PageHeader, Preview, Usage } from '../../docs';
+import { DepthSection } from '@nf/components/DepthSection';
+import { SectionHeading } from '@nf/components/SectionHeading';
+
+export const code = `
+<DepthSection id="epi" depth={100} to={400} label="表層" labelledBy="epi-title">
+  <div className="nf-container">
+    <SectionHeading id="epi-title" title="数字で見る、28年の観測。" />
+  </div>
+</DepthSection>
+`;
+
+<PageHeader title="Depth Section" status="beta" lead="深さの順に並ぶ全画面の区画。" />
+
+Ocean 用。ほかの Theme での見た目は保証しない。
+
+<Preview flush theme="ocean" code={code}>
+  <DepthSection id="doc-epi" depth={100} to={400} label="表層" labelledBy="doc-epi-title">
+    <div className="nf-container">
+      <SectionHeading id="doc-epi-title" title="数字で見る、28年の観測。" />
+    </div>
+  </DepthSection>
+</Preview>
+
+## 概要
+
+### 使いどころ
+
+<Usage
+  use={['Ocean のページの本文を、深さの順の区画に分ける', 'Depth Gauge の行き先']}
+  avoid={['Ocean 以外の Theme', 'ページの中の小さな区切り（代わりに Section）']}
+/>
+
+### 関連
+
+| 部品 | 違い |
+|---|---|
+| [Depth Gauge](/ocean/depth-gauge) | 区画への移動といまの深さ |
+| [Hero](/components/hero#バリアント) | `ocean` = 水面の区画（0m） |
+| [Section](/components/section) | どの Theme でも使う区切り |
+
+### 根拠
+
+由来：scrim 85% ← [Ocean「深い・静か」](/themes/ocean#obs-ocean-depth) → `--nf-color-scrim`、100svh ← [Ocean「大きい」](/themes/ocean#obs-ocean-sea) → `--nf-depth-section-min-height`
+
+## 使い方
+
+### 地の暗さ
+
+| 項目 | 値 |
+|---|---|
+| 地 | `surface-container-low` に `scrim` を混ぜる。混ぜる量 = 深さ ÷ 1000m × 85%（1000m 以上は 85%） |
+| 上端 → 下端 | `depth` の暗さ → `depth` と `to` の中ほどの暗さ。下端の `--nf-space-m` で次の区画の上端の暗さへなじむ |
+| 光の筋 | Hero の `ocean` と同じ筋。濃さ = 1 − 深さ ÷ 400m（400m 以上はなし） |
+| `media` | 区画の後ろの画像（装飾。キャプションは出さない）。上下の端は地の色。中ほどは地の色 88% |
+
+`to` = 次の区画の `depth`。最後の区画の下は [Footer の `ocean`](/components/footer#ocean)。
+
+### 深さの段
+
+| 深さ | 上下の余白 | 深さの数字 | 中身 |
+|---|---|---|---|
+| 250m 未満 | `--nf-space-l` | `label-md`（名前と1行） | 上寄せ |
+| 250〜700m | `--nf-space-xl` | `title-lg` | 中ほど |
+| 700m 以上 | `--nf-space-2xl` | `display-sm`（名前の下） | 中ほど |
+
+### レイアウト
+
+| 項目 | 値 |
+|---|---|
+| 高さ | 最小 `--nf-depth-section-min-height`（100svh） |
+| 上下の余白 | [深さの段](#深さの段) |
+| 深さの表示 | 区画の上。名前（`on-surface-variant`）と深さ（`tertiary`） |
+| リンクの着地 | 深さの表示が Header の下 `--nf-space-component-m` に来る（`scroll-margin-top` = `component-m` − 区画の上の余白） |
+| 中身 | 残りの高さに置く（[深さの段](#深さの段)）。子に `nf-container` を置く |
+| pc | 浮く Depth Gauge（`floating`）があるページだけ、中身の右に `--nf-depth-section-gauge-room`（48px）。Header・Footer の `ocean` も同じ線で止まる |
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `id` | `string` | — | 区画の id。Depth Gauge のリンクの行き先 |
+| `depth` | `number` | — | 区画の上の深さ（m） |
+| `to` | `number` | `depth` | 次の区画の深さ（m）。地はこの暗さへの中ほどまで |
+| `label` | `ReactNode` | — | 深さの名前（例：表層） |
+| `media` | `ReactNode` | — | 後ろの画像（装飾。`aria-hidden`） |
+| `labelledBy` | `string` | 深さの表示 | 区画の名前にする見出しの id |
+| `children` | `ReactNode` | — | 中身 |
+
+## アクセシビリティ
+
+| 項目 | 定義 | 達成基準 |
+|---|---|---|
+| 構造 | `<section aria-labelledby>`。名前 = 見出し（`labelledBy`）か、深さと名前 | 1.3.1 |
+| 画像 | `media` は `aria-hidden` | 1.1.1 |
+| 文字 | 地の最も明るいところ（100m）でも `surface-on-fill`・`on-surface-variant` は 4.5:1 以上 | 1.4.3 |
+
+| 使う側 | 定義 |
+|---|---|
+| 見出し | 区画の中に h2。その id を `labelledBy` に |
+| 画像 | 意味のある画像は `media` に置かない（中身に `alt` 付きで置く） |

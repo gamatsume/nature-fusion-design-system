@@ -64,6 +64,9 @@
 - [Utakata](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/utakata): スクロールで語が結び、上へ溶けて消える一文。
 - [Motion Pause Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/motion-pause-toggle): ページの動きの一時停止と保存。
 - [App Header](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/app-header): タイトル・ナビ・ツール群の薄いヘッダー。
+- [App Shell](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/app-shell): ナビ・ヘッダー・本文・状態の行の骨組み。
+- [Nav Rail](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/nav-rail): 左の縦の帯か画面の下の帯に並べる、アプリのナビ。
+- [Status Bar](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/status-bar): 最終更新・同期・件数を並べる細い行。
 - [Mode Toggle](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/mode-toggle): light / dark の切り替えと保存。
 - [Panel](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/panel): 見出し・操作・本文・脚のカード枠。
 - [Dashboard Grid](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/dashboard-grid): 幅 1〜6 の区画を高さを詰めて並べる。
@@ -78,6 +81,11 @@
 - [Meta Line](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/meta-line): 出典・日付などメタ情報の1行。
 - [Checklist](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/checklist): チェック項目の行（表示のみ）。
 - [Prose](https://nature-fusion-design-system.ga-matsu-me.workers.dev/dashboard/prose): Markdown を描いた本文の見た目。
+- [Depth Section](https://nature-fusion-design-system.ga-matsu-me.workers.dev/ocean/depth-section): 深さの順に並ぶ全画面の区画。
+- [Depth Gauge](https://nature-fusion-design-system.ga-matsu-me.workers.dev/ocean/depth-gauge): 区画への移動と、いまの深さ。
+- [Kasumi](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/kasumi): 画面に入ったところから霧が晴れる、1段の柱。
+- [Kirie](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/kirie): 霧・霞・光を重ねた画像。中身は Media。
+- [Kiribare](https://nature-fusion-design-system.ga-matsu-me.workers.dev/components/kiribare): 画面に入ったとき一度だけ、1字ずつ霧から晴れる一文。
 - [部品の選び方](https://github.com/gamatsume/nature-fusion-design-system/blob/main/skills/use-nfds/references/components.md)
 
 ## Optional

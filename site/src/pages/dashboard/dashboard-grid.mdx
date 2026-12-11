@@ -2,8 +2,8 @@
 principles: [2]
 from: [/styles/grid, /styles/motion, /styles/color]
 aliases: [ダッシュボードグリッド, 並び替え, Masonry]
-revision: 1
-updated: 2026-12-01
+revision: 2
+updated: 2026-12-10
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { GridSample } from '../../docs/dashboard';
@@ -74,12 +74,12 @@ export const code = `
 
 | 操作 | 定義 |
 |---|---|
-| 取っ手 | `editing` を渡すとき = 並び替え中だけ、カードの中央（カードに薄い面を重ねる）。渡さないとき = hover・フォーカスで区画の上端の中央（タッチでは出さない） |
+| 取っ手 | `editing` を渡すとき = 並び替え中だけ、点線の枠の上端の帯の右端（題の行の上）。渡さないとき = hover・フォーカスで区画の上端の中央（タッチでは出さない） |
 | ドラッグ | 取っ手を押してから区画をドラッグ |
 | キー | 下の表 |
 | 保存 | `storageKey` があれば localStorage（JSON の id の配列）。なければメモリのみ |
 | 新しい区画 | 保存した順の後ろに、渡した順で |
-| 並び替え中 | 上に1行の説明（`editingHint`）。区画ごとに点線の枠（`--nf-color-outline`、2px 離す。隣の枠と重ならない）。区画の高さ・位置はふだんと同じ。取っ手の両側に ‹ 前へ・› 後ろへ（1列では ↑ ↓。Button。キーと同じ移動・読み上げ。端では無効） |
+| 並び替え中 | 上に1行の説明（`editingHint`）。区画ごとに点線の枠（`--nf-color-outline`、2px 離す。隣の枠と重ならない）。枠の上端に取っ手の帯（高さ = `--nf-size-control-s` + 上下 `--nf-space-component-xs`）を足す。その分だけ区画が下へずれる（列はふだんと同じ）。取っ手の両側に ‹ 前へ・› 後ろへ（1列では ↑ ↓。Button。キーと同じ移動・読み上げ。端では無効） |
 | 元に戻す | 並びが `items` の順と違うときだけ、上に「並び順を元に戻す」 |
 
 ### キーボード（取っ手にフォーカス）

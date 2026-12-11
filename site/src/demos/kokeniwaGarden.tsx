@@ -65,7 +65,7 @@ export function BedsPanel({ beds, onChange, toaster }: { beds: Bed[]; onChange: 
     });
   };
   return (
-    <Panel title="苔の区画" meta={dry ? `${beds.length}区画・乾き ${dry}` : `${beds.length}区画`} id="beds">
+    <Panel title="苔の区画" emphasis="primary" meta={dry ? `${beds.length}区画・乾き ${dry}` : `${beds.length}区画`} id="beds">
       <Table caption="苔の区画" hideCaption>
         <thead>
           <tr>

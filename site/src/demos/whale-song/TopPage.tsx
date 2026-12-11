@@ -8,7 +8,7 @@ import { Link } from '@nf/components/Link';
 import { SectionHeading } from '@nf/components/SectionHeading';
 import { LetterForm, useMediaQuery } from '../DemoShell';
 import { DemoImage, whalePath } from '../DemoImage';
-import { Heading, research, tours, whales, wsHref } from './shared';
+import { Band, Heading, research, zones, tours, whales, wsHref } from './shared';
 
 /* Whale Song — top page: the hero, numbers, the song (signature), and the ways into the other pages. */
 
@@ -24,7 +24,7 @@ function HeroWhale() {
   return (
     <div className="ws-hero-whale">
       <svg viewBox="0 0 360 96" focusable="false">
-        <path d={whalePath} />
+        <path d={whalePath} fillRule="evenodd" />
       </svg>
     </div>
   );
@@ -149,6 +149,8 @@ export function TopPage() {
   return (
     <>
       <Hero
+        id={zones.surface.id}
+        diveHref={`#${zones.epi.id}`}
         className="ws-hero"
         eyebrow="Whale Song Foundation"
         title={
@@ -173,162 +175,168 @@ export function TopPage() {
         }
       />
 
-      {/* numbers */}
-      <section className="demo-section ws-numbers" aria-labelledby="ws-numbers-title">
-        <div className="nf-container">
-          <Heading id="ws-numbers-title">数字で見る、28年の観測。</Heading>
-          <dl className="nf-grid ws-numbers__list">
-            {[
-              { n: '1,000', unit: 'km', label: '鯨の歌が届く距離' },
-              { n: '1,240', unit: '頭', label: '尾びれで見分けた個体' },
-              { n: '28', unit: '年', label: '観測を続けた年数' },
-            ].map((x) => (
-              <div key={x.label} className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 ws-number nf-reveal">
-                <dt>{x.label}</dt>
-                <dd>
-                  {x.n}
-                  <span>{x.unit}</span>
-                </dd>
+      <Band zone="epi" page="top">
+        {/* numbers */}
+        <section className="demo-section ws-numbers" aria-labelledby="ws-numbers-title">
+          <div className="nf-container">
+            <Heading id="ws-numbers-title">数字で見る、28年の観測。</Heading>
+            <dl className="nf-grid ws-numbers__list">
+              {[
+                { n: '1,000', unit: 'km', label: '鯨の歌が届く距離' },
+                { n: '1,240', unit: '頭', label: '尾びれで見分けた個体' },
+                { n: '28', unit: '年', label: '観測を続けた年数' },
+              ].map((x) => (
+                <div key={x.label} className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 ws-number nf-reveal">
+                  <dt>{x.label}</dt>
+                  <dd>
+                    {x.n}
+                    <span>{x.unit}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+  
+        {/* listen: the signature section — a full-width spectrogram */}
+        <section id="listen" className="demo-section ws-listen" aria-labelledby="ws-listen-title">
+          <div className="nf-container">
+            <Heading id="ws-listen-title">千キロ先へ届く、低い歌。</Heading>
+            <p className="demo-lead ws-listen__lead nf-reveal">
+              ザトウクジラの雄は同じ旋律を何時間も繰り返して歌います。低いうなりから、一気に<span className="ws-nowrap">駆け上がり</span>、短く鳴いて、また沈む。
+            </p>
+          </div>
+          <figure className="ws-listen__figure nf-reveal">
+            {/* SP: the figure scrolls sideways and follows the playhead */}
+            <div ref={plotScroll} className="ws-listen__scroll" tabIndex={0} role="region" aria-label="スペクトログラム（横にスクロール）">
+              <div className="ws-listen__plot">
+                <div className="ws-listen__axis" aria-hidden="true">
+                  {[
+                    [2000, '2kHz'],
+                    [500, '500Hz'],
+                    [100, '100Hz'],
+                    [20, '20Hz'],
+                  ].map(([hz, label]) => (
+                    <span key={label} style={{ top: `${(fy(Number(hz)) / SPEC_H) * 100}%` }}>{label}</span>
+                  ))}
+                </div>
+                <Spectrogram progress={reduced ? null : progress} />
               </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+            </div>
+            <figcaption className="nf-container ws-listen__caption">
+              <span>図：ザトウクジラの歌のスペクトログラム（2025年2月・小笠原 水深40m）</span>
+            </figcaption>
+          </figure>
+          <div className="nf-container ws-listen__player">
+            <Button variant="secondary" onClick={song.toggle}>
+              {song.playing ? stopIcon : playIcon}
+              {song.playing ? '停止' : '歌を再生（10秒）'}
+            </Button>
+            <span className="ws-listen__elapsed" aria-hidden="true">
+              0:{String(Math.floor((progress ?? 0) * SONG_SECONDS)).padStart(2, '0')} / 0:{SONG_SECONDS}
+            </span>
+            <p className="ws-listen__note">音：デモ用に合成した音。再生は押したときだけ。</p>
+          </div>
+          <div className="nf-container">
+            <dl className="nf-grid ws-listen__parts">
+              {[
+                { term: 'うなり', hz: '40–80Hz', text: '海の深くまで届く、いちばん低い声。' },
+                { term: '駆け上がり', hz: '100Hz–1kHz', text: '数秒で十倍の高さへ。年ごとに形が変わる。' },
+                { term: '鳴き', hz: '1.5kHz', text: '短く高い声。群れの中で聞き分けられる。' },
+              ].map((p, i) => (
+                <div key={p.term} className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 ws-listen__part nf-reveal" data-part={i}>
+                  <dt>
+                    {p.term}
+                    <span>{p.hz}</span>
+                  </dt>
+                  <dd>{p.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      </Band>
 
-      {/* listen: the signature section — a full-width spectrogram */}
-      <section id="listen" className="demo-section ws-listen" aria-labelledby="ws-listen-title">
-        <div className="nf-container">
-          <Heading id="ws-listen-title">千キロ先へ届く、低い歌。</Heading>
-          <p className="demo-lead ws-listen__lead nf-reveal">
-            ザトウクジラの雄は、同じ旋律を何時間も繰り返して歌います。低いうなりから、一気に<span className="ws-nowrap">駆け上がり</span>、短く鳴いて、また沈む。
-          </p>
-        </div>
-        <figure className="ws-listen__figure nf-reveal">
-          {/* SP: the figure scrolls sideways and follows the playhead */}
-          <div ref={plotScroll} className="ws-listen__scroll" tabIndex={0} role="region" aria-label="スペクトログラム（横にスクロール）">
-            <div className="ws-listen__plot">
-              <div className="ws-listen__axis" aria-hidden="true">
-                {[
-                  [2000, '2kHz'],
-                  [500, '500Hz'],
-                  [100, '100Hz'],
-                  [20, '20Hz'],
-                ].map(([hz, label]) => (
-                  <span key={label} style={{ top: `${(fy(Number(hz)) / SPEC_H) * 100}%` }}>{label}</span>
+      <Band zone="meso" page="top">
+        {/* whales: this season's four, the rest in the catalog */}
+        <section id="whales" className="demo-section ws-whales" aria-labelledby="ws-whales-title">
+          <div className="nf-container nf-grid">
+            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 ws-whales__text nf-reveal">
+              <SectionHeading className="demo-heading-inline" id="ws-whales-title" title={<>尾びれの模様で、<br /><span className="ws-nobr">一頭ずつ</span><span className="ws-nobr">名前を呼ぶ。</span></>} />
+              <p>今シーズン、観測船が再会した鯨たち。</p>
+              <p className="ws-more"><Link href={wsHref('whales')}>尾びれの図鑑</Link></p>
+            </div>
+            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 nf-reveal">
+              <Carousel label="今季の鯨たち">
+                {whales.slice(0, 4).map((w) => (
+                  <figure key={w.id} className="ws-whale">
+                    <DemoImage scene="fluke" seed={w.seed} pattern={w.pattern} ratio="16 / 9" caption={`仮の図：${w.name}の尾びれ`} />
+                    <figcaption className="ws-whale__caption">
+                      <span className="ws-whale__id">{w.id}</span>
+                      <strong className="ws-whale__name">{w.name}</strong>
+                      <span className="ws-whale__text">{w.text}</span>
+                    </figcaption>
+                  </figure>
                 ))}
-              </div>
-              <Spectrogram progress={reduced ? null : progress} />
+              </Carousel>
             </div>
           </div>
-          <figcaption className="nf-container ws-listen__caption">
-            <span>図：ザトウクジラの歌のスペクトログラム（2025年2月・小笠原 水深40m）</span>
-          </figcaption>
-        </figure>
-        <div className="nf-container ws-listen__player">
-          <Button variant="secondary" onClick={song.toggle}>
-            {song.playing ? stopIcon : playIcon}
-            {song.playing ? '停止' : '歌を再生（10秒）'}
-          </Button>
-          <span className="ws-listen__elapsed" aria-hidden="true">
-            0:{String(Math.floor((progress ?? 0) * SONG_SECONDS)).padStart(2, '0')} / 0:{SONG_SECONDS}
-          </span>
-          <p className="ws-listen__note">音：デモ用に合成した音。再生は押したときだけ。</p>
-        </div>
-        <div className="nf-container">
-          <dl className="nf-grid ws-listen__parts">
-            {[
-              { term: 'うなり', hz: '40–80Hz', text: '海の深くまで届く、いちばん低い声。' },
-              { term: '駆け上がり', hz: '100Hz–1kHz', text: '数秒で十倍の高さへ。年ごとに形が変わる。' },
-              { term: '鳴き', hz: '1.5kHz', text: '短く高い声。群れの中で聞き分けられる。' },
-            ].map((p, i) => (
-              <div key={p.term} className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 ws-listen__part nf-reveal" data-part={i}>
-                <dt>
-                  {p.term}
-                  <span>{p.hz}</span>
-                </dt>
-                <dd>{p.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* whales: this season's four, the rest in the catalog */}
-      <section id="whales" className="demo-section ws-whales" aria-labelledby="ws-whales-title">
-        <div className="nf-container nf-grid">
-          <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-4 ws-whales__text nf-reveal">
-            <SectionHeading className="demo-heading-inline" id="ws-whales-title" title={<>尾びれの模様で、<br /><span className="ws-nobr">一頭ずつ</span><span className="ws-nobr">名前を呼ぶ。</span></>} />
-            <p>今シーズン、観測船が再会した鯨たち。</p>
-            <p className="ws-more"><Link href={wsHref('whales')}>尾びれの図鑑</Link></p>
-          </div>
-          <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-8 nf-reveal">
-            <Carousel label="今季の鯨たち">
-              {whales.slice(0, 4).map((w) => (
-                <figure key={w.id} className="ws-whale">
-                  <DemoImage scene="fluke" seed={w.seed} pattern={w.pattern} ratio="16 / 9" caption={`仮の図：${w.name}の尾びれ`} />
-                  <figcaption className="ws-whale__caption">
-                    <span className="ws-whale__id">{w.id}</span>
-                    <strong className="ws-whale__name">{w.name}</strong>
-                    <span className="ws-whale__text">{w.text}</span>
-                  </figcaption>
-                </figure>
+        </section>
+  
+        {/* research: the three studies, each a way into the research page */}
+        <section id="research" className="demo-section ws-research" aria-labelledby="ws-research-title">
+          <div className="nf-container">
+            <Heading id="ws-research-title" more={<Link href={wsHref('research')}>研究の一覧</Link>}>
+              聴いて、見分けて、追いかける。
+            </Heading>
+            <ul className="nf-grid ws-research__list">
+              {research.map((r, i) => (
+                <li
+                  key={r.id}
+                  className={`nf-col-span-4 ${i === 0 ? 'nf-col-span-tablet-8 ws-research__lead' : 'nf-col-span-tablet-4'} nf-col-span-pc-4 nf-reveal`}
+                >
+                  <Card title={r.title} href={wsHref('research', r.id)} meta={r.meta} media={<DemoImage scene={r.scene} caption={r.caption} fill />}>
+                    <p>{r.text}</p>
+                  </Card>
+                </li>
               ))}
-            </Carousel>
+            </ul>
           </div>
-        </div>
-      </section>
+        </section>
+      </Band>
 
-      {/* research: the three studies, each a way into the research page */}
-      <section id="research" className="demo-section ws-research" aria-labelledby="ws-research-title">
-        <div className="nf-container">
-          <Heading id="ws-research-title" label="Research" more={<Link href={wsHref('research')}>研究の一覧</Link>}>
-            聴いて、見分けて、追いかける。
-          </Heading>
-          <ul className="nf-grid ws-research__list">
-            {research.map((r, i) => (
-              <li
-                key={r.id}
-                className={`nf-col-span-4 ${i === 0 ? 'nf-col-span-tablet-8 ws-research__lead' : 'nf-col-span-tablet-4'} nf-col-span-pc-4 nf-reveal`}
-              >
-                <Card title={r.title} href={wsHref('research', r.id)} meta={r.meta} media={<DemoImage scene={r.scene} caption={r.caption} fill />}>
-                  <p>{r.text}</p>
-                </Card>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* watching: the three seas, one line each */}
-      <section id="watching" className="demo-section ws-seas" aria-labelledby="ws-seas-title">
-        <div className="nf-container">
-          <Heading id="ws-seas-title" label="Whale watching" more={<Link href={wsHref('tours')}>ウォッチングの案内</Link>}>
-            会いにいく。
-          </Heading>
-          <ul className="ws-seas__list">
-            {tours.map((t) => (
-              <li key={t.value} className="ws-seas__item nf-reveal">
-                <a className="ws-seas__link" href={wsHref('tours', t.value)}>
-                  <span className="ws-seas__season">{t.season}</span>
-                  <span className="ws-seas__name">{t.label}・{t.spot}</span>
-                  <span className="ws-seas__text">{t.text}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* letter */}
-      <section id="letter" className="demo-section ws-letter" aria-labelledby="ws-letter-title">
-        <div className="nf-container nf-grid">
-          <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-5 nf-reveal">
-            <SectionHeading className="demo-heading-inline" id="ws-letter-title" title="海からの便り" />
-            <p>鯨の目撃情報と、録れたての歌を月に一度。</p>
+      <Band zone="bathy" page="top">
+        {/* watching: the three seas, one line each */}
+        <section id="watching" className="demo-section ws-seas" aria-labelledby="ws-seas-title">
+          <div className="nf-container">
+            <Heading id="ws-seas-title" more={<Link href={wsHref('tours')}>ウォッチングの案内</Link>}>
+              会いにいく。
+            </Heading>
+            <ul className="ws-seas__list">
+              {tours.map((t) => (
+                <li key={t.value} className="ws-seas__item nf-reveal">
+                  <a className="ws-seas__link" href={wsHref('tours', t.value)}>
+                    <span className="ws-seas__season">{t.season}</span>
+                    <span className="ws-seas__name">{t.label}・{t.spot}</span>
+                    <span className="ws-seas__text">{t.text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <LetterForm className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-7 ws-letter__form" />
-        </div>
-      </section>
+        </section>
+  
+        {/* letter */}
+        <section id="letter" className="demo-section ws-letter" aria-labelledby="ws-letter-title">
+          <div className="nf-container nf-grid">
+            <div className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-5 nf-reveal">
+              <SectionHeading className="demo-heading-inline" id="ws-letter-title" title="海からの便り" />
+              <p>鯨の目撃情報と、録れたての歌を月に一度。</p>
+            </div>
+            <LetterForm className="nf-col-span-4 nf-col-span-tablet-8 nf-col-span-pc-7 ws-letter__form" />
+          </div>
+        </section>
+      </Band>
     </>
   );
 }

@@ -1,4 +1,4 @@
-/* Hero variant="mist" (Hero.mist.tsx): the Mist theme's Hero. */
+/* Hero variant="mist" (Hero.mist.tsx): the Mist theme's Hero, a scene in mist. Words only: Hero.mist-words.css. */
 
 /* mist: a scene in mist, full-bleed. The scene (background + haze (Togasumi) + rays (Kobo)) fills the top 70%
    of the height and melts into the ground; the text stands on the ground below it, rising one spacing-xl into the melt */
@@ -28,7 +28,7 @@
   line-height: var(--nf-typescale-display-sm-line-height);
   font-weight: var(--nf-typescale-display-sm-weight);
 }
-/* the title's lines break evenly (Utakata wraps words in flex, so text-wrap: balance does not apply):
+/* the title's lines break evenly (Kiribare wraps words in flex, so text-wrap: balance does not apply):
    text without spaces (Japanese) up to 6.5em a line, spaced text up to 12em */
-.nf-hero[data-variant='mist'] .nf-hero__title .nf-utakata__words[data-split='word'] { max-width: 6.5em; }
-.nf-hero[data-variant='mist'] .nf-hero__title .nf-utakata__words[data-split='space'] { max-width: 12em; }
+.nf-hero[data-variant='mist'] .nf-hero__title .nf-kiribare__words[data-split='word'] { max-width: 6.5em; }
+.nf-hero[data-variant='mist'] .nf-hero__title .nf-kiribare__words[data-split='space'] { max-width: 12em; }

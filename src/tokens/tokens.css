@@ -524,17 +524,35 @@
   --nf-calendar-count-gap: 1px;
   --nf-date-grid-ring-width: 1.5px;
   --nf-date-grid-row-coarse: var(--nf-ref-dimension-44);
+  --nf-depth-gauge-tick: var(--nf-ref-dimension-12);
+  --nf-depth-section-min-height: 100svh;
+  --nf-depth-section-gauge-room: var(--nf-ref-dimension-48);
   --nf-dialog-edge: var(--nf-ref-dimension-32);
   --nf-dialog-width-s: var(--nf-ref-dimension-400);
   --nf-dialog-width-l: var(--nf-ref-dimension-800);
   --nf-header-height: var(--nf-ref-dimension-64);
   --nf-header-drawer-edge: var(--nf-ref-dimension-48);
   --nf-header-menu-button-min-width: 7.75em;
+  --nf-header-mist-menu-button-min-width: 8.5em;
   --nf-header-menu-button-icon-size: var(--nf-ref-dimension-48);
+  --nf-header-ocean-height: var(--nf-ref-dimension-56);
+  --nf-hero-ocean-height: 100svh;
+  --nf-hero-ocean-min-height: var(--nf-ref-dimension-560);
+  --nf-hero-mist-words-text-width: 32rem;
+  --nf-hero-mist-words-title-compact-size: var(--nf-ref-font-size-40);
+  --nf-kasumi-text-width: 32rem;
+  --nf-kasumi-media-width: 48rem;
+  --nf-kasumi-layer-min-height: 88svh;
+  --nf-kasumi-layer-short-min-height: 56svh;
   --nf-kiribare-blur: 22px;
   --nf-kiribare-contrast: 0.6;
   --nf-kiribare-brightness: 1.15;
   --nf-kiribare-scale: 1.05;
+  --nf-kiribare-text-duration: 1800ms;
+  --nf-kiribare-text-blur: 0.18em;
+  --nf-kiribare-text-drift: 0.25em;
+  --nf-nav-rail-width: var(--nf-ref-dimension-168);
+  --nf-nav-rail-compact-width: var(--nf-ref-dimension-84);
   --nf-prose-measure: 40rem;
   --nf-sheet-width: var(--nf-ref-dimension-400);
   --nf-sheet-edge: var(--nf-ref-dimension-48);
@@ -553,7 +571,6 @@
   --nf-tooltip-max-width: var(--nf-ref-dimension-220);
   --nf-utakata-blur: 0.18em;
   --nf-utakata-drift: 0.25em;
-  --nf-utakata-once-duration: 1800ms;
 }
 
 /* Mode: light (default) */
