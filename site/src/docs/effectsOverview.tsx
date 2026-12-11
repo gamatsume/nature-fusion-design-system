@@ -6,7 +6,7 @@ import { Card } from '@nf/components/Card';
 import { Dialog } from '@nf/components/Dialog';
 import { TabsList, TabsRoot } from '@nf/components/Tabs';
 import { ChevronRightIcon } from '@nf/icons';
-import { DeepWater, effectCatalog } from '@nf/effects';
+import { Shinkai, effectCatalog } from '@nf/effects';
 import { NatureTheme } from '@nf/themes';
 import { landOnAnchor } from '@nf/motion';
 import type { Mode, ThemeName } from '@nf/tokens';
@@ -39,6 +39,13 @@ type Entry = {
   caution?: string;
   /** Values for the 96px thumbnail (sp rows): fine particles would leave it blank. */
   thumb?: Record<string, unknown>;
+  /**
+   * A crop of a field drawn in a 2:1 frame (Shinkai): the point (share of the frame) put at the sample's center, the
+   * frame's width in sample widths. Its light is small in the whole frame; the crop keeps it readable as a picture.
+   */
+  focus?: { x: number; y: number; zoom: number };
+  /** Touch: the dialog's sample is a still frame too (the effect shows one still frame on phones and tablets). */
+  stillOnTouch?: boolean;
   path: string;
 };
 
@@ -62,11 +69,14 @@ const notes: Record<string, Omit<Entry, 'name' | 'title' | 'nameJa' | 'line' | '
   hotaru: { line: '明滅しながら漂い、ポインタに寄る光。', source: '初夏の水辺の蛍。ゆっくり光って消える。', scene: '初夏の夜の水辺', standard: 'Moss', touch: HIDDEN_ON_TOUCH, caution: 'Moss では暗い画面だけに付く' },
   hanafubuki: { line: 'ポインタの風で舞い上がる花びら。', source: '散りぎわの桜。風で花びらがまとめて舞う。', scene: '春・桜の散るころ', touch: HIDDEN_ON_TOUCH, thumb: DENSE },
   kagerou: { line: '地平の上の空気が揺らぎ、線がゆがむ。', source: '晴れた日の地面の上で、空気が揺らぐ。', scene: '夏の晴れた道・遠くの地平', touch: HIDDEN_ON_TOUCH },
-  deepWater: {
-    source: '明るい水面と、扇に降る光の筋。',
+  shinkai: {
+    source: '遠い水面の光と、そこから降る光の筋。',
     scene: '深い海・水の中',
     noStandard: 'なし（Ocean に合わせて作った）',
     touch: '止まった1枚を出す（作る側の設定で動かせる）',
+    // the source (0.515, 0.265 of the frame) a little above the center, the top of the shaft below it
+    focus: { x: 0.49, y: 0.3, zoom: 2.8 },
+    stillOnTouch: true,
   },
 };
 
@@ -89,15 +99,15 @@ const entries: Entry[] = [
     ...notes[name],
   })),
   {
-    name: 'deepWater',
-    title: 'DeepWater',
-    nameJa: '深い水',
-    line: '深い水の中から見上げる水面の光。',
-    Component: DeepWater as Entry['Component'],
+    name: 'shinkai',
+    title: 'Shinkai',
+    nameJa: '深海',
+    line: '深海から見上げる水面の光。',
+    Component: Shinkai as Entry['Component'],
     backdrop: { theme: 'ocean', mode: 'dark' },
     bestMode: 'dark',
-    path: '/effects/deep-water',
-    ...notes.deepWater,
+    path: '/effects/shinkai',
+    ...notes.shinkai,
   },
 ];
 
@@ -110,9 +120,7 @@ function Sample({ entry: e, live = false, thumb = false }: { entry: Entry; live?
   const scale = thumb ? 4 : 2;
   const body = live && !reduced ? (
     <div className="doc-effect-dialog-sample" data-edge={e.backdrop ? undefined : ''}>
-      <EffectStage>
-        <e.Component />
-      </EffectStage>
+      <EffectStage>{e.focus || e.stillOnTouch ? <Framed entry={e} /> : <e.Component />}</EffectStage>
     </div>
   ) : (
     <div className="doc-effect-sample" data-edge={e.backdrop ? undefined : ''} aria-hidden="true">
@@ -121,7 +129,7 @@ function Sample({ entry: e, live = false, thumb = false }: { entry: Entry; live?
           <e.Component still {...e.thumb} />
         </DenseThumb>
       ) : (
-        <e.Component still />
+        e.focus ? <Framed entry={e} still /> : <e.Component still />
       )}
     </div>
   );
@@ -133,6 +141,29 @@ function Sample({ entry: e, live = false, thumb = false }: { entry: Entry; live?
     body
   );
 }
+
+/**
+ * The effect with the props it gets (EffectStage's demo / allowTouch / still are passed on), for an entry with
+ * `focus` (in a 2:1 box larger than the sample, moved so the point sits at the center) or `stillOnTouch`.
+ */
+function Framed({ entry: e, ...props }: { entry: Entry } & Record<string, unknown>) {
+  const touch = useSyncExternalStore(subscribeTouch, () => window.matchMedia(touchQuery).matches, () => false);
+  const effect = <e.Component {...props} {...(e.stillOnTouch && touch ? { still: true } : {})} />;
+  if (!e.focus) return effect;
+  const style = { '--doc-effect-focus-x': e.focus.x, '--doc-effect-focus-y': e.focus.y, '--doc-effect-focus-zoom': e.focus.zoom } as CSSProperties;
+  return (
+    <div className="doc-effect-sample__focus" style={style}>
+      {effect}
+    </div>
+  );
+}
+
+const touchQuery = '(pointer: coarse)';
+const subscribeTouch = (onChange: () => void) => {
+  const mq = window.matchMedia(touchQuery);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+};
 
 /**
  * A field drawn at four times the thumbnail's size (four times the particles: their count follows the area), then

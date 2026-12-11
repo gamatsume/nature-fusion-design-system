@@ -9,11 +9,13 @@ export const effectColorRoles = {
   tertiary: '--nf-color-tertiary-fill',
   'primary-container': '--nf-color-primary-container-fill',
   'tertiary-container': '--nf-color-tertiary-container-fill',
+  'secondary-container': '--nf-color-secondary-container-fill',
   // decoration only (never status colors: error / warning / success)
   'effect-blossom': '--nf-color-effect-blossom',
   'effect-ember': '--nf-color-effect-ember',
   'effect-sunlight': '--nf-color-effect-sunlight',
   surface: '--nf-color-surface-fill',
+  'surface-container-low': '--nf-color-surface-container-low-fill',
   'on-surface': '--nf-color-surface-on-fill',
   'on-surface-variant': '--nf-color-on-surface-variant',
   'inverse-primary': '--nf-color-inverse-primary',

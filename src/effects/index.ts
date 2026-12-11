@@ -38,8 +38,15 @@ export { Shigure, shigureParams } from './Shigure';
 export { Hotaru, hotaruParams } from './Hotaru';
 export { Hanafubuki, hanafubukiParams } from './Hanafubuki';
 export { Kagerou, kagerouParams } from './Kagerou';
-export { DeepWater } from './DeepWater';
-export type { DeepWaterPattern, DeepWaterProps } from './DeepWater';
+export { Shinkai } from './Shinkai';
+export type { ShinkaiPattern, ShinkaiProps } from './Shinkai';
+import { Shinkai as ShinkaiEffect, type ShinkaiPattern as ShinkaiPatternType, type ShinkaiProps as ShinkaiPropsType } from './Shinkai';
+/** @deprecated Renamed to `Shinkai` (Unreleased, after 0.3.0). Removed in V2. */
+export const DeepWater = ShinkaiEffect;
+/** @deprecated Renamed to `ShinkaiProps`. Removed in V2. */
+export type DeepWaterProps = ShinkaiPropsType;
+/** @deprecated Renamed to `ShinkaiPattern`. Removed in V2. */
+export type DeepWaterPattern = ShinkaiPatternType;
 export type { NoctilucaProps } from './Noctiluca';
 export type { KomorebiProps } from './Komorebi';
 export type { InazumaProps } from './Inazuma';

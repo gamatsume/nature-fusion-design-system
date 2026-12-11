@@ -49,9 +49,12 @@
 - Utakata の `drive`（`scroll`・`rise`。既定 `scroll`）と `fit`（`none`・`width`。既定 `none`）
   - トークン `--nf-utakata-rise-blur`・`--nf-utakata-rise-drift`・`--nf-utakata-fit-compact-size`
 - モーション：`riseOnView`・`useRiseOnView`（画面に入ったときに一度だけ溶けた状態から結ぶ）と `--nf-rise`（`@property`、0〜1）・`--nf-rise-duration`（現在の動きの長さ × 12。Ocean 4.8s、Base・Mist 2.4s、Moss 1.8s）（[Motion](/styles/motion)）
-- Effect：[DeepWater](/effects/deep-water)（Beta）。深い水から水面の光を見上げる
+- Effect：[Shinkai](/effects/shinkai)（深海。Beta）。深海から水面の光を見上げる
   - `pattern`・`src`・`rise`・`still`・`allowTouch`・`allowReducedMotion`
-  - `webglField` の上に作り、catalog（Playground・`ThemeEffect`）には出さない。名前は仮
+  - `pattern`：`melt`（既定）・`deep`（網目の光と扇の筋）・`photo`（水中の写真 `src` に効果をかける）
+  - `webglField` の上に作り、catalog（Playground・`ThemeEffect`）には出さない
+- Shinkai の `pattern="melt"`：水中の写真の場面を、写真なしで描き直す。光がとろとろと溶けて揺らぐ（既定。下の「変えた値」）
+- `effectColorRoles` に `secondary-container`・`surface-container-low`（melt の色）
 - Effect：`saturate`（彩度を上げる。上限 3 倍）
 - 色の決まり（[Effect の概要](/effects/overview)）
   - Effect の色はトークンの役割から読み、明るさを保って彩度だけ上げてよい（上限 ×3）
@@ -68,6 +71,9 @@
 - アイコン `PauseIcon`・`PlayIcon`（`@nf/icons`。縦長のキーライン。アイコンは 47 個に）
 
 ### 変更
+- Effect `DeepWater` の名前を `Shinkai`（深海）に変えた（dist fa0c3c3 で koon に渡した名前）
+  - `DeepWater`・`DeepWaterProps`・`DeepWaterPattern` とクラス `.nf-deep-water` は、別名として残す（`@deprecated`。V2 で消す）
+  - サイトの `/effects/deep-water` は `/effects/shinkai` へ転送する
 - Moss：Header の既定 = `variant="moss"`（1段の低い帯、44px。ドロワー・全画面メニューなし）、Footer の既定 = `variant="moss"`（細い1行、36px）。`variant="standard"` で今までの作りに戻る
 - Pager：最新へ戻るボタン（`resetLabel`）を ‹ の左に移した。DOM の順も同じ
 - Dashboard Grid：並び替え中の取っ手と ‹ › を、区画の中央から枠の上端の帯（右端）に移した
@@ -101,7 +107,7 @@
   - Mist：info のアイコンが線になる
   - Footer ocean の `ambient="bubbles"`：3つ → 5つ、小さく薄く
   - DepthGauge（pc の `floating`）：現在の区画の名前を常に小さく出す
-  - DeepWater：縦長の場（幅 / 高さ < 1.2）では、下の帯の筋と粒を弱め、下の沈みを強めた
+  - Shinkai：縦長の場（幅 / 高さ < 1.2）では、下の帯の筋と粒を弱め、下の沈みを強めた
   - Accordion：見出しと中身の字を、周りの本文の列にそろえた（trigger・panel に `margin-inline: -space-component-s`）。hover の面とフォーカスの輪は字の外に出る。trigger の角 = `--nf-shape-corner-s`
   - Dialog：本文がスクロールするときだけ、本文に `tabIndex=0`・`role="region"`・題の名前を付ける（キーボードでスクロールできる）
 - [Effect の概要](/effects/overview)を読み手で分けた：一覧（SP は行、PC は Card。押すと Dialog）→ 使う前の決まり → 実装（エンジニア向け。Tabs と共通ルールの Accordion）
@@ -131,6 +137,23 @@
   - 陽だまり：Hero の文字と絵を分けた。360px 未満ではロゴの英字を隠す
 - タッチのとき、本文のリンクは本文の行の高さで折れる（表のセルの中は今までどおり）
 - `check:overflow` の 320・390 は、タッチと mobile を模して開く
+- サイト：1023px 以下のヘッダーで、検索ボタンの面をメニューボタンにそろえた。地 = `surface`、枠 = `line-surface`、hover 8%・pressed 12% の重ね、Mist では一段暗い `surface-container` の地。メニューボタンにも hover・pressed の重ねを足した
+- サイト：Effect の一覧と Dialog の Shinkai の見本を、光源と筋のまわりで切り取った
+  - タッチのとき、Dialog の Shinkai は止まった1枚
+
+#### 名前の移行
+
+| 旧い名前 | 新しい名前 |
+|---|---|
+| `DeepWater`・`DeepWaterProps`・`DeepWaterPattern` | `Shinkai`・`ShinkaiProps`・`ShinkaiPattern` |
+| クラス `.nf-deep-water` | `.nf-shinkai` |
+| `/effects/deep-water` | `/effects/shinkai` |
+
+#### 変えた値
+
+| 値 | 前 | 後 |
+|---|---|---|
+| Shinkai（DeepWater）の既定の `pattern` | `deep` | `melt` |
 
 ### 修正
 - `webglField`：`maxFps` が 30 のとき最初のフレームが描かれない不具合を直した（60fps の動きは変わらない）
@@ -139,7 +162,7 @@
 - `nav.ts` の Section の `description`（使われていなかった）を消した
 
 - 足さないと決めたもの（依頼6。要る場面が出たら足す）
-  - DeepWater・`webglField` を catalog・Playground に載せる（写真の URL の型が要る）
+  - Shinkai・`webglField` を catalog・Playground に載せる（写真の URL の型が要る）
   - Utakata `fit="width"` の JavaScript なしの幅合わせ（いまは `--nf-utakata-fit-compact-size` で読める）
   - Footer の `logoVisibility="hidden"` を moss・mist に広げる（いまは standard・ocean だけ）
   - photo の光の筋の位置の prop（`beam`）、Header ocean の全画面メニューの `linkHover`・`bubble`

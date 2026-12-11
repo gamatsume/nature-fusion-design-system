@@ -43,7 +43,7 @@ export const stageCode = `
   mark={<><BubblesIcon size={24} /><BubblesIcon size={24} /><BubblesIcon size={24} /></>}
   credit={<>Built with <a href="/">Nature Fusion Design System</a></>}
   scene={<Utakata text="Into the deep" drive="rise" fit="width" />}
-  effect={<DeepWater pattern="photo" src={waterPhoto} />}
+  effect={<Shinkai pattern="photo" src={waterPhoto} />}
 />
 `;
 
@@ -126,8 +126,8 @@ export const stageCode = `
 | 場面の高さ（768px 以上） | `clamp(内容の幅 × min, 100svh − 帯の高さ − space-m, 内容の幅 × max)`。min = 0.36、max = 0.54。上下限の内側では、ページの最下部でフッター = 1画面 |
 | 場面の高さ（768px 未満） | 内容の幅 × 0.96 |
 | 場面の中 | `scene` = 帯と同じ `.nf-container` の下端。自分の高さの 12%（768px 未満 5%）下へ沈め、下ほど透明。不透明度 = 0.45 + `--nf-rise` × 0.55 |
-| footer に書く値 | `--nf-footer-band` = 帯の高さ、`--nf-footer-content` = 帯の内容の幅、`--nf-scene-unit` = 場面の高さ（Effect の長さの単位）。単位 px。`--nf-footer-scene-height` = 場面の高さ（上の式。[DeepWater](/effects/deep-water#止めたとき) の代わりの背景が参照） |
-| 光 | `scene` か `effect` があるとき [`--nf-rise`](/effects/deep-water#光の量) を動かす。画面の外 = 0。場面の `data-nf-rise-target`（無ければ場面）が 60% 見えると 1（`current` × 12。Ocean 4.8s） |
+| footer に書く値 | `--nf-footer-band` = 帯の高さ、`--nf-footer-content` = 帯の内容の幅、`--nf-scene-unit` = 場面の高さ（Effect の長さの単位）。単位 px。`--nf-footer-scene-height` = 場面の高さ（上の式。[Shinkai](/effects/shinkai#止めたとき) の代わりの背景が参照） |
+| 光 | `scene` か `effect` があるとき [`--nf-rise`](/effects/shinkai#光の量) を動かす。画面の外 = 0。場面の `data-nf-rise-target`（無ければ場面）が 60% 見えると 1（`current` × 12。Ocean 4.8s） |
 | 地 | `effect` が無いとき = 上 `surface` → 場面の下端で `surface` ＋ `scrim` 80% |
 | 使わない Props | `compactLayout`・`density`・`wordmark`・`ambient` |
 
@@ -214,7 +214,7 @@ export const stageCode = `
 | `layout` | `'stack' \| 'stage'` | `stack` | `ocean` だけ。`stage` = 場面と帯（[stage](#stage)） |
 | `seabed` | `boolean` | `false` | `ocean` の `stack` だけ。下端に海底の地形の輪郭を引く（飾り。`aria-hidden`） |
 | `scene` | `ReactNode` | — | stage の場面に置く飾り（`aria-hidden`）。例：Utakata（`drive="rise"`・`fit="width"`） |
-| `effect` | `ReactNode` | — | stage のフッター全体に敷く Effect（`aria-hidden`）。例：[DeepWater](/effects/deep-water) |
+| `effect` | `ReactNode` | — | stage のフッター全体に敷く Effect（`aria-hidden`）。例：[Shinkai](/effects/shinkai) |
 | `logoVisibility` | `'visible' \| 'hidden'` | `visible` | `hidden` = 見た目から隠す（読み上げに残す）。中にフォーカスがあるあいだは見せる。`standard`・`ocean` |
 | `credit` | `ReactNode` | — | `ocean` だけ。stage = 最下段の右、stack = 著作権表示の次の行 |
 | `mark` | `ReactNode` | — | stage の最下段の中央の印（`aria-hidden`）。例：`BubblesIcon` |

@@ -1,5 +1,5 @@
 import { Children, cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { DeepWater, ThemeEffect, usePointerFollow, type DeepWaterPattern } from '@nf/effects';
+import { Shinkai, ThemeEffect, usePointerFollow, type ShinkaiPattern } from '@nf/effects';
 import { Button } from '@nf/components/Button';
 import { Card, type CardVariant } from '@nf/components/Card';
 import { Carousel } from '@nf/components/Carousel';
@@ -98,8 +98,8 @@ export function SampleFooter({
   );
 }
 
-/** Footer, ocean, layout="stage": the words sunk in the scene, the water under it (DeepWater; runs on touch too). */
-export function SampleFooterStage({ pattern = 'photo', still, navigationLabel }: { pattern?: DeepWaterPattern; still?: boolean; navigationLabel?: string }) {
+/** Footer, ocean, layout="stage": the words sunk in the scene, the water under it (Shinkai; runs on touch too). */
+export function SampleFooterStage({ pattern = 'photo', still, navigationLabel }: { pattern?: ShinkaiPattern; still?: boolean; navigationLabel?: string }) {
   return (
     <Footer
       variant="ocean"
@@ -116,7 +116,7 @@ export function SampleFooterStage({ pattern = 'photo', still, navigationLabel }:
       mark={[0, 1, 2].map((i) => <BubblesIcon key={i} size={24} />)}
       credit={<>Built with <a href="#sample-home">Nature Fusion Design System</a></>}
       scene={<Utakata text="Into the deep" drive="rise" fit="width" />}
-      effect={<DeepWater pattern={pattern} src={pattern === 'photo' ? waterPhoto : undefined} still={still} allowTouch />}
+      effect={<Shinkai pattern={pattern} src={pattern === 'photo' ? waterPhoto : undefined} still={still} allowTouch />}
     />
   );
 }

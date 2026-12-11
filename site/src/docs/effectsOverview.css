@@ -81,9 +81,15 @@
 .doc-effect-sample__dense[data-scaled] { transform: scale(calc(1 / var(--doc-effect-dense))); visibility: visible; }
 /* a light haze (Kagerou) on the page's own mode: on surface-container, with a hairline inside the edge */
 .doc-effect-sample[data-edge] { background: var(--nf-color-surface-container-fill); }
+/* a crop of a 2:1 frame (Shinkai): the frame `zoom` sample widths wide, its focus point at the sample's center */
+.doc-effect-sample__focus {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(100% * var(--doc-effect-focus-zoom)); aspect-ratio: 2 / 1;
+  translate: calc(-100% * var(--doc-effect-focus-x)) calc(-100% * var(--doc-effect-focus-y));
+}
 .doc-effect-dialog-sample { position: relative; }
 /* the dialog's sample: 16:9, so the facts below stay in view on a phone */
-.doc-effect-dialog-sample .doc-effect-stage { min-height: 0; aspect-ratio: 16 / 9; }
+.doc-effect-dialog-sample .doc-effect-stage { min-height: 0; aspect-ratio: 16 / 9; overflow: hidden; }
 .doc-effect-dialog-sample[data-edge] .doc-effect-stage { background: var(--nf-color-surface-container-fill); }
 :is(.doc-effect-sample, .doc-effect-dialog-sample)[data-edge]::after {
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;

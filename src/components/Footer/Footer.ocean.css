@@ -98,7 +98,7 @@
     calc(100svh - var(--nf-footer-band) - var(--nf-space-m)),
     calc(var(--nf-footer-content) * var(--nf-footer-scene-max))
   );
-  /* the water without the Effect (or until it draws): deep navy at the top, near black below (DeepWater's fallback) */
+  /* the water without the Effect (or until it draws): deep navy at the top, near black below (Shinkai's fallback) */
   background: linear-gradient(
     to bottom,
     var(--nf-color-surface-fill),
