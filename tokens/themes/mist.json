@@ -591,5 +591,10 @@
     "grain": {
       "$value": "none"
     }
+  },
+  "icon": {
+    "info-fill": {
+      "$value": "0"
+    }
   }
 }

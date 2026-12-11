@@ -9,7 +9,7 @@ export type AlertTone = 'info' | 'success' | 'warning' | 'error';
 export type AlertLive = 'alert' | 'status' | 'off';
 /** Default names of the tones, read before the message (the icon's accessible name). */
 export declare const alertToneLabels: Record<AlertTone, string>;
-/** The tone's icon, named with the tone (read before the message). Shared with Banner / EmptyState / ErrorSummary. */
+/** The tone's icon, named with the tone (read before the message). Shared with Banner / EmptyState / ErrorSummary. Info: filled, or the outline in a Theme with --nf-icon-info-fill 0 (Mist; tone.css). */
 export declare function ToneIcon({ tone, label, className }: {
     tone: AlertTone;
     label?: string;

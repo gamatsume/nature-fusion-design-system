@@ -756,6 +756,7 @@ export declare const tokens: {
         readonly weight: 400;
         readonly "line-cap": "round";
         readonly "line-join": "round";
+        readonly "info-fill": "1";
     };
     readonly layer: {
         readonly sticky: 40;
@@ -934,6 +935,7 @@ export declare const tokens: {
         readonly "header-gap": "16px";
         readonly "header-actions-gap": "8px";
         readonly "header-button-padding": "16px";
+        readonly "menu-button": "48px";
         readonly "footer-link-column-min": "0px";
         readonly "card-padding": "24px";
         readonly "banner-stack-gap": "0px";
@@ -1145,7 +1147,7 @@ export declare const tokens: {
     readonly calendar: {
         readonly "target-coarse": "44px";
         readonly "dot-size": "5px";
-        readonly "count-size": "0.5625rem";
+        readonly "count-size": "0.6875rem";
         readonly "count-gap": "1px";
     };
     readonly "date-grid": {
@@ -1163,6 +1165,11 @@ export declare const tokens: {
         readonly edge: "32px";
         readonly "width-s": "400px";
         readonly "width-l": "800px";
+    };
+    readonly footer: {
+        readonly "scene-min": "0.36";
+        readonly "scene-max": "0.54";
+        readonly "scene-compact": "0.96";
     };
     readonly header: {
         readonly height: "64px";
@@ -1544,6 +1551,9 @@ export declare const themeTokens: {
                 readonly pc: "104px";
                 readonly wide: "104px";
             };
+        };
+        readonly icon: {
+            readonly "info-fill": "0";
         };
         readonly material: {
             readonly opacity: {
@@ -2097,6 +2107,7 @@ export declare const themeTokens: {
             readonly "header-gap": "12px";
             readonly "header-actions-gap": "6px";
             readonly "header-button-padding": "12px";
+            readonly "menu-button": "28px";
             readonly "card-padding": "16px";
         };
         readonly space: {
@@ -2646,6 +2657,7 @@ export declare const vars: {
         readonly weight: "var(--nf-icon-weight)";
         readonly "line-cap": "var(--nf-icon-line-cap)";
         readonly "line-join": "var(--nf-icon-line-join)";
+        readonly "info-fill": "var(--nf-icon-info-fill)";
     };
     readonly layer: {
         readonly sticky: "var(--nf-layer-sticky)";
@@ -2772,6 +2784,7 @@ export declare const vars: {
         readonly "header-gap": "var(--nf-size-header-gap)";
         readonly "header-actions-gap": "var(--nf-size-header-actions-gap)";
         readonly "header-button-padding": "var(--nf-size-header-button-padding)";
+        readonly "menu-button": "var(--nf-size-menu-button)";
         readonly "footer-link-column-min": "var(--nf-size-footer-link-column-min)";
         readonly "card-padding": "var(--nf-size-card-padding)";
         readonly "banner-stack-gap": "var(--nf-size-banner-stack-gap)";
@@ -2916,6 +2929,11 @@ export declare const vars: {
         readonly edge: "var(--nf-dialog-edge)";
         readonly "width-s": "var(--nf-dialog-width-s)";
         readonly "width-l": "var(--nf-dialog-width-l)";
+    };
+    readonly footer: {
+        readonly "scene-min": "var(--nf-footer-scene-min)";
+        readonly "scene-max": "var(--nf-footer-scene-max)";
+        readonly "scene-compact": "var(--nf-footer-scene-compact)";
     };
     readonly header: {
         readonly height: "var(--nf-header-height)";

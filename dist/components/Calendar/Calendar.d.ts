@@ -31,6 +31,8 @@ export interface CalendarLabels {
     rangeEnd: string;
     /** Range: announced after the first day is picked. */
     pickEnd: string;
+    /** Name of the legend list (legend prop). */
+    legend: string;
 }
 export interface CalendarDayInfo {
     today: boolean;

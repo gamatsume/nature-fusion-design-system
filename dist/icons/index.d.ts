@@ -315,6 +315,20 @@ export declare const BubblesIcon: {
 } & {
     glyph: import('./glyph').Glyph;
 };
+export declare const PauseIcon: {
+    (props: import('./Icon').IconProps): import('react').JSX.Element;
+    displayName: string;
+    glyph: import('./glyph').Glyph;
+} & {
+    glyph: import('./glyph').Glyph;
+};
+export declare const PlayIcon: {
+    (props: import('./Icon').IconProps): import('react').JSX.Element;
+    displayName: string;
+    glyph: import('./glyph').Glyph;
+} & {
+    glyph: import('./glyph').Glyph;
+};
 /** Every icon, in the order of the Icons page. */
 export declare const iconList: ({
     (props: import('./Icon').IconProps): import('react').JSX.Element;
