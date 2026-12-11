@@ -138,7 +138,8 @@
 - タッチのとき、本文のリンクは本文の行の高さで折れる（表のセルの中は今までどおり）
 - `check:overflow` の 320・390 は、タッチと mobile を模して開く
 - サイト：1023px 以下のヘッダーで、検索ボタンの面をメニューボタンにそろえた。地 = `surface`、枠 = `line-surface`、hover 8%・pressed 12% の重ね、Mist では一段暗い `surface-container` の地。メニューボタンにも hover・pressed の重ねを足した
-- サイト：Effect の一覧（行・カード）と Dialog の Shinkai の見本を、光源と筋のまわりで切り取った。タッチのとき、Dialog の Shinkai は止まった1枚
+- サイト：Effect の一覧と Dialog の Shinkai の見本を、光源と筋のまわりで切り取った
+  - タッチのとき、Dialog の Shinkai は止まった1枚
 
 #### 名前の移行
 
