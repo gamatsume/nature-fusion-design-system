@@ -1,0 +1,84 @@
+/* The Effects overview: the list of effects (rows on sp, cards from tablet) and its samples. */
+
+/* tablet and up: cards; pc: three in a row (the three defaults of the Themes on one row) */
+.doc-effect-cards {
+  display: grid; gap: var(--nf-space-s);
+  margin: 0; padding: 0; list-style: none;
+}
+.doc-effect-cards > li { display: grid; }
+@media (min-width: 768px) { .doc-effect-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .doc-effect-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* the card's heading is the dialog's trigger (it covers the card, as a linked card does) */
+.doc-effect-cards .doc-effect-trigger {
+  padding: 0; border: 0; background: none; color: inherit;
+  font: inherit; text-align: left; cursor: pointer;
+}
+.doc-effect-en {
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}
+
+/* sp: rows on the text column. The whole row opens the dialog */
+.doc-effect-rows {
+  margin: 0; padding: 0; list-style: none;
+  border-top: var(--nf-size-line-rule) solid var(--nf-color-outline-variant);
+}
+.doc-effect-rows > li { border-bottom: var(--nf-size-line-rule) solid var(--nf-color-outline-variant); }
+.doc-effect-row {
+  box-sizing: border-box; width: 100%;
+  display: grid; grid-template-columns: calc(var(--nf-size-control-m) * 2) minmax(0, 1fr); align-items: center;
+  gap: var(--nf-space-component-l);
+  padding: var(--nf-space-component-m) 0;
+  border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+@media (hover: hover) {
+  .doc-effect-row:hover { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 8%, transparent); }
+}
+.doc-effect-row:active { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 12%, transparent); }
+.doc-effect-row:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }
+.doc-effect-row__thumb { border-radius: var(--nf-shape-corner-s); overflow: hidden; }
+.doc-effect-row__text { display: flex; flex-direction: column; gap: var(--nf-space-4xs); min-width: 0; }
+.doc-effect-row__name {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--nf-space-component-s);
+  font-size: var(--nf-typescale-title-sm-size);
+  line-height: var(--nf-typescale-title-sm-line-height);
+  font-weight: var(--nf-typescale-title-sm-weight);
+}
+.doc-effect-row__name .doc-effect-en { font-weight: normal; }
+.doc-effect-row__line {
+  color: var(--nf-color-on-surface-variant);
+  font-size: var(--nf-typescale-body-sm-size);
+  line-height: var(--nf-typescale-body-sm-line-height);
+}
+
+/* a still frame: fills its box (16:9 in a card, 4:3 in a row) */
+.doc-effect-sample {
+  position: relative; overflow: hidden; isolation: isolate;
+  aspect-ratio: 16 / 9;
+  background: var(--nf-color-surface-container-low-fill); color: var(--nf-color-surface-on-fill);
+}
+.doc-effect-row__thumb .doc-effect-sample { aspect-ratio: 4 / 3; }
+/* a light haze (Kagerou) on the page's own mode: on surface-container, with a hairline inside the edge */
+.doc-effect-sample[data-edge] { background: var(--nf-color-surface-container-fill); }
+.doc-effect-dialog-sample { position: relative; }
+.doc-effect-dialog-sample[data-edge] .doc-effect-stage { background: var(--nf-color-surface-container-fill); }
+:is(.doc-effect-sample, .doc-effect-dialog-sample)[data-edge]::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--nf-color-outline-variant); border-radius: inherit;
+}
+
+/* the facts in the dialog */
+/* sp: the term above its value; tablet and up: two columns */
+.doc-effect-facts {
+  display: grid; gap: 0 var(--nf-space-component-l);
+  margin: var(--nf-space-component-l) 0 0;
+}
+.doc-effect-facts dt { color: var(--nf-color-on-surface-variant); }
+.doc-effect-facts dd + dt { margin-top: var(--nf-space-component-s); }
+@media (min-width: 768px) {
+  .doc-effect-facts { grid-template-columns: max-content minmax(0, 1fr); gap: var(--nf-space-component-xs) var(--nf-space-component-l); }
+  .doc-effect-facts dd + dt { margin-top: 0; }
+}
+.doc-effect-facts dd { margin: 0; }

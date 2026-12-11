@@ -14,7 +14,8 @@
 .nf-accordion__trigger {
   box-sizing: border-box; width: 100%; min-height: var(--nf-accordion-height);
   display: flex; align-items: center; justify-content: space-between; gap: var(--nf-space-component-l);
-  padding: var(--nf-space-component-l) var(--nf-space-component-s);
+  /* no surface or frame: the text sits on the column of the text around it (no inline padding) */
+  padding: var(--nf-space-component-l) 0;
   border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
   font: inherit;
   font-size: var(--nf-typescale-label-lg-size);
@@ -37,7 +38,7 @@
 .nf-accordion__panel[data-starting-style],
 .nf-accordion__panel[data-ending-style] { height: 0; }
 .nf-accordion__content {
-  padding: 0 var(--nf-space-component-s) var(--nf-space-component-l);
+  padding: 0 0 var(--nf-space-component-l);
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
 }

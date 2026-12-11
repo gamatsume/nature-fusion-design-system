@@ -1,76 +1,97 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router';
 import { Badge } from '@nf/components/Badge';
 import { Button } from '@nf/components/Button';
 import { Card } from '@nf/components/Card';
-import { Dialog, DialogClose } from '@nf/components/Dialog';
+import { Dialog } from '@nf/components/Dialog';
 import { TabsList, TabsRoot } from '@nf/components/Tabs';
 import { DeepWater, effectCatalog } from '@nf/effects';
 import { NatureTheme } from '@nf/themes';
 import { landOnAnchor } from '@nf/motion';
 import type { Mode, ThemeName } from '@nf/tokens';
 import { EffectStage } from './samples';
+import './effectsOverview.css';
 
-/* The Effects overview: the list of effects (cards with a still frame and a dialog) and the tabs of the engineers' part. */
+/* The Effects overview: the list of effects (rows on sp, cards from tablet; details in a dialog) and the tabs of the engineers' part. */
 
 type Entry = {
   name: string;
   title: string;
   nameJa: string;
-  description: string;
+  /** One line (the card, the row, the dialog). */
+  line: string;
   Component: ComponentType<{ still?: boolean }>;
-  /** Backdrop of the sample. */
-  theme: ThemeName;
-  mode: Mode;
+  /** Backdrop of the sample. undefined = the page's own Theme and mode (a light haze shows on both). */
+  backdrop?: { theme: ThemeName; mode: Mode };
   /** The natural scene it comes from (the observation note of its page). */
   source: string;
   /** Where it suits: season and scene. */
   scene: string;
-  /** Mode it is made for; undefined = both. */
   bestMode?: Mode;
-  /** Theme that shows it by default; note = anything to add. */
+  /** The Theme that shows it by default. */
   standard?: string;
-  standardNote?: string;
+  /** The standard row when there is none. */
+  noStandard?: string;
+  /** On phones and tablets (touch). */
+  touch: string;
+  /** Things to keep in mind; '—' when none. */
+  caution: string;
   path: string;
 };
 
-/** Per effect: source and scene, from the observation notes of the effect pages; the default Theme, from src/themes. */
-const notes: Record<string, Pick<Entry, 'source' | 'scene' | 'standard' | 'standardNote'>> = {
-  noctiluca: { source: '夜の海で、波や船がかき混ぜた水だけが青白く光る。', scene: '夜の海・水辺', standard: 'Ocean' },
-  komorebi: { source: '木の葉のすき間から落ちる日の光。夜は窯の灯り。', scene: '森・庭・木陰', standard: 'Base' },
-  inazuma: { source: '遠い雷雨の夜。雲の中が光り、稲光が走る。', scene: '雷雨の夜' },
-  yuki: { source: '降る雪。手前の粒ほど大きく速い。', scene: '冬' },
-  shigure: { source: '晩秋から初冬の、降ったりやんだりする通り雨。', scene: '晩秋から初冬の雨' },
-  hotaru: { source: '初夏の水辺の蛍。ゆっくり光って消える。', scene: '初夏の夜の水辺', standard: 'Moss', standardNote: '暗い画面だけ' },
-  hanafubuki: { source: '散りぎわの桜。風で花びらがまとめて舞う。', scene: '春・桜の散るころ' },
-  kagerou: { source: '晴れた日の地面の上で、空気が揺らぐ。', scene: '夏の晴れた道・遠くの地平' },
-  deepWater: { source: '深い水の中から見上げる、遠い水面の光。', scene: '深い海・水の中', standardNote: 'Ocean 向け' },
+const HIDDEN_ON_TOUCH = '出ない（指でなぞって動かす設定にもできる）';
+
+/** Per effect: from the effect pages (observation notes, the overview table of each page) and src/themes. */
+const notes: Record<string, Omit<Entry, 'name' | 'title' | 'nameJa' | 'line' | 'Component' | 'backdrop' | 'bestMode' | 'path'> & { line?: string }> = {
+  noctiluca: { source: '夜の海で、波や船がかき混ぜた水だけが青白く光る。', scene: '夜の海・水辺', standard: 'Ocean', touch: HIDDEN_ON_TOUCH, caution: '—' },
+  komorebi: {
+    line: '葉の影ごしの光がポインタを追う。暗い画面では焼き物の窯の灯り。',
+    source: '木の葉のすき間から落ちる日の光。夜は焼き物の窯の灯りのように小さく揺らぐ。',
+    scene: '森・庭・木陰',
+    standard: 'Base',
+    touch: HIDDEN_ON_TOUCH,
+    caution: '明るい画面と暗い画面で姿が変わる（木漏れ日／窯の灯り）',
+  },
+  inazuma: { source: '遠い雷雨の夜。雲の中が光り、稲光が走る。', scene: '雷雨の夜', touch: HIDDEN_ON_TOUCH, caution: '光が点滅する（1回の落雷で2回まで）' },
+  yuki: { source: '降る雪。手前の粒ほど大きく速い。', scene: '冬', touch: HIDDEN_ON_TOUCH, caution: '—' },
+  shigure: { source: '晩秋から初冬の、降ったりやんだりする通り雨。', scene: '晩秋から初冬の雨', touch: HIDDEN_ON_TOUCH, caution: '—' },
+  hotaru: { source: '初夏の水辺の蛍。ゆっくり光って消える。', scene: '初夏の夜の水辺', standard: 'Moss', touch: HIDDEN_ON_TOUCH, caution: 'Moss の標準では暗い画面だけに出る' },
+  hanafubuki: { source: '散りぎわの桜。風で花びらがまとめて舞う。', scene: '春・桜の散るころ', touch: HIDDEN_ON_TOUCH, caution: '—' },
+  kagerou: { source: '晴れた日の地面の上で、空気が揺らぐ。', scene: '夏の晴れた道・遠くの地平', touch: HIDDEN_ON_TOUCH, caution: '—' },
+  deepWater: {
+    source: '深い海の中から見上げると、水面だけが明るく、光の筋が扇に降りる。',
+    scene: '深い海・水の中',
+    noStandard: 'なし。Ocean に合わせて作り、ほかの Theme では見た目を合わせていない',
+    touch: '止まった1枚を出す（動かす設定にもできる）',
+    caution: 'WebGL2 で描く（30fps）',
+  },
 };
 
 /** Backdrop of a sample: the same rule as the Playground's gallery cards. */
-const backdrop = (theme: ThemeName | undefined, bestMode: Mode | undefined): { theme: ThemeName; mode: Mode } =>
+const backdropOf = (theme: ThemeName | undefined, bestMode: Mode | undefined): { theme: ThemeName; mode: Mode } =>
   bestMode === 'dark' ? { theme: theme === 'ocean' ? 'ocean' : 'base', mode: 'dark' } : { theme: 'base', mode: 'light' };
+/** Light hazes: on the page's own Theme and mode (a white box on a dark page otherwise; no edge on a light one). */
+const onPage = new Set(['kagerou']);
 
 const entries: Entry[] = [
-  ...effectCatalog.map((d) => ({
-    name: d.name,
-    title: d.title,
-    nameJa: d.nameJa,
-    description: d.description,
-    Component: d.component as ComponentType<{ still?: boolean }>,
-    ...(d.gallery ?? backdrop(d.theme, d.bestMode)),
-    bestMode: d.bestMode,
-    path: `/effects/${d.name}`,
-    ...notes[d.name],
+  ...effectCatalog.map(({ name, title, nameJa, description, component, theme, bestMode, gallery }) => ({
+    name,
+    title,
+    nameJa,
+    line: description,
+    Component: component as ComponentType<{ still?: boolean }>,
+    backdrop: onPage.has(name) ? undefined : (gallery ?? backdropOf(theme, bestMode)),
+    bestMode,
+    path: `/effects/${name}`,
+    ...notes[name],
   })),
   {
     name: 'deepWater',
     title: 'DeepWater',
     nameJa: '深い水',
-    description: '深い水の中から、遠い水面の光を見上げる。',
+    line: '深い水の中から、遠い水面の光を見上げる。',
     Component: DeepWater,
-    theme: 'ocean',
-    mode: 'dark',
+    backdrop: { theme: 'ocean', mode: 'dark' },
     bestMode: 'dark',
     path: '/effects/deep-water',
     ...notes.deepWater,
@@ -79,57 +100,81 @@ const entries: Entry[] = [
 
 const modeLabel = (m: Mode | undefined) => (m === 'dark' ? '暗い画面' : m === 'light' ? '明るい画面' : '明るい画面・暗い画面');
 
-const grid: CSSProperties = {
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))',
-  gap: 'var(--nf-space-s)',
-  margin: 0,
-  padding: 0,
-  listStyle: 'none',
-};
-/* the still frame fills the Card's media (16:9) */
-const still: CSSProperties = {
-  position: 'relative',
-  aspectRatio: '16 / 9',
-  overflow: 'hidden',
-  isolation: 'isolate',
-  background: 'var(--nf-color-surface-container-low-fill)',
-  color: 'var(--nf-color-surface-on-fill)',
-};
-const actions: CSSProperties = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--nf-space-component-s)', marginTop: 'var(--nf-space-component-s)' };
-const facts: CSSProperties = { display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: 'var(--nf-space-component-xs) var(--nf-space-component-l)', margin: 'var(--nf-space-component-l) 0 0' };
-const factTerm: CSSProperties = { color: 'var(--nf-color-on-surface-variant)' };
-const factValue: CSSProperties = { margin: 0 };
+/** A still frame of the effect, on its backdrop. */
+function Sample({ entry: e, live = false }: { entry: Entry; live?: boolean }) {
+  const body = live ? (
+    <div className="doc-effect-dialog-sample" data-edge={e.backdrop ? undefined : ''}>
+      <EffectStage>
+        <e.Component />
+      </EffectStage>
+    </div>
+  ) : (
+    <div className="doc-effect-sample" data-edge={e.backdrop ? undefined : ''} aria-hidden="true">
+      <e.Component still />
+    </div>
+  );
+  return e.backdrop ? (
+    <NatureTheme theme={e.backdrop.theme} mode={e.backdrop.mode} scope="element">
+      {body}
+    </NatureTheme>
+  ) : (
+    body
+  );
+}
 
-/** Theme that shows it by default, as one phrase. */
-const standardText = (e: Entry) => (e.standard ? `${e.standard}${e.standardNote ? `（${e.standardNote}）` : ''}` : `なし${e.standardNote ? `（${e.standardNote}）` : ''}`);
+const spQuery = '(max-width: 767px)';
+const subscribeSp = (onChange: () => void) => {
+  const mq = window.matchMedia(spQuery);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+};
 
 /**
- * The list: a card per effect (still frame, Japanese name, one line, the Theme that shows it); the details in a dialog.
- * standard = the effects a Theme shows by default; otherwise the rest. Card titles are h4 (under the h3 of the group).
+ * The list of a group (standard = the effects a Theme shows by default). sp: rows (thumbnail, name, one line);
+ * tablet and up: cards. The whole row / card opens the dialog.
  */
 export function EffectList({ standard = false, label }: { standard?: boolean; label: string }) {
+  const sp = useSyncExternalStore(subscribeSp, () => window.matchMedia(spQuery).matches, () => false);
+  const list = entries.filter((e) => !!e.standard === standard);
+  if (sp)
+    return (
+      <ul className="doc-effect-rows" aria-label={label}>
+        {list.map((e) => (
+          <li key={e.name}>
+            <EffectDialog
+              entry={e}
+              trigger={
+                <button type="button" className="doc-effect-row">
+                  <span className="doc-effect-row__thumb">
+                    <Sample entry={e} />
+                  </span>
+                  <span className="doc-effect-row__text">
+                    <span className="doc-effect-row__name">
+                      {e.nameJa}
+                      <span className="doc-effect-en">{e.title}</span>
+                    </span>
+                    <span className="doc-effect-row__line">{e.line}</span>
+                  </span>
+                </button>
+              }
+            />
+          </li>
+        ))}
+      </ul>
+    );
   return (
-    <ul style={grid} aria-label={label}>
-      {entries.filter((e) => !!e.standard === standard).map((e) => (
-        <li key={e.name} style={{ display: 'grid' }}>
+    <ul className="doc-effect-cards" aria-label={label}>
+      {list.map((e) => (
+        <li key={e.name}>
           <Card
             title={e.nameJa}
-            meta={e.title}
             headingLevel={4}
-            media={
-              <NatureTheme theme={e.theme} mode={e.mode} scope="element">
-                <div style={still} aria-hidden="true">
-                  <e.Component still />
-                </div>
-              </NatureTheme>
-            }
+            meta={e.standard && <Badge tone="accent">{e.standard}</Badge>}
+            media={<Sample entry={e} />}
+            linkRender={<CardTrigger entry={e} />}
           >
-            <p>{e.description}</p>
-            <div style={actions}>
-              <EffectDialog entry={e} />
-              {e.standard && <Badge tone="accent">{e.standard} の標準</Badge>}
-            </div>
+            <p className="doc-effect-en">{e.title}</p>
+            <p>{e.line}</p>
           </Card>
         </li>
       ))}
@@ -137,41 +182,57 @@ export function EffectList({ standard = false, label }: { standard?: boolean; la
   );
 }
 
-function EffectDialog({ entry: e }: { entry: Entry }) {
+/** The card's heading as the dialog's trigger (Card gives it the link class and the title). */
+function CardTrigger({ entry, className, children }: { entry: Entry; className?: string; children?: ReactNode }) {
+  return (
+    <EffectDialog
+      entry={entry}
+      trigger={
+        <button type="button" className={`${className ?? ''} doc-effect-trigger`}>
+          {children}
+        </button>
+      }
+    />
+  );
+}
+
+function EffectDialog({ entry: e, trigger }: { entry: Entry; trigger: React.ReactElement }) {
   return (
     <Dialog
-      trigger={
-        <Button size="s" variant="secondary" aria-label={`${e.nameJa}を詳しく`}>
-          詳しく
+      trigger={trigger}
+      title={`${e.nameJa}（${e.title}）`}
+      description={e.line}
+      footer={
+        <Button nativeButton={false} render={<RouterLink to={e.path} />}>
+          ページを開く
         </Button>
       }
-      title={`${e.nameJa}（${e.title}）`}
-      description={e.description}
-      footer={
-        <>
-          <DialogClose render={<Button variant="secondary" />}>閉じる</DialogClose>
-          <Button nativeButton={false} render={<RouterLink to={e.path} />}>
-            ページを開く
-          </Button>
-        </>
-      }
     >
-      <NatureTheme theme={e.theme} mode={e.mode} scope="element">
-        <EffectStage>
-          <e.Component />
-        </EffectStage>
-      </NatureTheme>
-      <dl style={facts}>
-        <dt style={factTerm}>もとにした現象</dt>
-        <dd style={factValue}>{e.source}</dd>
-        <dt style={factTerm}>合う場面</dt>
-        <dd style={factValue}>{e.scene}</dd>
-        <dt style={factTerm}>画面の明るさ</dt>
-        <dd style={factValue}>{modeLabel(e.bestMode)}</dd>
-        <dt style={factTerm}>標準の Theme</dt>
-        <dd style={factValue}>{standardText(e)}</dd>
+      <Sample entry={e} live />
+      <dl className="doc-effect-facts">
+        <dt>もとにした現象</dt>
+        <dd>{e.source}</dd>
+        <dt>合う場面</dt>
+        <dd>{e.scene}</dd>
+        <dt>画面の明るさ</dt>
+        <dd>{modeLabel(e.bestMode)}</dd>
+        <dt>標準の Theme</dt>
+        <dd>{e.standard ?? e.noStandard ?? 'なし'}</dd>
+        <dt>スマホ・タブレット</dt>
+        <dd>{e.touch}</dd>
+        <dt>気をつけること</dt>
+        <dd>{e.caution}</dd>
       </dl>
     </Dialog>
+  );
+}
+
+/** A heading of a tab panel that repeats the tab's name: kept for #links and screen readers, not shown. */
+export function PanelHeading({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <h3 id={id} className="nf-visually-hidden">
+      {children}
+    </h3>
   );
 }
 
@@ -191,18 +252,21 @@ const hashId = (hash: string) => {
 };
 
 /**
- * Tabs whose panels hold headings that pages link to (#id). The panels are kept in the DOM (TabsPanel keepMounted),
- * and a #hash naming an id of a hidden panel opens that tab and moves to the id.
+ * Tabs whose panels hold ids that pages link to (#id). The panels stay in the DOM (TabsPanel keepMounted); a #hash
+ * naming an id of a hidden panel opens that tab and moves to the id (to the tabs, when the id is a hidden heading).
  */
 export function HashTabs({ items, label, children }: { items: HashTab[]; label: string; children: ReactNode }) {
   const { hash } = useLocation();
   const [value, setValue] = useState(items[0]?.value);
+  const [jump, setJump] = useState(0);
   const pending = useRef<string | null>(null);
+  const root = useRef<HTMLDivElement>(null);
   const open = (id: string) => {
     const tab = items.find((t) => t.ids?.includes(id));
     if (!tab) return;
     pending.current = id;
     setValue(tab.value);
+    setJump((n) => n + 1);
   };
   // the URL's hash (on load, and links through the router)
   useLayoutEffect(() => {
@@ -214,19 +278,26 @@ export function HashTabs({ items, label, children }: { items: HashTab[]; label: 
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
-  // the panel is shown: move to the id (the heading could not scroll while its panel was hidden)
+  // the panel is shown: move to the id (it could not scroll while its panel was hidden)
   useEffect(() => {
     const id = pending.current;
     if (!id) return;
     pending.current = null;
     const el = document.getElementById(id);
-    el?.scrollIntoView({ behavior: 'instant' });
-    landOnAnchor(el);
-  }, [value]);
+    const target = el?.classList.contains('nf-visually-hidden') ? root.current : el;
+    const move = () => target?.scrollIntoView({ behavior: 'instant' });
+    move();
+    landOnAnchor(target ?? null);
+    // once more after the rest of the page has laid out (the heading's own jump runs at 100ms)
+    const timer = setTimeout(move, 150);
+    return () => clearTimeout(timer);
+  }, [jump]);
   return (
-    <TabsRoot value={value} onValueChange={setValue}>
-      <TabsList aria-label={label} items={items.map(({ value, label }) => ({ value, label }))} />
-      {children}
-    </TabsRoot>
+    <div ref={root} style={{ scrollMarginTop: 'calc(var(--site-header-h) + var(--nf-space-xs))' }}>
+      <TabsRoot value={value} onValueChange={setValue}>
+        <TabsList aria-label={label} items={items.map(({ value, label }) => ({ value, label }))} />
+        {children}
+      </TabsRoot>
+    </div>
   );
 }

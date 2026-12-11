@@ -3,13 +3,13 @@ principles: [1, 2]
 from: [/styles/motion, /styles/color, /styles/light]
 ---
 import { PageHeader } from '../../docs';
-import { EffectList, HashTabs } from '../../docs/effectsOverview';
+import { EffectList, HashTabs, PanelHeading } from '../../docs/effectsOverview';
 import { TabsPanel } from '@nf/components/Tabs';
 import { Accordion, AccordionItem } from '@nf/components/Accordion';
 
 <PageHeader title="Effects" status="beta" lead="背景に自然の動きを足す飾り。" />
 
-Effect を消しても、ページの内容と操作は変わらない。どの Effect も[観察した現象](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)から作り、色・動き・光はトークンと[同じ名前](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)で受け取る。
+Effect を消しても、ページの内容と操作は変わらない。
 
 - [一覧](#一覧)：どれを使うか選ぶ
 - [使う前の決まり](#使う前の決まり)：置く前に守ること
@@ -21,45 +21,52 @@ Effect を消しても、ページの内容と操作は変わらない。どの 
 
 <EffectList standard label="Theme の標準の Effect" />
 
-### 選んで置く
+### ほかの Effect
 
-<EffectList label="選んで置く Effect" />
+どの Theme にも置ける。
+
+<EffectList label="ほかの Effect" />
 
 ## 使う前の決まり
 
 - Effect に意味を持たせない。状態・お知らせ・操作の手がかりは Effect の外で示す。
 - Effect を置くページに [Motion Pause Toggle](/components/motion-pause-toggle) を置く。Effect はこのボタンと端末の「動きを減らす」設定で止まる。
+- スマホ・タブレットでは止まる。このページの見本は例外で、止めずに動かしている。
 - 本文の文字のコントラストは 4.5:1 以上を保つ。
 - 点滅は1秒に3回まで。
 
 ## 実装（エンジニア向け）
+
+どの Effect も[観察した現象](/principles/overview#原則-1-自然の観察からはじめ-言葉にする)から作り、色・動き・光はトークンと[同じ名前](/principles/overview#原則-2-置き換えられた言葉は-誰が使っても同じ意味を持つ)で受け取る。
 
 <HashTabs
   label="実装の項目"
   items={[
     { value: 'usage', label: '使い方', ids: ['使い方'] },
     { value: 'mechanism', label: '仕組み', ids: ['仕組み'] },
-    { value: 'rules', label: '共通ルール', ids: ['共通ルール'] },
-    { value: 'params', label: '色とパラメータ', ids: ['色の決まり', 'パラメータ'] },
-    { value: 'add', label: 'Effect の追加', ids: ['effect-の追加'] },
+    { value: 'add', label: '追加', ids: ['パラメータ', 'effect-の追加'] },
   ]}
 >
 <TabsPanel value="usage" keepMounted inset={false}>
 
-### 使い方
+<PanelHeading id="使い方">使い方</PanelHeading>
 
 ```tsx
 import { Hero } from '@nature-fusion/design-system';
-import { ThemeEffect } from '@nature-fusion/design-system/effects';
+import { ThemeEffect, Yuki } from '@nature-fusion/design-system/effects';
 
+// 今の Theme の標準の Effect
 <Hero title="…" effect={<ThemeEffect />} />
+
+// Effect を選んで置く
+<Hero title="…" effect={<Yuki />} />
 ```
 
 エントリ = `@nature-fusion/design-system/effects`。CSS は `styles.css` に含む。
 
 | API | 定義 |
 |---|---|
-| `<ThemeEffect />` | 現在の Theme の既定 Effect（値 = `effectProps`）。なし・`effectModes` 外の Mode では何も出さない |
+| `<ThemeEffect />` | 今の Theme の標準の Effect を、Theme が決めた値（`effectProps`）で出す。Theme に Effect がないとき・Effect を出さない Mode（`effectModes` にない Mode）では何も出さない |
 | `useThemeEffect()` | `{ name, Component, props }` または `undefined` |
 | `effects` | 名前 → コンポーネント |
 | `effectCatalog` | 全 Effect の定義（`defineEffect`）。表示順 |
@@ -68,7 +75,7 @@ import { ThemeEffect } from '@nature-fusion/design-system/effects';
 </TabsPanel>
 <TabsPanel value="mechanism" keepMounted inset={false}>
 
-### 仕組み
+<PanelHeading id="仕組み">仕組み</PanelHeading>
 
 仕組み（primitive）= 値を CSS 変数・Canvas に出す機能。Effect = 仕組み ＋ 自然の名前を付けた見た目。
 
@@ -82,7 +89,39 @@ import { ThemeEffect } from '@nature-fusion/design-system/effects';
 | [webglField](/effects/webgl-field) | WebGL2 の Canvas・止め方・色の読み出し | DeepWater |
 
 </TabsPanel>
-<TabsPanel value="rules" keepMounted inset={false}>
+<TabsPanel value="add" keepMounted inset={false}>
+
+### パラメータ
+
+各 Effect の Props = params スキーマ。[Playground](/playground) のコントロールはスキーマから作る。
+
+| type | 値 | コントロール |
+|---|---|---|
+| `range` | `number`（`min`・`max`・`step`・`unit`） | スライダー |
+| `role` | `options` のロール名 | 色の選択 |
+| `motion` | `MotionName` | Motion の選択 |
+| `boolean` | `boolean` | スイッチ |
+
+### Effect の追加
+
+1. `src/effects/<Name>.tsx`：`defineParams` で params、`EffectProps<typeof params>` で Props、`defineEffect` で定義（名前・和名・ひとこと・プリセット・`contrast`・`bestMode`）
+2. 同じファイルで `ThemeEffects` に名前を足す（`declare module`）
+3. `src/effects/registry.tsx`：`effects` と `effectCatalog` に足す
+4. `src/effects/index.ts` で export、`site/src/pages/effects/<name>.mdx` と `site/src/nav.ts` にページ
+5. `npm run check:effects`：既定値・プリセット × Playground の全背景で本文 4.5:1
+
+```tsx
+export const yukiParams = defineParams({
+  density: { type: 'range', min: 0.05, max: 1, step: 0.05, default: 0.5, label: '量' },
+  color: { type: 'role', options: ['secondary', 'primary'], default: 'secondary', label: '色' },
+  motion: { type: 'motion', default: 'current', label: 'ポインタの追従' },
+  interaction: { type: 'boolean', default: true, label: 'ポインタを避ける' },
+});
+export type YukiProps = EffectProps<typeof yukiParams>;
+```
+
+</TabsPanel>
+</HashTabs>
 
 ### 共通ルール
 
@@ -121,15 +160,12 @@ import { ThemeEffect } from '@nature-fusion/design-system/effects';
 
 | 項目 | ルール |
 |---|---|
-| 見本 | `demo` = 仮のポインタが動く。`still` = 静止した1フレーム（動きを減らす設定でも表示） |
+| 見本 | `demo` = 仮のポインタで動かす。`still` = 止まった1枚を出す（動きを減らす設定でも出る） |
 | コントラストの計算 | 各層の最大の不透明度を重ねた色で計算。半径 3px 未満の点は数えない |
-| catalog の外 | [DeepWater](/effects/deep-water) は catalog の外。`check:effects` の代わりに、上の文字のコントラストを静止の1フレームの画素で測る |
+| DeepWater | `effectCatalog` に入れていない。`check:effects` の代わりに、上の文字のコントラストを止まった1枚の画素で測る（[DeepWater](/effects/deep-water)） |
 
 </AccordionItem>
 </Accordion>
-
-</TabsPanel>
-<TabsPanel value="params" keepMounted inset={false}>
 
 ### 色の決まり
 
@@ -137,38 +173,3 @@ import { ThemeEffect } from '@nature-fusion/design-system/effects';
 
 - 明るさ：ロールの色 × 係数（暗く・明るく）
 - 彩度：ロールの色の彩度 × 3 まで。明るさ（輝度）は保つ（`saturate(rgb, k)`）
-
-### パラメータ
-
-各 Effect の Props = params スキーマ。[Playground](/playground) のコントロールはスキーマから作る。
-
-| type | 値 | コントロール |
-|---|---|---|
-| `range` | `number`（`min`・`max`・`step`・`unit`） | スライダー |
-| `role` | `options` のロール名 | 色の選択 |
-| `motion` | `MotionName` | Motion の選択 |
-| `boolean` | `boolean` | スイッチ |
-
-</TabsPanel>
-<TabsPanel value="add" keepMounted inset={false}>
-
-### Effect の追加
-
-1. `src/effects/<Name>.tsx`：`defineParams` で params、`EffectProps<typeof params>` で Props、`defineEffect` で定義（名前・和名・ひとこと・プリセット・`contrast`・`bestMode`）
-2. 同じファイルで `ThemeEffects` に名前を足す（`declare module`）
-3. `src/effects/registry.tsx`：`effects` と `effectCatalog` に足す
-4. `src/effects/index.ts` で export、`site/src/pages/effects/<name>.mdx` と `site/src/nav.ts` にページ
-5. `npm run check:effects`：既定値・プリセット × Playground の全背景で本文 4.5:1
-
-```tsx
-export const yukiParams = defineParams({
-  density: { type: 'range', min: 0.05, max: 1, step: 0.05, default: 0.5, label: '量' },
-  color: { type: 'role', options: ['secondary', 'primary'], default: 'secondary', label: '色' },
-  motion: { type: 'motion', default: 'current', label: 'ポインタの追従' },
-  interaction: { type: 'boolean', default: true, label: 'ポインタを避ける' },
-});
-export type YukiProps = EffectProps<typeof yukiParams>;
-```
-
-</TabsPanel>
-</HashTabs>
