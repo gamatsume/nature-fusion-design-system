@@ -31,7 +31,7 @@ export function AnchorGallerySample({ prefix = 'kikyo', orientation = 'auto' }: 
   const items = list.map((s) => ({ id: `${prefix}-${s.key}`, label: s.label }));
   const label = orientation === 'horizontal' ? 'Kikyo の道具の目次' : 'Kikyo の目次';
   return (
-    <div className="doc-anchor-gallery" data-orientation={orientation} style={{ ...gallery, ...top }}>
+    <div className="doc-anchor-gallery" data-sample-toc data-orientation={orientation} style={{ ...gallery, ...top }}>
       <AnchorNav items={items} title="Kikyo" label={label} orientation={orientation} />
       <div className="doc-anchor-gallery__body">
         {list.map((s, i) => (
@@ -88,7 +88,7 @@ const kokeniwa = [
 export function AnchorMossSample() {
   const items = kokeniwa.map((s) => ({ id: `moss-${s.key}`, label: s.label }));
   return (
-    <div className="doc-anchor-gallery" style={{ ...gallery, ...top, gap: 0 }}>
+    <div className="doc-anchor-gallery" data-sample-toc style={{ ...gallery, ...top, gap: 0 }}>
       <AnchorNav items={items} label="Kokeniwa の目次" orientation="horizontal" />
       <div className="doc-anchor-gallery__body">
         {kokeniwa.map((s) => (

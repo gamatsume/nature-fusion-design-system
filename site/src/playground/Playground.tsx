@@ -536,6 +536,31 @@ export function Playground() {
   const [importError, setImportError] = useState('');
   const [importLog, setImportLog] = useState<string[]>([]);
   const [stageOpen, setStageOpen] = useState(true);
+  // below pc, the first visit only: once the stage sticks over the controls, the fold button is marked (until it is pressed)
+  const [foldHint, setFoldHint] = useState(false);
+  useEffect(() => {
+    const key = 'nf-pg-fold-hint';
+    try {
+      if (localStorage.getItem(key)) return;
+    } catch {
+      return;
+    }
+    const below = window.matchMedia('(max-width: 1023px)');
+    const onScroll = () => {
+      const el = stageRef.current;
+      if (!el || !below.matches || window.scrollY <= 0) return;
+      if (el.getBoundingClientRect().top > parseFloat(getComputedStyle(el).top) + 1) return;
+      setFoldHint(true);
+      try {
+        localStorage.setItem(key, '1');
+      } catch {
+        /* storage off: the mark shows on this visit only */
+      }
+      window.removeEventListener('scroll', onScroll);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // opened with settings in the query: go to the stage (after the layout's scroll to top)
   useEffect(() => {
@@ -721,7 +746,7 @@ export function Playground() {
           <p className="pg-sp-note">「Effect の見え方」の目安は、画面が広いときだけ出す。</p>
 
           <section ref={stageRef} className="pg-workbench__stage" aria-label="ステージ" data-collapsed={stageOpen ? undefined : ''}>
-            <Button size="s" variant="secondary" className="pg-stage-toggle" aria-expanded={stageOpen} aria-label={stageOpen ? 'プレビューをたたむ' : 'プレビューを開く'} onClick={() => setStageOpen((o) => !o)}>
+            <Button size="s" variant="secondary" className="pg-stage-toggle" data-hint={foldHint || undefined} aria-expanded={stageOpen} aria-label={stageOpen ? 'プレビューをたたむ' : 'プレビューを開く'} onClick={() => { setFoldHint(false); setStageOpen((o) => !o); }}>
               {stageOpen ? 'たたむ' : 'プレビューを開く'}
             </Button>
             <NatureTheme theme={theme} mode={mode} scope="element" className="pg-stage">

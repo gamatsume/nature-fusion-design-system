@@ -12,7 +12,12 @@
   --site-accent-soft: var(--nf-color-primary-container-fill);
   --site-code-bg: var(--nf-color-inverse-surface-fill);
   --site-code-text: var(--nf-color-inverse-surface-on-fill);
+  /* the line between a Preview's stage and its code: none in light (inverse code), the border in dark (code = a container,
+     the same step as a stage in some Themes) */
+  --site-preview-code-rule: transparent;
   --site-header-h: 64px;
+  /* the least space between a header icon and its button's edge (large text: the button grows, the space stays) */
+  --site-icon-pad: 4px;
   /* the body's side padding (.site-main, the footer, the Playground's bleed): space-xs, stopping at Base's (control-s × 2/3 = 24px; Moss / Ocean stay under it) */
   --site-main-pad: min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 2 / 3));
   /* "no line" switches: a length that is 0 while the Theme draws the line and very large when it draws none (Mist: line-* = 0).
@@ -33,12 +38,14 @@
   --site-bg: color-mix(in oklab, var(--nf-color-surface-fill), var(--nf-color-scene-light) 3%);
   --site-code-bg: var(--nf-color-surface-container-low-fill);
   --site-code-text: var(--nf-color-surface-container-low-on-fill);
+  --site-preview-code-rule: var(--site-border);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode='light']) {
     --site-bg: color-mix(in oklab, var(--nf-color-surface-fill), var(--nf-color-scene-light) 3%);
     --site-code-bg: var(--nf-color-surface-container-low-fill);
     --site-code-text: var(--nf-color-surface-container-low-on-fill);
+    --site-preview-code-rule: var(--site-border);
   }
 }
 
@@ -77,6 +84,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   display: flex; align-items: center; gap: min(var(--nf-space-s), calc(var(--nf-size-control-s) * 10 / 9));
   height: var(--site-header-h);
   padding: 0 min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 2 / 3));
+  /* the menu button's padding above and below */
+  --site-menu-pad-y: var(--nf-space-4xs);
+  /* below pc: the search and the menu button are one size: 44px, or with large text the icon + its space + line, or the
+     menu's text line + padding + line (1lh: read on each button, both set in body-sm) */
+  --site-header-control: max(44px, calc(1.25rem + var(--site-icon-pad) * 2 + var(--nf-size-line-surface) * 2), calc(1lh + var(--site-menu-pad-y) * 2 + var(--nf-size-line-surface) * 2));
   /* material (operation layer): translucent, blurred, lit edge */
   background: color-mix(in srgb, var(--site-surface) var(--nf-material-opacity), transparent);
   backdrop-filter: blur(var(--nf-material-blur));
@@ -176,7 +188,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 .site-theme button {
   display: flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; padding: 0; border: 0; border-radius: var(--nf-shape-corner-full);
+  min-width: 36px; min-height: 36px; padding: var(--site-icon-pad); border: 0; border-radius: var(--nf-shape-corner-full);
   background: none; color: var(--site-muted); cursor: pointer;
 }
 @media (hover: hover) {
@@ -187,6 +199,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   width: auto; padding: 0 var(--nf-space-component-l);
   font: inherit; font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-typescale-label-md-weight);
 }
+/* header icons (search, appearance): 20px at the default text size, and larger with the text (rem: the same in every Theme).
+   Their buttons have a least size (36 / 44px) and grow with the icon, keeping --site-icon-pad around it */
+.site-header-icon { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
 .site-theme button:disabled { cursor: not-allowed; }
 @media (hover: hover) {
   .site-theme button:disabled:hover { color: var(--site-muted); background: none; }
@@ -198,7 +213,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .site-appearance-slot { flex-shrink: 0; }
 .site-appearance__trigger {
   display: inline-flex; align-items: center; gap: var(--nf-space-component-s);
-  height: 44px; padding: 0 var(--nf-space-component-m) 0 var(--nf-space-component-l);
+  min-height: 44px; padding: var(--site-icon-pad) var(--nf-space-component-m) var(--site-icon-pad) var(--nf-space-component-l);
   border: 1px solid var(--site-border); border-radius: var(--nf-shape-corner-full);
   background: none; color: var(--site-text); cursor: pointer;
   font: inherit; font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-typescale-label-md-weight);
@@ -289,6 +304,15 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
     font-size: var(--nf-typescale-body-sm-size);
   }
 }
+/* a sample's own contents on screen (PageToc data-aside): the page's contents step aside (space kept, no jump), so two
+   contents never stand side by side. Hidden with visibility (out of the reading order and of Tab), except while the focus
+   is inside it: a link being reached by Tab never disappears under the focus (2.4.3, 2.4.7) */
+.site-toc { transition: opacity var(--nf-motion-surface-duration) var(--nf-motion-surface-easing), visibility 0s; }
+.site-toc[data-aside]:not(:focus-within) {
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--nf-motion-surface-duration) var(--nf-motion-surface-easing), visibility 0s var(--nf-motion-surface-duration);
+}
+@media (prefers-reduced-motion: reduce) { .site-toc, .site-toc[data-aside]:not(:focus-within) { transition: none; } }
 .site-toc__title {
   margin: 0 0 var(--nf-space-3xs); padding-inline-start: var(--nf-space-3xs);
   font-weight: 700; color: var(--site-muted);
@@ -386,7 +410,7 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   .site-logo { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .site-menu-button {
     display: block; flex-shrink: 0; margin-left: auto; font: inherit; font-size: var(--nf-typescale-body-sm-size);
-    padding: var(--nf-space-4xs) var(--nf-space-2xs); border: var(--nf-size-line-surface) solid var(--site-border);
+    padding: var(--site-menu-pad-y) var(--nf-space-2xs); border: var(--nf-size-line-surface) solid var(--site-border);
     border-radius: var(--nf-shape-menu-button); background: var(--site-surface); color: var(--site-text);
     /* no line (Mist): the button is told by a ground one step darker (search.css: the same) */
     background-image: linear-gradient(var(--nf-color-surface-container-fill) 0 0); background-repeat: no-repeat;
@@ -424,7 +448,7 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
     border-radius: calc(22px + var(--nf-space-component-xs) + var(--nf-size-line-surface));
   }
   .site-sections__theme .site-theme__note { grid-column: 2; margin-top: calc(-1 * var(--nf-space-component-s)); }
-  .site-theme button { width: 44px; height: 44px; }
+  .site-theme button { min-width: 44px; min-height: 44px; }
   .site-theme[data-text] button { width: auto; }
   .site-logo { font-size: var(--nf-typescale-body-md-size); }
 }
@@ -437,8 +461,9 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   }
   /* the body and the footer follow the header's side padding, so the logo and the text start on one line */
   :root { --site-main-pad: min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 5 / 9)); }
+  .site-header { --site-menu-pad-y: min(var(--nf-space-4xs), calc(var(--nf-size-control-s) / 9)); }
   .site-menu-button {
-    padding: min(var(--nf-space-4xs), calc(var(--nf-size-control-s) / 9)) min(var(--nf-space-2xs), calc(var(--nf-size-control-s) / 3));
+    padding: var(--site-menu-pad-y) min(var(--nf-space-2xs), calc(var(--nf-size-control-s) / 3));
   }
 }
 /* SP: the page list of the section is in the menu too */
@@ -641,6 +666,8 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   }
 }
 .site-main .doc-preview__code { margin: 0; border-radius: 0; }
+/* the stage and the code below it read apart (dark): a 1px line over the code's top edge, no change in height */
+.doc-preview > .doc-code { box-shadow: 0 -1px 0 var(--site-preview-code-rule); }
 
 .doc-dodont { display: grid; gap: var(--nf-space-2xs); grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
 .doc-dodont > div { padding: var(--nf-space-2xs); border-radius: 8px; border-top: 4px solid; background: var(--site-surface); }
@@ -829,16 +856,27 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
 @media (max-width: 1023px) {
   .doc-table[data-stack] thead { display: none; }
   .doc-table[data-stack], .doc-table[data-stack] tbody { display: block; }
+  /* the label column has one width on every stacked table (values start at the same x on a page); a longer label wraps */
+  .doc-table[data-stack] { --site-stack-label: 5rem; }
   .doc-table[data-stack] tr {
-    display: grid; grid-template-columns: auto 1fr; gap: var(--nf-space-component-s) var(--nf-space-component-l);
+    display: grid; grid-template-columns: var(--site-stack-label) 1fr; gap: var(--nf-space-component-s) var(--nf-space-component-l);
+    /* the label and the value on one first line (the label's smaller text sits on the value's baseline) */
+    align-items: first baseline;
     padding: var(--nf-space-component-l) 0; border-bottom: 1px solid var(--site-border);
   }
   .doc-table[data-stack] td { display: contents; border: 0; padding: 0; white-space: normal; }
   .doc-table[data-stack] td::before {
     content: attr(data-label); color: var(--site-muted); font-weight: 600;
     font-size: var(--nf-typescale-label-sm-size); line-height: var(--nf-typescale-label-sm-line-height);
+    /* a long label wraps between words (Latin) and phrases (Japanese), not inside them */
+    min-width: 0; overflow-wrap: break-word; word-break: auto-phrase;
   }
   .doc-table[data-stack] .doc-cell { min-width: 0; overflow-wrap: anywhere; }
+  /* a token name that copies (copy.css: a top-aligned 44px button on touch): the name's own line is the cell's first line,
+     so the label sits on the name's baseline (not on the cell's taller line) */
+  .doc-table[data-stack] .doc-cell > code.doc-name:only-child:has(> .doc-copy-name) { display: block; }
+  /* a sample row (見本): the sample has no text line, so the label sits at the middle of the sample */
+  .doc-table[data-stack] td[data-label^='見本']::before { align-self: center; }
   .doc-table [data-only='pc'] { display: none !important; }
   .doc-table[data-stack] tr > :first-child:nth-last-child(2) { width: auto; }
   /* two columns (key / value): the key as the row's heading, the value under it; no repeated column labels */
@@ -1269,7 +1307,10 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
  * at the spaces and shows its first line ("Nature Fusion", or "Nature…"), never a cut word
  */
 @media (max-width: 1023px) and (max-width: 19.5em) {
-  .site-menu-button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; }
+  .site-menu-button {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: var(--site-header-control); min-height: var(--site-header-control); padding: var(--site-icon-pad);
+  }
   .site-menu-button__icon { display: block; }
   .site-menu-button__label {
     position: absolute; width: 1px; height: 1px; margin: -1px;

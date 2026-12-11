@@ -78,7 +78,7 @@ export function ModeSwitch({ mode, theme, onChange }: { mode: ModeChoice; theme:
             disabled={!!fixed}
             onClick={() => onChange(c.value)}
           >
-            <c.Icon size={20} filled={current === c.value} />
+            <c.Icon size={20} filled={current === c.value} className="site-header-icon" />
           </button>
         ))}
       </div>
@@ -167,7 +167,7 @@ export function AppearancePopover({
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger className="site-appearance__trigger" aria-label={`表示：${definition.label}・${modeLabel[shown]}`}>
         <span aria-hidden="true">{definition.label}</span>
-        <choice.Icon size={20} />
+        <choice.Icon size={20} className="site-header-icon" />
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner side="bottom" align="end" sideOffset={8} className="site-appearance__positioner">
