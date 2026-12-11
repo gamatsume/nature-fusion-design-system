@@ -142,9 +142,9 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
           </nav>}
           {children}
           {/* from pc: floating at the bottom-right */}
-          {!thumb && <div className="demo-back" data-hidden={away || undefined} inert={away} {...(import.meta.env.DEV && { 'data-nf-devtools-ignore': '' })}>
+          {!thumb && <nav aria-label="デモ" className="demo-back" data-hidden={away || undefined} inert={away} {...(import.meta.env.DEV && { 'data-nf-devtools-ignore': '' })}>
             <DemoBack motion={motion} />
-          </div>}
+          </nav>}
         </div>
       </NatureTheme>
       {DevTools && !thumb && (
