@@ -150,9 +150,16 @@
 .kk-garden__words { margin: 0; word-break: auto-phrase; text-wrap: pretty; }
 
 /* デモ一覧へ: at the end of the status row (and the motion pause in dark mode); the floating link of the shell is not shown */
-.demo:has(.kokeniwa) :is(.demo-back, .demo-bar) { display: none; }
+.demo:has(.kokeniwa) .demo-back { display: none; }
+/* the status row: pc = the sync and the saved order (no panel says them) and デモ一覧へ; below pc a summary of the
+   panels (デモ一覧へ in the shell's top row); below 375px without the feed (one line) */
+@media (max-width: 1023px) { .kokeniwa :is(.kk-status--pc, .nf-status-bar__end) { display: none; } }
+@media (min-width: 1024px) { .kokeniwa .kk-status--sp { display: none; } }
+@media (max-width: 374px) { .kokeniwa .kk-status--wide { display: none; } }
 .kk-back { display: inline-flex; align-items: center; gap: var(--nf-space-component-s); white-space: nowrap; }
 .kk-back__link { display: inline-flex; align-items: center; min-height: var(--nf-size-control-s); }
+/* the motion pause: no frame, as the shell's controls of the other demos (DemoShell .demo-bar) */
+.kk-back .nf-button { border-color: transparent; color: var(--nf-color-on-surface-variant); }
 @media (pointer: coarse) { .kk-back__link, .kk-back .nf-button { min-height: 44px; } }
 
 

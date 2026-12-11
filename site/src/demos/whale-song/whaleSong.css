@@ -37,6 +37,8 @@
 /* intro of a sub-page: the surface of the top page (Hero ocean), lower than the top page's full screen so the title is in
    the first view (the Hero's own floor, hero.ocean-min-height, stays); the Effect fainter */
 .ws-intro.nf-hero-ocean { --nf-hero-ocean-height: 64svh; }
+/* sp: the dive cue closer to the first layer's depth below it (the hero's foot one step smaller) */
+@media (max-width: 767px) { .ws-intro.nf-hero-ocean { padding-block-end: var(--nf-space-2xs); } }
 .ws-intro .nf-hero__effect { opacity: 0.5; mask-image: linear-gradient(to bottom, #000 50%, transparent); }
 .ws-intro.nf-hero-ocean .nf-hero__eyebrow { letter-spacing: var(--nf-letter-spacing-widest); text-transform: uppercase; color: var(--nf-color-tertiary-fill); }
 .ws-intro.nf-hero-ocean .nf-hero__title {

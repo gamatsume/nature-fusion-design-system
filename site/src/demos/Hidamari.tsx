@@ -381,7 +381,7 @@ export default function Hidamari() {
               </>
             }
             effect={<Komorebi />}
-            background={<DemoImage scene="shelf" focus="xMaxYMid" fill caption="仮の図：藍釉の碗と一輪の桔梗に、斜めの光の帯が差す工房の棚" captionPosition={compactHeader ? 'top-end' : 'bottom-end'} className="hd-hero__image" />}
+            background={<DemoImage scene="shelf" focus="xMaxYMid" fill caption="仮の図：藍釉の碗と一輪の桔梗に、斜めの光の帯が差す工房の棚" className="hd-hero__image" />}
           />
 
           <div className="hd-body" style={{ '--nf-anchor-nav-top': 'var(--nf-header-height)' } as CSSProperties}>

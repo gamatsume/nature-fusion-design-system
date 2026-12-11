@@ -718,8 +718,6 @@ export default function Kokeniwa() {
   // one column (SP): 予定タスク right after 予定 (the tasks of the day picked there), on screen only.
   // The saved order is applied here (not by the grid), so it is never rewritten for SP; a move on SP saves what is shown.
   const oneColumn = useMediaQuery('(max-width: 767px)');
-  const tablet = useMediaQuery('(min-width: 768px) and (max-width: 1023px)');
-  const tabletNarrow = useMediaQuery('(min-width: 768px) and (max-width: 795px)');
   const savedOrder = useSyncExternalStore(storage.subscribe, () => storage.get(ORDER_KEY), () => null);
   // SP: the grid keeps a moved order in memory; an order set from outside (取り消す) starts it again
   const written = useRef<string | null>(null);
@@ -776,7 +774,6 @@ export default function Kokeniwa() {
   // the status row: the garden now, from the page's data
   const mustLeft = mustTasks(beds).filter((t) => !t.done).length;
   const dryBeds = beds.filter(isDry).length;
-  const nextBill = subs[0];
   return (
     <DemoShell theme="moss" mode={mode} motion={mode === 'dark'} title="苔庭の手帳 — Moss のダッシュボード">
       <ToastProvider toaster={kkToaster} label="苔庭の手帳の通知">
@@ -818,27 +815,33 @@ export default function Kokeniwa() {
             <StatusBar
               label="手帳の状態"
               end={
-                // デモ一覧へ: in the row instead of floating over the panels (the shell's floating link is hidden for this demo)
+                // pc: デモ一覧へ in the row (the shell's floating link is hidden for this demo); below pc the shell's top row
+                // has it (kokeniwa.css)
                 <span className="kk-back">
-                  {/* 768–1023: the row keeps one line; the pause as an icon */}
-                  {mode === 'dark' && <DemoPauseToggle icon={tablet} />}
+                  {mode === 'dark' && <DemoPauseToggle />}
                   <Link className="kk-back__link" render={<RouterLink to="/demos" viewTransition />}>
                     デモ一覧へ
                   </Link>
                 </span>
               }
             >
-              <StatusItem label="フィード" tone={sync === 'failed' ? 'warning' : 'success'}>
-                {sync === 'now' ? '今更新した' : sync === 'failed' ? '更新できなかった（昨日 21:40 の時点）' : '昨日 21:40'}
+              {/* pc: what no panel says (the sync, the saved order); below pc a summary of the panels in one line
+                  (below 375px without the feed). Every item with its dot. Which: kokeniwa.css (no switch after the first paint) */}
+              <StatusItem className="kk-status--pc" label="同期" tone={sync === 'failed' ? 'warning' : 'success'}>
+                {sync === 'now' ? '今' : sync === 'failed' ? 'できなかった（昨日 21:40 まで）' : '昨日 21:40'}
               </StatusItem>
-              <StatusItem label="マスト" tone={mustLeft ? 'warning' : 'success'}>
+              <StatusItem className="kk-status--pc" label="並び順" tone={editing ? 'neutral' : 'success'}>
+                {editing ? '並び替え中' : 'このブラウザに保存'}
+              </StatusItem>
+              <StatusItem className="kk-status--sp kk-status--wide" label="フィード" tone={sync === 'failed' ? 'warning' : 'success'}>
+                {sync === 'now' ? '今更新' : sync === 'failed' ? '更新できず' : '昨日 21:40'}
+              </StatusItem>
+              <StatusItem className="kk-status--sp" label="マスト" tone={mustLeft ? 'warning' : 'success'}>
                 {mustLeft ? `のこり ${mustLeft}` : 'すべて済み'}
               </StatusItem>
-              <StatusItem label="乾き" tone={dryBeds ? 'warning' : 'success'}>
+              <StatusItem className="kk-status--sp" label="乾き" tone={dryBeds ? 'warning' : 'success'}>
                 {dryBeds ? `${dryBeds}区画` : 'なし'}
               </StatusItem>
-              {/* 768–795: no room for it in the one row (the subscriptions panel has it) */}
-              {!tabletNarrow && <StatusItem label="次の請求">{`${nextBill.name.join('')} ${nextBill.next}日後`}</StatusItem>}
             </StatusBar>
           }
         >

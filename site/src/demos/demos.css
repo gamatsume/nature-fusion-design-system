@@ -80,19 +80,37 @@
   padding-block: var(--nf-space-component-s);
   padding-inline: var(--nf-grid-margin);
   border-bottom: 1px solid var(--nf-color-outline-variant);
-  background: var(--nf-color-surface-container-low-fill);
+  /* a row outside the site: a ground clearly apart from the header's (Ocean: the dark sea's low container is apart already) */
+  background: var(--nf-color-surface-container-high-fill);
 }
-/* the shell's own controls, quieter than the page's: no frame, the muted color. Their marks and words on the column
-   lines (the box reaches out by its padding, as the Mist menu button) */
+.demo[data-demo='ocean'] > .demo-bar { background: var(--nf-color-surface-container-low-fill); }
+/* the controls' muted color is for the page's ground: on the bar's own ground, its own letters (AA) */
+.demo:not([data-demo='ocean']) > .demo-bar .nf-button { color: var(--nf-color-surface-container-high-on-fill); }
+/* the shell's own controls, quieter than the page's: no frame, the muted color. Their ink on the lines of the header:
+   no padding on the outer side, the box out by its 1px frame and the empty side of the mark only (the focus ring
+   stays on the screen).
+   --demo-bar-end: how far the header's last ink stands inside the column line (Mist: the ≡ mark, 4/24 of icon-l).
+   The marks are 16px (Icon's size): the chevron's ink starts 9/24 in, the pause's ends 8/24 before its right */
+.demo-bar { --demo-bar-end: 0px; }
+.demo[data-demo='mist'] > .demo-bar { --demo-bar-end: calc(var(--nf-size-icon-l) * 4 / 24); }
 .demo-bar .nf-button { border-color: transparent; color: var(--nf-color-on-surface-variant); }
-.demo-bar > :first-child { margin-inline-start: calc(-1 * var(--nf-space-component-l)); }
-.demo-bar > :last-child { margin-inline-end: calc(-1 * var(--nf-space-component-l)); }
+.demo-bar > :first-child { padding-inline-start: 0; margin-inline-start: calc(-1 * (1px + 16px * 9 / 24)); }
+.demo-bar > :last-child { padding-inline-end: 0; margin-inline-end: calc(var(--demo-bar-end) - 1px); }
+/* the motion pause (DemoPauseToggle): the words; in the top row below 360px the mark alone (the words for screen
+   readers): a 44px square, the mark at its right end */
+.demo-pause .demo-pause__mark { display: none; }
+@media (max-width: 359px) {
+  .demo-bar > .demo-pause { box-sizing: border-box; width: 44px; min-width: 44px; padding-inline: 0; justify-content: end; }
+  .demo-bar > .demo-pause:last-child { margin-inline-end: calc(var(--demo-bar-end) - 1px - 16px * 8 / 24); }
+  .demo-bar .demo-pause .demo-pause__mark { display: block; }
+  .demo-bar .demo-pause .demo-pause__text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
 /* the header's first controls a component-s below the row in every Theme (the header's own space above them
    taken off: Ocean (bar − menu button) / 2, Mist component-xs; Base: the same 8px already) */
 .demo[data-demo='ocean'] > .demo-bar { margin-bottom: calc(var(--nf-space-component-s) - (var(--nf-header-ocean-height) - var(--nf-size-menu-button)) / 2); }
 .demo[data-demo='mist'] > .demo-bar { margin-bottom: calc(var(--nf-space-component-s) - var(--nf-space-component-xs)); }
-/* the pause as an icon: the mark as a block (no line box around it: the button keeps control-s) */
-.demo-pause__mark { display: block; }
 .demo-back {
   position: fixed; right: var(--nf-space-2xs); bottom: var(--nf-space-s); z-index: 50;
   display: flex; gap: var(--nf-space-component-xs);

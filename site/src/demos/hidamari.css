@@ -15,6 +15,8 @@
   color: var(--nf-color-on-surface-variant);
   font-size: var(--nf-typescale-label-sm-size); font-weight: var(--nf-font-weight-medium); letter-spacing: var(--nf-letter-spacing-widest);
 }
+/* below 360px the Latin name has no room (it was cut): the Japanese name stays */
+@media (max-width: 359px) { .hd-logo__en { display: none; } }
 .hd-logo:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; border-radius: var(--nf-shape-corner-xs); }
 @media (max-width: 767px) { .hd-mode__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 
@@ -23,25 +25,26 @@
   box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end;
   min-height: calc(100svh - var(--nf-header-height)); padding-block: var(--nf-space-l);
 }
-/* a wash of the ground over the image, on the text side */
+/* a wash of the ground over the image, on the text side: the ground itself under the text column (the shelf's band
+   does not run under the lead), clearing before the bowl */
 .hd-hero .nf-hero__background::after {
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(
     to right,
-    color-mix(in srgb, var(--nf-color-surface-fill) 90%, transparent) 0%,
-    color-mix(in srgb, var(--nf-color-surface-fill) 70%, transparent) 44%,
+    var(--nf-color-surface-fill) 0%,
+    var(--nf-color-surface-fill) 48%,
     transparent 62%
   );
 }
 .hd-hero__image { position: absolute; inset: 0; }
 /* below pc: the picture stands in the upper part, unwashed; the text sits under it on the ground */
 @media (max-width: 1023px) {
-  .hd-hero.nf-hero { --hd-hero-media: 44svh; padding-block-start: calc(var(--hd-hero-media) - var(--nf-space-m)); }
+  /* the text from under the picture (below the shelf's band and the caption at its bottom-right) */
+  .hd-hero.nf-hero { --hd-hero-media: 44svh; padding-block-start: calc(var(--hd-hero-media) + var(--nf-space-s)); }
   .hd-hero .nf-hero__background::after { content: none; }
-  .hd-hero .hd-hero__image {
-    inset: 0 0 auto; height: var(--hd-hero-media);
-    mask-image: linear-gradient(to bottom, #000 82%, transparent);
-  }
+  .hd-hero .hd-hero__image { inset: 0 0 auto; height: var(--hd-hero-media); }
+  /* the picture fades out at its foot; the caption stays */
+  .hd-hero .hd-hero__image svg { mask-image: linear-gradient(to bottom, #000 82%, transparent); }
 }
 @media (min-width: 768px) and (max-width: 1023px) { .hd-hero.nf-hero { --hd-hero-media: 50svh; } }
 /* below pc: closer to the bowl and the flower (the right third of the shelf) */
@@ -69,6 +72,12 @@
   .hd-toc { margin-block-start: calc(var(--nf-space-xl) - var(--nf-space-component-s)); }
 }
 .hd-sections .nf-section { scroll-margin-top: var(--nf-space-component-m); }
+/* below 375px: the six chapters in one row without scrolling (the last was cut in the fade, with no hint of more) —
+   less room around each word, the first word still on the column line */
+@media (max-width: 374px) {
+  .hd-toc .nf-anchor-nav__list { gap: 0; padding-inline: calc(var(--nf-grid-margin) - var(--nf-space-component-xs)) 0; }
+  .hd-toc .nf-anchor-nav__link { padding-inline: var(--nf-space-component-xs); }
+}
 /* sp: the space between sections one step smaller */
 @media (max-width: 767px) {
   .hd-sections .nf-section { padding-block: var(--nf-space-l); }
