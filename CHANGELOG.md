@@ -51,6 +51,8 @@
 - モーション：`riseOnView`・`useRiseOnView`（画面に入ったときに一度だけ溶けた状態から結ぶ）と `--nf-rise`（`@property`、0〜1）・`--nf-rise-duration`（現在の動きの長さ × 12。Ocean 4.8s、Base・Mist 2.4s、Moss 1.8s）（[Motion](/styles/motion)）
 - Effect：[Shinkai](/effects/shinkai)（深海。Beta）。深海から水面の光を見上げる
   - `pattern`・`src`・`rise`・`still`・`allowTouch`・`allowReducedMotion`
+  - `pattern`：`melt`（既定。写真の場面を写真なしで描き直す。光が溶けて揺らぐ）・`deep`（網目の光と扇の筋）・`photo`（水中の写真 `src` に効果をかける）
+  - `effectColorRoles` に `secondary-container`・`surface-container-low` を足した（melt の色）
   - `webglField` の上に作り、catalog（Playground・`ThemeEffect`）には出さない
 - Effect：`saturate`（彩度を上げる。上限 3 倍）
 - 色の決まり（[Effect の概要](/effects/overview)）

@@ -8,6 +8,7 @@ const meta = {
   component: Shinkai,
   parameters: { layout: 'fullscreen' },
   args: { allowTouch: true },
+  argTypes: { pattern: { control: 'inline-radio', options: ['melt', 'photo', 'deep'] } },
   render: (args) => (
     <NatureTheme theme="ocean" scope="element">
       <div style={{ position: 'relative', height: '100vh' }}>
@@ -19,7 +20,8 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
-export const Deep: Story = {};
+export const Melt: Story = {};
+export const Deep: Story = { args: { pattern: 'deep' } };
 export const Photo: Story = { args: { pattern: 'photo', src: waterPhoto } };
 export const Still: Story = { args: { still: true } };
 export const Dim: Story = { args: { rise: 0 } };

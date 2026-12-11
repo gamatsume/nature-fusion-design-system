@@ -53,7 +53,7 @@ export const Stress = stressStory({
 });
 export const Mist: Story = { args: { variant: 'mist' }, globals: { theme: 'mist' } };
 
-/** ocean, layout="stage": the words sunk in the scene, the water (Shinkai deep) under the footer. */
+/** ocean, layout="stage": the words sunk in the scene, the water (Shinkai melt) under the footer. */
 export const OceanStage: Story = {
   args: {
     variant: 'ocean',
