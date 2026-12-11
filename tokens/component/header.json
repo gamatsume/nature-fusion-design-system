@@ -20,7 +20,7 @@
     },
     "menu-button-icon-size": {
       "$value": "{dimension.48}",
-      "$description": "Width and height of the menu / close button with menuButton=\"icon\" (48 × 48, the icon only). Same as the label button's height."
+      "$description": "variant=\"mist\": the menu button's size, 48px. The bar's height (this + space-component-xs above and below; also the full-screen menu's head row), the icon-only square below tablet and the icon's offset to the content edge. Other variants use size.menu-button."
     },
     "ocean-height": {
       "$value": "{dimension.56}",

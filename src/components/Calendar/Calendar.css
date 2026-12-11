@@ -154,14 +154,18 @@
 .nf-calendar__count::after { content: attr(data-count); }
 /* a circle narrower than number + gap + count need (0.4 × number + 2 × (count + gap) + 2px = 31.6px at 16px:
    checked as 1.975rem, a raw value: a container query cannot read a variable): the count becomes a dot, never a size
-   off the type steps. Moss 28px, a narrow box (Base at 320), enlarged text. The day's name still says the count. */
-.nf-calendar__mark:has(.nf-calendar__count) { container: nf-calendar-mark / inline-size; }
+   off the type steps. Moss 28px, a narrow box (Base at 320), enlarged text. The day's name still says the count.
+   The dot sits as in a month of dots: every number 0.1em up, the dot 8% above the circle's bottom (11% on a filled circle).
+   Every circle of the month is a container (all the same width), so the whole row switches at once. */
+.nf-calendar[data-event-display='count'] .nf-calendar__mark { container: nf-calendar-mark / inline-size; }
 @container nf-calendar-mark (width < 1.975rem) {
+  .nf-calendar[data-event-display='count']:has(.nf-calendar__count) .nf-calendar__number { translate: 0 -0.1em; }
   .nf-calendar__count {
-    left: 50%; right: auto; translate: -50% 0;
+    top: auto; bottom: 8%; left: 50%; right: auto; translate: -50% 0;
     width: var(--nf-calendar-dot-size); height: var(--nf-calendar-dot-size);
     border-radius: var(--nf-shape-corner-full); background: currentColor;
   }
+  .nf-calendar__day[data-selected] .nf-calendar__count { bottom: 11%; }
   .nf-calendar__count::after { content: none; }
 }
 

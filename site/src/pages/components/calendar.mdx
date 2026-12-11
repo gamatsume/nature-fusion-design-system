@@ -142,6 +142,8 @@ const [month, setMonth] = useState(today);
 | `dots`（既定） | 数字の下に点（数字の位置は予定のない日と同じ）。1件 = 1点、最大3点。色 = `tone`。凡例 = `legend` |
 | `count` | 件数のある月は全部の数字を 0.3em 上げ、下に件数（`--nf-calendar-count-size` 0.6875rem = 既定の文字の大きさで 11px。間 `--nf-calendar-count-gap` 1px。`--nf-color-primary-fill`、選択中は丸の文字の色）。丸に収まらないとき（Moss の 28px の丸、狭い箱、文字を大きくしたとき）、件数は点に変わる |
 
+丸が小さい箱（Moss の 28px の丸、狭い画面、文字を大きくしたとき）では、`count` も点で出る（置き方は `dots` と同じ）。件数は日の名前で読み上げられる。
+
 | `tone` | 用途 | 点の色 |
 |---|---|---|
 | `primary`（既定） | ふつうの予定 | `--nf-color-primary-fill`。dark は `--nf-color-data-fill`（同じ色相の tone 65）の彩度 2 倍 |
