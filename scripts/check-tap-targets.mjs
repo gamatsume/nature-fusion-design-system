@@ -13,7 +13,8 @@
 //               time (up to 30px each way) while the point still hits the element, its descendants, or the <label> of
 //               the same control. The run length on each axis is the hit width / height. This counts a pseudo-element
 //               (::before with inset: -Npx) that widens the target; a part covered by another element does not count.
-//               Not reachable at rest (a skip link): measured while focused.
+//               Not reachable at rest (a skip link): measured while focused. Scrollbars are hidden (scrollbar-width: none):
+//               the overlay scrollbar of a sideways-scrolling box would take the pointer for a few seconds.
 //   Open:       popups (Dialog, Sheet, Header menu, Select list, Tooltip, Toast, the site menu; OPEN below), one at a
 //               time on a freshly loaded page: the controls shown are marked, the trigger is waited for (5s) and pressed,
 //               the run waits until something appears (3s) and every animation has finished, then only the new layer
@@ -289,7 +290,10 @@ try {
   let script;
   for (const theme of themes) {
     if (script) await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: script }, sessionId);
-    ({ identifier: script } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `try { localStorage.setItem('nf-theme', '${theme}'); } catch {}` }, sessionId));
+    // no scrollbars while measuring: in the mobile emulation the overlay scrollbar of a sideways-scrolling box takes the
+    // pointer for a few seconds after load and cut the hit area of the links in it (overlay: the layout does not change)
+    ({ identifier: script } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `try { localStorage.setItem('nf-theme', '${theme}'); } catch {}
+      document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '* { scrollbar-width: none !important; }'; document.head.append(s); });` }, sessionId));
     for (const path of paths) {
       const loaded = await load(path, theme);
       if (loaded === 'skip') continue;

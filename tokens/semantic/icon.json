@@ -14,6 +14,7 @@
       "$description": "stroke-linejoin while shape.inner > 0. shape.inner = 0 → miter (src/icons/icon.css)."
     },
     "info-fill": {
+      "$type": "number",
       "$value": "1",
       "$description": "Fill of the info tone icon (Alert, Banner, Toast): 1 = filled like the other tones, 0 = the outline. Mist: 0, so info (outline) and success (filled) differ by more than the small inner shape (Mist gives both the same ground)."
     }

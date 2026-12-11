@@ -21,7 +21,7 @@ export function OceanAnchor({ link }: { link: FooterLink }) {
 }
 
 /** The seabed's ridge line (seabed prop): low hills, a rise toward the end. */
-const SEABED_PATH = 'M0 72 C120 58 220 44 340 54 S560 86 700 68 S930 30 1060 46 S1180 70 1200 62';
+const SEABED_PATH = 'M0 72 C120 58 220 44 340 54 S560 86 700 68 S930 30 1060 46 C1110 54 1160 64 1200 70';
 
 /** Footer of the Ocean Theme (variant="ocean"): layout="stack" (the seabed, default) or "stage" (Footer.ocean.stage.tsx). */
 export function FooterOcean(props: FooterProps) {

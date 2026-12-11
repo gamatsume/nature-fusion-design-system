@@ -16,6 +16,8 @@ const ALLOW = {
   'src/components/Chart/Sparkline.tsx': { kind: 'Chart', svg: 1 },
   'src/components/Chart/Chart.css': { kind: 'Chart', stroke: true },
   'src/components/Utakata/Utakata.tsx': { kind: 'フィルターの定義（Utakata の溶け合い）', svg: 1 },
+  'src/components/Footer/Footer.ocean.tsx': { kind: '飾りの絵（海底）', svg: 1 },
+  'src/components/Footer/Footer.ocean.css': { kind: '飾りの絵（海底）', stroke: true },
   'src/components/Card/Card.stories.tsx': { kind: 'デモの絵', svg: 1 },
   'src/components/Hero/Hero.stories.tsx': { kind: 'デモの絵', svg: 1 },
   'src/components/Media/Media.stories.tsx': { kind: 'デモの絵', svg: 1 },

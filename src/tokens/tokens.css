@@ -420,6 +420,7 @@
   --nf-size-header-gap: var(--nf-ref-dimension-16);
   --nf-size-header-actions-gap: var(--nf-ref-dimension-8);
   --nf-size-header-button-padding: var(--nf-ref-dimension-16);
+  --nf-size-menu-button: var(--nf-ref-dimension-48);
   --nf-size-footer-link-column-min: 0px;
   --nf-size-card-padding: var(--nf-ref-dimension-24);
   --nf-size-banner-stack-gap: 0px;
@@ -981,6 +982,7 @@
   --nf-size-header-gap: var(--nf-ref-dimension-16);
   --nf-size-header-actions-gap: var(--nf-ref-dimension-8);
   --nf-size-header-button-padding: var(--nf-ref-dimension-16);
+  --nf-size-menu-button: var(--nf-ref-dimension-48);
   --nf-size-footer-link-column-min: 0px;
   --nf-size-card-padding: var(--nf-ref-dimension-24);
   --nf-size-banner-stack-gap: 0px;
@@ -1634,6 +1636,7 @@
   --nf-size-header-gap: var(--nf-ref-dimension-16);
   --nf-size-header-actions-gap: var(--nf-ref-dimension-8);
   --nf-size-header-button-padding: var(--nf-ref-dimension-16);
+  --nf-size-menu-button: var(--nf-ref-dimension-48);
   --nf-size-footer-link-column-min: var(--nf-ref-dimension-96);
   --nf-size-card-padding: var(--nf-ref-dimension-24);
   --nf-size-banner-stack-gap: var(--nf-ref-dimension-6);
@@ -2288,6 +2291,7 @@
   --nf-size-header-gap: var(--nf-ref-dimension-12);
   --nf-size-header-actions-gap: var(--nf-ref-dimension-6);
   --nf-size-header-button-padding: var(--nf-ref-dimension-12);
+  --nf-size-menu-button: var(--nf-ref-dimension-28);
   --nf-size-footer-link-column-min: 0px;
   --nf-size-card-padding: var(--nf-ref-dimension-16);
   --nf-size-banner-stack-gap: 0px;
@@ -2913,6 +2917,7 @@
   --nf-size-header-gap: var(--nf-ref-dimension-16);
   --nf-size-header-actions-gap: var(--nf-ref-dimension-8);
   --nf-size-header-button-padding: var(--nf-ref-dimension-16);
+  --nf-size-menu-button: var(--nf-ref-dimension-48);
   --nf-size-footer-link-column-min: 0px;
   --nf-size-card-padding: var(--nf-ref-dimension-24);
   --nf-size-banner-stack-gap: 0px;

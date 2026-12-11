@@ -109,6 +109,10 @@
       "$value": "{space.component.l}",
       "$description": "Inline padding of Header's menu / close button. Mist: 16px."
     },
+    "menu-button": {
+      "$value": "{dimension.48}",
+      "$description": "Height of Header's menu / close button (variant standard and ocean; the icon-only button is this square). Below 48px the hit area still reaches 48 × 48px. Moss: = control-s (28px, the s Buttons in actions)."
+    },
     "footer-link-column-min": {
       "$value": "0px",
       "$description": "Min width of a Footer link column from 768 (0 = three equal columns). Mist: 96px (a column too narrow for its longest link goes to the next row)."

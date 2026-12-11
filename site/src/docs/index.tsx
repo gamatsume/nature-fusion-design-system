@@ -864,6 +864,7 @@ const componentSizeUse: Record<string, string> = {
   'header-gap': 'Header のロゴ・ナビ・操作の間',
   'header-actions-gap': 'Header の操作どうしの間',
   'header-button-padding': 'Header のメニュー・閉じるボタンの横の内側',
+  'menu-button': 'Header のメニュー・閉じるボタンの高さ（アイコンだけのときは正方形）。押せる範囲は 48 × 48px のまま（Moss = `control-s` 28px：actions の s のボタンと同じ）',
   'footer-link-column-min': 'Footer のリンク列の最小幅（768px 以上。0 = なし。Mist = 96px）',
   'effect-glow': 'Effect：ポインター周りの光の半径',
   'effect-afterglow': 'Effect：残光の半径',

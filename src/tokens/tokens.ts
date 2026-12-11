@@ -902,6 +902,7 @@ export const tokens = {
     "header-gap": "16px",
     "header-actions-gap": "8px",
     "header-button-padding": "16px",
+    "menu-button": "48px",
     "footer-link-column-min": "0px",
     "card-padding": "24px",
     "banner-stack-gap": "0px",
@@ -2069,6 +2070,7 @@ export const themeTokens = {
       "header-gap": "12px",
       "header-actions-gap": "6px",
       "header-button-padding": "12px",
+      "menu-button": "28px",
       "card-padding": "16px"
     },
     "space": {
@@ -2746,6 +2748,7 @@ export const vars = {
     "header-gap": "var(--nf-size-header-gap)",
     "header-actions-gap": "var(--nf-size-header-actions-gap)",
     "header-button-padding": "var(--nf-size-header-button-padding)",
+    "menu-button": "var(--nf-size-menu-button)",
     "footer-link-column-min": "var(--nf-size-footer-link-column-min)",
     "card-padding": "var(--nf-size-card-padding)",
     "banner-stack-gap": "var(--nf-size-banner-stack-gap)",

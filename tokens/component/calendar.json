@@ -12,7 +12,7 @@
     },
     "count-size": {
       "$value": "0.6875rem",
-      "$description": "Event count under the day number (eventDisplay=\"count\"), 11px at the default text size (= the smallest type step). Follows the browser's text size; capped by the room under the number in the circle (Moss 28px: about 9.4px). When the circle gets too small for number + gap + count (Moss 28px from a root font size of about 17px), the count turns into a dot."
+      "$description": "Event count under the day number (eventDisplay=\"count\"), 11px at the default text size (= the smallest type step). A circle too small for number + gap + count (Moss 28px, a narrow box, enlarged text) shows a dot instead."
     },
     "count-gap": {
       "$value": "1px",
