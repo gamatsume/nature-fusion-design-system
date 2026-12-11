@@ -28,10 +28,12 @@
 }
 .doc-effect-rows > li { border-bottom: var(--nf-size-line-rule) solid var(--nf-color-outline-variant); }
 .doc-effect-row {
-  display: grid; grid-template-columns: calc(var(--nf-size-control-m) * 2) minmax(0, 1fr); align-items: center;
+  display: grid; grid-template-columns: calc(var(--nf-size-control-m) * 2) minmax(0, 1fr) auto; align-items: center;
   gap: var(--nf-space-component-l);
   padding: var(--nf-space-component-m) 0;
 }
+.doc-effect-row__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--nf-space-component-xs); }
+.doc-effect-row__chevron { color: var(--nf-color-on-surface-variant); }
 /* the state layer and the focus ring: outside the column (the text stays on it), clear of the thumbnail's edge */
 .doc-effect-row { position: relative; isolation: isolate; }
 .doc-effect-row::before {
@@ -72,8 +74,11 @@
 }
 .doc-effect-row__thumb .doc-effect-sample { aspect-ratio: 4 / 3; }
 /* fine particles in a thumbnail: drawn at four times the size, scaled down (more of them in view) */
-.doc-effect-sample__dense { position: absolute; top: 0; left: 0; width: 400%; height: 400%; transform-origin: 0 0; visibility: hidden; }
-.doc-effect-sample__dense[data-scaled] { transform: scale(0.25); visibility: visible; }
+.doc-effect-sample__dense {
+  position: absolute; top: 0; left: 0; transform-origin: 0 0; visibility: hidden;
+  width: calc(100% * var(--doc-effect-dense)); height: calc(100% * var(--doc-effect-dense));
+}
+.doc-effect-sample__dense[data-scaled] { transform: scale(calc(1 / var(--doc-effect-dense))); visibility: visible; }
 /* a light haze (Kagerou) on the page's own mode: on surface-container, with a hairline inside the edge */
 .doc-effect-sample[data-edge] { background: var(--nf-color-surface-container-fill); }
 .doc-effect-dialog-sample { position: relative; }

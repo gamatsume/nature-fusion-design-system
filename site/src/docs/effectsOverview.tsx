@@ -1,10 +1,11 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react';
+import { type CSSProperties, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router';
 import { Badge } from '@nf/components/Badge';
 import { Button } from '@nf/components/Button';
 import { Card } from '@nf/components/Card';
 import { Dialog } from '@nf/components/Dialog';
 import { TabsList, TabsRoot } from '@nf/components/Tabs';
+import { ChevronRightIcon } from '@nf/icons';
 import { DeepWater, effectCatalog } from '@nf/effects';
 import { NatureTheme } from '@nf/themes';
 import { landOnAnchor } from '@nf/motion';
@@ -41,32 +42,31 @@ type Entry = {
   path: string;
 };
 
-const HIDDEN_ON_TOUCH = '出ない（指で動かす設定もある）';
-/** Thumbnails of fine particles: more and larger, drawn at four times the size and scaled down. */
+const HIDDEN_ON_TOUCH = '出ない（作る側の設定で、スマホでも出せる）';
+/** Still frames of fine particles: more and larger, drawn at a larger size and scaled down (DenseThumb). */
 const DENSE = { density: 1, size: 2, opacity: 1 };
 
 /** Per effect: from the effect pages (observation notes, the overview table of each page) and src/themes. */
 const notes: Record<string, Omit<Entry, 'name' | 'title' | 'nameJa' | 'line' | 'Component' | 'backdrop' | 'bestMode' | 'path'> & { line?: string }> = {
   noctiluca: { source: '夜の海で、波や船がかき混ぜた水だけが青白く光る。', scene: '夜の海・水辺', standard: 'Ocean', touch: HIDDEN_ON_TOUCH },
   komorebi: {
-    line: '葉の影ごしの光がポインタを追う。暗い画面では焼き物の窯の灯り。',
+    line: '葉の影ごしの光がポインタを追う。',
     source: '木の葉のすき間から落ちる日の光。夜は焼き物の窯の灯りのように小さく揺らぐ。',
     scene: '森・庭・木陰',
     standard: 'Base',
     touch: HIDDEN_ON_TOUCH,
   },
-  inazuma: { source: '遠い雷雨の夜。雲の中が光り、稲光が走る。', scene: '雷雨の夜', touch: HIDDEN_ON_TOUCH, caution: '点滅する（落雷1回に2回まで）' },
-  yuki: { source: '降る雪。手前の粒ほど大きく速い。', scene: '冬', touch: HIDDEN_ON_TOUCH, thumb: DENSE },
+  inazuma: { line: '雲間が光り、ポインタの近くに稲光が走る。', source: '遠い雷雨の夜。雲の中が光り、稲光が走る。', scene: '雷雨の夜', touch: HIDDEN_ON_TOUCH, caution: '点滅する（落雷1回に2回まで）' },
+  yuki: { line: 'ポインタの周りで風に流れる雪。', source: '降る雪。手前の粒ほど大きく速い。', scene: '冬', touch: HIDDEN_ON_TOUCH, thumb: DENSE },
   shigure: { source: '晩秋から初冬の、降ったりやんだりする通り雨。', scene: '晩秋から初冬の雨', touch: HIDDEN_ON_TOUCH, thumb: { density: 1, opacity: 0.8, length: 2, intermittent: false } },
-  hotaru: { source: '初夏の水辺の蛍。ゆっくり光って消える。', scene: '初夏の夜の水辺', standard: 'Moss', touch: HIDDEN_ON_TOUCH, caution: 'Moss の標準では暗い画面だけに出る' },
-  hanafubuki: { source: '散りぎわの桜。風で花びらがまとめて舞う。', scene: '春・桜の散るころ', touch: HIDDEN_ON_TOUCH, thumb: DENSE },
-  kagerou: { source: '晴れた日の地面の上で、空気が揺らぐ。', scene: '夏の晴れた道・遠くの地平', touch: HIDDEN_ON_TOUCH },
+  hotaru: { line: '明滅しながら漂い、ポインタに寄る光。', source: '初夏の水辺の蛍。ゆっくり光って消える。', scene: '初夏の夜の水辺', standard: 'Moss', touch: HIDDEN_ON_TOUCH, caution: 'Moss では暗い画面だけに付く' },
+  hanafubuki: { line: 'ポインタの風で舞い上がる花びら。', source: '散りぎわの桜。風で花びらがまとめて舞う。', scene: '春・桜の散るころ', touch: HIDDEN_ON_TOUCH, thumb: DENSE },
+  kagerou: { line: '地平の上の空気が揺らぎ、線がゆがむ。', source: '晴れた日の地面の上で、空気が揺らぐ。', scene: '夏の晴れた道・遠くの地平', touch: HIDDEN_ON_TOUCH },
   deepWater: {
-    source: '深い海の中から見上げると、水面だけが明るく、光の筋が扇に降りる。',
+    source: '明るい水面と、扇に降る光の筋。',
     scene: '深い海・水の中',
-    noStandard: 'なし。Ocean に合わせて作り、ほかの Theme では見た目を合わせていない',
-    touch: '止まった1枚を出す（動かす設定もある）',
-    caution: 'WebGL2 で描く（30fps）',
+    noStandard: 'なし（Ocean に合わせて作った）',
+    touch: '止まった1枚を出す（作る側の設定で動かせる）',
   },
 };
 
@@ -92,7 +92,7 @@ const entries: Entry[] = [
     name: 'deepWater',
     title: 'DeepWater',
     nameJa: '深い水',
-    line: '深い水の中から、遠い水面の光を見上げる。',
+    line: '深い水の中から見上げる水面の光。',
     Component: DeepWater as Entry['Component'],
     backdrop: { theme: 'ocean', mode: 'dark' },
     bestMode: 'dark',
@@ -105,8 +105,10 @@ const modeLabel = (m: Mode | undefined) => (m === 'dark' ? '暗い画面' : m ==
 
 /** A still frame of the effect, on its backdrop. */
 function Sample({ entry: e, live = false, thumb = false }: { entry: Entry; live?: boolean; thumb?: boolean }) {
-  const dense = thumb && e.thumb;
-  const body = live ? (
+  // reduced motion: the dialog shows a still frame too (with the fine particles made visible)
+  const reduced = useSyncExternalStore(subscribeReduced, () => window.matchMedia(reducedQuery).matches, () => false);
+  const scale = thumb ? 4 : 2;
+  const body = live && !reduced ? (
     <div className="doc-effect-dialog-sample" data-edge={e.backdrop ? undefined : ''}>
       <EffectStage>
         <e.Component />
@@ -114,8 +116,8 @@ function Sample({ entry: e, live = false, thumb = false }: { entry: Entry; live?
     </div>
   ) : (
     <div className="doc-effect-sample" data-edge={e.backdrop ? undefined : ''} aria-hidden="true">
-      {dense ? (
-        <DenseThumb>
+      {e.thumb ? (
+        <DenseThumb scale={scale}>
           <e.Component still {...e.thumb} />
         </DenseThumb>
       ) : (
@@ -136,18 +138,25 @@ function Sample({ entry: e, live = false, thumb = false }: { entry: Entry; live?
  * A field drawn at four times the thumbnail's size (four times the particles: their count follows the area), then
  * scaled down. The scale is set after the effect has measured its box (a transform does not resize it).
  */
-function DenseThumb({ children }: { children: ReactNode }) {
+function DenseThumb({ scale, children }: { scale: number; children: ReactNode }) {
   const [scaled, setScaled] = useState(false);
   useEffect(() => {
     let id = requestAnimationFrame(() => (id = requestAnimationFrame(() => setScaled(true))));
     return () => cancelAnimationFrame(id);
   }, []);
   return (
-    <div className="doc-effect-sample__dense" data-scaled={scaled || undefined}>
+    <div className="doc-effect-sample__dense" data-scaled={scaled || undefined} style={{ '--doc-effect-dense': scale } as CSSProperties}>
       {children}
     </div>
   );
 }
+
+const reducedQuery = '(prefers-reduced-motion: reduce)';
+const subscribeReduced = (onChange: () => void) => {
+  const mq = window.matchMedia(reducedQuery);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+};
 
 const spQuery = '(max-width: 767px)';
 const subscribeSp = (onChange: () => void) => {
@@ -205,19 +214,23 @@ function EffectRow({ entry: e }: { entry: Entry }) {
         <Sample entry={e} thumb />
       </span>
       <span className="doc-effect-row__text">
-        <EffectDialog
-          entry={e}
-          trigger={
-            <button type="button" className="doc-effect-row__name" aria-describedby={id}>
-              {e.nameJa}
-              <span className="doc-effect-en">{e.title}</span>
-            </button>
-          }
-        />
+        <span className="doc-effect-row__head">
+          <EffectDialog
+            entry={e}
+            trigger={
+              <button type="button" className="doc-effect-row__name" aria-describedby={id}>
+                {e.nameJa}
+                <span className="doc-effect-en">{e.title}</span>
+              </button>
+            }
+          />
+          {e.standard && <Badge tone="accent">{e.standard}</Badge>}
+        </span>
         <span id={id} className="doc-effect-row__line">
           {e.line}
         </span>
       </span>
+      <ChevronRightIcon className="doc-effect-row__chevron" aria-hidden="true" />
     </div>
   );
 }

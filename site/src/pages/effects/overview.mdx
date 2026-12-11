@@ -17,22 +17,23 @@ Effect を消しても、ページの内容と操作は変わらない。
 
 ## 一覧
 
-### Theme の標準
+このページの見本は例外で、スマホでも出している。
 
-<EffectList standard label="Theme の標準の Effect" />
+### Theme ごとの Effect
 
-### ほかの Effect
+その Theme を選ぶと、最初から付く。
 
-どの Theme にも置ける。
+<EffectList standard label="Theme ごとの Effect" />
 
-<EffectList label="ほかの Effect" />
+### どの Theme にも置ける Effect
+
+<EffectList label="どの Theme にも置ける Effect" />
 
 ## 使う前の決まり
 
 - Effect に意味を持たせない。状態・お知らせ・操作の手がかりは Effect の外で示す。
 - Effect を置くページに [Motion Pause Toggle](/components/motion-pause-toggle) を置く。
 - このボタンで止めたとき・端末の「動きを減らす」設定のとき・スマホとタブレットでは、Effect は出ない。深い水だけは止まった1枚を出す。
-- このページの見本は例外で、スマホでも動かしている。
 - 本文の文字のコントラストは 4.5:1 以上を保つ。
 - 点滅は1秒に3回まで。
 
@@ -43,9 +44,9 @@ Effect を消しても、ページの内容と操作は変わらない。
 <HashTabs
   label="実装の項目"
   items={[
-    { value: 'usage', label: '使い方', ids: ['使い方'] },
+    { value: 'usage', label: '使い方', ids: ['使い方', 'パラメータ'] },
     { value: 'mechanism', label: '仕組み', ids: ['仕組み'] },
-    { value: 'add', label: '追加', ids: ['追加', 'パラメータ', 'effect-の追加'] },
+    { value: 'add', label: '新しい Effect を作る', ids: ['追加', 'effect-の追加'] },
   ]}
 >
 <TabsPanel value="usage" keepMounted inset={false}>
@@ -77,6 +78,17 @@ import { ThemeEffect, Yuki } from '@nature-fusion/design-system/effects';
 | `effectCatalog` | 全 Effect の定義（`defineEffect`）。表示順 |
 | `getEffectDefinition(name)` | 定義 1 件、または `undefined` |
 
+<SubHeading id="パラメータ">パラメータ</SubHeading>
+
+各 Effect の Props = params スキーマ。[Playground](/playground) のコントロールはスキーマから作る。
+
+| type | 値 | コントロール |
+|---|---|---|
+| `range` | `number`（`min`・`max`・`step`・`unit`） | スライダー |
+| `role` | `options` のロール名 | 色の選択 |
+| `motion` | `MotionName` | Motion の選択 |
+| `boolean` | `boolean` | スイッチ |
+
 </TabsPanel>
 <TabsPanel value="mechanism" keepMounted inset={false}>
 
@@ -98,20 +110,9 @@ import { ThemeEffect, Yuki } from '@nature-fusion/design-system/effects';
 </TabsPanel>
 <TabsPanel value="add" keepMounted inset={false}>
 
-<PanelHeading id="追加">追加</PanelHeading>
+<PanelHeading id="追加">新しい Effect を作る</PanelHeading>
 
-<SubHeading id="パラメータ">パラメータ</SubHeading>
-
-各 Effect の Props = params スキーマ。[Playground](/playground) のコントロールはスキーマから作る。
-
-| type | 値 | コントロール |
-|---|---|---|
-| `range` | `number`（`min`・`max`・`step`・`unit`） | スライダー |
-| `role` | `options` のロール名 | 色の選択 |
-| `motion` | `MotionName` | Motion の選択 |
-| `boolean` | `boolean` | スイッチ |
-
-<SubHeading id="effect-の追加">Effect の追加</SubHeading>
+<SubHeading id="effect-の追加">手順</SubHeading>
 
 1. `src/effects/<Name>.tsx`：`defineParams` で params、`EffectProps<typeof params>` で Props、`defineEffect` で定義（名前・和名・ひとこと・プリセット・`contrast`・`bestMode`）
 2. 同じファイルで `ThemeEffects` に名前を足す（`declare module`）
