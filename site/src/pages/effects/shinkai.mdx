@@ -7,14 +7,14 @@ updated: 2026-12-11
 ---
 import { PageHeader, Preview, ObservationNote, NoteObservation, NoteWords, NoteValues } from '../../docs';
 import { EffectStage } from '../../docs/samples';
-import { DeepWater } from '@nf/effects';
+import { Shinkai } from '@nf/effects';
 import waterPhoto from '../../assets/images/footer/water.webp';
 
-<PageHeader title="DeepWater" status="beta" lead="深い水の中から、遠い水面の光を見上げる。" />
+<PageHeader title="Shinkai" status="beta" lead="深海から、遠い水面の光を見上げる。" />
 
 <Preview flush theme="ocean">
   <EffectStage>
-    <DeepWater />
+    <Shinkai />
   </EffectStage>
 </Preview>
 
@@ -50,10 +50,10 @@ import waterPhoto from '../../assets/images/footer/water.webp';
 ### 使用例
 
 ```tsx
-import { DeepWater } from '@nature-fusion/design-system/effects';
+import { Shinkai } from '@nature-fusion/design-system/effects';
 
 <div style={{ position: 'relative' }}>
-  <DeepWater pattern="photo" src={waterPhoto} />
+  <Shinkai pattern="photo" src={waterPhoto} />
   …
 </div>
 ```
@@ -67,7 +67,7 @@ import { DeepWater } from '@nature-fusion/design-system/effects';
 
 <Preview flush theme="ocean">
   <EffectStage>
-    <DeepWater pattern="photo" src={waterPhoto} />
+    <Shinkai pattern="photo" src={waterPhoto} />
   </EffectStage>
 </Preview>
 
@@ -100,7 +100,7 @@ import { DeepWater } from '@nature-fusion/design-system/effects';
 
 <Preview flush theme="ocean">
   <EffectStage>
-    <DeepWater still />
+    <Shinkai still />
   </EffectStage>
 </Preview>
 
@@ -108,7 +108,7 @@ import { DeepWater } from '@nature-fusion/design-system/effects';
 
 <Preview flush theme="ocean">
   <EffectStage>
-    <div className="nf-deep-water" aria-hidden="true" />
+    <div className="nf-shinkai" aria-hidden="true" />
   </EffectStage>
 </Preview>
 

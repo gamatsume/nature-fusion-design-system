@@ -3,7 +3,7 @@ import { effectColorRoles, type EffectColorRole } from './params';
 import { motionOffQueries } from './pointerFollow';
 
 /**
- * WebGL2 field: a canvas the caller draws with WebGL2 (bubble-net, DeepWater).
+ * WebGL2 field: a canvas the caller draws with WebGL2 (bubble-net, Shinkai).
  * Same on / off rules as particleField: draws only while enabled, on screen and the tab is visible;
  * off under reduced motion and on touch devices (unless allowed) and while motion is paused (<html data-motion="paused">).
  * Off: one still frame (field.still = true) instead of a blank canvas.

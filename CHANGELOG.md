@@ -49,9 +49,9 @@
 - Utakata の `drive`（`scroll`・`rise`。既定 `scroll`）と `fit`（`none`・`width`。既定 `none`）
   - トークン `--nf-utakata-rise-blur`・`--nf-utakata-rise-drift`・`--nf-utakata-fit-compact-size`
 - モーション：`riseOnView`・`useRiseOnView`（画面に入ったときに一度だけ溶けた状態から結ぶ）と `--nf-rise`（`@property`、0〜1）・`--nf-rise-duration`（現在の動きの長さ × 12。Ocean 4.8s、Base・Mist 2.4s、Moss 1.8s）（[Motion](/styles/motion)）
-- Effect：[DeepWater](/effects/deep-water)（Beta）。深い水から水面の光を見上げる
+- Effect：[Shinkai](/effects/shinkai)（深海。Beta）。深海から水面の光を見上げる
   - `pattern`・`src`・`rise`・`still`・`allowTouch`・`allowReducedMotion`
-  - `webglField` の上に作り、catalog（Playground・`ThemeEffect`）には出さない。名前は仮
+  - `webglField` の上に作り、catalog（Playground・`ThemeEffect`）には出さない
 - Effect：`saturate`（彩度を上げる。上限 3 倍）
 - 色の決まり（[Effect の概要](/effects/overview)）
   - Effect の色はトークンの役割から読み、明るさを保って彩度だけ上げてよい（上限 ×3）
@@ -101,7 +101,7 @@
   - Mist：info のアイコンが線になる
   - Footer ocean の `ambient="bubbles"`：3つ → 5つ、小さく薄く
   - DepthGauge（pc の `floating`）：現在の区画の名前を常に小さく出す
-  - DeepWater：縦長の場（幅 / 高さ < 1.2）では、下の帯の筋と粒を弱め、下の沈みを強めた
+  - Shinkai：縦長の場（幅 / 高さ < 1.2）では、下の帯の筋と粒を弱め、下の沈みを強めた
   - Accordion：見出しと中身の字を、周りの本文の列にそろえた（trigger・panel に `margin-inline: -space-component-s`）。hover の面とフォーカスの輪は字の外に出る。trigger の角 = `--nf-shape-corner-s`
   - Dialog：本文がスクロールするときだけ、本文に `tabIndex=0`・`role="region"`・題の名前を付ける（キーボードでスクロールできる）
 - [Effect の概要](/effects/overview)を読み手で分けた：一覧（SP は行、PC は Card。押すと Dialog）→ 使う前の決まり → 実装（エンジニア向け。Tabs と共通ルールの Accordion）
@@ -139,7 +139,7 @@
 - `nav.ts` の Section の `description`（使われていなかった）を消した
 
 - 足さないと決めたもの（依頼6。要る場面が出たら足す）
-  - DeepWater・`webglField` を catalog・Playground に載せる（写真の URL の型が要る）
+  - Shinkai・`webglField` を catalog・Playground に載せる（写真の URL の型が要る）
   - Utakata `fit="width"` の JavaScript なしの幅合わせ（いまは `--nf-utakata-fit-compact-size` で読める）
   - Footer の `logoVisibility="hidden"` を moss・mist に広げる（いまは standard・ocean だけ）
   - photo の光の筋の位置の prop（`beam`）、Header ocean の全画面メニューの `linkHover`・`bubble`

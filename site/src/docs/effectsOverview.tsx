@@ -6,7 +6,7 @@ import { Card } from '@nf/components/Card';
 import { Dialog } from '@nf/components/Dialog';
 import { TabsList, TabsRoot } from '@nf/components/Tabs';
 import { ChevronRightIcon } from '@nf/icons';
-import { DeepWater, effectCatalog } from '@nf/effects';
+import { Shinkai, effectCatalog } from '@nf/effects';
 import { NatureTheme } from '@nf/themes';
 import { landOnAnchor } from '@nf/motion';
 import type { Mode, ThemeName } from '@nf/tokens';
@@ -62,7 +62,7 @@ const notes: Record<string, Omit<Entry, 'name' | 'title' | 'nameJa' | 'line' | '
   hotaru: { line: '明滅しながら漂い、ポインタに寄る光。', source: '初夏の水辺の蛍。ゆっくり光って消える。', scene: '初夏の夜の水辺', standard: 'Moss', touch: HIDDEN_ON_TOUCH, caution: 'Moss では暗い画面だけに付く' },
   hanafubuki: { line: 'ポインタの風で舞い上がる花びら。', source: '散りぎわの桜。風で花びらがまとめて舞う。', scene: '春・桜の散るころ', touch: HIDDEN_ON_TOUCH, thumb: DENSE },
   kagerou: { line: '地平の上の空気が揺らぎ、線がゆがむ。', source: '晴れた日の地面の上で、空気が揺らぐ。', scene: '夏の晴れた道・遠くの地平', touch: HIDDEN_ON_TOUCH },
-  deepWater: {
+  shinkai: {
     source: '明るい水面と、扇に降る光の筋。',
     scene: '深い海・水の中',
     noStandard: 'なし（Ocean に合わせて作った）',
@@ -89,15 +89,15 @@ const entries: Entry[] = [
     ...notes[name],
   })),
   {
-    name: 'deepWater',
-    title: 'DeepWater',
-    nameJa: '深い水',
-    line: '深い水の中から見上げる水面の光。',
-    Component: DeepWater as Entry['Component'],
+    name: 'shinkai',
+    title: 'Shinkai',
+    nameJa: '深海',
+    line: '深海から見上げる水面の光。',
+    Component: Shinkai as Entry['Component'],
     backdrop: { theme: 'ocean', mode: 'dark' },
     bestMode: 'dark',
-    path: '/effects/deep-water',
-    ...notes.deepWater,
+    path: '/effects/shinkai',
+    ...notes.shinkai,
   },
 ];
 

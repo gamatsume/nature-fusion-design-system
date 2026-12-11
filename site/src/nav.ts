@@ -99,7 +99,7 @@ export const sections: Section[] = [
           { path: '/effects/hotaru', title: 'Hotaru', load: () => import('./pages/effects/hotaru.mdx') },
           { path: '/effects/hanafubuki', title: 'Hanafubuki', load: () => import('./pages/effects/hanafubuki.mdx') },
           { path: '/effects/kagerou', title: 'Kagerou', load: () => import('./pages/effects/kagerou.mdx') },
-          { path: '/effects/deep-water', title: 'DeepWater', load: () => import('./pages/effects/deep-water.mdx') },
+          { path: '/effects/shinkai', title: 'Shinkai', load: () => import('./pages/effects/shinkai.mdx') },
         ],
       },
     ],
@@ -236,6 +236,8 @@ export const redirects: Record<string, string> = {
   '/styles/size': '/styles/dimension',
   // Theme Stone became Mist (2026-12-10)
   '/themes/stone': '/themes/mist',
+  // Effect DeepWater became Shinkai (2026-12-11)
+  '/effects/deep-water': '/effects/shinkai',
 };
 
 /** Headings that moved or were renamed: `old path#id` → `new path#id` (or a page). Search is kept. */
@@ -317,7 +319,7 @@ export const anchorRedirects: Record<string, string> = {
   '/effects/hotaru#accessibility': '/effects/hotaru#アクセシビリティ',
   '/effects/hanafubuki#accessibility': '/effects/hanafubuki#アクセシビリティ',
   '/effects/kagerou#accessibility': '/effects/kagerou#アクセシビリティ',
-  '/effects/deep-water#accessibility': '/effects/deep-water#アクセシビリティ',
+  '/effects/shinkai#accessibility': '/effects/shinkai#アクセシビリティ',
   // headings of 0.1.0 that were renamed or moved (scripts/anchors-0.1.0.json, checked by check:pages)
   '/effects/pointer-follow#無効-停止':
     '/effects/pointer-follow#アクセシビリティ',

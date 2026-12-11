@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Footer } from './Footer';
 import { Utakata } from '../Utakata';
-import { DeepWater } from '../../effects/DeepWater';
+import { Shinkai } from '../../effects/Shinkai';
 import { BubblesIcon } from '../../icons';
 import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
@@ -53,7 +53,7 @@ export const Stress = stressStory({
 });
 export const Mist: Story = { args: { variant: 'mist' }, globals: { theme: 'mist' } };
 
-/** ocean, layout="stage": the words sunk in the scene, the water (DeepWater deep) under the footer. */
+/** ocean, layout="stage": the words sunk in the scene, the water (Shinkai deep) under the footer. */
 export const OceanStage: Story = {
   args: {
     variant: 'ocean',
@@ -66,7 +66,7 @@ export const OceanStage: Story = {
       </>
     ),
     scene: <Utakata text="Into the deep" drive="rise" fit="width" />,
-    effect: <DeepWater />,
+    effect: <Shinkai />,
   },
   globals: { theme: 'ocean' },
 };

@@ -1,21 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { NatureTheme } from '../themes';
-import { DeepWater } from './DeepWater';
+import { Shinkai } from './Shinkai';
 import waterPhoto from '../../site/src/assets/images/footer/water.webp';
 
 const meta = {
-  title: 'Effects/DeepWater',
-  component: DeepWater,
+  title: 'Effects/Shinkai',
+  component: Shinkai,
   parameters: { layout: 'fullscreen' },
   args: { allowTouch: true },
   render: (args) => (
     <NatureTheme theme="ocean" scope="element">
       <div style={{ position: 'relative', height: '100vh' }}>
-        <DeepWater {...args} />
+        <Shinkai {...args} />
       </div>
     </NatureTheme>
   ),
-} satisfies Meta<typeof DeepWater>;
+} satisfies Meta<typeof Shinkai>;
 export default meta;
 
 type Story = StoryObj<typeof meta>;
@@ -27,7 +27,7 @@ export const PausedAncestor: Story = {
   render: (args) => (
     <NatureTheme theme="ocean" scope="element">
       <div data-motion="paused" style={{ position: 'relative', height: '100vh' }}>
-        <DeepWater {...args} />
+        <Shinkai {...args} />
       </div>
     </NatureTheme>
   ),

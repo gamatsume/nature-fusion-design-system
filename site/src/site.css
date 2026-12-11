@@ -411,11 +411,18 @@ html:root[data-nf-view-transition]::view-transition-old(site-sidebar) { display:
   .site-menu-button {
     display: block; flex-shrink: 0; margin-left: auto; font: inherit; font-size: var(--nf-typescale-body-sm-size);
     padding: var(--site-menu-pad-y) var(--nf-space-2xs); border: var(--nf-size-line-surface) solid var(--site-border);
-    border-radius: var(--nf-shape-menu-button); background: var(--site-surface); color: var(--site-text);
-    /* no line (Mist): the button is told by a ground one step darker (search.css: the same) */
-    background-image: linear-gradient(var(--nf-color-surface-container-fill) 0 0); background-repeat: no-repeat;
-    background-size: var(--site-no-surface-line) 100%;
+    border-radius: var(--nf-shape-menu-button); color: var(--site-text);
+    /* the face (search.css .site-search__trigger: the same, side by side): the surface; hover / pressed = a text layer on top.
+       No line (Mist): a ground one step darker instead. That fill is sized by the line: 1px line = 0 wide (none), 0 = full */
+    background-color: var(--site-surface);
+    background-image: linear-gradient(var(--site-control-state, transparent) 0 0), linear-gradient(var(--nf-color-surface-container-fill) 0 0);
+    background-repeat: no-repeat; background-size: 100% 100%, var(--site-no-surface-line) 100%;
+    cursor: pointer;
   }
+  @media (hover: hover) {
+    .site-menu-button:hover { --site-control-state: color-mix(in srgb, var(--site-text) 8%, transparent); }
+  }
+  .site-menu-button:active { --site-control-state: color-mix(in srgb, var(--site-text) 12%, transparent); }
   .site-sections {
     display: none; position: absolute; top: var(--site-header-h); left: 0; right: 0;
     flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: var(--nf-space-2xs) var(--site-main-pad); /* the sides: the header's and the body's line (Mist: Base's 24px, 20px under 360) */

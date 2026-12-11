@@ -37,10 +37,16 @@
     font-size: var(--nf-typescale-body-sm-size);
     min-width: var(--site-header-control); min-height: var(--site-header-control); padding: var(--site-icon-pad); margin-left: auto;
     border: var(--nf-size-line-surface) solid var(--site-border); border-radius: var(--nf-shape-menu-button);
-    /* no line (Mist): a ground one step darker instead. The fill is sized by the line: 1px line = 0 wide (none), 0 = full */
-    background-image: linear-gradient(var(--nf-color-surface-container-fill) 0 0); background-repeat: no-repeat;
-    background-size: var(--site-no-surface-line) 100%;
+    /* the menu button's face (site.css .site-menu-button): the surface, hover / pressed as a layer on top,
+       no line (Mist): a ground one step darker instead (1px line = 0 wide, none; 0 = full) */
+    background-color: var(--site-surface);
+    background-image: linear-gradient(var(--site-control-state, transparent) 0 0), linear-gradient(var(--nf-color-surface-container-fill) 0 0);
+    background-repeat: no-repeat; background-size: 100% 100%, var(--site-no-surface-line) 100%;
   }
+  @media (hover: hover) {
+    .site-search__trigger:hover { --site-control-state: color-mix(in srgb, var(--site-text) 8%, transparent); background-color: var(--site-surface); }
+  }
+  .site-search__trigger:active { --site-control-state: color-mix(in srgb, var(--site-text) 12%, transparent); background-color: var(--site-surface); }
   .site-header__brand ~ .site-menu-button {
     --site-search-pull: min(var(--nf-space-s), calc(var(--nf-size-control-s) * 10 / 9));
     display: inline-flex; align-items: center; min-height: var(--site-header-control);

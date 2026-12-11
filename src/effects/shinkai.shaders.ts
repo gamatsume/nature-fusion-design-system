@@ -1,4 +1,4 @@
-// DeepWater shaders. deep = the light's angle (uAngle) and strength (uGain) from the theme's Light tokens.
+// Shinkai shaders. deep = the light's angle (uAngle) and strength (uGain) from the theme's Light tokens.
 // Speeds, strengths and cell sizes are the effect's internal values.
 
 export const VERT = `#version 300 es

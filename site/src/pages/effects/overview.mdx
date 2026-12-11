@@ -33,7 +33,7 @@ Effect を消しても、ページの内容と操作は変わらない。
 
 - Effect に意味を持たせない。状態・お知らせ・操作の手がかりは Effect の外で示す。
 - Effect を置くページに [Motion Pause Toggle](/components/motion-pause-toggle) を置く。
-- このボタンで止めたとき・端末の「動きを減らす」設定のとき・スマホとタブレットでは、Effect は出ない。深い水だけは止まった1枚を出す。
+- このボタンで止めたとき・端末の「動きを減らす」設定のとき・スマホとタブレットでは、Effect は出ない。Shinkai だけは止まった1枚を出す。
 - 本文の文字のコントラストは 4.5:1 以上を保つ。
 - 点滅は1秒に3回まで。
 
@@ -105,7 +105,7 @@ import { ThemeEffect, Yuki } from '@nature-fusion/design-system/effects';
 | [pointerRipple](/effects/pointer-ripple) | 押された位置を知らせる | Inazuma・Shigure |
 | [ambientTimer](/effects/ambient-timer) | 不規則な間隔のイベント | Inazuma・Shigure |
 | [displacementField](/effects/displacement-field) | 描画を行ごとに波でずらす | Kagerou |
-| [webglField](/effects/webgl-field) | WebGL2 の Canvas・止め方・色の読み出し | DeepWater |
+| [webglField](/effects/webgl-field) | WebGL2 の Canvas・止め方・色の読み出し | Shinkai |
 
 </TabsPanel>
 <TabsPanel value="add" keepMounted inset={false}>
@@ -172,7 +172,7 @@ export type YukiProps = EffectProps<typeof yukiParams>;
 |---|---|
 | 見本 | `demo` = 仮のポインタで動かす。`still` = 止まった1枚を出す（動きを減らす設定でも出る） |
 | コントラストの計算 | 各層の最大の不透明度を重ねた色で計算。半径 3px 未満の点は数えない |
-| DeepWater | `effectCatalog` に入れていない。`check:effects` の代わりに、上の文字のコントラストを止まった1枚の画素で測る（[DeepWater](/effects/deep-water)） |
+| Shinkai | `effectCatalog` に入れていない。`check:effects` の代わりに、上の文字のコントラストを止まった1枚の画素で測る（[Shinkai](/effects/shinkai)） |
 
 </AccordionItem>
 </Accordion>
