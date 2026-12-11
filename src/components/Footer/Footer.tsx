@@ -15,7 +15,7 @@ export type FooterCompactLayout = 'columns' | 'stack';
 /** default = the usual spacing. airy = one step more inside and between the groups. */
 export type FooterDensity = 'default' | 'airy';
 
-/** none = still. bubbles = three outlined bubbles rise slowly at the end (motion.ambient); stopped under reduced motion or the page's motion pause. */
+/** none = still. bubbles = three outlined bubbles (ocean: five smaller, fainter ones) rise slowly at the end (motion.ambient); stopped under reduced motion or the page's motion pause. */
 export type FooterAmbient = 'none' | 'bubbles';
 
 /** ocean only. stack = the seabed (low). stage = a scene above (one screen with the band when the page ends), the band of information below (Footer.ocean.stage.tsx). */
@@ -81,6 +81,8 @@ export interface FooterProps {
   mark?: ReactNode;
   /** ocean only. Default: stage = bubble, stack = underline. */
   linkHover?: FooterLinkHover;
+  /** ocean, layout="stack" only: the outline of the seabed's terrain along the bottom edge (aria-hidden), the end of the dive. Default: false. */
+  seabed?: boolean;
   className?: string;
 }
 

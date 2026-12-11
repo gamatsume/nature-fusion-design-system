@@ -722,7 +722,8 @@ export const tokens = {
   "icon": {
     "weight": 400,
     "line-cap": "round",
-    "line-join": "round"
+    "line-join": "round",
+    "info-fill": "1"
   },
   "layer": {
     "sticky": 40,
@@ -1112,7 +1113,7 @@ export const tokens = {
   "calendar": {
     "target-coarse": "44px",
     "dot-size": "5px",
-    "count-size": "0.5625rem",
+    "count-size": "0.6875rem",
     "count-gap": "1px"
   },
   "date-grid": {
@@ -1512,6 +1513,9 @@ export const themeTokens = {
         "pc": "104px",
         "wide": "104px"
       }
+    },
+    "icon": {
+      "info-fill": "0"
     },
     "material": {
       "opacity": {
@@ -2614,7 +2618,8 @@ export const vars = {
   "icon": {
     "weight": "var(--nf-icon-weight)",
     "line-cap": "var(--nf-icon-line-cap)",
-    "line-join": "var(--nf-icon-line-join)"
+    "line-join": "var(--nf-icon-line-join)",
+    "info-fill": "var(--nf-icon-info-fill)"
   },
   "layer": {
     "sticky": "var(--nf-layer-sticky)",

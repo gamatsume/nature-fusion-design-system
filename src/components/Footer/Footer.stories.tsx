@@ -72,3 +72,5 @@ export const OceanStage: Story = {
 };
 /** ocean, layout="stack" with linkHover="bubble". */
 export const OceanBubble: Story = { args: { variant: 'ocean', linkHover: 'bubble' }, globals: { theme: 'ocean' } };
+/** seabed: the outline of the seabed's terrain along the bottom (ocean, stack). With the bubbles. */
+export const OceanSeabed: Story = { args: { variant: 'ocean', seabed: true, ambient: 'bubbles' }, globals: { theme: 'ocean' } };

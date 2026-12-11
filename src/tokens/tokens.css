@@ -323,6 +323,7 @@
   --nf-icon-weight: var(--nf-ref-font-weight-400);
   --nf-icon-line-cap: round;
   --nf-icon-line-join: round;
+  --nf-icon-info-fill: 1;
   --nf-layer-sticky: 40;
   --nf-layer-header: 50;
   --nf-layer-overlay: 100;
@@ -513,7 +514,7 @@
   --nf-anchor-nav-width: var(--nf-ref-dimension-212);
   --nf-calendar-target-coarse: var(--nf-ref-dimension-44);
   --nf-calendar-dot-size: 5px;
-  --nf-calendar-count-size: 0.5625rem;
+  --nf-calendar-count-size: 0.6875rem;
   --nf-calendar-count-gap: 1px;
   --nf-date-grid-ring-width: 1.5px;
   --nf-date-grid-row-coarse: var(--nf-ref-dimension-44);
@@ -919,6 +920,7 @@
   --nf-grid-margin: var(--nf-ref-dimension-20);
   --nf-grid-max-width: var(--nf-ref-dimension-1200);
   --nf-grid-offset: 0;
+  --nf-icon-info-fill: 1;
   --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-0);
   --nf-light-angle: 27deg;
   --nf-light-intensity: 0.35;
@@ -1571,6 +1573,7 @@
   --nf-grid-margin: var(--nf-ref-dimension-28);
   --nf-grid-max-width: var(--nf-ref-dimension-1200);
   --nf-grid-offset: 0;
+  --nf-icon-info-fill: 0;
   --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-0);
   --nf-light-angle: 27deg;
   --nf-light-intensity: 0.35;
@@ -2224,6 +2227,7 @@
   --nf-grid-margin: var(--nf-ref-dimension-12);
   --nf-grid-max-width: var(--nf-ref-dimension-1600);
   --nf-grid-offset: 0;
+  --nf-icon-info-fill: 1;
   --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-0);
   --nf-light-angle: 27deg;
   --nf-light-intensity: 0.25;
@@ -2848,6 +2852,7 @@
   --nf-grid-margin: var(--nf-ref-dimension-24);
   --nf-grid-max-width: var(--nf-ref-dimension-1440);
   --nf-grid-offset: 0;
+  --nf-icon-info-fill: 1;
   --nf-letter-spacing-heading: var(--nf-ref-letter-spacing-4);
   --nf-light-angle: 8deg;
   --nf-light-intensity: 0.7;

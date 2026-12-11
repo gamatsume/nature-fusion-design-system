@@ -39,6 +39,8 @@ export interface CalendarLabels {
   rangeEnd: string;
   /** Range: announced after the first day is picked. */
   pickEnd: string;
+  /** Name of the legend list (legend prop). */
+  legend: string;
 }
 
 const JA_LABELS: CalendarLabels = {
@@ -52,6 +54,7 @@ const JA_LABELS: CalendarLabels = {
   rangeStart: '開始日',
   rangeEnd: '終了日',
   pickEnd: '終了日を選ぶ（Esc で取り消し）',
+  legend: '凡例',
 };
 
 /** Order of the tones in the legend and in a day's name. */
@@ -474,7 +477,7 @@ export function Calendar(props: CalendarProps) {
         </tbody>
       </table>
       {legend && (
-        <ul className="nf-calendar__legend" aria-label="凡例">
+        <ul className="nf-calendar__legend" aria-label={labels.legend}>
           {legendTones
             .filter((t) => legend[t])
             .map((t) => (

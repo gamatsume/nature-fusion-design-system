@@ -246,7 +246,7 @@ const [month, setMonth] = useState(today);
 | `legend` | `Partial<Record<CalendarTone, string>>` | — | 表の下の点の凡例。`tone` ごとの名前。渡した `tone` だけを並べる。各日の名前でも件数を凡例の名前ごとに数える（例：予定1件、期限1件：…）。凡例に名前のない `tone` の予定がある日は、`tone` を分けずに数える（例：予定2件：…） |
 | `todayButton` | `boolean` | `true` | 「今日」のボタン |
 | `header` | `boolean` | `true` | 月の名前と ‹ 今日 › の行。`false` = 行なし（月の名前は表の名前として残る）。月の送りを外に置くとき（Panel の `actions` の [Pager](/dashboard/pager)） |
-| `labels` | `Partial<CalendarLabels>` | 日本語 | ボタン・読み上げの言葉。`locale` を変えるときは `labels.eventsByTone` も渡す |
+| `labels` | `Partial<CalendarLabels>` | 日本語 | ボタン・読み上げの言葉（凡例の一覧の名前 `legend` = 「凡例」を含む）。`locale` を変えるときは `labels.eventsByTone` と `labels.legend` も渡す |
 | `dayLabel` | `(date, info) => string` | 日付（`Intl`）＋今日・期間の端・予定・選べない日 | 日の名前 |
 | `onFocusDate` | `(date: Date) => void` | — | 日にフォーカスが移ったとき |
 | `aria-label` | `string` | — | カレンダー全体（`group`）の名前 |

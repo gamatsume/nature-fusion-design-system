@@ -22,6 +22,8 @@
   color: var(--nf-color-surface-on-fill);
   font-family: var(--nf-font-family-base); overflow-wrap: anywhere;
 }
+/* size="content": as tall as its content (the zone's space above and below stays) */
+.nf-depth-section[data-size='content'] { min-height: 0; }
 .nf-depth-section[data-zone='mid'] { --_pad: var(--nf-space-xl); }
 .nf-depth-section[data-zone='deep'] { --_pad: var(--nf-space-2xl); }
 /* light shafts from the surface (as the Ocean Hero's), fading out with depth: none from 400m */

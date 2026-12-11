@@ -108,3 +108,14 @@ export const MenuButtonIconAlwaysMoss: Story = {
   globals: { theme: 'moss' },
 };
 export const Mist: Story = { args: { variant: 'mist' }, globals: { theme: 'mist' } };
+/** A narrow box (320): the menu button shows the icon only (named by its hidden label), so the logo keeps its room. */
+export const Narrow320: Story = {
+  args: { variant: 'standard', logo: <a href="#top">Nature Fusion</a> },
+  decorators: [(Story) => <div style={{ width: 320 }}><Story /></div>],
+};
+/** Moss with variant="standard": the menu button as high as the s Buttons in actions (28px; the hit area stays 48px). */
+export const StandardMossActions: Story = {
+  args: { variant: 'standard', actions: <Button variant="secondary" size="s" lang="en">EN</Button> },
+  globals: { theme: 'moss', viewport: { value: 'sp' } },
+};
+export const StandardMossActionsIcon: Story = { args: { ...StandardMossActions.args, menuButton: 'icon' }, globals: StandardMossActions.globals };

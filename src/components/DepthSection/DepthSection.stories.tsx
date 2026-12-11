@@ -40,3 +40,5 @@ export const Dive: Story = {
     </>
   ),
 };
+/** size="content": a band with little in it, as tall as its content (the zone's space above and below stays). */
+export const SizeContent: Story = { args: { size: 'content' } };

@@ -1,4 +1,5 @@
 import { ErrorIcon, InfoIcon, SuccessIcon, WarningIcon } from '../../icons';
+import './tone.css';
 
 /** Weight of a message. Each has its own color and its own icon shape (circle-i / circle-check / triangle / octagon). */
 export type AlertTone = 'info' | 'success' | 'warning' | 'error';
@@ -21,10 +22,10 @@ export const alertToneLabels: Record<AlertTone, string> = {
 
 const icons = { info: InfoIcon, success: SuccessIcon, warning: WarningIcon, error: ErrorIcon };
 
-/** The tone's icon, named with the tone (read before the message). Shared with Banner / EmptyState / ErrorSummary. */
+/** The tone's icon, named with the tone (read before the message). Shared with Banner / EmptyState / ErrorSummary. Info: filled, or the outline in a Theme with --nf-icon-info-fill 0 (Mist; tone.css). */
 export function ToneIcon({ tone, label, className }: { tone: AlertTone; label?: string; className?: string }) {
   const Glyph = icons[tone];
-  return <Glyph size={20} filled className={className} label={label ?? alertToneLabels[tone]} />;
+  return <Glyph size={20} filled className={className} label={label ?? alertToneLabels[tone]} data-tone-icon="" />;
 }
 
 /** role for a live value. */

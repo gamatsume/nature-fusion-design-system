@@ -137,13 +137,17 @@
 /* on a filled circle: dots away from its edge, the number 0.1em up to keep the space above them */
 .nf-calendar__day[data-selected] .nf-calendar__dots { bottom: 11%; }
 .nf-calendar__day[data-selected] .nf-calendar__mark:has(.nf-calendar__dots) .nf-calendar__number { translate: 0 -0.1em; }
+/* a month with dots: every number 0.1em up (the row stays level), more space between the number and its dots */
+.nf-calendar[data-event-display='dots']:has(.nf-calendar__dots) .nf-calendar__number { translate: 0 -0.1em; }
 /* count: count-gap under the number box (number bottom = 50% + 0.5em − 0.3em).
-   Moss 28px: number 13px → count 17.6–26.6px, 1.4px left to the bottom */
+   Size: count-size, at most the room under the number (half the circle − 0.2 × number − gap − 1px; 50cqi = half the circle).
+   Base 36px: 11px (count 21.8–32.8px). Moss 28px: number 13px → count about 9.4px (17.6–27px), 1px left to the bottom */
 .nf-calendar__count {
   position: absolute; left: 0; right: 0;
   top: calc(50% + 0.2 * var(--nf-typescale-label-md-size) + var(--nf-calendar-count-gap));
   color: var(--nf-color-primary-fill);
-  font-size: var(--nf-calendar-count-size); line-height: 1;
+  font-size: min(var(--nf-calendar-count-size), 50cqi - 0.2 * var(--nf-typescale-label-md-size) - var(--nf-calendar-count-gap) - 1px);
+  line-height: 1;
   font-weight: var(--nf-font-weight-bold);
 }
 .nf-calendar__day[data-selected] .nf-calendar__count { color: inherit; }

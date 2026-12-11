@@ -77,6 +77,8 @@ export function DepthGauge({ items, label = '深さ', floating = true, className
       aria-label={label}
       data-floating={floating || undefined}
       data-away={(floating && pos.away) || undefined}
+      // off the page's grid by design: a floating gauge at the screen edge, its marks and depths aligned at their end (THEME_STRUCTURE.md 整列)
+      data-nf-offgrid=""
     >
       {/* the depth now: shown, not read (the current link carries aria-current) */}
       <p className="nf-depth-gauge__now" aria-hidden="true">
