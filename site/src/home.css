@@ -7,10 +7,11 @@
  * 要旨の行の幅 34em。層の帯の光 (6 − n) × 4%・地面 n × 8%。層の見本：Effect の片の粒（半径 1・0.8px、
  * 間隔 9 × 7・13 × 11px）と mask の 35%、Icons の見本の不透明度 0.5。題・リード・注とヘッダーのロゴの行頭の字の左の余白の打ち消し
  * （「自」0.163em・「D」「R」0.114em・「溶」0.038em・ロゴの「N」0.083em。Montserrat / Noto Sans JP の墨を測った値）。
- * 層のラベルの頭の字も同じ（「P」「I」「E」「D」0.094em・「C」「G」0.044em・「S」0.035em。「T」「A」は 0.1px 以下で打ち消さない）。
+ * 層の名前の頭の字も同じ（regular：「P」「I」「E」「D」0.114em・「C」「G」0.052em・「S」0.047em。「T」「A」は 0.2px 以下で打ち消さない）。
+ * 文言（題・リード・注・ロゴ・層のラベル）を変えたら、`node scripts/measure-home-ink.mjs` で字の打ち消しを測り直す。
  * 層の見本を隠す幅 14em（文字が大きいとき。100% の最小 15.6em と、重なる最大 13.4em の間）。
- * Demos の見本を3枚にする幅 16.9em（Ocean 320 の 17em と、Mist 1280 の 16.8em の間）。層の間と見本の上限 = control-s の 2/3・10/9・2/9。
- * 1024 以上で層の行を2段に戻す幅 36em（4列が崩れた最大 29.4em と、100% の最小 47.6em の間）
+ * 層の名前（SP）：いちばん長い名前 Components の幅 7em が列に入る大きさ（headline まで、body-md 以上）。
+ * Demos の見本を3枚にする幅 16.9em（Ocean 320 の 17em と、Mist 1280 の 16.8em の間）。層の間と見本の上限 = control-s の 2/3・10/9・2/9
  */
 .home {
   --home-title-size: var(--nf-typescale-display-md-size);
@@ -137,10 +138,10 @@
 .home-scene__text .home-scene__status { text-indent: 0; }
 /*
  * the lead and the note break only between phrases (<wbr> in Home.tsx, spaces, after punctuation).
- * The body text of the page (the lead, the note, the descriptions of the layers) in proportional kana and middle dots
+ * The body text of the page (the lead, the note) in proportional kana and middle dots
  */
 .home-scene__text .home-scene__lead, .home-scene__text .home-scene__note { word-break: keep-all; overflow-wrap: anywhere; }
-.home-scene__lead, .home-scene__note, .home-layer__description { font-feature-settings: "palt"; }
+.home-scene__lead, .home-scene__note { font-feature-settings: "palt"; }
 .home-scene__actions {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-2xs) var(--nf-space-s);
   margin-top: var(--nf-space-xs);
@@ -183,7 +184,7 @@
 
 /* ---------- layers ---------- */
 /*
- * Lines of the section: the left = the container's inner edge (the line, the heading, the labels, the descriptions,
+ * Lines of the section: the left = the container's inner edge (the line, the heading, the names,
  * the dashed rules below); the right = the inner edge on the other side (the arrows). A thin line from under the thesis
  * comes down on the left line, and the heading starts under it on the same line.
  */
@@ -227,31 +228,31 @@
 }
 .home-layer__inner { display: grid; gap: 0 var(--home-gap); }
 /*
- * Up to 1023: the label row (the frame: control-s high) holds the label, the sample and the arrow, centred on it (the
- * label and the arrow are one size: one baseline); the description below, to the right line, on one line.
- * The frame takes the space above the label: the padding above is one step smaller than below.
+ * One line per row: the name, the sample and the arrow, in the middle of the row. The name is the row's lead (the brand's type,
+ * as the thesis: headline, regular, wide); the sample (decorative, in the frame: control-s high) and the arrow stay small and quiet.
+ * Columns: the name | the sample (up to 1023: as wide as it is; from 1024: --home-sample-w, to the right line) | the arrow
  */
 .home-layer__link {
   --home-frame: var(--nf-size-control-s);
-  /* the sample gives way to the label when the row is narrow for its text (large text): @container below */
+  /* the sample gives way to the name when the row is narrow for its text (large text): @container below */
   container-type: inline-size;
   /* the frame row: taller only when its text is (large text) */
-  display: grid; grid-template-columns: minmax(0, 1fr) auto var(--home-arrow-w); grid-template-rows: minmax(var(--home-frame), auto) auto; align-items: center;
-  gap: var(--nf-space-4xs) var(--home-gap);
-  padding-block: var(--nf-space-3xs) var(--nf-space-2xs);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto var(--home-arrow-w); grid-template-rows: minmax(var(--home-frame), auto); align-items: center;
+  gap: 0 var(--home-gap);
+  padding-block: var(--nf-space-xs);
   color: inherit; text-decoration: none;
 }
-.home-layer__label { grid-column: 1; grid-row: 1; font-weight: var(--nf-font-weight-semibold); }
-/* the first letter's ink on the left line (the bearing taken back, per letter: see the header comment) */
-.home-layer__label:is([data-initial='P'], [data-initial='I'], [data-initial='E'], [data-initial='D']) { margin-inline-start: -0.094em; }
-.home-layer__label:is([data-initial='C'], [data-initial='G']) { margin-inline-start: -0.044em; }
-.home-layer__label[data-initial='S'] { margin-inline-start: -0.035em; }
-.home-layer__description {
-  grid-column: 1 / -1; grid-row: 2;
-  color: var(--site-muted); font-size: var(--nf-typescale-body-sm-size);
-  /* large text: break between phrases (部品, 連携 stay whole) and never leave one character on the last line */
-  word-break: auto-phrase; text-wrap: pretty;
+.home-layer__label {
+  grid-column: 1; grid-row: 1;
+  font-size: var(--nf-typescale-headline-size); font-weight: var(--nf-font-weight-regular);
+  line-height: var(--nf-typescale-headline-line-height); letter-spacing: var(--nf-letter-spacing-wide);
 }
+/* a row without a sample (Guidelines, Playground): the name takes the sample's column too */
+.home-layer__link:not(:has(> .home-layer__sample)) .home-layer__label { grid-column: 1 / 3; }
+/* the first letter's ink on the left line (the bearing taken back, per letter: see the header comment) */
+.home-layer__label:is([data-initial='P'], [data-initial='I'], [data-initial='E'], [data-initial='D']) { margin-inline-start: -0.114em; }
+.home-layer__label:is([data-initial='C'], [data-initial='G']) { margin-inline-start: -0.052em; }
+.home-layer__label[data-initial='S'] { margin-inline-start: -0.047em; }
 .home-layer__sample {
   /* sizes from the page (the theme swatches inside take another theme's spacing) */
   --home-chip: var(--home-gap);
@@ -274,23 +275,9 @@
   .home-layer__link:hover .home-layer__arrow { color: var(--site-accent); }
   .home-layer__link:hover .home-layer__arrow { translate: var(--nf-motion-surface-distance) 0; }
 }
-/*
- * From 1024: one row (the frame) in four columns. The label, the description and the arrow on one baseline: the label
- * and the arrow sit in the middle of the frame (padding above = (frame − 1lh) / 2), the description on their baseline;
- * the sample fills the frame (its centre = the label's). Below 1024 the four columns do not hold the longest label
- * (Playground + Beta) and description (Style) on one line (Ocean at 768: 440px for 396px)
- */
+/* from 1024: the samples in one column of their own on the right line */
 @media (min-width: 1024px) {
-  .home-layer__link {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) var(--home-sample-w) var(--home-arrow-w);
-    /* the frame; taller only when the text is (large text): the row grows instead of running into the next */
-    grid-template-rows: minmax(var(--home-frame), auto);
-    padding-block: var(--nf-space-xs);
-  }
-  .home-layer__label, .home-layer__arrow { align-self: baseline; padding-block-start: calc((var(--home-frame) - 1lh) / 2); }
-  .home-layer__description { grid-column: 2; grid-row: 1; align-self: baseline; }
-  .home-layer__sample { grid-column: 3; grid-row: 1; align-self: start; }
-  .home-layer__arrow { grid-column: 4; grid-row: 1; }
+  .home-layer__link { grid-template-columns: minmax(0, 1fr) var(--home-sample-w) var(--home-arrow-w); }
 }
 /* Demos / Assets up to 1279: one under the other, with the same rule between them as between the rows */
 .home-layer__inner > .home-layer__link + .home-layer__link {
@@ -308,59 +295,28 @@
   background-repeat: no-repeat; background-size: var(--site-no-rule-line) 100%;
 }
 /*
- * Demos / Assets from 1280: two columns in one band on the same lines (Demos = the label column, Assets = from the
- * description column); the label row (frame) above, the description below; the same padding as the rows above
+ * Demos / Assets from 1280: two halves in one band (Demos = the first column of the rows' grid, Assets = from the line of the
+ * header's section links), each with its own name, sample and arrow; a rule down the middle of the gap
  */
 @media (min-width: 1280px) {
   .home-layer__inner:has(> :nth-child(2)) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) var(--home-sample-w) var(--home-arrow-w); }
   .home-layer__inner:has(> :nth-child(2)) > :nth-child(2) { grid-column: 2 / 5; }
-  .home-layer__inner:has(> :nth-child(2)) .home-layer__link {
-    /* the label's row: taller only with large text (it would run into the description below) */
-    grid-template-columns: minmax(0, 1fr) auto var(--home-arrow-w); grid-template-rows: minmax(var(--home-frame), auto) auto;
-    /* the two halves share the band's height: the room left over goes below the description, not between the rows */
-    align-content: start;
-    padding-block: var(--nf-space-xs);
-  }
+  .home-layer__inner:has(> :nth-child(2)) .home-layer__link { grid-template-columns: minmax(0, 1fr) auto var(--home-arrow-w); }
   .home-layer__inner > .home-layer__link + .home-layer__link { margin: 0; padding-inline: 0; border-top: 0; background-image: none; }
-  .home-layer__inner:has(> :nth-child(2)) .home-layer__description { grid-column: 1 / -1; grid-row: 2; }
-  .home-layer__inner:has(> :nth-child(2)) .home-layer__sample { grid-column: 2; grid-row: 1; }
-  .home-layer__inner:has(> :nth-child(2)) .home-layer__arrow { grid-column: 3; grid-row: 1; }
-  /* a rule down the middle of the gap between Demos and Assets (Demos → Assets read as one): Assets stays on the line */
   .home-layer__inner:has(> :nth-child(2)) > :nth-child(2) { position: relative; }
   .home-layer__inner:has(> :nth-child(2)) > :nth-child(2)::before {
     content: ''; position: absolute; inset-block: 0; inset-inline-start: calc(-1 * var(--home-gap) / 2);
     border-inline-start: var(--nf-size-line-rule) solid color-mix(in srgb, var(--site-border) 70%, transparent);
   }
 }
-
-/* from 1024, large text (175%, 200%): a one-row link too narrow for its four columns goes back to the two lines below
-   1024 (label | sample | arrow, then the description); 36em: between the widest row that breaks and the narrowest at 100%
-   (the header's values). Up to 1279 Demos / Assets are rows like the
-   others (one under the other; Assets' negative margin is given back as padding: the same content box); from 1280 the
-   two halves have their own two lines */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  @container (max-width: 36em) {
-    :is(.home-layer__inner, .home-apart) .home-layer__link .home-layer__label { grid-column: 1 / 3; }
-    :is(.home-layer__inner, .home-apart) .home-layer__link .home-layer__description { grid-column: 1 / -1; grid-row: 2; }
-  }
-}
-@media (min-width: 1280px) {
-  @container (max-width: 36em) {
-    :is(.home-layer__inner:not(:has(> :nth-child(2))), .home-apart) .home-layer__link .home-layer__label { grid-column: 1 / 3; }
-    :is(.home-layer__inner:not(:has(> :nth-child(2))), .home-apart) .home-layer__link .home-layer__description { grid-column: 1 / -1; grid-row: 2; }
-  }
-}
-/* a row narrower than 16.9em: three Demos tiles, so the fourth never meets the label */
+/* a row narrower than 16.9em: three Demos tiles, so the fourth never meets the name */
 @container (max-width: 16.9em) {
   .home-layer__sample > .home-sample__sky:nth-child(n + 4) { display: none; }
 }
-/* large text on a narrow row (SP, the Demos half from 1280): the label needs the row; the sample (decorative) goes. Not at 100% text */
+/* large text on a narrow row (SP, the Demos half from 1280): the name needs the row; the sample (decorative) goes. Not at 100% text */
 @container (max-width: 14em) {
   :is(.home-layer__inner, .home-apart) .home-layer__link .home-layer__sample { display: none; }
-  /* the label takes the whole first line (Playground + Beta); the arrow goes to the end of the description's line */
-  :is(.home-layer__inner, .home-apart) .home-layer__link .home-layer__label { grid-column: 1 / -1; }
-  :is(.home-layer__inner, .home-apart) .home-layer__link .home-layer__description { grid-column: 1 / -2; }
-  :is(.home-layer__inner, .home-apart) .home-layer__link .home-layer__arrow { grid-column: -2; grid-row: 2; align-self: baseline; padding-block-start: 0; }
+  :is(.home-layer__inner, .home-apart) .home-layer__link .home-layer__label { grid-column: 1 / -2; }
 }
 
 /* ---------- samples (decorative) ---------- */
@@ -372,6 +328,8 @@
   /* a control-s square; with large text (200%) it widens instead of letting "Aa" out, and keeps the frame's height */
   display: inline-grid; place-items: center;
   min-inline-size: var(--nf-size-control-s); block-size: var(--nf-size-control-s); padding-inline: var(--nf-space-4xs);
+  /* the line no taller than the square (large text: the ink stays inside it); at 100% the row's own line height */
+  line-height: min(calc(var(--nf-typescale-body-md-line-height) * 1em), var(--nf-size-control-s));
   border-radius: var(--nf-shape-corner-s);
   font-size: var(--nf-typescale-label-md-size); font-weight: var(--nf-font-weight-semibold);
   background: var(--nf-color-primary-fill); color: var(--nf-color-primary-on-fill);
@@ -433,20 +391,22 @@
 .home-apart li + li { border-top: var(--nf-size-line-rule) dashed var(--site-border); padding-top: calc(1px - var(--nf-size-line-rule)); }
 /* the Beta badge stays in the label column */
 .home-layer__label { min-width: 0; }
-.home-layer__label .site-sections__beta { white-space: nowrap; }
+.home-layer__label .site-sections__beta { white-space: nowrap; margin-inline-start: var(--nf-space-3xs); letter-spacing: normal; vertical-align: middle; }
 
 /*
- * SP: room between the rows (one step more above and below than tablet; the label row and its description one step apart),
- * and one sample column: every sample starts on one line (--home-sample-sp-w = control-s × 8/3 = 96px) and fills it —
+ * SP: room between the rows, and one sample column: every sample starts on one line (--home-sample-sp-w = control-s × 8/3 = 96px) and fills it —
  * the Effect takes its width, Aa and the Button keep theirs (so they stay apart), the marks (icons, chips, tiles) spread across it.
- * The room stops at Base's (control-s × 1/3, 2/3, 8/9 = 12, 24, 32px): a wide Theme (Mist) keeps Base's density
+ * The room stops at Base's (control-s × 2/3 = 24px): a wide Theme (Mist) keeps Base's density
  */
 @media (max-width: 767px) {
   .home-layer__link {
     --home-sample-sp-w: calc(var(--nf-size-control-s) * 8 / 3);
     grid-template-columns: minmax(0, 1fr) var(--home-sample-sp-w) var(--home-arrow-w);
-    row-gap: min(var(--nf-space-3xs), calc(var(--nf-size-control-s) / 3));
-    padding-block: min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 2 / 3)) min(var(--nf-space-s), calc(var(--nf-size-control-s) * 8 / 9));
+    padding-block: min(var(--nf-space-xs), calc(var(--nf-size-control-s) * 2 / 3));
+  }
+  /* the longest name (Components, 7em with its spacing) fits its column down to 320; never under the body text (large text keeps growing) */
+  .home-layer__label {
+    font-size: max(var(--nf-typescale-body-md-size), min(var(--nf-typescale-headline-size), calc((100cqi - var(--home-sample-sp-w) - var(--home-arrow-w) - 2 * var(--home-gap)) / 7)));
   }
   .home-layer__sample { justify-content: flex-start; width: var(--home-sample-sp-w); }
   .home-layer__sample:has(> .home-sample__chip, > .home-sample__sky) { justify-content: space-between; }

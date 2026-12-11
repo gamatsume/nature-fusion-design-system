@@ -14,18 +14,17 @@ import './home.css';
 interface Entry {
   to: string;
   label: string;
-  description: string;
   beta?: boolean;
 }
 
 const extra: Record<string, Entry> = {
-  demos: { to: '/demos', label: 'Demos', description: 'サイトの見本' },
-  playground: { to: '/playground', label: 'Playground', description: 'Effect の実験室', beta: true },
+  demos: { to: '/demos', label: 'Demos' },
+  playground: { to: '/playground', label: 'Playground', beta: true },
 };
 
 const entry = (key: string): Entry => {
   const s = sections.find((x) => x.id === key);
-  return s ? { to: sectionHome(s), label: s.label, description: s.description } : extra[key];
+  return s ? { to: sectionHome(s), label: s.label } : extra[key];
 };
 
 /** The layers, from the top: principles → Style → icons → Effects → Components → Themes → Demos / Assets. */
@@ -79,7 +78,7 @@ const samples: Record<string, ReactNode> = {
 };
 
 function LayerLink({ id }: { id: string }) {
-  const { to, label, description, beta } = entry(id);
+  const { to, label, beta } = entry(id);
   const sample = samples[id];
   return (
     <Link to={to} className="home-layer__link">
@@ -88,7 +87,6 @@ function LayerLink({ id }: { id: string }) {
         {label}
         {beta && <span className="site-sections__beta">Beta</span>}
       </span>
-      <span className="home-layer__description">{description}</span>
       {sample && (
         <span className="home-layer__sample" aria-hidden="true">
           {sample}

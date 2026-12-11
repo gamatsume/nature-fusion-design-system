@@ -13,11 +13,12 @@
  *   - 点の模様のタイル：241・467・293・409・197・157px
  *   - 霧の中の石（Mist）：幅 24cqmin（SP 30cqmin）・縦横比 1.7、影 = 石の幅の 1.15 倍・高さ 4cqmin・blur 6px、位置 left 64%・top 52%（SP left 60%・top 12%）。Theme ページのカードでは 幅 48cqmin・影の高さ 7cqmin、位置 left min(58%, 92% − 48cqmin)・top 30%
  *   - 石の濃淡（Mist）：color-mix の混合率（芯 30%・縁 62%）
- *   - Theme のページのカードの高さ 320px、航跡（Ocean）の縁の線を消す clip-path: inset(2px)
+ *   - Theme のページのカードの高さ 320px（SP 200px）、航跡（Ocean）の縁の線を消す clip-path: inset(2px)
  *   - 濃淡：color-mix の混合率（下地 4%、光の芯 16%・航跡 20%、苔の粒 70・50%、葉先 18%、雫 30・40%、霧の帯 30%）
  *   - 写真の層（Ocean：H-03）
- *     - mask の位置：全面 #000 68% → 透明 96%、上の帯（タブレット・SP）#000 55% → 透明
- *     - スクリム（--nf-color-scene-sky の混合率と止まりの位置）：PC・横長 横 94%（0%）→ 78%（max(50%, 720px)：文字の列の幅）→ 透明（max(74%, 960px)）、カード 下だけ 透明 55% → 50%
+ *     - mask の位置：全面 #000 68% → 透明 96%、上の帯（タブレット・SP）#000 45% → 透明
+ *     - スクリム（--nf-color-scene-sky の混合率と止まりの位置）：PC 横 94%（0%）→ 78%（max(50%, 720px)：文字の列の幅）→ 透明（max(74%, 960px)）、
+ *       1024 以下の横長 94%（0%）→ 78%（50%）→ 透明（85%）、カード 下だけ 透明 55% → 50%
  *     - 上の帯（縦長のときだけ）の高さ：タブレット 54cqw・SP 64cqw（写真の比率に合わせる）。home.css の文字の上の余白も同じ値（vw）
  *     - object-position：PC・カード 72% 38%、上の帯 60% 70%（出典：写真の方針 §1）
  */
@@ -36,8 +37,11 @@
 [data-scene='moss'] { --scene-near-blur: 10px; }
 
 .theme-scene { position: absolute; inset: 0; overflow: hidden; container-type: size; }
-/* Theme pages: a still card */
-.theme-scene-card { position: relative; height: 320px; margin-block: var(--nf-space-s); border-radius: var(--nf-shape-corner-l); overflow: hidden; border: 1px solid var(--nf-color-outline-variant); }
+/* Theme pages: a still card and one line on what it shows; SP: a lower card, so the page's title comes first */
+.theme-scene-figure { margin: var(--nf-space-s) 0; }
+.theme-scene-figure__caption { margin-top: var(--nf-space-3xs); color: var(--site-muted); font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height); }
+.theme-scene-card { position: relative; height: 320px; border-radius: var(--nf-shape-corner-l); overflow: hidden; border: 1px solid var(--nf-color-outline-variant); }
+@media (max-width: 767px) { .theme-scene-card { height: 200px; } }
 .theme-scene-card .theme-scene { --scene-ground: color-mix(in oklab, var(--nf-color-surface-container-low-fill), var(--nf-color-scene-light) 4%); }
 .theme-scene__sky, .theme-scene__shade, .theme-scene__light { position: absolute; inset: 0; }
 .theme-scene__subject, .theme-scene__motes { position: absolute; }
@@ -51,11 +55,17 @@
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(90deg, color-mix(in oklab, var(--nf-color-scene-sky) 94%, transparent) 0%, color-mix(in oklab, var(--nf-color-scene-sky) 78%, transparent) max(50%, 720px), transparent max(74%, 960px));
 }
+/* 1024 or narrower, landscape (900 × 700, 1024 × 768, 812 × 375): the scrim clears from the middle, so the whale shows on the right half; the text keeps AA */
+@container (max-width: 1024px) and (orientation: landscape) {
+  .theme-scene__photo::after {
+    background: linear-gradient(90deg, color-mix(in oklab, var(--nf-color-scene-sky) 94%, transparent) 0%, color-mix(in oklab, var(--nf-color-scene-sky) 78%, transparent) 50%, transparent 85%);
+  }
+}
 @container (max-width: 1023px) and (orientation: portrait) {
   /* tablet and SP, portrait (landscape keeps the PC form): the text runs nearly full width, over the whale; the photo becomes a band at the top (the whole whale in it)
      and the text sits below it, on the dark water (home.css keeps the text below the band). No scrim.
      Height in cqw: the band keeps the photo's own ratio on any screen height */
-  .theme-scene__photo { inset: 0 0 auto; height: 54cqw; mask-image: linear-gradient(#000 55%, transparent); }
+  .theme-scene__photo { inset: 0 0 auto; height: 54cqw; mask-image: linear-gradient(#000 45%, transparent); }
   .theme-scene__photo img { object-position: 60% 70%; }
   .theme-scene__photo::after { content: none; }
 }
