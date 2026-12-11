@@ -1133,6 +1133,11 @@ export const tokens = {
     "width-s": "400px",
     "width-l": "800px"
   },
+  "footer": {
+    "scene-min": "0.36",
+    "scene-max": "0.54",
+    "scene-compact": "0.96"
+  },
   "header": {
     "height": "64px",
     "drawer-edge": "48px",
@@ -2893,6 +2898,11 @@ export const vars = {
     "edge": "var(--nf-dialog-edge)",
     "width-s": "var(--nf-dialog-width-s)",
     "width-l": "var(--nf-dialog-width-l)"
+  },
+  "footer": {
+    "scene-min": "var(--nf-footer-scene-min)",
+    "scene-max": "var(--nf-footer-scene-max)",
+    "scene-compact": "var(--nf-footer-scene-compact)"
   },
   "header": {
     "height": "var(--nf-header-height)",

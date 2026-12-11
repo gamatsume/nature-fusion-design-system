@@ -525,6 +525,9 @@
   --nf-dialog-edge: var(--nf-ref-dimension-32);
   --nf-dialog-width-s: var(--nf-ref-dimension-400);
   --nf-dialog-width-l: var(--nf-ref-dimension-800);
+  --nf-footer-scene-min: 0.36;
+  --nf-footer-scene-max: 0.54;
+  --nf-footer-scene-compact: 0.96;
   --nf-header-height: var(--nf-ref-dimension-64);
   --nf-header-drawer-edge: var(--nf-ref-dimension-48);
   --nf-header-menu-button-min-width: 7.75em;

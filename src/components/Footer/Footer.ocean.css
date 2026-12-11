@@ -88,18 +88,15 @@
 .nf-footer-ocean[data-layout='stage'] {
   overflow: clip;
   container-type: inline-size;
-  /* the scene's height as shares of the band's content width: from 768px least 2.4 and most 3.6 × the size of the scene's
-     words at full width (Into the deep: 0.149 of the width); below 768px a fixed share. Unitless shares, so not in tokens/component */
-  --_scene-min: 0.36;
-  --_scene-max: 0.54;
-  --_scene-compact: 0.96;
+  /* the scene's height as shares of the band's content width (tokens/component/footer.json): from 768px between
+     footer-scene-min and -max (2.4 and 3.6 × the scene's words at full width); below 768px footer-scene-compact */
   --nf-footer-band: calc(var(--nf-space-4xl) * 2);
   --nf-footer-content: min(100cqi - var(--nf-grid-margin) * 2, var(--nf-grid-max-width));
   /* from 768px: scene + band = one screen when the page ends, bounded by shares of the content width */
   --nf-footer-scene-height: clamp(
-    calc(var(--nf-footer-content) * var(--_scene-min)),
+    calc(var(--nf-footer-content) * var(--nf-footer-scene-min)),
     calc(100svh - var(--nf-footer-band) - var(--nf-space-m)),
-    calc(var(--nf-footer-content) * var(--_scene-max))
+    calc(var(--nf-footer-content) * var(--nf-footer-scene-max))
   );
   /* the water without the Effect (or until it draws): deep navy at the top, near black below (DeepWater's fallback) */
   background: linear-gradient(
@@ -109,7 +106,7 @@
   );
 }
 @media (max-width: 767px) {
-  .nf-footer-ocean[data-layout='stage'] { --nf-footer-scene-height: calc(var(--nf-footer-content) * var(--_scene-compact)); }
+  .nf-footer-ocean[data-layout='stage'] { --nf-footer-scene-height: calc(var(--nf-footer-content) * var(--nf-footer-scene-compact)); }
   /* the last row sits low in the water: the scrim sinks the light motes behind it (label-sm 4.5:1 on every pixel) */
   .nf-footer-ocean[data-layout='stage']::after {
     content: ''; position: absolute; z-index: 1; inset-inline: 0; bottom: 0;

@@ -1,0 +1,18 @@
+{
+  "$description": "Footer (ocean, layout=\"stage\"): the scene's height as shares of the band's content width (unitless).",
+  "footer": {
+    "$type": "number",
+    "scene-min": {
+      "$value": "0.36",
+      "$description": "From 768px: least scene height = content width × this (2.4 × the scene's words at full width: Into the deep is 0.149 of the width)."
+    },
+    "scene-max": {
+      "$value": "0.54",
+      "$description": "From 768px: most scene height = content width × this (3.6 × the scene's words). Between the two, scene + band = one screen."
+    },
+    "scene-compact": {
+      "$value": "0.96",
+      "$description": "Below 768px: scene height = content width × this (two lines of words)."
+    }
+  }
+}
