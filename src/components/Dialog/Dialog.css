@@ -56,12 +56,13 @@
   padding: var(--nf-space-component-xs) var(--nf-space-component-xl);
 }
 .nf-dialog__description,
-.nf-dialog__body:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }
 .nf-dialog__body {
   margin-top: var(--nf-space-component-m);
   font-size: var(--nf-typescale-body-md-size);
   line-height: var(--nf-typescale-body-md-line-height);
 }
+/* the body scrolls: a focusable region (Dialog.tsx) */
+.nf-dialog__body:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: -2px; }
 .nf-dialog__description { margin-bottom: 0; color: var(--nf-color-on-surface-variant); }
 .nf-dialog__footer {
   display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--nf-space-component-s);

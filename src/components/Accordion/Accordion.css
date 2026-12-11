@@ -18,7 +18,7 @@
   margin-inline: calc(-1 * var(--nf-space-component-s));
   display: flex; align-items: center; justify-content: space-between; gap: var(--nf-space-component-l);
   padding: var(--nf-space-component-l) var(--nf-space-component-s);
-  border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
+  border: 0; border-radius: var(--nf-shape-corner-s); background: none; color: inherit; text-align: left; cursor: pointer;
   font: inherit;
   font-size: var(--nf-typescale-label-lg-size);
   line-height: var(--nf-typescale-label-lg-line-height);
