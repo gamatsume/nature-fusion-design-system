@@ -347,3 +347,36 @@ koon の見た目が変わる変更はない。
 - Effect `DeepWater` を `Shinkai`（深海）に改名した。`DeepWater`・`DeepWaterProps`・`DeepWaterPattern`・`.nf-deep-water` は非推奨の別名として残る。既定の `pattern` は `deep` から `melt` に変わった。koon は使っていない
 - `effectColorRoles` に `secondary-container`・`surface-container-low` を足した。追加だけ
 - サイトのヘッダーの検索ボタンの面（サイトだけの変更）
+
+## 18. dist ce4572a → 18db1a8 の DOM（構造）の変更（2026-12-12）
+
+15〜17 節は CSS の値の変更だけを書いた。CSS の差分では見えない DOM の変更をここに分けて書く（koon の指摘）。koon が使う部品を先に置く。
+
+### koon が使う部品
+
+| # | 部品 | 前 → 後 | koon への影響 | 元のコミット |
+|---|---|---|---|---|
+| 1 | Pager（`resetLabel` を渡したとき） | 子の順 `‹ → 選ぶ → › → 最新へ → extra` から `最新へ → ‹ → 選ぶ → › → extra` に（`.nf-pager__reset` を ‹ の前へ。› が行の終わりに来る）。タッチの余白も `margin-inline-start` → `margin-inline-end` | 見た目が変わる。koon は3か所すべてで `resetLabel` を渡している。Tab の順も変わる | b0e3815 |
+| 2 | Badge | 子を `<span class="nf-badge__text" title="…">` で包んだ（`children` が文字か数のときは `title` に同じ文字）。15 節 4 の inline-grid と組み合わせて、長い文字は省略記号で切れる | 1行に収まる文字なら見た目は同じ。koon の CSS で `.nf-badge` の直下の文字を前提にした指定があれば `.nf-badge__text` に移す。koon は2か所で使う | b86441a |
+| 3 | Tag | `.nf-tag__label`・`.nf-tag__value` に `title` を足した（文字か数のとき） | DOM の要素は増えない | b86441a |
+| 4 | BarChart | `.nf-bar-chart__row-label` に `title` を足した | DOM の要素は増えない | b86441a |
+| 5 | TextField・Textarea・Select・Checkbox のエラー | `.nf-field__error` の先頭に `ErrorIcon`（`.nf-field__error-icon`、16px）を足した | エラーを出す画面で文字の前にアイコンが付く | — |
+| 6 | Dialog | 題に `id` を付けた。本文がスクロールするときだけ `.nf-dialog__body` に `tabIndex=0`・`role="region"`・`aria-labelledby`（題）を付ける | スクロールしない本文では変わらない | — |
+| 7 | Calendar | `legend` を渡したときだけ、表の後に `<ul class="nf-calendar__legend">` を出す | 渡さなければ変わらない | — |
+| 8 | DashboardGrid（並べ替えの最中） | 各項目に `data-lane` を付ける（15 節 5 の帯の位置を決める） | 並べ替えの最中だけ | 6e4eff8 |
+
+### koon が使っていない部品
+
+- SectionHeading：眉・題・リードを `<div class="nf-section-heading__text">` で包んだ
+- Header・Footer：`variant="moss"` を足し、Moss の既定にした（構造が別の作り）
+- Sheet：題が3行で切れたら `title` に全文
+- Alert ほかの色のアイコン：`data-tone-icon` を足した
+
+### 値の変更（15 節に入っていなかったもの）
+
+- `--nf-calendar-dot-size`：4px（ref-dimension-4）→ 5px。koon は未使用で影響なし（koon の確認）
+- `--nf-header-menu-button-min-width` 8.5em → 7.75em は 15 節 6
+
+koon の側の作業：1 は入れたあとに3か所の Pager の並びと Tab の順を確かめる。2 は koon の CSS に `.nf-badge` の中の文字を指す指定がないかを確かめる。
+
+これからの連絡では、CSS の値の変更と DOM の変更を分けて書く。
