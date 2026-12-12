@@ -97,6 +97,17 @@ export const plainCode = `
 />
 `;
 
+export const bothCode = `
+<Header
+  menu="both"
+  menuButton="icon"
+  menuButtonVariant="plain"
+  menuIcon="horizon"
+  logo={<a href="/">Whale Song</a>}
+  navigation={<Navigation items={…} />}
+/>
+`;
+
 export const navIconCode = `
 const row = {
   display: 'inline-flex',
@@ -198,6 +209,7 @@ Ocean で `variant="standard"` = Base の作り。
 |---|---|---|
 | `responsive` | pc：バー（1行に入らなければドロワー）、pc 未満：右端のドロワー | 項目が5個まで |
 | `always` | 全幅でメニューボタン → 全画面のメニュー | 項目が6個以上のとき・ナビより情景を見せるとき |
+| `both` | `responsive` と同じ。加えて、pc でもナビの横にメニューボタン → pc 未満と同じドロワー | 主な行き先はバーに見せ、ドロワーにも入口を置きたいとき |
 
 <Preview flush code={alwaysCode} theme="ocean">
   <Header
@@ -247,6 +259,31 @@ Ocean で `variant="standard"` = Base の作り。
   <SampleHero />
 </Preview>
 
+#### アイコン
+
+| `menuIcon` | メニューボタン | 閉じるボタン |
+|---|---|---|
+| `lines` | 3本線（MenuIcon。既定） | CloseIcon |
+| `horizon` | 細く長い2本線。下の線は短く右に寄せる。hover・フォーカスで上下の長さが入れ替わる（`--nf-motion-swell-*`） | 同じ細さの線の × |
+
+- `horizon` の大きさ：幅 = `--nf-size-icon-l` の 2.5 倍（60px）、高さ = 半分（12px）、線の太さ = `--nf-size-line-rule`。
+- `icon` と組むと、ボタンの幅 = 線の幅 + 左右 12px（正方形のアイコンボタンと同じ内側の余白）。`plain` では線の端が内容の端にそろう。
+- reduced motion：長さは動きなしで入れ替わる。
+- `ocean`・`moss` では使わない。
+
+<Preview flush code={bothCode}>
+  <Header
+    variant="standard"
+    menu="both"
+    menuButton="icon"
+    menuButtonVariant="plain"
+    menuIcon="horizon"
+    logo={<a href="#ws-top">Whale Song</a>}
+    navigation={<Navigation items={navItems} aria-label="メイン（水平線の見本）" />}
+  />
+  <SampleHero />
+</Preview>
+
 #### 線と塗り
 
 | `menuButtonVariant` | 見た目 | hover・押したとき |
@@ -291,6 +328,7 @@ Ocean で `variant="standard"` = Base の作り。
 |---|---|
 | SP・tablet（〜1023px） | メニューボタン → 右端のドロワー（Dialog） |
 | pc（1024px〜） | 横並び。ロゴ・ナビ・操作が1行に入らなければ、メニューボタン → ドロワー |
+| `menu="both"` | pc でもナビの横にメニューボタン → 右端のドロワー。画面が pc の幅に広がっても、開いたドロワーは閉じない |
 | `menu="always"` | 全画面のメニュー（Dialog）。閉じるボタン = 開いたときのメニューボタンと同じ位置・同じ最小幅（`--nf-header-menu-button-min-width`） |
 | 高さ | バー = `--nf-header-height`（64px）、リンク 48px、メニューボタン `--nf-size-menu-button`（48px。Moss 28px = actions の s のボタンと同じ。押せる範囲は 48 × 48px） |
 | 幅 | ヘッダーは親の幅に合わせる（ヘッダー全体が inline-size のコンテナ）。幅が 344px 未満の箱では、メニュー・閉じるボタンがアイコンだけになる（`mist` は画面の幅 768px 未満から） |
@@ -327,9 +365,10 @@ Ocean で `variant="standard"` = Base の作り。
 | `surface` | `'default' \| 'transparent' \| 'veil'` | `default` | バーの地（[地](#地)）。`standard`・`ocean` だけ |
 | `logo` | `ReactNode` | — | サイト名。トップページへのリンク |
 | `navigation` | `ReactElement<NavigationProps>` | — | `<Navigation>` |
-| `menu` | `'responsive' \| 'always'` | `responsive` | ナビの置き場所（[メニュー](#メニュー)）。`ocean` は常に全画面のメニュー。`moss` では使わない |
+| `menu` | `'responsive' \| 'always' \| 'both'` | `responsive` | ナビの置き場所（[メニュー](#メニュー)）。`ocean` は常に全画面のメニュー。`moss` では使わない |
 | `menuButton` | `'label' \| 'icon'` | `label` | メニュー・閉じるボタンの見た目（[メニューボタン](#メニューボタン)）。`moss` では使わない |
 | `menuButtonVariant` | `'outlined' \| 'plain' \| 'tonal'` | `outlined` | メニュー・閉じるボタンの線と塗り（[線と塗り](#線と塗り)）。`moss` では使わない |
+| `menuIcon` | `'lines' \| 'horizon'` | `lines` | メニュー・閉じるボタンのアイコン（[アイコン](#アイコン)）。`ocean`・`moss` では使わない |
 | `menuClassName` | `string` | — | ドロワー・全画面のメニューに付けるクラス（portal に出るので `className` は届かない）。`moss` では使わない |
 | `actions` | `ReactNode` | — | バーの右端（検索・言語）。`ocean` は出さない |
 | `drawerActions` | `ReactNode` | — | ドロワー・全画面のメニューの末尾。操作するとメニューが閉じる。`moss` では使わない |

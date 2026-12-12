@@ -21,6 +21,7 @@
 - Utakata：スクロールに合わせて、語がぼけた塊から結び、上へ溶けて消える一文（[Utakata](/components/utakata)）
   - `blur`・`drift`（既定 = トークン `--nf-utakata-blur` 0.18em・`--nf-utakata-drift` 0.25em）、`appear`・`vanish`（`false` = 消えない）・`stagger`
   - 動きを減らす設定・ページの動きを止める操作・JavaScript なし：くっきり表示のまま止まる
+- Header の `menu="both"`（pc でもナビの横にメニューボタン → ドロワー）と `menuIcon`（`lines`・`horizon` = 細く長い2本線。hover・フォーカスで上下の長さが入れ替わる）
 - Header の `menuButtonVariant`（`outlined`・`plain`・`tonal`）と `menuClassName`（ドロワー・全画面のメニューのクラス）。ボタンの文字の span にクラス `nf-header__menu-label` を付けた
 - Footer の `compactLayout`（`columns`・`stack`）・`density`（`default`・`airy`）・`wordmark`・`ambient`（`none`・`bubbles`）
 - `--nf-motion-ambient-duration`：ゆっくり繰り返す背景の動きの1周（Base 12s・Ocean 15s）

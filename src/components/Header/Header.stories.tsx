@@ -119,3 +119,8 @@ export const StandardMossActions: Story = {
   globals: { theme: 'moss', viewport: { value: 'sp' } },
 };
 export const StandardMossActionsIcon: Story = { args: { ...StandardMossActions.args, menuButton: 'icon' }, globals: StandardMossActions.globals };
+/** menu="both": the navigation in the bar from pc, and the menu button beside it at every width (the drawer, as below pc). */
+export const MenuBoth: Story = { args: { variant: 'standard', menu: 'both', menuButton: 'icon', menuButtonVariant: 'plain', menuIcon: 'horizon' } };
+export const MenuBothSP: Story = { ...MenuBoth, globals: { viewport: { value: 'sp' } } };
+/** menuIcon="horizon" with a label: the two lines, then the label. */
+export const MenuIconHorizonLabel: Story = { args: { variant: 'standard', menu: 'both', menuIcon: 'horizon' } };

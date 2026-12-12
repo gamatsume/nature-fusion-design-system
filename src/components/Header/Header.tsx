@@ -17,8 +17,11 @@ import { mistHeaderProps, useMistHeader } from './Header.mist';
 /** standard = surface bar. ocean = the water's surface: no surface, lower, over the page, hides while diving (Header.ocean.tsx). moss = one low row (logo, navigation, actions; no drawer or menu; Header.moss.tsx). mist = the logo and the menu button only, no line or ground; moves up on scrolling down (Header.mist.ts). */
 export type HeaderVariant = 'standard' | 'ocean' | 'moss' | 'mist';
 
-/** responsive = navigation in the bar from pc (in the drawer when logo + navigation + actions do not fit one line), in a drawer below pc. always = menu button at every width, full-screen menu. */
-export type HeaderMenu = 'responsive' | 'always';
+/** responsive = navigation in the bar from pc (in the drawer when logo + navigation + actions do not fit one line), in a drawer below pc. always = menu button at every width, full-screen menu. both = as responsive, plus the menu button at every width: from pc too, beside the navigation, it opens the same drawer. */
+export type HeaderMenu = 'responsive' | 'always' | 'both';
+
+/** The menu button's icon. lines = the three lines (MenuIcon). horizon = two long thin lines, the lower one shorter; on hover / focus they trade lengths. Its close button is a thin cross of the same line. */
+export type HeaderMenuIcon = 'lines' | 'horizon';
 
 /** label = icon + menuLabel. icon = the icon only (48 × 48px, corners from shape.menu-button, named by menuLabel / closeLabel). */
 export type HeaderMenuButton = 'label' | 'icon';
@@ -48,6 +51,8 @@ export interface HeaderProps {
   navigation?: ReactElement<NavigationProps>;
   /** Where the navigation goes. Default: responsive. ocean: ignored (always the full-screen menu). */
   menu?: HeaderMenu;
+  /** The menu button's icon (and the close button's). Default: lines. ocean, moss: ignored. */
+  menuIcon?: HeaderMenuIcon;
   /** Menu and close buttons: icon + label, or the icon only. Default: label. */
   menuButton?: HeaderMenuButton;
   /** Line and fill of the menu and close buttons. plain + icon: the icon lines up with the content edge. Default: outlined. */
@@ -87,6 +92,7 @@ function HeaderStandard({
   menu = 'responsive',
   menuButton = 'label',
   menuButtonVariant = 'outlined',
+  menuIcon = 'lines',
   actions,
   drawerActions,
   skipTo,
@@ -100,13 +106,17 @@ function HeaderStandard({
   const groundless = resolved === 'standard' && surface !== 'default';
   ({ menu, actions, drawerActions } = mistHeaderProps(resolved, { menu, actions, drawerActions, navigation }));
   const always = menu === 'always';
+  // both: the bar keeps the navigation from pc, and the menu button stays at every width (the drawer, as below pc)
+  const both = menu === 'both';
+  const horizon = menuIcon === 'horizon';
   const iconOnly = menuButton === 'icon';
   // icon only: the label becomes the accessible name
   const look = menuButtonVariant === 'outlined' ? undefined : menuButtonVariant;
   // no line around an icon-only button: drawn on the 24 grid, shown at size.icon-l (Header.css)
   const iconSize = iconOnly && look ? 24 : 20;
-  const menuButtonProps = { 'data-look': look, ...(iconOnly ? { 'data-icon': '', 'aria-label': menuLabel } : {}) };
-  const closeButtonProps = { 'data-look': look, ...(iconOnly ? { 'data-icon': '', 'aria-label': closeLabel } : {}) };
+  const glyph = horizon ? 'horizon' : undefined;
+  const menuButtonProps = { 'data-look': look, 'data-glyph': glyph, ...(iconOnly ? { 'data-icon': '', 'aria-label': menuLabel } : {}) };
+  const closeButtonProps = { 'data-look': look, 'data-glyph': glyph, ...(iconOnly ? { 'data-icon': '', 'aria-label': closeLabel } : {}) };
   const [open, setOpen] = useState(false);
   // the portal leaves a scoped theme (<NatureTheme scope="element">): carry its theme / mode over
   const { anchor, read, portalProps } = usePortalScope(open);
@@ -185,8 +195,9 @@ function HeaderStandard({
   }, [always, navigation, logo, actions]);
 
   // responsive: the drawer only exists below pc (or in a folded bar), so close it when the bar takes the navigation back.
+  // both: the drawer exists at every width, so it stays open
   useEffect(() => {
-    if (!open || always) return;
+    if (!open || always || both) return;
     const mq = window.matchMedia(PC_QUERY);
     const close = () => {
       if (!mq.matches || foldedRef.current) return;
@@ -197,7 +208,7 @@ function HeaderStandard({
     close();
     mq.addEventListener('change', close);
     return () => mq.removeEventListener('change', close);
-  }, [open, always, folded]);
+  }, [open, always, both, folded]);
 
   const placement = { placement: 'drawer' as const, onNavigate: () => setOpen(false) };
   // click (mouse, touch, Enter / Space on a button) on an action closes the menu
@@ -214,7 +225,7 @@ function HeaderStandard({
       data-variant={resolved}
       data-material={(material && !groundless) || undefined}
       data-surface={groundless ? surface : undefined}
-      data-menu={always ? 'always' : undefined}
+      data-menu={always ? 'always' : both ? 'both' : undefined}
       data-folded={folded || undefined}
     >
       {skipTo && (
@@ -233,7 +244,7 @@ function HeaderStandard({
         {navigation && (
           <Dialog.Root open={open} onOpenChange={onOpenChange}>
             <Dialog.Trigger ref={triggerRef} className="nf-header__menu-button" {...menuButtonProps}>
-              <MenuIcon size={iconSize} />
+              {horizon ? <HorizonGlyph /> : <MenuIcon size={iconSize} />}
               {!iconOnly && <span className="nf-header__menu-label">{menuLabel}</span>}
             </Dialog.Trigger>
             {anchor}
@@ -248,7 +259,7 @@ function HeaderStandard({
                       data-spot={spot ? '' : undefined}
                       style={spot ? ({ '--_spot-top': `${spot.top}px`, '--_spot-left': `${spot.left}px` } as CSSProperties) : undefined}
                     >
-                      <CloseIcon size={iconSize} />
+                      {horizon ? <HorizonGlyph close /> : <CloseIcon size={iconSize} />}
                       {!iconOnly && <span className="nf-header__menu-label">{closeLabel}</span>}
                     </Dialog.Close>
                   </div>
@@ -264,7 +275,7 @@ function HeaderStandard({
                     <div className="nf-header__drawer-head">
                       <Dialog.Title className="nf-header__drawer-title">{menuLabel}</Dialog.Title>
                       <Dialog.Close className="nf-header__close" {...closeButtonProps}>
-                        <CloseIcon size={iconSize} />
+                        {horizon ? <HorizonGlyph close /> : <CloseIcon size={iconSize} />}
                         {!iconOnly && <span className="nf-header__menu-label">{closeLabel}</span>}
                       </Dialog.Close>
                     </div>
@@ -278,5 +289,15 @@ function HeaderStandard({
         )}
       </div>
     </header>
+  );
+}
+
+/** menuIcon="horizon": two long thin lines (Header.css). close = a thin cross of the same line */
+function HorizonGlyph({ close }: { close?: boolean }) {
+  return (
+    <span className="nf-header__horizon" data-close={close ? '' : undefined} aria-hidden="true">
+      <span />
+      <span />
+    </span>
   );
 }
