@@ -275,6 +275,7 @@ uniform vec3 uHigh;   // light blue of the glow
 uniform vec3 uWhite;  // core of the light
 uniform vec3 uWarm;   // warm color of the glints
 uniform vec3 uPage;   // the page's ground (the top edge blends into it)
+uniform float uGlints; // 1 = the small lights round the source (balls, drops, discs); 0 = without them
 
 const float A = 2.0;                 // the frame's aspect (width / height)
 const vec2 SRC = vec2(0.515, 0.265); // the light source (place in the frame)
@@ -375,7 +376,7 @@ void main(){
   col += uDeep * 0.5 * band * (0.6 + 0.6 * fbm(vec2(g.x * 5.0 - t * 0.02, g.y * 9.0)));
 
   // --- glints: the melted balls and the ripple crests near the source join and part
-  float field = goo(g, t) + ridge * near * band * 1.3;
+  float field = goo(g, t) * uGlints + ridge * near * band * 1.3;
   float glint = smoothstep(0.55, 2.2, field);
   float sheen = min(field, 2.5) * 0.14;
 
@@ -419,6 +420,7 @@ void main(){
     float r = mix(0.004, 0.007, hash1(fi + 17.0));
     disc += smoothstep(r, r * 0.55, length(d)) * (0.5 + 0.5 * sin(t * 0.4 + fi * 7.0));
   }
+  disc *= uGlints;
 
   // --- motes: large blurred ones in front, small ones behind
   float m = bokeh(px, 90.0 * uDpr, 0.05, 2.0, 0.22, 3.0, 0.15, t) * 0.7

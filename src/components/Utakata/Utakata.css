@@ -27,12 +27,75 @@
 .nf-utakata[data-drive='rise']:is([data-nf-rise='deep'], [data-nf-rise='rising']) .nf-utakata__word {
   filter: blur(calc((1 - var(--_form)) * var(--_blur, var(--nf-utakata-rise-blur))));
 }
+
+/* tide (rise only): once formed, the words keep melting and forming again. --_tide = 1 formed … 0 melted; the word forms as
+   far as the lower of the rise and the tide. One cycle = current × 30 (Ocean: 12s): formed 40%, melts, melted 10%, forms again.
+   The left word leads the right one by a tenth of the cycle. The goo filter is on only while a word is moving
+   (40% → 10% of the next cycle, the last word's lag included), so formed words keep smooth edges. */
+@property --_tide { syntax: '<number>'; inherits: false; initial-value: 1; }
+@keyframes nf-utakata-tide {
+  0%, 40% { --_tide: 1; }
+  62%, 72% { --_tide: 0; }
+  100% { --_tide: 1; }
+}
+@keyframes nf-utakata-tide-goo {
+  0%, 10% { filter: var(--_goo); }
+  10.01%, 39.99% { filter: none; }
+  40%, 100% { filter: var(--_goo); }
+}
+.nf-utakata[data-drive='rise'][data-tide] {
+  --_tide-cycle: calc(var(--nf-motion-current-duration) * 30);
+  animation: nf-utakata-tide-goo var(--_tide-cycle) linear infinite;
+}
+.nf-utakata[data-drive='rise'][data-tide] .nf-utakata__word {
+  --_form: min(clamp(0, (var(--nf-rise, 1) - 0.2 - var(--_t, 0) * 0.2) / 0.6, 1), var(--_tide));
+  animation: nf-utakata-tide var(--_tide-cycle) var(--nf-motion-current-easing) infinite;
+  animation-delay: calc(var(--_t, 0) * var(--_tide-cycle) * 0.1);
+  filter: blur(calc((1 - var(--_form)) * var(--_blur, var(--nf-utakata-rise-blur))));
+}
+/* the tide waits while the light is still coming (deep, rising) and while out of view */
+:is([data-nf-rise='deep'], [data-nf-rise='rising']) .nf-utakata[data-tide],
+:is([data-nf-rise='deep'], [data-nf-rise='rising']) .nf-utakata[data-tide] .nf-utakata__word,
+.nf-utakata[data-tide]:is([data-nf-rise='deep'], [data-nf-rise='rising']),
+.nf-utakata[data-tide]:is([data-nf-rise='deep'], [data-nf-rise='rising']) .nf-utakata__word,
+.nf-utakata[data-tide]:not([data-in-view]),
+.nf-utakata[data-tide]:not([data-in-view]) .nf-utakata__word { animation-play-state: paused; }
+
+/* flow (rise only): the sentence flows to the left without end. As wide as the screen (or --nf-bleed-width; the parent is
+   centred on it), the sides cut it, blurred words spill up and down. The track holds copies of the sentence
+   (--_flow-copies, Utakata.tsx) and moves by one copy in --_flow-duration (one copy's width ÷ flowSpeed), then starts again.
+   A gap of 0.75em after each copy, so the end of the sentence and its start stay apart. */
+@keyframes nf-utakata-flow {
+  to { transform: translateX(calc(-100% / var(--_flow-copies, 2))); }
+}
+.nf-utakata[data-flow] {
+  width: var(--nf-bleed-width, 100vw);
+  max-width: none;
+  margin-inline: calc(50% - var(--nf-bleed-width, 100vw) / 2);
+  overflow: clip visible;
+}
+.nf-utakata[data-flow] .nf-utakata__words {
+  display: flex;
+  flex-wrap: nowrap;
+  column-gap: 0;
+  width: max-content;
+  white-space: nowrap;
+  animation: nf-utakata-flow var(--_flow-duration, 40s) linear infinite;
+}
+.nf-utakata__copy { display: flex; flex-wrap: nowrap; column-gap: 0.25em; padding-inline-end: 0.75em; }
+.nf-utakata[data-flow] .nf-utakata__words[data-split='word'] .nf-utakata__copy { column-gap: 0; }
+.nf-utakata[data-flow]:not([data-in-view]) .nf-utakata__words { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
+  .nf-utakata[data-flow] .nf-utakata__words { animation: none; transform: none; }
   .nf-utakata[data-drive='rise'],
-  .nf-utakata[data-drive='rise'] .nf-utakata__word { filter: none; transform: none; }
+  .nf-utakata[data-drive='rise'] .nf-utakata__word,
+  .nf-utakata[data-drive='rise'][data-tide],
+  .nf-utakata[data-drive='rise'][data-tide] .nf-utakata__word { filter: none; transform: none; animation: none; }
 }
 [data-motion='paused'] .nf-utakata[data-drive='rise'],
-[data-motion='paused'] .nf-utakata[data-drive='rise'] .nf-utakata__word { filter: none; transform: none; }
+[data-motion='paused'] .nf-utakata[data-drive='rise'] .nf-utakata__word { filter: none; transform: none; animation: none; }
+[data-motion='paused'] .nf-utakata[data-flow] .nf-utakata__words { animation: none; transform: none; }
 
 /* fit="width": from 768px one line, as wide as Utakata (Utakata.tsx measures --nf-utakata-fit-size; 12.6cqi until then).
    The width comes from the parent (a block's width), not from the words. Below 768px the words wrap. */

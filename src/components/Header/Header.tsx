@@ -13,6 +13,7 @@ import './Header.css';
 import { HeaderMoss } from './Header.moss';
 import { HeaderOcean } from './Header.ocean';
 import { mistHeaderProps, useMistHeader } from './Header.mist';
+import { closeUnlessSetting } from './settingControls';
 
 /** standard = surface bar. ocean = the water's surface: no surface, lower, over the page, hides while diving (Header.ocean.tsx). moss = one low row (logo, navigation, actions; no drawer or menu; Header.moss.tsx). mist = the logo and the menu button only, no line or ground; moves up on scrolling down (Header.mist.ts). */
 export type HeaderVariant = 'standard' | 'ocean' | 'moss' | 'mist';
@@ -59,7 +60,7 @@ export interface HeaderProps {
   menuButtonVariant?: HeaderMenuButtonVariant;
   /** Extra controls at the end of the bar (search, language). ocean: not shown (put them in drawerActions). */
   actions?: ReactNode;
-  /** Controls at the end of the drawer / full-screen menu, e.g. a CTA button. Activating one closes the menu. */
+  /** Controls at the end of the drawer / full-screen menu, e.g. a CTA button. Activating one closes the menu; a setting (Switch, checkbox, radio, select) keeps it open. */
   drawerActions?: ReactNode;
   /** Skip link target, e.g. "#main". */
   skipTo?: string;
@@ -213,7 +214,7 @@ function HeaderStandard({
   const placement = { placement: 'drawer' as const, onNavigate: () => setOpen(false) };
   // click (mouse, touch, Enter / Space on a button) on an action closes the menu
   const menuActions = drawerActions && (
-    <div className={always ? 'nf-header__menu-actions' : 'nf-header__drawer-actions'} onClick={() => setOpen(false)}>
+    <div className={always ? 'nf-header__menu-actions' : 'nf-header__drawer-actions'} onClick={closeUnlessSetting(() => setOpen(false))}>
       {drawerActions}
     </div>
   );

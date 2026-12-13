@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactElement } from 'react';
 import { Button } from '../Button';
 import { Navigation } from '../Navigation';
+import { Switch } from '../Switch';
+import { useMotionPreference } from '../MotionPreference';
 import { Header } from './Header';
 import { contentCases, countCases, orShort, repeat, stressStory, stressText as S, type StressArgs, type StressContent } from '../../stories/stress';
 
@@ -52,6 +54,19 @@ export const ThemeDefault: Story = {};
 export const SP: Story = { globals: { viewport: { value: 'sp' } } };
 export const DrawerActions: Story = {
   args: { drawerActions: <Button>予約する</Button> },
+  globals: { viewport: { value: 'sp' } },
+};
+/** A setting in drawerActions (a Switch) applies at once and keeps the menu open. */
+function MotionSwitch() {
+  const { paused, setPaused } = useMotionPreference();
+  return (
+    <Switch checked={paused} onCheckedChange={setPaused} placement="end">
+      動きを止める
+    </Switch>
+  );
+}
+export const DrawerSetting: Story = {
+  args: { drawerActions: <MotionSwitch /> },
   globals: { viewport: { value: 'sp' } },
 };
 

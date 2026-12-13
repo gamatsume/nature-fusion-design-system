@@ -21,6 +21,8 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 export const Melt: Story = {};
+/** melt without the small lights round the source (the melting balls, the two drops, the warm discs). */
+export const NoGlints: Story = { args: { glints: false } };
 export const Deep: Story = { args: { pattern: 'deep' } };
 export const Photo: Story = { args: { pattern: 'photo', src: waterPhoto } };
 export const Still: Story = { args: { still: true } };

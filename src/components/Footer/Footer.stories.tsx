@@ -70,6 +70,27 @@ export const OceanStage: Story = {
   },
   globals: { theme: 'ocean' },
 };
+/** ocean, layout="stage", scenePlacement="floor": a long sentence flows at the very bottom, sinking and rising slowly. */
+export const OceanStageFloor: Story = {
+  args: {
+    ...OceanStage.args,
+    scene: (
+      <Utakata
+        text="Into the deep, where whales sing to the light far above"
+        drive="rise"
+        flow
+        flowSpeed={0.35}
+        tide
+        tideDuration={22}
+        drift={0.45}
+        blur={0.12}
+        style={{ fontSize: 'clamp(var(--nf-typescale-display-xl-size), 14vw, calc(var(--nf-typescale-display-xl-size) * 3.5))' }}
+      />
+    ),
+    scenePlacement: 'floor',
+  },
+  globals: { theme: 'ocean' },
+};
 /** ocean, layout="stack" with linkHover="bubble". */
 export const OceanBubble: Story = { args: { variant: 'ocean', linkHover: 'bubble' }, globals: { theme: 'ocean' } };
 /** seabed: the outline of the seabed's terrain along the bottom (ocean, stack). With the bubbles. */

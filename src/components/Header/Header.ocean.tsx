@@ -10,6 +10,7 @@ import type { HeaderProps } from './Header';
 import '../_shared/shared.css';
 import './Header.css';
 import './Header.ocean.css';
+import { closeUnlessSetting } from './settingControls';
 
 /** Scrolled less than this (px) between two frames: the bar keeps its state. */
 const SCROLL_SLACK = 4;
@@ -134,7 +135,7 @@ export function HeaderOcean({
                 <div className="nf-container nf-header__menu-body">
                   <NavigationPlacementContext.Provider value={placement}>{navigation}</NavigationPlacementContext.Provider>
                   {drawerActions && (
-                    <div className="nf-header__menu-actions" onClick={() => setOpen(false)}>
+                    <div className="nf-header__menu-actions" onClick={closeUnlessSetting(() => setOpen(false))}>
                       {drawerActions}
                     </div>
                   )}
