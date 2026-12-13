@@ -380,3 +380,27 @@ koon の見た目が変わる変更はない。
 koon の側の作業：1 は入れたあとに3か所の Pager の並びと Tab の順を確かめる。2 は koon の CSS に `.nf-badge` の中の文字を指す指定がないかを確かめる。
 
 これからの連絡では、CSS の値の変更と DOM の変更を分けて書く。
+
+## 19. dist 18db1a8 → 421caff で koon に効く変更（2026-12-13）
+
+koon の見た目が変わる変更はない。CSS の値と DOM の変更を分けて書く。
+
+### CSS の値の変更
+
+- Navigation：`aria-current="true"`（子が現在のページの親）を太字にする指定を足した。バーでは 3px の線も。子の項目（`.nf-navigation__sublist`）の指定を足した。`items` を渡さなければ効かない
+- Header：`menuIcon="horizon"` の指定を足した。メニューボタンを隠す条件が `:not([data-menu='always'])` → `:not([data-menu])` に（`menu="both"` を足したため）。koon は Header を使っていない
+- Ocean：部分の light（`[data-mode="light"]`）のトークンを足した。Ocean の中だけで効く
+- Utakata（`tide`・`flow`）・Footer（`scenePlacement="floor"`）の指定を足した。koon は使っていない
+
+### DOM の変更
+
+- Navigation：`items` に子があれば、ドロワー・全画面のメニューで親の `<li>` の中に `<ul class="nf-navigation__sublist">` を出す。子が現在のページなら、親のリンクに `aria-current="true"`。渡さなければ DOM は変わらない
+- Header：`drawerActions` の中で設定の部品（Switch・チェックボックス・ラジオ・セレクト）を押してもメニューを閉じない
+- Utakata：`flow` のとき、語を `.nf-utakata__copy` の並びで包む
+- Footer の stage：`scenePlacement="floor"` のとき、`scene` を帯の後ろの `.nf-footer__floor` に出す
+
+### 追加だけ
+
+- Shinkai の `glints`、Utakata の `tide`・`tideDuration`・`flow`・`flowSpeed`、Footer の `scenePlacement`、Header の `menu="both"`・`menuIcon`、`NavigationItem` の `items`、`tokens.ts` の `themeScopeModes`・`themeScopeTokens`
+
+koon の側の作業：なし。
