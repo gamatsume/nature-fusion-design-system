@@ -14,6 +14,9 @@
 ## Unreleased
 
 ### 追加
+- Navigation の子の項目（`NavigationItem` の `items`、1段まで）
+  - ドロワー・全画面のメニュー = 親の下に字下げした一覧（細い線の右、高さ 44px）。バー = 出さない
+  - 子が現在のページ = 親に `aria-current="true"`（太字。バーでは 3px の線も）
 - Moss 用の部品（ほかの Theme での見た目は保証しない）
   - [App Shell](/dashboard/app-shell)：ナビ・ヘッダー・本文・状態の行の骨組み
   - [Nav Rail](/dashboard/nav-rail)：左の縦の帯 / 画面の下の帯のナビ。トークン `--nf-nav-rail-width`（168px、1280px 以上）・`--nf-nav-rail-compact-width`（84px、768〜1279px）
