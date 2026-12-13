@@ -31,6 +31,25 @@ export const Drawer: Story = {
   ],
 };
 
+const withChildren = [
+  { label: 'ホーム', href: '#home' },
+  {
+    label: '事例',
+    href: '#works',
+    items: [
+      { label: '港の案内板', href: '#works-port', current: true },
+      { label: '森の地図', href: '#works-forest' },
+      { label: '潮見表のアプリ', href: '#works-tide' },
+    ],
+  },
+  { label: '会社概要', href: '#about' },
+];
+
+/** Child items: the bar shows the parents only (the parent of the current page carries the line). */
+export const ChildrenBar: Story = { args: { items: withChildren } };
+/** Child items in the drawer: an indented list on a thin line; the parent of the current page is bold. */
+export const ChildrenDrawer: Story = { ...Drawer, args: { items: withChildren } };
+
 /** Long items; 0 / 1 / 12 items; bar or drawer by arg. */
 export const Stress = stressStory({
   args: { placement: 'bar' },
@@ -42,6 +61,7 @@ export const Stress = stressStory({
         cases={[
           ...contentCases((t) => <Navigation items={[{ label: t, href: '#a', current: true }, { label: '事例', href: '#b' }]} />),
           ...countCases((n) => <Navigation items={repeat(n, (i) => ({ label: `項目 ${i + 1}`, href: `#n${i}`, current: i === 0 }))} />, [0, 1, 12]),
+          ...contentCases((t) => <Navigation items={[{ label: '事例', href: '#c', items: [{ label: t, href: '#c1', current: true }, { label: '森の地図', href: '#c2' }] }]} />),
         ]}
       />
     </NavigationPlacementContext.Provider>

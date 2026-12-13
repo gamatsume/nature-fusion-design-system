@@ -20,6 +20,9 @@
   - 影と面：`--nf-light-intensity` 0.35・`--nf-material-opacity` 86%・`--nf-material-edge-color` white・`--nf-material-grain` = 250-15 の粒
   - Theme の JSON の `$scopeModes`：Mode が1つの Theme が、ページの一部でだけ取る Mode。`<html>`・OS の設定・Mode Toggle では切り替わらない（`themeModes` は `["dark"]` のまま）。`tokens.ts` に `themeScopeModes`・`themeScopeTokens`
   - `check:contrast`・`check:theme-nesting` が部分の Mode も確かめる（Theme の中の light・dark の重なりの場合を追加）
+- Navigation の子の項目（`NavigationItem` の `items`、1段まで）
+  - ドロワー・全画面のメニュー = 親の下に字下げした一覧（細い線の右、高さ 44px）。バー = 出さない
+  - 子が現在のページ = 親に `aria-current="true"`（太字。バーでは 3px の線も）
 - Moss 用の部品（ほかの Theme での見た目は保証しない）
   - [App Shell](/dashboard/app-shell)：ナビ・ヘッダー・本文・状態の行の骨組み
   - [Nav Rail](/dashboard/nav-rail)：左の縦の帯 / 画面の下の帯のナビ。トークン `--nf-nav-rail-width`（168px、1280px 以上）・`--nf-nav-rail-compact-width`（84px、768〜1279px）
@@ -29,12 +32,11 @@
   - 動きを減らす設定・ページの動きを止める操作・JavaScript なし：くっきり表示のまま止まる
 - Header の `menu="both"`（pc でもナビの横にメニューボタン → ドロワー）と `menuIcon`（`lines`・`horizon` = 細く長い2本線。hover・フォーカスで上下の長さが入れ替わる）
 - Shinkai の `glints`（melt だけ。`false` = 光源のまわりの小さな光（溶けてつながる玉・したたる 2 つ・暖かいぼけの玉）を描かない。光の筋・芯・粒は残る）
-- Utakata の `tide`（`drive="rise"` だけ）：結んだあとも語が溶けては結ぶをくり返す
-  - 1回 = `current` × 30（Ocean 12 秒）。画面の外・動きを減らす設定・ページの動きを止める操作では止まる
+- Utakata の `tide`・`tideDuration`（`drive="rise"` だけ）：結んだあとも語が溶けては結ぶをくり返す
+  - 1回 = `tideDuration` 秒（既定 = `current` × 30、Ocean 12 秒）。画面の外・動きを減らす設定・ページの動きを止める操作では止まる
 - Utakata の `flow`・`flowSpeed`（`drive="rise"` だけ）：一文を左へ途切れずに流し、画面の左右の端で切る
   - 1行・画面の幅（`--nf-bleed-width`）。文は1回だけ読み、並べた文は `aria-hidden`。止めたときはくっきりした1行
   - Footer の stage：flow の一文は 768px 未満でも1行のまま沈める
-- Utakata の `tideDuration`（`tide` の1回の長さ、秒）
 - Footer の `scenePlacement`（stage だけ。`top`・`floor`）：`floor` = `scene` をフッターのいちばん下（最下段の下）に沈め、上の端も下の端も溶かす
 - Header の `menuButtonVariant`（`outlined`・`plain`・`tonal`）と `menuClassName`（ドロワー・全画面のメニューのクラス）。ボタンの文字の span にクラス `nf-header__menu-label` を付けた
 - Footer の `compactLayout`（`columns`・`stack`）・`density`（`default`・`airy`）・`wordmark`・`ambient`（`none`・`bubbles`）

@@ -8,7 +8,7 @@ updated: 2026-12-10
 import { PageHeader, Preview, Usage } from '../../docs';
 import { SampleHeader, SampleHero, navItems } from '../../docs/samples';
 import { Header } from '@nf/components/Header';
-import { Navigation } from '@nf/components/Navigation';
+import { Navigation, NavigationPlacementContext } from '@nf/components/Navigation';
 import { Button } from '@nf/components/Button';
 import { HomeIcon, InfoIcon } from '@nf/icons';
 
@@ -105,6 +105,38 @@ export const bothCode = `
   menuIcon="horizon"
   logo={<a href="/">Whale Song</a>}
   navigation={<Navigation items={…} />}
+/>
+`;
+
+export const childItems = [
+  { label: 'トップ', href: '#nav-child-top' },
+  {
+    label: '研究',
+    href: '#nav-child-research',
+    items: [
+      { label: '歌の記録', href: '#nav-child-songs', current: true },
+      { label: '回遊の地図', href: '#nav-child-routes' },
+      { label: '個体の図鑑', href: '#nav-child-whales' },
+    ],
+  },
+  { label: '財団について', href: '#nav-child-about' },
+];
+
+export const childCode = `
+<Navigation
+  items={[
+    { label: 'トップ', href: '/' },
+    {
+      label: '研究',
+      href: '/research',
+      items: [
+        { label: '歌の記録', href: '/research/songs', current: true },
+        { label: '回遊の地図', href: '/research/routes' },
+        { label: '個体の図鑑', href: '/research/whales' },
+      ],
+    },
+    { label: '財団について', href: '/about' },
+  ]}
 />
 `;
 
@@ -351,6 +383,7 @@ Ocean で `variant="standard"` = Base の作り。
 | 状態 | 表示 |
 |---|---|
 | 現在のページ | 太字（`--nf-font-weight-bold`）＋ `primary-fill` の 3px の線（バー：下、ドロワー：左） |
+| 現在のページの親 | 太字。バーでは 3px の線も（子の項目を出さないので、親が現在地を示す） |
 | hover / press | 文字色を 8% / 12% 重ねる |
 | フォーカス | 2px の outline（`primary-fill`） |
 
@@ -381,12 +414,34 @@ Ocean で `variant="standard"` = Base の作り。
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `items` | `NavigationItem[]` | — | `label`・`href`・`current?`（`true` = 現在のページ / `'location'` = 表示中のセクション）・`render?` |
+| `items` | `NavigationItem[]` | — | `label`・`href`・`current?`（`true` = 現在のページ / `'location'` = 表示中のセクション）・`render?`・`items?`（子の項目。1段まで。[子の項目](#子の項目)） |
 | `aria-label` | `string` | `メイン` | `<nav>` の名前 |
 
 </div>
 
 `render` = ルーターのリンク（`<RouterLink to="/" />`）。
+
+#### 子の項目
+
+`items` の項目に `items` を入れると、その下の子のページになる（1段まで）。
+
+| 置き場所 | 子の項目 |
+|---|---|
+| ドロワー・全画面のメニュー | 親の下に字下げした一覧。親の文字の位置から細い線（`--nf-size-line-rule`、`outline-variant`）を引き、その右に並べる。文字 = `label-md`、高さ 44px |
+| バー | 出さない（親だけ） |
+
+- 子が現在のページなら、親に `aria-current="true"` が付き、太字になる。バーでは親に 3px の線も出る。
+- 現在の子 = 太字 ＋ 細い線に重ねた 3px の線。
+- 子を選んでもメニューが閉じる（親と同じ）。
+- 矢印キーの順 = 見た目の順（親 → その子 → 次の親）。
+
+<Preview code={childCode}>
+  <NavigationPlacementContext.Provider value={{ placement: 'drawer' }}>
+    <div style={{ maxWidth: 320 }}>
+      <Navigation aria-label="子の項目の例" items={childItems} />
+    </div>
+  </NavigationPlacementContext.Provider>
+</Preview>
 
 項目のアイコンは、項目の文字の太さに従う。現在地は bold なので semibold（[Icons の線の太さ](/assets/icons#線の太さ)）。
 
@@ -405,13 +460,14 @@ Ocean で `variant="standard"` = Base の作り。
 | 項目 | 定義 | 達成基準 |
 |---|---|---|
 | ランドマーク | `<header>` の中に `<nav aria-label="メイン">`（`aria-label`） | 1.3.1・4.1.2 |
-| 現在の位置 | 現在のページのリンクに `aria-current="page"`。1ページのサイトで表示中のセクションは `aria-current="location"`。太字＋ 3px の線も併用 | 4.1.2・1.4.1 |
+| 現在の位置 | 現在のページのリンクに `aria-current="page"`。1ページのサイトで表示中のセクションは `aria-current="location"`。現在のページの親は `aria-current="true"`。太字＋ 3px の線も併用 | 4.1.2・1.4.1 |
+| 子の項目 | 親の `<li>` の中の `<ul>`（入れ子の一覧）。読み上げで親子の関係と件数が分かる | 1.3.1 |
 | スキップリンク | `skipTo` 指定時、先頭に置く。フォーカス時だけ表示 | 2.4.1 |
 | ドロワー・全画面のメニュー | Dialog（modal）。フォーカスを閉じ込める。背景のスクロールを止める。Esc・閉じるボタン・リンク選択で閉じ、メニューボタンへ戻る。ドロワーは、ナビが1行に入る幅に戻ると閉じ、バーのナビの現在地のリンク（なければ先頭）へフォーカスを移す | 2.4.3・2.1.2 |
 | メニューボタン | `aria-expanded`・`aria-haspopup="dialog"`。`menuButton="icon"` = `aria-label`（`menuLabel`・`closeLabel`）、アイコンは `aria-hidden` | 4.1.2 |
 | 固定 | ルートに `scroll-padding-top`（バーの高さ + 余白） | 2.4.11 |
 | `ocean` の隠れたバー | フォーカスが中に入ると出る | 2.4.7・2.4.11 |
-| 大きさ | リンク・メニューボタン・閉じるボタンの押せる範囲 48px 以上（`icon` = 48 × 48px。Moss の 28px のボタンも、押せる範囲は 48 × 48px）。スキップリンク 44px。`pointer: coarse` はロゴのリンクの高さ 44px | 2.5.8 |
+| 大きさ | リンク・メニューボタン・閉じるボタンの押せる範囲 48px 以上（子の項目のリンクは 44px）（`icon` = 48 × 48px。Moss の 28px のボタンも、押せる範囲は 48 × 48px）。スキップリンク 44px。`pointer: coarse` はロゴのリンクの高さ 44px | 2.5.8 |
 | フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.4.7 |
 
 | 使う側 | 定義 |

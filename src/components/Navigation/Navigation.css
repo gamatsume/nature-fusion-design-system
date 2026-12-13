@@ -32,19 +32,52 @@
 /* bar: room for the current line under the text (the same above: one line stays centred in 48px) */
 .nf-navigation[data-placement='bar'] .nf-navigation__link { padding-block: calc(var(--_pad) + var(--nf-size-indicator) + var(--nf-space-component-xs)); }
 
-/* current page: bold + a primary line (indicator) (bar: bottom, drawer: left) */
-.nf-navigation__link:is([aria-current='page'], [aria-current='location']) {
+/* current page: bold + a primary line (indicator) (bar: bottom, drawer: left).
+   A parent of the current page (aria-current="true"): bold; its line only in the bar, where the children are not shown */
+.nf-navigation__link:is([aria-current='page'], [aria-current='location'], [aria-current='true']) {
   font-weight: var(--nf-font-weight-bold);
   --nf-icon-weight: var(--nf-font-weight-bold);
 }
-.nf-navigation__link:is([aria-current='page'], [aria-current='location'])::after {
+.nf-navigation__link:is([aria-current='page'], [aria-current='location'])::after,
+.nf-navigation[data-placement='bar'] .nf-navigation__link[aria-current='true']::after {
   content: ''; position: absolute;
   border-radius: var(--nf-shape-corner-full);
   background: var(--nf-color-primary-fill);
 }
-.nf-navigation[data-placement='bar'] .nf-navigation__link:is([aria-current='page'], [aria-current='location'])::after {
+.nf-navigation[data-placement='bar'] .nf-navigation__link:is([aria-current='page'], [aria-current='location'], [aria-current='true'])::after {
   left: var(--nf-space-component-l); right: var(--nf-space-component-l); bottom: var(--nf-space-component-xs); height: var(--nf-size-indicator);
 }
 .nf-navigation[data-placement='drawer'] .nf-navigation__link:is([aria-current='page'], [aria-current='location'])::after {
   left: 0; top: var(--nf-space-component-m); bottom: var(--nf-space-component-m); width: var(--nf-size-indicator);
+}
+
+/* child items (drawer, full-screen menu): an indented list on a thin line, quieter than the parents.
+   The list's box keeps the parent link's left edge (check:align); the indent is its padding. The line sits under the
+   parent's text, and the child's text one step in from it */
+.nf-navigation__sublist {
+  position: relative; display: flex; flex-direction: column;
+  margin: 0 0 var(--nf-space-component-xs); padding: 0 0 0 var(--nf-space-component-l); list-style: none;
+}
+.nf-navigation__sublist::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: var(--nf-space-component-l);
+  width: var(--nf-size-line-rule); background: var(--nf-color-outline-variant);
+}
+/* more specific than the full-screen menu's link (Header.css: .nf-header__menu .nf-navigation__link) */
+.nf-navigation[data-placement='drawer'] .nf-navigation__subitem .nf-navigation__link {
+  --_pad: clamp(0px, (44px - 1lh) / 2 - 1px, var(--nf-space-component-xs));
+  min-height: 44px;
+  padding: var(--_pad) var(--nf-space-component-l);
+  font-size: var(--nf-typescale-label-md-size);
+  line-height: var(--nf-typescale-label-md-line-height);
+  font-weight: var(--nf-typescale-label-md-weight);
+  --nf-icon-weight: var(--nf-typescale-label-md-weight);
+}
+.nf-navigation[data-placement='drawer'] .nf-navigation__subitem .nf-navigation__link:is([aria-current='page'], [aria-current='location']) {
+  font-weight: var(--nf-font-weight-bold);
+  --nf-icon-weight: var(--nf-font-weight-bold);
+}
+/* the current child's line lies over the thin line (centred on it). More specific than the full-screen menu's line (Header.css) */
+.nf-navigation[data-placement='drawer'] .nf-navigation__sublist > .nf-navigation__subitem .nf-navigation__link:is([aria-current='page'], [aria-current='location'])::after {
+  left: calc((var(--nf-size-line-rule) - var(--nf-size-indicator)) / 2);
+  top: var(--nf-space-component-s); bottom: var(--nf-space-component-s);
 }
