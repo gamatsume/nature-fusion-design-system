@@ -3,6 +3,7 @@ principles: [1, 2]
 from: [/styles/color, /styles/light, /styles/grid, /effects/noctiluca, /components/overview]
 ---
 import { PageHeader, Preview, ThemeTokenTable, MotionTable, GridTable, ObservationNote, NoteObservation, NoteItem, NoteWords, NoteValues } from '../../docs';
+import { Button } from '@nf/components/Button';
 import { ThemeSceneCard } from '../../ThemeScene';
 import { SampleCards, SampleCarousel, SampleFooter, navItems } from '../../docs/samples';
 import { Header } from '@nf/components/Header';
@@ -35,6 +36,29 @@ export function OceanSample() {
   );
 }
 
+export function SkySample() {
+  return (
+    <div
+      data-mode="light"
+      style={{
+        display: 'grid',
+        gap: 'var(--nf-space-s)',
+        padding: 'var(--nf-space-s)',
+        borderRadius: 'var(--nf-shape-card)',
+        background: 'var(--nf-color-surface-container-low-fill)',
+        color: 'var(--nf-color-surface-on-fill)',
+      }}
+    >
+      <SectionHeading title="空を飛ぶクジラ" />
+      <SampleCards count={3} headingLevel={3} />
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--nf-space-2xs)' }}>
+        <Button>作品を見る</Button>
+        <Button variant="secondary">一覧へ</Button>
+      </div>
+    </div>
+  );
+}
+
 <PageHeader title="Ocean" status="beta" lead="クジラが泳ぐ、大きく冷たい海。" />
 
 <ThemeSceneCard theme="ocean" />
@@ -42,7 +66,7 @@ export function OceanSample() {
 | 項目 | 値 |
 |---|---|
 | 指定 | `<html data-theme="ocean">` / `<NatureTheme theme="ocean">` |
-| Mode | dark のみ |
+| Mode | dark（ページ）。部分だけ light：[空と海](#空と海) |
 | デモ | [Whale Song](/demos/whale-song) |
 
 ## 由来
@@ -68,6 +92,8 @@ export function OceanSample() {
     <NoteItem id="obs-ocean-foam">水面の泡は、ぼやけた塊が寄り合って形を結び、しばらく浮かんでから、崩れて上へ消える。</NoteItem>
 
     <NoteItem id="obs-ocean-shape">クジラの背や波に洗われた岩は、大きな曲線で角がない。</NoteItem>
+
+    <NoteItem id="obs-ocean-sky">白い紙の上を、青いインクで描いたクジラが空を飛ぶ。</NoteItem>
   </NoteObservation>
   <NoteWords>
     深い・静か・冷たい・大きい・浮力。光 = ほぼ真上から柔らかく、動き = 長く、浮力で少し行き過ぎる。
@@ -82,6 +108,10 @@ export function OceanSample() {
 
     選択の塗り = 水位のように底から満ちる。
 
+    空と海 = 白い紙と空の淡い青の地に、深い海の青の文字。夜の海の明暗を入れ替え、冷たい色相は残す。
+
+    強調 = インクの青に寄せた海の青。
+
     構造 = 深く潜る物語。深くなるほど光と音が遠のく → ページは深さの順の区画で、下ほど地が暗い。
 
     海は大きく、水平線は横に続く → 区画は画面いっぱいの高さと幅。
@@ -91,7 +121,9 @@ export function OceanSample() {
     長く潜ってから浮上する → ナビ = 深さ（いまの深さと区画への移動）。深いほど静か → 底の Footer は低く、部品が少ない。
   </NoteWords>
   <NoteValues>
-    - [`--nf-color-primary-fill`](#color) = 235-85、[`--nf-color-surface-fill`](#color) = 250-5（冷たい青の色相）。Mode = dark のみ
+    - [`--nf-color-primary-fill`](#color) = 235-85、[`--nf-color-surface-fill`](#color) = 250-5（冷たい青の色相）。ページの Mode = dark のみ
+    - [空と海](#空と海)：[`--nf-color-surface-fill`](#空と海) = white・`surface-container-low-fill` = 250-98、`surface-on-fill` = 250-15
+    - [空と海](#空と海)：[`--nf-color-primary-fill`](#空と海) = 270-35（Ocean dark 235-85）
     - [`--nf-color-surface-on-fill`](#color) = gray-98（青みのない白。`surface-container-*`・`surface-overlay` の文字も）、[`--nf-color-on-surface-variant`](#color) = 250-75（海の青のまま）
     - [`--nf-light-angle`](#light) = 8deg（ほぼ真上から。Base 27deg）、[`--nf-light-softness`](#light) = 1.5（Base 1）
     - [`swell`](#motion) = 600ms・`out-gentle`・24px（Base 250ms・`out`・16px）
@@ -135,6 +167,42 @@ export function OceanSample() {
 | `--nf-color-effect-blossom` | 330-85 #FEC2F6 |
 | `--nf-color-effect-ember` | 40-75 #F7A392 |
 | `--nf-color-effect-sunlight` | 70-95 #FFEDDF |
+
+## 空と海
+
+Ocean のページの一部だけを、白い地の配色にする。ページ（`<html>`）は dark のまま。
+
+| 項目 | 値 |
+|---|---|
+| 指定 | Ocean の中の要素に `data-mode="light"`。Ocean の Theme 要素（`<html>` を除く）に付けてもよい |
+| 範囲 | 付けた要素の中だけ。中で `data-mode="dark"` を付けると Ocean の dark に戻る |
+| 効かない所 | `<html>` の `data-mode`・OS の設定（`prefers-color-scheme`）・[Mode Toggle](/dashboard/mode-toggle) |
+| 変わるトークン | 色（下の表）・`--nf-light-intensity` = 0.35（影）・`--nf-opacity-scrim` = 40%・`--nf-material-opacity` = 86%・`--nf-material-edge-color` = white・`--nf-material-grain` = 250-15 の粒 |
+| 変わらないトークン | Typography・余白・形・動き・グリッド・既定のバリアント（Ocean のまま） |
+| 地と文字の色 | 変わるのは変数だけ。`background`・`color` は要素に書く |
+| `@scope` のないブラウザ | 中の要素は Base の light（Theme 要素に付けたときは空と海） |
+
+```html
+<html data-theme="ocean" data-mode="dark">
+  …
+  <section class="works-sky" data-mode="light">
+    …
+  </section>
+</html>
+```
+
+```css
+.works-sky {
+  background: var(--nf-color-surface-container-low-fill);
+  color: var(--nf-color-surface-on-fill);
+}
+```
+
+<Preview column theme="ocean">
+  <SkySample />
+</Preview>
+
+<ThemeTokenTable theme="ocean" group="color" scope="light" />
 
 ## Typography
 

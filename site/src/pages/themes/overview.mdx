@@ -34,6 +34,8 @@ import { ThemeCompare } from '../../docs/themeCompare';
 
 Mode が1つの Theme（例：Ocean = dark）は `data-mode` を無視。
 
+例外は部分の Mode（Ocean の light = [空と海](/themes/ocean#空と海)）。Theme の中の要素か Theme 要素（`<html>` を除く）の `data-mode="light"` で、その中だけが切り替わる。
+
 ## Theme の中身
 
 | 層 | 内容 |
@@ -79,6 +81,7 @@ import { NatureTheme } from '@nature-fusion/design-system';
 | 祖先に `data-mode`（例：dark > light > Theme） | いちばん近い祖先の値（`@scope`） |
 | `data-mode` なし（要素・祖先とも） | OS 設定（`prefers-color-scheme`） |
 | Mode が1つの Theme の中の `data-mode` | Theme の Mode のまま（`@scope`） |
+| 部分の Mode（Ocean の中の `data-mode="light"`） | その値（`@scope`。Theme 要素に付けたときは `@scope` なしでも） |
 | 別の Theme の中の Theme 要素 | 自分の Theme の値と Mode（`data-mode` は自分か、いちばん近い祖先の値） |
 
 `@scope` のないブラウザ：祖先に light と dark の両方があると、近さではなく後に書かれた規則（dark）が勝つ。Theme 要素そのものに `data-mode` を付ければ正しく出る。

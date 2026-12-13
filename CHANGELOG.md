@@ -14,6 +14,12 @@
 ## Unreleased
 
 ### 追加
+- Ocean：空と海（部分の light）。ページは dark のまま、Ocean の中の要素に `data-mode="light"` を付けると、その中だけが白い地の配色になる（[空と海](/themes/ocean#空と海)）
+  - 地 = `surface` white・`surface-container-low` 250-98・`surface-container` 250-95・`surface-container-high` 250-85。文字 = 250-15、`on-surface-variant` = 250-35、`outline` = 250-55
+  - 強調 = `primary` 270-35・`primary-container` 270-95。`secondary` 250-35、`tertiary` 190-35、`data` 235-35、`link-visited` 300-35
+  - 影と面：`--nf-light-intensity` 0.35・`--nf-material-opacity` 86%・`--nf-material-edge-color` white・`--nf-material-grain` = 250-15 の粒
+  - Theme の JSON の `$scopeModes`：Mode が1つの Theme が、ページの一部でだけ取る Mode。`<html>`・OS の設定・Mode Toggle では切り替わらない（`themeModes` は `["dark"]` のまま）。`tokens.ts` に `themeScopeModes`・`themeScopeTokens`
+  - `check:contrast`・`check:theme-nesting` が部分の Mode も確かめる（Theme の中の light・dark の重なりの場合を追加）
 - Moss 用の部品（ほかの Theme での見た目は保証しない）
   - [App Shell](/dashboard/app-shell)：ナビ・ヘッダー・本文・状態の行の骨組み
   - [Nav Rail](/dashboard/nav-rail)：左の縦の帯 / 画面の下の帯のナビ。トークン `--nf-nav-rail-width`（168px、1280px 以上）・`--nf-nav-rail-compact-width`（84px、768〜1279px）

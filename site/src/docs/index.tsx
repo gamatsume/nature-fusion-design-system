@@ -1,7 +1,7 @@
 import { Children, Fragment, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import { Link as RouterLink } from 'react-router';
-import { breakpoints, colorPalettes, colorTones, ref, modes, themeModes, themeNames, themeTokens, tokens, type Mode, type ThemeName } from '@nf/tokens';
+import { breakpoints, colorPalettes, colorTones, ref, modes, themeModes, themeNames, themeScopeTokens, themeTokens, tokens, type Mode, type ThemeName } from '@nf/tokens';
 import { NatureTheme, themeDefinitions } from '@nf/themes';
 import { Button } from '@nf/components/Button';
 import { CheckIcon, CloseIcon } from '@nf/icons';
@@ -1528,18 +1528,22 @@ const srcRef = (tree: unknown, path: string[], mode: Mode) => {
   return typeof v === 'string' && v.startsWith('{') ? refName(v) : undefined;
 };
 
-/** Tokens a theme changes in one group: token, base value, theme value. */
+/** Tokens a theme changes in one group: token, base value, theme value. scope = one of the theme's scope modes (themeScopeModes): base and the theme in that mode. */
 export function ThemeTokenTable({
   theme,
   group,
+  scope,
 }: {
   theme: ThemeName;
   group: 'color' | 'light' | 'elevation' | 'motion' | 'grid' | 'typescale' | 'space' | 'rhythm' | 'shape' | 'size' | 'letter-spacing' | 'font-feature';
+  scope?: Mode;
 }) {
-  const themeModeList = themeModes[theme] as readonly Mode[];
+  const scopeTree = scope ? ((themeScopeTokens as Partial<Record<ThemeName, Partial<Record<Mode, Tree>>>>)[theme]?.[scope]) : undefined;
+  if (scope && !scopeTree) throw new Error(`ThemeTokenTable: ${theme} has no scope mode ${scope}`);
+  const themeModeList = scope ? [scope] : (themeModes[theme] as readonly Mode[]);
   const mode = themeModeList[0];
-  const label = themeDefinitions[theme].label;
-  const rows = flatten((themeTokens[theme] as Tree)[group]).filter((r) => r.path.length);
+  const label = scope ? `${themeDefinitions[theme].label}（${modeLabel[scope]}）` : themeDefinitions[theme].label;
+  const rows = flatten((scopeTree ?? (themeTokens[theme] as Tree))[group]).filter((r) => r.path.length);
   const isColor = group === 'color';
   // Several modes and the group changes by mode: one column per mode (no base column)
   const byMode = themeModeList.length > 1 && rows.some((r) => !!r.value && typeof r.value === 'object' && mode in (r.value as object));

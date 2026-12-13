@@ -1,9 +1,10 @@
 // Checks Theme × Mode in nested trees: a [data-theme] element (or an element inside it) takes the mode of
 // its nearest data-mode (itself, else the nearest ancestor), else prefers-color-scheme. Every theme ×
 // <html data-mode> none / light / dark × prefers-color-scheme light / dark × the nestings below.
+// A one-mode theme keeps its mode, except a scope mode (themeScopeModes) set on the theme element or inside it.
 //
 //   Nestings: dark > light > theme, light > dark > theme, dark > div > light > theme, theme[data-mode] inside the
-//             other mode, theme > data-mode descendant, a theme inside another theme, …
+//             other mode, theme > data-mode descendant (and chains of them), a theme inside another theme, …
 //   How:      headless Chrome (DevTools protocol) renders src/tokens/tokens.css; computed values of every semantic
 //             token are compared with a reference <div data-theme data-mode> of the expected theme × mode. Inside
 //             another theme (each of the others): nothing of the outer theme's values may reach the inner one.
@@ -25,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const css = readFileSync(join(root, 'src/tokens/tokens.css'), 'utf8');
 const modesByTheme = JSON.parse(readFileSync(join(root, 'src/tokens/tokens.ts'), 'utf8').match(/export const themeModes = (\{.*?\}) as const/)[1]);
+const scopeModesByTheme = JSON.parse(readFileSync(join(root, 'src/tokens/tokens.ts'), 'utf8').match(/export const themeScopeModes\b[^=]*= (\{.*?\});/)[1]);
 const tokenAliases = JSON.parse(readFileSync(join(root, 'src/tokens/tokens.ts'), 'utf8').match(/export const tokenAliases = (\[[\s\S]*?\]) as const/)[1]);
 const breakpoints = JSON.parse(readFileSync(join(root, 'tokens/breakpoint.json'), 'utf8')).breakpoint;
 const WIDTHS = Object.values(breakpoints).map((w) => parseFloat(w) || 375);
@@ -107,7 +109,7 @@ const send = (method, params = {}, sessionId) =>
 // ---------- cases ----------
 const themes = Object.keys(modesByTheme);
 const MODES = ['light', 'dark'];
-/** Wrappers from the outside in: 'light' / 'dark' = <div data-mode>, '-' = plain <div>. self = data-mode on the theme element. child = probe a data-mode element inside the theme. */
+/** Wrappers from the outside in: 'light' / 'dark' = <div data-mode>, '-' = plain <div>. self = data-mode on the theme element. child = probe a data-mode element inside the theme; inner = a chain of them inside the theme (same marks as wrap), the last is the probe. */
 const nestings = [
   { wrap: [] },
   { wrap: ['light'] },
@@ -125,11 +127,16 @@ const nestings = [
   { wrap: [], child: 'light' },
   { wrap: ['dark'], child: 'light' },
   { wrap: ['light'], self: 'dark', child: 'light' },
+  { wrap: [], inner: ['light', '-'] },
+  { wrap: [], inner: ['light', 'dark'] },
+  { wrap: [], inner: ['light', 'dark', 'light'] },
+  { wrap: ['light'], inner: ['dark', '-'] },
   // inside another theme (outer): the element's own theme and mode win
   { outer: true, wrap: [], self: 'dark' },
   { outer: true, wrap: [], self: 'light' },
   { outer: true, wrap: ['light'], self: 'dark' },
   { outer: true, wrap: ['dark'] },
+  { outer: true, wrap: ['light'] },
   { outer: true, wrap: [] },
 ];
 /** Cases of a theme: the "outer" ones once per other theme. */
@@ -142,6 +149,7 @@ const PRIMITIVE_ALIASES = tokenAliases.filter((a) => a.old.startsWith('--nf-ref-
 
 const pageScript = (theme, nesting) => `(() => {
   const themeModes = ${JSON.stringify(modesByTheme)};
+  const scopeModes = ${JSON.stringify(scopeModesByTheme)};
   const n = ${JSON.stringify(nesting)};
   const theme = ${JSON.stringify(theme)};
   const box = document.getElementById('cases');
@@ -165,16 +173,20 @@ const pageScript = (theme, nesting) => `(() => {
   if (n.self) t.dataset.mode = n.self;
   parent.appendChild(t);
   let probe = t;
-  if (n.child) {
-    probe = document.createElement('div');
-    probe.dataset.mode = n.child;
-    t.appendChild(probe);
+  const inner = n.inner ?? (n.child ? [n.child] : []);
+  for (const w of inner) {
+    const d = document.createElement('div');
+    if (w !== '-') d.dataset.mode = w;
+    probe.appendChild(d);
+    probe = d;
   }
   // expected: the nearest data-mode (self or ancestor, <html> included), else the system setting
   const near = probe.closest('[data-mode]');
   const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   const asked = near ? near.dataset.mode : system;
-  const mode = themeModes[theme].includes(asked) ? asked : themeModes[theme][0];
+  // a scope mode counts only on the theme element or inside it (the theme here is never <html>)
+  const inScope = !!near && t.contains(near) && (scopeModes[theme] ?? []).includes(asked);
+  const mode = themeModes[theme].includes(asked) || inScope ? asked : themeModes[theme][0];
   const ref = document.querySelector('[data-ref="' + theme + '-' + mode + '"]');
   const props = ['color-scheme', ...${JSON.stringify(PROPS)}];
   const a = getComputedStyle(probe), b = getComputedStyle(ref);
@@ -187,11 +199,11 @@ const pageScript = (theme, nesting) => `(() => {
   for (let e = probe.parentElement; e; e = e.parentElement) if (e.dataset.mode) ancestors.add(e.dataset.mode);
   box.textContent = '';
   // cases that need @scope: two modes above the probe, or a data-mode inside a one-mode theme
-  return { mode, diff, alias, scopeOnly: (ancestors.size > 1 && !probe.dataset.mode) || (!!n.child && themeModes[theme].length === 1) };
+  return { mode, diff, alias, scopeOnly: (ancestors.size > 1 && !probe.dataset.mode) || (inner.some((w) => w !== '-') && themeModes[theme].length === 1) };
 })()`;
 
 const html = (styles) => `<!doctype html><html><head><style>${styles}</style></head><body>
-${themes.flatMap((t) => modesByTheme[t].map((m) => `<div data-ref="${t}-${m}" data-theme="${t}" data-mode="${m}"></div>`)).join('')}
+${themes.flatMap((t) => [...modesByTheme[t], ...(scopeModesByTheme[t] ?? [])].map((m) => `<div data-ref="${t}-${m}" data-theme="${t}" data-mode="${m}"></div>`)).join('')}
 <div id="cases"></div></body></html>`;
 
 const failures = [];
@@ -213,7 +225,7 @@ try {
               total++;
               const { result } = await send('Runtime.evaluate', { expression: pageScript(theme, nesting), returnByValue: true }, sessionId);
               const r = result.value;
-              const tree = () => [`html${rootMode ? `[${rootMode}]` : ''}`, ...(nesting.outer ? [`${nesting.outer}[${modesByTheme[nesting.outer][0]}]`] : []), ...nesting.wrap.map((w) => (w === '-' ? 'div' : w)), `${theme}${nesting.self ? `[${nesting.self}]` : ''}`, ...(nesting.child ? [nesting.child] : [])].join(' > ');
+              const tree = () => [`html${rootMode ? `[${rootMode}]` : ''}`, ...(nesting.outer ? [`${nesting.outer}[${modesByTheme[nesting.outer][0]}]`] : []), ...nesting.wrap.map((w) => (w === '-' ? 'div' : w)), `${theme}${nesting.self ? `[${nesting.self}]` : ''}`, ...(nesting.inner ?? (nesting.child ? [nesting.child] : [])).map((w) => (w === '-' ? 'div' : w))].join(' > ');
               if (r.diff.length && !accept(r)) failures.push(`${label} system:${system}  width:${width}  ${tree()}  expected ${theme}/${r.mode}; differs: ${r.diff.slice(0, 6).join(', ')}${r.diff.length > 6 ? ` … (${r.diff.length})` : ''}`);
               // aliases: no exemption (old and new are in the same blocks)
               for (const [o, ov, n, nv] of r.alias) failures.push(`alias ${label} system:${system}  width:${width}  ${tree()}  ${o} (${ov}) ≠ ${n} (${nv})`);

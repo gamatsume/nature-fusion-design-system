@@ -1,139 +1,253 @@
 {
-  "$description": "Theme: ocean — a vast, cold sea where whales swim. Dark only. Overrides of semantic tokens (same paths as tokens/semantic). Metadata: src/themes/ocean.ts.",
+  "$description": "Theme: ocean — a vast, cold sea where whales swim. Dark; the page stays dark. $scopeModes light = sky and sea on part of a page (data-mode=\"light\" on an element inside it): a white / pale-sky ground with deep-sea blue text and ink-blue accents. Overrides of semantic tokens (same paths as tokens/semantic). Metadata: src/themes/ocean.ts.",
   "$modes": [
     "dark"
+  ],
+  "$scopeModes": [
+    "light"
   ],
   "color": {
     "primary": {
       "fill": {
-        "$value": "{color.235.85}"
+        "$value": {
+          "dark": "{color.235.85}",
+          "light": "{color.270.35}"
+        }
       },
       "on-fill": {
-        "$value": "{color.235.15}"
+        "$value": {
+          "dark": "{color.235.15}",
+          "light": "{color.270.98}"
+        }
       }
     },
     "primary-container": {
       "fill": {
-        "$value": "{color.235.25}"
+        "$value": {
+          "dark": "{color.235.25}",
+          "light": "{color.270.95}"
+        }
       },
       "on-fill": {
-        "$value": "{color.235.95}"
+        "$value": {
+          "dark": "{color.235.95}",
+          "light": "{color.270.15}"
+        }
       }
     },
     "secondary": {
       "fill": {
-        "$value": "{color.250.75}"
+        "$value": {
+          "dark": "{color.250.75}",
+          "light": "{color.250.35}"
+        }
       },
       "on-fill": {
-        "$value": "{color.250.15}"
+        "$value": {
+          "dark": "{color.250.15}",
+          "light": "{color.250.98}"
+        }
       }
     },
     "secondary-container": {
       "fill": {
-        "$value": "{color.250.35}"
+        "$value": {
+          "dark": "{color.250.35}",
+          "light": "{color.250.95}"
+        }
       },
       "on-fill": {
-        "$value": "{color.250.98}"
+        "$value": {
+          "dark": "{color.250.98}",
+          "light": "{color.250.15}"
+        }
       }
     },
     "tertiary": {
       "fill": {
-        "$value": "{color.190.85}"
+        "$value": {
+          "dark": "{color.190.85}",
+          "light": "{color.190.35}"
+        }
       },
       "on-fill": {
-        "$value": "{color.190.15}"
+        "$value": {
+          "dark": "{color.190.15}",
+          "light": "{color.190.98}"
+        }
       }
     },
     "tertiary-container": {
       "fill": {
-        "$value": "{color.190.25}"
+        "$value": {
+          "dark": "{color.190.25}",
+          "light": "{color.190.95}"
+        }
       },
       "on-fill": {
-        "$value": "{color.190.95}"
+        "$value": {
+          "dark": "{color.190.95}",
+          "light": "{color.190.15}"
+        }
       }
     },
     "surface": {
       "fill": {
-        "$value": "{color.250.5}"
+        "$value": {
+          "dark": "{color.250.5}",
+          "light": "{color.white}"
+        }
       },
       "on-fill": {
-        "$value": "{color.gray.98}"
+        "$value": {
+          "dark": "{color.gray.98}",
+          "light": "{color.250.15}"
+        }
       }
     },
     "surface-container-low": {
       "fill": {
-        "$value": "{color.250.15}"
+        "$value": {
+          "dark": "{color.250.15}",
+          "light": "{color.250.98}"
+        }
       },
       "on-fill": {
-        "$value": "{color.gray.98}"
+        "$value": {
+          "dark": "{color.gray.98}",
+          "light": "{color.250.15}"
+        }
       }
     },
     "surface-container": {
       "fill": {
-        "$value": "{color.250.25}"
+        "$value": {
+          "dark": "{color.250.25}",
+          "light": "{color.250.95}"
+        }
       },
       "on-fill": {
-        "$value": "{color.gray.98}"
+        "$value": {
+          "dark": "{color.gray.98}",
+          "light": "{color.250.15}"
+        }
       }
     },
     "surface-container-high": {
       "fill": {
-        "$value": "{color.250.35}"
+        "$value": {
+          "dark": "{color.250.35}",
+          "light": "{color.250.85}"
+        }
       },
       "on-fill": {
-        "$value": "{color.gray.98}"
+        "$value": {
+          "dark": "{color.gray.98}",
+          "light": "{color.250.15}"
+        }
       }
     },
     "surface-overlay": {
       "fill": {
-        "$value": "{color.250.25}"
+        "$value": {
+          "dark": "{color.250.25}",
+          "light": "{color.white}"
+        }
       },
       "on-fill": {
-        "$value": "{color.gray.98}"
+        "$value": {
+          "dark": "{color.gray.98}",
+          "light": "{color.250.15}"
+        }
       }
     },
     "inverse-surface": {
       "fill": {
-        "$value": "{color.250.95}"
+        "$value": {
+          "dark": "{color.250.95}",
+          "light": "{color.250.15}"
+        }
       },
       "on-fill": {
-        "$value": "{color.250.15}"
+        "$value": {
+          "dark": "{color.250.15}",
+          "light": "{color.250.95}"
+        }
       }
     },
     "on-surface-variant": {
-      "$value": "{color.250.75}"
+      "$value": {
+        "dark": "{color.250.75}",
+        "light": "{color.250.35}"
+      }
     },
     "outline": {
-      "$value": "{color.250.65}"
+      "$value": {
+        "dark": "{color.250.65}",
+        "light": "{color.250.55}"
+      }
     },
     "outline-variant": {
-      "$value": "{color.250.35}"
+      "$value": {
+        "dark": "{color.250.35}",
+        "light": "{color.250.85}"
+      }
     },
     "inverse-primary": {
-      "$value": "{color.235.35}"
+      "$value": {
+        "dark": "{color.235.35}",
+        "light": "{color.270.85}"
+      }
+    },
+    "link-visited": {
+      "$value": {
+        "dark": "{color.270.75}",
+        "light": "{color.300.35}"
+      }
     },
     "effect-blossom": {
-      "$value": "{color.330.85}"
+      "$value": {
+        "dark": "{color.330.85}",
+        "light": "{color.330.65}"
+      }
     },
     "effect-ember": {
-      "$value": "{color.40.75}"
+      "$value": {
+        "dark": "{color.40.75}",
+        "light": "{color.40.65}"
+      }
     },
     "effect-sunlight": {
-      "$value": "{color.70.95}"
+      "$value": {
+        "dark": "{color.70.95}",
+        "light": "{color.70.85}"
+      }
     },
     "focus-ring": {
-      "$value": "{color.235.85}"
+      "$value": {
+        "dark": "{color.235.85}",
+        "light": "{color.270.35}"
+      }
     },
     "data": {
       "fill": {
-        "$value": "{color.235.65}"
+        "$value": {
+          "dark": "{color.235.65}",
+          "light": "{color.235.35}"
+        }
       },
       "on-fill": {
-        "$value": "{color.235.5}"
+        "$value": {
+          "dark": "{color.235.5}",
+          "light": "{color.235.98}"
+        }
       }
     },
     "table-stripe": {
-      "$value": "{color.250.15}"
+      "$value": {
+        "dark": "{color.250.15}",
+        "light": "{color.250.98}"
+      }
     },
     "scene-light": {
       "$value": "{color.tertiary.fill}"
@@ -153,7 +267,10 @@
       "$value": "8deg"
     },
     "intensity": {
-      "$value": 0.7
+      "$value": {
+        "dark": 0.7,
+        "light": 0.35
+      }
     },
     "softness": {
       "$value": 1.5
@@ -231,13 +348,22 @@
       "$value": "20px"
     },
     "opacity": {
-      "$value": "78%"
+      "$value": {
+        "dark": "78%",
+        "light": "86%"
+      }
     },
     "edge-color": {
-      "$value": "color-mix(in oklab, {color.tertiary.fill} 36%, transparent)"
+      "$value": {
+        "dark": "color-mix(in oklab, {color.tertiary.fill} 36%, transparent)",
+        "light": "{color.white}"
+      }
     },
     "grain": {
-      "$value": "image-set(url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.202 0 0 0 -0.112'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E\") 1x, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.252 0 0 0 -0.14'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E\") 2x)"
+      "$value": {
+        "dark": "image-set(url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.202 0 0 0 -0.112'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E\") 1x, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.252 0 0 0 -0.14'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E\") 2x)",
+        "light": "image-set(url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.004 0 0 0 0 0.161 0 0 0 0 0.235 0.144 0 0 0 -0.08'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E\") 1x, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.004 0 0 0 0 0.161 0 0 0 0 0.235 0.18 0 0 0 -0.1'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E\") 2x)"
+      }
     },
     "scrim-blur": {
       "$value": "6px"
