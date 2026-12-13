@@ -9,7 +9,7 @@
 | [Base](../../../ai/DESIGN.base.md) | 紺桔梗を基準色にした、既定の Theme。 | ウェブサイト・ドキュメント・フォームなど、ほかの Theme に当てはまらない画面 / 読み物とフォームが混ざる画面 | ダッシュボード・管理画面など情報量の多い画面（→ Moss） / 夜の海・深さを主題にしたページ（→ Ocean） | 標準（本文 16px / 1.7） | light / dark |
 | [Mist](../../../ai/DESIGN.mist.md) | 霧の中で、近くの石だけが灰色の濃さで見える庭。 | 写真・作品・文章を主役にするページ（ポートフォリオ・展示・読み物） / 色を持ち込まない画面（モノクロの印刷・ほかのブランドの中に置く画面） | 情報量の多い画面（→ Moss） / 状態の色（赤・緑）で即座に見分けたい画面（→ Base） | 低（余白は全 Theme でいちばん広い） | light / dark |
 | [Moss](../../../ai/DESIGN.moss.md) | 地面に近く、小さく、密度の高い苔。 | ダッシュボード・管理画面など情報量の多い画面 / 数値・表・グラフ・日付の格子を並べる画面 | Hero で始まるサイト・物語のページ（→ Base / Ocean） / 長い読み物だけの画面（→ Base） | 高（本文 14px / 1.6） | light / dark |
-| [Ocean](../../../ai/DESIGN.ocean.md) | クジラが泳ぐ、大きく冷たい海。 | 夜・海・深さを主題にしたサイト・物語・展示のページ / Hero と大きな見出しで始まるページ | light が要る画面・印刷（Ocean は dark のみ） / 情報量の多い画面（→ Moss） | 低（本文 18px。tablet 以上） | dark |
+| [Ocean](../../../ai/DESIGN.ocean.md) | クジラが泳ぐ、大きく冷たい海。 | 夜・海・深さを主題にしたサイト・物語・展示のページ / Hero と大きな見出しで始まるページ | ページ全体が light の画面・印刷（Ocean のページは dark のみ） / 情報量の多い画面（→ Moss） | 低（本文 18px。tablet 以上） | dark |
 
 ## Base
 
@@ -53,9 +53,9 @@
 
 - keywords：深い・静か・冷たい・大きい・浮力・水平線・夜光虫
 - 硬さ：低〜中
-- **dark だけ** — Mode = dark のみ。`data-mode` は無視される。light の配色を足さない。
+- **ページは dark** — ページの Mode = dark のみ（`<html>` の `data-mode`・OS の設定は無視される）。部分だけ light（空と海）= Ocean の中の要素に `data-mode="light"`。その要素に `background: var(--nf-color-surface-container-low-fill)`・`color: var(--nf-color-surface-on-fill)` を書く。
 - **真上の光** — 光 = ほぼ真上（8deg）、柔らかさ 1.5。影は Elevation だけ。
 - **浮力** — surface = `spring-buoyant`（少し行き過ぎて戻る）、swell = 600ms・`out-gentle`。動きは Motion トークンから。
 - **静かな大きさ** — 見出しは大きく（headline 40px。tablet 以上）、太さは 500。字間 0.04em・`"palt"`。
 - **大きな丸み** — `--nf-shape-card` = 24px、`corner-l` = 24px。角を立てない。
-- やらないこと：light の画面を作る／見出しを 700 に戻す（display を除く）／Effect を本文の前に重ねる／角の立った箱を置く
+- やらないこと：ページ全体を light にする／見出しを 700 に戻す（display を除く）／Effect を本文の前に重ねる／角の立った箱を置く

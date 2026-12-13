@@ -48,19 +48,19 @@
       "northStar": "深く静かな夜の海：真上からのにじむ光と、浮力で少し行き過ぎる動き。",
       "keywords": ["深い", "静か", "冷たい", "大きい", "浮力", "水平線", "夜光虫"],
       "bestFor": ["夜・海・深さを主題にしたサイト・物語・展示のページ", "Hero と大きな見出しで始まるページ"],
-      "avoidFor": ["light が要る画面・印刷（Ocean は dark のみ）", "情報量の多い画面（→ Moss）"],
+      "avoidFor": ["ページ全体が light の画面・印刷（Ocean のページは dark のみ）", "情報量の多い画面（→ Moss）"],
       "formality": "低〜中",
       "density": "低（本文 18px。tablet 以上）",
       "rules": [
-        { "name": "dark だけ", "rule": "Mode = dark のみ。`data-mode` は無視される。light の配色を足さない。" },
+        { "name": "ページは dark", "rule": "ページの Mode = dark のみ（`<html>` の `data-mode`・OS の設定は無視される）。部分だけ light（空と海）= Ocean の中の要素に `data-mode=\"light\"`。その要素に `background: var(--nf-color-surface-container-low-fill)`・`color: var(--nf-color-surface-on-fill)` を書く。" },
         { "name": "真上の光", "rule": "光 = ほぼ真上（8deg）、柔らかさ 1.5。影は Elevation だけ。" },
         { "name": "浮力", "rule": "surface = `spring-buoyant`（少し行き過ぎて戻る）、swell = 600ms・`out-gentle`。動きは Motion トークンから。" },
         { "name": "静かな大きさ", "rule": "見出しは大きく（headline 40px。tablet 以上）、太さは 500。字間 0.04em・`\"palt\"`。" },
         { "name": "大きな丸み", "rule": "`--nf-shape-card` = 24px、`corner-l` = 24px。角を立てない。" }
       ],
-      "dont": ["light の画面を作る", "見出しを 700 に戻す（display を除く）", "Effect を本文の前に重ねる", "角の立った箱を置く"],
+      "dont": ["ページ全体を light にする", "見出しを 700 に戻す（display を除く）", "Effect を本文の前に重ねる", "角の立った箱を置く"],
       "range": [
-        { "item": "色", "range": "冷たい青の色相（235・250）。Effect の色は `--nf-color-effect-*` だけ" },
+        { "item": "色", "range": "冷たい青の色相（235・250）。部分の light（空と海）= 白・250-98 の地、250-15 の文字、270-35 の強調。Effect の色は `--nf-color-effect-*` だけ" },
         { "item": "幅", "range": "`--nf-grid-max-width`（1440px）まで" },
         { "item": "Effect", "range": "Noctiluca、またはなし" }
       ]

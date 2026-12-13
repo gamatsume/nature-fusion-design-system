@@ -1,4 +1,4 @@
-import { s as e, t } from "./registry-Fm0bV4jR.js";
+import { s as e, t } from "./registry-BeJTQhTZ.js";
 import { createContext as n, useContext as r, useLayoutEffect as i, useMemo as a } from "react";
 import { jsx as o } from "react/jsx-runtime";
 // src/themes/NatureTheme.tsx

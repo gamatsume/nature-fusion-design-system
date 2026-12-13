@@ -14,7 +14,223 @@ var e = {
 	mist: ["light", "dark"],
 	moss: ["light", "dark"],
 	ocean: ["dark"]
-}, i = [
+}, i = { ocean: ["light"] }, a = { ocean: { light: {
+	color: {
+		primary: {
+			fill: "#3A5477",
+			"on-fill": "#F8F9FF"
+		},
+		"primary-container": {
+			fill: "#E8F1FF",
+			"on-fill": "#002645"
+		},
+		secondary: {
+			fill: "#365769",
+			"on-fill": "#F4FAFF"
+		},
+		"secondary-container": {
+			fill: "#E3F4FE",
+			"on-fill": "#01293C"
+		},
+		"secondary-container-icon": "#365769",
+		tertiary: {
+			fill: "#325957",
+			"on-fill": "#E1FFFC"
+		},
+		"tertiary-container": {
+			fill: "#CDF9F5",
+			"on-fill": "#022B28"
+		},
+		data: {
+			fill: "#345765",
+			"on-fill": "#F3FBFE"
+		},
+		surface: { "on-fill": "#01293C" },
+		"surface-container-low": {
+			fill: "#F4FAFF",
+			"on-fill": "#01293C"
+		},
+		"surface-container": {
+			fill: "#E3F4FE",
+			"on-fill": "#01293C"
+		},
+		"surface-container-high": {
+			fill: "#B6D9F2",
+			"on-fill": "#01293C"
+		},
+		"surface-overlay": { "on-fill": "#01293C" },
+		"inverse-surface": {
+			fill: "#01293C",
+			"on-fill": "#E3F4FE"
+		},
+		"on-surface-variant": "#365769",
+		outline: "#69889D",
+		"outline-variant": "#B6D9F2",
+		"outline-disabled": "#B6D9F2",
+		"table-stripe": "#F4FAFF",
+		"inverse-primary": "#BCD6FD",
+		"link-visited": "#524A88",
+		"effect-blossom": "#C98AC1",
+		"focus-ring": "#3A5477",
+		"scene-light": "#325957",
+		"scene-sky": "color-mix(in oklab, #E8F1FF 70%, #FFFFFF)",
+		"scene-beam": "color-mix(in oklab, #325957 7%, transparent)",
+		"scene-leaf": "color-mix(in oklab, #325957 30%, transparent)",
+		"scene-earth": "#FFFFFF"
+	},
+	elevation: {
+		level1: "1px 4px 24px rgb(0 0 0 / 0.14)",
+		level2: "1px 10px 60px rgb(0 0 0 / 0.182)"
+	},
+	"font-feature": { heading: "\"palt\"" },
+	grid: {
+		gutter: {
+			sp: "16px",
+			tablet: "32px",
+			pc: "40px",
+			wide: "40px"
+		},
+		margin: {
+			sp: "24px",
+			tablet: "52px",
+			pc: "84px",
+			wide: "84px"
+		},
+		"max-width": "1440px"
+	},
+	"letter-spacing": { heading: "0.04em" },
+	light: {
+		angle: "8deg",
+		softness: 1.5
+	},
+	material: {
+		blur: "20px",
+		edge: "inset calc(sin(8deg) * 1px) calc(cos(8deg) * 1px) 0 #FFFFFF",
+		grain: "image-set(url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.004 0 0 0 0 0.161 0 0 0 0 0.235 0.144 0 0 0 -0.08'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E\") 1x, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.004 0 0 0 0 0.161 0 0 0 0 0.235 0.18 0 0 0 -0.1'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E\") 2x)",
+		"scrim-blur": "6px"
+	},
+	motion: {
+		shimmer: { duration: "200ms" },
+		surface: {
+			duration: "400ms",
+			easing: "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)",
+			distance: "8px",
+			to: "1px 4px 24px rgb(0 0 0 / 0.14)"
+		},
+		swell: {
+			duration: "600ms",
+			easing: "cubic-bezier(0.05, 0.7, 0.1, 1)",
+			distance: "24px",
+			to: "1px 10px 60px rgb(0 0 0 / 0.182)"
+		},
+		settle: {
+			duration: "300ms",
+			easing: "cubic-bezier(0.16, 0, 0.42, 0.32)",
+			distance: "8px",
+			from: "1px 4px 24px rgb(0 0 0 / 0.14)"
+		},
+		current: {
+			duration: "400ms",
+			easing: "cubic-bezier(0.45, 0, 0.25, 1)"
+		}
+	},
+	"motion-ambient": { duration: "15000ms" },
+	rhythm: {
+		tight: {
+			sp: "8px",
+			tablet: "12px",
+			pc: "12px",
+			wide: "12px"
+		},
+		lead: {
+			sp: "104px",
+			tablet: "104px",
+			pc: "136px",
+			wide: "136px"
+		},
+		section: {
+			sp: "168px",
+			tablet: "212px",
+			pc: "220px",
+			wide: "220px"
+		}
+	},
+	shape: {
+		"corner-m": "16px",
+		"corner-l": "24px",
+		card: "24px",
+		drawer: "24px",
+		"menu-button": "16px"
+	},
+	space: {
+		"3xs": {
+			sp: "6px",
+			tablet: "6px",
+			pc: "8px",
+			wide: "8px"
+		},
+		"2xs": {
+			sp: "8px",
+			tablet: "12px",
+			pc: "12px",
+			wide: "12px"
+		},
+		l: {
+			sp: "84px",
+			tablet: "84px",
+			pc: "96px",
+			wide: "96px"
+		},
+		xl: {
+			sp: "104px",
+			tablet: "104px",
+			pc: "136px",
+			wide: "136px"
+		},
+		"2xl": {
+			sp: "136px",
+			tablet: "168px",
+			pc: "168px",
+			wide: "168px"
+		},
+		"3xl": {
+			sp: "168px",
+			tablet: "212px",
+			pc: "212px",
+			wide: "212px"
+		}
+	},
+	typescale: {
+		headline: {
+			size: {
+				sp: "24px",
+				tablet: "40px",
+				pc: "40px",
+				wide: "40px"
+			},
+			weight: 500
+		},
+		"headline-sm": {
+			size: {
+				sp: "24px",
+				tablet: "40px",
+				pc: "40px",
+				wide: "40px"
+			},
+			weight: 500
+		},
+		"title-xl": { weight: 500 },
+		"title-lg": { weight: 500 },
+		"title-md": { weight: 500 },
+		"title-sm": { weight: 500 },
+		"body-md": { size: {
+			sp: "16px",
+			tablet: "18px",
+			pc: "18px",
+			wide: "18px"
+		} }
+	}
+} } }, o = [
 	{
 		name: "350",
 		hue: 350
@@ -75,7 +291,7 @@ var e = {
 		name: "gray",
 		hue: null
 	}
-], a = [
+], s = [
 	98,
 	95,
 	85,
@@ -87,7 +303,7 @@ var e = {
 	25,
 	15,
 	5
-], o = {
+], c = {
 	color: {
 		10: {
 			5: "#2B000C",
@@ -437,7 +653,7 @@ var e = {
 		1440: "1440px",
 		1600: "1600px"
 	}
-}, s = {
+}, l = {
 	color: {
 		primary: {
 			fill: {
@@ -1308,7 +1524,7 @@ var e = {
 		"effect-reveal-trail": "120px",
 		"header-blur": "12px"
 	}
-}, c = {
+}, u = {
 	base: {},
 	mist: {
 		color: {
@@ -2453,7 +2669,7 @@ var e = {
 		},
 		component: { "header-blur": "20px" }
 	}
-}, l = {
+}, d = {
 	color: {
 		primary: {
 			fill: "var(--nf-color-primary-fill)",
@@ -2932,7 +3148,7 @@ var e = {
 		"effect-reveal-trail": "var(--nf-component-effect-reveal-trail)",
 		"header-blur": "var(--nf-component-header-blur)"
 	}
-}, u = [
+}, f = [
 	{
 		name: "--color-nf-primary",
 		source: "--nf-color-primary-fill",
@@ -5523,7 +5739,7 @@ var e = {
 			ocean: 110
 		}
 	}
-], d = [
+], p = [
 	{
 		old: "--nf-spacing-4xs",
 		new: "--nf-space-4xs"
@@ -5738,7 +5954,7 @@ var e = {
 	}
 ];
 // src/themes/defineTheme.ts
-function f(e) {
+function m(e) {
 	return {
 		name: e.name,
 		label: e.label,
@@ -5749,15 +5965,15 @@ function f(e) {
 		effectModes: e.effectModes ?? r[e.name]
 	};
 }
-function p(e, t) {
+function h(e, t) {
 	return e.modes.length === 1 ? e.modes[0] : t !== "system" && e.modes.includes(t) ? t : void 0;
 }
 // src/themes/base.ts
-var m = f({
+var g = m({
 	name: "base",
 	label: "Base",
 	effect: "komorebi"
-}), h = f({
+}), _ = m({
 	name: "moss",
 	label: "Moss",
 	components: {
@@ -5774,7 +5990,7 @@ var m = f({
 		speed: .4
 	},
 	effectModes: ["dark"]
-}), g = f({
+}), v = m({
 	name: "ocean",
 	label: "Ocean",
 	components: {
@@ -5783,7 +5999,7 @@ var m = f({
 		Hero: "ocean"
 	},
 	effect: "noctiluca"
-}), _ = f({
+}), y = m({
 	name: "mist",
 	label: "Mist",
 	components: {
@@ -5791,10 +6007,10 @@ var m = f({
 		Footer: "mist",
 		Hero: "mist"
 	}
-}), v = {
-	base: m,
-	moss: h,
-	ocean: g,
-	mist: _
+}), b = {
+	base: g,
+	moss: _,
+	ocean: v,
+	mist: y
 };
-export { d as _, m as a, e as c, t as d, o as f, c as g, n as h, h as i, i as l, r as m, _ as n, f as o, u as p, g as r, p as s, v as t, a as u, s as v, l as y };
+export { a as _, g as a, l as b, e as c, t as d, c as f, i as g, n as h, _ as i, o as l, r as m, y as n, m as o, f as p, v as r, h as s, b as t, s as u, u as v, d as x, p as y };

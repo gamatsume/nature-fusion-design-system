@@ -28,6 +28,8 @@ export interface FooterGroup {
     title: ReactNode;
     links: FooterLink[];
 }
+/** stage only: where the scene's decoration goes. top = above the band. floor = the very bottom, under the base row. */
+export type FooterScenePlacement = 'top' | 'floor';
 export interface FooterProps {
     /** Default: the theme's default (standard). */
     variant?: FooterVariant;
@@ -52,6 +54,11 @@ export interface FooterProps {
     layout?: FooterLayout;
     /** stage only: decoration in the scene above the band (aria-hidden), set in the band's container, at its bottom. e.g. Utakata with drive="rise" and fit="width". */
     scene?: ReactNode;
+    /**
+     * stage only: where `scene` goes. top = in the scene above the band, at its bottom. floor = the very bottom of the footer,
+     * under the base row: sunk into the bottom edge, its top fading too (the water and the light stay above). Default: top.
+     */
+    scenePlacement?: FooterScenePlacement;
     /** stage only: an Effect layer under the whole footer (aria-hidden, behind the band). e.g. Shinkai. */
     effect?: ReactNode;
     /** standard and ocean. Default: visible. */

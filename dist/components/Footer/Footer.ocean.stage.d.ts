@@ -8,4 +8,4 @@ import { FooterProps } from './Footer';
  * --nf-rise (riseOnView): melted while out of view, formed once the scene's [data-nf-rise-target] (else the scene) is 60% in view.
  * Ignores compactLayout, density, wordmark and ambient.
  */
-export declare function FooterOceanStage({ logo, description, groups, navigationLabel, copyright, credit, mark, scene, effect, logoVisibility, linkHover, className, }: FooterProps): import('react').JSX.Element;
+export declare function FooterOceanStage({ logo, description, groups, navigationLabel, copyright, credit, mark, scene, scenePlacement, effect, logoVisibility, linkHover, className, }: FooterProps): import('react').JSX.Element;

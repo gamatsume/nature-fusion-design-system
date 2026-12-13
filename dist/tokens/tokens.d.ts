@@ -15,6 +15,252 @@ export declare const themeModes: {
     readonly moss: readonly ["light", "dark"];
     readonly ocean: readonly ["dark"];
 };
+/** Modes a one-mode theme takes on part of a page only (data-mode on an element inside it). The page keeps themeModes. */
+export declare const themeScopeModes: Partial<Record<ThemeName, readonly Mode[]>>;
+/** Semantic raw values that differ from base, per theme × scope mode. */
+export declare const themeScopeTokens: {
+    readonly ocean: {
+        readonly light: {
+            readonly color: {
+                readonly primary: {
+                    readonly fill: "#3A5477";
+                    readonly "on-fill": "#F8F9FF";
+                };
+                readonly "primary-container": {
+                    readonly fill: "#E8F1FF";
+                    readonly "on-fill": "#002645";
+                };
+                readonly secondary: {
+                    readonly fill: "#365769";
+                    readonly "on-fill": "#F4FAFF";
+                };
+                readonly "secondary-container": {
+                    readonly fill: "#E3F4FE";
+                    readonly "on-fill": "#01293C";
+                };
+                readonly "secondary-container-icon": "#365769";
+                readonly tertiary: {
+                    readonly fill: "#325957";
+                    readonly "on-fill": "#E1FFFC";
+                };
+                readonly "tertiary-container": {
+                    readonly fill: "#CDF9F5";
+                    readonly "on-fill": "#022B28";
+                };
+                readonly data: {
+                    readonly fill: "#345765";
+                    readonly "on-fill": "#F3FBFE";
+                };
+                readonly surface: {
+                    readonly "on-fill": "#01293C";
+                };
+                readonly "surface-container-low": {
+                    readonly fill: "#F4FAFF";
+                    readonly "on-fill": "#01293C";
+                };
+                readonly "surface-container": {
+                    readonly fill: "#E3F4FE";
+                    readonly "on-fill": "#01293C";
+                };
+                readonly "surface-container-high": {
+                    readonly fill: "#B6D9F2";
+                    readonly "on-fill": "#01293C";
+                };
+                readonly "surface-overlay": {
+                    readonly "on-fill": "#01293C";
+                };
+                readonly "inverse-surface": {
+                    readonly fill: "#01293C";
+                    readonly "on-fill": "#E3F4FE";
+                };
+                readonly "on-surface-variant": "#365769";
+                readonly outline: "#69889D";
+                readonly "outline-variant": "#B6D9F2";
+                readonly "outline-disabled": "#B6D9F2";
+                readonly "table-stripe": "#F4FAFF";
+                readonly "inverse-primary": "#BCD6FD";
+                readonly "link-visited": "#524A88";
+                readonly "effect-blossom": "#C98AC1";
+                readonly "focus-ring": "#3A5477";
+                readonly "scene-light": "#325957";
+                readonly "scene-sky": "color-mix(in oklab, #E8F1FF 70%, #FFFFFF)";
+                readonly "scene-beam": "color-mix(in oklab, #325957 7%, transparent)";
+                readonly "scene-leaf": "color-mix(in oklab, #325957 30%, transparent)";
+                readonly "scene-earth": "#FFFFFF";
+            };
+            readonly elevation: {
+                readonly level1: "1px 4px 24px rgb(0 0 0 / 0.14)";
+                readonly level2: "1px 10px 60px rgb(0 0 0 / 0.182)";
+            };
+            readonly "font-feature": {
+                readonly heading: "\"palt\"";
+            };
+            readonly grid: {
+                readonly gutter: {
+                    readonly sp: "16px";
+                    readonly tablet: "32px";
+                    readonly pc: "40px";
+                    readonly wide: "40px";
+                };
+                readonly margin: {
+                    readonly sp: "24px";
+                    readonly tablet: "52px";
+                    readonly pc: "84px";
+                    readonly wide: "84px";
+                };
+                readonly "max-width": "1440px";
+            };
+            readonly "letter-spacing": {
+                readonly heading: "0.04em";
+            };
+            readonly light: {
+                readonly angle: "8deg";
+                readonly softness: 1.5;
+            };
+            readonly material: {
+                readonly blur: "20px";
+                readonly edge: "inset calc(sin(8deg) * 1px) calc(cos(8deg) * 1px) 0 #FFFFFF";
+                readonly grain: "image-set(url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.004 0 0 0 0 0.161 0 0 0 0 0.235 0.144 0 0 0 -0.08'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E\") 1x, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.004 0 0 0 0 0.161 0 0 0 0 0.235 0.18 0 0 0 -0.1'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E\") 2x)";
+                readonly "scrim-blur": "6px";
+            };
+            readonly motion: {
+                readonly shimmer: {
+                    readonly duration: "200ms";
+                };
+                readonly surface: {
+                    readonly duration: "400ms";
+                    readonly easing: "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)";
+                    readonly distance: "8px";
+                    readonly to: "1px 4px 24px rgb(0 0 0 / 0.14)";
+                };
+                readonly swell: {
+                    readonly duration: "600ms";
+                    readonly easing: "cubic-bezier(0.05, 0.7, 0.1, 1)";
+                    readonly distance: "24px";
+                    readonly to: "1px 10px 60px rgb(0 0 0 / 0.182)";
+                };
+                readonly settle: {
+                    readonly duration: "300ms";
+                    readonly easing: "cubic-bezier(0.16, 0, 0.42, 0.32)";
+                    readonly distance: "8px";
+                    readonly from: "1px 4px 24px rgb(0 0 0 / 0.14)";
+                };
+                readonly current: {
+                    readonly duration: "400ms";
+                    readonly easing: "cubic-bezier(0.45, 0, 0.25, 1)";
+                };
+            };
+            readonly "motion-ambient": {
+                readonly duration: "15000ms";
+            };
+            readonly rhythm: {
+                readonly tight: {
+                    readonly sp: "8px";
+                    readonly tablet: "12px";
+                    readonly pc: "12px";
+                    readonly wide: "12px";
+                };
+                readonly lead: {
+                    readonly sp: "104px";
+                    readonly tablet: "104px";
+                    readonly pc: "136px";
+                    readonly wide: "136px";
+                };
+                readonly section: {
+                    readonly sp: "168px";
+                    readonly tablet: "212px";
+                    readonly pc: "220px";
+                    readonly wide: "220px";
+                };
+            };
+            readonly shape: {
+                readonly "corner-m": "16px";
+                readonly "corner-l": "24px";
+                readonly card: "24px";
+                readonly drawer: "24px";
+                readonly "menu-button": "16px";
+            };
+            readonly space: {
+                readonly "3xs": {
+                    readonly sp: "6px";
+                    readonly tablet: "6px";
+                    readonly pc: "8px";
+                    readonly wide: "8px";
+                };
+                readonly "2xs": {
+                    readonly sp: "8px";
+                    readonly tablet: "12px";
+                    readonly pc: "12px";
+                    readonly wide: "12px";
+                };
+                readonly l: {
+                    readonly sp: "84px";
+                    readonly tablet: "84px";
+                    readonly pc: "96px";
+                    readonly wide: "96px";
+                };
+                readonly xl: {
+                    readonly sp: "104px";
+                    readonly tablet: "104px";
+                    readonly pc: "136px";
+                    readonly wide: "136px";
+                };
+                readonly "2xl": {
+                    readonly sp: "136px";
+                    readonly tablet: "168px";
+                    readonly pc: "168px";
+                    readonly wide: "168px";
+                };
+                readonly "3xl": {
+                    readonly sp: "168px";
+                    readonly tablet: "212px";
+                    readonly pc: "212px";
+                    readonly wide: "212px";
+                };
+            };
+            readonly typescale: {
+                readonly headline: {
+                    readonly size: {
+                        readonly sp: "24px";
+                        readonly tablet: "40px";
+                        readonly pc: "40px";
+                        readonly wide: "40px";
+                    };
+                    readonly weight: 500;
+                };
+                readonly "headline-sm": {
+                    readonly size: {
+                        readonly sp: "24px";
+                        readonly tablet: "40px";
+                        readonly pc: "40px";
+                        readonly wide: "40px";
+                    };
+                    readonly weight: 500;
+                };
+                readonly "title-xl": {
+                    readonly weight: 500;
+                };
+                readonly "title-lg": {
+                    readonly weight: 500;
+                };
+                readonly "title-md": {
+                    readonly weight: 500;
+                };
+                readonly "title-sm": {
+                    readonly weight: 500;
+                };
+                readonly "body-md": {
+                    readonly size: {
+                        readonly sp: "16px";
+                        readonly tablet: "18px";
+                        readonly pc: "18px";
+                        readonly wide: "18px";
+                    };
+                };
+            };
+        };
+    };
+};
 /** Primitive palettes in display order (hue = CIELCh D65 hue, null for gray). */
 export declare const colorPalettes: readonly [{
     readonly name: "350";

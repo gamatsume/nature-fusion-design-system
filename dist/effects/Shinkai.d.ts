@@ -15,6 +15,8 @@ export interface ShinkaiProps {
     allowTouch?: boolean;
     /** Runs under prefers-reduced-motion. Default false. The page's motion pause still stops it. */
     allowReducedMotion?: boolean;
+    /** melt: the small lights round the source (the melting balls, the two drops, the warm discs). false = without them; the shaft, glow and motes stay. Default true. */
+    glints?: boolean;
     className?: string;
 }
 /**
