@@ -49,6 +49,8 @@ export const RiseJapanese: Story = {
   args: { text: '冷たい海でクジラが歌い、潜ったあとも歌が残る。', drive: 'rise' },
   render: (args) => <RiseScene {...args} />,
 };
+/** tide: once formed, the words keep melting and forming again (paused while out of view). */
+export const RiseTide: Story = { args: { text: 'Into the deep', drive: 'rise', tide: true }, render: (args) => <RiseScene {...args} /> };
 /** fit="width": one line as wide as Utakata from 768px; below, the words wrap. */
 export const FitWidth: Story = {
   args: { text: 'Into the deep', drive: 'rise', fit: 'width' },

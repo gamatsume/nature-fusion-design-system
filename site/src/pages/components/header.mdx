@@ -371,7 +371,7 @@ Ocean で `variant="standard"` = Base の作り。
 | `menuIcon` | `'lines' \| 'horizon'` | `lines` | メニュー・閉じるボタンのアイコン（[アイコン](#アイコン)）。`ocean`・`moss` では使わない |
 | `menuClassName` | `string` | — | ドロワー・全画面のメニューに付けるクラス（portal に出るので `className` は届かない）。`moss` では使わない |
 | `actions` | `ReactNode` | — | バーの右端（検索・言語）。`ocean` は出さない |
-| `drawerActions` | `ReactNode` | — | ドロワー・全画面のメニューの末尾。操作するとメニューが閉じる。`moss` では使わない |
+| `drawerActions` | `ReactNode` | — | ドロワー・全画面のメニューの末尾。リンク・ボタンを操作するとメニューが閉じる。設定の部品（Switch・チェックボックス・ラジオ・セレクト）は閉じない（動きを止める Switch など）。`moss` では使わない |
 | `skipTo` | `string` | — | スキップリンクの飛び先（`#main`） |
 | `skipLabel` | `string` | `本文へスキップ` | スキップリンクの文言 |
 | `menuLabel` | `string` | `メニュー` | メニューボタン・ドロワーの見出し。`icon` のときはメニューボタンの `aria-label` にもなる。`moss` では使わない |

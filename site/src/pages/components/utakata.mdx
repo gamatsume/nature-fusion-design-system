@@ -102,6 +102,23 @@ export const fitCode = `
 
 - 使用例：[Footer の stage](/components/footer#stage)。
 
+### 溶けては結ぶ（tide）
+
+`tide` = `drive="rise"` で結んだあとも、語が溶けては結ぶをくり返す。左の語が少し先に動く。
+
+| 項目 | 定義 |
+|---|---|
+| 1回の長さ | `current` × 30（Ocean 12 秒・Base 6 秒）。結んだまま 40% → 溶ける → 溶けたまま 10% → 結ぶ |
+| 語の遅れ | 左端の語が右端の語より 1回の長さの 10% 先 |
+| 結び具合 | 光の量と tide の、低いほう。光が来ているあいだ（`deep`・`rising`）は待ち、結び終えてから始まる |
+| 止まる | 画面の外では止める。動きを減らす設定・`data-motion="paused"` では動かさず、くっきり表示 |
+
+5 秒を超えて動き続けるので、ページに動きを止める操作（[Motion Pause Toggle](/components/motion-pause-toggle)）を置く。
+
+<Preview column>
+  <Utakata text="Into the deep" drive="rise" tide className="nf-typescale-display-md" style={{ margin: 0 }} />
+</Preview>
+
 ### 幅いっぱい（fit）
 
 `fit="width"` = 768px 以上で1行にし、Utakata の幅いっぱいの大きさにする。幅は置く側が決める（ブロックの幅）。
@@ -144,6 +161,7 @@ export const fitCode = `
 | `appear` | `[number, number]` | `[0.05, 0.35]` | 結ぶ区間（画面の下端 = 0・上端 = 1）。`scroll` だけ |
 | `vanish` | `[number, number] \| false` | `[0.68, 0.95]` | 消える区間。`false` = 消えない。`scroll` だけ |
 | `stagger` | `number` | `0.08` | 行の左端の語が右端の語より先に進む量（画面の高さに対する割合）。`scroll` だけ |
+| `tide` | `boolean` | `false` | `rise` だけ。結んだあとも溶けては結ぶをくり返す。画面の外では止める |
 
 ## アクセシビリティ
 
@@ -152,4 +170,4 @@ export const fitCode = `
 | 読み上げ | 文全体を視覚的に隠して置き、語の要素は `aria-hidden` | 1.3.1 |
 | 動き | `prefers-reduced-motion: reduce`・`data-motion="paused"`（html か祖先）で止め、くっきり表示。`rise` では光の量 = 1 | 2.3.3 |
 | 文字のコントラスト | ぼけの途中の語は薄いが `aria-hidden`。読む文は隠した全文と、止まったときのくっきりした語 | 1.4.3 |
-| 自動の動き | `scroll` はスクロールにだけ連動する。`rise` は見えたときに1回だけ動き、5 秒以内（Ocean 4.8 秒）に止まる | 2.2.2 |
+| 自動の動き | `scroll` はスクロールにだけ連動する。`rise` は見えたときに1回だけ動き、5 秒以内（Ocean 4.8 秒）に止まる。`tide` は動き続けるので、ページに動きを止める操作が要る（`data-motion="paused"` で止まる） | 2.2.2 |

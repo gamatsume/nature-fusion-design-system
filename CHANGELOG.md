@@ -22,6 +22,9 @@
   - `blur`・`drift`（既定 = トークン `--nf-utakata-blur` 0.18em・`--nf-utakata-drift` 0.25em）、`appear`・`vanish`（`false` = 消えない）・`stagger`
   - 動きを減らす設定・ページの動きを止める操作・JavaScript なし：くっきり表示のまま止まる
 - Header の `menu="both"`（pc でもナビの横にメニューボタン → ドロワー）と `menuIcon`（`lines`・`horizon` = 細く長い2本線。hover・フォーカスで上下の長さが入れ替わる）
+- Shinkai の `glints`（melt だけ。`false` = 光源のまわりの小さな光（溶けてつながる玉・したたる 2 つ・暖かいぼけの玉）を描かない。光の筋・芯・粒は残る）
+- Utakata の `tide`（`drive="rise"` だけ）：結んだあとも語が溶けては結ぶをくり返す
+  - 1回 = `current` × 30（Ocean 12 秒）。画面の外・動きを減らす設定・ページの動きを止める操作では止まる
 - Header の `menuButtonVariant`（`outlined`・`plain`・`tonal`）と `menuClassName`（ドロワー・全画面のメニューのクラス）。ボタンの文字の span にクラス `nf-header__menu-label` を付けた
 - Footer の `compactLayout`（`columns`・`stack`）・`density`（`default`・`airy`）・`wordmark`・`ambient`（`none`・`bubbles`）
 - `--nf-motion-ambient-duration`：ゆっくり繰り返す背景の動きの1周（Base 12s・Ocean 15s）
@@ -72,6 +75,7 @@
 - アイコン `PauseIcon`・`PlayIcon`（`@nf/icons`。縦長のキーライン。アイコンは 47 個に）
 
 ### 変更
+- Header の `drawerActions`：設定の部品（Switch・チェックボックス・ラジオ・セレクト）を操作してもメニューを閉じない。リンク・ボタンは今までどおり閉じる
 - Effect `DeepWater` の名前を `Shinkai`（深海）に変えた（dist fa0c3c3 で koon に渡した名前）
   - `DeepWater`・`DeepWaterProps`・`DeepWaterPattern` とクラス `.nf-deep-water` は、別名として残す（`@deprecated`。V2 で消す）
   - サイトの `/effects/deep-water` は `/effects/shinkai` へ転送する

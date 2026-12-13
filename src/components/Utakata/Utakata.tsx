@@ -32,6 +32,8 @@ export interface UtakataProps {
   vanish?: UtakataRange | false;
   /** Lead of the first word over the last one in a line, as a share of the screen height. scroll only. Default: 0.08. */
   stagger?: number;
+  /** rise only: once formed, the words keep melting and forming again, slowly (the left one a little ahead). Runs only while in view. Default: false. */
+  tide?: boolean;
   className?: string;
   style?: CSSProperties;
 }
@@ -63,6 +65,7 @@ const smooth = (a: number, b: number, v: number) => {
  * Utakata (うたかた): a sentence whose words gather out of a blur into letters as they rise into view, and melt away
  * upward near the top. Tied to scrolling; each word follows its own place on the screen, the left one a little ahead.
  * drive="rise": the words form instead with the ancestor's light, --nf-rise (riseOnView), in CSS; the left one a little ahead.
+ * tide (rise only): once formed, the words keep melting and forming again.
  * prefers-reduced-motion, the page's motion pause (or data-motion="paused" on an ancestor), or no JavaScript: the sentence stays
  * sharp and still.
  */
@@ -76,6 +79,7 @@ export function Utakata({
   appear = [0.05, 0.35],
   vanish = [0.68, 0.95],
   stagger = 0.08,
+  tide = false,
   className,
   style,
 }: UtakataProps) {
@@ -152,6 +156,18 @@ export function Utakata({
     };
   }, [drive, text, blur, drift, a0, a1, v0, v1, stagger, filterId]);
 
+  // tide: the loop runs only while the sentence is in view (Utakata.css pauses it without data-in-view)
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || drive !== 'rise' || !tide || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([entry]) => el.toggleAttribute('data-in-view', !!entry?.isIntersecting));
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      el.removeAttribute('data-in-view');
+    };
+  }, [drive, tide]);
+
   // fit="width": from 768px, the one-line size that fills the width (the line scales with the size; the bearing is pulled in)
   useEffect(() => {
     const el = ref.current;
@@ -205,6 +221,7 @@ export function Utakata({
       className={cx('nf-utakata', className)}
       style={rootStyle}
       data-drive={drive}
+      data-tide={rise && tide ? '' : undefined}
       data-fit={fit === 'none' ? undefined : fit}
       {...(rise && { [RISE_TARGET_ATTRIBUTE]: '' })}
     >

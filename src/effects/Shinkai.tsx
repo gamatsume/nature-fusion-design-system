@@ -24,6 +24,8 @@ export interface ShinkaiProps {
   allowTouch?: boolean;
   /** Runs under prefers-reduced-motion. Default false. The page's motion pause still stops it. */
   allowReducedMotion?: boolean;
+  /** melt: the small lights round the source (the melting balls, the two drops, the warm discs). false = without them; the shaft, glow and motes stay. Default true. */
+  glints?: boolean;
   className?: string;
 }
 
@@ -60,7 +62,7 @@ const COLORS_MELT: Colors = {
   page: (f) => f.rgb('surface'),
   warm: (f) => saturate(f.rgb('effect-sunlight'), 3),
 };
-const UNIFORMS = ['uRes', 'uUnit', 'uDpr', 'uTime', 'uRise', 'uAngle', 'uGain', 'uImg', 'uImgSize', ...Object.keys(COLORS).map((k) => 'u' + k[0].toUpperCase() + k.slice(1))] as const;
+const UNIFORMS = ['uRes', 'uUnit', 'uDpr', 'uTime', 'uRise', 'uAngle', 'uGain', 'uGlints', 'uImg', 'uImgSize', ...Object.keys(COLORS).map((k) => 'u' + k[0].toUpperCase() + k.slice(1))] as const;
 
 interface Res {
   prog: WebGLProgram;
@@ -93,7 +95,7 @@ export function Shinkai(props: ShinkaiProps) {
   return <ShinkaiField key={`${pattern} ${src ?? ''}`} {...props} pattern={pattern} />;
 }
 
-function ShinkaiField({ pattern, src, rise, still, allowTouch, allowReducedMotion, className }: ShinkaiProps & { pattern: ShinkaiPattern }) {
+function ShinkaiField({ pattern, src, rise, still, allowTouch, allowReducedMotion, glints = true, className }: ShinkaiProps & { pattern: ShinkaiPattern }) {
   const ref = useRef<HTMLDivElement>(null);
   // data-motion="paused" on an ancestor (the docs' "paused" samples) = still
   const [pausedAbove, setPausedAbove] = useState(false);
@@ -102,6 +104,8 @@ function ShinkaiField({ pattern, src, rise, still, allowTouch, allowReducedMotio
   }, []);
   const riseRef = useRef(rise);
   riseRef.current = rise;
+  const glintsRef = useRef(glints);
+  glintsRef.current = glints;
 
   const options: Omit<WebglFieldOptions<Res>, 'onStatusChange'> = {
     maxPixels: MAX_PIXELS,
@@ -175,6 +179,7 @@ function ShinkaiField({ pattern, src, rise, still, allowTouch, allowReducedMotio
       gl.uniform1f(u.uDpr, f.dpr);
       gl.uniform1f(u.uTime, STILL_TIME + (f.still ? 0 : f.time));
       gl.uniform1f(u.uRise, Math.min(1, Math.max(0, r)));
+      gl.uniform1f(u.uGlints, glintsRef.current ? 1 : 0);
       gl.uniform1f(u.uAngle, light.angle);
       gl.uniform1f(u.uGain, lightGain(light));
       for (const [k, color] of Object.entries(pattern === 'melt' ? COLORS_MELT : COLORS)) gl.uniform3fv(u['u' + k[0].toUpperCase() + k.slice(1)], color(f));
@@ -194,7 +199,7 @@ function ShinkaiField({ pattern, src, rise, still, allowTouch, allowReducedMotio
     if (status !== 'still' && status !== 'idle') return;
     const id = requestAnimationFrame(() => controller.current?.redraw());
     return () => cancelAnimationFrame(id);
-  }, [status, rise, controller]);
+  }, [status, rise, glints, controller]);
 
   // still (touch without allowTouch, `still`): follow an ancestor's [data-nf-rise] (riseOnView) —
   // redraw every frame while rising, once when it settles or goes back to deep
