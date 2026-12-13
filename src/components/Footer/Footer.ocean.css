@@ -148,6 +148,29 @@
     translate: 0 5%;
     mask-image: linear-gradient(to bottom, #000 62%, rgb(0 0 0 / 0.3) 85%, transparent 95%);
   }
+  /* Utakata with flow stays one line: sunk as from 768px */
+  .nf-footer__scene-inner > .nf-utakata[data-flow] {
+    translate: 0 12%;
+    mask-image: linear-gradient(to bottom, #000 25%, rgb(0 0 0 / 0.3) 65%, transparent 88%);
+  }
+}
+/* scenePlacement="floor": the decoration at the very bottom, under the base row. Sunk past the bottom edge (shares of its
+   own height); the top fades in and the bottom fades out, so words that sink go dark at both ends (the seabed) */
+.nf-footer__floor {
+  position: relative; z-index: 2;
+  pointer-events: none; user-select: none;
+  /* dimmer than the scene above: the deepest place */
+  opacity: calc(0.3 + var(--nf-rise, 1) * 0.4);
+  color: var(--nf-color-surface-on-fill);
+  font-weight: var(--nf-font-weight-bold);
+  letter-spacing: var(--nf-letter-spacing-tight);
+  line-height: 1;
+}
+/* line-height 1: the tops of capitals ≈ 0.1–0.3, lowercase ≈ 0.35–0.8 of the line. Capitals fade in, lowercase reads */
+.nf-footer__floor > * {
+  margin: 0;
+  translate: 0 8%;
+  mask-image: linear-gradient(to bottom, transparent 12%, #000 50%, #000 62%, rgb(0 0 0 / 0.3) 80%, transparent 95%);
 }
 .nf-footer-ocean__band {
   position: relative; z-index: 2;

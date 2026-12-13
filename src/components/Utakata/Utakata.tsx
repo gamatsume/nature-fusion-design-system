@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useId, useRef, type CSSProperties, type ElementType } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type ElementType } from 'react';
 import { cx } from '../_shared/cx';
 import { isMotionPaused, subscribeMotionPaused } from '../MotionPreference/motionPause';
 import { RISE_TARGET_ATTRIBUTE } from '../../motion/riseOnView';
@@ -34,6 +34,15 @@ export interface UtakataProps {
   stagger?: number;
   /** rise only: once formed, the words keep melting and forming again, slowly (the left one a little ahead). Runs only while in view. Default: false. */
   tide?: boolean;
+  /** tide: one cycle in seconds (formed, melting and sinking, melted, rising and forming). Default: `current` × 30 (Ocean 12s). */
+  tideDuration?: number;
+  /**
+   * rise only: the sentence flows sideways without end, repeated with no break; the edges of the screen cut it
+   * (as wide as the screen, or --nf-bleed-width, where the parent is centred on it). One line; `fit` is not used. Runs only while in view. Default: false.
+   */
+  flow?: boolean;
+  /** flow: speed in font sizes (em) per second. Default: 0.8. */
+  flowSpeed?: number;
   className?: string;
   style?: CSSProperties;
 }
@@ -55,6 +64,8 @@ const FILTER_OFF_PX = 0.4;
 /** fit: the first letter's left side bearing, pulled in by margin-inline-start (Utakata.css). */
 const FIT_BEARING_EM = 0.06;
 const FIT_MIN_WIDTH = '(width >= 768px)';
+/** flow: the fewest copies of the sentence in the track (one moves out while the rest cover the width). */
+const FLOW_MIN_COPIES = 2;
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const smooth = (a: number, b: number, v: number) => {
   const t = clamp01((v - a) / (b - a));
@@ -66,6 +77,7 @@ const smooth = (a: number, b: number, v: number) => {
  * upward near the top. Tied to scrolling; each word follows its own place on the screen, the left one a little ahead.
  * drive="rise": the words form instead with the ancestor's light, --nf-rise (riseOnView), in CSS; the left one a little ahead.
  * tide (rise only): once formed, the words keep melting and forming again.
+ * flow (rise only): the sentence flows sideways without end, cut by the edges of the screen.
  * prefers-reduced-motion, the page's motion pause (or data-motion="paused" on an ancestor), or no JavaScript: the sentence stays
  * sharp and still.
  */
@@ -80,6 +92,9 @@ export function Utakata({
   vanish = [0.68, 0.95],
   stagger = 0.08,
   tide = false,
+  tideDuration,
+  flow = false,
+  flowSpeed = 0.8,
   className,
   style,
 }: UtakataProps) {
@@ -159,20 +174,50 @@ export function Utakata({
   // tide: the loop runs only while the sentence is in view (Utakata.css pauses it without data-in-view)
   useEffect(() => {
     const el = ref.current;
-    if (!el || drive !== 'rise' || !tide || typeof IntersectionObserver === 'undefined') return;
+    if (!el || drive !== 'rise' || !(tide || flow) || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(([entry]) => el.toggleAttribute('data-in-view', !!entry?.isIntersecting));
     io.observe(el);
     return () => {
       io.disconnect();
       el.removeAttribute('data-in-view');
     };
-  }, [drive, tide]);
+  }, [drive, tide, flow]);
+
+  // flow: enough copies to cover the width while one copy moves out, and the time one copy takes to pass
+  const [copies, setCopies] = useState(FLOW_MIN_COPIES);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || drive !== 'rise' || !flow) return;
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const copy = el.querySelector<HTMLElement>('.nf-utakata__copy');
+      const fontPx = parseFloat(getComputedStyle(el).fontSize);
+      if (!copy || !(copy.offsetWidth > 0) || !(fontPx > 0)) return;
+      setCopies(Math.max(FLOW_MIN_COPIES, Math.ceil(el.clientWidth / copy.offsetWidth) + 1));
+      el.style.setProperty('--_flow-duration', `${(copy.offsetWidth / fontPx / Math.max(flowSpeed, 0.05)).toFixed(2)}s`);
+    };
+    const request = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
+    };
+    request();
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(request);
+    ro?.observe(el);
+    let alive = true;
+    document.fonts?.ready.then(() => alive && request());
+    return () => {
+      alive = false;
+      cancelAnimationFrame(raf);
+      ro?.disconnect();
+      el.style.removeProperty('--_flow-duration');
+    };
+  }, [drive, flow, flowSpeed, text]);
 
   // fit="width": from 768px, the one-line size that fills the width (the line scales with the size; the bearing is pulled in)
   useEffect(() => {
     const el = ref.current;
     const line = el?.querySelector<HTMLElement>('.nf-utakata__words');
-    if (!el || !line || fit !== 'width') return;
+    if (!el || !line || fit !== 'width' || (drive === 'rise' && flow)) return;
     const wide = window.matchMedia(FIT_MIN_WIDTH);
     let raf = 0;
     const measure = () => {
@@ -202,13 +247,21 @@ export function Utakata({
       wide.removeEventListener('change', request);
       el.style.removeProperty('--nf-utakata-fit-size');
     };
-  }, [fit, text]);
+  }, [fit, text, drive, flow]);
 
   const rise = drive === 'rise';
+  const flowing = rise && flow;
   const last = Math.max(words.length - 1, 1);
+  const wordSpans = words.map((w, i) => (
+    <span key={i} className="nf-utakata__word" style={rise ? ({ '--_t': words.length > 1 ? i / last : 0 } as CSSProperties) : undefined}>
+      {w}
+    </span>
+  ));
   const rootStyle = rise
     ? ({
         '--_goo': `url(#${filterId})`,
+        ...(flowing && { '--_flow-copies': copies }),
+        ...(tide && tideDuration !== undefined && { '--_tide-cycle': `${tideDuration}s` }),
         ...(blur !== undefined && { '--_blur': `${blur}em` }),
         ...(drift !== undefined && { '--_drift': `${drift}em` }),
         ...style,
@@ -222,16 +275,20 @@ export function Utakata({
       style={rootStyle}
       data-drive={drive}
       data-tide={rise && tide ? '' : undefined}
-      data-fit={fit === 'none' ? undefined : fit}
+      data-flow={flowing ? '' : undefined}
+      data-fit={fit === 'none' || flowing ? undefined : fit}
       {...(rise && { [RISE_TARGET_ATTRIBUTE]: '' })}
     >
       <span className="nf-utakata__text">{text}</span>
       <span className="nf-utakata__words" data-split={spaced ? 'space' : 'word'} aria-hidden="true">
-        {words.map((w, i) => (
-          <span key={i} className="nf-utakata__word" style={rise ? ({ '--_t': words.length > 1 ? i / last : 0 } as CSSProperties) : undefined}>
-            {w}
-          </span>
-        ))}
+        {/* flow: the same sentence in a row of copies (the track moves by one copy, then starts again) */}
+        {flowing
+          ? Array.from({ length: copies }, (_, c) => (
+              <span key={c} className="nf-utakata__copy">
+                {wordSpans}
+              </span>
+            ))
+          : wordSpans}
       </span>
       <svg className="nf-utakata__defs" width="0" height="0" aria-hidden="true" focusable="false">
         <filter id={filterId} x="-20%" y="-50%" width="140%" height="200%">

@@ -25,6 +25,11 @@
 - Shinkai の `glints`（melt だけ。`false` = 光源のまわりの小さな光（溶けてつながる玉・したたる 2 つ・暖かいぼけの玉）を描かない。光の筋・芯・粒は残る）
 - Utakata の `tide`（`drive="rise"` だけ）：結んだあとも語が溶けては結ぶをくり返す
   - 1回 = `current` × 30（Ocean 12 秒）。画面の外・動きを減らす設定・ページの動きを止める操作では止まる
+- Utakata の `flow`・`flowSpeed`（`drive="rise"` だけ）：一文を左へ途切れずに流し、画面の左右の端で切る
+  - 1行・画面の幅（`--nf-bleed-width`）。文は1回だけ読み、並べた文は `aria-hidden`。止めたときはくっきりした1行
+  - Footer の stage：flow の一文は 768px 未満でも1行のまま沈める
+- Utakata の `tideDuration`（`tide` の1回の長さ、秒）
+- Footer の `scenePlacement`（stage だけ。`top`・`floor`）：`floor` = `scene` をフッターのいちばん下（最下段の下）に沈め、上の端も下の端も溶かす
 - Header の `menuButtonVariant`（`outlined`・`plain`・`tonal`）と `menuClassName`（ドロワー・全画面のメニューのクラス）。ボタンの文字の span にクラス `nf-header__menu-label` を付けた
 - Footer の `compactLayout`（`columns`・`stack`）・`density`（`default`・`airy`）・`wordmark`・`ambient`（`none`・`bubbles`）
 - `--nf-motion-ambient-duration`：ゆっくり繰り返す背景の動きの1周（Base 12s・Ocean 15s）

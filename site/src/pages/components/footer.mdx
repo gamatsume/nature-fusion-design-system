@@ -126,6 +126,7 @@ export const stageCode = `
 | 場面の高さ（768px 以上） | `clamp(内容の幅 × min, 100svh − 帯の高さ − space-m, 内容の幅 × max)`。min = 0.36、max = 0.54。上下限の内側では、ページの最下部でフッター = 1画面 |
 | 場面の高さ（768px 未満） | 内容の幅 × 0.96 |
 | 場面の中 | `scene` = 帯と同じ `.nf-container` の下端。自分の高さの 12%（768px 未満 5%）下へ沈め、下ほど透明。不透明度 = 0.45 + `--nf-rise` × 0.55 |
+| いちばん下（`scenePlacement="floor"`） | `scene` を最下段の下、フッターの最後に置く（飾りなので `aria-hidden`）。自分の高さの 8% 下の端へ沈め、上の端も下の端も透明に溶かす（行の 12% → 50% で現れ、62% → 95% で消える）。不透明度 = 0.3 + `--nf-rise` × 0.4。光は、いちばん下の箱が 60% 見えると 1。上の場面には水と光だけが残る |
 | footer に書く値 | `--nf-footer-band` = 帯の高さ、`--nf-footer-content` = 帯の内容の幅、`--nf-scene-unit` = 場面の高さ（Effect の長さの単位）。単位 px。`--nf-footer-scene-height` = 場面の高さ（上の式。[Shinkai](/effects/shinkai#止めたとき) の代わりの背景が参照） |
 | 光 | `scene` か `effect` があるとき [`--nf-rise`](/effects/shinkai#光の量) を動かす。画面の外 = 0。場面の `data-nf-rise-target`（無ければ場面）が 60% 見えると 1（`current` × 12。Ocean 4.8s） |
 | 地 | `effect` が無いとき = 上 `surface` → 場面の下端で `surface` ＋ `scrim` 80% |
@@ -213,7 +214,8 @@ export const stageCode = `
 | `ambient` | `'none' \| 'bubbles'` | `none` | ゆっくり動く背景の飾り。`moss`・stage では使わない |
 | `layout` | `'stack' \| 'stage'` | `stack` | `ocean` だけ。`stage` = 場面と帯（[stage](#stage)） |
 | `seabed` | `boolean` | `false` | `ocean` の `stack` だけ。下端に海底の地形の輪郭を引く（飾り。`aria-hidden`） |
-| `scene` | `ReactNode` | — | stage の場面に置く飾り（`aria-hidden`）。例：Utakata（`drive="rise"`・`fit="width"`） |
+| `scene` | `ReactNode` | — | stage の場面に置く飾り（`aria-hidden`）。例：Utakata（`drive="rise"`・`fit="width"`、横に流すなら `flow`。768px 未満でも1行のまま沈める） |
+| `scenePlacement` | `'top' \| 'floor'` | `'top'` | stage の `scene` の置き場所。`top` = 帯の上の場面、`floor` = フッターのいちばん下（最下段の下）に沈める |
 | `effect` | `ReactNode` | — | stage のフッター全体に敷く Effect（`aria-hidden`）。例：[Shinkai](/effects/shinkai) |
 | `logoVisibility` | `'visible' \| 'hidden'` | `visible` | `hidden` = 見た目から隠す（読み上げに残す）。中にフォーカスがあるあいだは見せる。`standard`・`ocean` |
 | `credit` | `ReactNode` | — | `ocean` だけ。stage = 最下段の右、stack = 著作権表示の次の行 |

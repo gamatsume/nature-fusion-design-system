@@ -27,6 +27,7 @@ export function FooterOceanStage({
   credit,
   mark,
   scene,
+  scenePlacement = 'top',
   effect,
   logoVisibility = 'visible',
   linkHover = 'bubble',
@@ -35,6 +36,8 @@ export function FooterOceanStage({
   const rootRef = useRef<HTMLElement>(null);
   const bandRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
+  const floorRef = useRef<HTMLDivElement>(null);
+  const floor = scenePlacement === 'floor' && !!scene;
   const moving = !!(scene || effect);
 
   // the band's height and content width, the scene's height (again once the fonts are in)
@@ -67,9 +70,10 @@ export function FooterOceanStage({
   useEffect(() => {
     const root = rootRef.current;
     if (!root || !moving) return;
-    const target = sceneRef.current?.querySelector(`[${RISE_TARGET_ATTRIBUTE}]`) ?? sceneRef.current;
+    // floor: the floor's box (its words sink past the bottom edge, so they are never 60% in view themselves)
+    const target = floor ? floorRef.current : (sceneRef.current?.querySelector(`[${RISE_TARGET_ATTRIBUTE}]`) ?? sceneRef.current);
     return riseOnView(root, { target, threshold: 0.6 });
-  }, [moving]);
+  }, [moving, floor]);
 
   return (
     <footer
@@ -85,7 +89,7 @@ export function FooterOceanStage({
         </div>
       )}
       <div ref={sceneRef} className="nf-footer__scene" aria-hidden="true">
-        {scene && <div className="nf-container nf-footer__scene-inner">{scene}</div>}
+        {scene && !floor && <div className="nf-container nf-footer__scene-inner">{scene}</div>}
       </div>
       <div ref={bandRef} className="nf-container nf-footer-ocean__band">
         {(logo || description) && (
@@ -122,6 +126,11 @@ export function FooterOceanStage({
           </div>
         )}
       </div>
+      {floor && (
+        <div ref={floorRef} className="nf-container nf-footer__floor" aria-hidden="true">
+          {scene}
+        </div>
+      )}
     </footer>
   );
 }

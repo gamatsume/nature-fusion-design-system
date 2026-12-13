@@ -108,7 +108,8 @@ export const fitCode = `
 
 | 項目 | 定義 |
 |---|---|
-| 1回の長さ | `current` × 30（Ocean 12 秒・Base 6 秒）。結んだまま 40% → 溶ける → 溶けたまま 10% → 結ぶ |
+| 1回の長さ | `current` × 30（Ocean 12 秒・Base 6 秒）。`tideDuration`（秒）で変える。結んだまま 40% → 溶ける → 溶けたまま 10% → 結ぶ |
+| 沈む | 溶けるとき `drift` の分だけ下へ沈み、結ぶとき浮かぶ。大きくすると、沈んでは浮かぶ動きになる |
 | 語の遅れ | 左端の語が右端の語より 1回の長さの 10% 先 |
 | 結び具合 | 光の量と tide の、低いほう。光が来ているあいだ（`deep`・`rising`）は待ち、結び終えてから始まる |
 | 止まる | 画面の外では止める。動きを減らす設定・`data-motion="paused"` では動かさず、くっきり表示 |
@@ -117,6 +118,29 @@ export const fitCode = `
 
 <Preview column>
   <Utakata text="Into the deep" drive="rise" tide className="nf-typescale-display-md" style={{ margin: 0 }} />
+</Preview>
+
+### 横に流す（flow）
+
+`flow` = `drive="rise"` の一文を、左へ途切れずに流す。同じ文をすき間なく並べ、画面の左右の端で切る。
+
+`tide` と合わせると、流れながら溶けては結ぶ。
+
+| 項目 | 定義 |
+|---|---|
+| 幅 | 画面の幅（`--nf-bleed-width` があればその幅）。親が画面の中央にあるところに置く。左右ではみ出た分は切り、上下のぼけは切らない |
+| 行 | 1行。`fit` は使わない。文字の大きさは置く側が決める（段の幅より大きくてよい） |
+| 速さ | `flowSpeed`（文字の大きさ / 秒、既定 0.8）。1つ分の文が通り過ぎる時間 = 文の幅 ÷ 速さ |
+| 文のつなぎ | 文の後ろに 0.75em あけて、次の同じ文を続ける。幅を埋める数だけ並べる（2つ以上） |
+| 止まる | 画面の外では止める。動きを減らす設定・`data-motion="paused"` では流さず、溶かさず、くっきりした1行で止まる（端は切れたまま） |
+| 読み上げ | 文は1回だけ読む。並べた文はすべて `aria-hidden` |
+
+5 秒を超えて動き続けるので、ページに動きを止める操作（[Motion Pause Toggle](/components/motion-pause-toggle)）を置く。
+
+文は画面の幅より長く書く（8〜14 語ほど）。短いと同じ語が何度も続いて見える。
+
+<Preview column>
+  <Utakata text="Into the deep, where whales sing to the light far above" drive="rise" flow tide className="nf-typescale-display-md" style={{ margin: 0 }} />
 </Preview>
 
 ### 幅いっぱい（fit）
@@ -162,6 +186,9 @@ export const fitCode = `
 | `vanish` | `[number, number] \| false` | `[0.68, 0.95]` | 消える区間。`false` = 消えない。`scroll` だけ |
 | `stagger` | `number` | `0.08` | 行の左端の語が右端の語より先に進む量（画面の高さに対する割合）。`scroll` だけ |
 | `tide` | `boolean` | `false` | `rise` だけ。結んだあとも溶けては結ぶをくり返す。画面の外では止める |
+| `tideDuration` | `number` | `current` × 30 | `tide` の1回の長さ（秒） |
+| `flow` | `boolean` | `false` | `rise` だけ。一文を左へ途切れずに流し、画面の左右の端で切る。1行・画面の幅。`fit` は使わない |
+| `flowSpeed` | `number` | `0.8` | `flow` の速さ（文字の大きさ / 秒） |
 
 ## アクセシビリティ
 
@@ -170,4 +197,4 @@ export const fitCode = `
 | 読み上げ | 文全体を視覚的に隠して置き、語の要素は `aria-hidden` | 1.3.1 |
 | 動き | `prefers-reduced-motion: reduce`・`data-motion="paused"`（html か祖先）で止め、くっきり表示。`rise` では光の量 = 1 | 2.3.3 |
 | 文字のコントラスト | ぼけの途中の語は薄いが `aria-hidden`。読む文は隠した全文と、止まったときのくっきりした語 | 1.4.3 |
-| 自動の動き | `scroll` はスクロールにだけ連動する。`rise` は見えたときに1回だけ動き、5 秒以内（Ocean 4.8 秒）に止まる。`tide` は動き続けるので、ページに動きを止める操作が要る（`data-motion="paused"` で止まる） | 2.2.2 |
+| 自動の動き | `scroll` はスクロールにだけ連動する。`rise` は見えたときに1回だけ動き、5 秒以内（Ocean 4.8 秒）に止まる。`tide`・`flow` は動き続けるので、ページに動きを止める操作が要る（`data-motion="paused"` で止まる） | 2.2.2 |

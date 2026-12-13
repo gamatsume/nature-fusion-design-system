@@ -51,6 +51,11 @@ export const RiseJapanese: Story = {
 };
 /** tide: once formed, the words keep melting and forming again (paused while out of view). */
 export const RiseTide: Story = { args: { text: 'Into the deep', drive: 'rise', tide: true }, render: (args) => <RiseScene {...args} /> };
+/** flow + tide: the sentence flows sideways without end and keeps melting and forming again. */
+export const RiseFlow: Story = {
+  args: { text: 'Into the deep, where whales sing to the light far above', drive: 'rise', flow: true, tide: true },
+  render: (args) => <RiseScene {...args} />,
+};
 /** fit="width": one line as wide as Utakata from 768px; below, the words wrap. */
 export const FitWidth: Story = {
   args: { text: 'Into the deep', drive: 'rise', fit: 'width' },
