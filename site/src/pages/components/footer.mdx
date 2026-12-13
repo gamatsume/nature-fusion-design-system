@@ -214,7 +214,7 @@ export const stageCode = `
 | `ambient` | `'none' \| 'bubbles'` | `none` | ゆっくり動く背景の飾り。`moss`・stage では使わない |
 | `layout` | `'stack' \| 'stage'` | `stack` | `ocean` だけ。`stage` = 場面と帯（[stage](#stage)） |
 | `seabed` | `boolean` | `false` | `ocean` の `stack` だけ。下端に海底の地形の輪郭を引く（飾り。`aria-hidden`） |
-| `scene` | `ReactNode` | — | stage の場面に置く飾り（`aria-hidden`）。例：Utakata（`drive="rise"`・`fit="width"`、横に流すなら `flow`。768px 未満でも1行のまま沈める） |
+| `scene` | `ReactNode` | — | stage の場面に置く飾り（`aria-hidden`）。例：Utakata（`drive="rise"`・`fit="width"`、横に流すなら `flow`。flow の一文は 768px 未満でも1行のまま沈める） |
 | `scenePlacement` | `'top' \| 'floor'` | `'top'` | stage の `scene` の置き場所。`top` = 帯の上の場面、`floor` = フッターのいちばん下（最下段の下）に沈める |
 | `effect` | `ReactNode` | — | stage のフッター全体に敷く Effect（`aria-hidden`）。例：[Shinkai](/effects/shinkai) |
 | `logoVisibility` | `'visible' \| 'hidden'` | `visible` | `hidden` = 見た目から隠す（読み上げに残す）。中にフォーカスがあるあいだは見せる。`standard`・`ocean` |
