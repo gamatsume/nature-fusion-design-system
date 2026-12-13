@@ -13,6 +13,6 @@
 | 9 | Effect を本文・操作の前に重ねる | 本文の後ろの層（Hero の `effect`）。Effect と Hero の層が持つ `aria-hidden`・`pointer-events: none` を外さない | |
 | 10 | Effect に意味を持たせる（状態・通知） | Alert・Badge・Toast | |
 | 11 | Theme の外側の値を入れ子の中で当てにする | 入れ子の Theme は自分の値だけを持つ。`data-theme="base"` = Base に戻す | |
-| 12 | Ocean で light の画面を作る | Ocean は dark のみ。light が要るなら Base か Moss | |
+| 12 | Ocean でページ全体を light にする | Ocean のページは dark のみ。部分だけなら中の要素に `data-mode="light"`（空と海）。ページ全体が light なら Base か Moss | |
 | 13 | Moss で2つ目のアクセント色を足す | 苔の緑1系統＋gray。グラフは `--nf-color-data-fill` | |
 | 14 | フォーカスの outline を消す | `:focus-visible` に 2px の outline（`--nf-color-focus-ring`） | |

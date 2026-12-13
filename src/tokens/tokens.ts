@@ -16,6 +16,254 @@ export const themeNames = ["base","mist","moss","ocean"] as const;
 /** Modes each theme supports (a theme with one mode is fixed to it). */
 export const themeModes = {"base":["light","dark"],"mist":["light","dark"],"moss":["light","dark"],"ocean":["dark"]} as const;
 
+/** Modes a one-mode theme takes on part of a page only (data-mode on an element inside it). The page keeps themeModes. */
+export const themeScopeModes: Partial<Record<ThemeName, readonly Mode[]>> = {"ocean":["light"]};
+
+/** Semantic raw values that differ from base, per theme × scope mode. */
+export const themeScopeTokens = {
+  "ocean": {
+    "light": {
+      "color": {
+        "primary": {
+          "fill": "#3A5477",
+          "on-fill": "#F8F9FF"
+        },
+        "primary-container": {
+          "fill": "#E8F1FF",
+          "on-fill": "#002645"
+        },
+        "secondary": {
+          "fill": "#365769",
+          "on-fill": "#F4FAFF"
+        },
+        "secondary-container": {
+          "fill": "#E3F4FE",
+          "on-fill": "#01293C"
+        },
+        "secondary-container-icon": "#365769",
+        "tertiary": {
+          "fill": "#325957",
+          "on-fill": "#E1FFFC"
+        },
+        "tertiary-container": {
+          "fill": "#CDF9F5",
+          "on-fill": "#022B28"
+        },
+        "data": {
+          "fill": "#345765",
+          "on-fill": "#F3FBFE"
+        },
+        "surface": {
+          "on-fill": "#01293C"
+        },
+        "surface-container-low": {
+          "fill": "#F4FAFF",
+          "on-fill": "#01293C"
+        },
+        "surface-container": {
+          "fill": "#E3F4FE",
+          "on-fill": "#01293C"
+        },
+        "surface-container-high": {
+          "fill": "#B6D9F2",
+          "on-fill": "#01293C"
+        },
+        "surface-overlay": {
+          "on-fill": "#01293C"
+        },
+        "inverse-surface": {
+          "fill": "#01293C",
+          "on-fill": "#E3F4FE"
+        },
+        "on-surface-variant": "#365769",
+        "outline": "#69889D",
+        "outline-variant": "#B6D9F2",
+        "outline-disabled": "#B6D9F2",
+        "table-stripe": "#F4FAFF",
+        "inverse-primary": "#BCD6FD",
+        "link-visited": "#524A88",
+        "effect-blossom": "#C98AC1",
+        "focus-ring": "#3A5477",
+        "scene-light": "#325957",
+        "scene-sky": "color-mix(in oklab, #E8F1FF 70%, #FFFFFF)",
+        "scene-beam": "color-mix(in oklab, #325957 7%, transparent)",
+        "scene-leaf": "color-mix(in oklab, #325957 30%, transparent)",
+        "scene-earth": "#FFFFFF"
+      },
+      "elevation": {
+        "level1": "1px 4px 24px rgb(0 0 0 / 0.14)",
+        "level2": "1px 10px 60px rgb(0 0 0 / 0.182)"
+      },
+      "font-feature": {
+        "heading": "\"palt\""
+      },
+      "grid": {
+        "gutter": {
+          "sp": "16px",
+          "tablet": "32px",
+          "pc": "40px",
+          "wide": "40px"
+        },
+        "margin": {
+          "sp": "24px",
+          "tablet": "52px",
+          "pc": "84px",
+          "wide": "84px"
+        },
+        "max-width": "1440px"
+      },
+      "letter-spacing": {
+        "heading": "0.04em"
+      },
+      "light": {
+        "angle": "8deg",
+        "softness": 1.5
+      },
+      "material": {
+        "blur": "20px",
+        "edge": "inset calc(sin(8deg) * 1px) calc(cos(8deg) * 1px) 0 #FFFFFF",
+        "grain": "image-set(url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.004 0 0 0 0 0.161 0 0 0 0 0.235 0.144 0 0 0 -0.08'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E\") 1x, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 140 140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.004 0 0 0 0 0.161 0 0 0 0 0.235 0.18 0 0 0 -0.1'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E\") 2x)",
+        "scrim-blur": "6px"
+      },
+      "motion": {
+        "shimmer": {
+          "duration": "200ms"
+        },
+        "surface": {
+          "duration": "400ms",
+          "easing": "linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1)",
+          "distance": "8px",
+          "to": "1px 4px 24px rgb(0 0 0 / 0.14)"
+        },
+        "swell": {
+          "duration": "600ms",
+          "easing": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "distance": "24px",
+          "to": "1px 10px 60px rgb(0 0 0 / 0.182)"
+        },
+        "settle": {
+          "duration": "300ms",
+          "easing": "cubic-bezier(0.16, 0, 0.42, 0.32)",
+          "distance": "8px",
+          "from": "1px 4px 24px rgb(0 0 0 / 0.14)"
+        },
+        "current": {
+          "duration": "400ms",
+          "easing": "cubic-bezier(0.45, 0, 0.25, 1)"
+        }
+      },
+      "motion-ambient": {
+        "duration": "15000ms"
+      },
+      "rhythm": {
+        "tight": {
+          "sp": "8px",
+          "tablet": "12px",
+          "pc": "12px",
+          "wide": "12px"
+        },
+        "lead": {
+          "sp": "104px",
+          "tablet": "104px",
+          "pc": "136px",
+          "wide": "136px"
+        },
+        "section": {
+          "sp": "168px",
+          "tablet": "212px",
+          "pc": "220px",
+          "wide": "220px"
+        }
+      },
+      "shape": {
+        "corner-m": "16px",
+        "corner-l": "24px",
+        "card": "24px",
+        "drawer": "24px",
+        "menu-button": "16px"
+      },
+      "space": {
+        "3xs": {
+          "sp": "6px",
+          "tablet": "6px",
+          "pc": "8px",
+          "wide": "8px"
+        },
+        "2xs": {
+          "sp": "8px",
+          "tablet": "12px",
+          "pc": "12px",
+          "wide": "12px"
+        },
+        "l": {
+          "sp": "84px",
+          "tablet": "84px",
+          "pc": "96px",
+          "wide": "96px"
+        },
+        "xl": {
+          "sp": "104px",
+          "tablet": "104px",
+          "pc": "136px",
+          "wide": "136px"
+        },
+        "2xl": {
+          "sp": "136px",
+          "tablet": "168px",
+          "pc": "168px",
+          "wide": "168px"
+        },
+        "3xl": {
+          "sp": "168px",
+          "tablet": "212px",
+          "pc": "212px",
+          "wide": "212px"
+        }
+      },
+      "typescale": {
+        "headline": {
+          "size": {
+            "sp": "24px",
+            "tablet": "40px",
+            "pc": "40px",
+            "wide": "40px"
+          },
+          "weight": 500
+        },
+        "headline-sm": {
+          "size": {
+            "sp": "24px",
+            "tablet": "40px",
+            "pc": "40px",
+            "wide": "40px"
+          },
+          "weight": 500
+        },
+        "title-xl": {
+          "weight": 500
+        },
+        "title-lg": {
+          "weight": 500
+        },
+        "title-md": {
+          "weight": 500
+        },
+        "title-sm": {
+          "weight": 500
+        },
+        "body-md": {
+          "size": {
+            "sp": "16px",
+            "tablet": "18px",
+            "pc": "18px",
+            "wide": "18px"
+          }
+        }
+      }
+    }
+  }
+} as const;
+
 /** Primitive palettes in display order (hue = CIELCh D65 hue, null for gray). */
 export const colorPalettes = [{"name":"350","hue":350},{"name":"330","hue":330},{"name":"300","hue":300.6},{"name":"270","hue":270},{"name":"250","hue":250},{"name":"235","hue":235},{"name":"220","hue":220},{"name":"190","hue":190},{"name":"160","hue":160},{"name":"130","hue":130},{"name":"100","hue":100},{"name":"70","hue":70},{"name":"40","hue":40},{"name":"10","hue":10},{"name":"gray","hue":null}] as const;
 

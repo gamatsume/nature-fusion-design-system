@@ -9,6 +9,7 @@
 //                                            or raw values only; not themed; resolved like semantics)
 //   tokens/mode.json         → modes (:root / [data-mode] / prefers-color-scheme)
 //   tokens/themes/*.json     → themes ([data-theme]); semantic overrides + "$modes" (supported modes, first = default)
+//                              + "$scopeModes" (one-mode themes: modes for part of a page only, via data-mode)
 //   tokens/aliases.json      → old names (V1): written with the same value right after the new name in every block
 //                              (primitive: :root only); tokenAliases + @deprecated keys in tokens.ts
 //
@@ -134,6 +135,14 @@ const themes = Object.fromEntries(
     const src = readJson(`themes/${name}.json`);
     const themeModes = src.$modes ?? modes;
     for (const m of themeModes) if (!modes.includes(m)) throw new Error(`themes/${name}: unknown mode ${m}`);
+    // "$scopeModes": modes for part of a page only (data-mode on an element inside the theme, or on a theme
+    // element that is not <html>). Never from prefers-color-scheme or the page's mode: the page keeps $modes.
+    const scopeModes = src.$scopeModes ?? [];
+    for (const m of scopeModes) {
+      if (!modes.includes(m)) throw new Error(`themes/${name}: unknown scope mode ${m}`);
+      if (themeModes.includes(m)) throw new Error(`themes/${name}: scope mode ${m} is also in $modes`);
+    }
+    if (scopeModes.length && themeModes.length > 1) throw new Error(`themes/${name}: $scopeModes needs a theme with one mode`);
     const overrides = new Map();
     for (const { path, token } of leaves(src)) {
       const key = path.join('.');
@@ -142,7 +151,7 @@ const themes = Object.fromEntries(
       overrides.set(key, token.$value);
     }
     if (name === BASE_THEME && overrides.size) throw new Error(`themes/${BASE_THEME}: must not override tokens`);
-    return [name, { name, modes: themeModes, overrides }];
+    return [name, { name, modes: themeModes, scopeModes, allModes: [...themeModes, ...scopeModes], overrides }];
   }),
 );
 
@@ -288,12 +297,13 @@ for (const bp of largerBps) {
 }
 
 // Themes: [data-theme="x"] (on <html> or any element). The theme's first mode ($modes) is its default.
-// One mode: fixed to it. Several modes: [data-mode] (on the element, the nearest ancestor or a descendant) /
-// prefers-color-scheme switch within the theme.
+// One mode: fixed to it; its $scopeModes apply to part of a page (data-mode on an element inside the theme, or on
+// a theme element that is not <html>). Several modes: [data-mode] (on the element, the nearest ancestor or a
+// descendant) / prefers-color-scheme switch within the theme.
 // base comes first as an explicit reset ([data-theme="base"] inside another theme): every token any theme changes.
 const changedByThemes = new Set(
   keys.filter((k) =>
-    themeNames.slice(1).some((n) => themes[n].modes.some((m) => bps.some((b) => css(k, n, m, b) !== css(k, BASE_THEME, m, b)))),
+    themeNames.slice(1).some((n) => themes[n].allModes.some((m) => bps.some((b) => css(k, n, m, b) !== css(k, BASE_THEME, m, b)))),
   ),
 );
 for (const name of themeNames) {
@@ -301,10 +311,10 @@ for (const name of themeNames) {
   const isBase = name === BASE_THEME;
   const [first] = t.modes;
   const varies = (k, by) => new Set(by.map((x) => x())).size > 1;
-  // Tokens that differ between the theme's own modes.
-  const themeModeDep = new Set(keys.filter((k) => bps.some((b) => varies(k, t.modes.map((m) => () => css(k, name, m, b))))));
+  // Tokens that differ between the theme's own modes (scope modes included).
+  const themeModeDep = new Set(keys.filter((k) => bps.some((b) => varies(k, t.allModes.map((m) => () => css(k, name, m, b))))));
   for (const k of themeModeDep)
-    if (t.modes.some((m) => varies(k, bps.map((b) => () => css(k, name, m, b)))))
+    if (t.allModes.some((m) => varies(k, bps.map((b) => () => css(k, name, m, b)))))
       throw new Error(`themes/${name}: ${semantics.get(k).name} varies by both mode and breakpoint`);
   // Every mode token + every token any theme changes (base included): the theme block is complete on its own,
   // so a theme element inside another theme keeps none of the outer theme's values.
@@ -333,11 +343,17 @@ for (const name of themeNames) {
   if (t.modes.length === 1) {
     // One mode: a data-mode element inside the theme (no other theme between) keeps the theme's mode.
     // Browsers without @scope: the base mode applies there (as before).
+    // Scope modes: data-mode="<scope mode>" there switches to it (same specificity, later); browsers without
+    // @scope get the base mode there. On the theme element itself (not <html>: the page keeps its mode) it works
+    // without @scope.
     if (!isBase) {
       out += `\n/* Theme: ${name} (data-mode inside it) */\n@scope ([data-theme="${name}"]) to ([data-theme]) {\n`;
       out += block(':scope [data-mode]:not([data-theme])', modeBlock(first, '    ', modeKeys), '  ');
+      for (const mode of t.scopeModes) out += block(`:scope [data-mode="${mode}"]:not([data-theme])`, modeBlock(mode, '    ', modeKeys), '  ');
       out += '}\n';
     }
+    for (const mode of t.scopeModes)
+      out += `\n/* Theme: ${name} × scope mode: ${mode} (on the theme element, not <html>) */\n${block(`[data-theme="${name}"][data-mode="${mode}"]:not(:root)`, modeBlock(mode, '  ', modeKeys))}`;
     continue;
   }
   // Explicit mode: on the theme element, on an ancestor (theme element without its own data-mode), or on a descendant.
@@ -514,6 +530,15 @@ for (const name of themeNames) {
   }
 }
 const themeModes = Object.fromEntries(themeNames.map((n) => [n, themes[n].modes]));
+const themeScopeModes = Object.fromEntries(themeNames.filter((n) => themes[n].scopeModes.length).map((n) => [n, themes[n].scopeModes]));
+/** Per theme × scope mode: raw values that differ from base in that mode. */
+const themeScopeTokens = {};
+for (const [name, list] of Object.entries(themeScopeModes))
+  for (const mode of list) {
+    const tree = (themeScopeTokens[name] ??= {})[mode] = {};
+    for (const k of keys)
+      if (bps.some((b) => css(k, name, mode, b) !== css(k, BASE_THEME, mode, b))) setIn(tree, semantics.get(k).path, rawIn(k, name, [mode]));
+  }
 
 // Old keys (aliases) in the TS trees: same value, @deprecated.
 const getIn = (obj, path) => path.reduce((o, k) => (o == null ? undefined : o[k]), obj);
@@ -571,6 +596,9 @@ ts += `/** Themes; the first is the default. Switch with <html data-theme="…">
 ts += `export const themeNames = ${JSON.stringify(themeNames)} as const;\n\n`;
 ts += `/** Modes each theme supports (a theme with one mode is fixed to it). */\n`;
 ts += `export const themeModes = ${JSON.stringify(themeModes)} as const;\n\n`;
+ts += `/** Modes a one-mode theme takes on part of a page only (data-mode on an element inside it). The page keeps themeModes. */\n`;
+ts += `export const themeScopeModes: Partial<Record<ThemeName, readonly Mode[]>> = ${JSON.stringify(themeScopeModes)};\n\n`;
+ts += `/** Semantic raw values that differ from base, per theme × scope mode. */\nexport const themeScopeTokens = ${j(themeScopeTokens)} as const;\n\n`;
 ts += `/** Primitive palettes in display order (hue = CIELCh D65 hue, null for gray). */\n`;
 ts += `export const colorPalettes = ${JSON.stringify(colorMeta.palettes)} as const;\n\n`;
 ts += `/** Primitive color tones (= CIE L*), light to dark. */\n`;

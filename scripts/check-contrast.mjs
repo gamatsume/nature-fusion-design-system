@@ -1,4 +1,5 @@
-// Checks WCAG contrast of semantic colors in every theme (tokens/themes/*.json) × its modes (tokens/mode.json).
+// Checks WCAG contrast of semantic colors in every theme (tokens/themes/*.json) × its modes (tokens/mode.json),
+// scope modes ($scopeModes: part of a page only) included.
 //
 //   fill / on-fill pairs                                   ≥ 7:1 (data ≥ 4.5:1)
 //   on-surface-variant on surface / container(-low) / overlay   ≥ 4.5:1
@@ -113,7 +114,7 @@ for (const theme of themeFiles) {
   const src = readJson(`themes/${theme}.json`);
   const colors = merge(semantic, src.color);
   currentColors = colors;
-  for (const mode of src.$modes ?? modes) {
+  for (const mode of [...(src.$modes ?? modes), ...(src.$scopeModes ?? [])]) {
     const context = `${theme}/${mode}`;
     for (const [role, token] of Object.entries(colors)) {
       if (token.fill && token['on-fill']) {
@@ -160,6 +161,7 @@ const SCENE_FLOOR = {
   'moss/light': { sky: [13.7, 4.9, 7.08], ground: [14.33, 5.12, 7.41] },
   'moss/dark': { sky: [12.47, 7.18, 7.16], ground: [13.28, 7.64, 7.63] },
   'ocean/dark': { sky: [12.01, 6.86, 9.12], ground: [15.76, 9.0, 11.97] },
+  'ocean/light': { sky: [13.86, 7.04, 7.06], ground: [13.54, 6.88, 6.9] }, // scope mode: measured when it was added
   'mist/light': { sky: [13.4, 4.79, 13.4], ground: [14.37, 5.14, 14.37] },
   'mist/dark': { sky: [13.4, 7.71, 13.4], ground: [18.59, 10.7, 18.59] },
 };
@@ -172,7 +174,7 @@ const reportRgb = (context, label, a, b, min) => {
 };
 for (const theme of themeFiles) {
   const src = readJson(`themes/${theme}.json`);
-  for (const mode of src.$modes ?? modes) {
+  for (const mode of [...(src.$modes ?? modes), ...(src.$scopeModes ?? [])]) {
     const context = `${theme}/${mode}`;
     const pickMode = (v) => (typeof v === 'string' ? v : v[mode]);
     // {color.…}: the theme's override, the semantic token, then the primitive
