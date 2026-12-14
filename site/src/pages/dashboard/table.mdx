@@ -2,11 +2,12 @@
 principles: [2]
 from: [/styles/color, /styles/typography]
 aliases: [テーブル, 表, Data table]
-revision: 1
-updated: 2026-12-01
+revision: 2
+updated: 2026-12-15
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { Table } from '@nf/components/Table';
+import { TableScrollSample } from '../../docs/tableSamples';
 
 export const code = `
 <Table caption="サブスク" zebra>
@@ -83,6 +84,18 @@ export const code = `
 | 行見出し | 最小幅 = `--nf-table-row-header-min-width`（6em）。文節で折り返す（`word-break: auto-phrase`。未対応のブラウザ向けに、名前の文節の間へ `<wbr>`） |
 | `tfoot` | 合計。上に `outline` の線 |
 
+### スクロールする表の名前
+
+`maxHeight` を超えるか横にはみ出すと、表の外側の領域がフォーカスを受ける。領域の名前は `caption` で、文字でも要素でも、`hideCaption` で隠しても同じ。
+
+はみ出さなくなると、領域でもフォーカスの止まる所でもなくなる。
+
+<Preview theme="moss">
+  <TableScrollSample />
+</Preview>
+
+上の表は「遅延のみ」で 2 行になり、スクロールしなくなる。下の表は名前を隠したまま、横にスクロールする。
+
 ### Props
 
 | Prop | Type | Default | Description |
@@ -99,7 +112,7 @@ export const code = `
 | 項目 | 定義 | 達成基準 |
 |---|---|---|
 | 構造 | `<table>`。名前 = `<caption>` | 1.3.1 |
-| はみ出すとき | 領域がフォーカスを受け（`tabIndex=0`・`role="region"`、名前 = `caption`）、キーでスクロール。`:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.1.1・2.4.7 |
+| はみ出すとき | 領域がフォーカスを受け（`tabIndex=0`・`role="region"`、名前 = `caption`。`aria-labelledby` で caption の id を指す）、キーでスクロール。はみ出さないときは領域にしない（Tab が止まらない）。`:focus-visible` に 2px の outline（`--nf-color-focus-ring`、offset 2px） | 2.1.1・2.4.7 |
 | 文字 | 縞（`zebra`）の上の `surface-on-fill`・`on-surface-variant` 4.5:1 以上 | 1.4.3 |
 
 | 使う側 | 定義 |

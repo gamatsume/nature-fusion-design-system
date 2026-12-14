@@ -174,6 +174,7 @@
 | Shinkai（DeepWater）の既定の `pattern` | `deep` | `melt` |
 
 ### 修正
+- Table：スクロールする領域の名前を、`caption` の id を指す `aria-labelledby` にした。`caption` が要素（`<span>` など）のときも名前が付く。今までは文字のときだけ `aria-label` で付けていた（N-001）
 - `webglField`：`maxFps` が 30 のとき最初のフレームが描かれない不具合を直した（60fps の動きは変わらない）
 
 - Header のドロワーで、Tab がドロワーの外へ出ないことを確かめた（H-HDR-01）

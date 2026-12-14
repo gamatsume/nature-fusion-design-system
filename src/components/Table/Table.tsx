@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../_shared/cx';
 import '../_shared/shared.css';
 import './Table.css';
@@ -27,6 +27,8 @@ export function Table({ caption, hideCaption, stickyHeader, maxHeight, zebra, fu
   // focusable region only while it scrolls (keyboard scrolling)
   const ref = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
+  // the region's name = the caption (text or elements, shown or hidden), by its id: unique per table
+  const captionId = useId();
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -46,10 +48,10 @@ export function Table({ caption, hideCaption, stickyHeader, maxHeight, zebra, fu
       data-zebra={zebra || undefined}
       tabIndex={scrolls ? 0 : undefined}
       role={scrolls ? 'region' : undefined}
-      aria-label={scrolls && typeof caption === 'string' ? caption : undefined}
+      aria-labelledby={scrolls ? captionId : undefined}
     >
       <table className="nf-table__table" data-full={fullWidth || undefined}>
-        <caption className={hideCaption ? 'nf-visually-hidden' : 'nf-table__caption'}>{caption}</caption>
+        <caption id={captionId} className={hideCaption ? 'nf-visually-hidden' : 'nf-table__caption'}>{caption}</caption>
         {children}
       </table>
     </div>

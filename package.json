@@ -64,6 +64,7 @@
     "check:demo-motion": "node scripts/check-demo-motion.mjs",
     "check:hover-gating": "node scripts/check-hover-gating.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
+    "check:scroll-regions": "node scripts/check-scroll-regions.mjs",
     "check:overflow": "node scripts/check-overflow.mjs",
     "check:align": "node scripts/check-align.mjs",
     "check:perf": "node scripts/check-perf.mjs",
