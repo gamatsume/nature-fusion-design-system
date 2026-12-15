@@ -4475,7 +4475,7 @@ function Ka({ label: e, children: t, className: n }) {
 }
 // src/components/Table/Table.tsx
 function qa({ caption: e, hideCaption: t, stickyHeader: n, maxHeight: r, zebra: i, fullWidth: a = !0, children: o, className: s }) {
-	let c = R(null), [l, u] = z(!1);
+	let c = R(null), [l, u] = z(!1), d = I();
 	return F(() => {
 		let e = c.current;
 		if (!e) return;
@@ -4491,11 +4491,12 @@ function qa({ caption: e, hideCaption: t, stickyHeader: n, maxHeight: r, zebra: 
 		"data-zebra": i || void 0,
 		tabIndex: l ? 0 : void 0,
 		role: l ? "region" : void 0,
-		"aria-label": l && typeof e == "string" ? e : void 0,
+		"aria-labelledby": l ? d : void 0,
 		children: /* @__PURE__ */ V("table", {
 			className: "nf-table__table",
 			"data-full": a || void 0,
 			children: [/* @__PURE__ */ B("caption", {
+				id: d,
 				className: t ? "nf-visually-hidden" : "nf-table__caption",
 				children: e
 			}), o]
