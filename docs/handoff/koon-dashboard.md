@@ -404,3 +404,17 @@ koon の見た目が変わる変更はない。CSS の値と DOM の変更を分
 - Shinkai の `glints`、Utakata の `tide`・`tideDuration`・`flow`・`flowSpeed`、Footer の `scenePlacement`、Header の `menu="both"`・`menuIcon`、`NavigationItem` の `items`、`tokens.ts` の `themeScopeModes`・`themeScopeTokens`
 
 koon の側の作業：なし。
+
+## 20. dist 421caff → 95e53b6 で koon に効く変更（2026-12-15）
+
+koon の見た目が変わる変更はない。
+
+### DOM の変更
+
+- Table：スクロールする枠（`role="region"`）の名前を、`aria-label` ではなく `aria-labelledby` で caption から取るようにした。caption に表ごとの id（`useId`）が付く。koon の ViewCard の `caption="一覧" hideCaption` では、名前は「一覧」のまま。caption が要素でも、枠に名前が付く。表がはみ出さないときに枠にならないのは前と同じ
+
+### CSS の値の変更
+
+- なし
+
+koon の側の作業：なし（koon に枠の属性を見るテストはない）。
