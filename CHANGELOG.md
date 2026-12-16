@@ -14,6 +14,7 @@
 ## Unreleased
 
 ### 追加
+- `.nf-page-title` の `data-kind="doc"`：資料のページ（手引き・ドキュメントの章や記事の一覧、記事）の h1。大きさは `data-kind="detail"` と同じ（pc で display-md）。一覧・人の型（display-xl）では、長い名前が折り返して検索や最初の記事が初めの画面に入らないため（Codex N-002）
 - Ocean：空と海（部分の light）。ページは dark のまま、Ocean の中の要素に `data-mode="light"` を付けると、その中だけが白い地の配色になる（[空と海](/themes/ocean#空と海)）
   - 地 = `surface` white・`surface-container-low` 250-98・`surface-container` 250-95・`surface-container-high` 250-85。文字 = 250-15、`on-surface-variant` = 250-35、`outline` = 250-55
   - 強調 = `primary` 270-35・`primary-container` 270-95。`secondary` 250-35、`tertiary` 190-35、`data` 235-35、`link-visited` 300-35

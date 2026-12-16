@@ -61,12 +61,12 @@ export const indexCode = `
 |---|---|---|---|
 | 一覧・人（作品の一覧、About） | `.nf-page-title` | display-sm | display-xl |
 | 作品（1件のページ） | `.nf-page-title` `data-kind="detail"` | display-sm | display-md |
-| 資料の一覧（手引き・ドキュメントの章や記事の一覧） | `.nf-page-title` `data-kind="detail"` | display-sm | display-md |
+| 資料（手引き・ドキュメントの章や記事の一覧、記事） | `.nf-page-title` `data-kind="doc"` | display-sm | display-md |
 
-資料の一覧は、見出しの下の検索や記事へのリンクが主役になる。作品と同じ `data-kind="detail"` を選んで見出しを小さくし、検索とリンクを初めの画面に入れる。
+資料のページは見出しの下の検索や記事へのリンクが主役になる。`data-kind="doc"` を選んで見出しを小さくし、検索とリンクを初めの画面に入れる。
 
 ```html
-<h1 class="nf-page-title" data-kind="detail">観測データの扱い方</h1>
+<h1 class="nf-page-title" data-kind="doc">観測データの扱い方</h1>
 ```
 
 決まりは [Typography](/styles/typography#ページの見出し) にもある。
