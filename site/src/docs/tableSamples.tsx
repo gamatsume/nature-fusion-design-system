@@ -11,13 +11,15 @@ const stations = ['礼文島', '知床岬', '襟裳岬', '三陸沖', '銚子沖
 /**
  * Scroll tables (Table page, "スクロールする表の名前"; check:scroll-regions reads them):
  * a caption with elements that scrolls down, a filter that ends the scroll, and a hidden caption that scrolls sideways.
+ * The filter button and the table are --nf-space-2xs apart: the button's 44px touch area (pointer: coarse) ends before
+ * the table, so neither covers the other (no z-index; check:tap-targets measures it in Moss).
  */
 export function TableScrollSample() {
   const [late, setLate] = useState(false);
   const rows = stations.filter((s) => !late || s.late);
   return (
-    <div style={{ display: 'grid', gap: 'var(--nf-space-layout-s)', width: '100%', maxWidth: 420 }}>
-      <div data-sample="filter" style={{ position: 'relative', zIndex: 1 }}>
+    <div style={{ display: 'grid', gap: 'var(--nf-space-2xs)', width: '100%', maxWidth: 420 }}>
+      <div data-sample="filter">
         <Button variant="secondary" onClick={() => setLate(!late)}>
           {late ? '全局を表示' : '遅延のみ'}
         </Button>
