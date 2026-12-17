@@ -3513,13 +3513,14 @@
   overflow-wrap: anywhere;
 }
 @media (min-width: 1024px) {
-  /* index (a list, a person): the whole width. detail (one work): a step smaller */
+  /* index (a list, a person): the whole width. detail (one work) and doc (a guide or its list of articles): a step smaller */
   .nf-page-title {
     font-size: var(--nf-typescale-display-xl-size);
     line-height: var(--nf-typescale-display-xl-line-height);
     font-weight: var(--nf-typescale-display-xl-weight);
   }
-  .nf-page-title[data-kind='detail'] {
+  .nf-page-title[data-kind='detail'],
+  .nf-page-title[data-kind='doc'] {
     font-size: var(--nf-typescale-display-md-size);
     line-height: var(--nf-typescale-display-md-line-height);
     font-weight: var(--nf-typescale-display-md-weight);
