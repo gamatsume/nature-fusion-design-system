@@ -43,6 +43,14 @@
 .nf-table [data-numeric] { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nf-table [data-width='fit'] { width: 1%; white-space: nowrap; }
 .nf-table[data-sticky] thead th { position: sticky; top: 0; z-index: 1; }
+.nf-table[data-sticky] {
+  /* focus scrolling keeps the focused row (and its ring) below the sticky header row (N-005).
+     One header row: label-sm line + its padding + the outline border + room for the focus ring */
+  scroll-padding-top: calc(
+    var(--nf-typescale-label-sm-size) * var(--nf-typescale-label-sm-line-height)
+    + 2 * var(--nf-space-component-s) + 1px + 4px
+  );
+}
 .nf-table[data-zebra] tbody tr:nth-child(even) > * { background: var(--nf-color-table-stripe); }
 .nf-table[data-zebra] :is(th, td):first-child { padding-left: var(--nf-space-component-s); }
 .nf-table[data-zebra] :is(th, td):last-child { padding-right: var(--nf-space-component-s); }
