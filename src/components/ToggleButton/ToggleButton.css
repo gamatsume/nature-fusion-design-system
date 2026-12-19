@@ -50,3 +50,12 @@
   /* 48: the joined 1px edges (and the raised pressed button) cover a little of each neighbour */
   .nf-toggle-button-group > .nf-toggle-button { min-height: 48px; min-width: 48px; }
 }
+
+/* forced colors: the fill under the label is the system's selected colour (Button.css: the label and border) */
+@media (forced-colors: active) {
+  .nf-toggle-button::after,
+  .nf-toggle-button[data-pressed]:active::after { forced-color-adjust: none; background: Highlight; }
+  @media (hover: hover) {
+    .nf-toggle-button[data-pressed]:not([data-disabled]):hover::after { background: Highlight; }
+  }
+}
