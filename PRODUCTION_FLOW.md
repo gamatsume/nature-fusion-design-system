@@ -87,6 +87,7 @@
 | `check:tap-targets` | `site:build` の後に、全ページ × 全 Theme を幅 375px・タッチで開き、操作要素の当たり判定を測る（44px 未満0。例外は `scripts/tap-target-exceptions.json` で 24px 以上） |
 | `check:a11y` | 全ページ × 全 Theme × Mode を幅 1280px で開き、axe-core を流す。serious・critical が0（例外は `scripts/a11y-exceptions.json`、理由24字以上） |
 | `check:scroll-regions` | Table のページの見本（要素の `caption`・隠した `caption`・絞り込み）で、スクロールする領域の名前と、スクロールしないときに領域でなくなることを確かめる。全ページ（base light、1280・375px）で、名前のない region がないこと、Table がスクロールするときだけフォーカスを受けることも確かめる |
+| `check:ime-search` | アイコンのページ（/assets/icons）の検索欄に、日本語を変換しながら入れる（1280・640・320px）。変換中は件数（`role="status"`）が変わらず、確定で 1 回だけ絞り込むこと、変換を取り消すと元の検索のままになることを確かめる。入力欄の文字・フォーカス・横のはみ出しも見る |
 | `check:overflow` | 全ページ（base。ほかの Theme は代表のページ）を幅 320・390・768・1024・1440・1920px で開き、横スクロールが0 |
 | `check:align` | 全ページ（base）と各 Theme のページ（その Theme）を幅 375（タッチの SP として開く）・1280px で開き、続けて並ぶ見出し・本文・リスト・表・カード・枠と、縦積みの表の値の列の左端のずれ（2px 以上）が0。`data-nf-offgrid` の中は数えない（THEME_STRUCTURE.md「整列」） |
 | `check:perf` | トップ・各デモ・Playground の転送量・画像・JS・CSS・書体の系統数・LCP・CLS・WebGL の数。警告の線を超えたら WARN、失敗の線を超えたら失敗（線は `scripts/check-perf.mjs` の `BUDGET`） |
