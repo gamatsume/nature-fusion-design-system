@@ -51,6 +51,10 @@
     + 2 * var(--nf-space-component-s) + 1px + 4px
   );
 }
+.nf-table[data-sticky]:has(thead :is(button, input, select)) {
+  /* a header row with a control (a sort Button, a field) is as tall as the control (control-m at most) */
+  scroll-padding-top: calc(var(--nf-size-control-m) + 2 * var(--nf-space-component-s) + 1px + 4px);
+}
 .nf-table[data-zebra] tbody tr:nth-child(even) > * { background: var(--nf-color-table-stripe); }
 .nf-table[data-zebra] :is(th, td):first-child { padding-left: var(--nf-space-component-s); }
 .nf-table[data-zebra] :is(th, td):last-child { padding-right: var(--nf-space-component-s); }
