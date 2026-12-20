@@ -178,6 +178,8 @@
 - 強制カラー（Windows のハイコントラスト）で見えなくなる状態を直した（Codex N-005）。検査 `check:forced-colors` を足した
   - Checkbox のチェック：塗りが枠の上に重なり、枠が消えていた。今はシステムの選択色（`Highlight`）で塗る
   - 押された Button・ToggleButton：ほかのボタンと同じ見た目だった。今は `Highlight` で塗る
+    - 押されたボタンのフォーカスの輪も、ほかのボタンと同じ `Highlight` にした
+    - 塗りのために付けた `forced-color-adjust: none` で、輪が Theme の色のまま残っていた。白地で ocean を見ると 1.48:1
   - Pager の端の矢印：使える矢印と同じ色だった。今は使えない色（`GrayText`）
 - Table：スクロールする領域の名前を、`caption` の id を指す `aria-labelledby` にした。`caption` が要素（`<span>` など）のときも名前が付く。今までは文字のときだけ `aria-label` で付けていた（N-001）
 - Table のページ：「スクロールする表の名前」の見本で、ボタンと表の間隔が定義のないトークン（`--nf-space-layout-s`）のため 0 になっていた。`--nf-space-2xs` にし、ボタンを前に出す `z-index` を外した。タッチの画面でボタンの見えない範囲（44px）が表に隠れない間隔の決め方を書いた（N-003）
