@@ -55,14 +55,24 @@ export function FooterOceanStage({
       if (sceneEl.offsetHeight > 0) root.style.setProperty('--nf-scene-unit', `${sceneEl.offsetHeight}px`);
     };
     measure();
-    const ro = new ResizeObserver(measure);
+    // write on the next frame, not inside the observer: a write there resizes the scene (its height reads these
+    // values) after the observer has delivered, and the browser reports a ResizeObserver loop. One write per frame.
+    let frame = 0;
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(() => {
+        frame = 0;
+        measure();
+      });
+    };
+    const ro = new ResizeObserver(schedule);
     ro.observe(band);
     ro.observe(sceneEl);
     let alive = true;
-    document.fonts?.ready.then(() => alive && measure());
+    document.fonts?.ready.then(() => alive && schedule());
     return () => {
       alive = false;
       ro.disconnect();
+      if (frame) cancelAnimationFrame(frame);
     };
   }, []);
 
