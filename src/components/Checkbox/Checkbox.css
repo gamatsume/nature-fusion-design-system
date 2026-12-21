@@ -43,6 +43,14 @@
 }
 .nf-checkbox__box:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .nf-checkbox__box[data-invalid] { border-color: var(--nf-color-error-fill); }
+/* forced colors: the fill would turn to Canvas and hide the border under it (only the mark left).
+   Checked = the system's selected colours, as a native checkbox */
+@media (forced-colors: active) {
+  .nf-checkbox__box::after { forced-color-adjust: none; background: Highlight; }
+  .nf-checkbox__box[data-disabled]::after { background: GrayText; }
+  .nf-checkbox__box:is([data-checked], [data-indeterminate]) .nf-checkbox__indicator { forced-color-adjust: none; color: HighlightText; }
+  .nf-checkbox__box[data-disabled]:is([data-checked], [data-indeterminate]) .nf-checkbox__indicator { color: Canvas; }
+}
 .nf-checkbox__indicator { display: flex; }
 .nf-checkbox__minus { display: none; }
 .nf-checkbox__indicator[data-indeterminate] .nf-checkbox__check { display: none; }

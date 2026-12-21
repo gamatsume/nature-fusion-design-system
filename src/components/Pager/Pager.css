@@ -25,6 +25,8 @@
 .nf-pager__step:not([aria-disabled]):active,
 .nf-pager__reset:active { background: color-mix(in srgb, var(--nf-color-surface-on-fill) 12%, transparent); }
 .nf-pager__step[aria-disabled] { color: color-mix(in srgb, var(--nf-color-surface-on-fill) 30%, transparent); cursor: not-allowed; }
+/* forced colors: the faded colour would turn to the text colour (an end looks usable); aria-disabled gets no UA grey */
+@media (forced-colors: active) { .nf-pager__step[aria-disabled] { color: GrayText; } }
 .nf-pager__reset { color: var(--nf-color-primary-fill); white-space: normal; max-width: 50%; }
 .nf-pager__select {
   /* track minmax(0, max-content): as wide as the longest option, but no minimum (the row decides) */

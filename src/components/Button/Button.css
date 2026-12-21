@@ -83,3 +83,18 @@
     width: max(100%, 44px); height: max(100%, 44px);
   }
 }
+
+/* forced colors (Windows high contrast): every fill turns to Canvas, so a pressed button would look like the others.
+   Pressed = the system's selected colours (all variants: a row may switch primary / secondary with aria-pressed). */
+@media (forced-colors: active) {
+  .nf-button[data-variant][aria-pressed='true'],
+  .nf-button[data-variant][aria-pressed='true']:active {
+    forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight;
+  }
+  /* forced-color-adjust: none keeps the Theme's ring colour too (1.48:1 on a white Canvas under ocean):
+     the ring the browser gives the other buttons, outside the fill */
+  .nf-button[data-variant][aria-pressed='true']:focus-visible { outline-color: Highlight; }
+  @media (hover: hover) {
+    .nf-button[data-variant][aria-pressed='true']:not([data-disabled]):hover { background: Highlight; }
+  }
+}
