@@ -436,3 +436,20 @@ koon の見た目が変わる変更はない。
 - Table のページの見本で、ボタンと表の間隔を `--nf-space-2xs` にした。パッケージの部品は変わらない
 
 koon の側の作業：なし。
+
+## 22. dist 3a12993 → e8ce825 で koon に効く変更（2026-12-22）
+
+ふだんの表示で koon の見た目が変わる変更はない。変わるのは、強制カラー（Windows のハイコントラスト）のときと、`sticky` の Table だけ。
+
+### CSS の変更
+
+- 強制カラーのときだけ効く規則を足した（`@media (forced-colors: active)`）
+  - Pager：使えない端の矢印を `GrayText` にする。koon の CardPager と HabitCard の Pager に効く
+  - Checkbox のチェック、押された Button・ToggleButton：システムの選択色（`Highlight`）で塗る
+- Table：`sticky` の表に `scroll-padding-top` を足した。キーボードでフォーカスした行が、固定の見出しの下に隠れない。koon は `sticky` の Table を使っていない
+
+### CSS の値の変更
+
+- なし（トークンの値は変わらない）
+
+koon の側の作業：なし。
