@@ -210,9 +210,14 @@ const searchText = (g: Glyph) => [g.name, componentName(g), g.meaning, ...g.alia
 
 /** Every icon as a grid of tiles (search by name and alias); the chosen one opens at 16 / 20 / 24 × weight (and filled). */
 export function IconGallery() {
+  // query = what the field shows; term = what the list is filtered by. While an IME composes (Japanese before it is
+  // confirmed) only the field follows: the list and the count (role="status") wait for compositionend, then filter once.
+  // Chrome sends the last input before compositionend, so the confirmed value is read there too.
   const [query, setQuery] = useState('');
+  const [term, setTerm] = useState('');
+  const composing = useRef(false);
   const [chosen, setChosen] = useState(iconList[0].glyph.name);
-  const q = useDeferredValue(query).trim().toLowerCase();
+  const q = useDeferredValue(term).trim().toLowerCase();
   const shown = iconList.filter(({ glyph }) => !q || q.split(/\s+/).every((w) => searchText(glyph).includes(w)));
   const glyph = (shown.find((c) => c.glyph.name === chosen) ?? shown[0])?.glyph;
   const detailId = useId();
@@ -224,7 +229,16 @@ export function IconGallery() {
           label="名前・別名で探す"
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.currentTarget.value)}
+          onChange={(e) => {
+            const v = e.currentTarget.value;
+            setQuery(v);
+            if (!composing.current && !(e.nativeEvent as InputEvent).isComposing) setTerm(v);
+          }}
+          onCompositionStart={() => { composing.current = true; }}
+          onCompositionEnd={(e) => {
+            composing.current = false;
+            setTerm(e.currentTarget.value);
+          }}
           placeholder="例：通知・arrow・閉じる"
           autoComplete="off"
         />
