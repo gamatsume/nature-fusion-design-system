@@ -2677,11 +2677,15 @@ function yi({ logo: e, description: t, groups: n, navigationLabel: r = "フッ�
 			i > 0 && e.style.setProperty("--nf-footer-content", `${Math.round(i)}px`), a > 0 && e.style.setProperty("--nf-footer-band", `${Math.round(a)}px`), n.offsetHeight > 0 && e.style.setProperty("--nf-scene-unit", `${n.offsetHeight}px`);
 		};
 		r();
-		let i = new ResizeObserver(r);
-		i.observe(t), i.observe(n);
-		let a = !0;
-		return document.fonts?.ready.then(() => a && r()), () => {
-			a = !1, i.disconnect();
+		let i = 0, a = () => {
+			i ||= requestAnimationFrame(() => {
+				i = 0, r();
+			});
+		}, o = new ResizeObserver(a);
+		o.observe(t), o.observe(n);
+		let s = !0;
+		return document.fonts?.ready.then(() => s && a()), () => {
+			s = !1, o.disconnect(), i && cancelAnimationFrame(i);
 		};
 	}, []), F(() => {
 		let e = m.current;
