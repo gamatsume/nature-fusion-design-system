@@ -87,6 +87,7 @@
 | `check:tap-targets` | `site:build` の後に、全ページ × 全 Theme を幅 375px・タッチで開き、操作要素の当たり判定を測る（44px 未満0。例外は `scripts/tap-target-exceptions.json` で 24px 以上） |
 | `check:a11y` | 全ページ × 全 Theme × Mode を幅 1280px で開き、axe-core を流す。serious・critical が0（例外は `scripts/a11y-exceptions.json`、理由24字以上） |
 | `check:scroll-regions` | Table のページの見本（要素の `caption`・隠した `caption`・絞り込み）で、スクロールする領域の名前と、スクロールしないときに領域でなくなることを確かめる。全ページ（base light、1280・375px）で、名前のない region がないこと、Table がスクロールするときだけフォーカスを受けることも確かめる |
+| `check:footer-stage` | 検査用のページ（`scripts/fixtures/footer-stage-bottom.tsx`。最後に Ocean の Footer `layout="stage"` がある）を esbuild で束ねて開き、画面の向きを変えても ResizeObserver の警告が出ないことを確かめる。4 回の回転、80ms ごとの 16 回の回転、文字の大きさの変更のあと、帯と場面の大きさが測った値と合うこと、予約したフレームがあるうちに外したら取り消されることも確かめる。768px 以上で場面の高さが帯の値で決まる場合で、文書サイトの見本では起きない |
 | `check:ime-search` | アイコンのページ（/assets/icons）の検索欄に、日本語を変換しながら入れる（1280・640・320px）。変換中は件数（`role="status"`）が変わらず、確定で 1 回だけ絞り込むこと、変換を取り消すと元の検索のままになることを確かめる。入力欄の文字・フォーカス・横のはみ出しも見る |
 | `check:forced-colors` | 強制カラー（Windows のハイコントラスト。Chrome でまねる）で、塗りや薄い色だけで表す状態が消えないことを確かめる。Checkbox のチェック・Button と ToggleButton の押された状態とそのフォーカスの輪（Canvas に対して 3:1 以上）・Pager の端の矢印を、Checkbox・ToggleButton・Button・Pager のページで、全 Theme・全モードを白地と黒地のシステムの色の両方で測る |
 | `check:overflow` | 全ページ（base。ほかの Theme は代表のページ）を幅 320・390・768・1024・1440・1920px で開き、横スクロールが0 |
