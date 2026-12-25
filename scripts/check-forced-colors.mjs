@@ -5,6 +5,8 @@
 //   - Pager, an end (aria-disabled step): its colour is not the usable step's
 //   - Button / ToggleButton, aria-pressed="true" and focused: the ring keeps 3:1 on Canvas (the pressed fill sets
 //     forced-color-adjust: none, which would keep the Theme's ring colour: 1.48:1 on a white Canvas under ocean)
+//   - Alert / Banner / Toast / Empty State (error): the tone icon keeps 3:1 and the text 4.5:1 on Canvas (an svg keeps
+//     the colour set on it: Mist's error icon was 1:1)
 // Pages: CHECKS below, in every Theme and mode, each under the light and the dark system colours (a white high-contrast
 // theme over a dark Theme too). THEMES=moss limits a run. Run after npm run site:build.
 import { startSite, themeModes, only } from './site-browser.mjs';
@@ -15,6 +17,11 @@ const CHECKS = [
   { path: '/dashboard/pager', want: ['pager'] },
   // a Button with aria-pressed (the Ocean demo's rooms and nights): the site has no sample, so the first one is pressed
   { path: '/components/button', want: ['pressed'], init: `document.querySelector('.nf-button[data-variant]')?.setAttribute('aria-pressed', 'true')` },
+  { path: '/components/alert', want: ['tone'] },
+  { path: '/components/banner', want: ['tone'] },
+  { path: '/dashboard/empty-state', want: ['tone'] },
+  // a toast is drawn on a click: the four tones in turn (limit 3: the last three stay, the error among them)
+  { path: '/components/toast', want: ['tone'], init: `document.querySelectorAll('.doc-toast-buttons button').forEach((b, i) => { if (i < 4) b.click(); })` },
 ];
 
 const measure = `(() => {
@@ -22,7 +29,7 @@ const measure = `(() => {
   const clear = (c) => c === 'transparent' || /rgba\\(.*,\\s*0\\)$/.test(c);
   const canvas = cs(document.body).backgroundColor;
   const name = (el) => (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 24);
-  const out = { canvas, checkbox: [], pressed: [], pager: [] };
+  const out = { canvas, checkbox: [], pressed: [], pager: [], tone: [] };
   const lum = (c) => { const v = (c.match(/[\\d.]+/g) || []).slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
   const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   for (const box of document.querySelectorAll('.nf-checkbox__box:is([data-checked], [data-indeterminate])')) {
@@ -43,6 +50,18 @@ const measure = `(() => {
     const steps = [...p.querySelectorAll('.nf-pager__step')];
     const off = steps.find((s) => s.hasAttribute('aria-disabled')), on = steps.find((s) => !s.hasAttribute('aria-disabled'));
     if (off && on) out.pager.push({ name: p.getAttribute('aria-label'), off: cs(off).color, on: cs(on).color });
+  }
+  for (const icon of document.querySelectorAll('svg[data-tone-icon]')) {
+    const box = icon.closest('.nf-alert, .nf-banner, .nf-toast, .nf-empty-state');
+    if (!box) continue;
+    // each element that holds text itself (title, body, link, button)
+    const text = [...box.querySelectorAll('*')].filter((e) => !e.closest('svg') && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()));
+    out.tone.push({
+      tone: box.dataset.tone,
+      name: box.classList[0] + ' ' + (box.dataset.tone ?? '') + ' ' + name(box),
+      icon: cs(icon).color, iconContrast: +contrast(cs(icon).color, canvas).toFixed(2),
+      text: text.length, textContrast: +Math.min(...text.map((e) => contrast(cs(e).color, canvas))).toFixed(2),
+    });
   }
   return out;
 })()`;
@@ -79,6 +98,14 @@ for (const theme of only(Object.keys(themeModes), 'THEMES')) {
         for (const p of m.pager) {
           count++;
           if (p.off === p.on) problems.push(`${at}: Pager 「${p.name}」 — the end step is the usable step's colour (${p.on})`);
+        }
+        // the error is the tone that vanished: its sample has to be on the page
+        if (want.includes('tone') && m.tone.length && !m.tone.some((t) => t.tone === 'error')) problems.push(`${at}: no error tone to check (the page changed?)`);
+        for (const t of m.tone) {
+          count += 2;
+          if (t.iconContrast < 3) problems.push(`${at}: ${t.name} — the tone icon ${t.icon} is ${t.iconContrast}:1 on Canvas (${m.canvas})`);
+          if (!t.text) problems.push(`${at}: ${t.name} — no text to check`);
+          else if (t.textContrast < 4.5) problems.push(`${at}: ${t.name} — the text is ${t.textContrast}:1 on Canvas (${m.canvas})`);
         }
       }
     }

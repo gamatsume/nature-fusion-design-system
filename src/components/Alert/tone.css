@@ -3,3 +3,6 @@
    The circle's fill fades out, the cut details (line, dot) come back as lines (src/icons/Icon.tsx) */
 svg[data-tone-icon][data-icon='info'][data-filled] path[mask] { fill-opacity: var(--nf-icon-info-fill); }
 svg[data-tone-icon][data-icon='info'][data-filled] path[opacity] { opacity: calc(1 - var(--nf-icon-info-fill)); }
+/* forced colors: an svg keeps the color set on it, so the Theme's tone color stayed on Canvas (1:1 for Mist's error).
+   CanvasText, as the text beside it: the shape tells the tones apart */
+@media (forced-colors: active) { svg[data-tone-icon] { color: CanvasText; } }

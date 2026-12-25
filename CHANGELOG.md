@@ -181,6 +181,7 @@
     - 押されたボタンのフォーカスの輪も、ほかのボタンと同じ `Highlight` にした
     - 塗りのために付けた `forced-color-adjust: none` で、輪が Theme の色のまま残っていた。白地で ocean を見ると 1.48:1
   - Pager の端の矢印：使える矢印と同じ色だった。今は使えない色（`GrayText`）
+  - Alert・Banner・Toast・Empty State・ErrorSummary の tone のアイコン：Theme の色のまま残り、Mist の `error` は背景と同じ色で見えなかった。今は文字と同じ `CanvasText`。検査にアイコン（3:1 以上）と文字（4.5:1 以上）を足した
 - Table：`sticky` の表で、キーボードでフォーカスした行が固定の見出しの下に隠れないようにした（`scroll-padding-top`。Codex N-005）。見出しの行にボタンや入力欄があるときは、その高さの分を空ける
 - アイコンのページ：検索欄に日本語を変換しながら入れると、変換中も一覧が絞り込まれていた。今は確定したときに 1 回だけ絞り込む（Codex N-005）。検査 `check:ime-search` を足した
 - Footer（Ocean の `stage`）：画面を回すと、ブラウザが ResizeObserver の警告を出していた。今は測った値を次のフレームでまとめて書き込み、警告は出ない（Codex N-006）。検査 `check:footer-stage` を足した
