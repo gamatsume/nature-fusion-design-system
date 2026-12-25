@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from 'react';
 import { cx } from '../_shared/cx';
+import { fits } from '../_shared/useRevealOnTab';
 import { alertToneLabels, ToneIcon } from './tone';
 import '../_shared/shared.css';
 import '../_shared/tone.css';
@@ -50,7 +51,8 @@ export function ErrorSummary({ title, errors, focusKey, autoFocus = true, classN
     if (!autoFocus || errors.length === 0 || !el) return;
     el.focus({ preventScroll: true });
     // land below a sticky header (scroll-margin-top in Alert.css)
-    el.scrollIntoView({ block: 'nearest' });
+    // taller than the screen: its title first ('nearest' from below shows the end of the list)
+    el.scrollIntoView({ block: fits(el) ? 'nearest' : 'start' });
     // focus again only when focusKey changes, not on every new errors array
   }, [autoFocus, focusKey, errors.length > 0]);
 

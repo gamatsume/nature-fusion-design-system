@@ -3,7 +3,7 @@ import { useEffect, type RefObject } from 'react';
 const px = (v: string) => parseFloat(v) || 0; // 'auto' = 0
 
 /** The whole box (with its scroll-margin) has room in every scroller around it. */
-function fits(el: HTMLElement): boolean {
+export function fits(el: HTMLElement): boolean {
   const own = getComputedStyle(el);
   const need = el.offsetHeight + px(own.scrollMarginTop) + px(own.scrollMarginBottom);
   const root = el.ownerDocument.documentElement;

@@ -40,6 +40,25 @@ function Head() {
   );
 }
 
+// ?area=summary: a form whose submit, below the fields, shows an ErrorSummary of ?count= errors above them, for part 7
+function Summary() {
+  const [sent, setSent] = useState(0);
+  const count = Number(new URLSearchParams(location.search).get('count'));
+  return (
+    <>
+      {header === 'site' && <Header logo={<a href="#top">検査</a>} />}
+      {header === 'app' && <AppHeader sticky title="検査" />}
+      <main style={{ padding: '1rem' }}>
+        <div style={{ height: 300 }} />
+        {sent > 0 && <ErrorSummary focusKey={sent} errors={n(count).map((i) => ({ id: `field-${i}`, message: `項目 ${i} の形式を確認してください` }))} />}
+        <div style={{ height: 1200 }} />
+        <Button id="submit" onClick={() => setSent(sent + 1)}>送る</Button>
+      </main>
+      <Footer copyright="© Fixture" />
+    </>
+  );
+}
+
 function Page() {
   const [index, setIndex] = useState(2);
   return (
@@ -88,6 +107,6 @@ function Page() {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {area === 'head' ? <Head /> : area ? <Area place={area} /> : <Page />}
+    {area === 'head' ? <Head /> : area === 'summary' ? <Summary /> : area ? <Area place={area} /> : <Page />}
   </StrictMode>,
 );

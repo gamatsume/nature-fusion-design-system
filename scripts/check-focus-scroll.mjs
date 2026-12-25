@@ -25,10 +25,13 @@
 //      several depths and the top of the Table above, at and below the edge of the screen: the ring is whole, a sticky
 //      header leaves the rows where they are, the sideways place is the same as without the rule of Table.css, the next row
 //      is below the header, and the page's own inline scroll-padding wins.
+//   7. ErrorSummary shown by a submit below it, twice, 2 and 12 errors, with and without a bar: it has the focus and its
+//      title is on the screen; the whole of it when it has room.
 //
 // Chrome: CHROME_PATH, else the usual install paths. Exits 1 on a failure or when Chrome is missing.
-// Run: npm run check:focus-scroll. BEFORE=1 runs parts 1, 4, 5 and 6 with the "before" stylesheet, without the
-// Textarea's scroll and with the scroll-padding for the rows also in the header row (it must fail).
+// Run: npm run check:focus-scroll. BEFORE=1 runs parts 1, 4, 5, 6 and 7 with the "before" stylesheet, without the
+// Textarea's scroll and with the scroll-padding for the rows also in the header row, and the ErrorSummary always
+// brought to the nearest edge (it must fail).
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -60,7 +63,7 @@ writeFileSync(
 const q = new URLSearchParams(location.search), h = document.documentElement;
 h.dataset.theme = q.get('theme'); h.dataset.mode = q.get('theme') === 'ocean' ? 'dark' : 'light'; h.style.fontSize = q.get('size') + '%';
 document.write('<link rel="stylesheet" href="/' + q.get('css') + '.css">');
-${process.env.BEFORE ? 'HTMLTextAreaElement.prototype.scrollIntoView = () => {};' : ''}</script><style>body { margin: 0 } .own a { scroll-margin-block: 40px } [data-frame] :is(#before, #after, .nf-footer) { display: none }</style><script>
+${process.env.BEFORE ? 'HTMLTextAreaElement.prototype.scrollIntoView = () => {}; HTMLDivElement.prototype.scrollIntoView = function () { Element.prototype.scrollIntoView.call(this, { block: "nearest" }); };' : ''}</script><style>body { margin: 0 } .own a { scroll-margin-block: 40px } [data-frame] :is(#before, #after, .nf-footer) { display: none }</style><script>
 if (q.get('frame')) { // part 5: the outer page asks through messages (another origin cannot be read)
   h.dataset.frame = '';
   window.calls = 0;
@@ -382,6 +385,34 @@ async function checkHead(page, where, { sticky, size }) {
   if (row.name !== '行 1' || (!row.tall && row.cut > 0.5)) fail(where, `the row after the header: "${row.name}", cut by ${round(row.cut)}px`);
 }
 
+let summaries = 0, tallSummaries = 0;
+async function checkSummary(page, where, { count, header, size }) {
+  await page.send('Page.navigate', { url: `${site.origin}/?css=fixture&area=summary&size=${size}&header=${header}&count=${count}` });
+  for (let i = 0; i < 100; i++) {
+    await sleep(50);
+    if (await page.eval(`location.search.includes('area=summary') && document.readyState === 'complete' && !!document.getElementById('submit')`).catch(() => false)) break;
+  }
+  await page.eval('document.fonts.ready.then(() => true)');
+  for (const time of ['first', 'second']) {
+    await page.eval(`(() => { const b = document.getElementById('submit'); b.focus(); b.scrollIntoView({ block: 'end' }); })()`);
+    await key(page, 'Enter', 13, 0, '\r');
+    await page.eval(FRAMES);
+    const v = await page.eval(`(() => {
+      const el = document.querySelector('.nf-error-summary'), bar = document.querySelector('.nf-header, .nf-app-header[data-sticky]');
+      if (!el) return null;
+      const r = el.getBoundingClientRect(), t = el.querySelector('.nf-alert__title').getBoundingClientRect(), top = bar ? bar.getBoundingClientRect().bottom : 0;
+      const m = parseFloat(getComputedStyle(el).scrollMarginTop) + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+      return { focused: document.activeElement === el, title: Math.min(t.top - top, innerHeight - t.top), whole: Math.min(r.top - top, innerHeight - r.bottom), tall: r.height + m > innerHeight };
+    })()`);
+    summaries++;
+    if (!v) { fail(where, `${time} submit: no ErrorSummary`); continue; }
+    if (v.tall) tallSummaries++;
+    if (!v.focused) fail(where, `${time} submit: the ErrorSummary has no focus`);
+    if (v.title < -0.5) fail(where, `${time} submit: its title is ${round(-v.title)}px off the screen`);
+    if (!v.tall && v.whole < -0.5) fail(where, `${time} submit: ${round(-v.whole)}px of it is off the screen`);
+  }
+}
+
 const SIZES = [[320, 568], [568, 320], [375, 667, true]];
 const jobs = [];
 for (const theme of ['base', 'mist', 'ocean', 'moss']) for (const [w, h, touch] of SIZES) for (const size of [100, 200]) jobs.push({ w, h, touch, state: { theme, size } });
@@ -389,20 +420,22 @@ for (const header of ['site', 'app']) for (const [w, h, touch] of SIZES) jobs.pu
 for (const [w, h, touch] of SIZES) for (const size of [100, 200]) for (const [place, rows] of [['page', 3], ['page', 8], ['page', 30], ['auto', 3], ['scroller', 3]]) for (const [text, caret] of [['empty', 'start'], ['long', 'start'], ['long', 'middle'], ['long', 'end']]) jobs.push({ w, h, touch, area: { place, rows, text, caret, size } });
 for (const [w, h, touch] of SIZES) for (const size of [100, 200]) for (const cross of [false, true]) for (const [text, caret] of [['empty', 'start'], ['long', 'start'], ['long', 'middle'], ['long', 'end']]) jobs.push({ w, h, touch, frame: { cross, text, caret, size } });
 for (const [w, h, touch] of SIZES) for (const size of [100, 200]) for (const sticky of [true, false]) jobs.push({ w, h, touch, head: { sticky, size } });
+for (const [w, h, touch] of SIZES) for (const size of [100, 200]) for (const header of ['', 'site', 'app']) for (const count of [2, 12]) jobs.push({ w, h, touch, summary: { count, header, size } });
 const started = Date.now();
 let compared = 0;
 try {
   if (found !== 1) fail('fixture.css', `the scroll-margin rule of focus.css is there ${found} times (1 expected)`);
   await Promise.all(Array.from({ length: 12 }, async () => {
     while (jobs.length) {
-      const { w, h, touch, state = {}, area, frame, head } = jobs.shift();
-      const where = head ? `Table header${head.sticky ? ' sticky' : ''} ${w}×${h}${touch ? ' touch' : ''} ${head.size}%` : frame ? `iframe${frame.cross ? ' (another origin)' : ''} ${w}×${h}${touch ? ' touch' : ''} ${frame.size}% ${frame.text} caret=${frame.caret}` : area ? `Textarea ${w}×${h}${touch ? ' touch' : ''} ${area.size}% ${area.place} rows=${area.rows} ${area.text} caret=${area.caret}` : `${state.theme ?? 'base'}${state.header ? ` header=${state.header}` : ''} ${w}×${h}${touch ? ' touch' : ''} ${state.size ?? 100}%`;
+      const { w, h, touch, state = {}, area, frame, head, summary } = jobs.shift();
+      const where = summary ? `ErrorSummary ${summary.count} errors${summary.header ? ` header=${summary.header}` : ''} ${w}×${h}${touch ? ' touch' : ''} ${summary.size}%` : head ? `Table header${head.sticky ? ' sticky' : ''} ${w}×${h}${touch ? ' touch' : ''} ${head.size}%` : frame ? `iframe${frame.cross ? ' (another origin)' : ''} ${w}×${h}${touch ? ' touch' : ''} ${frame.size}% ${frame.text} caret=${frame.caret}` : area ? `Textarea ${w}×${h}${touch ? ' touch' : ''} ${area.size}% ${area.place} rows=${area.rows} ${area.text} caret=${area.caret}` : `${state.theme ?? 'base'}${state.header ? ` header=${state.header}` : ''} ${w}×${h}${touch ? ' touch' : ''} ${state.size ?? 100}%`;
       const page = await site.newPage({ width: w, height: h });
       try {
         await page.resize(w, h);
         if (touch) await page.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
         await page.send('Emulation.setFocusEmulationEnabled', { enabled: true });
         await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+        if (summary) { await checkSummary(page, where, summary); continue; }
         if (head) { await checkHead(page, where, head); continue; }
         if (frame) { await checkFrame(page, where, frame); continue; }
         if (area) { await checkArea(page, where, area); continue; }
@@ -434,5 +467,5 @@ if (failures.length) {
   console.error(`\ncheck:focus-scroll: ${failures.length} failure(s), ${rings} rings (${secs}s)`);
   process.exit(1);
 }
-console.log(`check:focus-scroll: ${rings} rings (${regions} of a Table's region) whole after Tab and Shift+Tab (4 Themes, 3 sizes, text 100 / 200%, Header, AppHeader), ${compared} landing places as before, the page's own scroll-margin wins, ${areas} Tabs into a Textarea (${tallAreas} taller than the screen: the caret), ${entered} into one in an iframe, ${heads} to a control in a Table's header row (${secs}s)`);
+console.log(`check:focus-scroll: ${rings} rings (${regions} of a Table's region) whole after Tab and Shift+Tab (4 Themes, 3 sizes, text 100 / 200%, Header, AppHeader), ${compared} landing places as before, the page's own scroll-margin wins, ${areas} Tabs into a Textarea (${tallAreas} taller than the screen: the caret), ${entered} into one in an iframe, ${heads} to a control in a Table's header row, ${summaries} ErrorSummary with its title on the screen (${tallSummaries} taller than it) (${secs}s)`);
 process.exit(0); // esbuild's service process can keep node open
