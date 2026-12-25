@@ -66,7 +66,11 @@ if (q.get('frame')) { // part 5: the outer page asks through messages (another o
   window.calls = 0;
   const f = HTMLTextAreaElement.prototype.scrollIntoView;
   HTMLTextAreaElement.prototype.scrollIntoView = function (...a) { window.calls++; return f?.apply(this, a); };
-  addEventListener('message', async (e) => { if (e.data?.ask) parent.postMessage({ id: e.data.id, v: await (0, eval)(e.data.ask) }, '*'); });
+  addEventListener('message', async (e) => {
+    if (!e.data?.ask) return;
+    const { id, ask } = e.data;
+    try { parent.postMessage({ id, v: await (0, eval)(ask) }, '*'); } catch (error) { parent.postMessage({ id, error: String(error) }, '*'); }
+  });
 }</script></head><body><div id="root"></div><script type="module" src="/fixture.js"></script></body></html>`,
 );
 writeFileSync(
@@ -75,11 +79,17 @@ writeFileSync(
 const frame = document.querySelector('iframe'), p = new URLSearchParams(location.search);
 frame.src = (p.get('cross') ? location.origin.replace('127.0.0.1', 'localhost') : '') + '/?css=fixture&area=page&frame=1&' + p;
 let n = 0;
-window.ask = (ask) => new Promise((resolve, reject) => {
-  const id = ++n, on = (e) => { if (e.data.id === id) { removeEventListener('message', on); resolve(e.data.v); } };
+// limit: only so that an iframe that stopped answering ends the job. On a busy machine an answer took 3.6s, 11ms of it in the iframe
+window.ask = (ask, limit = 30000) => new Promise((resolve, reject) => {
+  const id = ++n;
+  const on = (e) => {
+    if (e.data.id !== id) return;
+    removeEventListener('message', on); clearTimeout(timer);
+    if (e.data.error) reject(new Error('in the iframe: ' + e.data.error)); else resolve(e.data.v);
+  };
   addEventListener('message', on);
   frame.contentWindow.postMessage({ id, ask }, '*');
-  setTimeout(() => { removeEventListener('message', on); reject(new Error('no answer from the iframe')); }, 2000);
+  const timer = setTimeout(() => { removeEventListener('message', on); reject(new Error('no answer from the iframe in ' + limit / 1000 + 's: ' + ask.replace(/\\s+/g, ' ').slice(0, 60))); }, limit);
 });</script></body></html>`,
 );
 process.env.SITE_DIST = dist;
@@ -265,7 +275,8 @@ async function checkFrame(page, where, { cross, text, caret, size }) {
   const start = async (back, show = -4) => {
     await page.send('Page.navigate', { url: `${site.origin}/outer.html?${cross ? 'cross=1&' : ''}rows=8&text=${text}&size=${size}&n=${Math.random()}` });
     let ready = false;
-    for (let i = 0; i < 100 && !ready; i++) { await sleep(30); ready = await page.eval(`ask("document.readyState === 'complete' && !!document.getElementById('area')")`).catch(() => false); }
+    // a question sent before the iframe listens is lost: a short limit, and asked again
+    for (let i = 0; i < 100 && !ready; i++) { await sleep(30); ready = await page.eval(`ask("document.readyState === 'complete' && !!document.getElementById('area')", 2000)`).catch(() => false); }
     if (!ready) throw new Error('the iframe did not render');
     await page.eval(`(document.getElementById('outer-${back ? 'after' : 'before'}').focus(), true)`);
     return ask(`document.fonts.ready.then(() => {
