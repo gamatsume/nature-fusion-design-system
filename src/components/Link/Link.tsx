@@ -3,6 +3,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { cx } from '../_shared/cx';
 import { ExternalIcon } from '../../icons';
 import '../_shared/shared.css';
+import '../_shared/focus.css';
 import './Link.css';
 
 export interface LinkProps extends Omit<useRender.ComponentProps<'a'>, 'className'> {

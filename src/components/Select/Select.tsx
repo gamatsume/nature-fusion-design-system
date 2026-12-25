@@ -6,6 +6,7 @@ import { cx } from '../_shared/cx';
 import { CheckIcon, ChevronDownIcon, ErrorIcon } from '../../icons';
 import { usePortalScope } from '../_shared/usePortalScope';
 import '../_shared/shared.css';
+import '../_shared/focus.css';
 import './Select.css';
 
 export interface SelectItem {

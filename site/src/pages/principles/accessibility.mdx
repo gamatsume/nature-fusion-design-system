@@ -27,6 +27,7 @@ import { PageHeader } from '../../docs';
 | キーボード操作・フォーカス管理・ARIA | [Base UI](https://base-ui.com) に準拠。Base UI にないものだけ独自に追加 | 2.1.1・2.4.3・4.1.2 |
 | フォーカスの表示 | `:focus-visible` に 2px の outline（`--nf-color-primary-fill`）、offset 2px | 2.4.7 |
 | フォーカスが隠れない | 固定のヘッダー（[Header](/components/header)・[App Header](/dashboard/app-header) の `sticky`）= ルートに `scroll-padding-top`（ヘッダーの高さ + 余白） | 2.4.11 |
+| フォーカスの輪が欠けない | リンク・ボタン・入力欄・選択欄・スクロールする表 = フォーカスしている間だけ `scroll-margin-block`（`--nf-space-component-s`）。Tab で移動しても、輪が画面の端で切れない。利用側の `scroll-margin` を優先する。[Textarea](/components/textarea) = Tab で入ったときだけ、欄の全体が見える位置までスクロールする | 2.4.7 |
 | 文字の大きさ | `rem` | 1.4.4 |
 | 状態の表し方 | 色だけに頼らない（形・塗り・文字を併用） | 1.4.1 |
 | 動き | `prefers-reduced-motion: reduce` で移動距離 0・100ms（[Motion](/styles/motion#prefers-reduced-motion-と一時停止)） | 2.3.3（AAA） |

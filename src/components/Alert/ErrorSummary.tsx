@@ -4,6 +4,7 @@ import { cx } from '../_shared/cx';
 import { alertToneLabels, ToneIcon } from './tone';
 import '../_shared/shared.css';
 import '../_shared/tone.css';
+import '../_shared/focus.css';
 import './Alert.css';
 
 export interface ErrorSummaryItem {

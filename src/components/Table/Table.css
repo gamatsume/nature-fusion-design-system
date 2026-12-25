@@ -55,6 +55,11 @@
   /* a header row with a control (a sort Button, a field) is as tall as the control (control-m at most) */
   scroll-padding-top: calc(var(--nf-size-control-m) + 2 * var(--nf-space-component-s) + 1px + 4px);
 }
+.nf-table[data-sticky]:has(thead :focus-visible) {
+  /* the room above is for the rows. A control of the stuck row itself needs none: the browser would scroll the rows
+     without moving the control, count on that move, and leave the control off the screen (N-013) */
+  scroll-padding-top: 0;
+}
 .nf-table[data-zebra] tbody tr:nth-child(even) > * { background: var(--nf-color-table-stripe); }
 .nf-table[data-zebra] :is(th, td):first-child { padding-left: var(--nf-space-component-s); }
 .nf-table[data-zebra] :is(th, td):last-child { padding-right: var(--nf-space-component-s); }

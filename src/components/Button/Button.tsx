@@ -3,6 +3,7 @@ import { Button as BaseButton } from '@base-ui/react/button';
 import type { ComponentProps } from 'react';
 import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
+import '../_shared/focus.css';
 import './Button.css';
 
 export type ButtonVariant = 'primary' | 'secondary';

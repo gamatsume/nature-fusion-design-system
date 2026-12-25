@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { cx } from '../_shared/cx';
 import type { Axis } from '../_shared/axis';
 import type { Rhythm } from '../_shared/rhythm';
+import '../_shared/focus.css';
 import './Prose.css';
 
 export interface ProseProps {

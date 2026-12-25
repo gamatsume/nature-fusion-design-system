@@ -3,6 +3,8 @@
 /** Attribute on <html> while motion is paused: data-motion="paused". */
 export const MOTION_ATTRIBUTE = 'data-motion';
 export const MOTION_PAUSED = 'paused';
+/** On <html> while the choice on this page could not be saved: a page restored by back / forward keeps it (also in motionScriptCore.ts). */
+export const MOTION_UNSAVED_ATTRIBUTE = 'data-motion-unsaved';
 
 /** Motion is paused on this page (<html data-motion="paused">). */
 export function isMotionPaused(): boolean {
@@ -42,12 +44,14 @@ export function setMotionPaused(paused: boolean, storageKey: string | null = 'nf
   const root = document.documentElement;
   if (paused) root.setAttribute(MOTION_ATTRIBUTE, MOTION_PAUSED);
   else root.removeAttribute(MOTION_ATTRIBUTE);
+  root.removeAttribute(MOTION_UNSAVED_ATTRIBUTE);
   if (storageKey === null) return;
   try {
     if (paused) localStorage.setItem(storageKey, MOTION_PAUSED);
     else localStorage.removeItem(storageKey);
   } catch {
-    /* storage unavailable: this page only */
+    // storage unavailable: this page only
+    root.setAttribute(MOTION_UNSAVED_ATTRIBUTE, '');
   }
 }
 

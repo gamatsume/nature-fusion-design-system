@@ -4,6 +4,7 @@ import { CloseIcon } from '../../icons';
 import { cx } from '../_shared/cx';
 import { liveRole, ToneIcon, type AlertLive, type AlertTone } from '../Alert/tone';
 import '../_shared/tone.css';
+import '../_shared/focus.css';
 import '../Alert/Alert.css';
 import './Banner.css';
 

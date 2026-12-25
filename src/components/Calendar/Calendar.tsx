@@ -106,6 +106,11 @@ interface CalendarBaseProps {
   dayLabel?: (date: Date, info: CalendarDayInfo) => string;
   /** Called when focus moves to a day (keyboard, click). */
   onFocusDate?: (date: Date) => void;
+  /**
+   * id of a day's button, e.g. (date) => `stay-${calendarDateKey(date)}`: an ErrorSummary link can lead to that day.
+   * Only the days of the shown month are in the page: show the day's month (month / onMonthChange) before the link is used.
+   */
+  dayId?: (date: Date) => string | undefined;
   /** Name of the whole calendar (group), e.g. 予定のカレンダー. */
   'aria-label'?: string;
   className?: string;
@@ -173,6 +178,7 @@ export function Calendar(props: CalendarProps) {
     labels: labelsProp,
     dayLabel,
     onFocusDate,
+    dayId,
     'aria-label': ariaLabel,
     className,
   } = props;
@@ -427,6 +433,7 @@ export function Calendar(props: CalendarProps) {
                   >
                     <button
                       type="button"
+                      id={dayId?.(d)}
                       className="nf-calendar__day"
                       ref={(el) => {
                         if (el) cells.current.set(key, el);

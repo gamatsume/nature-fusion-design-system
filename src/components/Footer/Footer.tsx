@@ -1,6 +1,7 @@
 import { cloneElement, useLayoutEffect, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
+import '../_shared/focus.css';
 import './Footer.css';
 import { FooterMoss } from './Footer.moss';
 import { FooterOcean } from './Footer.ocean';

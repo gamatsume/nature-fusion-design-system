@@ -3,6 +3,7 @@ import { Button as BaseButton } from '@base-ui/react/button';
 import type { ComponentProps } from 'react';
 import { cx } from '../_shared/cx';
 import '../_shared/tone.css';
+import '../_shared/focus.css';
 
 export interface ToneActionProps extends Omit<ComponentProps<typeof BaseButton>, 'className'> {
   className?: string;

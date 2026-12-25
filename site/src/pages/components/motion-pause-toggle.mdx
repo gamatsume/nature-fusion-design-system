@@ -2,8 +2,8 @@
 principles: [2]
 from: [/components/button, /effects/overview]
 aliases: [動きを止める, 一時停止, アニメーションの停止, モーションの停止]
-revision: 1
-updated: 2026-12-01
+revision: 2
+updated: 2026-12-24
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { MotionPauseToggle } from '@nf/components/MotionPreference';
@@ -76,6 +76,7 @@ Effect・Reveal・ループする動きは reduced-motion と同じ。Motion の
 |---|---|
 | マウント時 | 保存した値を `<html data-motion>` へ（描画前スクリプトがないとき） |
 | 別のタブ | `storage` イベントで同じ状態に |
+| 「戻る」「進む」で復元（bfcache） | 保存した値を読み直す（`pageshow`） |
 | なし | `MotionPauseToggle` は `nf-motion` を使う |
 
 | Prop | Type | Default | Description |
@@ -97,6 +98,8 @@ import { modeScript, motionScript } from '@nature-fusion/design-system/server';
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `storageKey` | `string` | `'nf-motion'` | 保存キー |
+
+「戻る」「進む」でブラウザがページを前の状態のまま復元したとき（bfcache）も、保存した選択を読み直して反映する。ほかのページで「動きを止める」「動かす」のどちらを選んでいても反映する。選択を保存できなかったページは、離れる前の状態を保つ。
 
 ### フック・関数
 
@@ -122,7 +125,7 @@ import { modeScript, motionScript } from '@nature-fusion/design-system/server';
 
 | 項目 | 定義 | 達成基準 |
 |---|---|---|
-| 止める手段 | ページ上のボタン1つで、5秒より長く自動で動く Effect・アニメーションを止める。再読込の後も止まったまま | 2.2.2 |
+| 止める手段 | ページ上のボタン1つで、5秒より長く自動で動く Effect・アニメーションを止める。再読込や「戻る」の後も止まったまま | 2.2.2 |
 | 名前・役割 | `<button>`（[Button](/components/button)）。名前 = 押したときの動作（「動きを止める」/「動かす」）。表示していない方のラベルは `display: none` で名前に入らない。`aria-pressed` は付けない（名前が変わるため） | 4.1.2・2.5.3 |
 | キーボード・フォーカス・大きさ | Button と同じ | 2.1.1・2.4.7・2.5.8 |
 

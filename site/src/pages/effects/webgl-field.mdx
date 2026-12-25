@@ -64,14 +64,14 @@ const [status, field] = useWebglField(ref, {
 | `still` | 無効（動きを減らす設定・タッチ端末・一時停止・`still`）。静止の1フレームを描いて止まる |
 | `idle` | 画面外・タブが非表示。描画しない（初めて画面外に出たときは静止の1フレームを描く） |
 | `unsupported` | WebGL2・要る拡張が無い、`setup` の失敗。Canvas は空（透明） |
-| `lost` | context を失った。復帰で `setup` からやり直す |
+| `lost` | context を失った。Canvas を隠し、要素の CSS の背景を見せる。復帰で `setup` からやり直す |
 
 ### API
 
 | 形 | 定義 |
 |---|---|
-| `webglField(element, options)` | 要素の中に Canvas を足す。戻り値 = `{ update, redraw, destroy }`。`redraw()` = 止まっているときに静止の1フレームを描き直す |
-| `useWebglField(ref, options)` | React。戻り値 = `[status, 制御の ref]`。`maxPixels`・`maxDpr`・`maxFps`・`allowTouch`・`allowReducedMotion`・`still` が変わると作り直す |
+| `webglField(element, options)` | 要素の中に Canvas を足す。戻り値 = `{ update, redraw, destroy }`。`update()` = コールバックと `still` を差し替える。`redraw()` = 止まっているときに静止の1フレームを描き直す |
+| `useWebglField(ref, options)` | React。戻り値 = `[status, 制御の ref]`。`maxPixels`・`maxDpr`・`maxFps`・`allowTouch`・`allowReducedMotion` が変わると作り直す。`still` は作り直さずに切り替える |
 
 使う Effect：[Shinkai](/effects/shinkai)。
 
@@ -87,4 +87,4 @@ const [status, field] = useWebglField(ref, {
 | 使う側 | 定義 |
 |---|---|
 | 要素 | 装飾なので `aria-hidden="true"` を付ける（足す Canvas には付く） |
-| WebGL2 が無いとき | Canvas は空。要素の CSS の背景が見える |
+| WebGL2 が無いとき、context を失ったとき | 要素の CSS の背景が見える。要素に背景を付けておく |

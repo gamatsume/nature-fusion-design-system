@@ -7,6 +7,7 @@ import { cx } from '../_shared/cx';
 import type { ButtonSize } from '../Button';
 import '../Button/Button.css';
 import '../_shared/fill.css';
+import '../_shared/focus.css';
 import './ToggleButton.css';
 
 export interface ToggleButtonProps<Value extends string = string> extends Omit<ComponentProps<typeof Toggle<Value>>, 'className'> {

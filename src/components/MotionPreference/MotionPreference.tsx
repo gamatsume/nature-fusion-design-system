@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from 'react';
 import { Button, type ButtonProps } from '../Button';
 import { cx } from '../_shared/cx';
-import { isMotionPaused, MOTION_PAUSED, setMotionPaused, subscribeMotionPaused } from './motionPause';
+import { isMotionPaused, MOTION_PAUSED, MOTION_UNSAVED_ATTRIBUTE, setMotionPaused, subscribeMotionPaused } from './motionPause';
 import './MotionPreference.css';
 
 const DEFAULT_KEY = 'nf-motion';
@@ -16,7 +16,8 @@ export interface MotionPreferenceProps {
 
 /**
  * Page-wide pause of motion (WCAG 2.2.2). The state is <html data-motion="paused">; the choice is saved under `storageKey`.
- * Applies the saved choice on mount (without motionScript) and follows other tabs.
+ * Applies the saved choice on mount (without motionScript) and when back / forward restores the page (bfcache), and
+ * follows other tabs.
  */
 export function MotionPreference({ storageKey = DEFAULT_KEY, children }: MotionPreferenceProps) {
   useEffect(() => {
@@ -31,8 +32,15 @@ export function MotionPreference({ storageKey = DEFAULT_KEY, children }: MotionP
     };
     read();
     const onStorage = (e: StorageEvent) => e.key === storageKey && read();
+    // restored from bfcache: not mounted again; a storage event for a choice made meanwhile is not relied on
+    const onPageShow = (e: PageTransitionEvent) =>
+      e.persisted && !document.documentElement.hasAttribute(MOTION_UNSAVED_ATTRIBUTE) && read();
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    window.addEventListener('pageshow', onPageShow);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('pageshow', onPageShow);
+    };
   }, [storageKey]);
   return <StorageKeyContext.Provider value={storageKey}>{children}</StorageKeyContext.Provider>;
 }

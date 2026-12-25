@@ -78,6 +78,8 @@ export async function startSite(name) {
     if (closed) return;
     closed = true;
     try { proc.kill(); } catch {}
+    // Chrome's helper processes keep the pipe open for a while after it exits: node would wait for them
+    proc.stderr.destroy();
     server.close();
     try { rmSync(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 }); } catch {}
   };

@@ -4,6 +4,7 @@ import { Input } from '@base-ui/react/input';
 import { cx } from '../_shared/cx';
 import { ErrorIcon } from '../../icons';
 import '../_shared/shared.css';
+import '../_shared/focus.css';
 
 export interface TextFieldProps extends Omit<ComponentPropsWithoutRef<typeof Input>, 'className'> {
   label: ReactNode;

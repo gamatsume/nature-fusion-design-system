@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../_shared/cx';
 import '../_shared/shared.css';
+import '../_shared/focus.css';
 import './Table.css';
 
 export interface TableProps {

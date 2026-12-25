@@ -97,10 +97,22 @@ export function Shinkai(props: ShinkaiProps) {
 
 function ShinkaiField({ pattern, src, rise, still, allowTouch, allowReducedMotion, glints = true, className }: ShinkaiProps & { pattern: ShinkaiPattern }) {
   const ref = useRef<HTMLDivElement>(null);
-  // data-motion="paused" on an ancestor (the docs' "paused" samples) = still
+  // data-motion="paused" on an ancestor (the docs' "paused" samples) = still. Not on <html>: that is the page's own
+  // pause, which webglField follows (it can be resumed)
   const [pausedAbove, setPausedAbove] = useState(false);
   useLayoutEffect(() => {
-    setPausedAbove(!!ref.current?.parentElement?.closest('[data-motion="paused"]'));
+    const parent = ref.current?.parentElement;
+    const read = () => {
+      // from the nearest up: <html> is last, so a sample inside a paused page is found first
+      const above = parent?.closest('[data-motion="paused"]');
+      setPausedAbove(!!above && above !== document.documentElement);
+    };
+    read();
+    // an ancestor may be paused or resumed later: watch the ancestors only, not the rest of the page
+    if (typeof MutationObserver === 'undefined') return;
+    const mo = new MutationObserver(read);
+    for (let el = parent; el && el !== document.documentElement; el = el.parentElement) mo.observe(el, { attributes: true, attributeFilter: ['data-motion'] });
+    return () => mo.disconnect();
   }, []);
   const riseRef = useRef(rise);
   riseRef.current = rise;

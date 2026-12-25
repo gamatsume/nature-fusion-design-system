@@ -2,6 +2,7 @@ import { cloneElement, useId, type ReactElement, type ReactNode } from 'react';
 import { cx } from '../_shared/cx';
 import type { FooterLink, FooterProps } from './Footer';
 import '../_shared/shared.css';
+import '../_shared/focus.css';
 import './Footer.moss.css';
 
 const MossAnchor = ({ link }: { link: FooterLink }) => {

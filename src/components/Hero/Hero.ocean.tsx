@@ -3,6 +3,7 @@ import { ArrowDownIcon } from '../../icons';
 import { cx } from '../_shared/cx';
 import type { HeroProps } from './Hero';
 import '../_shared/shared.css';
+import '../_shared/focus.css';
 import './Hero.css';
 import './Hero.ocean.css';
 

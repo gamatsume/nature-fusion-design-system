@@ -1,0 +1,13 @@
+/*
+ * Room around a focused control when the browser scrolls it into view (Codex N-013).
+ * Tab stops a control flush with the edge of the screen, so its focus ring (2px + 2px offset) was cut there.
+ * Only on :focus-visible, so an unfocused control lands where it did (scrollIntoView). Not on :target: opening #id
+ * focuses a link or button before it scrolls, and the anchor would land lower.
+ * Specificity 0 (:where): any scroll-margin of the page or of a component wins. It adds to the root's scroll-padding
+ * (Header, AppHeader, AppShell). Rings drawn inside the box (Accordion, Tabs, Nav Rail) need no room.
+ */
+:where(
+  .nf-link, .nf-prose a, .nf-error-summary__link, .nf-footer__link, .nf-footer-moss__link,
+  .nf-hero-ocean__dive, .nf-button, .nf-tone-action, .nf-banner__close, .nf-pager button, .nf-pager select,
+  .nf-table, .nf-control, .nf-checkbox__box, .nf-radio__circle, .nf-switch__track
+):where(:focus-visible:not(:target)) { scroll-margin-block: var(--nf-space-component-s); }

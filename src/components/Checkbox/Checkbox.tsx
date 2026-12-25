@@ -5,6 +5,7 @@ import { cx } from '../_shared/cx';
 import { CheckIcon, ErrorIcon, MinusIcon } from '../../icons';
 import '../_shared/shared.css';
 import '../_shared/fill.css';
+import '../_shared/focus.css';
 import './Checkbox.css';
 
 export interface CheckboxProps extends Omit<ComponentPropsWithoutRef<typeof BaseCheckbox.Root>, 'className' | 'children'> {

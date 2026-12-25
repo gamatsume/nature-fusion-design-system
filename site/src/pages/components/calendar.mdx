@@ -251,6 +251,7 @@ const [month, setMonth] = useState(today);
 | `labels` | `Partial<CalendarLabels>` | 日本語 | ボタン・読み上げの言葉（凡例の一覧の名前 `legend` = 「凡例」を含む）。`locale` を変えるときは `labels.eventsByTone` と `labels.legend` も渡す |
 | `dayLabel` | `(date, info) => string` | 日付（`Intl`）＋今日・期間の端・予定・選べない日 | 日の名前 |
 | `onFocusDate` | `(date: Date) => void` | — | 日にフォーカスが移ったとき |
+| `dayId` | `(date: Date) => string \| undefined` | — | 日のボタンの id。[ErrorSummary](/components/alert) のリンクからその日に戻すときに使う（例：`(d) => 'stay-' + calendarDateKey(d)`）。日のボタンがページにあるのは見せている月の日だけなので、リンクを出す前に `month` でその日の月を見せる |
 | `aria-label` | `string` | — | カレンダー全体（`group`）の名前 |
 
 ## アクセシビリティ

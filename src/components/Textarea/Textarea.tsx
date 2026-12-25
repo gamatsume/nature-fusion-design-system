@@ -2,8 +2,10 @@
 import { useCallback, useLayoutEffect, useRef, useState, type ChangeEvent, type CSSProperties, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { Field } from '@base-ui/react/field';
 import { cx } from '../_shared/cx';
+import { useRevealOnTab } from '../_shared/useRevealOnTab';
 import { ErrorIcon } from '../../icons';
 import '../_shared/shared.css';
+import '../_shared/focus.css';
 import './Textarea.css';
 
 export interface TextareaProps extends Omit<ComponentPropsWithoutRef<'textarea'>, 'className' | 'value' | 'defaultValue'> {
@@ -66,6 +68,7 @@ export function Textarea({
   }, [autoResize, maxRows, rows]);
 
   useIsoLayoutEffect(fit, [fit, value]);
+  useRevealOnTab(ref);
 
   const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     setInnerLength(event.currentTarget.value.length);

@@ -4,6 +4,7 @@ import { Radio as BaseRadio } from '@base-ui/react/radio';
 import { cx } from '../_shared/cx';
 import '../_shared/shared.css';
 import '../_shared/fill.css';
+import '../_shared/focus.css';
 import './Radio.css';
 
 export interface RadioGroupProps extends Omit<ComponentPropsWithoutRef<typeof BaseRadioGroup>, 'className'> {

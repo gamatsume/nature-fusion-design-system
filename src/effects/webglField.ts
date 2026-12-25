@@ -57,7 +57,7 @@ export interface WebglFieldOptions<R> {
 }
 
 export interface WebglField<R> {
-  /** Replaces callbacks (flags that change the setup need a new field). */
+  /** Replaces callbacks and `still` (the other flags need a new field). */
   update: (options: Partial<WebglFieldOptions<R>>) => void;
   /** Draws the still frame again (values changed while still / idle). */
   redraw: () => void;
@@ -67,9 +67,19 @@ export interface WebglField<R> {
 const COLOR_REFRESH_S = 0.5;
 const MAX_DT = 0.05;
 
+/** #rgb / #rrggbb: what the color roles resolve to in every theme. */
+const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+
 let probe: CanvasRenderingContext2D | null | undefined;
-/** Any CSS color → sRGB 0–1 (normalized by a 1×1 canvas). */
+/**
+ * Any CSS color → sRGB 0–1. Opaque hex is read as numbers: the first draw and read of a 2D canvas can hold the main
+ * thread for tens of ms (N-008). Anything else (alpha, functions, wide gamut, names, invalid) is normalized by a 1×1 canvas.
+ */
 function toRgb(color: string): Rgb {
+  if (HEX.test(color)) {
+    const n = parseInt(color.length === 4 ? color.slice(1).replace(/./g, '$&$&') : color.slice(1), 16);
+    return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
   if (probe === undefined) {
     const c = document.createElement('canvas');
     c.width = c.height = 1;
@@ -140,7 +150,7 @@ export function webglField<R>(element: HTMLElement, initial: WebglFieldOptions<R
     }
   };
 
-  const offQueries = opts.still ? [] : motionOffQueries(opts);
+  const offQueries = motionOffQueries(opts);
   let enabled = !offQueries.some((q) => q.matches);
   let visible = true;
   let frame = 0;
@@ -220,19 +230,35 @@ export function webglField<R>(element: HTMLElement, initial: WebglFieldOptions<R
     }
   };
 
+  // a lost canvas is painted white (with a broken mark) at its next repaint, e.g. a resize: hide it, so the host's
+  // background shows. The caller's inline visibility is kept and put back.
+  let visibility: [value: string, priority: string] | undefined;
+  const hide = () => {
+    visibility ??= [canvas.style.getPropertyValue('visibility'), canvas.style.getPropertyPriority('visibility')];
+    canvas.style.setProperty('visibility', 'hidden');
+  };
+  const show = () => {
+    if (visibility) canvas.style.setProperty('visibility', ...visibility);
+    visibility = undefined;
+  };
   const onLost = (e: Event) => {
     e.preventDefault();
     lost = true;
     halt();
+    hide();
     setStatus('lost');
   };
   const onRestored = () => {
     lost = false;
     drawn = false;
+    show();
     if (build()) {
       resize();
       sync();
-    } else setStatus('unsupported');
+    } else {
+      hide();
+      setStatus('unsupported');
+    }
   };
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onRestored);
@@ -273,7 +299,10 @@ export function webglField<R>(element: HTMLElement, initial: WebglFieldOptions<R
 
   return {
     update(next) {
+      const was = !!opts.still;
       opts = { ...opts, ...next };
+      // still changes in place: the canvas, the context and the textures stay
+      if (!!opts.still !== was) sync();
     },
     redraw() {
       if (!running()) paint(0, true);
@@ -296,7 +325,7 @@ export function webglField<R>(element: HTMLElement, initial: WebglFieldOptions<R
 
 /**
  * React: runs webglField on `ref.current`. Callbacks follow every render;
- * maxPixels / maxDpr / maxFps / allowTouch / allowReducedMotion / still rebuild the field.
+ * maxPixels / maxDpr / maxFps / allowTouch / allowReducedMotion rebuild the field; `still` changes in place.
  * Returns [status, controller ref].
  */
 export function useWebglField<R>(
@@ -307,7 +336,7 @@ export function useWebglField<R>(
   const field = useRef<WebglField<R> | null>(null);
   const latest = useRef(options);
   latest.current = options;
-  const { maxPixels, maxDpr, maxFps, allowTouch, allowReducedMotion, still } = options;
+  const { maxPixels, maxDpr, maxFps, allowTouch, allowReducedMotion } = options;
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -317,7 +346,7 @@ export function useWebglField<R>(
       f.destroy();
       field.current = null;
     };
-  }, [ref, maxPixels, maxDpr, maxFps, allowTouch, allowReducedMotion, still]);
+  }, [ref, maxPixels, maxDpr, maxFps, allowTouch, allowReducedMotion]);
   useEffect(() => {
     field.current?.update(latest.current);
   });
