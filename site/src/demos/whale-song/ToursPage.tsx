@@ -7,7 +7,6 @@ import { Radio, RadioGroup } from '@nf/components/Radio';
 import { Select } from '@nf/components/Select';
 import { Tabs } from '@nf/components/Tabs';
 import { TextField } from '@nf/components/TextField';
-import { useToast } from '@nf/components/Toast';
 import { SectionHeading } from '@nf/components/SectionHeading';
 import { DemoImage } from '../DemoImage';
 import { Link } from '@nf/components/Link';
@@ -34,7 +33,8 @@ const order: (keyof Values)[] = ['area', 'month', 'date', 'people', 'name', 'ema
 function validate(v: Values): Errors {
   const e: Errors = {};
   if (!v.month) e.month = '月を選んでください';
-  if (!v.date) e.date = '日を選んでください';
+  // the date waits for the month: its field is disabled until then, and a link to it could not take focus
+  else if (!v.date) e.date = '日を選んでください';
   const n = Number(v.people);
   if (!v.people.trim() || !Number.isInteger(n) || n < 1 || n > MAX_PER_BOOKING) e.people = `人数を1〜${MAX_PER_BOOKING}の数で入力してください`;
   if (!v.name.trim()) e.name = 'お名前を入力してください';
@@ -50,7 +50,6 @@ const isArea = (v: string): v is Area => tours.some((t) => t.value === v);
 const initial = (area: Area): Values => ({ area, month: null, date: null, slot: 'morning', people: '2', name: '', email: '', agree: false, letter: false });
 
 function ReserveForm({ area, onArea }: { area: Area; onArea: (a: Area) => void }) {
-  const toast = useToast();
   const [values, setValues] = useState<Values>(() => initial(area));
   const [submits, setSubmits] = useState(0);
   const [booked, setBooked] = useState<{ number: string; rows: [string, string][] } | null>(null);
@@ -62,6 +61,11 @@ function ReserveForm({ area, onArea }: { area: Area; onArea: (a: Area) => void }
   const set = <K extends keyof Values>(k: K, v: Values[K]) => setValues((prev) => ({ ...prev, [k]: v }));
   const list = order.filter((k) => errors[k]).map((k) => ({ id: id(k), message: errors[k] }));
   const tour = tours.find((t) => t.value === values.area)!;
+  // all corrected: the next errors wait for the next submit (an ErrorSummary that comes back takes the focus)
+  const corrected = submits > 0 && list.length === 0;
+  useEffect(() => {
+    if (corrected) setSubmits(0);
+  }, [corrected]);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -73,8 +77,7 @@ function ReserveForm({ area, onArea }: { area: Area; onArea: (a: Area) => void }
     const slot = values.slot === 'morning' ? '午前便 8:00' : '午後便 13:00';
     // receipt number: the date and a running number (demo)
     const number = `WS-${(values.date ?? '').replaceAll('-', '').slice(2)}-${String(++receipts).padStart(3, '0')}`;
-    setBooked({ number, rows: [['受付番号', number], ['海域', `${tour.label}・${tour.spot}`], ['日付', date], ['便', slot], ['人数', `${values.people}名`], ['代表者', values.name]] });
-    toast({ tone: 'success', title: '予約を受け付けました', description: `受付番号 ${number}（デモのため送信されません）` });
+    setBooked({ number, rows: [['受付番号', number], ['海域', `${tour.label}・${tour.spot}`], ['日付', date], ['便', slot], ['人数', `${Number(values.people)}名`], ['代表者', values.name]] });
     setValues(initial(tour.value));
     setSubmits(0);
   };
