@@ -14,6 +14,7 @@
 ## Unreleased
 
 ### 追加
+- Calendar の `dayId`：日のボタンに id を付ける。ErrorSummary のリンクからその日に戻れる（Codex N-007）。検査 `check:calendar-day-id` を足した
 - `.nf-page-title` の `data-kind="doc"`：資料のページ（手引き・ドキュメントの章や記事の一覧、記事）の h1。大きさは `data-kind="detail"` と同じ（pc で display-md）。一覧・人の型（display-xl）では、長い名前が折り返して検索や最初の記事が初めの画面に入らないため（Codex N-002）
 - Ocean：空と海（部分の light）。ページは dark のまま、Ocean の中の要素に `data-mode="light"` を付けると、その中だけが白い地の配色になる（[空と海](/themes/ocean#空と海)）
   - 地 = `surface` white・`surface-container-low` 250-98・`surface-container` 250-95・`surface-container-high` 250-85。文字 = 250-15、`on-surface-variant` = 250-35、`outline` = 250-55
@@ -187,17 +188,17 @@
 - アイコンのページ：検索欄に日本語を変換しながら入れると、変換中も一覧が絞り込まれていた。今は確定したときに 1 回だけ絞り込む（Codex N-005）。検査 `check:ime-search` を足した
 - Footer（Ocean の `stage`）：画面を回すと、ブラウザが ResizeObserver の警告を出していた。今は測った値を次のフレームでまとめて書き込み、警告は出ない（Codex N-006）。検査 `check:footer-stage` を足した
 - `webglField`：最初に色を読むとき、2D の canvas の描画と読み取りで画面が止まることがあった。今は `#rgb`・`#rrggbb` を計算で読み、ほかの書式は今までどおり canvas で読む（全 Theme の色の役割は前者。値は同じ。Codex N-008）。検査 `check:webgl-color` を足した
-- Shinkai：動きを止めた状態で開いたページでは、「動かす」を押しても静止したままだった不具合を直した（Codex N-010）。`<html>` 以外の祖先に付けた `data-motion="paused"` と `still` は、今までどおり静止のまま。検査 `check:shinkai-resume` を足した
-- Shinkai・`webglField`：祖先に `data-motion="paused"` をあとから付けたり外したりしても、Shinkai が静止と動きを切り替える（Codex N-011）。今までは開いたときに 1 回だけ読んでいた。`useWebglField` の `still` は、変わっても Canvas と context を作り直さない。検査 `check:webgl-still` を足した
+- Shinkai：動きを止めた状態で開いたページでは、「動かす」を押しても静止したままだった不具合を直した（Codex N-010）。`<html>` 以外の祖先に付けた `data-motion="paused"` と `still` は今までどおり静止のまま。検査 `check:shinkai-resume` を足した
+- Shinkai・`webglField`：祖先に `data-motion="paused"` をあとから付けたり外したりしても、Shinkai が静止と動きを切り替える（Codex N-011）。今までは開いたときに 1 回だけ読んでいた。`useWebglField` の `still` は変わっても Canvas と context を作り直さない。検査 `check:webgl-still` を足した
 - `motionScript`・`MotionPreference`：ほかのページで「動きを止める」を切り替えてから「戻る」で戻ると、`motionScript` だけのページには変えた選択が反映されなかった。今はブラウザがページを復元したとき（bfcache）に保存した選択を読み直す（Codex N-009）。検査 `check:motion-bfcache` を足した
 - `webglField`・Shinkai：WebGL の context を失っている間に大きさが変わると、背景が白くなる不具合を直した（Codex N-012）。復帰するまで Canvas を隠し、要素の CSS の背景を見せる。Canvas に付けてあった `visibility` は復帰で元に戻す。検査 `check:webgl-lost` を足した
 - リンク・ボタン・入力欄・選択欄・Checkbox・Radio・Switch・Pager：Tab で移動すると、フォーカスの輪が画面の端で 2〜4px 欠けることがあった。フォーカスしている間だけ上下に `scroll-margin-block`（`--nf-space-component-s`）を持たせた（Codex N-013）。検査 `check:focus-scroll` を足した
   - 詳細度は 0。利用側で `scroll-margin` を指定していれば、その値になる
   - `#id` で開いた要素（`:target`）には付かない。アンカーの着地の位置は変わらない
-- Table：スクロールする表の領域にも、フォーカスしている間だけ同じ余白を持たせた（Codex N-013）。表の中を操作したときの横の位置は変わらない
+- Table：スクロールする表の領域にもフォーカスしている間だけ同じ余白を持たせた（Codex N-013）。表の中を操作したときの横の位置は変わらない
   - 表が画面より高いと、輪は画面に入りきらない。`maxHeight` を `min(22rem, 70dvh)` のように、画面の高さでも抑える
 - Table（`stickyHeader`）：行から Shift+Tab で見出しの並べ替えボタンに戻ると、ボタンが画面の端で欠けたり、画面の外に残ったりすることがあった（Codex N-013）。固定した見出しの下に行を出すための `scroll-padding-top` が、見出しのボタンにも効いていた。見出しの中にキーボードのフォーカスがある間は 0 にした。表の行が余分に送られることもなくなった
-  - 行へ移ると元の余白に戻る。`style` で指定した `scroll-padding-top` は、そのまま優先される
+  - 行へ移ると元の余白に戻る。`style` で指定した `scroll-padding-top` はそのまま優先される
 - Textarea：Tab で入ると、欄の一部が画面の外に残ることがあった（文字 200% の 8 行の欄で最大 139px）。ブラウザは欄ではなくカーソルの行を見える位置に合わせ、`scroll-margin` は働かない。今は Tab で入ったときだけ、欄の全体が見える位置までスクロールする（Codex N-014）。`check:focus-scroll` に Textarea の検査を足した
   - クリック・タップ・`focus()`・入力中には働かない。欄が画面より高いときは、ブラウザが合わせた位置のまま
   - iframe の中の最初の欄に、外のページから Tab で入ったときも同じ。Tab のキーを離したときにスクロールする。外の文書は参照しない
