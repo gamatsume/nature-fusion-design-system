@@ -2,8 +2,8 @@
 principles: [1, 2]
 from: [/themes/ocean, /ocean/depth-section]
 aliases: [深さのナビ, 深度計, ページ内ナビ]
-revision: 1
-updated: 2026-12-10
+revision: 2
+updated: 2026-12-26
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { DepthGauge } from '@nf/components/DepthGauge';
@@ -64,6 +64,29 @@ Ocean 用。ほかの Theme での見た目は保証しない。
 | `true` | pc | 右端の中ほど、縦。上にいまの深さ、下に区画の深さの目盛り。いまの区画の深さは上の数字だけ（一覧では読み上げのみ）。名前は hover・フォーカスで出る |
 | `true` | pc 未満 | 下端、1行。名前と深さ。水面（画面の 50% まで）と最後の区画の後では下へ隠れる。フォーカスが入ると出る |
 | `false` | 全幅 | 流れの中、1行（見本・目次） |
+
+`true`（既定）のページの余白（pc 未満）：
+
+- スクロール領域（ページ全体なら `:root`）の `scroll-padding-bottom` = 深度計の高さ以上。フォーカスした要素を深度計で隠さない（2.4.11）。
+- すでに `scroll-padding-bottom` があるときは、大きいほうの値。
+- px の固定値だけにせず、深度計と同じトークンで計算する。
+
+例：[Whale Song](/demos/whale-song) と同じ計算。深度計の上の余白 + リンク1つの高さ（名前と深さの2行 + 上下の余白、最小 44px）。名前が折り返すときは、増える行の分を足す。
+
+```css
+@media (max-width: 1023px) {
+  :root {
+    scroll-padding-bottom: max(
+      0px, /* すでにある値に置き換える */
+      var(--nf-space-component-l) + max(
+        44px,
+        var(--nf-space-component-s) + var(--nf-space-component-xs) +
+        2 * var(--nf-typescale-label-sm-size) * var(--nf-typescale-label-sm-line-height)
+      )
+    );
+  }
+}
+```
 
 ### いまの深さ
 
