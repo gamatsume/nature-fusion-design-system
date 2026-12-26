@@ -74,6 +74,7 @@
     "check:calendar-day-id": "node scripts/check-calendar-day-id.mjs",
     "check:focus-scroll": "node scripts/check-focus-scroll.mjs",
     "check:site-menu": "node scripts/check-site-menu.mjs",
+    "check:demo-focus": "node scripts/check-demo-focus.mjs",
     "check:ime-search": "node scripts/check-ime-search.mjs",
     "check:forced-colors": "node scripts/check-forced-colors.mjs",
     "check:overflow": "node scripts/check-overflow.mjs",
