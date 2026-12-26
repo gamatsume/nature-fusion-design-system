@@ -465,3 +465,25 @@ koon の見た目と動きが変わる変更はない。変わったファイル
 - なし（トークンの値は変わらない）
 
 koon の側の作業：なし。
+
+## 24. dist ba383a7 → 02d9ac8 で koon に効く変更（2026-12-26）
+
+ふだんの表示で koon の見た目が変わる変更はない。変わるのは、キーボードで移動したときのスクロールの位置と、強制カラー（Windows のハイコントラスト）のときだけ。
+
+### CSS の変更
+
+- キーボードのフォーカスがある間だけ `scroll-margin-block`（`--nf-space-component-s`）が付く。フォーカスの輪が画面の端で欠けない
+  - koon では Button、Pager のボタンと選択欄、チェックの欄、Prose のリンクに効く
+  - 詳細度は 0。koon の側で `scroll-margin` を指定していれば、その値になる
+- 強制カラーのときだけ、Empty State のアイコンを文字と同じ色（`CanvasText`）で描く
+- Table の `sticky`：見出しにキーボードのフォーカスがある間は `scroll-padding-top` を 0 にする。koon は `sticky` の Table を使っていない
+
+### JavaScript の変更
+
+- Calendar の `dayId`、Textarea、ErrorSummary、`motionScript`・`MotionPreference`、`webglField`・Shinkai。koon はどれも使っていない
+
+### CSS の値の変更
+
+- なし（トークンの値は変わらない）
+
+koon の側の作業：なし。
