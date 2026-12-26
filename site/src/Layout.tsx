@@ -1,6 +1,6 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react';
 import { Popover } from '@base-ui/react/popover';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { Link, NavLink, Outlet, useHref, useLocation, useNavigate } from 'react-router';
 import { anchorRedirects, DEMOS_AFTER, sectionHome, sectionOf, sections, type Section } from './nav';
 import { CloseIcon, MenuIcon } from '@nf/icons';
 import { NatureTheme } from '@nf/themes';
@@ -160,7 +160,8 @@ export function Layout() {
     return () => root.removeAttribute(VIEW_TRANSITION_ATTRIBUTE);
   }, []);
 
-  // SP / tablet menu: Esc closes it and returns focus to the menu button
+  // SP / tablet menu: Esc closes it and returns focus to the menu button. Focus that leaves the header (Tab past the last
+  // item) closes it too: the menu lies over the page and would hide the focused control (2.4.11)
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -168,9 +169,25 @@ export function Layout() {
       setMenuOpen(false);
       menuButtonRef.current?.focus();
     };
+    const onFocus = (e: FocusEvent) => {
+      if (!(e.target instanceof Element && e.target.closest('.site-header'))) setMenuOpen(false);
+    };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener('focusin', onFocus);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('focusin', onFocus);
+    };
   }, [menuOpen]);
+  // the link of the page already open: the path does not change, so the effect on pathname does not close the menu.
+  // defaultPrevented = the router took the click (not one that opens a new tab)
+  const here = useHref(pathname);
+  const onMenuClick = (e: ReactMouseEvent) => {
+    if (!menuOpen || !e.defaultPrevented || !(e.target instanceof Element)) return;
+    if (e.target.closest('a')?.getAttribute('href') !== here) return;
+    setMenuOpen(false);
+    menuButtonRef.current?.focus();
+  };
   const { hidden, playgroundOut } = useOverflow(navRef, measureRef, activeKey);
   const [moreOpen, setMoreOpen] = useState(false);
   const playgroundActive = pathname.startsWith('/playground');
@@ -235,7 +252,7 @@ export function Layout() {
               {menuOpen ? <CloseIcon size={20} className="site-menu-button__icon site-header-icon" /> : <MenuIcon size={20} className="site-menu-button__icon site-header-icon" />}
               <span className="site-menu-button__label">{menuOpen ? '閉じる' : 'メニュー'}</span>
             </button>
-            <nav ref={navRef} id="site-nav" className="site-sections" data-open={menuOpen} aria-label="セクション">
+            <nav ref={navRef} id="site-nav" className="site-sections" data-open={menuOpen} aria-label="セクション" onClick={onMenuClick}>
               {/* widths of every link, for the pc overflow (not shown, not read) */}
               <div ref={measureRef} className="site-sections__measure" aria-hidden="true" inert>
                 {barLinks.map((l) => (
