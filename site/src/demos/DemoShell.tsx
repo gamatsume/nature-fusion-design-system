@@ -34,6 +34,28 @@ export function DemoShell({ theme, mode, title, name, motion, children }: { them
   }, [title]);
   // in-page links: smooth scroll, then the landed heading tints once (a section lands on its heading). None under reduced motion / pause
   useAnchorLanding();
+  // Tab: the page jumps to the focused control, as in the docs Layout. The smooth scroll above is for in-page links; on Tab it
+  // leaves the focus off the screen while it runs, and all the way when the key is held (2.4.7). Off until another key or
+  // 150ms: the focus moves right after keydown, but up to 40ms later when Tab goes round from the end of the page
+  useEffect(() => {
+    const root = document.documentElement;
+    let timer = 0;
+    const smooth = () => {
+      clearTimeout(timer);
+      root.style.removeProperty('scroll-behavior');
+    };
+    const onKey = (e: KeyboardEvent) => {
+      smooth();
+      if (e.key !== 'Tab') return;
+      root.style.scrollBehavior = 'auto';
+      timer = window.setTimeout(smooth, 150);
+    };
+    document.addEventListener('keydown', onKey, true);
+    return () => {
+      document.removeEventListener('keydown', onKey, true);
+      smooth();
+    };
+  }, []);
   // opened with a #section: go there once the page is drawn (again after the first frame and after the fonts load)
   useEffect(() => {
     const target = anchorTarget(window.location.hash);
