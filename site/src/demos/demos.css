@@ -68,6 +68,11 @@
   font-size: var(--nf-typescale-body-sm-size); line-height: var(--nf-typescale-body-sm-line-height);
 }
 
+/* in a dialog: the line of the result is kept from the start, so the buttons under it do not move when it comes */
+.demo-status[data-reserve] { display: grid; }
+.demo-status[data-reserve]::before { content: attr(data-reserve) / ''; visibility: hidden; }
+.demo-status[data-reserve] > *, .demo-status[data-reserve]::before { grid-area: 1 / 1; }
+
 /* fictional-organization note in the footer */
 .demo-fiction { display: block; margin-top: var(--nf-space-component-xs); }
 

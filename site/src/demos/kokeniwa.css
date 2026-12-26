@@ -107,6 +107,12 @@
 
 /* フィード: the sync Alert above the tabs */
 .kk-feed-body { display: flex; flex-direction: column; gap: var(--nf-space-component-l); }
+/* 更新中, the failure and the result share one cell: the hidden failure (the tallest) keeps the height */
+/* (not a scroll anchor: its texts change place inside it, and the page would follow them) */
+.kk-feed-notice { display: grid; overflow-anchor: none; }
+.kk-feed-meta { display: inline-grid; }
+:is(.kk-feed-notice, .kk-feed-meta) > * { grid-area: 1 / 1; min-width: 0; }
+.kk-feed-notice__size, .kk-feed-meta__size { visibility: hidden; }
 .kk-feed-body:focus { outline: none; }
 .kk-feed-body:focus-visible { outline: 2px solid var(--nf-color-focus-ring); outline-offset: 2px; }
 .kk-feed__new { margin-inline-start: var(--nf-space-component-m); vertical-align: 0.1em; }

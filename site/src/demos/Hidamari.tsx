@@ -26,7 +26,7 @@ import { Tooltip } from '@nf/components/Tooltip';
 import { Komorebi } from '@nf/effects';
 import { InfoIcon, MoonIcon, SunIcon } from '@nf/icons';
 import { Bellflower, DemoImage, type DemoScene } from './DemoImage';
-import { DemoShell, useInitialMode, useMediaQuery } from './DemoShell';
+import { DemoShell, ReservedStatus, useInitialMode, useMediaQuery } from './DemoShell';
 import './hidamari.css';
 
 /* Hidamari (陽だまり): the design system walked through on one page, top layer to bottom. Theme: base. */
@@ -256,9 +256,7 @@ function PartsGallery() {
             </>
           }
         >
-          <p className="demo-status" role="status">
-            {wrapped ? '包みました。（デモのため、何も送られません）' : ''}
-          </p>
+          <ReservedStatus shown={wrapped}>包みました。（デモのため、何も送られません）</ReservedStatus>
         </Dialog>
       </Part>
       <Part name="Badge" path="/dashboard/badge">

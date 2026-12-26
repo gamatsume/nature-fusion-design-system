@@ -253,6 +253,15 @@ export function LetterForm({ className }: { className: string }) {
   );
 }
 
+/** Result line in a dialog (role="status"): its place is kept before it is shown, so the buttons under it stay put. */
+export function ReservedStatus({ shown, children }: { shown: boolean; children: string }) {
+  return (
+    <p className="demo-status" role="status" data-reserve={children}>
+      {shown && <span>{children}</span>}
+    </p>
+  );
+}
+
 /** Accordion opened by the URL hash: #id of an item opens it (controlled value). */
 export function useHashAccordion(ids: string[]) {
   const [open, setOpen] = useState<string[]>([]);

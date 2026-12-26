@@ -391,28 +391,35 @@ function FeedList({ items }: { items: (typeof feeds)['sns'] }) {
 /** Note on the data: at the end of the status row from 1280px, under the panels below it. */
 const NOTE = 'データと、団体・人物の名前はすべて架空。Nature Fusion Design System のデモ';
 
+const FEED_META = '要約・昨日 21:40';
+
 /** Time an update takes in the demo (ms). */
 const SYNC_TIME = 1200;
 
 /**
  * フィード: 更新 fetches new items. The first try fails (the line dropped): a warning Alert with 再試行 stays
  * until a try succeeds; yesterday's items stay readable meanwhile.
+ * The Alert opens with the press (更新中) and the result takes its place at the same height, so what comes 1.2s later
+ * does not move the tabs under the reader's finger. 閉じる puts it away.
  */
 function FeedPanel({ tab, onTab, onSync }: { tab: string; onTab: (tab: string) => void; /** Result of an update (the status row shows it). */ onSync: (ok: boolean) => void }) {
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [notice, setNotice] = useState(false);
   const [updated, setUpdated] = useState(false);
   const [status, setStatus] = useState('');
+  const [arrived, setArrived] = useState('');
   const tries = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const body = useRef<HTMLDivElement>(null);
   useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => {
-    // the 再試行 button is gone: focus goes to the updated feed
-    if (updated && document.activeElement === document.body) body.current?.focus();
-  }, [updated]);
+    // the 再試行 or 閉じる button is gone: focus goes to the feed
+    if (updated && document.activeElement === document.body) body.current?.focus({ preventScroll: true });
+  }, [updated, notice]);
   const update = () => {
     setLoading(true);
+    setNotice(true);
     setStatus('更新中');
     timer.current = setTimeout(() => {
       const ok = tries.current++ > 0;
@@ -420,35 +427,59 @@ function FeedPanel({ tab, onTab, onSync }: { tab: string; onTab: (tab: string) =
       setFailed(!ok);
       onSync(ok);
       if (!ok) return setStatus('フィードを更新できなかった');
-      setStatus(updated ? 'フィードを更新した。新着なし' : `フィードを更新した。新着${fresh.sns.length + fresh.news.length + fresh.mail.length}件`);
+      const news = updated ? '新着なし' : `新着${fresh.sns.length + fresh.news.length + fresh.mail.length}件`;
+      setArrived(news);
+      setStatus(`フィードを更新した。${news}`);
       setUpdated(true);
     }, SYNC_TIME);
   };
+  const failure = (
+    <Alert
+      tone="warning"
+      title="フィードを更新できなかった"
+      action={
+        <ToneAction onClick={update} disabled={loading} focusableWhenDisabled>
+          {loading ? '更新中…' : '再試行'}
+        </ToneAction>
+      }
+    >
+      通信が切れた。表示は昨日 21:40 の時点。
+    </Alert>
+  );
   const list = (k: FeedKey) => (updated ? [...fresh[k], ...feeds[k]] : feeds[k]);
   return (
     <Panel
       title="フィード"
-      meta={updated ? '要約・今' : '要約・昨日 21:40'}
+      meta={
+        <span className="kk-feed-meta">
+          <span>{updated ? '要約・今' : FEED_META}</span>
+          {/* 今 is shorter: the first text keeps the width, so the title row does not fold back when the news arrives */}
+          {updated && <span className="kk-feed-meta__size" aria-hidden="true">{FEED_META}</span>}
+        </span>
+      }
       id="feed"
       actions={
         <Button variant="secondary" size="s" onClick={update} disabled={loading || failed} focusableWhenDisabled>
-          {loading ? '更新中…' : '更新'}
+          更新
         </Button>
       }
     >
       <div className="kk-feed-body" ref={body} tabIndex={-1}>
-        {failed && (
-          <Alert
-            tone="warning"
-            title="フィードを更新できなかった"
-            action={
-              <ToneAction onClick={update} disabled={loading} focusableWhenDisabled>
-                {loading ? '更新中…' : '再試行'}
-              </ToneAction>
-            }
-          >
-            通信が切れた。表示は昨日 21:40 の時点。
-          </Alert>
+        {notice && (
+          <div className="kk-feed-notice">
+            {/* the tallest of the three keeps the height */}
+            {!failed && <div className="kk-feed-notice__size" aria-hidden="true">{failure}</div>}
+            {failed ? (
+              failure
+            ) : loading ? (
+              <Alert title="フィードを更新中">{updated ? '表示は前回の更新の時点。' : '表示は昨日 21:40 の時点。'}</Alert>
+            ) : (
+              // key: 閉じる is a new button, so the focus on 再試行 does not land on it
+              <Alert key="done" tone="success" title="フィードを更新した" action={<ToneAction onClick={() => setNotice(false)}>閉じる</ToneAction>}>
+                {arrived}
+              </Alert>
+            )}
+          </div>
         )}
         <p className="nf-visually-hidden" role="status">
           {status}

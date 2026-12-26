@@ -9,6 +9,9 @@
 //      Tab 100ms into that scroll: the focused control is on the screen right away.
 //   3. Whale Song's 5 pages below pc (375×667・568×320, and with the text at 200%), round the page by Tab: the depth gauge
 //      fixed to the bottom edge never covers the whole of the focused control (2.4.11).
+//   4. A result that comes later, or right after a press, leaves the next control where it is (text at 100% and 200%):
+//      Kokeniwa's feed (更新 → fails after 1.2s → 再試行 → the news): the tabs under the Alert, from 更新中 to the result;
+//      the dialogs of Kikyo (カートに入れる) and Hidamari (包む): the buttons under the result line.
 //   WebGL is off (the Effects draw their still look): the check is about scroll and focus, and runs beside others.
 //
 // Chrome: CHROME_PATH, else the usual install paths. Needs site-dist (npm run site:build). Exits 1 on a failure.
@@ -137,7 +140,47 @@ await pool(site, gaugeJobs, 4, {}, async ({ path, size, text }, page) => {
   gaugeStops += n;
 });
 
+// 4. the place of the next control when a result comes
+const FIND = `window.byText = (t, root) => [...root.querySelectorAll('button')].find((b) => b.getClientRects().length && getComputedStyle(b).visibility !== 'hidden' && b.textContent.trim() === t);
+window.topOf = (el) => Math.round(el.getBoundingClientRect().top);`;
+const RESULTS = [
+  { demo: 'kokeniwa', name: '更新 (fails)', root: '#feed', press: ['更新'], next: '[role=tab]', wait: 700, result: '再試行' },
+  { demo: 'kokeniwa', name: '再試行 (succeeds)', root: '#feed', press: ['更新', '再試行'], next: '[role=tab]', wait: 700, result: '閉じる' },
+  { demo: 'kikyo', name: 'カートに入れる', open: '.kikyo-tools__grid button', root: '[role=dialog]', press: ['カートに入れる'], next: '.nf-dialog__footer button', status: true },
+  { demo: 'hidamari', name: '包む', openText: '器を包む', root: '[role=dialog]', press: ['包む'], next: '.nf-dialog__footer button', status: true },
+];
+const resultJobs = RESULTS.filter((r) => only(DEMOS, 'DEMOS').includes(r.demo)).flatMap((r) => [[320, 568], [375, 667], [568, 320], [1280, 800]].flatMap((size) => [100, 200].map((text) => ({ ...r, size, text }))));
+let results = 0;
+await pool(site, resultJobs, 4, {}, async (job, page) => {
+  const fail = (what) => failures.push(`${job.demo} ${job.size.join('×')} text ${job.text}%  ${job.name}: ${what}`);
+  await page.resize(...job.size);
+  const loaded = await page.load(`/demos/${job.demo}`, 'base', 'light', { init: INIT });
+  if (!loaded.ok) return fail(loaded.reason);
+  await page.eval(`${FIND} document.documentElement.style.fontSize = '${job.text}%'; true`);
+  await sleep(300);
+  if (job.open || job.openText) {
+    await page.eval(job.open ? `document.querySelector('${job.open}').click()` : `byText('${job.openText}', document).click()`);
+    await sleep(700);
+  }
+  const at = () => page.eval(`topOf(document.querySelector('${job.root}').querySelector('${job.next}'))`);
+  const press = (label) => page.eval(`(() => { const b = byText('${label}', document.querySelector('${job.root}')); b?.focus(); b?.click(); return !!b; })()`);
+  for (const label of job.press.slice(0, -1)) {
+    if (!(await press(label))) return fail(`no button ${label}`);
+    await sleep(1500);
+  }
+  const last = job.press.at(-1);
+  // in a dialog the press itself brings the result; on the feed it opens 更新中, and the result comes later
+  let before = await at();
+  if (!(await press(last))) return fail(`no button ${last}`);
+  if (job.wait) { await sleep(job.wait); before = await at(); await sleep(900); } else await sleep(300);
+  const came = await page.eval(job.status ? `document.querySelector('${job.root} [role=status]').textContent.trim().length > 0` : `!!byText('${job.result}', document.querySelector('${job.root}'))`);
+  if (!came) return fail('the result did not come');
+  const moved = (await at()) - before;
+  if (Math.abs(moved) > 1) fail(`the next control moves ${moved}px when the result comes`);
+  results++;
+});
+
 await site.close();
 for (const f of failures.sort()) console.log(`FAIL ${f}`);
-console.log(failures.length ? `check-demo-focus: ${failures.length} failure(s)` : `check-demo-focus: ${stops} stops of Tab (${rounds} times round the page) and ${links} in-page links stay on the screen, ${gaugeStops} stops clear of the depth gauge`);
+console.log(failures.length ? `check-demo-focus: ${failures.length} failure(s)` : `check-demo-focus: ${stops} stops of Tab (${rounds} times round the page) and ${links} in-page links stay on the screen, ${gaugeStops} stops clear of the depth gauge, ${results} results leave the next control in its place`);
 process.exit(failures.length ? 1 : 0);

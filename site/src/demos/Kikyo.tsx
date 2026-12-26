@@ -21,7 +21,7 @@ import { Select } from '@nf/components/Select';
 import { Tabs } from '@nf/components/Tabs';
 import { TextField } from '@nf/components/TextField';
 import { MoonIcon, SunIcon } from '@nf/icons';
-import { DemoShell, LetterForm, useSectionSpy, withLocation, Summary, formValues, upcomingDates, useHashAccordion, useInitialMode, useMediaQuery } from './DemoShell';
+import { DemoShell, LetterForm, ReservedStatus, useSectionSpy, withLocation, Summary, formValues, upcomingDates, useHashAccordion, useInitialMode, useMediaQuery } from './DemoShell';
 import { ThemeEffect } from '@nf/effects';
 import { Bellflower, DemoImage, type DemoScene } from './DemoImage';
 
@@ -217,7 +217,7 @@ function ToolDialog({ tool, onClose }: { tool: Tool | null; onClose: () => void 
           <DemoImage scene={t.scene} ratio="16 / 9" caption={t.caption} className="kikyo-quick__image" />
           <p>{t.detail}</p>
           <Summary rows={[['価格', `${t.price}（税込）`], ['大きさ', t.size], ['お手入れ', t.care]]} />
-          <p className="demo-status" role="status">{added ? 'カートに入れました。（デモのため、購入はできません）' : ''}</p>
+          <ReservedStatus shown={added}>カートに入れました。（デモのため、購入はできません）</ReservedStatus>
         </div>
       )}
     </Dialog>
