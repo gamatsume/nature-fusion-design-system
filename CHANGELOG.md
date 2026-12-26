@@ -176,6 +176,7 @@
 | Shinkai（DeepWater）の既定の `pattern` | `deep` | `melt` |
 
 ### 修正
+- Header のページ：`skipTo` に渡す値を「`#` ＋ 本文の `id`」と明記し、例に `<main id="main">` を足した（Codex N-005）。`#` のない `main` は別のページへのリンクになる。`check:pages` が、`#` の抜けと、ページにない行き先を拾う
 - ErrorSummary：一覧が画面より高いとき（狭い画面・文字 200%）、送信で移ったフォーカスのあとに一覧の終わりが見え、見出しが画面の上に隠れていた。画面に入りきらないときは見出しから見せる。入るときの位置は前と同じ。`check:focus-scroll` に検査を足した
 - 強制カラー（Windows のハイコントラスト）で見えなくなる状態を直した（Codex N-005）。検査 `check:forced-colors` を足した
   - Checkbox のチェック：塗りが枠の上に重なり、枠が消えていた。今はシステムの選択色（`Highlight`）で塗る

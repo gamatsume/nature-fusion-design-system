@@ -62,7 +62,7 @@ export interface HeaderProps {
   actions?: ReactNode;
   /** Controls at the end of the drawer / full-screen menu, e.g. a CTA button. Activating one closes the menu; a setting (Switch, checkbox, radio, select) keeps it open. */
   drawerActions?: ReactNode;
-  /** Skip link target, e.g. "#main". */
+  /** Skip link target: "#" and the id of the main content, e.g. "#main". Without "#" ("main") the link opens another page. */
   skipTo?: string;
   skipLabel?: string;
   menuLabel?: string;
