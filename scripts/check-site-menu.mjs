@@ -9,7 +9,8 @@
 //   With reduced motion and with motion (the page scrolls smoothly to in-page links). Looked at twice, reported apart:
 //   right after the key (2 frames: the focus must not wait for a scroll) and once the page has stopped moving.
 //   Then 12 more Tabs without a pause (a held key): each focused control is on the screen right away, and the smooth
-//   scroll of in-page links is still on.
+//   scroll of in-page links is still on. It stays off for 40ms after Tab (the focus comes late when Tab goes round the
+//   page), and is back on Enter at once.
 //   While the menu is open, every item reached by Tab is on the screen too.
 //
 // Chrome: CHROME_PATH, else the usual install paths. Needs site-dist (npm run site:build). Exits 1 on a failure.
@@ -92,8 +93,17 @@ await pool(site, jobs, 4, {}, async ({ theme, size, y, motion }, page) => {
           const t = await page.eval(STATE);
           if (t.where === 'main' && !t.seen) fail(`held Tab: ${t.name} is hidden right after the key`);
         }
-        const behavior = await page.eval('getComputedStyle(document.documentElement).scrollBehavior');
-        if (behavior !== (motion === 'reduce' ? 'auto' : 'smooth')) fail(`in-page links scroll with ${behavior}`);
+        // timed in the page (its own timers keep their order on a busy machine)
+        const [late, onEnter, after] = await page.eval(`(async () => {
+          const now = () => getComputedStyle(document.documentElement).scrollBehavior, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+          const press = (key) => document.body.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+          press('Tab'); await wait(40); const late = now();
+          press('Tab'); press('Enter'); const onEnter = now();
+          press('Tab'); await wait(300); return [late, onEnter, now()];
+        })()`);
+        const smooth = motion === 'reduce' ? 'auto' : 'smooth';
+        if (late !== 'auto') fail(`40ms after Tab the page scrolls with ${late}`);
+        if (onEnter !== smooth || after !== smooth) fail(`in-page links scroll with ${onEnter} on Enter, ${after} 300ms after Tab`);
       }
     }
     if (how === 'other page' && s.path !== OTHER) fail(`still on ${s.path}`);

@@ -161,17 +161,26 @@ export function Layout() {
   }, []);
 
   // Tab: the page jumps to the focused control. The smooth scroll above is for in-page links; on Tab it leaves the focus off
-  // the screen while it runs, and all the way when the key is held (2.4.7). Off for this move only: the browser moves the
-  // focus right after keydown, before the timer
+  // the screen while it runs, and all the way when the key is held (2.4.7). Off until another key or 150ms, as in DemoShell:
+  // the focus moves right after keydown, but a little later when Tab goes round from one end of the page to the other
   useEffect(() => {
     const root = document.documentElement;
-    const onTab = (e: KeyboardEvent) => {
+    let timer = 0;
+    const smooth = () => {
+      clearTimeout(timer);
+      root.style.removeProperty('scroll-behavior');
+    };
+    const onKey = (e: KeyboardEvent) => {
+      smooth();
       if (e.key !== 'Tab') return;
       root.style.scrollBehavior = 'auto';
-      setTimeout(() => root.style.removeProperty('scroll-behavior'), 0);
+      timer = window.setTimeout(smooth, 150);
     };
-    document.addEventListener('keydown', onTab, true);
-    return () => document.removeEventListener('keydown', onTab, true);
+    document.addEventListener('keydown', onKey, true);
+    return () => {
+      document.removeEventListener('keydown', onKey, true);
+      smooth();
+    };
   }, []);
 
   // SP / tablet menu: Esc closes it and returns focus to the menu button. Focus that leaves the header (Tab past the last

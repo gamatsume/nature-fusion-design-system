@@ -23,6 +23,14 @@
   :root[data-demo='whale-song'][data-nf-view-transition]::view-transition-new(ws-depth) { animation: none; }
 }
 
+/* below pc the gauge lies over the bottom edge: a control scrolled into view (Tab) stops above it (2.4.11; Codex N-005).
+   Its height in DepthGauge.css: the space above the links + a link (two lines and its padding, 44px at least) */
+@media (max-width: 1023px) {
+  :root[data-demo='whale-song'] {
+    scroll-padding-bottom: calc(var(--nf-space-component-l) + max(44px, var(--nf-space-component-s) + var(--nf-space-component-xs) + 2 * var(--nf-typescale-label-sm-size) * var(--nf-typescale-label-sm-line-height)));
+  }
+}
+
 /* ---------- shared parts of the pages ---------- */
 /* a lone link under a text block */
 .ws .ws-more { margin-top: var(--nf-space-2xs); }

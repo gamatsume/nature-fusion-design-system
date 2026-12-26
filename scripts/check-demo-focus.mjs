@@ -7,6 +7,8 @@
 //      In Header (it slides back in on focus, and so does its skip link): on the screen within 500ms, the page itself still.
 //   2. Enter on an in-page link: with motion the page still scrolls smoothly (several steps), with reduced motion it jumps.
 //      Tab 100ms into that scroll: the focused control is on the screen right away.
+//   3. Whale Song's 5 pages below pc (375×667・568×320, and with the text at 200%), round the page by Tab: the depth gauge
+//      fixed to the bottom edge never covers the whole of the focused control (2.4.11).
 //   WebGL is off (the Effects draw their still look): the check is about scroll and focus, and runs beside others.
 //
 // Chrome: CHROME_PATH, else the usual install paths. Needs site-dist (npm run site:build). Exits 1 on a failure.
@@ -104,7 +106,38 @@ await pool(site, jobs, 4, {}, async ({ demo, size, motion }, page) => {
   }
 });
 
+// 3. the depth gauge over the bottom edge. Reduced motion: it is in its place right after the scroll
+const COVER = `(() => {
+  const a = document.activeElement, g = document.querySelector('.nf-depth-gauge');
+  if (!a || a === document.body) return null;
+  const r = a.getBoundingClientRect(), b = g.getBoundingClientRect();
+  return { name: (a.getAttribute('aria-label') || a.textContent.trim() || a.getAttribute('name') || a.tagName).slice(0, 24), first: a === window.firstStop,
+    covered: !g.contains(a) && r.right > b.left && r.left < b.right && r.top >= b.top - 1 && r.top < innerHeight, top: Math.round(r.top), gauge: Math.round(b.top) };
+})()`;
+const gaugeJobs = only(DEMOS, 'DEMOS').includes('whale-song') ? ['', '/research', '/whales', '/tours', '/about'].flatMap((path) => [[375, 667], [568, 320]].flatMap((size) => [100, 200].map((text) => ({ path, size, text })))) : [];
+let gaugeStops = 0;
+await pool(site, gaugeJobs, 4, {}, async ({ path, size, text }, page) => {
+  const fail = (what) => failures.push(`whale-song${path} ${size.join('×')} text ${text}%  ${what}`);
+  await page.resize(...size);
+  const loaded = await page.load(`/demos/whale-song${path}`, 'base', 'dark', { init: INIT });
+  if (!loaded.ok) return fail(loaded.reason);
+  if (text !== 100) await page.eval(`document.documentElement.style.fontSize = '${text}%'; true`);
+  let n = 0;
+  for (let i = 0; i < 100; i++) {
+    await key(page, 'Tab', 9);
+    await frames(page);
+    await frames(page); // the gauge's own frame after the scroll
+    const s = await page.eval(COVER);
+    if (!s || s.first) { if (n) break; continue; }
+    if (!n) await page.eval('window.firstStop = document.activeElement; true');
+    n++;
+    if (s.covered) fail(`${s.name} is under the depth gauge (top ${s.top}, gauge ${s.gauge})`);
+  }
+  if (n < 15) fail(`Tab reaches ${n} controls only`);
+  gaugeStops += n;
+});
+
 await site.close();
 for (const f of failures.sort()) console.log(`FAIL ${f}`);
-console.log(failures.length ? `check-demo-focus: ${failures.length} failure(s)` : `check-demo-focus: ${stops} stops of Tab (${rounds} times round the page) and ${links} in-page links stay on the screen`);
+console.log(failures.length ? `check-demo-focus: ${failures.length} failure(s)` : `check-demo-focus: ${stops} stops of Tab (${rounds} times round the page) and ${links} in-page links stay on the screen, ${gaugeStops} stops clear of the depth gauge`);
 process.exit(failures.length ? 1 : 0);
