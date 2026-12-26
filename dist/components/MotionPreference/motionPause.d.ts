@@ -1,6 +1,8 @@
 /** Attribute on <html> while motion is paused: data-motion="paused". */
 export declare const MOTION_ATTRIBUTE = "data-motion";
 export declare const MOTION_PAUSED = "paused";
+/** On <html> while the choice on this page could not be saved: a page restored by back / forward keeps it (also in motionScriptCore.ts). */
+export declare const MOTION_UNSAVED_ATTRIBUTE = "data-motion-unsaved";
 /** Motion is paused on this page (<html data-motion="paused">). */
 export declare function isMotionPaused(): boolean;
 /** Calls `listener` when <html data-motion> changes. Returns the unsubscribe. */

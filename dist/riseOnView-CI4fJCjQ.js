@@ -55,37 +55,39 @@ function f(e, t, n) {
 	return t ?? r[e] ?? n;
 }
 // src/components/MotionPreference/motionPause.ts
-var p = "data-motion", m = "paused";
-function h() {
+var p = "data-motion", m = "paused", h = "data-motion-unsaved";
+function g() {
 	return typeof document < "u" && document.documentElement.getAttribute("data-motion") === "paused";
 }
-var g = /* @__PURE__ */ new Set(), _, v = !1;
-function y(e) {
-	return typeof document > "u" || typeof MutationObserver > "u" ? () => {} : (g.add(e), _ || (v = h(), _ = new MutationObserver(() => {
-		let e = h();
-		e !== v && (v = e, g.forEach((e) => e()));
-	}), _.observe(document.documentElement, {
+var _ = /* @__PURE__ */ new Set(), v, y = !1;
+function b(e) {
+	return typeof document > "u" || typeof MutationObserver > "u" ? () => {} : (_.add(e), v || (y = g(), v = new MutationObserver(() => {
+		let e = g();
+		e !== y && (y = e, _.forEach((e) => e()));
+	}), v.observe(document.documentElement, {
 		attributes: !0,
 		attributeFilter: [p]
 	})), () => {
-		g.delete(e), g.size || (_?.disconnect(), _ = void 0);
+		_.delete(e), _.size || (v?.disconnect(), v = void 0);
 	});
 }
-function b(e, t = "nf-motion") {
+function x(e, t = "nf-motion") {
 	if (typeof document > "u") return;
 	let n = document.documentElement;
-	if (e ? n.setAttribute(p, m) : n.removeAttribute(p), t !== null) try {
+	if (e ? n.setAttribute(p, m) : n.removeAttribute(p), n.removeAttribute(h), t !== null) try {
 		e ? localStorage.setItem(t, m) : localStorage.removeItem(t);
-	} catch {}
+	} catch {
+		n.setAttribute(h, "");
+	}
 }
-function x() {
+function S() {
 	let e = /* @__PURE__ */ new Map();
 	return {
 		get matches() {
-			return h();
+			return g();
 		},
 		addEventListener(t, n) {
-			e.has(n) || e.set(n, y(n));
+			e.has(n) || e.set(n, b(n));
 		},
 		removeEventListener(t, n) {
 			e.get(n)?.(), e.delete(n);
@@ -93,47 +95,47 @@ function x() {
 	};
 }
 // src/motion/riseOnView.ts
-var S = "data-nf-rise", C = "data-nf-rise-target", w = 15e3, T = 1e3, E = 200, D = 8;
-function O(e) {
+var C = "data-nf-rise", w = "data-nf-rise-target", T = 15e3, E = 1e3, D = 200, O = 8;
+function k(e) {
 	let t = getComputedStyle(e), n = t.transitionProperty.split(",").map((e) => e.trim()), r = t.transitionDuration.split(",").map((e) => e.trim()), i = n.indexOf("--nf-rise");
-	if (i < 0) return w;
+	if (i < 0) return T;
 	let a = r[i % r.length] ?? "", o = parseFloat(a);
-	return Number.isFinite(o) ? a.endsWith("ms") ? o : o * 1e3 : w;
+	return Number.isFinite(o) ? a.endsWith("ms") ? o : o * 1e3 : T;
 }
-function k(e, t = {}) {
+function A(e, t = {}) {
 	if (typeof window > "u" || typeof IntersectionObserver > "u") return () => {};
-	let n = t.target ?? e.querySelector("[data-nf-rise-target]") ?? e, r = t.threshold ?? .6, i = window.matchMedia("(prefers-reduced-motion: reduce)"), a = null, o = !1, s = 0, c = 0, l = 0, u = () => !i.matches && !h() && !e.closest("[data-motion=\"paused\"]"), d = (t) => {
-		a = t, t ? e.setAttribute(S, t) : e.removeAttribute(S);
+	let n = t.target ?? e.querySelector("[data-nf-rise-target]") ?? e, r = t.threshold ?? .6, i = window.matchMedia("(prefers-reduced-motion: reduce)"), a = null, o = !1, s = 0, c = 0, l = 0, u = () => !i.matches && !g() && !e.closest("[data-motion=\"paused\"]"), d = (t) => {
+		a = t, t ? e.setAttribute(C, t) : e.removeAttribute(C);
 	}, f = () => {
 		window.clearTimeout(s), d(null);
 	}, p = () => {
 		window.clearTimeout(s), d("deep");
 	}, m = () => {
 		a === "rising" && (window.clearTimeout(s), d("surface"), t.onSettle?.());
-	}, g = () => {
+	}, h = () => {
 		if (a !== "rising") return;
-		let t = parseFloat(getComputedStyle(e).getPropertyValue("--nf-rise")), n = performance.now() - c, r = l * D + T;
+		let t = parseFloat(getComputedStyle(e).getPropertyValue("--nf-rise")), n = performance.now() - c, r = l * O + E;
 		if (Number.isFinite(t) && t < .999 && n < r) {
 			let e = t > 0 ? n * (1 - t) / t : l;
-			s = window.setTimeout(g, Math.min(Math.max(e, E), r - n));
+			s = window.setTimeout(h, Math.min(Math.max(e, D), r - n));
 		} else m();
 	}, _ = () => {
-		window.clearTimeout(s), d("deep"), e.offsetHeight, d("rising"), c = performance.now(), l = O(e), s = window.setTimeout(g, l + T);
+		window.clearTimeout(s), d("deep"), e.offsetHeight, d("rising"), c = performance.now(), l = k(e), s = window.setTimeout(h, l + E);
 	}, v = (t) => {
 		t.target === e && t.propertyName === "--nf-rise" && m();
-	}, b = new IntersectionObserver(([e]) => {
+	}, y = new IntersectionObserver(([e]) => {
 		if (o = e.isIntersecting, !u()) return f();
 		o || p();
 	}), x = new IntersectionObserver(([e]) => {
 		if (!u()) return f();
 		e.intersectionRatio >= r && a === "deep" && _();
-	}, { threshold: [r] }), C = () => {
+	}, { threshold: [r] }), S = () => {
 		u() ? o || p() : f();
 	};
-	u() ? p() : f(), e.addEventListener("transitionend", v), b.observe(e), x.observe(n), i.addEventListener("change", C);
-	let w = y(C);
+	u() ? p() : f(), e.addEventListener("transitionend", v), y.observe(e), x.observe(n), i.addEventListener("change", S);
+	let w = b(S);
 	return () => {
-		window.clearTimeout(s), e.removeEventListener("transitionend", v), b.disconnect(), x.disconnect(), i.removeEventListener("change", C), w(), e.removeAttribute(S);
+		window.clearTimeout(s), e.removeEventListener("transitionend", v), y.disconnect(), x.disconnect(), i.removeEventListener("change", S), w(), e.removeAttribute(C);
 	};
 }
-export { m as a, b as c, u as d, d as f, p as i, y as l, C as n, h as o, f as p, k as r, x as s, S as t, l as u };
+export { m as a, S as c, l as d, u as f, p as i, x as l, f as m, w as n, h as o, d as p, A as r, g as s, C as t, b as u };

@@ -8,7 +8,7 @@ function t(e, { storageKey: t = "nf-mode", legacyStorageKey: n, resolveSystem: r
 var n = (n = {}) => t(e, n);
 // src/components/MotionPreference/motionScriptCore.ts
 function r({ storageKey: e = "nf-motion" } = {}) {
-	return `(function(){try{if(localStorage.getItem(${JSON.stringify(e)})==="paused")document.documentElement.setAttribute("data-motion","paused")}catch(e){}})()`;
+	return `(function(){var d=document.documentElement;function f(b){try{if(localStorage.getItem(${JSON.stringify(e)})==="paused")d.setAttribute("data-motion","paused");else if(b)d.removeAttribute("data-motion")}catch(e){}}f();addEventListener("pageshow",function(e){if(e.persisted&&!d.hasAttribute("data-motion-unsaved"))f(1)})})()`;
 }
 // src/components/MotionPreference/motionScript.ts
 var i = (e = {}) => r(e);

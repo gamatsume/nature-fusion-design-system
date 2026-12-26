@@ -50,7 +50,7 @@ export interface WebglFieldOptions<R> {
     onStatusChange?: (status: WebglFieldStatus) => void;
 }
 export interface WebglField<R> {
-    /** Replaces callbacks (flags that change the setup need a new field). */
+    /** Replaces callbacks and `still` (the other flags need a new field). */
     update: (options: Partial<WebglFieldOptions<R>>) => void;
     /** Draws the still frame again (values changed while still / idle). */
     redraw: () => void;
@@ -59,7 +59,7 @@ export interface WebglField<R> {
 export declare function webglField<R>(element: HTMLElement, initial: WebglFieldOptions<R>): WebglField<R>;
 /**
  * React: runs webglField on `ref.current`. Callbacks follow every render;
- * maxPixels / maxDpr / maxFps / allowTouch / allowReducedMotion / still rebuild the field.
+ * maxPixels / maxDpr / maxFps / allowTouch / allowReducedMotion rebuild the field; `still` changes in place.
  * Returns [status, controller ref].
  */
 export declare function useWebglField<R>(ref: RefObject<HTMLElement | null>, options: Omit<WebglFieldOptions<R>, 'onStatusChange'>): [WebglFieldStatus | undefined, RefObject<WebglField<R> | null>];

@@ -7,7 +7,8 @@ export interface MotionPreferenceProps {
 }
 /**
  * Page-wide pause of motion (WCAG 2.2.2). The state is <html data-motion="paused">; the choice is saved under `storageKey`.
- * Applies the saved choice on mount (without motionScript) and follows other tabs.
+ * Applies the saved choice on mount (without motionScript) and when back / forward restores the page (bfcache), and
+ * follows other tabs.
  */
 export declare function MotionPreference({ storageKey, children }: MotionPreferenceProps): import('react').JSX.Element;
 /** Whether motion is paused on this page. false on the server and during hydration. */
