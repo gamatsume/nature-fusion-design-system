@@ -6,10 +6,14 @@
 //   3. Enter on the link of this same page: closed, the focus is on the menu button.
 //   4. Enter on the link of another page: that page, closed.
 //   After each, Tab reaches a control of <main> that is on the screen, with nothing over it (the bar, the menu, the scrim).
+//   With reduced motion and with motion (the page scrolls smoothly to in-page links). Looked at twice, reported apart:
+//   right after the key (2 frames: the focus must not wait for a scroll) and once the page has stopped moving.
+//   Then 12 more Tabs without a pause (a held key): each focused control is on the screen right away, and the smooth
+//   scroll of in-page links is still on.
 //   While the menu is open, every item reached by Tab is on the screen too.
 //
 // Chrome: CHROME_PATH, else the usual install paths. Needs site-dist (npm run site:build). Exits 1 on a failure.
-// Run: npm run check:site-menu (THEMES=moss limits a run)
+// Run: npm run check:site-menu (THEMES=moss, MOTION=reduce limit a run)
 import { only, pool, sleep, startSite, themeModes } from './site-browser.mjs';
 
 const PAGE = '/principles/about';
@@ -32,18 +36,24 @@ async function key(page, name, code, text) {
   await page.send('Input.dispatchKeyEvent', { type: 'keyUp', key: name, code: name, windowsVirtualKeyCode: code });
   await page.eval('new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(true))))');
 }
+// the page has not moved for 6 frames (at most 3s): resolves to whether it stopped
+const settled = (page) => page.eval(`new Promise((done) => {
+  let y = scrollY, still = 0; const t = performance.now();
+  const f = () => { still = scrollY === y ? still + 1 : 0; y = scrollY; if (still >= 6) done(true); else if (performance.now() - t > 3000) done(false); else requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+})`);
 const enter = (page) => key(page, 'Enter', 13, '\r');
 
-const jobs = only(Object.keys(themeModes), 'THEMES').flatMap((theme) => [[375, 667], [568, 320]].flatMap((size) => [0, 600].map((y) => ({ theme, size, y }))));
-await pool(site, jobs, 4, {}, async ({ theme, size, y }, page) => {
+const jobs = only(Object.keys(themeModes), 'THEMES').flatMap((theme) => [[375, 667], [568, 320]].flatMap((size) => [0, 600].flatMap((y) => only(['reduce', 'no-preference'], 'MOTION').map((motion) => ({ theme, size, y, motion })))));
+await pool(site, jobs, 4, {}, async ({ theme, size, y, motion }, page) => {
   await page.resize(...size);
   // the page's scroll bar shows for a moment after a scroll, over the right end of a link
   await page.send('Emulation.setScrollbarsHidden', { hidden: true });
   for (const how of ['Esc', 'button', 'Tab', 'same page', 'other page']) {
-    const where = `${theme} ${size.join('×')} y${y} ${how}`;
+    const where = `${theme} ${size.join('×')} y${y} ${motion === 'reduce' ? 'reduced motion' : 'motion'} ${how}`;
     const fail = (what) => failures.push(`${where}  ${what}`);
     count++;
-    const loaded = await page.load(PAGE, theme, themeModes[theme][0]);
+    const loaded = await page.load(PAGE, theme, themeModes[theme][0], { motion });
     if (!loaded.ok) { fail(loaded.reason); continue; }
     await page.eval(`scrollTo({ top: ${y}, behavior: 'instant' }); document.querySelector('.site-menu-button').focus({ preventScroll: true }); true`);
     await enter(page);
@@ -72,7 +82,20 @@ await pool(site, jobs, 4, {}, async ({ theme, size, y }, page) => {
     }
     if (s.where !== 'main') fail(`Tab does not reach the page (${s.name})`);
     else if (s.open) fail(`the focus is in the page (${s.name}) and the menu is open`);
-    else if (!s.seen) fail(`${s.name} is hidden`);
+    else {
+      if (!s.seen) fail(`${s.name} is hidden right after the key`);
+      if (!(await settled(page))) fail('the page does not stop moving');
+      else if (!(await page.eval(STATE)).seen) fail(`${s.name} is hidden once the page has stopped`);
+      if (how === 'Tab') {
+        for (let i = 0; i < 12; i++) {
+          await key(page, 'Tab', 9);
+          const t = await page.eval(STATE);
+          if (t.where === 'main' && !t.seen) fail(`held Tab: ${t.name} is hidden right after the key`);
+        }
+        const behavior = await page.eval('getComputedStyle(document.documentElement).scrollBehavior');
+        if (behavior !== (motion === 'reduce' ? 'auto' : 'smooth')) fail(`in-page links scroll with ${behavior}`);
+      }
+    }
     if (how === 'other page' && s.path !== OTHER) fail(`still on ${s.path}`);
   }
 });
