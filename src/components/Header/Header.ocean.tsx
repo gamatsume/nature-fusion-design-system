@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { cx } from '../_shared/cx';
+import { useAnchorFocus } from '../_shared/useAnchorFocus';
 import { useOverflowTitle } from '../_shared/useOverflowTitle';
 import { usePortalScope } from '../_shared/usePortalScope';
 import { CloseIcon, MenuIcon } from '../../icons';
@@ -42,6 +43,8 @@ export function HeaderOcean({
   const closeButtonProps = { 'data-look': look, ...(iconOnly ? { 'data-icon': '', 'aria-label': closeLabel } : {}) };
   const [open, setOpen] = useState(false);
   const { anchor, read, portalProps } = usePortalScope(open);
+  // a link to a place in this page: the focus goes there. Otherwise back to the menu button (Header.tsx)
+  const anchorFocus = useAnchorFocus();
   const headerRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [logoEl, setLogoEl] = useState<HTMLDivElement | null>(null);
@@ -119,7 +122,7 @@ export function HeaderOcean({
             </Dialog.Trigger>
             {anchor}
             <Dialog.Portal {...portalProps}>
-              <Dialog.Popup className={cx('nf-header__menu', menuClassName)} data-variant="ocean">
+              <Dialog.Popup className={cx('nf-header__menu', menuClassName)} data-variant="ocean" finalFocus={() => !anchorFocus.take()} onClickCapture={anchorFocus.onClickCapture}>
                 <div className="nf-container nf-header__menu-head">
                   <Dialog.Title className="nf-header__menu-title">{menuLabel}</Dialog.Title>
                   <Dialog.Close

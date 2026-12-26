@@ -4,6 +4,7 @@ import { Dialog } from '@base-ui/react/dialog';
 import { breakpoints } from '../../tokens';
 import { useThemeVariant } from '../../themes/NatureTheme';
 import { cx } from '../_shared/cx';
+import { useAnchorFocus } from '../_shared/useAnchorFocus';
 import { useOverflowTitle } from '../_shared/useOverflowTitle';
 import { usePortalScope } from '../_shared/usePortalScope';
 import { CloseIcon, MenuIcon } from '../../icons';
@@ -164,8 +165,10 @@ function HeaderStandard({
   foldedRef.current = folded;
   // closed because the bar took the navigation back: focus its current link (or the first one)
   const backToBarRef = useRef(false);
+  // a link to a place in this page: the focus goes there. Otherwise back to the menu button
+  const anchorFocus = useAnchorFocus();
   const finalFocus = () => {
-    if (!backToBarRef.current) return true;
+    if (!backToBarRef.current) return !anchorFocus.take();
     backToBarRef.current = false;
     const nav = headerRef.current?.querySelector<HTMLElement>('.nf-header__nav');
     return nav?.querySelector<HTMLElement>('[aria-current]') ?? nav?.querySelector<HTMLElement>('a[href], button') ?? true;
@@ -251,7 +254,7 @@ function HeaderStandard({
             {anchor}
             <Dialog.Portal {...portalProps}>
               {always ? (
-                <Dialog.Popup className={cx('nf-header__menu', menuClassName)} data-variant={resolved}>
+                <Dialog.Popup className={cx('nf-header__menu', menuClassName)} data-variant={resolved} finalFocus={finalFocus} onClickCapture={anchorFocus.onClickCapture}>
                   <div className="nf-container nf-header__menu-head">
                     <Dialog.Title className="nf-header__menu-title">{menuLabel}</Dialog.Title>
                     <Dialog.Close
@@ -272,7 +275,7 @@ function HeaderStandard({
               ) : (
                 <>
                   <Dialog.Backdrop className="nf-header__backdrop" />
-                  <Dialog.Popup className={cx('nf-header__drawer', menuClassName)} data-variant={resolved} finalFocus={finalFocus}>
+                  <Dialog.Popup className={cx('nf-header__drawer', menuClassName)} data-variant={resolved} finalFocus={finalFocus} onClickCapture={anchorFocus.onClickCapture}>
                     <div className="nf-header__drawer-head">
                       <Dialog.Title className="nf-header__drawer-title">{menuLabel}</Dialog.Title>
                       <Dialog.Close className="nf-header__close" {...closeButtonProps}>
