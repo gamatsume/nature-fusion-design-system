@@ -7,6 +7,9 @@
 //   Links: every nav link (bar, sidebar, section indexes, redirects) reaches a page, and every internal link
 //          (href="/…" in the rendered pages outside live examples, and ](/…) in the .mdx sources) reaches a
 //          route, a file in site/public, or a redirect to one (nav.ts redirects / anchorRedirects); #id must exist on a docs page
+//   Skip links: on every rendered page (demos and live examples too) a skip link to "#id" finds that id on the page; one
+//          without "#" ("main") leaves the page and fails, and so does skipTo="main" in the sources (code samples).
+//          A path or a URL written out (/x, ./x, ?x, https://…) is left as it is
 //   Old anchors: every h2 / h3 id of 0.1.0 (scripts/anchors-0.1.0.json) still resolves (in place or redirected)
 //   Component / Effect pages: aliases, revision, updated set in the frontmatter; component pages: a 根拠 section (a 参考 line only when it names a source)
 //   Inheritance: every page sets principles and from (frontmatter / routeMeta); from must name an existing page
@@ -31,6 +34,7 @@ const load = (p) => server.ssrLoadModule(join(root, p));
 const failures = [];
 let count = 0;
 let linkCount = 0;
+let skipCount = 0;
 
 try {
   const React = await import('react');
@@ -194,6 +198,32 @@ try {
     if (problems.length) failures.push({ path, error: new Error(problems.join(', ')) });
   }
 
+  /** A skip link target that is neither "#id" nor a path / URL written out: "main" opens another page. */
+  const bareTarget = (href) => !/^(#|\/|\.\.?\/|\?|[a-z][a-z0-9+.-]*:)/i.test(href);
+
+  /** Skip links (.site-skip, .nf-…__skip) of a rendered page. */
+  function checkSkipLinks(path, html) {
+    const ids = new Set([...html.matchAll(/\sid="([^"]*)"/g)].map((m) => unescape(m[1])));
+    const problems = new Set();
+    for (const [, attrs] of html.matchAll(/<a\b([^>]*)>/g)) {
+      if (!/\bclass="[^"]*(\bsite-skip|__skip)\b/.test(attrs)) continue;
+      const href = unescape(attrs.match(/\bhref="([^"]*)"/)?.[1] ?? '');
+      skipCount++;
+      if (bareTarget(href)) problems.add(`"${href}" has no "#" (opens another page)`);
+      else if (href.startsWith('#') && !ids.has(decode(href.slice(1)))) problems.add(`no ${href} on the page`);
+    }
+    if (problems.size) failures.push({ path, error: new Error(`skip link: ${[...problems].join(', ')}`) });
+  }
+
+  /** skipTo="…" of the sources: code samples and stories are not rendered as links here. */
+  const sourceFiles = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? sourceFiles(join(dir, e.name)) : /\.(tsx|mdx)$/.test(e.name) ? [join(dir, e.name)] : []));
+  for (const file of ['src', 'site/src'].flatMap((d) => sourceFiles(join(root, d)))) {
+    for (const [, , href] of readFileSync(file, 'utf8').matchAll(/\bskipTo(?:=\{?|:\s*)(["'])(.*?)\1/g)) {
+      if (bareTarget(href)) failures.push({ path: relative(root, file), error: new Error(`skipTo "${href}" has no "#" (opens another page)`) });
+    }
+  }
+
   /** Render `element` at `path`, inside the docs Layout unless `bare`. */
   const render = (path, element, bare = false) => {
     count++;
@@ -201,7 +231,9 @@ try {
       const routes = bare
         ? h(Route, { path: '*', element })
         : h(Route, { element: h(Layout) }, h(Route, { path: '*', element }));
-      return renderToString(h(MemoryRouter, { initialEntries: [path] }, h(Routes, null, routes)));
+      const html = renderToString(h(MemoryRouter, { initialEntries: [path] }, h(Routes, null, routes)));
+      checkSkipLinks(path, html);
+      return html;
     } catch (error) {
       failures.push({ path, error });
       return '';
@@ -279,4 +311,4 @@ if (failures.length) {
   console.error(`\ncheck:pages: ${failures.length} of ${count} page(s) failed`);
   process.exit(1);
 }
-console.log(`check:pages: ${count} pages rendered without errors, ${linkCount} internal links resolve`);
+console.log(`check:pages: ${count} pages rendered without errors, ${linkCount} internal links resolve, ${skipCount} skip links reach their target`);

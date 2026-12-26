@@ -2,8 +2,8 @@
 principles: [2]
 from: [/styles/motion, /styles/dimension, /assets/icons]
 aliases: [ヘッダー, グローバルナビ, ハンバーガーメニュー]
-revision: 5
-updated: 2026-12-10
+revision: 6
+updated: 2026-12-26
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
 import { SampleHeader, SampleHero, navItems } from '../../docs/samples';
@@ -35,6 +35,7 @@ export const exampleCode = `
   }
   skipTo="#main"
 />
+<main id="main">…</main>
 `;
 
 export const oceanCode = `
@@ -405,7 +406,7 @@ Ocean で `variant="standard"` = Base の作り。
 | `menuClassName` | `string` | — | ドロワー・全画面のメニューに付けるクラス（portal に出るので `className` は届かない）。`moss` では使わない |
 | `actions` | `ReactNode` | — | バーの右端（検索・言語）。`ocean` は出さない |
 | `drawerActions` | `ReactNode` | — | ドロワー・全画面のメニューの末尾。リンク・ボタンを操作するとメニューが閉じる。設定の部品（Switch・チェックボックス・ラジオ・セレクト）を操作しても閉じない（動きを止める Switch など）。`moss` では使わない |
-| `skipTo` | `string` | — | スキップリンクの飛び先（`#main`） |
+| `skipTo` | `string` | — | スキップリンクの飛び先。`#` ＋ 本文の `id`（`#main`） |
 | `skipLabel` | `string` | `本文へスキップ` | スキップリンクの文言 |
 | `menuLabel` | `string` | `メニュー` | メニューボタン・ドロワーの見出し。`icon` のときはメニューボタンの `aria-label` にもなる。`moss` では使わない |
 | `closeLabel` | `string` | `閉じる` | 閉じるボタンの文言（ドロワー・全画面のメニュー）。`icon` のときは `aria-label` になる。`moss` では使わない |
@@ -472,7 +473,7 @@ Ocean で `variant="standard"` = Base の作り。
 
 | 使う側 | 定義 |
 |---|---|
-| `skipTo` | 本文の `id`（`#main`）を指定 |
+| `skipTo` | 本文の要素に `id="main"` を付け、`#main` を指定。`#` のない `main` は別のページへのリンクになる |
 | リンクのラベル | 行き先が分かる言葉 |
 | `surface` | `transparent`・`veil` では、バーの下に来る面（写真・Hero）とロゴ・ボタンの文字が 4.5:1 を満たすこと |
 | `menuLabel`・`aria-label` | 複数の `<nav>` を置くときは名前を変える |

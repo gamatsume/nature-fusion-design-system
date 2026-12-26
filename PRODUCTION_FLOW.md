@@ -81,7 +81,7 @@
 | `check:deprecated-names` | 手書きのファイル（`src`・`site/src`・`README.md`・`.claude/skills`）の旧名（`tokens/aliases.json`）の使用。0が条件 |
 | `check:demo-motion` | デモ（`site/src/demos`）の transition・animation の時間と緩急の直書き。0が条件（`none` は対象外） |
 | `check:hover-gating` | `src/components`・`site/src` の CSS の `:hover` が `@media (hover: hover)` の中にある。外が0（例外は `scripts/hover-gating-exceptions.json`、理由24字以上） |
-| `site:build`・`check:pages` | 全ページを描画して実行時エラー・見出しの id・リンク・frontmatter を検査（pre-commit には入れない） |
+| `site:build`・`check:pages` | 全ページを描画して実行時エラー・見出しの id・リンク・スキップリンクの行き先・frontmatter を検査（pre-commit には入れない） |
 | `check:devtools-excluded` | 本番ビルドに `site/src/devtools` が含まれない |
 | `check:theme-nesting` | 全 Theme × Mode × 入れ子の計算値。新旧の名前の値の一致（375・768・1024・1280px） |
 | `check:tap-targets` | `site:build` の後に、全ページ × 全 Theme を幅 375px・タッチで開き、操作要素の当たり判定を測る（44px 未満0。例外は `scripts/tap-target-exceptions.json` で 24px 以上） |
