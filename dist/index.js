@@ -1449,6 +1449,7 @@ function rr({ label: e, items: t, placeholder: n = "選択してください", d
 					...d,
 					children: /* @__PURE__ */ H(K.Positioner, {
 						className: "nf-select__positioner",
+						positionMethod: "fixed",
 						sideOffset: 4,
 						alignItemWithTrigger: !1,
 						children: /* @__PURE__ */ H(K.Popup, {
