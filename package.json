@@ -75,6 +75,7 @@
     "check:select-list": "node scripts/check-select-list.mjs",
     "check:form-errors": "node scripts/check-form-errors.mjs",
     "check:focus-scroll": "node scripts/check-focus-scroll.mjs",
+    "check:header-anchor": "node scripts/check-header-anchor.mjs",
     "check:site-menu": "node scripts/check-site-menu.mjs",
     "check:demo-focus": "node scripts/check-demo-focus.mjs",
     "check:ime-search": "node scripts/check-ime-search.mjs",

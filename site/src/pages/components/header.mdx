@@ -2,7 +2,7 @@
 principles: [2]
 from: [/styles/motion, /styles/dimension, /assets/icons]
 aliases: [ヘッダー, グローバルナビ, ハンバーガーメニュー]
-revision: 6
+revision: 7
 updated: 2026-12-26
 ---
 import { PageHeader, Preview, Usage } from '../../docs';
@@ -464,7 +464,7 @@ Ocean で `variant="standard"` = Base の作り。
 | 現在の位置 | 現在のページのリンクに `aria-current="page"`。1ページのサイトで表示中のセクションは `aria-current="location"`。現在のページの親は `aria-current="true"`。太字＋ 3px の線も併用 | 4.1.2・1.4.1 |
 | 子の項目 | 親の `<li>` の中の `<ul>`（入れ子の一覧）。読み上げで親子の関係と件数が分かる | 1.3.1 |
 | スキップリンク | `skipTo` 指定時、先頭に置く。フォーカス時だけ表示 | 2.4.1 |
-| ドロワー・全画面のメニュー | Dialog（modal）。フォーカスを閉じ込める。背景のスクロールを止める。Esc・閉じるボタン・リンク選択で閉じ、メニューボタンへ戻る。ドロワーは、ナビが1行に入る幅に戻ると閉じ、バーのナビの現在地のリンク（なければ先頭）へフォーカスを移す | 2.4.3・2.1.2 |
+| ドロワー・全画面のメニュー | Dialog（modal）。フォーカスを閉じ込める。背景のスクロールを止める。Esc・閉じるボタン・リンク選択で閉じ、メニューボタンへ戻る。ページ内リンク（`#id`）を選んだときは、行き先へフォーカスを移す（`section`・`article`・`aside` は中の見出し）。次の Tab はそこから続く。ドロワーは、ナビが1行に入る幅に戻ると閉じ、バーのナビの現在地のリンク（なければ先頭）へフォーカスを移す | 2.4.3・2.1.2 |
 | メニューボタン | `aria-expanded`・`aria-haspopup="dialog"`。`menuButton="icon"` = `aria-label`（`menuLabel`・`closeLabel`）、アイコンは `aria-hidden` | 4.1.2 |
 | 固定 | ルートに `scroll-padding-top`（バーの高さ + 余白） | 2.4.11 |
 | `ocean` の隠れたバー | フォーカスが中に入ると出る | 2.4.7・2.4.11 |
