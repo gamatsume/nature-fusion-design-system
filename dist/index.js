@@ -1,8 +1,8 @@
 "use client";
 import { a as e, d as t, f as n, i as r, l as i, m as a, n as o, p as s, r as c, s as l, t as u, u as d } from "./riseOnView-CI4fJCjQ.js";
 import { r as f, t as p } from "./motionScript-DP_5F5DD.js";
-import { _ as m, a as h, b as g, c as _, d as v, f as y, g as b, h as x, i as S, l as C, m as w, n as T, o as E, p as ee, r as D, s as O, t as k, u as te, v as A, x as j, y as ne } from "./registry-BeJTQhTZ.js";
-import { Children as M, Fragment as N, cloneElement as P, createContext as F, useCallback as I, useContext as re, useEffect as L, useId as R, useLayoutEffect as z, useMemo as ie, useRef as B, useState as V, useSyncExternalStore as ae } from "react";
+import { _ as m, a as h, b as g, c as _, d as v, f as y, g as b, h as x, i as S, l as C, m as w, n as T, o as E, p as D, r as O, s as k, t as A, u as ee, v as j, x as M, y as te } from "./registry-BeJTQhTZ.js";
+import { Children as N, Fragment as P, cloneElement as F, createContext as I, useCallback as ne, useContext as re, useEffect as L, useId as R, useLayoutEffect as z, useMemo as ie, useRef as B, useState as V, useSyncExternalStore as ae } from "react";
 import { Fragment as oe, jsx as H, jsxs as U } from "react/jsx-runtime";
 import { Button as se } from "@base-ui/react/button";
 import { useRender as W } from "@base-ui/react/use-render";
@@ -1186,7 +1186,7 @@ function Gn(e) {
 // src/components/Textarea/Textarea.tsx
 var Kn = typeof window > "u" ? () => {} : z;
 function qn({ label: e, description: t, error: n, className: r, required: i, disabled: a, rows: o = 3, autoResize: s, maxRows: c, showCount: l, maxLength: u, value: d, defaultValue: f, onChange: p, style: m, ...h }) {
-	let g = B(null), [_, v] = V(() => (f ?? "").length), y = d === void 0 ? _ : d.length, b = I(() => {
+	let g = B(null), [_, v] = V(() => (f ?? "").length), y = d === void 0 ? _ : d.length, b = ne(() => {
 		let e = g.current;
 		if (!e || !s) return;
 		let t = getComputedStyle(e), n = parseFloat(t.lineHeight), r = parseFloat(t.borderTopWidth) + parseFloat(t.borderBottomWidth), i = parseFloat(t.paddingTop) + parseFloat(t.paddingBottom) + r, a = Math.ceil(o * n + i), l = c ? Math.ceil(Math.max(c, o) * n + i) : Infinity;
@@ -1294,7 +1294,7 @@ function Jn({ children: e, description: t, placement: n = "start", className: r,
 // src/components/_shared/usePortalScope.tsx
 var Yn = typeof document > "u" ? () => {} : z;
 function Xn(e) {
-	let t = B(null), [n, r] = V({}), i = I(() => {
+	let t = B(null), [n, r] = V({}), i = ne(() => {
 		let e = t.current;
 		if (!e) return;
 		let n = e.closest("[data-theme]")?.getAttribute("data-theme") ?? void 0, i = e.closest("[data-mode=\"light\"],[data-mode=\"dark\"]")?.getAttribute("data-mode") ?? void 0;
@@ -1317,7 +1317,7 @@ function Xn(e) {
 	};
 }
 // src/components/Tooltip/Tooltip.tsx
-var Zn = 500, Qn = F(!1);
+var Zn = 500, Qn = I(!1);
 function $n({ content: e, children: t, side: n = "top", align: r = "center", sideOffset: i = 8, delay: a, closeDelay: o, open: s, defaultOpen: c, onOpenChange: l, disabled: u, className: d }) {
 	let f = re(Qn), { anchor: p, read: m, portalProps: h } = Xn(s);
 	return /* @__PURE__ */ U(fe.Root, {
@@ -1892,7 +1892,7 @@ function Br({ items: e, value: t, defaultValue: n = e[0]?.value, onValueChange: 
 		}, e.value))]
 	});
 }
-var Vr = F(!1);
+var Vr = I(!1);
 function Hr({ value: e, defaultValue: t, onValueChange: n, className: r, children: i }) {
 	return /* @__PURE__ */ H(_e.Root, {
 		className: Q("nf-tabs", r),
@@ -2091,29 +2091,29 @@ var Xr = ve.Close, Zr = `(min-width: ${_.tablet})`, Qr = {
 	return t.addEventListener("change", e), () => t.removeEventListener("change", e);
 }, ti = () => ae(ei, () => window.matchMedia(Zr).matches, () => !1);
 function ni({ trigger: e, title: t, description: n, children: r, footer: i, side: a = "auto", detent: o, defaultDetent: s = "half", onDetentChange: c, open: l, defaultOpen: u, onOpenChange: d, onOpenChangeComplete: f, closeLabel: p = "閉じる", expandLabel: m = "全体に広げる", collapseLabel: h = "半分に戻す", className: g }) {
-	let { anchor: _, read: v, portalProps: y } = Xn(l), b = ti(), x = a === "auto" ? b ? "right" : "bottom" : a, S = x === "bottom", [C, w] = V(s), T = o ?? C, E = I((e) => {
+	let { anchor: _, read: v, portalProps: y } = Xn(l), b = ti(), x = a === "auto" ? b ? "right" : "bottom" : a, S = x === "bottom", [C, w] = V(s), T = o ?? C, E = ne((e) => {
 		o === void 0 && w(e), c?.(e);
-	}, [o, c]), [ee, D] = V(!1), O = R(), [k, te] = V(null), [A, j] = V(!1), [ne, M] = V(null);
-	return Yr(ne, void 0, [t]), L(() => {
-		if (!k) return;
-		let e = () => j(k.scrollHeight > k.clientHeight + 1);
+	}, [o, c]), [D, O] = V(!1), k = R(), [A, ee] = V(null), [j, M] = V(!1), [te, N] = V(null);
+	return Yr(te, void 0, [t]), L(() => {
+		if (!A) return;
+		let e = () => M(A.scrollHeight > A.clientHeight + 1);
 		e();
 		let t = new ResizeObserver(e);
-		t.observe(k);
-		for (let e of k.children) t.observe(e);
+		t.observe(A);
+		for (let e of A.children) t.observe(e);
 		return () => t.disconnect();
 	}, [
-		k,
+		A,
 		r,
 		n
 	]), /* @__PURE__ */ U(ve.Root, {
 		open: l,
 		defaultOpen: u,
 		onOpenChange: (e) => {
-			e ? (v(), o === void 0 && w(s)) : D(!1), d?.(e);
+			e ? (v(), o === void 0 && w(s)) : O(!1), d?.(e);
 		},
 		onOpenChangeComplete: (e) => {
-			D(e), f?.(e);
+			O(e), f?.(e);
 		},
 		swipeDirection: S ? "down" : "right",
 		snapPoints: S ? $r : void 0,
@@ -2133,7 +2133,7 @@ function ni({ trigger: e, title: t, description: n, children: r, footer: i, side
 						className: g ? `nf-sheet ${g}` : "nf-sheet",
 						"data-side": x,
 						"data-detent": S ? T : void 0,
-						"data-entered": ee || void 0,
+						"data-entered": D || void 0,
 						[pr]: S ? void 0 : "side",
 						children: [
 							S && /* @__PURE__ */ H("div", {
@@ -2144,8 +2144,8 @@ function ni({ trigger: e, title: t, description: n, children: r, footer: i, side
 							/* @__PURE__ */ U("div", {
 								className: "nf-sheet__header",
 								children: [/* @__PURE__ */ H(ve.Title, {
-									ref: M,
-									id: O,
+									ref: N,
+									id: k,
 									className: "nf-sheet__title",
 									children: t
 								}), /* @__PURE__ */ U("div", {
@@ -2164,11 +2164,11 @@ function ni({ trigger: e, title: t, description: n, children: r, footer: i, side
 								})]
 							}),
 							/* @__PURE__ */ U(ve.Content, {
-								ref: te,
+								ref: ee,
 								className: "nf-sheet__content",
-								tabIndex: A ? 0 : void 0,
-								role: A ? "region" : void 0,
-								"aria-labelledby": A ? O : void 0,
+								tabIndex: j ? 0 : void 0,
+								role: j ? "region" : void 0,
+								"aria-labelledby": j ? k : void 0,
 								children: [n && /* @__PURE__ */ H(ve.Description, {
 									className: "nf-sheet__description",
 									children: n
@@ -2190,7 +2190,7 @@ function ni({ trigger: e, title: t, description: n, children: r, footer: i, side
 	});
 }
 // src/components/Navigation/Navigation.tsx
-var ri = F({ placement: "bar" });
+var ri = I({ placement: "bar" });
 function ii(e) {
 	return e.current === "location" ? "location" : e.current ? "page" : e.items?.some((e) => e.current) ? "true" : void 0;
 }
@@ -2233,8 +2233,43 @@ function oi({ items: e, className: t, "aria-label": n = "メイン" }) {
 		})
 	});
 }
+// src/components/_shared/useAnchorFocus.ts
+var si = "a[href], button, input, select, textarea, summary, [tabindex]", ci = "section, article, aside", li = "h1, h2, h3, h4, h5, h6";
+function ui(e) {
+	if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+	let t = e.target instanceof Element ? e.target.closest("a[href]") : null;
+	if (!t || t.target && t.target !== "_self") return null;
+	let n = new URL(t.href, window.location.href), r = window.location;
+	if (n.hash.length < 2 || n.origin !== r.origin || n.pathname !== r.pathname || n.search !== r.search) return null;
+	let i = n.hash.slice(1);
+	try {
+		i = decodeURIComponent(i);
+	} catch {}
+	let a = document.getElementById(i);
+	return a && a.getClientRects().length > 0 ? a : null;
+}
+function di(e) {
+	if (e.matches(si) || !e.matches(ci)) return e;
+	let t = e.getAttribute("aria-labelledby")?.trim().split(/\s+/)[0], n = t ? document.getElementById(t) : null;
+	return n && e.contains(n) ? n : e.querySelector(li) ?? e;
+}
+function fi() {
+	let e = B(null);
+	return {
+		onClickCapture: (t) => {
+			e.current = ui(t);
+		},
+		take: () => {
+			let t = e.current;
+			return e.current = null, t?.isConnected ? (queueMicrotask(() => {
+				let e = di(t);
+				e.matches(si) || (e.setAttribute("tabindex", "-1"), e.addEventListener("blur", () => e.removeAttribute("tabindex"), { once: !0 })), e.focus({ preventScroll: !0 });
+			}), !0) : !1;
+		}
+	};
+}
 // src/components/Header/Header.moss.tsx
-function si({ material: e, logo: t, navigation: n, actions: r, skipTo: i, skipLabel: a = "本文へスキップ", className: o }) {
+function pi({ material: e, logo: t, navigation: n, actions: r, skipTo: i, skipLabel: a = "本文へスキップ", className: o }) {
 	return /* @__PURE__ */ U("header", {
 		className: Q("nf-header-moss", o),
 		"data-variant": "moss",
@@ -2265,14 +2300,14 @@ function si({ material: e, logo: t, navigation: n, actions: r, skipTo: i, skipLa
 		})]
 	});
 }
-function ci(e) {
+function mi(e) {
 	return (t) => {
 		t.target instanceof Element && t.target.closest("label, input, select, textarea, [role=\"switch\"], [role=\"checkbox\"], [role=\"radio\"]") || e();
 	};
 }
 // src/components/Header/Header.ocean.tsx
-var li = 4;
-function ui({ surface: e = "default", logo: t, navigation: n, menuButton: r = "label", menuButtonVariant: i = "outlined", drawerActions: a, skipTo: o, skipLabel: s = "本文へスキップ", menuLabel: c = "メニュー", closeLabel: l = "閉じる", className: u, menuClassName: d }) {
+var hi = 4;
+function gi({ surface: e = "default", logo: t, navigation: n, menuButton: r = "label", menuButtonVariant: i = "outlined", drawerActions: a, skipTo: o, skipLabel: s = "本文へスキップ", menuLabel: c = "メニュー", closeLabel: l = "閉じる", className: u, menuClassName: d }) {
 	let f = r === "icon", p = i === "outlined" ? void 0 : i, m = f && p ? 24 : 20, h = {
 		"data-look": p,
 		...f ? {
@@ -2285,31 +2320,31 @@ function ui({ surface: e = "default", logo: t, navigation: n, menuButton: r = "l
 			"data-icon": "",
 			"aria-label": l
 		} : {}
-	}, [_, v] = V(!1), { anchor: y, read: b, portalProps: x } = Xn(_), S = B(null), C = B(null), [w, T] = V(null);
-	Yr(w, (e) => e.firstElementChild, [t]);
-	let [E, ee] = V(null), D = () => {
-		let e = C.current?.getBoundingClientRect(), t = !!e && e.width > 0 && e.top >= 0 && e.left >= 0 && e.bottom <= window.innerHeight && e.right <= document.documentElement.clientWidth;
-		ee(t ? {
+	}, [_, v] = V(!1), { anchor: y, read: b, portalProps: x } = Xn(_), S = fi(), C = B(null), w = B(null), [T, E] = V(null);
+	Yr(T, (e) => e.firstElementChild, [t]);
+	let [D, O] = V(null), k = () => {
+		let e = w.current?.getBoundingClientRect(), t = !!e && e.width > 0 && e.top >= 0 && e.left >= 0 && e.bottom <= window.innerHeight && e.right <= document.documentElement.clientWidth;
+		O(t ? {
 			top: e.top,
 			left: e.left,
 			width: e.width
 		} : null);
-	}, O = (e) => {
+	}, A = (e) => {
 		e && (b(), window.scrollTo({
 			top: window.scrollY,
 			left: window.scrollX,
 			behavior: "instant"
-		}), D()), v(e);
+		}), k()), v(e);
 	};
 	L(() => {
-		if (_) return window.addEventListener("resize", D), () => window.removeEventListener("resize", D);
+		if (_) return window.addEventListener("resize", k), () => window.removeEventListener("resize", k);
 	}, [_]);
-	let [k, te] = V(!1), [A, j] = V(!1);
+	let [ee, j] = V(!1), [M, te] = V(!1);
 	L(() => {
 		let e = window.scrollY, t = 0, n = () => {
 			t = 0;
-			let n = window.scrollY, r = S.current?.offsetHeight ?? 0;
-			j(n > window.innerHeight - r), n <= r ? (te(!1), e = n) : Math.abs(n - e) < li || (te(n > e), e = n);
+			let n = window.scrollY, r = C.current?.offsetHeight ?? 0;
+			te(n > window.innerHeight - r), n <= r ? (j(!1), e = n) : Math.abs(n - e) < hi || (j(n > e), e = n);
 		}, r = () => {
 			t ||= requestAnimationFrame(n);
 		};
@@ -2317,17 +2352,17 @@ function ui({ surface: e = "default", logo: t, navigation: n, menuButton: r = "l
 			cancelAnimationFrame(t), window.removeEventListener("scroll", r);
 		};
 	}, []);
-	let ne = {
+	let N = {
 		placement: "drawer",
 		onNavigate: () => v(!1)
 	};
 	return /* @__PURE__ */ U("header", {
-		ref: S,
+		ref: C,
 		className: Q("nf-header", "nf-header-ocean", u),
 		"data-menu": "always",
-		"data-hidden": k && !_ || void 0,
+		"data-hidden": ee && !_ || void 0,
 		"data-surface": e === "default" ? void 0 : e,
-		"data-under": A || void 0,
+		"data-under": M || void 0,
 		children: [o && /* @__PURE__ */ H("a", {
 			className: "nf-header__skip",
 			href: o,
@@ -2335,15 +2370,15 @@ function ui({ surface: e = "default", logo: t, navigation: n, menuButton: r = "l
 		}), /* @__PURE__ */ U("div", {
 			className: "nf-container nf-header-ocean__inner",
 			children: [/* @__PURE__ */ H("div", {
-				ref: T,
+				ref: E,
 				className: "nf-header__logo",
 				children: t
 			}), n && /* @__PURE__ */ U(q.Root, {
 				open: _,
-				onOpenChange: O,
+				onOpenChange: A,
 				children: [
 					/* @__PURE__ */ U(q.Trigger, {
-						ref: C,
+						ref: w,
 						className: "nf-header__menu-button",
 						...h,
 						children: [/* @__PURE__ */ H(Dt, { size: m }), !f && /* @__PURE__ */ H("span", {
@@ -2357,6 +2392,8 @@ function ui({ surface: e = "default", logo: t, navigation: n, menuButton: r = "l
 						children: /* @__PURE__ */ U(q.Popup, {
 							className: Q("nf-header__menu", d),
 							"data-variant": "ocean",
+							finalFocus: () => !S.take(),
+							onClickCapture: S.onClickCapture,
 							children: [/* @__PURE__ */ U("div", {
 								className: "nf-container nf-header__menu-head",
 								children: [/* @__PURE__ */ H(q.Title, {
@@ -2365,11 +2402,11 @@ function ui({ surface: e = "default", logo: t, navigation: n, menuButton: r = "l
 								}), /* @__PURE__ */ U(q.Close, {
 									className: "nf-header__menu-button",
 									...g,
-									"data-spot": E ? "" : void 0,
-									style: E ? {
-										"--_spot-top": `${E.top}px`,
-										"--_spot-left": `${E.left}px`,
-										"--_spot-width": `${E.width}px`
+									"data-spot": D ? "" : void 0,
+									style: D ? {
+										"--_spot-top": `${D.top}px`,
+										"--_spot-left": `${D.left}px`,
+										"--_spot-width": `${D.width}px`
 									} : void 0,
 									children: [/* @__PURE__ */ H(Et, { size: m }), !f && /* @__PURE__ */ H("span", {
 										className: "nf-header__menu-label",
@@ -2379,11 +2416,11 @@ function ui({ surface: e = "default", logo: t, navigation: n, menuButton: r = "l
 							}), /* @__PURE__ */ U("div", {
 								className: "nf-container nf-header__menu-body",
 								children: [/* @__PURE__ */ H(ri.Provider, {
-									value: ne,
+									value: N,
 									children: n
 								}), a && /* @__PURE__ */ H("div", {
 									className: "nf-header__menu-actions",
-									onClick: ci(() => v(!1)),
+									onClick: mi(() => v(!1)),
 									children: a
 								})]
 							})]
@@ -2395,7 +2432,7 @@ function ui({ surface: e = "default", logo: t, navigation: n, menuButton: r = "l
 	});
 }
 // src/components/Header/Header.mist.tsx
-function di(e, t) {
+function _i(e, t) {
 	let { menu: n, actions: r, drawerActions: i, navigation: a } = t;
 	return e !== "mist" || !a ? {
 		menu: n,
@@ -2407,8 +2444,8 @@ function di(e, t) {
 		drawerActions: r || i ? /* @__PURE__ */ U(oe, { children: [r, i] }) : void 0
 	};
 }
-var fi = 4;
-function pi(e, t) {
+var vi = 4;
+function yi(e, t) {
 	L(() => {
 		let n = e.current;
 		if (!t || !n) return;
@@ -2421,7 +2458,7 @@ function pi(e, t) {
 			let e = window.scrollY;
 			if (n.toggleAttribute("data-scrolled", e > 0), o) r = e;
 			else if (e <= n.offsetHeight || a()) n.removeAttribute("data-away");
-			else if (Math.abs(e - r) > fi) n.toggleAttribute("data-away", e > r);
+			else if (Math.abs(e - r) > vi) n.toggleAttribute("data-away", e > r);
 			else return;
 			r = e;
 		}, u = () => {
@@ -2443,65 +2480,65 @@ function pi(e, t) {
 	}, [e, t]);
 }
 // src/components/Header/Header.tsx
-var mi = `(min-width: ${_.pc})`, hi = typeof document > "u" ? L : z;
-function gi(e) {
+var bi = `(min-width: ${_.pc})`, xi = typeof document > "u" ? L : z;
+function Si(e) {
 	let t = a("Header", e.variant, "standard");
-	return H(t === "moss" ? si : t === "ocean" ? ui : _i, { ...e });
+	return H(t === "moss" ? pi : t === "ocean" ? gi : Ci, { ...e });
 }
-function _i({ variant: e, material: t, surface: n = "default", logo: r, navigation: i, menu: o = "responsive", menuButton: s = "label", menuButtonVariant: c = "outlined", menuIcon: l = "lines", actions: u, drawerActions: d, skipTo: f, skipLabel: p = "本文へスキップ", menuLabel: m = "メニュー", closeLabel: h = "閉じる", className: g, menuClassName: _ }) {
+function Ci({ variant: e, material: t, surface: n = "default", logo: r, navigation: i, menu: o = "responsive", menuButton: s = "label", menuButtonVariant: c = "outlined", menuIcon: l = "lines", actions: u, drawerActions: d, skipTo: f, skipLabel: p = "本文へスキップ", menuLabel: m = "メニュー", closeLabel: h = "閉じる", className: g, menuClassName: _ }) {
 	let v = a("Header", e, "standard"), y = v === "standard" && n !== "default";
-	({menu: o, actions: u, drawerActions: d} = di(v, {
+	({menu: o, actions: u, drawerActions: d} = _i(v, {
 		menu: o,
 		actions: u,
 		drawerActions: d,
 		navigation: i
 	}));
-	let b = o === "always", x = o === "both", S = l === "horizon", C = s === "icon", w = c === "outlined" ? void 0 : c, T = C && w ? 24 : 20, E = S ? "horizon" : void 0, ee = {
+	let b = o === "always", x = o === "both", S = l === "horizon", C = s === "icon", w = c === "outlined" ? void 0 : c, T = C && w ? 24 : 20, E = S ? "horizon" : void 0, D = {
 		"data-look": w,
 		"data-glyph": E,
 		...C ? {
 			"data-icon": "",
 			"aria-label": m
 		} : {}
-	}, D = {
+	}, O = {
 		"data-look": w,
 		"data-glyph": E,
 		...C ? {
 			"data-icon": "",
 			"aria-label": h
 		} : {}
-	}, [O, k] = V(!1), { anchor: te, read: A, portalProps: j } = Xn(O), ne = B(null), [M, N] = V(null);
-	Yr(M, (e) => e.firstElementChild, [r]);
-	let [P, F] = V(null), I = () => {
-		let e = ne.current?.getBoundingClientRect(), t = !!e && e.width > 0 && e.top >= 0 && e.left >= 0 && e.bottom <= window.innerHeight && e.right <= document.documentElement.clientWidth;
-		F(t ? {
+	}, [k, A] = V(!1), { anchor: ee, read: j, portalProps: M } = Xn(k), te = B(null), [N, P] = V(null);
+	Yr(N, (e) => e.firstElementChild, [r]);
+	let [F, I] = V(null), ne = () => {
+		let e = te.current?.getBoundingClientRect(), t = !!e && e.width > 0 && e.top >= 0 && e.left >= 0 && e.bottom <= window.innerHeight && e.right <= document.documentElement.clientWidth;
+		I(t ? {
 			top: e.top,
 			left: e.left
 		} : null);
 	}, re = (e) => {
-		e && (A(), b && (window.scrollTo({
+		e && (j(), b && (window.scrollTo({
 			top: window.scrollY,
 			left: window.scrollX,
 			behavior: "instant"
-		}), I())), k(e);
+		}), ne())), A(e);
 	};
 	L(() => {
-		if (O && b) return window.addEventListener("resize", I), () => window.removeEventListener("resize", I);
-	}, [O, b]);
+		if (k && b) return window.addEventListener("resize", ne), () => window.removeEventListener("resize", ne);
+	}, [k, b]);
 	let R = B(null);
-	pi(R, v === "mist");
+	yi(R, v === "mist");
 	let z = B(null), [ie, ae] = V(!1), se = B(!1);
 	se.current = ie;
-	let W = B(!1), ce = () => {
-		if (!W.current) return !0;
+	let W = B(!1), ce = fi(), G = () => {
+		if (!W.current) return !ce.take();
 		W.current = !1;
 		let e = R.current?.querySelector(".nf-header__nav");
 		return e?.querySelector("[aria-current]") ?? e?.querySelector("a[href], button") ?? !0;
 	};
-	hi(() => {
+	xi(() => {
 		let e = R.current, t = z.current;
 		if (b || !i || !e || !t) return;
-		let n = window.matchMedia(mi), r = () => {
+		let n = window.matchMedia(bi), r = () => {
 			if (!n.matches) return ae(!1);
 			let e = t.getBoundingClientRect().width;
 			t.setAttribute("data-measure", "");
@@ -2519,23 +2556,23 @@ function _i({ variant: e, material: t, surface: n = "default", logo: r, navigati
 		r,
 		u
 	]), L(() => {
-		if (!O || b || x) return;
-		let e = window.matchMedia(mi), t = () => {
-			e.matches && !se.current && (W.current = !0, k(!1));
+		if (!k || b || x) return;
+		let e = window.matchMedia(bi), t = () => {
+			e.matches && !se.current && (W.current = !0, A(!1));
 		};
 		return t(), e.addEventListener("change", t), () => e.removeEventListener("change", t);
 	}, [
-		O,
+		k,
 		b,
 		x,
 		ie
 	]);
-	let G = {
+	let le = {
 		placement: "drawer",
-		onNavigate: () => k(!1)
-	}, le = d && /* @__PURE__ */ H("div", {
+		onNavigate: () => A(!1)
+	}, ue = d && /* @__PURE__ */ H("div", {
 		className: b ? "nf-header__menu-actions" : "nf-header__drawer-actions",
-		onClick: ci(() => k(!1)),
+		onClick: mi(() => A(!1)),
 		children: d
 	});
 	return /* @__PURE__ */ U("header", {
@@ -2555,7 +2592,7 @@ function _i({ variant: e, material: t, surface: n = "default", logo: r, navigati
 			className: "nf-container nf-header__inner",
 			children: [
 				/* @__PURE__ */ H("div", {
-					ref: N,
+					ref: P,
 					className: "nf-header__logo",
 					children: r
 				}),
@@ -2571,24 +2608,26 @@ function _i({ variant: e, material: t, surface: n = "default", logo: r, navigati
 					children: u
 				}),
 				i && /* @__PURE__ */ U(q.Root, {
-					open: O,
+					open: k,
 					onOpenChange: re,
 					children: [
 						/* @__PURE__ */ U(q.Trigger, {
-							ref: ne,
+							ref: te,
 							className: "nf-header__menu-button",
-							...ee,
-							children: [S ? /* @__PURE__ */ H(vi, {}) : /* @__PURE__ */ H(Dt, { size: T }), !C && /* @__PURE__ */ H("span", {
+							...D,
+							children: [S ? /* @__PURE__ */ H(wi, {}) : /* @__PURE__ */ H(Dt, { size: T }), !C && /* @__PURE__ */ H("span", {
 								className: "nf-header__menu-label",
 								children: m
 							})]
 						}),
-						te,
+						ee,
 						/* @__PURE__ */ H(q.Portal, {
-							...j,
+							...M,
 							children: b ? /* @__PURE__ */ U(q.Popup, {
 								className: Q("nf-header__menu", _),
 								"data-variant": v,
+								finalFocus: G,
+								onClickCapture: ce.onClickCapture,
 								children: [/* @__PURE__ */ U("div", {
 									className: "nf-container nf-header__menu-head",
 									children: [/* @__PURE__ */ H(q.Title, {
@@ -2596,13 +2635,13 @@ function _i({ variant: e, material: t, surface: n = "default", logo: r, navigati
 										children: m
 									}), /* @__PURE__ */ U(q.Close, {
 										className: "nf-header__menu-button",
-										...D,
-										"data-spot": P ? "" : void 0,
-										style: P ? {
-											"--_spot-top": `${P.top}px`,
-											"--_spot-left": `${P.left}px`
+										...O,
+										"data-spot": F ? "" : void 0,
+										style: F ? {
+											"--_spot-top": `${F.top}px`,
+											"--_spot-left": `${F.left}px`
 										} : void 0,
-										children: [S ? /* @__PURE__ */ H(vi, { close: !0 }) : /* @__PURE__ */ H(Et, { size: T }), !C && /* @__PURE__ */ H("span", {
+										children: [S ? /* @__PURE__ */ H(wi, { close: !0 }) : /* @__PURE__ */ H(Et, { size: T }), !C && /* @__PURE__ */ H("span", {
 											className: "nf-header__menu-label",
 											children: h
 										})]
@@ -2610,14 +2649,15 @@ function _i({ variant: e, material: t, surface: n = "default", logo: r, navigati
 								}), /* @__PURE__ */ U("div", {
 									className: "nf-container nf-header__menu-body",
 									children: [/* @__PURE__ */ H(ri.Provider, {
-										value: G,
+										value: le,
 										children: i
-									}), le]
+									}), ue]
 								})]
 							}) : /* @__PURE__ */ U(oe, { children: [/* @__PURE__ */ H(q.Backdrop, { className: "nf-header__backdrop" }), /* @__PURE__ */ U(q.Popup, {
 								className: Q("nf-header__drawer", _),
 								"data-variant": v,
-								finalFocus: ce,
+								finalFocus: G,
+								onClickCapture: ce.onClickCapture,
 								children: [
 									/* @__PURE__ */ U("div", {
 										className: "nf-header__drawer-head",
@@ -2626,18 +2666,18 @@ function _i({ variant: e, material: t, surface: n = "default", logo: r, navigati
 											children: m
 										}), /* @__PURE__ */ U(q.Close, {
 											className: "nf-header__close",
-											...D,
-											children: [S ? /* @__PURE__ */ H(vi, { close: !0 }) : /* @__PURE__ */ H(Et, { size: T }), !C && /* @__PURE__ */ H("span", {
+											...O,
+											children: [S ? /* @__PURE__ */ H(wi, { close: !0 }) : /* @__PURE__ */ H(Et, { size: T }), !C && /* @__PURE__ */ H("span", {
 												className: "nf-header__menu-label",
 												children: h
 											})]
 										})]
 									}),
 									/* @__PURE__ */ H(ri.Provider, {
-										value: G,
+										value: le,
 										children: i
 									}),
-									le
+									ue
 								]
 							})] })
 						})
@@ -2647,7 +2687,7 @@ function _i({ variant: e, material: t, surface: n = "default", logo: r, navigati
 		})]
 	});
 }
-function vi({ close: e }) {
+function wi({ close: e }) {
 	return /* @__PURE__ */ U("span", {
 		className: "nf-header__horizon",
 		"data-close": e ? "" : void 0,
@@ -2656,11 +2696,11 @@ function vi({ close: e }) {
 	});
 }
 // src/components/Footer/Footer.moss.tsx
-var yi = ({ link: e }) => {
+var Ti = ({ link: e }) => {
 	let { render: t, label: n, href: r } = e;
 	if (t) {
 		let e = t;
-		return P(e, {
+		return F(e, {
 			className: Q("nf-footer-moss__link", e.props.className),
 			children: n
 		});
@@ -2671,7 +2711,7 @@ var yi = ({ link: e }) => {
 		children: n
 	});
 };
-function bi({ logo: e, groups: t, navigationLabel: n = "フッター", copyright: r, className: i }) {
+function Ei({ logo: e, groups: t, navigationLabel: n = "フッター", copyright: r, className: i }) {
 	let a = R();
 	return /* @__PURE__ */ H("footer", {
 		className: Q("nf-footer-moss", i),
@@ -2695,7 +2735,7 @@ function bi({ logo: e, groups: t, navigationLabel: n = "フッター", copyright
 						}), /* @__PURE__ */ H("ul", {
 							className: "nf-footer-moss__links",
 							"aria-labelledby": `${a}-${t}`,
-							children: e.links.map((e) => /* @__PURE__ */ H("li", { children: /* @__PURE__ */ H(yi, { link: e }) }, e.href))
+							children: e.links.map((e) => /* @__PURE__ */ H("li", { children: /* @__PURE__ */ H(Ti, { link: e }) }, e.href))
 						})]
 					}, t))
 				}),
@@ -2708,10 +2748,10 @@ function bi({ logo: e, groups: t, navigationLabel: n = "フッター", copyright
 	});
 }
 // src/components/Footer/Footer.ocean.stage.tsx
-var xi = typeof document > "u" ? L : z;
-function Si({ logo: e, description: t, groups: n, navigationLabel: r = "フッター", copyright: i, credit: a, mark: o, scene: s, scenePlacement: l = "top", effect: u, logoVisibility: d = "visible", linkHover: f = "bubble", className: p }) {
+var Di = typeof document > "u" ? L : z;
+function Oi({ logo: e, description: t, groups: n, navigationLabel: r = "フッター", copyright: i, credit: a, mark: o, scene: s, scenePlacement: l = "top", effect: u, logoVisibility: d = "visible", linkHover: f = "bubble", className: p }) {
 	let m = B(null), h = B(null), g = B(null), _ = B(null), v = l === "floor" && !!s, y = !!(s || u);
-	return xi(() => {
+	return Di(() => {
 		let e = m.current, t = h.current, n = g.current;
 		if (!e || !t || !n || typeof ResizeObserver > "u") return;
 		let r = () => {
@@ -2782,7 +2822,7 @@ function Si({ logo: e, description: t, groups: n, navigationLabel: r = "フッ�
 								children: e.title
 							}), /* @__PURE__ */ H("ul", {
 								className: "nf-footer__links",
-								children: e.links.map((e) => /* @__PURE__ */ H("li", { children: /* @__PURE__ */ H(wi, { link: e }) }, e.href))
+								children: e.links.map((e) => /* @__PURE__ */ H("li", { children: /* @__PURE__ */ H(Ai, { link: e }) }, e.href))
 							})]
 						}, t))
 					}),
@@ -2816,12 +2856,12 @@ function Si({ logo: e, description: t, groups: n, navigationLabel: r = "フッ�
 	});
 }
 // src/components/Footer/Footer.ocean.tsx
-var Ci = typeof document > "u" ? L : z;
-function wi({ link: e }) {
+var ki = typeof document > "u" ? L : z;
+function Ai({ link: e }) {
 	let { render: t, label: n, href: r } = e;
 	if (t) {
 		let e = t;
-		return P(e, {
+		return F(e, {
 			className: Q("nf-footer__link", e.props.className),
 			children: n
 		});
@@ -2832,13 +2872,13 @@ function wi({ link: e }) {
 		children: n
 	});
 }
-var Ti = "M0 72 C120 58 220 44 340 54 S560 86 700 68 S930 30 1060 46 C1110 54 1160 64 1200 70";
-function Ei(e) {
-	return e.layout === "stage" ? /* @__PURE__ */ H(Si, { ...e }) : /* @__PURE__ */ H(Di, { ...e });
+var ji = "M0 72 C120 58 220 44 340 54 S560 86 700 68 S930 30 1060 46 C1110 54 1160 64 1200 70";
+function Mi(e) {
+	return e.layout === "stage" ? /* @__PURE__ */ H(Oi, { ...e }) : /* @__PURE__ */ H(Ni, { ...e });
 }
-function Di({ logo: e, groups: t, navigationLabel: n = "フッター", copyright: r, credit: i, wordmark: a, ambient: o = "none", logoVisibility: s = "visible", linkHover: c = "underline", seabed: l = !1, className: u }) {
+function Ni({ logo: e, groups: t, navigationLabel: n = "フッター", copyright: r, credit: i, wordmark: a, ambient: o = "none", logoVisibility: s = "visible", linkHover: c = "underline", seabed: l = !1, className: u }) {
 	let d = B(null), [f, p] = V("");
-	Ci(() => {
+	ki(() => {
 		a === !0 && p(d.current?.textContent?.trim() ?? "");
 	}, [a, e]);
 	let m = a === !0 ? f : a === !1 ? null : a, h = (t ?? []).flatMap((e) => e.links).filter((e, t, n) => n.findIndex((t) => t.href === e.href) === t);
@@ -2857,10 +2897,10 @@ function Di({ logo: e, groups: t, navigationLabel: n = "フッター", copyright
 				focusable: "false",
 				children: [/* @__PURE__ */ H("path", {
 					className: "nf-footer-ocean__seabed-ground",
-					d: Ti + " V100 H0 Z"
+					d: ji + " V100 H0 Z"
 				}), /* @__PURE__ */ H("path", {
 					className: "nf-footer-ocean__seabed-line",
-					d: Ti
+					d: ji
 				})]
 			}),
 			/* @__PURE__ */ U("div", {
@@ -2876,7 +2916,7 @@ function Di({ logo: e, groups: t, navigationLabel: n = "フッター", copyright
 						"aria-label": n,
 						children: /* @__PURE__ */ H("ul", {
 							className: "nf-footer-ocean__links",
-							children: h.map((e) => /* @__PURE__ */ H("li", { children: /* @__PURE__ */ H(wi, { link: e }) }, e.href))
+							children: h.map((e) => /* @__PURE__ */ H("li", { children: /* @__PURE__ */ H(Ai, { link: e }) }, e.href))
 						})
 					}),
 					(r || i || o === "bubbles") && /* @__PURE__ */ U("div", {
@@ -2913,11 +2953,11 @@ function Di({ logo: e, groups: t, navigationLabel: n = "フッター", copyright
 		]
 	});
 }
-var Oi = ({ link: e }) => {
+var Pi = ({ link: e }) => {
 	let { render: t, label: n, href: r } = e;
 	if (t) {
 		let e = t;
-		return P(e, {
+		return F(e, {
 			className: Q("nf-footer__link", e.props.className),
 			children: n
 		});
@@ -2928,7 +2968,7 @@ var Oi = ({ link: e }) => {
 		children: n
 	});
 };
-function ki({ logo: e, groups: t, navigationLabel: n, copyright: r, className: i }) {
+function Fi({ logo: e, groups: t, navigationLabel: n, copyright: r, className: i }) {
 	let a = (t ?? []).flatMap((e) => e.links).slice(0, 3);
 	return /* @__PURE__ */ H("footer", {
 		className: Q("nf-footer", i),
@@ -2945,7 +2985,7 @@ function ki({ logo: e, groups: t, navigationLabel: n, copyright: r, className: i
 					"aria-label": n,
 					children: /* @__PURE__ */ H("ul", {
 						className: "nf-footer__row-links",
-						children: a.map((e) => /* @__PURE__ */ H("li", { children: /* @__PURE__ */ H(Oi, { link: e }) }, e.href))
+						children: a.map((e) => /* @__PURE__ */ H("li", { children: /* @__PURE__ */ H(Pi, { link: e }) }, e.href))
 					})
 				}),
 				r && /* @__PURE__ */ H("p", {
@@ -2957,11 +2997,11 @@ function ki({ logo: e, groups: t, navigationLabel: n, copyright: r, className: i
 	});
 }
 // src/components/Footer/Footer.tsx
-var Ai = typeof document > "u" ? L : z, ji = ({ link: e }) => {
+var Ii = typeof document > "u" ? L : z, Li = ({ link: e }) => {
 	let { render: t, label: n, href: r } = e;
 	if (t) {
 		let e = t;
-		return P(e, {
+		return F(e, {
 			className: Q("nf-footer__link", e.props.className),
 			children: n
 		});
@@ -2972,17 +3012,17 @@ var Ai = typeof document > "u" ? L : z, ji = ({ link: e }) => {
 		children: n
 	});
 };
-function Mi(e) {
+function Ri(e) {
 	let t = a("Footer", e.variant, "standard");
-	return H(t === "moss" ? bi : t === "ocean" ? Ei : Ni, { ...e });
+	return H(t === "moss" ? Ei : t === "ocean" ? Mi : zi, { ...e });
 }
-function Ni({ variant: e, logo: t, logoVisibility: n = "visible", description: r, groups: i, navigationLabel: o = "フッター", copyright: s, compactLayout: c = "columns", density: l = "default", wordmark: u, ambient: d = "none", className: f }) {
+function zi({ variant: e, logo: t, logoVisibility: n = "visible", description: r, groups: i, navigationLabel: o = "フッター", copyright: s, compactLayout: c = "columns", density: l = "default", wordmark: u, ambient: d = "none", className: f }) {
 	let p = a("Footer", e, "standard"), m = B(null), [h, g] = V("");
-	Ai(() => {
+	Ii(() => {
 		u === !0 && g(m.current?.textContent?.trim() ?? "");
 	}, [u, t]);
 	let _ = u === !0 ? h : u === !1 ? null : u;
-	return p === "mist" ? /* @__PURE__ */ H(ki, {
+	return p === "mist" ? /* @__PURE__ */ H(Fi, {
 		logo: t,
 		groups: i,
 		navigationLabel: o,
@@ -3020,7 +3060,7 @@ function Ni({ variant: e, logo: t, logoVisibility: n = "visible", description: r
 								children: e.title
 							}), /* @__PURE__ */ H("ul", {
 								className: "nf-footer__links",
-								children: e.links.map((e) => /* @__PURE__ */ H("li", { children: /* @__PURE__ */ H(ji, { link: e }) }, e.href))
+								children: e.links.map((e) => /* @__PURE__ */ H("li", { children: /* @__PURE__ */ H(Li, { link: e }) }, e.href))
 							})]
 						}, t))
 					}),
@@ -3048,7 +3088,7 @@ function Ni({ variant: e, logo: t, logoVisibility: n = "visible", description: r
 	});
 }
 // src/components/Hero/Hero.ocean.tsx
-function Pi({ title: e, lead: t, actions: n, eyebrow: r, background: i, effect: a, headingLevel: o = 1, id: s, diveHref: c, diveLabel: l = "潜る", className: u }) {
+function Bi({ title: e, lead: t, actions: n, eyebrow: r, background: i, effect: a, headingLevel: o = 1, id: s, diveHref: c, diveLabel: l = "潜る", className: u }) {
 	let d = o === 1 ? "h1" : "h2", f = B(null), p = B(null);
 	return z(() => {
 		let e = f.current, t = p.current;
@@ -3121,10 +3161,10 @@ function Pi({ title: e, lead: t, actions: n, eyebrow: r, background: i, effect: 
 	});
 }
 // src/components/Hero/Hero.tsx
-function Fi(e) {
-	return a("Hero", e.variant, "standard") === "ocean" ? /* @__PURE__ */ H(Pi, { ...e }) : /* @__PURE__ */ H(Ii, { ...e });
+function Vi(e) {
+	return a("Hero", e.variant, "standard") === "ocean" ? /* @__PURE__ */ H(Bi, { ...e }) : /* @__PURE__ */ H(Hi, { ...e });
 }
-function Ii({ variant: e, title: t, lead: n, actions: r, eyebrow: i, background: o, effect: s, media: c, headingLevel: l = 1, id: u, className: d }) {
+function Hi({ variant: e, title: t, lead: n, actions: r, eyebrow: i, background: o, effect: s, media: c, headingLevel: l = 1, id: u, className: d }) {
 	let f = a("Hero", e, "standard"), p = l === 1 ? "h1" : "h2", m = B(null), h = B(null);
 	return z(() => {
 		let e = m.current, t = h.current;
@@ -3194,7 +3234,7 @@ function Ii({ variant: e, title: t, lead: n, actions: r, eyebrow: i, background:
 	});
 }
 // src/components/Media/Media.tsx
-function Li({ src: e, alt: t = "", children: n, placeholder: r, ratio: i, fit: a = "cover", position: o, caption: s, captionPlacement: c = "below", captionPosition: l = "bottom-end", fill: u, label: d, decorative: f, rounded: p, bleed: m, loading: h = "lazy", className: g, style: _ }) {
+function Ui({ src: e, alt: t = "", children: n, placeholder: r, ratio: i, fit: a = "cover", position: o, caption: s, captionPlacement: c = "below", captionPosition: l = "bottom-end", fill: u, label: d, decorative: f, rounded: p, bleed: m, loading: h = "lazy", className: g, style: _ }) {
 	let v = i ?? (!e && !n ? "4 / 3" : void 0);
 	return /* @__PURE__ */ U(s ? "figure" : "div", {
 		className: Q("nf-media", m && "nf-bleed", g),
@@ -3232,7 +3272,7 @@ function Li({ src: e, alt: t = "", children: n, placeholder: r, ratio: i, fit: a
 	});
 }
 // src/components/SectionHeading/SectionHeading.tsx
-function Ri({ title: e, eyebrow: t, lead: n, actions: r, level: i = 2, id: a, className: o }) {
+function Wi({ title: e, eyebrow: t, lead: n, actions: r, level: i = 2, id: a, className: o }) {
 	let s = `h${i}`;
 	return /* @__PURE__ */ U("div", {
 		className: Q("nf-section-heading", o),
@@ -3261,7 +3301,7 @@ function Ri({ title: e, eyebrow: t, lead: n, actions: r, level: i = 2, id: a, cl
 	});
 }
 // src/components/Section/Section.tsx
-function zi({ id: e, number: t, spacing: n = "xl", gap: r, axis: i, rule: a = !0, children: o, className: s, ...c }) {
+function Gi({ id: e, number: t, spacing: n = "xl", gap: r, axis: i, rule: a = !0, children: o, className: s, ...c }) {
 	let l = `${e}-title`;
 	return /* @__PURE__ */ U("section", {
 		id: e,
@@ -3279,7 +3319,7 @@ function zi({ id: e, number: t, spacing: n = "xl", gap: r, axis: i, rule: a = !0
 					children: t
 				})
 			}),
-			/* @__PURE__ */ H(Ri, {
+			/* @__PURE__ */ H(Wi, {
 				...c,
 				id: l,
 				className: "nf-section__heading"
@@ -3293,7 +3333,7 @@ function zi({ id: e, number: t, spacing: n = "xl", gap: r, axis: i, rule: a = !0
 	});
 }
 // src/components/Stack/Stack.tsx
-function Bi({ gap: e = "group", axis: t, as: n = "div", children: r, className: i }) {
+function Ki({ gap: e = "group", axis: t, as: n = "div", children: r, className: i }) {
 	return /* @__PURE__ */ H(n, {
 		className: Q("nf-stack", i),
 		"data-gap": e,
@@ -3303,8 +3343,8 @@ function Bi({ gap: e = "group", axis: t, as: n = "div", children: r, className: 
 	});
 }
 // src/components/AnchorNav/useAnchorSpy.ts
-var Vi = 120;
-function Hi(e, { line: t = .25, before: n = "none", lastAtEnd: r = !0 } = {}) {
+var qi = 120;
+function Ji(e, { line: t = .25, before: n = "none", lastAtEnd: r = !0 } = {}) {
 	let [i, a] = V(), o = e.join("\n");
 	return L(() => {
 		let e = o ? o.split("\n") : [];
@@ -3329,7 +3369,7 @@ function Hi(e, { line: t = .25, before: n = "none", lastAtEnd: r = !0 } = {}) {
 			}
 		}
 		let c = 0, l = "onscrollend" in window, u = () => {
-			clearTimeout(c), c = window.setTimeout(i, Vi);
+			clearTimeout(c), c = window.setTimeout(i, qi);
 		}, d = l ? "scrollend" : "scroll", f = l ? i : u;
 		return i(), window.addEventListener(d, f, { passive: !0 }), window.addEventListener("resize", u), () => {
 			s?.disconnect(), clearTimeout(c), window.removeEventListener(d, f), window.removeEventListener("resize", u);
@@ -3342,9 +3382,9 @@ function Hi(e, { line: t = .25, before: n = "none", lastAtEnd: r = !0 } = {}) {
 	]), i;
 }
 // src/components/AnchorNav/AnchorNav.tsx
-var Ui = 1500, Wi = (e) => e.matches("h1, h2, h3, h4, h5, h6, [data-nf-landing-target]") ? e : e.querySelector("h1, h2, h3, h4, h5, h6, [data-nf-landing-target]") ?? e;
-function Gi({ items: e, label: t = "このページの目次", title: n, orientation: r = "auto", sticky: i = !0, line: a, onCurrentChange: o, className: s }) {
-	let c = B(null), l = B(null), u = Hi(e.map((e) => e.id), { line: a }), [d, f] = V(), p = d ?? u, m = B(o);
+var Yi = 1500, Xi = (e) => e.matches("h1, h2, h3, h4, h5, h6, [data-nf-landing-target]") ? e : e.querySelector("h1, h2, h3, h4, h5, h6, [data-nf-landing-target]") ?? e;
+function Zi({ items: e, label: t = "このページの目次", title: n, orientation: r = "auto", sticky: i = !0, line: a, onCurrentChange: o, className: s }) {
+	let c = B(null), l = B(null), u = Ji(e.map((e) => e.id), { line: a }), [d, f] = V(), p = d ?? u, m = B(o);
 	m.current = o, L(() => m.current?.(p), [p]), L(() => {
 		let e = l.current;
 		if (!e) return;
@@ -3378,13 +3418,13 @@ function Gi({ items: e, label: t = "このページの目次", title: n, orienta
 			top: p,
 			behavior: m ? "smooth" : "instant"
 		}), history.replaceState(history.state, "", `#${encodeURIComponent(t)}`);
-		let h = Wi(n);
+		let h = Xi(n);
 		if (h.hasAttribute("tabindex") || h.setAttribute("tabindex", "-1"), h.focus({ preventScroll: !0 }), jn(h), m) {
 			f(t);
 			let e = 0, n = () => {
 				clearTimeout(e), window.removeEventListener("scrollend", n), f(void 0);
 			};
-			window.addEventListener("scrollend", n, { once: !0 }), e = window.setTimeout(n, Ui);
+			window.addEventListener("scrollend", n, { once: !0 }), e = window.setTimeout(n, Yi);
 		}
 	};
 	return /* @__PURE__ */ U("nav", {
@@ -3414,8 +3454,8 @@ function Gi({ items: e, label: t = "このページの目次", title: n, orienta
 	});
 }
 // src/components/Reveal/Reveal.tsx
-var Ki = typeof document > "u" ? L : z;
-function qi(e) {
+var Qi = typeof document > "u" ? L : z;
+function $i(e) {
 	let t = [...e.classList.contains("nf-reveal") ? [e] : [], ...e.querySelectorAll(".nf-reveal")], n = (e) => {
 		e.dataset.shown = "", r.unobserve(e);
 	}, r = new IntersectionObserver((e) => e.forEach((e) => e.isIntersecting && n(e.target)), { rootMargin: "0px 0px 10% 0px" });
@@ -3431,18 +3471,18 @@ function qi(e) {
 		r.disconnect(), cancelAnimationFrame(i), window.removeEventListener("scroll", o), window.removeEventListener("hashchange", a);
 	};
 }
-function Ji() {
+function ea() {
 	let e = B(null);
-	return Ki(() => {
+	return Qi(() => {
 		let t = e.current;
 		if (t) {
-			if (typeof IntersectionObserver < "u") return qi(t);
+			if (typeof IntersectionObserver < "u") return $i(t);
 			[t, ...t.querySelectorAll(".nf-reveal")].forEach((e) => e.dataset.shown = "");
 		}
 	}, []), e;
 }
-function Yi({ as: e, className: t, stagger: n, style: r, ...i }) {
-	let a = Ji();
+function ta({ as: e, className: t, stagger: n, style: r, ...i }) {
+	let a = ea();
 	return /* @__PURE__ */ H(e ?? "div", {
 		ref: a,
 		className: Q("nf-reveal", t),
@@ -3454,7 +3494,7 @@ function Yi({ as: e, className: t, stagger: n, style: r, ...i }) {
 	});
 }
 // src/components/Utakata/Utakata.tsx
-function Xi(e) {
+function na(e) {
 	let t = e.split(/\s+/).filter(Boolean);
 	if (t.length > 1 || typeof Intl > "u" || !("Segmenter" in Intl)) return {
 		words: t,
@@ -3467,12 +3507,12 @@ function Xi(e) {
 		spaced: !1
 	};
 }
-var Zi = .4, Qi = .06, $i = "(width >= 768px)", ea = 2, ta = (e) => Math.min(1, Math.max(0, e)), na = (e, t, n) => {
-	let r = ta((n - e) / (t - e));
+var ra = .4, ia = .06, aa = "(width >= 768px)", oa = 2, sa = (e) => Math.min(1, Math.max(0, e)), ca = (e, t, n) => {
+	let r = sa((n - e) / (t - e));
 	return r * r * (3 - 2 * r);
 };
-function ra({ text: e, as: t, drive: n = "scroll", fit: r = "none", blur: i, drift: a, appear: o = [.05, .35], vanish: s = [.68, .95], stagger: c = .08, tide: u = !1, tideDuration: f, flow: p = !1, flowSpeed: m = .8, className: h, style: g }) {
-	let _ = t ?? "p", v = B(null), y = "nf-utakata-" + R().replace(/[^\w-]/g, ""), { words: b, spaced: x } = Xi(e), [S, C] = o, [w, T] = s || [2, 3];
+function la({ text: e, as: t, drive: n = "scroll", fit: r = "none", blur: i, drift: a, appear: o = [.05, .35], vanish: s = [.68, .95], stagger: c = .08, tide: u = !1, tideDuration: f, flow: p = !1, flowSpeed: m = .8, className: h, style: g }) {
+	let _ = t ?? "p", v = B(null), y = "nf-utakata-" + R().replace(/[^\w-]/g, ""), { words: b, spaced: x } = na(e), [S, C] = o, [w, T] = s || [2, 3];
 	L(() => {
 		let e = v.current;
 		if (!e || n !== "scroll") return;
@@ -3483,12 +3523,12 @@ function ra({ text: e, as: t, drive: n = "scroll", fit: r = "none", blur: i, dri
 			if (o = 0, r.matches || l() || e.closest("[data-motion=\"paused\"]")) return s();
 			let n = e.getBoundingClientRect(), u = window.innerHeight, d = e.clientWidth || 1, f = getComputedStyle(e), p = parseFloat(f.fontSize), m = (e, t) => parseFloat(f.getPropertyValue(e)) || t, h = p * (i ?? m("--nf-utakata-blur", .18)), g = p * (a ?? m("--nf-utakata-drift", .25)), _ = 0;
 			for (let e of t) {
-				let t = n.top + e.offsetTop + e.offsetHeight / 2, r = (e.offsetLeft + e.offsetWidth / 2) / d, i = (u - t) / u + (.5 - r) * c, a = na(S, C, i), o = na(w, T, i), s = a * (1 - o), l = (1 - s) * h;
+				let t = n.top + e.offsetTop + e.offsetHeight / 2, r = (e.offsetLeft + e.offsetWidth / 2) / d, i = (u - t) / u + (.5 - r) * c, a = ca(S, C, i), o = ca(w, T, i), s = a * (1 - o), l = (1 - s) * h;
 				_ = Math.max(_, l);
 				let f = (1 - a) * g - o * g;
-				e.style.filter = l > Zi ? `blur(${l.toFixed(2)}px)` : "", e.style.opacity = String(na(0, .55, s)), e.style.transform = `translateY(${f.toFixed(2)}px)`;
+				e.style.filter = l > ra ? `blur(${l.toFixed(2)}px)` : "", e.style.opacity = String(ca(0, .55, s)), e.style.transform = `translateY(${f.toFixed(2)}px)`;
 			}
-			e.style.filter = _ > Zi ? `url(#${y})` : "";
+			e.style.filter = _ > ra ? `url(#${y})` : "";
 		}, f = () => {
 			o ||= requestAnimationFrame(u);
 		};
@@ -3520,14 +3560,14 @@ function ra({ text: e, as: t, drive: n = "scroll", fit: r = "none", blur: i, dri
 		u,
 		p
 	]);
-	let [E, ee] = V(ea);
+	let [E, D] = V(oa);
 	L(() => {
 		let e = v.current;
 		if (!e || n !== "rise" || !p) return;
 		let t = 0, r = () => {
 			t = 0;
 			let n = e.querySelector(".nf-utakata__copy"), r = parseFloat(getComputedStyle(e).fontSize);
-			n && n.offsetWidth > 0 && r > 0 && (ee(Math.max(ea, Math.ceil(e.clientWidth / n.offsetWidth) + 1)), e.style.setProperty("--_flow-duration", `${(n.offsetWidth / r / Math.max(m, .05)).toFixed(2)}s`));
+			n && n.offsetWidth > 0 && r > 0 && (D(Math.max(oa, Math.ceil(e.clientWidth / n.offsetWidth) + 1)), e.style.setProperty("--_flow-duration", `${(n.offsetWidth / r / Math.max(m, .05)).toFixed(2)}s`));
 		}, i = () => {
 			t ||= requestAnimationFrame(r);
 		};
@@ -3546,11 +3586,11 @@ function ra({ text: e, as: t, drive: n = "scroll", fit: r = "none", blur: i, dri
 	]), L(() => {
 		let e = v.current, t = e?.querySelector(".nf-utakata__words");
 		if (!e || !t || r !== "width" || n === "rise" && p) return;
-		let i = window.matchMedia($i), a = 0, o = () => {
+		let i = window.matchMedia(aa), a = 0, o = () => {
 			if (a = 0, !i.matches) return e.style.removeProperty("--nf-utakata-fit-size");
 			let n = getComputedStyle(e), r = e.clientWidth - (parseFloat(n.paddingInlineStart) || 0) - (parseFloat(n.paddingInlineEnd) || 0), o = parseFloat(getComputedStyle(t).fontSize), s = t.getBoundingClientRect().width;
-			if (!(r > 0 && o > 0 && s > o * Qi)) return;
-			let c = o * r / (s - o * Qi);
+			if (!(r > 0 && o > 0 && s > o * ia)) return;
+			let c = o * r / (s - o * ia);
 			Math.abs(c - o) > .25 && e.style.setProperty("--nf-utakata-fit-size", `${c.toFixed(2)}px`);
 		}, s = () => {
 			a ||= requestAnimationFrame(o);
@@ -3568,13 +3608,13 @@ function ra({ text: e, as: t, drive: n = "scroll", fit: r = "none", blur: i, dri
 		n,
 		p
 	]);
-	let D = n === "rise", O = D && p, k = Math.max(b.length - 1, 1), te = b.map((e, t) => /* @__PURE__ */ H("span", {
+	let O = n === "rise", k = O && p, A = Math.max(b.length - 1, 1), ee = b.map((e, t) => /* @__PURE__ */ H("span", {
 		className: "nf-utakata__word",
-		style: D ? { "--_t": b.length > 1 ? t / k : 0 } : void 0,
+		style: O ? { "--_t": b.length > 1 ? t / A : 0 } : void 0,
 		children: e
-	}, t)), A = D ? {
+	}, t)), j = O ? {
 		"--_goo": `url(#${y})`,
-		...O && { "--_flow-copies": E },
+		...k && { "--_flow-copies": E },
 		...u && f !== void 0 && { "--_tide-cycle": `${f}s` },
 		...i !== void 0 && { "--_blur": `${i}em` },
 		...a !== void 0 && { "--_drift": `${a}em` },
@@ -3583,12 +3623,12 @@ function ra({ text: e, as: t, drive: n = "scroll", fit: r = "none", blur: i, dri
 	return /* @__PURE__ */ U(_, {
 		ref: v,
 		className: Q("nf-utakata", h),
-		style: A,
+		style: j,
 		"data-drive": n,
-		"data-tide": D && u ? "" : void 0,
-		"data-flow": O ? "" : void 0,
-		"data-fit": r === "none" || O ? void 0 : r,
-		...D && { "data-nf-rise-target": "" },
+		"data-tide": O && u ? "" : void 0,
+		"data-flow": k ? "" : void 0,
+		"data-fit": r === "none" || k ? void 0 : r,
+		...O && { "data-nf-rise-target": "" },
 		children: [
 			/* @__PURE__ */ H("span", {
 				className: "nf-utakata__text",
@@ -3598,10 +3638,10 @@ function ra({ text: e, as: t, drive: n = "scroll", fit: r = "none", blur: i, dri
 				className: "nf-utakata__words",
 				"data-split": x ? "space" : "word",
 				"aria-hidden": "true",
-				children: O ? Array.from({ length: E }, (e, t) => /* @__PURE__ */ H("span", {
+				children: k ? Array.from({ length: E }, (e, t) => /* @__PURE__ */ H("span", {
 					className: "nf-utakata__copy",
-					children: te
-				}, t)) : te
+					children: ee
+				}, t)) : ee
 			}),
 			/* @__PURE__ */ H("svg", {
 				className: "nf-utakata__defs",
@@ -3626,18 +3666,18 @@ function ra({ text: e, as: t, drive: n = "scroll", fit: r = "none", blur: i, dri
 	});
 }
 // src/components/Kasumi/Kasumi.tsx
-var ia = typeof document > "u" ? L : z, aa = 2 / 3, oa = 150;
-function sa(e) {
+var ua = typeof document > "u" ? L : z, da = 2 / 3, fa = 150;
+function pa(e) {
 	let t = e.trim();
 	return t.endsWith("ms") ? parseFloat(t) : t.endsWith("s") ? parseFloat(t) * 1e3 : NaN;
 }
-var ca = "[data-kasumi-plain]";
-function la({ className: e, children: t, ...n }) {
+var ma = "[data-kasumi-plain]";
+function ha({ className: e, children: t, ...n }) {
 	let r = B(null);
-	return ia(() => {
+	return ua(() => {
 		let e = r.current;
 		if (!e) return;
-		let t = [...e.querySelectorAll(".nf-kasumi__layer")], n = (e) => e.querySelector(":scope > .nf-kasumi__column") ?? e, i = (e) => [...n(e).children].filter((e) => e instanceof HTMLElement && !e.matches(ca)), a = /* @__PURE__ */ new Set();
+		let t = [...e.querySelectorAll(".nf-kasumi__layer")], n = (e) => e.querySelector(":scope > .nf-kasumi__column") ?? e, i = (e) => [...n(e).children].filter((e) => e instanceof HTMLElement && !e.matches(ma)), a = /* @__PURE__ */ new Set();
 		t.forEach((e) => e.dataset.clear === void 0 && i(e).forEach((e) => e.dataset.clear === void 0 && a.add(e)));
 		let o = (e) => {
 			e.dataset.clear = "", e.style.removeProperty("--_mist"), a.delete(e);
@@ -3647,17 +3687,17 @@ function la({ className: e, children: t, ...n }) {
 			let t = n(e).getBoundingClientRect();
 			t.top < window.innerHeight && t.bottom > 0 && s(e);
 		}), l = () => {
-			let e = window.innerHeight, t = e * aa;
+			let e = window.innerHeight, t = e * da;
 			a.forEach((n) => {
 				let r = n.getBoundingClientRect().top;
 				r <= t ? o(n) : n.style.setProperty("--_mist", r >= e ? "1" : ((r - t) / (e - t)).toFixed(3));
 			});
 		}, u = 0, d = 0, f = () => {
 			u = 0, l(), window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && c();
-		}, p = sa(getComputedStyle(e).getPropertyValue("--nf-motion-settle-duration")), m = p > 0 ? p * 4 : oa, h = !1, g = () => {
+		}, p = pa(getComputedStyle(e).getPropertyValue("--nf-motion-settle-duration")), m = p > 0 ? p * 4 : fa, h = !1, g = () => {
 			h = !1, c();
 		}, _ = () => {
-			u ||= requestAnimationFrame(f), clearTimeout(d), d = window.setTimeout(g, h ? oa : m);
+			u ||= requestAnimationFrame(f), clearTimeout(d), d = window.setTimeout(g, h ? fa : m);
 		}, v = () => {
 			h && (h = !1, clearTimeout(d), c());
 		}, y = () => {
@@ -3674,14 +3714,14 @@ function la({ className: e, children: t, ...n }) {
 		return f(), e.dataset.ready = "", window.addEventListener("scroll", _, { passive: !0 }), window.addEventListener("resize", _, { passive: !0 }), window.addEventListener("scrollend", v), window.addEventListener("hashchange", y), document.addEventListener("click", b), e.addEventListener("focusin", x), location.hash && y(), () => {
 			cancelAnimationFrame(u), clearTimeout(d), window.removeEventListener("scroll", _), window.removeEventListener("resize", _), window.removeEventListener("scrollend", v), window.removeEventListener("hashchange", y), document.removeEventListener("click", b), e.removeEventListener("focusin", x), delete e.dataset.ready;
 		};
-	}, [M.count(t)]), /* @__PURE__ */ H("div", {
+	}, [N.count(t)]), /* @__PURE__ */ H("div", {
 		ref: r,
 		className: Q("nf-kasumi", e),
 		...n,
 		children: t
 	});
 }
-function ua({ as: e, ground: t, width: n = "text", size: r = "screen", className: i, children: a, ...o }) {
+function ga({ as: e, ground: t, width: n = "text", size: r = "screen", className: i, children: a, ...o }) {
 	return /* @__PURE__ */ H(e ?? "div", {
 		className: Q("nf-kasumi__layer", i),
 		"data-ground": t,
@@ -3695,7 +3735,7 @@ function ua({ as: e, ground: t, width: n = "text", size: r = "screen", className
 	});
 }
 // src/components/ToggleButton/ToggleButton.tsx
-function da({ size: e, className: t, ...n }) {
+function _a({ size: e, className: t, ...n }) {
 	let r = a("Button", e, "m");
 	return /* @__PURE__ */ H(be, {
 		...n,
@@ -3704,15 +3744,15 @@ function da({ size: e, className: t, ...n }) {
 		"data-size": r
 	});
 }
-function fa({ className: e, ...t }) {
+function va({ className: e, ...t }) {
 	return /* @__PURE__ */ H(xe, {
 		...t,
 		className: Q("nf-toggle-button-group", e)
 	});
 }
 // src/components/Card/Card.tsx
-function pa({ variant: e, title: t, href: n, linkRender: r, media: i, meta: o, children: s, headingLevel: c = 3, className: l }) {
-	let u = a("Card", e, "standard"), d = `h${c}`, f = !!(n || r), p = f ? r ? P(r, {
+function ya({ variant: e, title: t, href: n, linkRender: r, media: i, meta: o, children: s, headingLevel: c = 3, className: l }) {
+	let u = a("Card", e, "standard"), d = `h${c}`, f = !!(n || r), p = f ? r ? F(r, {
 		className: "nf-card__link",
 		children: t
 	}) : /* @__PURE__ */ H("a", {
@@ -3747,8 +3787,8 @@ function pa({ variant: e, title: t, href: n, linkRender: r, media: i, meta: o, c
 	});
 }
 // src/components/Carousel/Carousel.tsx
-function ma({ variant: e, label: t, children: n, index: r, defaultIndex: i = 0, onIndexChange: o, prevLabel: s = "前のスライド", nextLabel: c = "次のスライド", className: l }) {
-	let u = a("Carousel", e, "standard"), d = M.toArray(n), f = d.length, [p, m] = V(i), h = Math.min(Math.max(r ?? p, 0), Math.max(f - 1, 0)), g = R(), _ = B(null), [v, y] = V(h);
+function ba({ variant: e, label: t, children: n, index: r, defaultIndex: i = 0, onIndexChange: o, prevLabel: s = "前のスライド", nextLabel: c = "次のスライド", className: l }) {
+	let u = a("Carousel", e, "standard"), d = N.toArray(n), f = d.length, [p, m] = V(i), h = Math.min(Math.max(r ?? p, 0), Math.max(f - 1, 0)), g = R(), _ = B(null), [v, y] = V(h);
 	L(() => {
 		let e = _.current;
 		if (!e || v === h) return;
@@ -3819,24 +3859,24 @@ function ma({ variant: e, label: t, children: n, index: r, defaultIndex: i = 0, 
 	});
 }
 // src/components/AppHeader/AppHeader.tsx
-var ha = [], ga = "--nf-app-header-height";
-function _a({ title: e, subtitle: t, headingLevel: n = 1, nav: r, navLabel: i = "メイン", tools: a, sticky: o, material: s, className: c }) {
+var xa = [], Sa = "--nf-app-header-height";
+function Ca({ title: e, subtitle: t, headingLevel: n = 1, nav: r, navLabel: i = "メイン", tools: a, sticky: o, material: s, className: c }) {
 	let l = `h${n}`, u = B(null);
 	return L(() => {
 		let e = u.current;
 		if (!o || !e) return;
 		let t = document.documentElement, n = {
 			el: e,
-			write: () => t.style.setProperty(ga, `${e.offsetHeight}px`)
+			write: () => t.style.setProperty(Sa, `${e.offsetHeight}px`)
 		};
-		ha.push(n);
-		let r = () => ha[0] === n && n.write();
+		xa.push(n);
+		let r = () => xa[0] === n && n.write();
 		r();
 		let i = new ResizeObserver(r);
 		return i.observe(e), () => {
 			i.disconnect();
-			let e = ha[0] === n;
-			ha.splice(ha.indexOf(n), 1), e && (ha.length ? ha[0].write() : t.style.removeProperty(ga));
+			let e = xa[0] === n;
+			xa.splice(xa.indexOf(n), 1), e && (xa.length ? xa[0].write() : t.style.removeProperty(Sa));
 		};
 	}, [o]), /* @__PURE__ */ H("header", {
 		ref: u,
@@ -3869,32 +3909,32 @@ function _a({ title: e, subtitle: t, headingLevel: n = 1, nav: r, navLabel: i = 
 		})
 	});
 }
-function va({ href: e, render: t, current: n, children: r }) {
+function wa({ href: e, render: t, current: n, children: r }) {
 	let i = {
 		className: "nf-app-header__link",
 		"aria-current": n === !0 ? "page" : n || void 0,
 		children: r
 	};
-	return t ? P(t, i) : /* @__PURE__ */ H("a", {
+	return t ? F(t, i) : /* @__PURE__ */ H("a", {
 		href: e,
 		...i
 	});
 }
 // src/components/AppShell/AppShell.tsx
-var ya = `(min-width: ${_.tablet})`, ba = "--nf-app-shell-bottom";
-function xa({ nav: e, header: t, status: n, children: r, mainId: i, skipTo: a, skipLabel: o = "本文へスキップ", mainAs: s = "main", height: c = "viewport", className: l }) {
+var Ta = `(min-width: ${_.tablet})`, Ea = "--nf-app-shell-bottom";
+function Da({ nav: e, header: t, status: n, children: r, mainId: i, skipTo: a, skipLabel: o = "本文へスキップ", mainAs: s = "main", height: c = "viewport", className: l }) {
 	let u = a ?? (i ? `#${i}` : void 0), d = B(null), f = B(null), p = s;
 	return L(() => {
 		if (c !== "viewport") return;
-		let e = document.documentElement, t = window.matchMedia(ya), n = () => {
+		let e = document.documentElement, t = window.matchMedia(Ta), n = () => {
 			let n = (t.matches ? f.current : d.current)?.firstElementChild;
-			e.style.setProperty(ba, `${n?.offsetHeight ?? 0}px`);
+			e.style.setProperty(Ea, `${n?.offsetHeight ?? 0}px`);
 		};
 		n();
 		let r = new ResizeObserver(n);
 		for (let e of [d.current?.firstElementChild, f.current?.firstElementChild]) e && r.observe(e);
 		return t.addEventListener("change", n), () => {
-			r.disconnect(), t.removeEventListener("change", n), e.style.removeProperty(ba);
+			r.disconnect(), t.removeEventListener("change", n), e.style.removeProperty(Ea);
 		};
 	}, [
 		c,
@@ -3932,7 +3972,7 @@ function xa({ nav: e, header: t, status: n, children: r, mainId: i, skipTo: a, s
 	});
 }
 // src/components/NavRail/NavRail.tsx
-function Sa({ items: e, className: t, "aria-label": n = "メイン" }) {
+function Oa({ items: e, className: t, "aria-label": n = "メイン" }) {
 	return /* @__PURE__ */ H("nav", {
 		className: Q("nf-nav-rail", t),
 		"aria-label": n,
@@ -3965,7 +4005,7 @@ function Sa({ items: e, className: t, "aria-label": n = "メイン" }) {
 				};
 				return /* @__PURE__ */ H("li", {
 					className: "nf-nav-rail__item",
-					children: e.render ? P(e.render, t) : /* @__PURE__ */ H("a", {
+					children: e.render ? F(e.render, t) : /* @__PURE__ */ H("a", {
 						href: e.href,
 						...t
 					})
@@ -3975,7 +4015,7 @@ function Sa({ items: e, className: t, "aria-label": n = "メイン" }) {
 	});
 }
 // src/components/StatusBar/StatusBar.tsx
-function Ca({ children: e, label: t = "状態", live: n, end: r, className: i }) {
+function ka({ children: e, label: t = "状態", live: n, end: r, className: i }) {
 	return /* @__PURE__ */ U("div", {
 		className: Q("nf-status-bar", i),
 		role: n ? "status" : void 0,
@@ -3989,7 +4029,7 @@ function Ca({ children: e, label: t = "状態", live: n, end: r, className: i })
 		})]
 	});
 }
-function wa({ label: e, children: t, tone: n, className: r }) {
+function Aa({ label: e, children: t, tone: n, className: r }) {
 	return /* @__PURE__ */ U("li", {
 		className: Q("nf-status-bar__item", r),
 		"data-tone": n,
@@ -4010,40 +4050,40 @@ function wa({ label: e, children: t, tone: n, className: r }) {
 	});
 }
 // src/components/_shared/storage.ts
-var Ta = /* @__PURE__ */ new Map(), Ea = /* @__PURE__ */ new Set(), Da = {
+var ja = /* @__PURE__ */ new Map(), Ma = /* @__PURE__ */ new Set(), Na = {
 	get(e) {
 		try {
 			return localStorage.getItem(e);
 		} catch {
-			return Ta.get(e) ?? null;
+			return ja.get(e) ?? null;
 		}
 	},
 	set(e, t) {
 		try {
 			t === null ? localStorage.removeItem(e) : localStorage.setItem(e, t);
 		} catch {
-			Ta.set(e, t);
+			ja.set(e, t);
 		}
-		Ea.forEach((e) => e());
+		Ma.forEach((e) => e());
 	},
 	subscribe(e) {
-		return Ea.add(e), window.addEventListener("storage", e), () => {
-			Ea.delete(e), window.removeEventListener("storage", e);
+		return Ma.add(e), window.addEventListener("storage", e), () => {
+			Ma.delete(e), window.removeEventListener("storage", e);
 		};
 	}
-}, Oa = (e) => e === "light" || e === "dark", ka = () => {
+}, Pa = (e) => e === "light" || e === "dark", Fa = () => {
 	let e = document.documentElement.getAttribute("data-mode");
-	return Oa(e) ? e : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+	return Pa(e) ? e : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 };
-function Aa({ storageKey: e = "nf-mode", legacyStorageKey: t, darkLabel: n = "ダーク", lightLabel: r = "ライト", onModeChange: i, variant: a = "secondary", className: o, ...s }) {
+function Ia({ storageKey: e = "nf-mode", legacyStorageKey: t, darkLabel: n = "ダーク", lightLabel: r = "ライト", onModeChange: i, variant: a = "secondary", className: o, ...s }) {
 	L(() => {
 		if (!t || t === e) return;
-		let n = Da.get(t);
-		Oa(n) && !Oa(Da.get(e)) && Da.set(e, n), n !== null && Da.set(t, null);
+		let n = Na.get(t);
+		Pa(n) && !Pa(Na.get(e)) && Na.set(e, n), n !== null && Na.set(t, null);
 	}, [e, t]);
 	let c = () => {
-		let t = ka() === "dark" ? "light" : "dark";
-		document.documentElement.setAttribute("data-mode", t), Da.set(e, t), i?.(t);
+		let t = Fa() === "dark" ? "light" : "dark";
+		document.documentElement.setAttribute("data-mode", t), Na.set(e, t), i?.(t);
 	};
 	return /* @__PURE__ */ U(zn, {
 		...s,
@@ -4066,8 +4106,8 @@ function Aa({ storageKey: e = "nf-mode", legacyStorageKey: t, darkLabel: n = "�
 	});
 }
 // src/components/MotionPreference/MotionPreference.tsx
-var ja = "nf-motion", Ma = F(ja);
-function Na({ storageKey: t = ja, children: n }) {
+var La = "nf-motion", Ra = I(La);
+function za({ storageKey: t = La, children: n }) {
 	return L(() => {
 		let n = () => {
 			let n = null;
@@ -4083,24 +4123,24 @@ function Na({ storageKey: t = ja, children: n }) {
 		return window.addEventListener("storage", r), window.addEventListener("pageshow", a), () => {
 			window.removeEventListener("storage", r), window.removeEventListener("pageshow", a);
 		};
-	}, [t]), /* @__PURE__ */ H(Ma.Provider, {
+	}, [t]), /* @__PURE__ */ H(Ra.Provider, {
 		value: t,
 		children: n
 	});
 }
-function Pa() {
+function Ba() {
 	return ae(d, l, () => !1);
 }
-function Fa(e) {
-	let t = re(Ma), n = e ?? t;
+function Va(e) {
+	let t = re(Ra), n = e ?? t;
 	return {
-		paused: Pa(),
+		paused: Ba(),
 		setPaused: (e) => i(e, n),
 		toggle: () => i(!l(), n)
 	};
 }
-function Ia({ storageKey: e, pauseLabel: t = "動きを止める", playLabel: n = "動かす", onPausedChange: r, variant: a = "secondary", className: o, ...s }) {
-	let c = re(Ma), u = e ?? c, d = () => {
+function Ha({ storageKey: e, pauseLabel: t = "動きを止める", playLabel: n = "動かす", onPausedChange: r, variant: a = "secondary", className: o, ...s }) {
+	let c = re(Ra), u = e ?? c, d = () => {
 		let e = !l();
 		i(e, u), r?.(e);
 	};
@@ -4119,7 +4159,7 @@ function Ia({ storageKey: e, pauseLabel: t = "動きを止める", playLabel: n 
 	});
 }
 // src/components/EmptyState/EmptyState.tsx
-function La({ size: e = "inline", tone: t = "neutral", children: n, description: r, action: i, onRetry: a, retryLabel: o = "再読み込み", live: s = "off", className: c }) {
+function Ua({ size: e = "inline", tone: t = "neutral", children: n, description: r, action: i, onRetry: a, retryLabel: o = "再読み込み", live: s = "off", className: c }) {
 	let l = t === "error", u = a ? /* @__PURE__ */ U(zn, {
 		variant: "secondary",
 		size: "s",
@@ -4151,9 +4191,9 @@ function La({ size: e = "inline", tone: t = "neutral", children: n, description:
 	});
 }
 // src/components/Panel/Panel.tsx
-var Ra = (e) => M.toArray(e).length === 0;
-function za({ title: e, headingLevel: t = 2, meta: n, actions: r, emphasis: i = "default", empty: a, emptyLayout: o = "inline", footer: s, children: c, id: l, className: u }) {
-	let d = R(), f = `h${t}`, p = a !== void 0 && Ra(c), m = p && o === "inline", h = typeof a != "string" && typeof a != "number";
+var Wa = (e) => N.toArray(e).length === 0;
+function Ga({ title: e, headingLevel: t = 2, meta: n, actions: r, emphasis: i = "default", empty: a, emptyLayout: o = "inline", footer: s, children: c, id: l, className: u }) {
+	let d = R(), f = `h${t}`, p = a !== void 0 && Wa(c), m = p && o === "inline", h = typeof a != "string" && typeof a != "number";
 	return /* @__PURE__ */ U("section", {
 		id: l,
 		className: Q("nf-panel", u),
@@ -4173,7 +4213,7 @@ function za({ title: e, headingLevel: t = 2, meta: n, actions: r, emphasis: i = 
 						className: "nf-panel__meta",
 						children: n
 					}),
-					m && H(h ? "div" : La, {
+					m && H(h ? "div" : Ua, {
 						className: "nf-panel__empty",
 						children: a
 					}),
@@ -4185,7 +4225,7 @@ function za({ title: e, headingLevel: t = 2, meta: n, actions: r, emphasis: i = 
 			}),
 			!m && /* @__PURE__ */ H("div", {
 				className: "nf-panel__body",
-				children: p ? h ? a : /* @__PURE__ */ H(La, {
+				children: p ? h ? a : /* @__PURE__ */ H(Ua, {
 					size: "block",
 					children: a
 				}) : c
@@ -4198,7 +4238,7 @@ function za({ title: e, headingLevel: t = 2, meta: n, actions: r, emphasis: i = 
 	});
 }
 // src/components/DashboardGrid/DashboardGrid.tsx
-var Ba = () => () => {}, Va = (e) => {
+var Ka = () => () => {}, qa = (e) => {
 	if (!e) return null;
 	try {
 		let t = JSON.parse(e);
@@ -4206,40 +4246,40 @@ var Ba = () => () => {}, Va = (e) => {
 	} catch {
 		return null;
 	}
-}, Ha = (e, t) => {
+}, Ja = (e, t) => {
 	if (!t) return e;
 	let n = new Map(e.map((e) => [e.id, e]));
 	return [...t.map((e) => n.get(e)).filter((e) => !!e), ...e.filter((e) => !t.includes(e.id))];
-}, Ua = typeof document > "u" ? L : z, Wa = 4;
-function Ga({ items: e, storageKey: t, reorderable: n = !0, editing: r, dense: i = !0, fillColumns: a = !1, handleLabel: o = (e) => `「${e}」を移動（矢印キー）`, resetLabel: s = "並び順を元に戻す", editingHint: c = "ドラッグ、矢印キー、または「前へ」「後ろへ」で移動", prevLabel: l = (e) => `「${e}」を前へ`, nextLabel: u = (e) => `「${e}」を後ろへ`, onOrderChange: d, className: f }) {
-	let p = r ?? !1, m = n && (r === void 0 || p), [h, g] = V(null), _ = ae(t ? Da.subscribe : Ba, () => t ? Da.get(t) : h, () => null), v = ie(() => Ha(e, Va(_)), [e, _]), y = v.map((e) => e.id), b = y.some((t, n) => t !== e[n]?.id), x = (e) => t ? Da.set(t, e) : g(e), [S, C] = V(""), w = B(/* @__PURE__ */ new Map()), [T, E] = V(null);
+}, Ya = typeof document > "u" ? L : z, Xa = 4;
+function Za({ items: e, storageKey: t, reorderable: n = !0, editing: r, dense: i = !0, fillColumns: a = !1, handleLabel: o = (e) => `「${e}」を移動（矢印キー）`, resetLabel: s = "並び順を元に戻す", editingHint: c = "ドラッグ、矢印キー、または「前へ」「後ろへ」で移動", prevLabel: l = (e) => `「${e}」を前へ`, nextLabel: u = (e) => `「${e}」を後ろへ`, onOrderChange: d, className: f }) {
+	let p = r ?? !1, m = n && (r === void 0 || p), [h, g] = V(null), _ = ae(t ? Na.subscribe : Ka, () => t ? Na.get(t) : h, () => null), v = ie(() => Ja(e, qa(_)), [e, _]), y = v.map((e) => e.id), b = y.some((t, n) => t !== e[n]?.id), x = (e) => t ? Na.set(t, e) : g(e), [S, C] = V(""), w = B(/* @__PURE__ */ new Map()), [T, E] = V(null);
 	L(() => {
 		T && w.current.get(T)?.focus();
 	}, [T, _]);
-	let ee = (e) => (t) => {
+	let D = (e) => (t) => {
 		t ? w.current.set(e, t) : w.current.delete(e);
-	}, D = (e, t, n = "handle") => {
+	}, O = (e, t, n = "handle") => {
 		if (e < 0 || t < 0 || t >= y.length || e === t) return;
 		let r = [...y], [i] = r.splice(e, 1);
 		r.splice(t, 0, i), x(JSON.stringify(r)), d?.(r);
 		let a = v[e].label;
 		C(`「${a}」を ${t + 1} 番目へ移動（全 ${y.length} 件）`), E(n === "handle" ? i : `${i}:${n}`);
-	}, [O, k] = V({}), [te, A] = V({}), [j, ne] = V({}), M = B(/* @__PURE__ */ new Map()), N = B(null), P = i && y.length > 0 && y.every((e) => O[e] !== void 0), F = P && a, re = I((e) => (t) => {
-		t ? M.current.set(e, t) : M.current.delete(e);
+	}, [k, A] = V({}), [ee, j] = V({}), [M, te] = V({}), N = B(/* @__PURE__ */ new Map()), P = B(null), F = i && y.length > 0 && y.every((e) => k[e] !== void 0), I = F && a, re = ne((e) => (t) => {
+		t ? N.current.set(e, t) : N.current.delete(e);
 	}, []);
-	Ua(() => {
-		if (!i || !N.current) return;
-		let e = N.current, t = (e, t) => Object.keys(e).length === Object.keys(t).length && Object.keys(e).every((n) => e[n] === t[n]), n = () => {
-			let n = parseFloat(getComputedStyle(e).columnGap) || 0, r = M.current.values().next().value, i = p && r ? Math.ceil(parseFloat(getComputedStyle(r).paddingTop) / Wa) : 0;
+	Ya(() => {
+		if (!i || !P.current) return;
+		let e = P.current, t = (e, t) => Object.keys(e).length === Object.keys(t).length && Object.keys(e).every((n) => e[n] === t[n]), n = () => {
+			let n = parseFloat(getComputedStyle(e).columnGap) || 0, r = N.current.values().next().value, i = p && r ? Math.ceil(parseFloat(getComputedStyle(r).paddingTop) / Xa) : 0;
 			e.dataset.measuring = "";
 			let o = e.style.gridAutoRows;
-			e.style.gridAutoRows = `${Wa}px`;
+			e.style.gridAutoRows = `${Xa}px`;
 			let s = {};
-			for (let [e, t] of M.current) s[e] = Math.ceil((t.getBoundingClientRect().height + n) / Wa);
+			for (let [e, t] of N.current) s[e] = Math.ceil((t.getBoundingClientRect().height + n) / Xa);
 			let c = {}, l = {};
-			if (p && M.current.size) {
+			if (p && N.current.size) {
 				let t = getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).map(parseFloat), r = e.getBoundingClientRect().left, a = [];
-				for (let [e, t] of M.current) {
+				for (let [e, t] of N.current) {
 					let n = t.parentElement;
 					n && (a.push([
 						n,
@@ -4247,16 +4287,16 @@ function Ga({ items: e, storageKey: t, reorderable: n = !0, editing: r, dense: i
 						n.style.getPropertyValue("--nf-dashboard-lane")
 					]), n.style.gridRowEnd = `span ${s[e]}`, n.style.removeProperty("--nf-dashboard-lane"), delete n.dataset.lane);
 				}
-				for (let [e, i] of M.current) {
+				for (let [e, i] of N.current) {
 					let a = (i.parentElement?.getBoundingClientRect().left ?? r) - r, o = 0;
 					for (let e = 0; o < t.length - 1 && e + t[o] / 2 < a; o++) e += t[o] + n;
 					l[e] = o + 1;
 				}
 				for (let [e, t, n] of a) e.style.gridRowEnd = t, n && (e.style.setProperty("--nf-dashboard-lane", n), e.dataset.lane = n);
 				for (let e of Object.keys(s)) s[e] += i;
-			} else if (a && M.current.size) {
+			} else if (a && N.current.size) {
 				let e = [];
-				for (let [t, n] of M.current) {
+				for (let [t, n] of N.current) {
 					let r = n.parentElement;
 					r && (e.push({
 						id: t,
@@ -4274,21 +4314,21 @@ function Ga({ items: e, storageKey: t, reorderable: n = !0, editing: r, dense: i
 						left: e.left,
 						right: e.right,
 						top: e.top,
-						bottom: e.top + s[t.id] * Wa
+						bottom: e.top + s[t.id] * Xa
 					});
 				}
 				for (let t of e) t.item.style.gridRowEnd = t.prev;
 				let t = Math.max(...e.map((e) => e.bottom));
 				for (let n of e) {
-					let r = e.filter((e) => e !== n && e.top >= n.bottom - 1 && e.left < n.right - 1 && e.right > n.left + 1), i = r.length ? Math.min(...r.map((e) => e.top)) : t, a = Math.max(0, Math.round((i - n.bottom) / Wa));
+					let r = e.filter((e) => e !== n && e.top >= n.bottom - 1 && e.left < n.right - 1 && e.right > n.left + 1), i = r.length ? Math.min(...r.map((e) => e.top)) : t, a = Math.max(0, Math.round((i - n.bottom) / Xa));
 					c[n.id] = a;
 				}
 			}
-			if (e.style.gridAutoRows = o, delete e.dataset.measuring, e.dataset.packed !== void 0 && !p) for (let [e, t] of M.current) {
+			if (e.style.gridAutoRows = o, delete e.dataset.measuring, e.dataset.packed !== void 0 && !p) for (let [e, t] of N.current) {
 				let n = t.parentElement;
 				n && (n.style.gridRowEnd = `span ${s[e] + (a ? c[e] ?? 0 : 0)}`, a && c[e] !== void 0 ? n.dataset.fill = "" : delete n.dataset.fill);
 			}
-			k((e) => t(e, s) ? e : s), A((e) => t(e, c) ? e : c), ne((e) => t(e, l) ? e : l);
+			A((e) => t(e, s) ? e : s), j((e) => t(e, c) ? e : c), te((e) => t(e, l) ? e : l);
 		};
 		n();
 		let r = !0;
@@ -4297,9 +4337,9 @@ function Ga({ items: e, storageKey: t, reorderable: n = !0, editing: r, dense: i
 		});
 		let o = new ResizeObserver(n);
 		o.observe(e);
-		for (let e of M.current.values()) o.observe(e, { box: "border-box" });
+		for (let e of N.current.values()) o.observe(e, { box: "border-box" });
 		let s = a ? new MutationObserver(n) : null;
-		for (let e of M.current.values()) s?.observe(e, {
+		for (let e of N.current.values()) s?.observe(e, {
 			subtree: !0,
 			childList: !0,
 			characterData: !0
@@ -4315,7 +4355,7 @@ function Ga({ items: e, storageKey: t, reorderable: n = !0, editing: r, dense: i
 	]);
 	let [R, z] = V(!1);
 	L(() => {
-		let e = N.current;
+		let e = P.current;
 		if (!e) return;
 		let t = () => z(getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length === 1);
 		t();
@@ -4344,22 +4384,22 @@ function Ga({ items: e, storageKey: t, reorderable: n = !0, editing: r, dense: i
 				})]
 			}),
 			/* @__PURE__ */ H("div", {
-				ref: N,
+				ref: P,
 				className: "nf-dashboard-grid__items",
-				"data-packed": P || void 0,
-				"data-fill-columns": F || void 0,
-				style: P ? { gridAutoRows: `${Wa}px` } : void 0,
+				"data-packed": F || void 0,
+				"data-fill-columns": I || void 0,
+				style: F ? { gridAutoRows: `${Xa}px` } : void 0,
 				children: v.map((e, t) => /* @__PURE__ */ H("div", {
 					className: "nf-dashboard-grid__item",
 					"data-span": e.span,
 					"data-dragging": W === e.id || void 0,
 					"data-over": G === e.id || void 0,
-					"data-fill": F && te[e.id] !== void 0 || void 0,
-					"data-lane": P && p && j[e.id] || void 0,
+					"data-fill": I && ee[e.id] !== void 0 || void 0,
+					"data-lane": F && p && M[e.id] || void 0,
 					style: {
 						"--nf-dashboard-span": e.span,
-						gridRowEnd: P ? `span ${O[e.id] + (F ? te[e.id] ?? 0 : 0)}` : void 0,
-						"--nf-dashboard-lane": P && p ? j[e.id] : void 0
+						gridRowEnd: F ? `span ${k[e.id] + (I ? ee[e.id] ?? 0 : 0)}` : void 0,
+						"--nf-dashboard-lane": F && p ? M[e.id] : void 0
 					},
 					draggable: n && oe === e.id,
 					onDragStart: (t) => {
@@ -4369,7 +4409,7 @@ function Ga({ items: e, storageKey: t, reorderable: n = !0, editing: r, dense: i
 						W && W !== e.id && (t.preventDefault(), t.dataTransfer.dropEffect = "move", G !== e.id && le(e.id));
 					},
 					onDrop: (e) => {
-						e.preventDefault(), W && D(y.indexOf(W), t), ue();
+						e.preventDefault(), W && O(y.indexOf(W), t), ue();
 					},
 					onDragEnd: ue,
 					children: /* @__PURE__ */ U("div", {
@@ -4379,19 +4419,19 @@ function Ga({ items: e, storageKey: t, reorderable: n = !0, editing: r, dense: i
 							className: "nf-dashboard-grid__bar",
 							children: [
 								p && /* @__PURE__ */ H(zn, {
-									ref: ee(`${e.id}:prev`),
+									ref: D(`${e.id}:prev`),
 									size: "s",
 									variant: "secondary",
 									className: "nf-dashboard-grid__step",
 									"aria-label": l(e.label),
 									disabled: t === 0,
 									focusableWhenDisabled: !0,
-									onClick: () => D(t, t - 1, "prev"),
+									onClick: () => O(t, t - 1, "prev"),
 									children: H(R ? kt : At, {})
 								}),
 								/* @__PURE__ */ H("button", {
 									type: "button",
-									ref: ee(e.id),
+									ref: D(e.id),
 									className: "nf-dashboard-grid__handle",
 									"aria-label": o(e.label),
 									title: "ドラッグ・矢印キーで並び替え",
@@ -4399,20 +4439,20 @@ function Ga({ items: e, storageKey: t, reorderable: n = !0, editing: r, dense: i
 									onPointerUp: () => se(null),
 									onBlur: () => E((t) => t === e.id ? null : t),
 									onKeyDown: (e) => {
-										let n = !!N.current && getComputedStyle(N.current).gridTemplateColumns.trim().split(/\s+/).length === 1, r = e.key === "ArrowLeft" || n && e.key === "ArrowUp", i = e.key === "ArrowRight" || n && e.key === "ArrowDown";
-										r ? (e.preventDefault(), D(t, t - 1)) : i ? (e.preventDefault(), D(t, t + 1)) : e.key === "Home" ? (e.preventDefault(), D(t, 0)) : e.key === "End" && (e.preventDefault(), D(t, y.length - 1));
+										let n = !!P.current && getComputedStyle(P.current).gridTemplateColumns.trim().split(/\s+/).length === 1, r = e.key === "ArrowLeft" || n && e.key === "ArrowUp", i = e.key === "ArrowRight" || n && e.key === "ArrowDown";
+										r ? (e.preventDefault(), O(t, t - 1)) : i ? (e.preventDefault(), O(t, t + 1)) : e.key === "Home" ? (e.preventDefault(), O(t, 0)) : e.key === "End" && (e.preventDefault(), O(t, y.length - 1));
 									},
 									children: /* @__PURE__ */ H(It, {})
 								}),
 								p && /* @__PURE__ */ H(zn, {
-									ref: ee(`${e.id}:next`),
+									ref: D(`${e.id}:next`),
 									size: "s",
 									variant: "secondary",
 									className: "nf-dashboard-grid__step",
 									"aria-label": u(e.label),
 									disabled: t === v.length - 1,
 									focusableWhenDisabled: !0,
-									onClick: () => D(t, t + 1, "next"),
+									onClick: () => O(t, t + 1, "next"),
 									children: H(R ? Ot : jt, {})
 								})
 							]
@@ -4429,7 +4469,7 @@ function Ga({ items: e, storageKey: t, reorderable: n = !0, editing: r, dense: i
 	});
 }
 // src/components/Pager/Pager.tsx
-function Ka({ labels: e, index: t, onIndexChange: n, order: r = "timeline", unit: i = "ページ", resetTo: a = 0, resetLabel: o, children: s, className: c }) {
+function Qa({ labels: e, index: t, onIndexChange: n, order: r = "timeline", unit: i = "ページ", resetTo: a = 0, resetLabel: o, children: s, className: c }) {
 	let l = R(), u = B(null);
 	if (e.length < 2) return s ? /* @__PURE__ */ H("div", {
 		className: Q("nf-pager", c),
@@ -4494,35 +4534,35 @@ function Ka({ labels: e, index: t, onIndexChange: n, order: r = "timeline", unit
 	});
 }
 // src/components/Badge/Badge.tsx
-var qa = (e) => typeof e == "string" || typeof e == "number" ? String(e) : void 0;
-function Ja({ tone: e = "neutral", variant: t = "soft", children: n, className: r }) {
+var $a = (e) => typeof e == "string" || typeof e == "number" ? String(e) : void 0;
+function eo({ tone: e = "neutral", variant: t = "soft", children: n, className: r }) {
 	return /* @__PURE__ */ H("span", {
 		className: Q("nf-badge", r),
 		"data-tone": e,
 		"data-variant": t,
 		children: /* @__PURE__ */ H("span", {
 			className: "nf-badge__text",
-			title: qa(n),
+			title: $a(n),
 			children: n
 		})
 	});
 }
-function Ya({ label: e, children: t, className: n }) {
+function to({ label: e, children: t, className: n }) {
 	return /* @__PURE__ */ U("span", {
 		className: Q("nf-tag", n),
 		children: [e && /* @__PURE__ */ H("span", {
 			className: "nf-tag__label",
-			title: qa(e),
+			title: $a(e),
 			children: e
 		}), /* @__PURE__ */ H("span", {
 			className: "nf-tag__value",
-			title: qa(t),
+			title: $a(t),
 			children: t
 		})]
 	});
 }
 // src/components/Table/Table.tsx
-function Xa({ caption: e, hideCaption: t, stickyHeader: n, maxHeight: r, zebra: i, fullWidth: a = !0, children: o, className: s }) {
+function no({ caption: e, hideCaption: t, stickyHeader: n, maxHeight: r, zebra: i, fullWidth: a = !0, children: o, className: s }) {
 	let c = B(null), [l, u] = V(!1), d = R();
 	return L(() => {
 		let e = c.current;
@@ -4552,7 +4592,7 @@ function Xa({ caption: e, hideCaption: t, stickyHeader: n, maxHeight: r, zebra: 
 	});
 }
 // src/components/_shared/useRovingGrid.ts
-function Za(e, t, n, r, i) {
+function ro(e, t, n, r, i) {
 	let [a, o] = V(null), s = B(/* @__PURE__ */ new Map()), c = a !== null && a < e && t(a) ? a : n, l = (n, r) => {
 		for (let i = n + r; i >= 0 && i < e; i += r) if (t(i)) return i;
 		return null;
@@ -4580,13 +4620,13 @@ function Za(e, t, n, r, i) {
 	}) };
 }
 // src/components/DateGrid/DateGrid.tsx
-var Qa = {
+var io = {
 	full: "できた",
 	part: "一部",
 	zero: "できなかった",
 	none: "記録なし",
 	future: "これからの日"
-}, $a = [
+}, ao = [
 	"日",
 	"月",
 	"火",
@@ -4595,13 +4635,13 @@ var Qa = {
 	"金",
 	"土"
 ];
-function eo({ year: e, month: t, values: n, caption: r, hideCaption: i, weekStart: a = 0, today: o, levelLabels: s, legend: c = !0, onPickDay: l, selectedDay: u, onFocusDay: d, dayLabel: f, className: p }) {
+function oo({ year: e, month: t, values: n, caption: r, hideCaption: i, weekStart: a = 0, today: o, levelLabels: s, legend: c = !0, onPickDay: l, selectedDay: u, onFocusDay: d, dayLabel: f, className: p }) {
 	let m = {
-		...Qa,
+		...io,
 		...s
 	}, h = (e, n) => f ? f(e, n) : `${t}月${e}日${e === o ? "（今日）" : ""} ${m[n]}`, g = new Date(e, t - 1, 1).getDay(), _ = new Date(e, t, 0).getDate(), v = (g - a + 7) % 7, y = [...Array(v).fill(null), ...Array.from({ length: _ }, (e, t) => t + 1)];
 	for (; y.length % 7;) y.push(null);
-	let b = Array.from({ length: y.length / 7 }, (e, t) => y.slice(t * 7, t * 7 + 7)), x = Array.from({ length: 7 }, (e, t) => $a[(t + a) % 7]), S = (e) => !!l && y[e] !== null && y[e] !== void 0 && n[y[e]] !== void 0, C = (e) => e === void 0 ? -1 : v + e - 1, w = [C(u), C(o)].find((e) => e >= 0 && S(e)) ?? y.findIndex((e, t) => S(t)), T = Za(y.length, S, w < 0 ? null : w, (e, t, n) => {
+	let b = Array.from({ length: y.length / 7 }, (e, t) => y.slice(t * 7, t * 7 + 7)), x = Array.from({ length: 7 }, (e, t) => ao[(t + a) % 7]), S = (e) => !!l && y[e] !== null && y[e] !== void 0 && n[y[e]] !== void 0, C = (e) => e === void 0 ? -1 : v + e - 1, w = [C(u), C(o)].find((e) => e >= 0 && S(e)) ?? y.findIndex((e, t) => S(t)), T = ro(y.length, S, w < 0 ? null : w, (e, t, n) => {
 		let r = t - t % 7;
 		switch (e) {
 			case "ArrowLeft": return n.step(-1);
@@ -4686,7 +4726,7 @@ function eo({ year: e, month: t, values: n, caption: r, hideCaption: i, weekStar
 	});
 }
 // src/components/Calendar/Calendar.tsx
-var to = {
+var so = {
 	previousMonth: "前の月",
 	nextMonth: "次の月",
 	today: "今日",
@@ -4698,109 +4738,109 @@ var to = {
 	rangeEnd: "終了日",
 	pickEnd: "終了日を選ぶ（Esc で取り消し）",
 	legend: "凡例"
-}, no = [
+}, co = [
 	"primary",
 	"error",
 	"neutral"
-], ro = (e) => String(e).padStart(2, "0"), io = (e) => `${e.getFullYear()}-${ro(e.getMonth() + 1)}-${ro(e.getDate())}`, ao = (e) => new Date(e.getFullYear(), e.getMonth(), e.getDate()), oo = (e, t) => new Date(e.getFullYear(), e.getMonth(), e.getDate() + t), so = (e, t) => new Date(e, t + 1, 0).getDate(), co = (e, t) => {
+], lo = (e) => String(e).padStart(2, "0"), uo = (e) => `${e.getFullYear()}-${lo(e.getMonth() + 1)}-${lo(e.getDate())}`, fo = (e) => new Date(e.getFullYear(), e.getMonth(), e.getDate()), po = (e, t) => new Date(e.getFullYear(), e.getMonth(), e.getDate() + t), mo = (e, t) => new Date(e, t + 1, 0).getDate(), ho = (e, t) => {
 	let n = e.getFullYear(), r = e.getMonth() + t;
-	return new Date(n, r, Math.min(e.getDate(), so(n, r)));
-}, lo = (e) => new Date(e.getFullYear(), e.getMonth(), 1), uo = (e, t) => e.getFullYear() === t.getFullYear() && e.getMonth() === t.getMonth(), $ = (e, t) => ao(e).getTime() - ao(t).getTime(), fo = (e, t, n) => t && $(e, t) < 0 ? ao(t) : n && $(e, n) > 0 ? ao(n) : e, po = (e, t) => t ? e === "single" ? t instanceof Date ? {
-	start: ao(t),
-	end: ao(t)
+	return new Date(n, r, Math.min(e.getDate(), mo(n, r)));
+}, go = (e) => new Date(e.getFullYear(), e.getMonth(), 1), _o = (e, t) => e.getFullYear() === t.getFullYear() && e.getMonth() === t.getMonth(), $ = (e, t) => fo(e).getTime() - fo(t).getTime(), vo = (e, t, n) => t && $(e, t) < 0 ? fo(t) : n && $(e, n) > 0 ? fo(n) : e, yo = (e, t) => t ? e === "single" ? t instanceof Date ? {
+	start: fo(t),
+	end: fo(t)
 } : null : t instanceof Date ? null : {
-	start: ao(t.start),
-	end: ao(t.end)
+	start: fo(t.start),
+	end: fo(t.end)
 } : null;
-function mo(e) {
+function bo(e) {
 	let { month: t, defaultMonth: n, onMonthChange: r, today: i, min: a, max: o, disabledDates: s, weekStart: c = 0, locale: l = "ja", events: u, eventDisplay: d = "dots", legend: f, todayButton: p = !0, header: m = !0, labels: h, dayLabel: g, onFocusDate: _, dayId: v, "aria-label": y, className: b } = e, x = e.mode ?? "single", S = {
-		...to,
+		...so,
 		...h
-	}, C = R(), [w] = V(() => /* @__PURE__ */ new Date()), T = ao(i ?? w), E = e.value !== void 0, [ee, D] = V(() => po(x, e.defaultValue)), O = E ? po(x, e.value) : ee, [k, te] = V(() => lo(fo(n ?? O?.start ?? T, a, o))), A = t ? lo(t) : k, j = (e) => {
-		let n = lo(e);
-		uo(n, A) || (t || te(n), r?.(n), M($(n, A) > 0 ? "next" : "previous"));
-	}, [ne, M] = V(null), [N, P] = V(null), [F, I] = V(null), [re, z] = V(null), ae = B(!1), oe = B(/* @__PURE__ */ new Map()), se = ie(() => Array.isArray(s) ? new Set(s.map(io)) : null, [s]), W = (e) => !!a && $(e, a) < 0 || !!o && $(e, o) > 0, ce = (e) => W(e) || (se ? se.has(io(e)) : typeof s == "function" && s(e)), G = A.getFullYear(), le = A.getMonth(), ue = so(G, le), de = (A.getDay() - c + 7) % 7, fe = Array.from({ length: 42 }, (e, t) => t >= de && t < de + ue ? new Date(G, le, t - de + 1) : null), pe = (e) => !!e && uo(e, A) && !W(e), me = fe.find((e) => e && !W(e)) ?? null, K = [
+	}, C = R(), [w] = V(() => /* @__PURE__ */ new Date()), T = fo(i ?? w), E = e.value !== void 0, [D, O] = V(() => yo(x, e.defaultValue)), k = E ? yo(x, e.value) : D, [A, ee] = V(() => go(vo(n ?? k?.start ?? T, a, o))), j = t ? go(t) : A, M = (e) => {
+		let n = go(e);
+		_o(n, j) || (t || ee(n), r?.(n), N($(n, j) > 0 ? "next" : "previous"));
+	}, [te, N] = V(null), [P, F] = V(null), [I, ne] = V(null), [re, z] = V(null), ae = B(!1), oe = B(/* @__PURE__ */ new Map()), se = ie(() => Array.isArray(s) ? new Set(s.map(uo)) : null, [s]), W = (e) => !!a && $(e, a) < 0 || !!o && $(e, o) > 0, ce = (e) => W(e) || (se ? se.has(uo(e)) : typeof s == "function" && s(e)), G = j.getFullYear(), le = j.getMonth(), ue = mo(G, le), de = (j.getDay() - c + 7) % 7, fe = Array.from({ length: 42 }, (e, t) => t >= de && t < de + ue ? new Date(G, le, t - de + 1) : null), pe = (e) => !!e && _o(e, j) && !W(e), me = fe.find((e) => e && !W(e)) ?? null, K = [
 		re,
-		N,
-		O?.start,
+		P,
+		k?.start,
 		T
 	].find(pe) ?? me;
 	L(() => {
-		ae.current && K && (ae.current = !1, oe.current.get(io(K))?.focus());
+		ae.current && K && (ae.current = !1, oe.current.get(uo(K))?.focus());
 	});
 	let he = (e) => {
-		let t = fo(e, a, o);
-		uo(t, A) || j(t), z(t), N && I(t), ae.current = !0;
+		let t = vo(e, a, o);
+		_o(t, j) || M(t), z(t), P && ne(t), ae.current = !0;
 	}, ge = (t) => {
 		if (ce(t)) return;
 		if (x === "single") {
-			E || D({
+			E || O({
 				start: t,
 				end: t
 			}), e.onValueChange?.(t);
 			return;
 		}
-		if (!N) {
-			P(t), I(t);
+		if (!P) {
+			F(t), ne(t);
 			return;
 		}
-		let n = $(N, t) <= 0 ? {
-			start: N,
+		let n = $(P, t) <= 0 ? {
+			start: P,
 			end: t
 		} : {
 			start: t,
-			end: N
+			end: P
 		};
-		P(null), I(null), E || D(n), e.onValueChange?.(n);
+		F(null), ne(null), E || O(n), e.onValueChange?.(n);
 	}, _e = (e, t) => {
-		let n = oo(t, -((t.getDay() - c + 7) % 7)), r = null;
+		let n = po(t, -((t.getDay() - c + 7) % 7)), r = null;
 		switch (e.key) {
 			case "ArrowLeft":
-				r = oo(t, -1);
+				r = po(t, -1);
 				break;
 			case "ArrowRight":
-				r = oo(t, 1);
+				r = po(t, 1);
 				break;
 			case "ArrowUp":
-				r = oo(t, -7);
+				r = po(t, -7);
 				break;
 			case "ArrowDown":
-				r = oo(t, 7);
+				r = po(t, 7);
 				break;
 			case "PageUp":
-				r = co(t, e.shiftKey ? -12 : -1);
+				r = ho(t, e.shiftKey ? -12 : -1);
 				break;
 			case "PageDown":
-				r = co(t, e.shiftKey ? 12 : 1);
+				r = ho(t, e.shiftKey ? 12 : 1);
 				break;
 			case "Home":
 				r = n;
 				break;
 			case "End":
-				r = oo(n, 6);
+				r = po(n, 6);
 				break;
 			case "Escape":
-				if (!N) return;
-				P(null), I(null), e.preventDefault(), e.stopPropagation();
+				if (!P) return;
+				F(null), ne(null), e.preventDefault(), e.stopPropagation();
 				return;
 			default: return;
 		}
 		e.preventDefault(), he(r);
-	}, q = N ? $(N, F ?? N) <= 0 ? {
-		start: N,
-		end: F ?? N
+	}, q = P ? $(P, I ?? P) <= 0 ? {
+		start: P,
+		end: I ?? P
 	} : {
-		start: F,
-		end: N
-	} : null, J = q ?? O, ve = new Intl.DateTimeFormat(l, {
+		start: I,
+		end: P
+	} : null, J = q ?? k, ve = new Intl.DateTimeFormat(l, {
 		year: "numeric",
 		month: "long"
-	}).format(A), ye = new Intl.DateTimeFormat(l, {
+	}).format(j), ye = new Intl.DateTimeFormat(l, {
 		year: "numeric",
 		month: "long",
 		day: "numeric",
 		weekday: "long"
-	}), be = new Intl.NumberFormat(l), xe = Array.from({ length: 7 }, (e, t) => new Date(2026, 10, 1 + (t + c) % 7)), Y = new Intl.DateTimeFormat(l, { weekday: "narrow" }), Se = new Intl.DateTimeFormat(l, { weekday: "long" }), X = co(A, -1), Ce = co(A, 1), we = !!a && $(new Date(G, le, 0), a) < 0, Te = !!o && $(new Date(G, le + 1, 1), o) > 0, Ee = W(T);
+	}), be = new Intl.NumberFormat(l), xe = Array.from({ length: 7 }, (e, t) => new Date(2026, 10, 1 + (t + c) % 7)), Y = new Intl.DateTimeFormat(l, { weekday: "narrow" }), Se = new Intl.DateTimeFormat(l, { weekday: "long" }), X = ho(j, -1), Ce = ho(j, 1), we = !!a && $(new Date(G, le, 0), a) < 0, Te = !!o && $(new Date(G, le + 1, 1), o) > 0, Ee = W(T);
 	return /* @__PURE__ */ U("div", {
 		className: Q("nf-calendar", b),
 		role: "group",
@@ -4828,7 +4868,7 @@ function mo(e) {
 							className: "nf-calendar__step",
 							"aria-label": S.previousMonth,
 							"aria-disabled": we || void 0,
-							onClick: () => !we && j(X),
+							onClick: () => !we && M(X),
 							children: /* @__PURE__ */ H(At, {})
 						}),
 						p && /* @__PURE__ */ H("button", {
@@ -4836,7 +4876,7 @@ function mo(e) {
 							className: "nf-calendar__today",
 							"aria-disabled": Ee || void 0,
 							onClick: () => {
-								Ee || (j(T), z(T));
+								Ee || (M(T), z(T));
 							},
 							children: S.today
 						}),
@@ -4845,7 +4885,7 @@ function mo(e) {
 							className: "nf-calendar__step",
 							"aria-label": S.nextMonth,
 							"aria-disabled": Te || void 0,
-							onClick: () => !Te && j(Ce),
+							onClick: () => !Te && M(Ce),
 							children: /* @__PURE__ */ H(jt, {})
 						})
 					]
@@ -4861,17 +4901,17 @@ function mo(e) {
 					abbr: Se.format(e),
 					children: Y.format(e)
 				}, e.getDay())) }) }), /* @__PURE__ */ H("tbody", {
-					"data-animate": ne ?? void 0,
+					"data-animate": te ?? void 0,
 					children: Array.from({ length: 6 }, (e, t) => /* @__PURE__ */ H("tr", { children: fe.slice(t * 7, t * 7 + 7).map((e, t) => {
 						if (!e) return /* @__PURE__ */ H("td", {}, t);
-						let n = io(e), r = $(e, T) === 0, i = ce(e), a = u?.[n] ?? [], o = !!J && $(e, J.start) >= 0 && $(e, J.end) <= 0, s = !!J && $(e, J.start) === 0, c = !!J && $(e, J.end) === 0, l = !q && o, p = x === "range" && J && $(J.start, J.end) !== 0 && o ? s ? "start" : c ? "end" : "middle" : void 0, m = !!N && $(e, N) === 0, h = {
+						let n = uo(e), r = $(e, T) === 0, i = ce(e), a = u?.[n] ?? [], o = !!J && $(e, J.start) >= 0 && $(e, J.end) <= 0, s = !!J && $(e, J.start) === 0, c = !!J && $(e, J.end) === 0, l = !q && o, p = x === "range" && J && $(J.start, J.end) !== 0 && o ? s ? "start" : c ? "end" : "middle" : void 0, m = !!P && $(e, P) === 0, h = {
 							today: r,
 							selected: l,
 							unavailable: i,
 							events: a
 						}, y = [ye.format(e)];
 						if (r && y.push(S.todayMark), x === "range" && l && s && y.push(S.rangeStart), x === "range" && l && c && !s && y.push(S.rangeEnd), m && y.push(S.rangeStart), a.length) {
-							let e = a.map((e) => e.label), t = f && a.every((e) => !!f[e.tone ?? "primary"]) ? no.filter((e) => f[e]).map((e) => ({
+							let e = a.map((e) => e.label), t = f && a.every((e) => !!f[e.tone ?? "primary"]) ? co.filter((e) => f[e]).map((e) => ({
 								name: f[e],
 								count: a.filter((t) => (t.tone ?? "primary") === e).length
 							})).filter((e) => e.count > 0) : [];
@@ -4897,15 +4937,15 @@ function mo(e) {
 								"aria-disabled": i || void 0,
 								"data-today": r || void 0,
 								"data-selected": l && (x === "single" || s || c) || m || void 0,
-								"data-preview": q && !m && F && $(e, F) === 0 || void 0,
+								"data-preview": q && !m && I && $(e, I) === 0 || void 0,
 								"data-out-of-range": W(e) || void 0,
 								onClick: () => {
 									z(e), ge(e);
 								},
 								onFocus: () => {
-									z(e), N && I(e), _?.(e);
+									z(e), P && ne(e), _?.(e);
 								},
-								onPointerEnter: () => N && !i && I(e),
+								onPointerEnter: () => P && !i && ne(e),
 								onKeyDown: (t) => _e(t, e),
 								children: /* @__PURE__ */ U("span", {
 									className: "nf-calendar__mark",
@@ -4933,12 +4973,12 @@ function mo(e) {
 							})
 						}, t);
 					}) }, t))
-				}, io(A))]
+				}, uo(j))]
 			}),
 			f && /* @__PURE__ */ H("ul", {
 				className: "nf-calendar__legend",
 				"aria-label": S.legend,
-				children: no.filter((e) => f[e]).map((e) => /* @__PURE__ */ U("li", { children: [/* @__PURE__ */ H("span", {
+				children: co.filter((e) => f[e]).map((e) => /* @__PURE__ */ U("li", { children: [/* @__PURE__ */ H("span", {
 					className: "nf-calendar__dot",
 					"data-tone": e,
 					"aria-hidden": "true"
@@ -4947,13 +4987,13 @@ function mo(e) {
 			x === "range" && /* @__PURE__ */ H("span", {
 				className: "nf-visually-hidden",
 				"aria-live": "polite",
-				children: N ? S.pickEnd : ""
+				children: P ? S.pickEnd : ""
 			})
 		]
 	});
 }
 // src/components/ActivityGrid/ActivityGrid.tsx
-var ho = [
+var xo = [
 	"日",
 	"月",
 	"火",
@@ -4961,13 +5001,13 @@ var ho = [
 	"木",
 	"金",
 	"土"
-], go = (e) => `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, "0")}-${String(e.getDate()).padStart(2, "0")}`, _o = (e) => {
+], So = (e) => `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, "0")}-${String(e.getDate()).padStart(2, "0")}`, Co = (e) => {
 	if (e instanceof Date) return new Date(e.getFullYear(), e.getMonth(), e.getDate());
 	let [t, n, r] = e.split("-").map(Number);
 	return new Date(t, n - 1, r);
 };
-function vo(e, t = 17, n = 0) {
-	let r = _o(e), i = new Date(r);
+function wo(e, t = 17, n = 0) {
+	let r = Co(e), i = new Date(r);
 	i.setDate(i.getDate() - (r.getDay() - n + 7) % 7 - (t - 1) * 7);
 	let a = [];
 	for (let e = new Date(i); e <= r; e.setDate(e.getDate() + 1)) a.push(new Date(e));
@@ -4977,8 +5017,8 @@ function vo(e, t = 17, n = 0) {
 		days: a
 	};
 }
-var yo = (e, t, n) => e <= 0 || t <= 0 ? 0 : Math.min(n, Math.max(1, Math.ceil(e / t * n - 1e-9)));
-function bo({ end: e, weeks: t = 17, weekStart: n = 0, values: r, levels: i = 4, max: a, toLevel: o = yo, caption: s, hideCaption: c, summary: l, today: u, monthLabels: d = !0, weekdayLabels: f = !1, legend: p = !0, legendLabels: m, formatValue: h = (e) => e === null ? m?.none ?? "記録なし" : String(e), onPick: g, selected: _, onFocusDay: v, scrollLabel: y, className: b }) {
+var To = (e, t, n) => e <= 0 || t <= 0 ? 0 : Math.min(n, Math.max(1, Math.ceil(e / t * n - 1e-9)));
+function Eo({ end: e, weeks: t = 17, weekStart: n = 0, values: r, levels: i = 4, max: a, toLevel: o = To, caption: s, hideCaption: c, summary: l, today: u, monthLabels: d = !0, weekdayLabels: f = !1, legend: p = !0, legendLabels: m, formatValue: h = (e) => e === null ? m?.none ?? "記録なし" : String(e), onPick: g, selected: _, onFocusDay: v, scrollLabel: y, className: b }) {
 	let x = B(null), [S, C] = V(!1);
 	L(() => {
 		let e = x.current;
@@ -4988,27 +5028,27 @@ function bo({ end: e, weeks: t = 17, weekStart: n = 0, values: r, levels: i = 4,
 		let n = new ResizeObserver(t);
 		return n.observe(e), e.firstElementChild && n.observe(e.firstElementChild), () => n.disconnect();
 	}, []);
-	let w = _o(e), T = u === void 0 ? void 0 : go(_o(u)), E = Math.max(1, a ?? Math.max(0, ...Object.values(r))), { first: ee } = vo(w, t, n), D = go(w), O = Array.from({ length: t * 7 }, (e, t) => {
-		let n = new Date(ee);
-		n.setDate(ee.getDate() + t);
-		let a = go(n), s = r[a], c = s === void 0 || a > D ? null : s;
+	let w = Co(e), T = u === void 0 ? void 0 : So(Co(u)), E = Math.max(1, a ?? Math.max(0, ...Object.values(r))), { first: D } = wo(w, t, n), O = So(w), k = Array.from({ length: t * 7 }, (e, t) => {
+		let n = new Date(D);
+		n.setDate(D.getDate() + t);
+		let a = So(n), s = r[a], c = s === void 0 || a > O ? null : s;
 		return {
 			key: a,
 			date: n,
 			value: c,
-			level: a > D ? "blank" : c === null ? T !== void 0 && a > T ? "future" : "none" : Math.max(0, Math.min(i, Math.round(o(c, E, i))))
+			level: a > O ? "blank" : c === null ? T !== void 0 && a > T ? "future" : "none" : Math.max(0, Math.min(i, Math.round(o(c, E, i))))
 		};
-	}), k = (e) => `${Math.round(e / Math.max(1, i) * 1e3) / 10}%`, te = (e) => `${e.date.getMonth() + 1}月${e.date.getDate()}日${e.key === T ? "（今日）" : ""} ${e.level === "future" ? "これからの日" : h(e.value, e.date)}`, A = Array.from({ length: t }, (e, t) => {
-		let n = O.slice(t * 7, t * 7 + 7).find((e) => e.date.getDate() === 1 && e.level !== "blank");
+	}), A = (e) => `${Math.round(e / Math.max(1, i) * 1e3) / 10}%`, ee = (e) => `${e.date.getMonth() + 1}月${e.date.getDate()}日${e.key === T ? "（今日）" : ""} ${e.level === "future" ? "これからの日" : h(e.value, e.date)}`, j = Array.from({ length: t }, (e, t) => {
+		let n = k.slice(t * 7, t * 7 + 7).find((e) => e.date.getDate() === 1 && e.level !== "blank");
 		return n ? `${n.date.getMonth() + 1}月` : "";
-	}), j = (e) => !!g && O[e] !== void 0 && O[e].value !== null, ne = (e) => e === void 0 ? -1 : O.findIndex((t) => t.key === e), M = [ne(_), ne(T)].find((e) => e >= 0 && j(e)) ?? -1;
-	if (M < 0) {
-		for (let e = O.length - 1; e >= 0; e--) if (j(e)) {
-			M = e;
+	}), M = (e) => !!g && k[e] !== void 0 && k[e].value !== null, te = (e) => e === void 0 ? -1 : k.findIndex((t) => t.key === e), N = [te(_), te(T)].find((e) => e >= 0 && M(e)) ?? -1;
+	if (N < 0) {
+		for (let e = k.length - 1; e >= 0; e--) if (M(e)) {
+			N = e;
 			break;
 		}
 	}
-	let N = Za(O.length, j, M < 0 ? null : M, (e, n, r) => {
+	let P = ro(k.length, M, N < 0 ? null : N, (e, n, r) => {
 		let i = n % 7, a = n - i;
 		switch (e) {
 			case "ArrowLeft": return r.step(-7);
@@ -5016,13 +5056,13 @@ function bo({ end: e, weeks: t = 17, weekStart: n = 0, values: r, levels: i = 4,
 			case "ArrowUp": return n - 1 >= a ? r.within(n - 1, a) : null;
 			case "ArrowDown": return n + 1 <= a + 6 ? r.within(n + 1, a + 6) : null;
 			case "Home": return r.ctrl ? r.within(0, n) : r.within(i, n, 7);
-			case "End": return r.ctrl ? r.within(O.length - 1, n) : r.within(i + (t - 1) * 7, n, 7);
+			case "End": return r.ctrl ? r.within(k.length - 1, n) : r.within(i + (t - 1) * 7, n, 7);
 			default: return;
 		}
 	}, (e) => {
-		let t = O[e];
+		let t = k[e];
 		t && t.value !== null && v?.(t.key, t.value);
-	}), P = O.filter((e) => e.value !== null).length, F = `${O[0].date.getFullYear()}年${O[0].date.getMonth() + 1}月${O[0].date.getDate()}日`, I = `${w.getFullYear()}年${w.getMonth() + 1}月${w.getDate()}日`, re = l === void 0 ? `${F}〜${I}。記録のある日 ${P} 日。` : l, R = !!g;
+	}), F = k.filter((e) => e.value !== null).length, I = `${k[0].date.getFullYear()}年${k[0].date.getMonth() + 1}月${k[0].date.getDate()}日`, ne = `${w.getFullYear()}年${w.getMonth() + 1}月${w.getDate()}日`, re = l === void 0 ? `${I}〜${ne}。記録のある日 ${F} 日。` : l, R = !!g;
 	return /* @__PURE__ */ U("div", {
 		className: Q("nf-activity-grid", b),
 		"data-pickable": R || void 0,
@@ -5051,7 +5091,7 @@ function bo({ end: e, weeks: t = 17, weekStart: n = 0, values: r, levels: i = 4,
 						children: /* @__PURE__ */ U("tr", { children: [/* @__PURE__ */ H("td", {
 							className: "nf-activity-grid__corner",
 							"data-shown": f || void 0
-						}), A.map((e, n) => /* @__PURE__ */ H("td", {
+						}), j.map((e, n) => /* @__PURE__ */ H("td", {
 							className: "nf-activity-grid__month",
 							"data-end": n >= t - 2 || void 0,
 							children: e && /* @__PURE__ */ H("span", { children: e })
@@ -5061,14 +5101,14 @@ function bo({ end: e, weeks: t = 17, weekStart: n = 0, values: r, levels: i = 4,
 						scope: "row",
 						className: f ? "nf-activity-grid__weekday" : "nf-visually-hidden",
 						children: f ? /* @__PURE__ */ H("abbr", {
-							title: `${ho[(r + n) % 7]}曜日`,
-							children: ho[(r + n) % 7]
-						}) : `${ho[(r + n) % 7]}曜日`
+							title: `${xo[(r + n) % 7]}曜日`,
+							children: xo[(r + n) % 7]
+						}) : `${xo[(r + n) % 7]}曜日`
 					}), Array.from({ length: t }, (e, t) => {
-						let n = t * 7 + r, i = O[n];
+						let n = t * 7 + r, i = k[n];
 						if (i.level === "blank") return /* @__PURE__ */ H("td", {}, i.key);
-						let a = typeof i.level == "number" ? { "--nf-activity-grid-mix": k(i.level) } : void 0, o = te(i), s = i.key === T ? "date" : void 0;
-						return j(n) ? /* @__PURE__ */ H("td", {
+						let a = typeof i.level == "number" ? { "--nf-activity-grid-mix": A(i.level) } : void 0, o = ee(i), s = i.key === T ? "date" : void 0;
+						return M(n) ? /* @__PURE__ */ H("td", {
 							"aria-current": s,
 							"aria-selected": i.key === _,
 							children: /* @__PURE__ */ H("button", {
@@ -5081,7 +5121,7 @@ function bo({ end: e, weeks: t = 17, weekStart: n = 0, values: r, levels: i = 4,
 								"aria-label": o,
 								title: o,
 								onClick: () => g?.(i.key, i.value ?? 0),
-								...N.cellProps(n)
+								...P.cellProps(n)
 							})
 						}, i.key) : /* @__PURE__ */ U("td", {
 							"aria-current": s,
@@ -5107,7 +5147,7 @@ function bo({ end: e, weeks: t = 17, weekStart: n = 0, values: r, levels: i = 4,
 				Array.from({ length: i + 1 }, (e, t) => /* @__PURE__ */ H("span", {
 					className: "nf-activity-grid__cell",
 					"data-level": t,
-					style: { "--nf-activity-grid-mix": k(t) }
+					style: { "--nf-activity-grid-mix": A(t) }
 				}, t)),
 				/* @__PURE__ */ H("span", { children: m?.more ?? "多い" }),
 				/* @__PURE__ */ H("span", {
@@ -5120,7 +5160,7 @@ function bo({ end: e, weeks: t = 17, weekStart: n = 0, values: r, levels: i = 4,
 	});
 }
 // src/components/Chart/BarChart.tsx
-function xo({ data: e, label: t, showLabel: n, orientation: r = "vertical", max: i, format: a = (e) => e, height: o = "4rem", edgeLabels: s = !0, className: c }) {
+function Do({ data: e, label: t, showLabel: n, orientation: r = "vertical", max: i, format: a = (e) => e, height: o = "4rem", edgeLabels: s = !0, className: c }) {
 	let l = i ?? Math.max(1, ...e.map((e) => Math.max(e.value, e.secondary ?? 0))), u = (e) => `${Math.max(0, Math.min(1, e / l)) * 100}%`, d = e.some((e) => e.secondary !== void 0);
 	return /* @__PURE__ */ U("figure", {
 		className: Q("nf-bar-chart", c),
@@ -5193,7 +5233,7 @@ function xo({ data: e, label: t, showLabel: n, orientation: r = "vertical", max:
 	});
 }
 // src/components/Chart/Sparkline.tsx
-function So({ values: e, label: t, description: n, area: r, width: i = 96, height: a = 24, className: o }) {
+function Oo({ values: e, label: t, description: n, area: r, width: i = 96, height: a = 24, className: o }) {
 	let s = e.length, c = Math.min(...e), l = Math.max(...e), u = l - c || 1, d = e.map((e, t) => [s < 2 ? i / 2 : 2 + t * (i - 4) / (s - 1), 2 + (1 - (e - c) / u) * (a - 4)]), f = d.map(([e, t]) => `${e.toFixed(1)},${t.toFixed(1)}`).join(" "), p = n ?? (s ? `最初 ${e[0]}、最後 ${e[s - 1]}、最小 ${c}、最大 ${l}` : "データなし"), m = d[s - 1];
 	return /* @__PURE__ */ U("svg", {
 		className: Q("nf-sparkline", o),
@@ -5223,13 +5263,13 @@ function So({ values: e, label: t, description: n, area: r, width: i = 96, heigh
 	});
 }
 // src/components/Stat/Stat.tsx
-function Co({ children: e, className: t }) {
+function ko({ children: e, className: t }) {
 	return /* @__PURE__ */ H("dl", {
 		className: Q("nf-stat-group", t),
 		children: e
 	});
 }
-function wo({ label: e, value: t, unit: n, note: r, meter: i, size: a = "m", className: o }) {
+function Ao({ label: e, value: t, unit: n, note: r, meter: i, size: a = "m", className: o }) {
 	return /* @__PURE__ */ U("div", {
 		className: Q("nf-stat", o),
 		"data-size": a,
@@ -5258,11 +5298,11 @@ function wo({ label: e, value: t, unit: n, note: r, meter: i, size: a = "m", cla
 	});
 }
 // src/components/MetaLine/MetaLine.tsx
-function To({ children: e, separator: t = "・", className: n }) {
-	let r = M.toArray(e);
+function jo({ children: e, separator: t = "・", className: n }) {
+	let r = N.toArray(e);
 	return r.length ? /* @__PURE__ */ H("p", {
 		className: Q("nf-meta-line", n),
-		children: r.map((e, n) => /* @__PURE__ */ U(N, { children: [n > 0 && /* @__PURE__ */ H("span", {
+		children: r.map((e, n) => /* @__PURE__ */ U(P, { children: [n > 0 && /* @__PURE__ */ H("span", {
 			className: "nf-meta-line__sep",
 			"aria-hidden": "true",
 			children: t
@@ -5270,13 +5310,13 @@ function To({ children: e, separator: t = "・", className: n }) {
 	}) : null;
 }
 // src/components/Checklist/Checklist.tsx
-function Eo({ children: e, className: t }) {
+function Mo({ children: e, className: t }) {
 	return /* @__PURE__ */ H("ul", {
 		className: Q("nf-checklist", t),
 		children: e
 	});
 }
-function Do({ done: e, children: t, meta: n, doneLabel: r = "完了", todoLabel: i = "未完了", className: a }) {
+function No({ done: e, children: t, meta: n, doneLabel: r = "完了", todoLabel: i = "未完了", className: a }) {
 	return /* @__PURE__ */ U("li", {
 		className: Q("nf-checklist__item", a),
 		"data-done": e || void 0,
@@ -5302,7 +5342,7 @@ function Do({ done: e, children: t, meta: n, doneLabel: r = "完了", todoLabel:
 	});
 }
 // src/components/Prose/Prose.tsx
-function Oo({ children: e, textMediaGap: t, mediaGap: n, measure: r, axis: i, bleed: a, className: o }) {
+function Po({ children: e, textMediaGap: t, mediaGap: n, measure: r, axis: i, bleed: a, className: o }) {
 	return /* @__PURE__ */ H("div", {
 		className: Q("nf-prose", o),
 		"data-text-media": t,
@@ -5314,19 +5354,19 @@ function Oo({ children: e, textMediaGap: t, mediaGap: n, measure: r, axis: i, bl
 	});
 }
 // src/components/DepthSection/DepthSection.tsx
-var ko = 1e3, Ao = (e) => Math.min(1, Math.max(0, e / ko)), jo = (e) => e < 250 ? "shallow" : e < 700 ? "mid" : "deep";
-function Mo({ id: e, depth: t, to: n, label: r, media: i, labelledBy: a, size: o = "screen", children: s, className: c }) {
+var Fo = 1e3, Io = (e) => Math.min(1, Math.max(0, e / Fo)), Lo = (e) => e < 250 ? "shallow" : e < 700 ? "mid" : "deep";
+function Ro({ id: e, depth: t, to: n, label: r, media: i, labelledBy: a, size: o = "screen", children: s, className: c }) {
 	let l = `${e}-depth`, u = {
-		"--_depth-from": Ao(t),
-		"--_depth-to": Ao((t + (n ?? t)) / 2),
-		"--_depth-next": Ao(n ?? t)
+		"--_depth-from": Io(t),
+		"--_depth-to": Io((t + (n ?? t)) / 2),
+		"--_depth-next": Io(n ?? t)
 	};
 	return /* @__PURE__ */ U("section", {
 		id: e,
 		className: Q("nf-depth-section", c),
 		"aria-labelledby": a ?? l,
 		style: u,
-		"data-zone": jo(t),
+		"data-zone": Lo(t),
 		"data-has-media": i ? !0 : void 0,
 		"data-size": o === "content" ? "content" : void 0,
 		children: [
@@ -5360,15 +5400,15 @@ function Mo({ id: e, depth: t, to: n, label: r, media: i, labelledBy: a, size: o
 	});
 }
 // src/components/DepthGauge/DepthGauge.tsx
-var No = `(min-width: ${_.pc})`, Po = .4, Fo = .5, Io = .75;
-function Lo({ items: e, label: t = "深さ", floating: n = !0, className: r }) {
+var zo = `(min-width: ${_.pc})`, Bo = .4, Vo = .5, Ho = .75;
+function Uo({ items: e, label: t = "深さ", floating: n = !0, className: r }) {
 	let [i, a] = V({
 		current: 0,
 		depth: e[0]?.depth ?? 0,
 		away: !0
 	}), [o, s] = V(!1);
 	L(() => {
-		let e = window.matchMedia(No), t = () => s(e.matches);
+		let e = window.matchMedia(zo), t = () => s(e.matches);
 		return t(), e.addEventListener("change", t), () => e.removeEventListener("change", t);
 	}, []);
 	let c = e.map((e) => `${e.id}:${e.depth}`).join(",");
@@ -5377,9 +5417,9 @@ function Lo({ items: e, label: t = "深さ", floating: n = !0, className: r }) {
 			t = 0;
 			let n = window.innerHeight, r = e.map((e) => document.getElementById(e.id)?.getBoundingClientRect() ?? null), i = 0;
 			r.forEach((e, t) => {
-				e && e.top <= n * Po && (i = t);
+				e && e.top <= n * Bo && (i = t);
 			});
-			let o = e[i]?.depth ?? 0, s = r[r.length - 1], c = window.scrollY < n * Fo || !!s && s.bottom < n * Io;
+			let o = e[i]?.depth ?? 0, s = r[r.length - 1], c = window.scrollY < n * Vo || !!s && s.bottom < n * Ho;
 			a((e) => e.current === i && e.depth === o && e.away === c ? e : {
 				current: i,
 				depth: o,
@@ -5421,4 +5461,4 @@ function Lo({ items: e, label: t = "深さ", floating: n = !0, className: r }) {
 		})]
 	});
 }
-export { bn as ANCHOR_SCROLL_ATTRIBUTE, En as ANCHOR_SMOOTH_MAX_VIEWPORTS, Rr as Accordion, zr as AccordionItem, bo as ActivityGrid, cr as Alert, Gi as AnchorNav, _a as AppHeader, va as AppHeaderLink, xa as AppShell, nn as ArrowDownIcon, rn as ArrowLeftIcon, an as ArrowRightIcon, tn as ArrowUpIcon, Ja as Badge, fr as Banner, xo as BarChart, Kt as BellIcon, hn as BubblesIcon, zn as Button, mo as Calendar, Gt as CalendarIcon, pa as Card, ma as Carousel, wt as CheckIcon, Hn as Checkbox, Eo as Checklist, Do as ChecklistItem, Ot as ChevronDownIcon, At as ChevronLeftIcon, jt as ChevronRightIcon, kt as ChevronUpIcon, Yt as ClockIcon, Et as CloseIcon, pn as CollapseIcon, Jr as ConfirmDialog, cn as CopyIcon, Ga as DashboardGrid, eo as DateGrid, Lo as DepthGauge, Mo as DepthSection, Kr as Dialog, Gr as DialogClose, zt as DiceIcon, sn as DownloadIcon, ln as EditIcon, La as EmptyState, Ut as ErrorIcon, ur as ErrorSummary, fn as ExpandIcon, Mt as ExternalIcon, Zt as EyeIcon, dn as FilterIcon, Mi as Footer, It as GripIcon, gi as Header, Fi as Hero, Wt as HomeIcon, ke as Icon, Bt as InfoIcon, la as Kasumi, ua as KasumiLayer, xn as LANDING_ATTRIBUTE, Sn as LANDING_TARGETS, Bn as Link, Nt as LinkIcon, Xt as LockIcon, r as MOTION_ATTRIBUTE, e as MOTION_PAUSED, Li as Media, Dt as MenuIcon, To as MetaLine, Tt as MinusIcon, Aa as ModeToggle, Qt as MonitorIcon, en as MoonIcon, Ia as MotionPauseToggle, Na as MotionPreference, t as NatureTheme, Sa as NavRail, oi as Navigation, ri as NavigationPlacementContext, Ka as Pager, za as Panel, gn as PauseIcon, _n as PlayIcon, on as PlusIcon, Oo as Prose, u as RISE_ATTRIBUTE, o as RISE_TARGET_ATTRIBUTE, nr as Radio, tr as RadioGroup, mn as RefreshIcon, Lt as ResetIcon, Yi as Reveal, In as STAGGER_MAX_STEPS, Pt as SearchIcon, zi as Section, Ri as SectionHeading, rr as Select, Jt as SettingsIcon, ni as Sheet, Xr as SheetClose, Rt as ShuffleIcon, Ft as SortIcon, So as Sparkline, Bi as Stack, wo as Stat, Co as StatGroup, Ca as StatusBar, wa as StatusItem, Vt as SuccessIcon, $t as SunIcon, Jn as Switch, Cr as TOAST_ACTION_EXTRA, Zn as TOOLTIP_DELAY, Xa as Table, Br as Tabs, Ur as TabsList, Wr as TabsPanel, Hr as TabsRoot, Ya as Tag, Vn as TextField, qn as Textarea, Fr as ToastProvider, da as ToggleButton, fa as ToggleButtonGroup, dr as ToneAction, $n as Tooltip, er as TooltipGroup, un as TrashIcon, qt as UserIcon, ra as Utakata, Pn as VIEW_TRANSITION_ATTRIBUTE, Ht as WarningIcon, go as activityDateKey, yo as activityLevel, vo as activityRange, ir as alertToneLabels, Dn as anchorScrollSmooth, On as anchorTarget, h as baseTheme, _ as breakpoints, io as calendarDateKey, C as colorPalettes, te as colorTones, Mr as createToaster, E as defineTheme, Se as hasFilled, vn as iconList, we as iconSizes, Ce as iconStroke, Te as iconWeights, l as isMotionPaused, jn as landOnAnchor, T as mistTheme, f as modeScript, v as modes, S as mossTheme, yn as motionAllowed, p as motionScript, D as oceanTheme, y as ref, O as resolveMode, c as riseOnView, i as setMotionPaused, Ln as staggerStyle, Mn as startAnchorLanding, Fn as startViewTransition, Ee as strokeWeight, d as subscribeMotionPaused, ee as tailwindTokens, k as themeDefinitions, w as themeModes, x as themeNames, b as themeScopeModes, m as themeScopeTokens, A as themeTokens, Nr as toast, Er as toastDuration, wr as toastStays, vr as toastToneDuration, ne as tokenAliases, g as tokens, Nn as useAnchorLanding, Hi as useAnchorSpy, Pa as useMotionPaused, Fa as useMotionPreference, n as useNatureTheme, Ji as useReveal, Rn as useRiseOnView, s as useThemeComponents, a as useThemeVariant, Pr as useToast, j as vars };
+export { bn as ANCHOR_SCROLL_ATTRIBUTE, En as ANCHOR_SMOOTH_MAX_VIEWPORTS, Rr as Accordion, zr as AccordionItem, Eo as ActivityGrid, cr as Alert, Zi as AnchorNav, Ca as AppHeader, wa as AppHeaderLink, Da as AppShell, nn as ArrowDownIcon, rn as ArrowLeftIcon, an as ArrowRightIcon, tn as ArrowUpIcon, eo as Badge, fr as Banner, Do as BarChart, Kt as BellIcon, hn as BubblesIcon, zn as Button, bo as Calendar, Gt as CalendarIcon, ya as Card, ba as Carousel, wt as CheckIcon, Hn as Checkbox, Mo as Checklist, No as ChecklistItem, Ot as ChevronDownIcon, At as ChevronLeftIcon, jt as ChevronRightIcon, kt as ChevronUpIcon, Yt as ClockIcon, Et as CloseIcon, pn as CollapseIcon, Jr as ConfirmDialog, cn as CopyIcon, Za as DashboardGrid, oo as DateGrid, Uo as DepthGauge, Ro as DepthSection, Kr as Dialog, Gr as DialogClose, zt as DiceIcon, sn as DownloadIcon, ln as EditIcon, Ua as EmptyState, Ut as ErrorIcon, ur as ErrorSummary, fn as ExpandIcon, Mt as ExternalIcon, Zt as EyeIcon, dn as FilterIcon, Ri as Footer, It as GripIcon, Si as Header, Vi as Hero, Wt as HomeIcon, ke as Icon, Bt as InfoIcon, ha as Kasumi, ga as KasumiLayer, xn as LANDING_ATTRIBUTE, Sn as LANDING_TARGETS, Bn as Link, Nt as LinkIcon, Xt as LockIcon, r as MOTION_ATTRIBUTE, e as MOTION_PAUSED, Ui as Media, Dt as MenuIcon, jo as MetaLine, Tt as MinusIcon, Ia as ModeToggle, Qt as MonitorIcon, en as MoonIcon, Ha as MotionPauseToggle, za as MotionPreference, t as NatureTheme, Oa as NavRail, oi as Navigation, ri as NavigationPlacementContext, Qa as Pager, Ga as Panel, gn as PauseIcon, _n as PlayIcon, on as PlusIcon, Po as Prose, u as RISE_ATTRIBUTE, o as RISE_TARGET_ATTRIBUTE, nr as Radio, tr as RadioGroup, mn as RefreshIcon, Lt as ResetIcon, ta as Reveal, In as STAGGER_MAX_STEPS, Pt as SearchIcon, Gi as Section, Wi as SectionHeading, rr as Select, Jt as SettingsIcon, ni as Sheet, Xr as SheetClose, Rt as ShuffleIcon, Ft as SortIcon, Oo as Sparkline, Ki as Stack, Ao as Stat, ko as StatGroup, ka as StatusBar, Aa as StatusItem, Vt as SuccessIcon, $t as SunIcon, Jn as Switch, Cr as TOAST_ACTION_EXTRA, Zn as TOOLTIP_DELAY, no as Table, Br as Tabs, Ur as TabsList, Wr as TabsPanel, Hr as TabsRoot, to as Tag, Vn as TextField, qn as Textarea, Fr as ToastProvider, _a as ToggleButton, va as ToggleButtonGroup, dr as ToneAction, $n as Tooltip, er as TooltipGroup, un as TrashIcon, qt as UserIcon, la as Utakata, Pn as VIEW_TRANSITION_ATTRIBUTE, Ht as WarningIcon, So as activityDateKey, To as activityLevel, wo as activityRange, ir as alertToneLabels, Dn as anchorScrollSmooth, On as anchorTarget, h as baseTheme, _ as breakpoints, uo as calendarDateKey, C as colorPalettes, ee as colorTones, Mr as createToaster, E as defineTheme, Se as hasFilled, vn as iconList, we as iconSizes, Ce as iconStroke, Te as iconWeights, l as isMotionPaused, jn as landOnAnchor, T as mistTheme, f as modeScript, v as modes, S as mossTheme, yn as motionAllowed, p as motionScript, O as oceanTheme, y as ref, k as resolveMode, c as riseOnView, i as setMotionPaused, Ln as staggerStyle, Mn as startAnchorLanding, Fn as startViewTransition, Ee as strokeWeight, d as subscribeMotionPaused, D as tailwindTokens, A as themeDefinitions, w as themeModes, x as themeNames, b as themeScopeModes, m as themeScopeTokens, j as themeTokens, Nr as toast, Er as toastDuration, wr as toastStays, vr as toastToneDuration, te as tokenAliases, g as tokens, Nn as useAnchorLanding, Ji as useAnchorSpy, Ba as useMotionPaused, Va as useMotionPreference, n as useNatureTheme, ea as useReveal, Rn as useRiseOnView, s as useThemeComponents, a as useThemeVariant, Pr as useToast, M as vars };
