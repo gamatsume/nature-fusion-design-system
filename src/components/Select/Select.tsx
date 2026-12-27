@@ -65,7 +65,8 @@ export function Select({ label, items, placeholder = '選択してください',
         )}
         {anchor}
         <BaseSelect.Portal {...portalProps}>
-          <BaseSelect.Positioner className="nf-select__positioner" sideOffset={4} alignItemWithTrigger={false}>
+          {/* fixed: an option scrolled into view moves the list only, not the page (its scroll-padding would) */}
+          <BaseSelect.Positioner className="nf-select__positioner" positionMethod="fixed" sideOffset={4} alignItemWithTrigger={false}>
             <BaseSelect.Popup className="nf-select__popup">
               <BaseSelect.List className="nf-select__list">
                 {items.map((item) => (

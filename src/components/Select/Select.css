@@ -35,7 +35,8 @@
   transition-duration: var(--nf-motion-settle-duration);
   transition-timing-function: var(--nf-motion-settle-easing);
 }
-.nf-select__list { max-height: min(320px, var(--available-height)); overflow-y: auto; outline: none; }
+/* the room on the screen, less the padding and the line of the popup */
+.nf-select__list { max-height: min(320px, calc(var(--available-height) - 2 * (var(--nf-space-component-xs) + var(--nf-size-line-surface)))); overflow-y: auto; outline: none; }
 .nf-select__item {
   display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: var(--nf-space-component-s);
   min-height: var(--nf-size-control-item); padding: 0 var(--nf-space-component-l);
