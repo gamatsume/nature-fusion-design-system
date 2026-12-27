@@ -72,6 +72,7 @@
     "check:webgl-still": "node scripts/check-webgl-still.mjs",
     "check:webgl-lost": "node scripts/check-webgl-lost.mjs",
     "check:calendar-day-id": "node scripts/check-calendar-day-id.mjs",
+    "check:form-errors": "node scripts/check-form-errors.mjs",
     "check:focus-scroll": "node scripts/check-focus-scroll.mjs",
     "check:site-menu": "node scripts/check-site-menu.mjs",
     "check:demo-focus": "node scripts/check-demo-focus.mjs",

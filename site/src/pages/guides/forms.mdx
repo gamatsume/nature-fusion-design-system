@@ -2,8 +2,8 @@
 principles: [2]
 from: [/components/text-field, /components/select, /components/checkbox, /components/textarea, /components/alert]
 aliases: [フォーム, 入力エラー, バリデーション, 検証, Error summary, Validation]
-revision: 1
-updated: 2026-12-01
+revision: 2
+updated: 2026-12-27
 ---
 import { PageHeader, Preview } from '../../docs';
 import { FormErrorsExample } from '../../docs/formErrors';
@@ -21,17 +21,21 @@ export const fieldCode = `
 `;
 
 export const formCode = `
+// まとめの順 = 欄の順
+const order = ['name', 'email', 'kind', 'message', 'agree'];
+
 const [submits, setSubmits] = useState(0);
 const errors = submits > 0 ? validate(values) : {};
+// まとめと欄で同じ文を使う
+const list = order.filter((id) => errors[id]).map((id) => ({ id, message: errors[id] }));
+// 全部直ったら、次の送信までエラーを出さない
+const corrected = submits > 0 && list.length === 0;
+useEffect(() => {
+  if (corrected) setSubmits(0);
+}, [corrected]);
 
 <form noValidate onSubmit={(e) => { e.preventDefault(); setSubmits((n) => n + 1); }}>
-  <ErrorSummary
-    focusKey={submits}
-    errors={[
-      { id: 'name', message: '氏名を入力してください' },
-      { id: 'kind', message: '種類を選んでください' },
-    ]}
-  />
+  <ErrorSummary errors={list} focusKey={submits} />
   <TextField id="name" label="氏名" required error={errors.name} />
   <TextField id="email" label="メールアドレス" type="email" required description="返信をここに送る" error={errors.email} />
   <Select id="kind" label="種類" required items={kinds} error={errors.kind} />
@@ -92,6 +96,7 @@ const errors = submits > 0 ? validate(values) : {};
 - 使う側は `error` を渡すだけ。
 - エラーの文 = 何が違うか＋どう直すか（「メールアドレスの形（name@example.com）で入力してください」）。
 - 出すとき：送信の後（入力の途中では出さない）。その後は入力に合わせて消す。
+- 全部直った後：次の送信まで出さない。
 
 ## エラーのまとめ
 

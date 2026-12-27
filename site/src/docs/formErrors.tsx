@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Alert, ErrorSummary } from '@nf/components/Alert';
 import { Button } from '@nf/components/Button';
 import { Checkbox } from '@nf/components/Checkbox';
@@ -41,7 +41,7 @@ export function FormErrorsExample({ idPrefix = 'fe' }: { idPrefix?: string }) {
   const [values, setValues] = useState<Values>({ name: '', email: '', kind: null, message: '', agree: false });
   const [submits, setSubmits] = useState(0);
   const [sent, setSent] = useState(false);
-  // errors are shown after the first submit, then follow the input
+  // errors are shown after a failed submit, then follow the input until all are corrected
   const errors = submits > 0 ? validate(values) : {};
   const id = (k: keyof Values) => `${idPrefix}-${k}`;
   const set = <K extends keyof Values>(k: K, v: Values[K]) => {
@@ -56,6 +56,11 @@ export function FormErrorsExample({ idPrefix = 'fe' }: { idPrefix?: string }) {
   };
 
   const list = order.filter((k) => errors[k]).map((k) => ({ id: id(k), message: errors[k] }));
+  // all corrected, or sent: the next errors wait for the next submit (an ErrorSummary that comes back takes the focus)
+  const corrected = submits > 0 && list.length === 0;
+  useEffect(() => {
+    if (corrected) setSubmits(0);
+  }, [corrected]);
 
   return (
     <form noValidate onSubmit={onSubmit} style={{ display: 'grid', gap: 'var(--nf-space-component-xl)', width: '100%', maxWidth: '480px' }}>
